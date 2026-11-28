@@ -20,7 +20,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Damas: rating próprio (Elo, começa 800) e XP proporcional à força do bot (bot fraco dá pouco XP) → **feito** (`S.dmr`)
 - Damas: tela de fim (Revanche, Rever lances, Escolher bot) → **feito** (`dmPop`)
 - Minigame de plataforma (pular de fase em fase, peças como inimigos, dificuldade crescente); corrigir tiro (peças sobrepostas) → pendente
-- Tabuleiro da tela inicial mais realista/estúdio (relevo, destaque) → pendente
+- Tabuleiro da tela inicial mais realista/estúdio (relevo, destaque) → **feito** (moldura de madeira, reflexo, perspectiva, flutuação, brilho)
 - Brilhantes descontados ao reanalisar / contas de outros → **feito**: reanálise nunca desconta; só soma se for o mesmo lado; reparo único do total
 - Peças Tripulação bugadas → **feito**: refeitas em 2D (base clássica + acessórios)
 - Verificação dá muito trabalho → **feito**: removida; contas analisadas ficam salvas à parte, sem somar no perfil
@@ -69,5 +69,9 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Animações de erro exageradas / brilhante feio → **feito**: sem tremor, sem 'Brutal'; erro = preenchimento suave; brilhante/ótimo = brilho + anel discreto
 - Modo online → **feito**: botão 'Jogar online' em Jogar. Com amigo: sala P2P (PeerJS/WebRTC, servidor público 0.peerjs.com), código ou link `?sala=CODE#jogar`, revanche. Aleatório: Lichess Board API (login OAuth com escopo board:play, token em localStorage `bc_lit`, seek casual 10+0/10+5/15+10/30+0). Chess.com não tem API para jogar. Código: `NET`, `p2pHost/p2pJoin/p2pWire`, `liSeek/liPlay`, `PL.net`
 - Celular: tela de bots → **feito**: barra fixa 'Jogar contra [bot]' acima do menu (`mCta`), rótulos curtos, avatares e cartões ajustados, botão 'Jogar online' em destaque
+- Voz 'Brutal' de volta no brilhante (animação continua suave) → **feito**
+- Amigos no site: @usuário, adicionar amigo, convidar para partida → **feito** (presença PeerJS `brutalchess-u-<usuario>`, `S.uname`, `S.friends`, aba Amigos em Jogar online; amigo precisa estar com o site aberto)
+- Chess.com: sem API para jogar/rating → explicado; online externo = Lichess
+- Imagem principal impressionante → agendada (ForgeGUI sem créditos até 08/12; Figma renova 29/11 00:00 UTC)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)

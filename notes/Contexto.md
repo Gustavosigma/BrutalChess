@@ -20,7 +20,7 @@ Resumo do estado do trabalho para retomar sem reler código. Pedidos em [[Pedido
 - Patches: `patchNN.py` com `R(a,b)` (troca exata, falha se não achar).
 - Teste: Playwright em `localhost:8765` (servidor na pasta xeque-lab).
 - Push: `git pull --rebase` antes (a Action de notícias commita sozinha).
-- `AVER` (cache dos assets): hoje `85`.
+- `AVER` (cache dos assets): hoje `87`.
 
 ## Estado (v35–v36)
 - Raio-X ao vivo: aviso "pode sair desta tela", estatísticas ao vivo (#xLS), lista "Analisadas agora" (#xLive). Clicar numa partida pausa o Raio-X e abre a análise.
