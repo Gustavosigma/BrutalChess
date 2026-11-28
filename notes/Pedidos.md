@@ -19,5 +19,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Xadrez: modo personalizar (montar posição, escolher peças de cada lado e bot, iniciar dali) → pendente
 - Minigame de plataforma (pular de fase em fase, peças como inimigos, dificuldade crescente); corrigir tiro (peças sobrepostas) → pendente
 - Tabuleiro da tela inicial mais realista/estúdio (relevo, destaque) → pendente
+- Brilhantes descontados ao reanalisar / contas de outros → **feito**: reanálise nunca desconta; só soma se for o mesmo lado; reparo único do total
+- Peças Tripulação bugadas → **feito**: refeitas em 2D (base clássica + acessórios)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)

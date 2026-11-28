@@ -899,7 +899,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='43';
+const AVER='44';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1387,6 +1387,7 @@ VIEWS.inicio={enter(){
   const done=S.potd===today();$('#potdTxt').innerHTML=done?`<b style="color:var(--g)">Resolvido hoje!</b> Volte amanhã para um novo desafio.`:`Jogam as <b>${c.turn()==='w'?'brancas':'pretas'}</b>. Rating ${p[2]}. Vale <b style="color:var(--gold)">+30 XP</b>.`;$('#potdGo').hidden=done});
  hdr()},leave(){clearInterval(demoT)}};
 $('#potdGo').onclick=async()=>{PS.force=await potdId();PS.isPotd=true;location.hash='puzzles'};
+(()=>{try{if(S.clsFix)return;CL.forEach(k=>{const t=(S.games||[]).reduce((a,g)=>a+((g.cnt&&g.cnt[k])||0),0);if(t>(S.cls[k]||0))S.cls[k]=t});S.clsFix=1;save()}catch(e){}})();
 const trophies=(list=CL)=>list.map(c=>`<div>${ic(c)}<b class="num" style="color:var(--ink)">${S.cls[c]||0}</b><span class="small mut">${CN[c]}</span></div>`).join('');
 const gameList=n=>S.games.slice(-n).reverse().map(g=>`<button class="li" data-gid="${esc(g.id)}"><span><b>${esc(g.w)}</b> <span class="mut">vs</span> <b>${esc(g.b)}</b><br><span class="mut small">${esc(g.date)} · ${esc(g.res)}</span></span><span class="row" style="flex-wrap:nowrap">${g.cnt&&g.cnt.brilliant?ic('brilliant')+'<b>'+g.cnt.brilliant+'</b>':''}<span class="tag">${g.acc!=null?g.acc+'%':'–'}</span></span></button>`).join('');
 document.addEventListener('click',e=>{const g=e.target.closest('[data-gid]');if(!g)return;const G=S.games.find(x=>x.id===g.dataset.gid);if(G){AN.pending={pgn:G.pgn,you:G.you};location.hash='analise'}});
@@ -1671,7 +1672,7 @@ function classify(D){const {fens,moves,evs}=D;D.cls=[];const acc={w:[],b:[]};
   D.cls[i]=k;acc[side].push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*loss*100)-3.1669)))}
  for(const s of ['w','b'])D.acc[s]=acc[s].length?Math.round(acc[s].reduce((a,b)=>a+b,0)/acc[s].length):null}
 function recordGame(D,quiet){const id=D.moves.map(m=>m.san).join('').slice(0,400)+D.H.White+D.H.Black;const gid='g'+hashStr(id);
- const old=S.games.find(g=>g.id===gid);if(old){const nc={};D.moves.forEach((m,i)=>{if(m.color===D.you)nc[D.cls[i]]=(nc[D.cls[i]]||0)+1});const oc=old.cnt||{};let ch=false;CL.forEach(k=>{const d=(nc[k]||0)-(oc[k]||0);if(d){S.cls[k]=Math.max(0,(S.cls[k]||0)+d);ch=true}});if(ch){old.cnt=nc;old.acc=D.acc[D.you];save()}return false}const cnt={};let newPz=0;
+ const old=S.games.find(g=>g.id===gid);if(old){const nc={};D.moves.forEach((m,i)=>{if(m.color===D.you)nc[D.cls[i]]=(nc[D.cls[i]]||0)+1});if(old.you&&old.you!==D.you)return false;const oc=old.cnt||{};let ch=false;CL.forEach(k=>{const d=(nc[k]||0)-(oc[k]||0);if(d>0){S.cls[k]=(S.cls[k]||0)+d;oc[k]=nc[k];ch=true}});if(ch){old.cnt=oc;save()}return false}const cnt={};let newPz=0;
  D.moves.forEach((m,i)=>{if(m.color!==D.you)return;cnt[D.cls[i]]=(cnt[D.cls[i]]||0)+1;S.cls[D.cls[i]]++;
   if(['mistake','blunder','miss'].includes(D.cls[i])&&D.evs[i].best){const ev=D.evs[i];const alt=ev.lines[1]&&Math.abs(wp(ev.lines[1].e)-wp(ev.e))<.03?[ev.lines[1].pv[0]]:[];S.mypz.push({fen:D.fens[i],best:ev.best,alt,g:gid,ok:0,r:1200});newPz++}});
  S.mypz=S.mypz.slice(-150);
