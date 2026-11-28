@@ -6,19 +6,20 @@ lines=json.load(open(SP+'/vlines.json'))
 KK=Kokoro(os.path.join(SP,'models','kokoro.onnx'),os.path.join(SP,'models','voices.npz'))
 SR=24000;GAP=int(SR*.4)
 cache=SP+'/vcache';os.makedirs(cache,exist_ok=True)
-def synth(t):
-  fn=f'{cache}/{abs(hash(t))%10**12}.npy'
+def synth(t,who='f'):
+  fn=f'{cache}/{who}{abs(hash(t))%10**12}.npy'
   if os.path.exists(fn):return np.load(fn)
-  f,_=KK.create(t,voice='pm_alex',speed=0.9,lang='pt-br');a=(np.clip(f,-1,1)*32767).astype(np.int16)
+  f,_=KK.create(t,voice='pm_alex' if who=='f' else 'pm_santa',speed=0.9 if who=='f' else 0.84,lang='pt-br');a=(np.clip(f,-1,1)*32767).astype(np.int16)
   # trim silence
   nz=np.where(np.abs(a)>300)[0]
   if len(nz):a=a[max(0,nz[0]-int(SR*.03)):nz[-1]+int(SR*.08)]
   np.save(fn,a);return a
 idx={};groups=[];cur=[];dur=0
 t0=time.time()
-for i,(k,t) in enumerate(lines):
+for i,L in enumerate(lines):
+  k,t=L[0],L[1];who=L[2] if len(L)>2 else 'f'
   txt=re.sub(r'\s+([.,!?:;])',r'\1',t).strip()
-  a=synth(txt);cur.append((k,a));dur+=len(a)/SR
+  a=synth(txt,who);cur.append((k,a));dur+=len(a)/SR
   if dur>330:groups.append(cur);cur=[];dur=0
   if i%50==0:print(i,round(time.time()-t0,1),flush=True)
 if cur:groups.append(cur)

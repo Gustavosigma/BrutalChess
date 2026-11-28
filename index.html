@@ -781,7 +781,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='17';
+const AVER='18';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -912,7 +912,9 @@ const VS={idx:null,ld:null,el:{},tok:0,cur:null};
 const vLoad=()=>VS.ld||(VS.ld=fetch('voice/index.json?v='+AVER).then(r=>r.json()).then(d=>VS.idx=d).catch(()=>VS.idx={}));
 function stopVoice(){try{TTS&&TTS.stop()}catch(e){}VS.tok++;if(VS.cur){try{VS.cur.pause()}catch(e){}VS.cur=null}if(AMB.on&&AMB.el&&VS.duck){VS.duck=false;fadeTo(ambVol(),600)}}
 let TTS=null;setTimeout(async()=>{try{if(window.claude&&window.claude.use)TTS=await window.claude.use('tts')}catch(e){}},1500);
-async function speak(html){if(!S.set.voice)return;if(!AC){VS.pend=html;return}if(TTS){try{stopVoice();const txt=String(html).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(AMB.on&&AMB.el){VS.duck=true;fadeTo(ambVol()*.35,300)}await TTS.speak(txt,{voice:'buttery',language:'pt-BR',rate:.92});if(VS.duck){VS.duck=false;fadeTo(ambVol(),900)}return}catch(e){if(e&&(e.code==='not_granted'))TTS=null;else return}}const tk=++VS.tok;if(!VS.idx)await vLoad();if(tk!==VS.tok)return;stopVoice();const my=VS.tok;const seq=vSents(html).map(x=>VS.idx[vkey(x)]).filter(Boolean);if(!seq.length)return;
+function voiceDone(){return VS.endP||Promise.resolve()}
+async function speak(html,who='f'){if(!S.set.voice||!html)return;let endR;VS.endP=new Promise(r=>endR=r);const fin=()=>{endR&&endR()};try{await speak2(html,who)}finally{fin()}}
+async function speak2(html,who){if(!AC){VS.pend=html;return}if(TTS){try{stopVoice();const txt=String(html).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(AMB.on&&AMB.el){VS.duck=true;fadeTo(ambVol()*.35,300)}await TTS.speak(txt,{voice:who==='p'?'rounded':'buttery',language:'pt-BR',rate:who==='p'?.88:.92});if(VS.duck){VS.duck=false;fadeTo(ambVol(),900)}return}catch(e){if(e&&(e.code==='not_granted'))TTS=null;else return}}const tk=++VS.tok;if(!VS.idx)await vLoad();if(tk!==VS.tok)return;stopVoice();const my=VS.tok;const seq=vSents(html).map(x=>{const k=vkey(x);return VS.idx[who+k]||VS.idx[k]||VS.idx[(who==='p'?'f':'p')+k]}).filter(Boolean);if(!seq.length)return;
  if(AMB.on&&AMB.el){VS.duck=true;fadeTo(ambVol()*.35,300)}
  for(const [f,st,du] of seq){if(my!==VS.tok)return;const a=VS.el[f]||(VS.el[f]=Object.assign(new Audio('voice/'+f+'.mp3'),{preload:'auto'}));VS.cur=a;a.volume=Math.min(1,S.set.vol/100+.15);
   try{a.currentTime=st;await new Promise(r=>{if(Math.abs(a.currentTime-st)<.05&&a.readyState>=3)return r();const ok=()=>{a.removeEventListener('seeked',ok);a.removeEventListener('canplay',ok);r()};a.addEventListener('seeked',ok);a.addEventListener('canplay',ok);setTimeout(ok,1500)});if(my!==VS.tok)return;await a.play();await sleep(du*1000);a.pause()}catch(e){return}if(my!==VS.tok)return;await sleep(140)}
@@ -920,7 +922,7 @@ async function speak(html){if(!S.set.voice)return;if(!AC){VS.pend=html;return}if
 function fenTalk(img,html){if(!S.set.anim||!MASCOT.k1)return;clearInterval(img._talk);img._talk=null;const base=img._base||img.src;if(base!==MASCOT.n)return;const L=Math.min(3200,500+String(html).replace(/<[^>]+>/g,'').length*38);const seq=[MASCOT.k1,MASCOT.k2,MASCOT.k1,base,MASCOT.k1,MASCOT.k2,base,base];let i=0;const t0=performance.now();
  img._talk=setInterval(()=>{if(performance.now()-t0>L||img._base!==base){clearInterval(img._talk);img._talk=null;img.src=img._base||base;return}img.src=seq[i++%seq.length]},140)}
 function Coach(el,id='coach',name='Professor Bento',talk=false){el.innerHTML=`${id==='pipo'?`<img class="ava fen" data-av="pipo" data-m="n" src="${MASCOT.full||MASCOT.n}" alt="">`:avImg(id)}<div class="cb"><span class="who">${esc(name)}</span><span class="tx"></span></div>`;const img=el.querySelector('img'),cb=el.querySelector('.cb'),tx=el.querySelector('.tx');let last='',lm='',lt='';
- return {say(html,mood='n',tone='',quiet){if(html===last&&tone===lt)return;last=html;lt=tone;if(talk&&!quiet&&curView!=='jogar'&&!(document.getElementById('tut')&&el.id==='homeCoach'))speak(html);cb.className='cb'+(tone?' '+tone:'');tx.innerHTML=html;if(img.classList.contains('fen'))fenTalk(img,html);if(S.set.anim){tx.classList.remove('txin');void tx.offsetWidth;tx.classList.add('txin')}
+ return {say(html,mood='n',tone='',quiet,spk){if(html===last&&tone===lt)return;last=html;lt=tone;if(talk&&!quiet&&spk!==false&&curView!=='jogar'&&!(document.getElementById('tut')&&el.id==='homeCoach'))speak(typeof spk==='string'?spk:html,id==='coach'?'p':'f');cb.className='cb'+(tone?' '+tone:'');tx.innerHTML=html;if(img.classList.contains('fen'))fenTalk(img,html);if(S.set.anim){tx.classList.remove('txin');void tx.offsetWidth;tx.classList.add('txin')}
    if(mood!==lm){lm=mood;setMood(img,mood);if(S.set.anim){img.classList.remove('bump');void img.offsetWidth;img.classList.add('bump')}}},
   setWho(id2,n2){img.dataset.av=id2;img.classList.toggle('fen',id2==='pipo');img.src=id2==='pipo'?(MASCOT.full||MASCOT.n):avSrc(id2,'n');last='';setMood(img,'n');el.querySelector('.who').textContent=n2},el}}
 
@@ -1014,7 +1016,7 @@ function Board(el,o={}){
   if(!d.moved){if(d.was){b.sel=null;drawHL()}return}
   d.pe.classList.remove('drag');const t=sqFromPt(e.clientX,e.clientY);
   if(d.pre){d.pe.style.transition='transform .15s';place(d.pe,d.sq);if(t&&t!==d.sq&&b.dests(d.sq).includes(t)){b.sel=null;b.mode=null;o.onPremove(d.sq,t)}drawHL();return}
-  if(t&&t!==d.sq&&b.dests(d.sq).includes(t)){b.drop=true;doMove(d.sq,t)}else{d.pe.style.transition='transform .18s cubic-bezier(.22,.8,.3,1)';place(d.pe,d.sq);drawHL()}};
+  if(t&&t!==d.sq&&b.dests(d.sq).includes(t)){b.drop=true;const f0=b.fen;doMove(d.sq,t);if(b.fen===f0&&promo.hidden&&b.els[d.sq]===d.pe){d.pe.style.transition='transform .16s cubic-bezier(.22,.8,.3,1)';place(d.pe,d.sq)}}else{d.pe.style.transition='transform .18s cubic-bezier(.22,.8,.3,1)';place(d.pe,d.sq);drawHL()}};
  el.addEventListener('pointerup',e=>{if(e.button===2&&rdown){const t=sqFromPt(e.clientX,e.clientY),f=rdown.sq,c=rdown.c;rdown=null;if(!t)return;if(t===f){if(b.uc[f]===c)delete b.uc[f];else b.uc[f]=c}else{const i=b.ua.findIndex(a=>a[0]===f&&a[1]===t);if(i>=0&&b.ua[i][2]===c)b.ua.splice(i,1);else{if(i>=0)b.ua.splice(i,1);b.ua.push([f,t,c])}}b.render();return}end(e)});el.addEventListener('pointercancel',end);
  b.flash=()=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
  b.fx=(sq,k)=>{fxl.querySelectorAll('.mfx').forEach(x=>x.remove());if(!S.set.anim||!sq)return;const[x,y]=xy(sq),col=CCOL[k]||'#fff';const add=cls=>{const e=document.createElement('div');e.className='mfx '+cls;e.style.cssText=`left:${x*12.5}%;top:${y*12.5}%;--c:${col}`;fxl.appendChild(e);setTimeout(()=>e.remove(),1300);return e};
@@ -1545,18 +1547,18 @@ function opMoves(){let s='';for(let i=0;i<OP.idx;i+=2)s+=`<span class="n">${i/2+
 const lineMove=()=>{const c=new Chess(OP.c.fen());return c.move(OP.line[OP.idx])};
 async function opNextStep(tk){if(!OP.o||tk!==OP.tok)return;const cm=OP.o.L[OP.li].c;
  while(OP.idx<OP.line.length&&OP.c.turn()!==OP.o.s){OP.busy=true;await sleep(OP.idx?650:300);if(!OP.o||tk!==OP.tok)return;const i=OP.idx;const m=OP.c.move(OP.line[i]);OP.idx++;sndMove(m,OP.c);bOp.badge={sq:m.to,c:'book'};bOp.arrows=[];bOp.set(OP.c.fen(),[m.from,m.to]);opMoves();
-  opCoach.say(`As ${side(m.color)} jogam <b>${m.san}</b>. ${cm[i]?esc(cm[i]):''}`,'n');if(cm[i])await sleep(Math.min(2600,900+cm[i].length*18));if(tk!==OP.tok)return}
+  opCoach.say(`As ${side(m.color)} jogam <b>${m.san}</b>. ${cm[i]?esc(cm[i]):''}`,'n','',false,cm[i]?esc(cm[i]):false);await sleep(cm[i]?Math.min(2600,900+cm[i].length*18):300);if(S.set.voice&&cm[i])await Promise.race([voiceDone(),sleep(15000)]);await sleep(250);if(tk!==OP.tok)return}
  OP.busy=false;if(OP.idx>=OP.line.length)return opDone();
  const nm=lineMove(),i=OP.idx;OP.tries=0;
- if(OP.mode==='learn'){bOp.arrows=[[nm.from,nm.to,'#7cb342']];bOp.marks={[nm.from]:'hint'};bOp.render();opCoach.say(`Sua vez: jogue <b>${nm.san}</b>. Siga a seta. ${cm[i]?esc(cm[i]):'É o lance natural da linha.'}`,'h','info')}
- else{bOp.arrows=[];bOp.marks={};bOp.render();opCoach.say(`Sua vez. Qual é o próximo lance da linha?`,'t')}}
+ if(OP.mode==='learn'){bOp.arrows=[[nm.from,nm.to,'#7cb342']];bOp.marks={[nm.from]:'hint'};bOp.render();opCoach.say(`Sua vez: jogue <b>${nm.san}</b>. Siga a seta. ${cm[i]?esc(cm[i]):'É o lance natural da linha.'}`,'h','info',false,cm[i]?esc(cm[i]):false)}
+ else{bOp.arrows=[];bOp.marks={};bOp.render();opCoach.say(`Sua vez. Qual é o próximo lance da linha?`,'t','',false,false)}}
 function opHelp(){if(OP.busy||OP.idx>=OP.line.length)return;const nm=lineMove();OP.err++;bOp.arrows=[[nm.from,nm.to,'#7cb342']];bOp.marks={[nm.from]:'hint'};bOp.render();snd('pop');opCoach.say(`Jogue <b>${nm.san}</b>. ${esc(OP.o.L[OP.li].c[OP.idx]||'')}`,'n','info')}
 function opMove(f,t,p){const c=new Chess(OP.c.fen());const m=c.move({from:f,to:t,promotion:p});if(!m)return bOp.render();
  if(m.san===OP.line[OP.idx]){OP.c.move(m.san);OP.idx++;sndMove(m,OP.c);bOp.arrows=[];bOp.marks={};bOp.badge={sq:t,c:'best'};bOp.set(OP.c.fen(),[f,t]);opMoves();setTimeout(()=>snd('correct'),90);
-  opCoach.say(rnd(['Isso mesmo!','Perfeito!','Muito bem!','Exato!'])+(OP.mode==='drill'&&OP.o.L[OP.li].c[OP.idx-1]?' '+esc(OP.o.L[OP.li].c[OP.idx-1]):''),'h','good');const tk=OP.tok;setTimeout(()=>opNextStep(tk),700)}
+  OP.wrongAt=-1;opCoach.say(rnd(['Isso mesmo!','Perfeito!','Muito bem!','Exato!'])+(OP.mode==='drill'&&OP.o.L[OP.li].c[OP.idx-1]?' '+esc(OP.o.L[OP.li].c[OP.idx-1]):''),'h','good',false,OP.mode==='drill'&&OP.o.L[OP.li].c[OP.idx-1]?esc(OP.o.L[OP.li].c[OP.idx-1]):false);const tk=OP.tok;setTimeout(async()=>{if(S.set.voice&&OP.mode==='drill')await Promise.race([voiceDone(),sleep(12000)]);opNextStep(tk)},700)}
  else{OP.err++;OP.tries++;snd('wrong');bOp.flash();bOp.render();const nm=lineMove();
-  if(OP.mode==='learn'||OP.tries>=2){bOp.arrows=[[nm.from,nm.to,'#7cb342']];bOp.marks={[nm.from]:'hint'};bOp.render();opCoach.say(`Quase! <b>${m.san}</b> não é o lance desta linha. Jogue <b>${nm.san}</b>: ${esc(OP.o.L[OP.li].c[OP.idx]||'é o lance da teoria.')}`,'s','bad')}
-  else opCoach.say(`<b>${m.san}</b>? Não é esse. Tente mais uma vez!`,'s','bad')}}
+  if(OP.mode==='learn'||OP.tries>=2){bOp.arrows=[[nm.from,nm.to,'#7cb342']];bOp.marks={[nm.from]:'hint'};bOp.render();const first=OP.wrongAt!==OP.idx;OP.wrongAt=OP.idx;opCoach.say(`Quase! <b>${m.san}</b> não é o lance desta linha. Jogue <b>${nm.san}</b>: ${esc(OP.o.L[OP.li].c[OP.idx]||'é o lance da teoria.')}`,'s','bad',false,first?`Jogue <b>${nm.san}</b>.`:false)}
+  else opCoach.say(`<b>${m.san}</b>? Não é esse. Tente mais uma vez!`,'s','bad',false,false)}}
 function opDone(){const mine=Math.ceil(OP.line.length/2),sc=Math.max(0,Math.round(100*(mine-OP.err)/mine)),k=OP.o.id+':'+OP.li,first=!S.op[k];const val=OP.mode==='drill'?sc:Math.min(60,sc);S.op[k]=Math.max(S.op[k]||0,val);if(first)S.opn++;act();save();$('#opMast').style.width=S.op[k]+'%';$('#opMastN').textContent=S.op[k]+'%';
  snd(OP.err?'correct':'win');if(!OP.err)confetti(110);prog('op');gainXP(first?20:8,'Aula de abertura');checkAch();
  opCoach.say(`<b>Linha completa!</b> ${OP.err?`Você teve ${OP.err} erro${OP.err>1?'s':''}.`:'Sem nenhum erro!'} ${OP.mode==='learn'?'Agora treine de memória para chegar a 100% de domínio.':`Domínio: <b>${S.op[k]}%</b>.`} Quer testar a posição jogando contra mim?`,'h','good');
@@ -1863,7 +1865,7 @@ function lrDests(sq){if(LR.c){try{return LR.c.moves({square:sq,verbose:true}).ma
 function lrMove(f,t,p){const L=LESSONS[LR.i];
  if(LR.c){const m=LR.c.move({from:f,to:t,promotion:p});if(!m)return bLearn.render();sndMove(m,LR.c);bLearn.set(LR.c.fen(),[f,t]);
   const ok=L.goal==='mate'?LR.c.in_checkmate():/[kq]/.test(m.flags);
-  if(ok)return lrDone();LR.can=false;learnCoach.say(L.goal==='mate'?'Esse lance não dá mate. Procure um lance em que o rei preto não tenha saída.':'Ainda não é o roque. Mova o rei duas casas na direção da torre.','s','bad');snd('wrong');
+  if(ok)return lrDone();LR.can=false;{const fst=LR.wr!==LR.i;LR.wr=LR.i;learnCoach.say(L.goal==='mate'?'Esse lance não dá mate. Procure um lance em que o rei preto não tenha saída.':'Ainda não é o roque. Mova o rei duas casas na direção da torre.','s','bad',false,fst?undefined:false)}snd('wrong');
   setTimeout(()=>{LR.c=new Chess(L.fen);bLearn.set(L.fen,null);LR.can=true},1100);return}
  const cap=LR.P[t]&&LR.P[t][0]==='b';LR.P[t]=LR.P[f];delete LR.P[f];
  const hit=LR.stars.indexOf(t);if(hit>=0)LR.stars.splice(hit,1);lrDraw(true,[f,t]);snd(cap?'capture':'move');
@@ -1996,15 +1998,15 @@ function aiToggle(){let x=$('#aiBox');if(x){x.remove();return}snd('click');x=doc
     const msgs=[{role:'user',content:sys+'\n\nPergunta: '+AIH[0].content},...AIH.slice(1)];const r=await AIS(msgs.slice(-12),{cache:false,modelTier:'quick',onText:u=>{m.textContent=u.text}});m.textContent=r.text;AIH.push({role:'assistant',content:r.text});return}catch(err){if(err&&err.code==='not_granted')AIS=null}}
   const qn=AIN(q);const f=AIFAQ.find(([re])=>re.test(qn));const t=f?f[1]():rnd(['Aqui eu só falo de xadrez e do BrutalChess. Pergunte sobre aberturas, táticas, regras, finais ou como melhorar.','Esse assunto não é comigo. Bora falar de xadrez?']);m.textContent=t;AIH.push({role:'assistant',content:t})}}
 setTimeout(aiInit,1200);
-window.vHarvest=()=>{const T=[],add=x=>T.push(String(x)),side=s=>s==='w'?'brancas':'pretas';
+window.vHarvest=()=>{const T=[],P=[],side=s=>s==='w'?'brancas':'pretas';let add=x=>T.push(String(x));
  TSTEPS.forEach(st=>{if(typeof st.t==='function'){const k=S.sugBot;LVL.forEach(l=>{S.sugBot=l[4];add(st.t())});S.sugBot=k}else add(st.t)});
  PRAISE.forEach(p=>add(`<b>${p}</b> Vamos para a próxima etapa.`));['Gostou? Pode testar outros à vontade. Quando decidir, toque em <b>Confirmar escolha</b>.','Ficou estiloso.','Boa escolha.','Essa tem aura.','Bem-vindo de volta.','Bom te ver.','Pronto para treinar?'].forEach(add);TIPS.forEach(t=>add('<b>Dica do dia:</b> '+t));
- LESSONS.forEach((L,i)=>{add(L.t);if(LESSONS[i+1])add(`<b>Lição concluída.</b> Próxima: ${LESSONS[i+1].n}.`)});
+ add=x=>P.push(String(x));LESSONS.forEach((L,i)=>{add(L.t);if(LESSONS[i+1])add(`<b>Lição concluída.</b> Próxima: ${LESSONS[i+1].n}.`)});
  ['<b>Você concluiu o básico!</b> Agora já dá para jogar uma partida de verdade. Comece com um bot iniciante.','Esse lance não dá mate. Procure um lance em que o rei preto não tenha saída.','Ainda não é o roque. Mova o rei duas casas na direção da torre.','Isso.','Muito bem.','Boa.'].forEach(add);for(let n=1;n<=12;n++)add(`Faltam ${n}.`);
  OPENINGS.forEach(o=>o.L.forEach(L=>{add(`Vamos aprender a <b>${esc(o.n)}</b> (${esc(L.n)}). ${esc(o.d)} Você joga com as <b>${side(o.s)}</b>: eu mostro o lance e explico a ideia, você move a peça.`);add(`Agora de memória! Jogue a <b>${esc(L.n)}</b> com as <b>${side(o.s)}</b>. Se errar duas vezes, eu mostro o caminho.`);
   const c=new Chess();L.m.split(' ').forEach((sn,i)=>{const m=c.move(sn);if(!m)return;const cm=L.c[i];add(`As ${side(m.color)} jogam <b>${m.san}</b>. ${cm?esc(cm):''}`);add(`Sua vez: jogue <b>${m.san}</b>. Siga a seta. ${cm?esc(cm):'É o lance natural da linha.'}`);add('é o lance da teoria.')})}));
  ['Isso mesmo!','Perfeito!','Muito bem!','Exato!','Sua vez. Qual é o próximo lance da linha?','Linha completa!','Sem nenhum erro!','Agora treine de memória para chegar a 100% de domínio.','Quer testar a posição jogando contra mim?','Tente mais uma vez!','Quase!'].forEach(add);for(let n=1;n<=8;n++)add(`Você teve ${n} erro${n>1?'s':''}.`);
- const out=new Set();T.forEach(h=>vSents(h).forEach(x=>out.add(x)));return [...out].map(x=>[vkey(x),x])};
+ const out=new Map();T.forEach(h=>vSents(h).forEach(x=>out.set('f'+vkey(x),['f',x])));P.forEach(h=>vSents(h).forEach(x=>out.set('p'+vkey(x),['p',x])));return [...out].map(([k,[w,x]])=>[k,x,w])};
 
 
 
