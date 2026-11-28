@@ -686,8 +686,8 @@ html::-webkit-scrollbar-thumb:hover{background:#343d4e}
 @media (min-width:1025px) and (max-height:780px){.rail .ngrp{display:none}.rail .brand{padding-bottom:12px}.rail .brand .logo{width:40px;height:40px}}
 @media (min-width:1025px) and (max-height:820px){.rail .ngrp{padding:10px 14px 4px}.rail .nav{padding:7px 14px}.rail .brand{padding-bottom:16px}}
 #tut .tmini{width:min(300px,68vw);aspect-ratio:1;margin:4px auto 0}.tminidone{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.tminidone span{display:inline-flex;align-items:center;gap:4px;background:#1d3a24;color:#9be39b;font-weight:800;font-size:13px;padding:6px 10px;border-radius:999px}.tminidone svg{width:14px;height:14px}
-.captured{display:flex;align-items:center;gap:6px;height:20px;flex-wrap:nowrap;overflow:hidden}
-.capg{display:inline-flex;align-items:center}.capg i{width:18px!important;height:18px!important;margin-right:0!important}.capg b{font-size:11px;font-weight:800;color:var(--mut);margin-left:1px}
+.captured{display:flex;align-items:center;gap:5px;height:24px;margin-top:3px;flex-wrap:nowrap;overflow:hidden}
+.capg{display:inline-flex;align-items:center;gap:2px;background:#ffffff0f;border:1px solid #ffffff12;border-radius:999px;padding:1px 7px 1px 4px;height:22px}.capg i{width:18px!important;height:18px!important;margin-right:0!important;filter:drop-shadow(0 0 1px #fffc) drop-shadow(0 0 2px #fff6)}.capg b{font:800 11.5px/1 var(--wm);color:#e8ecf2}
 .capadv{font-size:12px;font-weight:800;color:var(--g);background:#7cb34222;padding:1px 6px;border-radius:999px;margin-left:4px}
 @media (max-width:700px){body[data-view=jogar] #aiBtn,body[data-view=puzzles] #aiBtn,body[data-view=damas] #aiBtn,body[data-view=minigames] #aiBtn{display:none!important}
  #liveRow{flex-wrap:nowrap;gap:6px}#liveRow .btn{font-size:0;padding:11px 0;flex:1;justify-content:center;gap:0}#liveRow .btn svg{width:20px;height:20px;margin:0}#liveRow .plstars{flex:none;margin:0 2px}#liveRow #pResign{flex:1;margin-left:0!important}
@@ -1046,7 +1046,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='79';
+const AVER='80';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};

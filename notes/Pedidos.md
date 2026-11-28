@@ -62,5 +62,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Casas vermelhas presas no tabuleiro → **feito**: marcas da peça cravada agora são removidas individualmente
 - Celular: capturadas feias, botões quebrando, chat cobrindo Desistir → **feito**: capturadas agrupadas com contador, botões só com ícone, chat escondido em partidas no celular
 - Saudação imprevisível → **feito**: recarregou <30 min = mesma fala sem som; voltou >3h = saudação com som; entre isso = fala nova sem som
+- Peças capturadas pretas sumindo no fundo escuro, números sem destaque → **feito**: chips com contorno claro e números em destaque
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
