@@ -16,7 +16,9 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Damas: variantes (Brasileira, Internacional 10×10, Americana, Russa) → **feito**
 - Damas: aulas (6 lições interativas) → **feito**
 - Captura obrigatória 'bugada' → era a lei da maioria; agora explica na hora → **feito**
-- Xadrez: modo personalizar (montar posição, escolher peças de cada lado e bot, iniciar dali) → pendente
+- Xadrez: modo personalizar (montar posição, escolher peças de cada lado e bot, iniciar dali) → **feito** (botão 'Personalizar posição' em Jogar; `edOpen()`)
+- Damas: rating próprio (Elo, começa 800) e XP proporcional à força do bot (bot fraco dá pouco XP) → **feito** (`S.dmr`)
+- Damas: tela de fim (Revanche, Rever lances, Escolher bot) → **feito** (`dmPop`)
 - Minigame de plataforma (pular de fase em fase, peças como inimigos, dificuldade crescente); corrigir tiro (peças sobrepostas) → pendente
 - Tabuleiro da tela inicial mais realista/estúdio (relevo, destaque) → pendente
 - Brilhantes descontados ao reanalisar / contas de outros → **feito**: reanálise nunca desconta; só soma se for o mesmo lado; reparo único do total
