@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(2500);const r=await p.evaluate(()=>window.vHarvest());require('fs').writeFileSync('vlines.json',JSON.stringify(r));console.log(r.length);console.log(r.slice(0,5),r.slice(200,206));await b.close()})();

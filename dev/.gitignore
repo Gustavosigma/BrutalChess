@@ -1,0 +1,7 @@
+node_modules/
+models/
+vcache/
+*.wav
+por/
+emo/
+emo2/

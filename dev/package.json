@@ -1,0 +1,1 @@
+{"name":"brutalchess-dev","private":true,"dependencies":{"lucide-static":"^0.468.0","@dicebear/core":"^9.2.2","@dicebear/collection":"^9.2.2","playwright":"*"}}
