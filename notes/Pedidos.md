@@ -63,5 +63,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Celular: capturadas feias, botões quebrando, chat cobrindo Desistir → **feito**: capturadas agrupadas com contador, botões só com ícone, chat escondido em partidas no celular
 - Saudação imprevisível → **feito**: recarregou <30 min = mesma fala sem som; voltou >3h = saudação com som; entre isso = fala nova sem som
 - Peças capturadas pretas sumindo no fundo escuro, números sem destaque → **feito**: chips com contorno claro e números em destaque
+- Tutorial iniciante mais completo → **feito**: 10 aulas (casas/coordenadas, peão, torre, bispo, cavalo, dama, rei, captura, mate, roque) com exemplo animado, casa-alvo destacada, tabuleiro grande, botões 'Já sei, próxima' e 'Pular aulas de peças'
+- Fotos de perfil animadas no seletor → **feito** (respiração + pulinho ao escolher)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
