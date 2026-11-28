@@ -43,5 +43,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Som de digitação incômodo → **feito**: seno suave, mais baixo, 1 a cada 3 letras
 - Assistir: bandeiras viravam texto 'UA' no Windows → imagem (flagcdn); avatar sem foto = círculo com iniciais e anel dourado p/ titulados; narrador no topo e comentando periodicamente; fala envelhece e some após alguns lances; mate some quando deixa de existir; zera ao trocar de partida → **feito**
 - Contas já analisadas: mostrar brilhantes no chip + botão Reanalisar (só partidas novas, rápido; `xRe`, `XS.quick`) também no cartão e no perfil → **feito**
+- Borda feia no avatar do perfil → **feito** (imagem com zoom 1.14 e fundo escuro)
+- Níveis desbalanceados (nível 11 em 1 dia) → **feito**: `need(L)=150·(L−1)^2.2+50·(L−1)`; 23 níveis; Mestre a partir do 14, Grande Mestre 18, Lenda 23. 5206 XP = nível 5
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)

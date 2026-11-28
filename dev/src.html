@@ -649,6 +649,7 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
 @keyframes avbreath{0%,100%{transform:scale(1.1) translateY(0)}50%{transform:scale(1.12) translateY(-1.5%)}}
 @keyframes avbreath2{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(1.015)}}
 @media (prefers-reduced-motion:reduce){.bcard .bimg img,.botstage .ava,.player .ava,.dmimg img{animation:none}}
+*:has(>img.myavimg){background:#0b0e13!important;box-shadow:none!important;overflow:hidden}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:380;width:100%;height:100%}
 .bar{display:none}
 .foot-note{color:var(--dim);font-size:12px;margin-top:28px}
@@ -964,7 +965,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='64';
+const AVER='65';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1127,9 +1128,9 @@ function Coach(el,id='coach',name='Professor Bento',talk=false){el.innerHTML=`${
   setWho(id2,n2){img.dataset.av=id2;img.classList.toggle('fen',id2==='pipo');img.src=id2==='pipo'?(MASCOT.full||MASCOT.n):avSrc(id2,'n');last='';setMood(img,'n');el.querySelector('.who').textContent=n2},el}}
 
 /* ---------- XP, missions, achievements ---------- */
-const need=L=>40*(L-1)*(L-1)+60*(L-1);
+const need=L=>Math.round(150*Math.pow(L-1,2.2)+50*(L-1));
 const lvlOf=xp=>{let L=1;while(xp>=need(L+1))L++;return L};
-const TITLES=['Iniciante','Iniciante','Aprendiz','Aprendiz','Competidor','Competidor','Estrategista','Estrategista','Tático','Expert','Mestre','Mestre','Grande Mestre','Lenda'];
+const TITLES=['Iniciante','Iniciante','Aprendiz','Aprendiz','Competidor','Competidor','Estrategista','Estrategista','Tático','Tático','Expert','Expert','Expert','Mestre','Mestre','Mestre','Mestre','Grande Mestre','Grande Mestre','Grande Mestre','Grande Mestre','Grande Mestre','Lenda'];
 const titleOf=L=>TITLES[Math.min(TITLES.length-1,L-1)];
 let XPP=0,XPW='',XPT=null;
 function gainXP(n,why=''){if(n<=0)return;const L0=lvlOf(S.xp);S.xp+=n;save();hdr();XPP+=n;XPW=XPW||why;clearTimeout(XPT);XPT=setTimeout(()=>{toast(`+${XPP} XP`,XPW,'xp');XPP=0;XPW=''},450);
@@ -1270,7 +1271,7 @@ $('#rail').innerHTML=`<div class="brand">${LOGO}<span class="wm"><b>Brutal</b><i
 $('#mtop').innerHTML=`<div class="brand">${LOGO}<span class="wm"><b>Brutal</b><i>Chess</i></span></div><span style="flex:1"></span><span class="chip" style="color:var(--gold)">${icon('flame','width:16px;height:16px')}<span id="mStk">0</span></span><a class="chip" href="#perfil" id="mLvl">Nv 1</a><button class="iconbtn" data-amb aria-label="Música ambiente">${icon('music')}</button><button class="iconbtn" data-settings aria-label="Personalizar">${icon('palette')}</button>`;
 const BARK=['inicio','jogar','puzzles','analise','torneios'];$('#bar').innerHTML=NAV.filter(n=>BARK.includes(n[0])).map(([k,n,i,c])=>`<a class="nav" href="#${k}" data-v="${k}"><span class="ni" style="color:${c}">${icon(i)}</span><span class="nl">${n}</span><span class="ns">${n}</span></a>`).join('')+`<button class="nav" id="moreBtn" style="border:0;background:none"><span class="ni">${icon('list-checks')}</span><span class="ns">Mais</span></button>`;
 $('#moreBtn').onclick=()=>{snd('click');const M=modal(`<h2 style="justify-content:center">Mais</h2><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${NAV.filter(n=>!BARK.includes(n[0])).map(([k,n,i,c])=>`<a class="li" href="#${k}" data-close style="justify-content:flex-start;gap:10px"><span class="ni" style="color:${c};width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--s3)">${icon(i)}</span><b>${n}</b></a>`).join('')}<button class="li" data-close data-settings style="justify-content:flex-start;gap:10px"><span style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--s3)">${icon('palette')}</span><b>Personalizar</b></button><button class="li" data-close data-tour style="justify-content:flex-start;gap:10px"><span style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--s3)">${icon('circle-help')}</span><b>Tutorial</b></button></div>`)};
-const myAvHtml=()=>S.avatar?`<img src="${avSrc(S.avatar,'n')}" data-av="${S.avatar}" data-m="n" alt="" style="width:100%;height:100%;border-radius:inherit;display:block;object-fit:cover">`:`<span style="display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;background:linear-gradient(135deg,#2a3346,#11141a);color:#e8edf3;font:800 15px/1 var(--wm)">${esc((S.name[0]||'V').toUpperCase())}</span>`;
+const myAvHtml=()=>S.avatar?`<img src="${avSrc(S.avatar,'n')}" data-av="${S.avatar}" data-m="n" alt="" class="myavimg" style="width:100%;height:100%;border-radius:inherit;display:block;object-fit:cover;transform:scale(1.14)">`:`<span style="display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;background:linear-gradient(135deg,#2a3346,#11141a);color:#e8edf3;font:800 15px/1 var(--wm)">${esc((S.name[0]||'V').toUpperCase())}</span>`;
 function hdr(){const L=lvlOf(S.xp),a=need(L),b=need(L+1),pct=Math.round((S.xp-a)/(b-a)*100);
  $('#rName').textContent=S.name;$('#rAv').innerHTML=myAvHtml();$('#rAv').style.padding='0';$('#rAv').style.overflow='hidden';$('#rLvl').textContent=`Nível ${L} · ${titleOf(L)}`;$('#rXp').textContent=`${S.xp-a}/${b-a}`;$('#rBar').style.width=pct+'%';
  $('#mLvl').textContent=`Nv ${L}`;$('#mStk').textContent=streak();$('#stkN').textContent=streak();
