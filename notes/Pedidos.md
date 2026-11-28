@@ -45,5 +45,8 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Contas já analisadas: mostrar brilhantes no chip + botão Reanalisar (só partidas novas, rápido; `xRe`, `XS.quick`) também no cartão e no perfil → **feito**
 - Borda feia no avatar do perfil → **feito** (imagem com zoom 1.14 e fundo escuro)
 - Níveis desbalanceados (nível 11 em 1 dia) → **feito**: `need(L)=150·(L−1)^2.2+50·(L−1)`; 23 níveis; Mestre a partir do 14, Grande Mestre 18, Lenda 23. 5206 XP = nível 5
+- Lobo mudo e sem expressões nas partidas lendárias → **feito**: expressões por tipo de lance (`MOOD`), digitação durante reprodução automática, passo 3,4 s
+- Xadrez de Tiro: personagem segue o mouse sem segurar → **feito**
+- Mais modos engraçados → **feito**: Rei Fujão (`fleeGo`), Brilhante ou Capivarada? (`capbrGo`). Pendente: plataforma estilo 'pular fases' com peças
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
