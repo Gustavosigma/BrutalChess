@@ -27,6 +27,27 @@ const P=[
 ['sofia','mediumBangs3','c93305','ffdbb4',null,null,'e78276','e99b9b',['contempt','cheeky','concerned','driven']],
 ['hugo','short5','2c1b18','ae5d29','glasses2','moustache7','2c1b18','d2b06d',['contempt','smile','concerned','solemn']],
 ['coach','grayShort','e8e1e1','edb98a','glasses','full','8fa7df','a9c3e8',['calm','smileBig','concerned','explaining']],
+['l_napoleao','short3','2c1b18','ffdbb4',null,null,'2c1b18','8fa7df',['contempt','smile','concerned','driven']],
+['l_einstein','grayMedium','e8e1e1','ffdbb4',null,'moustache4','8fa7df','a7b9e8',['explaining','smileLOL','awe','eyesClosed']],
+['l_tesla','short4','2c1b18','edb98a',null,'moustache1','2c1b18','7fb3d5',['serious','smile','concerned','suspicious']],
+['l_davinci','long','e8e1e1','edb98a',null,'full4','e78276','d8a37a',['calm','smile','concerned','explaining']],
+['l_beethoven','medium2','724133','ffdbb4',null,null,'2c1b18','b9a1e6',['serious','smileBig','veryAngry','solemn']],
+['l_sherlock','short2','4a312c','ffdbb4','glasses5',null,'9ddadb','8fb5a8',['suspicious','cheeky','concerned','explaining']],
+['l_musashi','bun','2c1b18','edb98a',null,'goatee2','e78276','c96b6b',['driven','smile','angryWithFang','serious']],
+['l_dumont','short1','2c1b18','edb98a',null,'moustache3','fdea6b','e6cf8a',['calm','smileBig','concerned','explaining']],
+['l_vlad','long','2c1b18','ffdbb4',null,'moustache6','e78276','8a3b4a',['contempt','angryWithFang','concerned','suspicious']],
+['l_suntzu','bun2','2c1b18','edb98a',null,'goatee2','ffcf77','d2b06d',['solemn','smile','concerned','eyesClosed']],
+['l_morphy','short3','4a312c','ffdbb4',null,'moustache2','8fa7df','93b7e0',['calm','smileBig','concerned','suspicious']],
+['l_capa','pomp','2c1b18','d08b5b',null,null,'2c1b18','7da3c9',['cheeky','smile','concerned','serious']],
+['l_alekhine','shaved1','d6b370','ffdbb4','glasses5',null,'2c1b18','9ab0c8',['driven','smile','rage','suspicious']],
+['l_viking','flatTopLong','d6b370','ffdbb4',null,'full3','8fa7df','6f93c8',['cheeky','smileBig','concerned','calm']],
+['l_don','grayShort','e8e1e1','d08b5b',null,'moustache5','2c1b18','6b5a4a',['contempt','smile','veryAngry','solemn']],
+['l_prof','short2','2c1b18','ffdbb4','glasses2','full2','e78276','b85b5b',['calm','smileBig','concerned','explaining']],
+['l_ki','mohawk','f59797','ffdbb4',null,null,'ffcf77','f0a55c',['driven','smileLOL','angryWithFang','hectic']],
+['l_shinobi','bangs2','2c1b18','edb98a',null,null,'2c1b18','5f6d8a',['serious','cheeky','concernedFear','suspicious']],
+['l_sigma','pomp','2c1b18','edb98a','sunglasses2','full2','2c1b18','3d4f66',['contempt','cheeky','serious','solemn']],
+['l_npc','noHair1','2c1b18','edb98a',null,null,'9ddadb','8a949e',['blank','blank','blank','blank']],
+['l_farmer','twists','2c1b18','694d3d','sunglasses',null,'78e185','5f9e7a',['cheeky','smileLOL','contempt','driven']],
 // irados (profile)
 ['u_shades','short1','2c1b18','edb98a','sunglasses','goatee1','2c1b18','f0b25c',['cheeky','smileBig','contempt','suspicious']],
 ['u_mohawk','mohawk2','c93305','ffdbb4','sunglasses2',null,'e78276','e98d6c',['driven','smileLOL','rage','contempt']],
@@ -46,8 +67,8 @@ for(const [id,head,hc,skin,acc,fh,cc,bg,faces] of P){out[id]={};K.forEach((k,i)=
 for(const [id,seed,bg,bc] of [['r2','R2-Xeque','c4b5fd','1e88e5'],['turbo','TurboFish-9','fca5a5','546e7a'],['skynet','Neuron-X','93c5fd','26a69a'],['glitch','Glitch','f9a8d4','8e24aa']]){out[id]={};for(const k of K){const o={seed,backgroundColor:[mix(bg,.45),mix(bg,.82)],backgroundType:['gradientLinear'],backgroundRotation:[150],baseColor:[bc],mouth:[k==='s'?'grill03':k==='h'?'smile01':'bite']};out[id][k]='data:image/svg+xml;utf8,'+encodeURIComponent(createAvatar(c.bottts,o).toString())}}
 // portraits (legends + aura statues) and memes (emoji)
 const b64=f=>'data:image/'+(f.endsWith('.png')?'png':'webp')+';base64,'+fs.readFileSync(f).toString('base64');
-if(fs.existsSync(SP+'/por'))for(const f of fs.readdirSync(SP+'/por').filter(f=>f.endsWith('.webp'))){const id='p_'+f.slice(0,-5);const u=b64(SP+'/por/'+f);out[id]={n:u}}
+
 if(fs.existsSync(SP+'/emo2'))for(const f of fs.readdirSync(SP+'/emo2').filter(f=>f.endsWith('.webp'))){const id='e_'+f.slice(0,-5);const u=b64(SP+'/emo2/'+f);out[id]={n:u}}
 fs.writeFileSync(OUTF,JSON.stringify(out));
-let html='<body style="margin:0;background:#1d1a17;display:flex;flex-wrap:wrap;gap:6px;padding:6px">';for(const id in out)for(const k of (out[id].h?['n','h','s']:['n']))html+=`<img src="${out[id][k]}" width=96 style="border-radius:16px" title="${id}">`;
+let html='<body style="margin:0;background:#1d1a17;display:flex;flex-wrap:wrap;gap:6px;padding:6px">';for(const id in out)for(const k of (out[id].h?['n','h','s']:['n']))html+=`<img src="${out[id][k]}" width=96 style="border-radius:16px" title="${id}">`;fs.writeFileSync(SP+'/avprev2.html',html);
 console.log(Object.keys(out).length,'avatars',fs.statSync(OUTF).size);
