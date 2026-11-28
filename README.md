@@ -4,4 +4,4 @@ Site de treino de xadrez: bots com personagens, 60 mil puzzles, análise de part
 
 Site estático: abra `index.html` por um servidor (GitHub Pages, Netlify, `python3 -m http.server`).
 
-Créditos: Stockfish (GPL), puzzles do Lichess (CC0), peças e sons da coleção do Lichess (GPL/AGPL/CC BY-NC-SA), personagens Avataaars/Bottts via DiceBear, ícones Lucide.
+Créditos: Stockfish (GPL), puzzles do Lichess (CC0), peças e sons da coleção do Lichess (GPL/AGPL/CC BY-NC-SA), personagens Avataaars/Bottts via DiceBear, ícones Lucide. Músicas: Kevin MacLeod (incompetech.com), CC BY 4.0.
