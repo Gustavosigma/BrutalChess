@@ -65,5 +65,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Peças capturadas pretas sumindo no fundo escuro, números sem destaque → **feito**: chips com contorno claro e números em destaque
 - Tutorial iniciante mais completo → **feito**: 10 aulas (casas/coordenadas, peão, torre, bispo, cavalo, dama, rei, captura, mate, roque) com exemplo animado, casa-alvo destacada, tabuleiro grande, botões 'Já sei, próxima' e 'Pular aulas de peças'
 - Fotos de perfil animadas no seletor → **feito** (respiração + pulinho ao escolher)
+- Análise pós-partida lenta → **feito**: até 4 motores em paralelo, limite de tempo por posição (celular 0,65 s, PC 1,1 s; Máxima sem limite) junto com a profundidade, Hash 24 MB no celular; 40 lances ≈ 16 s
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
