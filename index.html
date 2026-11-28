@@ -726,7 +726,7 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
        <label class="f" style="margin-top:0">Máximo de partidas</label>
        <div class="seg" id="xN"><button data-n="100">100</button><button data-n="500">500</button><button data-n="1500">1500</button><button class="on" data-n="99999">Sem limite</button></div>
        <label class="f" style="margin-top:0">Precisão da análise</label>
-       <div class="seg" id="xDepth"><button data-d="7">Rápida</button><button class="on" data-d="9">Normal</button><button data-d="12">Profunda</button></div>
+       <div class="seg" id="xDepth"><button data-d="9">Rápida</button><button data-d="12">Normal</button><button class="on" data-d="15">Profunda</button><button data-d="18">Máxima</button></div>
        <button class="btn pri wide lg" id="xAuto"><svg class="i" data-i="zap"></svg>Analisar conta</button>
        <div id="xMsg" class="small" style="margin-top:10px"></div>
       </div>
@@ -746,7 +746,7 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
       <label class="f">Você jogou de</label>
       <div class="seg" id="youTabs"><button class="on" data-c="w">Brancas</button><button data-c="b">Pretas</button><button data-c="n">Só assistir</button></div>
       <label class="f" style="margin-top:0">Profundidade</label>
-      <div class="seg" id="depthTabs"><button data-d="11">Rápida</button><button class="on" data-d="14">Normal</button><button data-d="17">Profunda</button></div>
+      <div class="seg" id="depthTabs"><button data-d="12">Rápida</button><button data-d="16">Normal</button><button class="on" data-d="20">Profunda</button><button data-d="24">Máxima</button></div>
       <button class="btn pri lg wide" id="anGo"><svg class="i" data-i="search"></svg>Analisar</button><button class="btn ghost wide" id="anMulti" style="margin-top:8px" hidden><svg class="i" data-i="scan-search"></svg>Fazer Raio-X destas partidas</button><p class="small" id="anErr" style="color:var(--red);margin:8px 0 0"></p>
      </div>
      <div class="card">
@@ -957,7 +957,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='50';
+const AVER='51';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1226,7 +1226,7 @@ function bootWorker(kind,ms){return new Promise(res=>{let w;try{w=makers[kind]()
  w.onmessage=e=>{if(!ok&&String(e.data).startsWith('uciok')){ok=true;clearTimeout(to);res(w)}};w.onerror=ev=>{if(ev&&ev.preventDefault)ev.preventDefault();if(!ok){clearTimeout(to);try{w.terminate()}catch(e){}res(null)}};w.postMessage('uci')})}
 async function newWorker(){if(ENG_KIND)return bootWorker(ENG_KIND,30000);const order=typeof WebAssembly==='object'?[['wasm',12000],['asm',30000],['cdn',30000]]:[['asm',30000],['cdn',30000]];for(const[k,ms]of order){const w=await bootWorker(k,ms);if(w){ENG_KIND=k;return w}}return null}
 function Engine(){const E={w:null,st:'off',q:[],cur:null,ready:null};
- E.start=()=>{if(E.ready)return E.ready;E.ready=newWorker().then(w=>{if(!w){E.st='dead';return false}E.w=w;w.onmessage=ev=>E.line(String(ev.data));E.send('setoption name Hash value 16');E.st='on';E.pump();return true});return E.ready};
+ E.start=()=>{if(E.ready)return E.ready;E.ready=newWorker().then(w=>{if(!w){E.st='dead';return false}E.w=w;w.onmessage=ev=>E.line(String(ev.data));E.send('setoption name Hash value 64');E.st='on';E.pump();return true});return E.ready};
  E.send=s=>E.w.postMessage(s);E.search=(fen,o={})=>new Promise(res=>{E.q.push({fen,o,res});E.pump()});
  E.pump=()=>{if(E.cur||!E.q.length||E.st!=='on')return;const j=E.cur=E.q.shift();j.lines=[];const o=j.o;E.send('setoption name Skill Level value '+(o.skill??20));E.send('setoption name MultiPV value '+(o.multipv||1));E.send('position fen '+j.fen);E.send(o.movetime?'go movetime '+o.movetime:'go depth '+(o.depth||12))};
  E.line=l=>{const j=E.cur;if(!j)return;if(l.startsWith('info')&&l.includes(' pv ')){const mp=+((l.match(/ multipv (\d+)/)||[0,1])[1]),sc=l.match(/ score (cp|mate) (-?\d+)/);if(sc&&!l.includes('bound'))j.lines[mp-1]={t:sc[1],v:+sc[2],pv:l.split(' pv ')[1].trim().split(' ')}}
@@ -1234,6 +1234,11 @@ function Engine(){const E={w:null,st:'off',q:[],cur:null,ready:null};
  E.cancel=()=>{const q=E.q;E.q=[];q.forEach(j=>j.res(null))};return E}
 const Eng=Engine();const POOL=[Eng];
 async function pool(n){while(POOL.length<n)POOL.push(Engine());const ok=await Promise.all(POOL.slice(0,n).map(e=>e.start()));return POOL.slice(0,n).filter((e,i)=>ok[i])}
+const CLOUD={off:0,c:{}};
+async function cloudEv(fen,minD){if(!onWeb||CLOUD.off>Date.now())return null;const k=fen.split(' ').slice(0,4).join(' ');if(k in CLOUD.c)return CLOUD.c[k];
+ try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),2500);const r=await fetch('https://lichess.org/api/cloud-eval?multiPv=3&fen='+encodeURIComponent(fen),{signal:ctl.signal});clearTimeout(to);
+  if(r.status===429){CLOUD.off=Date.now()+60000;return null}if(!r.ok)return CLOUD.c[k]=null;const j=await r.json();if(!j.pvs||!j.pvs.length||(j.depth||0)<minD)return CLOUD.c[k]=null;
+  const lines=j.pvs.map(p=>({e:p.mate!=null?{m:p.mate}:{cp:p.cp},pv:String(p.moves||'').split(' ')}));return CLOUD.c[k]={lines,best:lines[0].pv[0],e:lines[0].e,cloud:j.depth}}catch(e){return null}}
 const toW=(l,turn)=>{const s=turn==='w'?1:-1;return l.t==='mate'?{m:s*l.v}:{cp:s*l.v}};
 const wp=e=>e.m!=null?(e.m>0?1:0):1/(1+Math.exp(-0.00368208*e.cp));
 const evTxt=e=>e.m!=null?(e.m>0?'M':'-M')+Math.abs(e.m):Math.abs(e.cp)>=9000?(e.cp>0?'1-0':'0-1'):((e.cp>0?'+':'')+(e.cp/100).toFixed(1));
@@ -1662,7 +1667,7 @@ function endRush(){const R=PS.rush;if(!R)return;clearInterval(R.t);PS.rush=null;
 VIEWS.puzzles={enter(){pzStats();if(PS.force!=null&&PS.mode!=='rated'){PS.mode='rated';setSeg('#pzModes','m','rated');stopRush();$('#pzTheme').hidden=false}if((!PS.c||PS.force!=null)&&PS.mode!=='rush')pzNext()},leave(){if(PS.rush)endRush()}};
 
 /* ======================= ANALYSIS ======================= */
-const AN={pending:null,you:'w',depth:14,data:null,ply:0,token:0,site:'chesscom',retry:false};
+const AN={pending:null,you:'w',depth:20,data:null,ply:0,token:0,site:'chesscom',retry:false};
 const bAn=mkBoard($('#bAn'),{reactSide:()=>{const D=AN.data,m=D&&D.moves[AN.ply-1];return !D||D.you==='n'||!m||m.color===D.you},can:()=>AN.data&&AN.data.done,onMove:(f,t,p)=>AN.retry?anRetryMove(f,t,p):anVarMove(f,t,p)});
 const anCoach=Coach($('#anCoach'),'pipo','Fenrir');
 const anTab=t=>{$('#anPanes').dataset.t=t;setSeg('#anTabs','t',t);if(t==='exp')expShow()};seg('#anTabs',d=>anTab(d.t));
@@ -1735,7 +1740,7 @@ async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';
  const order=fens.map((_,i)=>i);let doneN=0;const t0=performance.now();
  const one=async E=>{while(order.length){if(tok!==AN.token)return;const i=order.shift();const cc=new Chess(fens[i]);let ev;
    if(cc.in_checkmate())ev={e:{cp:cc.turn()==='w'?-10000:10000},lines:[]};else if(cc.in_stalemate()||cc.insufficient_material()||cc.in_threefold_repetition())ev={e:{cp:0},lines:[]};
-   else{const r=await E.search(fens[i],{depth:AN.depth,multipv:3});if(!r||tok!==AN.token)return;const t=cc.turn();ev={lines:r.lines.map(l=>({e:toW(l,t),pv:l.pv})),best:r.best};ev.e=ev.lines[0]?ev.lines[0].e:{cp:0}}
+   else{const ce=i<40?await cloudEv(fens[i],AN.depth):null;if(tok!==AN.token)return;if(ce)ev=ce;else{const r=await E.search(fens[i],{depth:AN.depth,multipv:3});if(!r||tok!==AN.token)return;const t=cc.turn();ev={lines:r.lines.map(l=>({e:toW(l,t),pv:l.pv})),best:r.best};ev.e=ev.lines[0]?ev.lines[0].e:{cp:0}}}
    AN.data.evs[i]=ev;doneN++;const pct=doneN/fens.length*100;$('#anProgN').textContent=Math.round(pct)+'%';$('#anProgB').style.width=pct+'%';if(i===AN.ply)anShowEval();drawGraph()}};
  await Promise.all(engs.map(one));if(tok!==AN.token)return;
  $('#anProg').hidden=true;classify(AN.data);if(AN.jump){const jk=AN.jump;AN.jump=null;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.xg&&XC[AN.xg]){const X=XC[AN.xg];if(X.cls&&X.cls.length===moves.length)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly)AN.ply=Math.min(goPly,fens.length-1);else anTab('sum');anShow();drawGraph();snd('notify');
@@ -2213,7 +2218,7 @@ $('#pfReset').onclick=()=>{$('#pfConfirm').hidden=false};$('#pfNo').onclick=()=>
 $('#pfYes').onclick=()=>{const set=S.set;S=clone(DEF);S.set=set;save();$('#pfConfirm').hidden=true;VIEWS.perfil.enter();hdr()};
 
 /* ======================= RAIO-X (conta inteira) ======================= */
-const XS={site:'chesscom',n:99999,per:'all',depth:9,tok:0};
+const XS={site:'chesscom',n:99999,per:'all',depth:15,tok:0};
 const XKEY='bc_xcache';let XC={};try{XC=JSON.parse(localStorage.getItem(XKEY)||'{}')}catch(e){XC={}}
 const xcSave=()=>{const ks=Object.keys(XC);if(ks.length>6000){ks.sort((a,b)=>(XC[a].d||'').localeCompare(XC[b].d||''));ks.slice(0,ks.length-6000).forEach(k=>delete XC[k])}const recent=ks.slice().sort((a,b)=>(XC[b].d||'').localeCompare(XC[a].d||''));recent.forEach((k,i)=>{const g=XC[k];if(g&&g.pgn&&i>250&&!(g.cnt&&(g.cnt.brilliant||g.cnt.great)))delete g.pgn});try{localStorage.setItem(XKEY,JSON.stringify(XC))}catch(e){try{for(const k in XC)delete XC[k].pgn;localStorage.setItem(XKEY,JSON.stringify(XC))}catch(_){}}};
 seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m==='prof';if(d.m==='prof'&&S.xray&&!$('#xOut').children.length)renderXray(S.xray);if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xAccs();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
@@ -2269,11 +2274,11 @@ async function runXray(text,u,fromApi){XS.mine=!!($('#xMine')&&$('#xMine').class
  const G=[];
  for(let gi=0;gi<list.length;gi++){if(dead())return;const p=list[gi];const hist=p.c.history({verbose:true});const gid=gidOf(hist,p.H);const you=(p.H.White||'').toLowerCase()===ul?'w':'b';
   let rec=XC[gid];
-  if(!rec){const s=new Chess(p.H.FEN||undefined);const fens=[s.fen()],moves=[];for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}
+  if(!rec||(rec.dp||9)<XS.depth){const s=new Chess(p.H.FEN||undefined);const fens=[s.fen()],moves=[];for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}
    const evs=await evalFens(fens,XS.depth,engs,dead,null);if(dead())return;const D={fens,moves,evs,H:p.H,you,cls:[],acc:{},pgn:p.pgn};classify(D);
    const cnt={},best=[];moves.forEach((m,i)=>{if(m.color!==you)return;cnt[D.cls[i]]=(cnt[D.cls[i]]||0)+1;if(D.cls[i]==='brilliant'||D.cls[i]==='great')best.push([D.cls[i],i+1,m.san])});
    const res=p.H.Result==='1/2-1/2'?'d':p.H.Result==='*'?'?':(p.H.Result==='1-0')===(you==='w')?'w':'l';
-   rec=XC[gid]={gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(p.H),you,res,acc:D.acc[you],cnt,best,lnk:p.H.Link||p.H.Site||'',opp:you==='w'?p.H.Black:p.H.White,op:openName(p.H),elo:+(you==='w'?p.H.WhiteElo:p.H.BlackElo)||null,pgn:p.pgn,tc:p.H.TimeControl||''};if(gi%3===2)xcSave()}
+   rec=XC[gid]={dp:XS.depth,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(p.H),you,res,acc:D.acc[you],cnt,best,lnk:p.H.Link||p.H.Site||'',opp:you==='w'?p.H.Black:p.H.White,op:openName(p.H),elo:+(you==='w'?p.H.WhiteElo:p.H.BlackElo)||null,pgn:p.pgn,tc:p.H.TimeControl||''};if(gi%3===2)xcSave()}
   G.push(rec);xLive(rec,G,list.length);$('#xP').textContent=`${gi+1}/${list.length}`;$('#xBar').style.width=((gi+1)/list.length*100)+'%';xPill(gi+1,list.length);if(gi%6===5)xc.say(`${gi+1} de ${list.length} partidas analisadas…`,'t')}
  xcSave();xPill(0,0);if(curView!=='analise')toast('Raio-X pronto',`${list.length} partidas analisadas`,'ach');
  const cnt=Object.fromEntries(CL.map(k=>[k,0]));G.forEach(g=>{for(const k in g.cnt)cnt[k]+=g.cnt[k]});
