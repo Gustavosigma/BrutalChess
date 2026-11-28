@@ -546,6 +546,10 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
 /* modo análise dentro da partida */
 #plAnBtn.on{background:#2a1712;border-color:#ff5a3a66;color:#ffb39f}
 #bMg.shooting{cursor:crosshair}.shootcv{position:absolute;inset:0;width:100%;height:100%;z-index:50;border-radius:inherit;touch-action:none}.bhole{position:absolute;width:12.5%;height:12.5%;pointer-events:none;z-index:9;background:radial-gradient(circle,#000 0 9%,#3a1a10 10% 16%,transparent 17%),radial-gradient(circle,#ffcf6b88 0,transparent 45%);animation:bhole .6s ease-out forwards}@keyframes bhole{0%{transform:scale(1.4);opacity:1}100%{transform:scale(1);opacity:0}}
+.xnote{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:#16202c;color:#b9c6d6;font-size:13.5px}.xnote svg{width:18px;height:18px;flex:none;color:var(--blue);margin-top:1px}
+.xlivestats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.xlivestats:empty{display:none}.xlivestats div{background:var(--s2);border-radius:10px;padding:10px;text-align:center}.xlivestats b{display:block;font:800 20px/1 var(--wm)}.xlivestats span{font-size:11.5px;color:var(--mut)}
+.xrow{animation:xin .35s var(--ease)}@keyframes xin{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:700px){.xlivestats{grid-template-columns:repeat(2,1fr)}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:380;width:100%;height:100%}
 .bar{display:none}
 .foot-note{color:var(--dim);font-size:12px;margin-top:28px}
@@ -660,7 +664,7 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
        <h2><svg class="i" data-i="scan-search" style="color:#26c2a3"></svg>Raio-X de conta</h2>
        <p class="mut small" style="margin-top:0">Analiso as partidas de uma conta num período inteiro: brilhantes por mês, precisão, aberturas, evolução de rating e cada partida com seus lances especiais. Partidas já analisadas ficam salvas.</p>
        <div class="seg" id="xSite"><button class="on" data-s="chesscom">Chess.com</button><button data-s="lichess">Lichess</button></div>
-       <input type="text" id="xUser" placeholder="nome de usuário" autocomplete="off"><div class="list" style="margin-top:8px"><button class="toggle on" id="xMine"><span>Esta conta é minha <span class="small mut">(soma no meu perfil)</span></span><span class="sw"></span></button></div>
+       <input type="text" id="xUser" placeholder="nome de usuário" autocomplete="off"><div class="list" style="margin-top:8px"><button class="toggle" id="xMine"><span>Esta conta é minha <span class="small mut" id="xMineSub">(precisa verificar)</span></span><span class="sw"></span></button></div>
        <label class="f">Período</label>
        <div class="seg" id="xPer"><button data-p="1m">Este mês</button><button data-p="3m">3 meses</button><button data-p="6m">6 meses</button><button data-p="12m">1 ano</button><button class="on" data-p="all">Tudo</button></div>
        <label class="f" style="margin-top:0">Máximo de partidas</label>
@@ -842,7 +846,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='38';
+const AVER='40';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1529,8 +1533,27 @@ $('#ex1').onclick=()=>{$('#pgnIn').value=EX1;setYou('n')};$('#ex2').onclick=()=>
 $('#pgnFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#pgnIn').value=String(r.result).split(/\n\s*\n(?=\[Event)/)[0]};r.readAsText(f)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)try{speechSynthesis.cancel()}catch(e){}});addEventListener('hashchange',()=>{try{speechSynthesis.cancel()}catch(e){}});
 $('#anGo').onclick=()=>{AN.noRec=false;startAnalysis($('#pgnIn').value,AN.you)};
-document.addEventListener('click',e=>{const b=e.target.closest('#xMine');if(!b)return;b.classList.toggle('on');snd('click')});
-document.addEventListener('input',e=>{if(e.target.id!=='xUser')return;const v=e.target.value.trim().toLowerCase(),m=S.myAcc&&S.myAcc[XS.site];const b=$('#xMine');if(b&&m)b.classList.toggle('on',v===m.toLowerCase())});
+const isVer=(site,u)=>!!(S.verAcc&&u&&S.verAcc[site]===String(u).trim().toLowerCase());
+const anyVer=u=>!!(S.verAcc&&u&&Object.values(S.verAcc).includes(String(u).trim().toLowerCase()));
+function xMineSync(){const b=$('#xMine');if(!b)return;const u=$('#xUser').value.trim();const v=isVer(XS.site,u);if(!v)b.classList.remove('on');const t=$('#xMineSub');if(t)t.innerHTML=v?'<span style="color:var(--g)">verificada ✓</span> (soma no meu perfil)':'(precisa verificar)'}
+function verifyAcc(){const u=$('#xUser').value.trim();if(!u){$('#xMsg').innerHTML='<span style="color:var(--red)">Digite o usuário primeiro.</span>';return}
+ const site=XS.site;if(!S.vcode){S.vcode='BRUTAL-'+Math.random().toString(36).slice(2,7).toUpperCase();save()}const code=S.vcode;
+ const where=site==='lichess'?`<b>lichess.org → Perfil → Editar perfil → Biografia</b>`:`<b>chess.com → Configurações → Perfil → Localização</b>`;
+ const M=modal(`<div class="big" style="font-size:22px">Provar que a conta é sua</div><p class="sub">Para somar <b>${esc(u)}</b> no seu perfil, cole este código em ${where} e salve. Depois de verificar pode apagar.</p>
+ <div class="row" style="flex-wrap:nowrap"><div class="tag" style="flex:1;font:800 20px/1 var(--wm);padding:12px;text-align:center;letter-spacing:1px" id="vcC">${code}</div><button class="btn sm" id="vcCp">Copiar</button></div>
+ <p class="small mut" id="vcM" style="min-height:18px;margin:10px 0">${site==='chesscom'?'O Chess.com pode levar alguns minutos para atualizar o perfil.':''}</p>
+ <div class="row"><button class="btn pri" style="flex:1" id="vcGo">Verificar</button><button class="btn" style="flex:1" data-close>Agora não</button></div>
+ <p class="small mut" style="margin:10px 0 0">Sem verificação a análise funciona igual, só não entra no seu perfil, ranking e conquistas.</p>`);
+ M.el.querySelector('#vcCp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(code);M.el.querySelector('#vcM').textContent='Copiado.'};
+ M.el.querySelector('#vcGo').onclick=async()=>{const m=M.el.querySelector('#vcM');m.textContent='Conferindo…';
+  try{const url=site==='lichess'?`https://lichess.org/api/user/${encodeURIComponent(u)}`:`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}?t=${Date.now()}`;const r=await fetch(url,{cache:'no-store'});
+   if(!r.ok){m.innerHTML='<span style="color:var(--red)">Conta não encontrada.</span>';return}const j=await r.json();
+   if(JSON.stringify(j).toUpperCase().includes(code)){S.verAcc=S.verAcc||{};S.verAcc[site]=u.toLowerCase();S.myAcc=S.myAcc||{};S.myAcc[site]=u;save();M.close();xMineSync();$('#xMine').classList.add('on');snd('win');toast('Conta verificada')}
+   else m.innerHTML='<span style="color:var(--red)">Código ainda não aparece no perfil. Salve e tente de novo.</span>'}
+  catch(e){m.innerHTML='<span style="color:var(--red)">Não consegui acessar o site agora. Tente de novo.</span>'}}}
+document.addEventListener('click',e=>{const b=e.target.closest('#xMine');if(!b)return;snd('click');if(b.classList.contains('on')){b.classList.remove('on');return}
+ if(isVer(XS.site,$('#xUser').value)){b.classList.add('on');return}verifyAcc()});
+document.addEventListener('input',e=>{if(e.target.id!=='xUser')return;xMineSync();if(isVer(XS.site,e.target.value))$('#xMine').classList.add('on')});
 $('#anNew').onclick=()=>{anAuto(false);AN.token++;POOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;$('#anInput').hidden=false;$('#anRun').hidden=true};
 $('#userGo').onclick=async()=>{const u=$('#userIn').value.trim();const msg=$('#userMsg'),L=$('#userGames');L.innerHTML='';if(!u){msg.textContent='Digite um nome de usuário.';return}msg.innerHTML='<span class="mut">Buscando…</span>';
  try{let games=[];const ctl=new AbortController();setTimeout(()=>ctl.abort(),9000);
@@ -1960,8 +1983,8 @@ $('#pfYes').onclick=()=>{const set=S.set;S=clone(DEF);S.set=set;save();$('#pfCon
 const XS={site:'chesscom',n:99999,per:'all',depth:9,tok:0};
 const XKEY='bc_xcache';let XC={};try{XC=JSON.parse(localStorage.getItem(XKEY)||'{}')}catch(e){XC={}}
 const xcSave=()=>{const ks=Object.keys(XC);if(ks.length>6000){ks.sort((a,b)=>(XC[a].d||'').localeCompare(XC[b].d||''));ks.slice(0,ks.length-6000).forEach(k=>delete XC[k])}const recent=ks.slice().sort((a,b)=>(XC[b].d||'').localeCompare(XC[a].d||''));recent.forEach((k,i)=>{const g=XC[k];if(g&&g.pgn&&i>250&&!(g.cnt&&(g.cnt.brilliant||g.cnt.great)))delete g.pgn});try{localStorage.setItem(XKEY,JSON.stringify(XC))}catch(e){try{for(const k in XC)delete XC[k].pgn;localStorage.setItem(XKEY,JSON.stringify(XC))}catch(_){}}};
-seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m==='prof';if(d.m==='prof'&&S.xray&&!$('#xOut').children.length)renderXray(S.xray);if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}});
-seg('#xSite',d=>{XS.site=d.s;xLink()});seg('#xN',d=>XS.n=+d.n);seg('#xPer',d=>{XS.per=d.p;xLink()});seg('#xDepth',d=>XS.depth=+d.d);
+seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m==='prof';if(d.m==='prof'&&S.xray&&!$('#xOut').children.length)renderXray(S.xray);if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
+seg('#xSite',d=>{XS.site=d.s;xLink();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')});seg('#xN',d=>XS.n=+d.n);seg('#xPer',d=>{XS.per=d.p;xLink()});seg('#xDepth',d=>XS.depth=+d.d);
 const perStart=()=>{const d=new Date();const m={'1m':0,'3m':2,'6m':5,'12m':11}[XS.per];if(m==null)return null;return new Date(d.getFullYear(),d.getMonth()-m,1)};
 const xLink=()=>{const u=$('#xUser').value.trim();const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0');const st=perStart();
  $('#xDl').href=!u?'#':XS.site==='chesscom'?`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/${y}/${m}/pgn`:`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${XS.n}&clocks=false&evals=false${st?'&since='+st.getTime():''}`};
@@ -1988,8 +2011,15 @@ const openName=H=>{let n=H.Opening||'';if(!n&&H.ECOUrl){n=decodeURIComponent(H.E
 const gDate=H=>{const s=(H.UTCDate||H.Date||'').replace(/\./g,'-');return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:''};
 const gidOf=(moves,H)=>'g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+(H.White||'')+(H.Black||'')+(H.UTCTime||H.EndTime||''));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];const mLabel=k=>{const[y,m]=k.split('-');return MES[+m-1]+'/'+y};
+function xLive(g,G,n){const L=$('#xLive');if(!L)return;if(G.length===1)L.innerHTML='';const rt={w:['V','var(--g)'],d:['E','var(--mut)'],l:['D','var(--red)'],'?':['–','var(--mut)']}[g.res]||['–','var(--mut)'];
+ L.insertAdjacentHTML('afterbegin',`<button class="li xrow" data-xg="${g.gid}"><span><b>vs ${esc(g.opp||'?')}</b><br><span class="small mut">${esc((g.d||'').split('-').reverse().join('/'))} · ${esc(g.op||'')}</span></span><span class="row" style="flex-wrap:nowrap;gap:6px">${g.cnt.brilliant?`<span class="row" style="gap:3px;flex-wrap:nowrap">${ic('brilliant',18)}<b>${g.cnt.brilliant}</b></span>`:''}${g.cnt.blunder?`<span class="row" style="gap:3px;flex-wrap:nowrap">${ic('blunder',18)}<b>${g.cnt.blunder}</b></span>`:''}<b style="color:${rt[1]}">${rt[0]}</b><span class="tag">${g.acc??'–'}%</span></span></button>`);
+ while(L.children.length>200)L.lastChild.remove();$('#xLN').textContent=`${G.length} de ${n}`;
+ const br=G.reduce((a,x)=>a+(x.cnt.brilliant||0),0),bl=G.reduce((a,x)=>a+(x.cnt.blunder||0),0),ac=Math.round(G.reduce((a,x)=>a+(x.acc||0),0)/G.length),w=G.filter(x=>x.res==='w').length;
+ $('#xLS').innerHTML=`<div><b>${br}</b><span>brilhantes</span></div><div><b>${ac}%</b><span>precisão média</span></div><div><b>${w}/${G.length}</b><span>vitórias</span></div><div><b>${bl}</b><span>capivaradas</span></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#xLive [data-xg]');if(!b)return;const g=XC[b.dataset.xg];if(!g||!g.pgn)return;const go=()=>{AN.pending={pgn:g.pgn,you:g.you,noRec:true,xg:g.gid};setSeg('#anMode','m','game');$('#anProf').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()};
+ const M=modal(`<div class="big" style="font-size:22px">Abrir esta partida?</div><p class="sub">O Raio-X pausa enquanto você vê a partida. Tudo que já foi analisado fica salvo e não é refeito.</p><div class="row"><button class="btn pri" style="flex:1" id="xoY">Abrir</button><button class="btn" style="flex:1" data-close>Continuar analisando</button></div>`);M.el.querySelector('#xoY').onclick=()=>{M.close();XS.tok++;POOL.forEach(x=>x.cancel());xPill(0,0);go()}});
 function xPill(a,n){let p=$('#xPill');if(!n){if(p)p.remove();return}if(curView==='analise'&&!$('#anProf').hidden){if(p)p.hidden=true;return}if(!p){p=document.createElement('div');p.id='xPill';p.innerHTML='<span>Raio-X</span><i><b></b></i><span class="xn"></span>';p.onclick=()=>{location.hash='analise';setTimeout(()=>setSeg('#anMode','m','prof'),60)};document.body.appendChild(p)}p.hidden=false;p.querySelector('b').style.width=(a/n*100)+'%';p.querySelector('.xn').textContent=`${a}/${n}`}
-async function runXray(text,u,fromApi){XS.mine=!$('#xMine')||$('#xMine').classList.contains('on');const games=splitPgn(text);const out=$('#xOut');if(!games.length){$('#xMsg').innerHTML='<span style="color:var(--red)">Não achei partidas.</span>';return}
+async function runXray(text,u,fromApi){XS.mine=!!($('#xMine')&&$('#xMine').classList.contains('on')&&(fromApi?isVer(XS.site,u):anyVer(u)));const games=splitPgn(text);const out=$('#xOut');if(!games.length){$('#xMsg').innerHTML='<span style="color:var(--red)">Não achei partidas.</span>';return}
  const parsed=[];for(const g of games){const c=loadGame(g);if(c&&c.history().length>=6)parsed.push({c,H:c.header(),pgn:g.replace(/\{[^}]*\}/g,'')})}
  if(!u){const cnt={};parsed.forEach(p=>[p.H.White,p.H.Black].forEach(n=>{if(n)cnt[n.toLowerCase()]=(cnt[n.toLowerCase()]||0)+1}));u=(Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]||[''])[0]}
  const ul=u.toLowerCase(),st=perStart();
@@ -1998,7 +2028,7 @@ async function runXray(text,u,fromApi){XS.mine=!$('#xMine')||$('#xMine').classLi
  list.sort((a,b)=>gDate(b.H).localeCompare(gDate(a.H)));list=list.slice(0,XS.n);
  if(!list.length){$('#xMsg').innerHTML=`<span style="color:var(--red)">Nenhuma partida de "${esc(u)}" nesse período.</span>`;return}
  const tok=++XS.tok,dead=()=>tok!==XS.tok;POOL.forEach(e=>e.cancel());
- out.innerHTML=`<div class="card"><div class="coach" id="xCoach"></div><div class="xbar" style="margin-top:14px"><span id="xP" style="min-width:70px">0/${list.length}</span><div class="prog"><i id="xBar" style="width:0"></i></div><button class="btn sm ghost" id="xStop">Parar</button></div></div>`;const xc=Coach($('#xCoach'),'pipo','Fenrir');
+ out.innerHTML=`<div class="card"><div class="coach" id="xCoach"></div><div class="xbar" style="margin-top:14px"><span id="xP" style="min-width:70px">0/${list.length}</span><div class="prog"><i id="xBar" style="width:0"></i></div><button class="btn sm ghost" id="xStop">Parar</button></div><div class="xnote">${icon('info')}<span>Pode sair desta tela e usar o site normalmente: a análise continua sozinha e o progresso fica no canto da tela. Toque nele para voltar aqui quando quiser.</span></div><div class="xlivestats" id="xLS"></div></div><div class="card" style="margin-top:14px"><div class="row between" style="margin-bottom:8px"><h2 style="margin:0">${icon('activity')}Analisadas agora</h2><span class="small mut" id="xLN">0</span></div><div class="list" id="xLive" style="max-height:420px;overflow:auto"><p class="small mut" style="margin:0">As partidas aparecem aqui conforme ficam prontas.</p></div></div>`;const xc=Coach($('#xCoach'),'pipo','Fenrir');
  $('#xStop').onclick=()=>{XS.tok++;POOL.forEach(e=>e.cancel());xc.say('Análise interrompida. As partidas já analisadas ficaram salvas e não serão refeitas.','n')};
  const cached=list.filter(p=>XC[gidOf(p.c.history({verbose:true}),p.H)]).length;
  xc.say(`${list.length>300?'Muitas partidas! Pode levar vários minutos; deixe a aba aberta. ':''}Analisando <b>${list.length} partidas</b> de <b>${esc(u)}</b>${cached?` (${cached} já estavam salvas)`:''}. Partidas longas levam alguns segundos cada. <b>Pode deixar rodando e aproveitar o site</b> (jogar, puzzles, aulas): o progresso fica no canto da tela e eu aviso quando terminar.`,'t');out.scrollIntoView({behavior:'smooth',block:'start'});
@@ -2011,7 +2041,7 @@ async function runXray(text,u,fromApi){XS.mine=!$('#xMine')||$('#xMine').classLi
    const cnt={},best=[];moves.forEach((m,i)=>{if(m.color!==you)return;cnt[D.cls[i]]=(cnt[D.cls[i]]||0)+1;if(D.cls[i]==='brilliant'||D.cls[i]==='great')best.push([D.cls[i],i+1,m.san])});
    const res=p.H.Result==='1/2-1/2'?'d':p.H.Result==='*'?'?':(p.H.Result==='1-0')===(you==='w')?'w':'l';
    rec=XC[gid]={gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(p.H),you,res,acc:D.acc[you],cnt,best,lnk:p.H.Link||p.H.Site||'',opp:you==='w'?p.H.Black:p.H.White,op:openName(p.H),elo:+(you==='w'?p.H.WhiteElo:p.H.BlackElo)||null,pgn:p.pgn,tc:p.H.TimeControl||''};if(gi%3===2)xcSave()}
-  G.push(rec);$('#xP').textContent=`${gi+1}/${list.length}`;$('#xBar').style.width=((gi+1)/list.length*100)+'%';xPill(gi+1,list.length);if(gi%6===5)xc.say(`${gi+1} de ${list.length} partidas analisadas…`,'t')}
+  G.push(rec);xLive(rec,G,list.length);$('#xP').textContent=`${gi+1}/${list.length}`;$('#xBar').style.width=((gi+1)/list.length*100)+'%';xPill(gi+1,list.length);if(gi%6===5)xc.say(`${gi+1} de ${list.length} partidas analisadas…`,'t')}
  xcSave();xPill(0,0);if(curView!=='analise')toast('Raio-X pronto',`${list.length} partidas analisadas`,'ach');
  const cnt=Object.fromEntries(CL.map(k=>[k,0]));G.forEach(g=>{for(const k in g.cnt)cnt[k]+=g.cnt[k]});
  const ops={};G.forEach(g=>{const o=ops[g.op]||(ops[g.op]={n:0,pts:0});o.n++;o.pts+=g.res==='w'?1:g.res==='d'?.5:0});
