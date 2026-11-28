@@ -9,7 +9,7 @@ cache=SP+'/vcache';os.makedirs(cache,exist_ok=True)
 def synth(t,who='f'):
   fn=f'{cache}/{who}{abs(hash(t))%10**12}.npy'
   if os.path.exists(fn):return np.load(fn)
-  f,_=KK.create(t,voice='wolf_a' if who=='f' else 'old_prof',speed=0.88 if who=='f' else 0.76,lang='pt-br');a=(np.clip(f,-1,1)*32767).astype(np.int16)
+  f,_=KK.create(t,voice='pm_alex' if who=='f' else 'old_prof',speed=0.92 if who=='f' else 0.86,lang='pt-br');a=(np.clip(f,-1,1)*32767).astype(np.int16)
   # trim silence
   nz=np.where(np.abs(a)>300)[0]
   if len(nz):a=a[max(0,nz[0]-int(SR*.03)):nz[-1]+int(SR*.08)]
@@ -19,12 +19,13 @@ t0=time.time()
 for i,L in enumerate(lines):
   k,t=L[0],L[1];who=L[2] if len(L)>2 else 'f'
   txt=re.sub(r'\s+([.,!?:;])',r'\1',t).strip()
-  a=synth(txt,who);cur.append((k,a));dur+=len(a)/SR
-  if dur>330:groups.append(cur);cur=[];dur=0
-  if i%50==0:print(i,round(time.time()-t0,1),flush=True)
-if cur:groups.append(cur)
-FILT='highpass=f=60,equalizer=f=150:t=q:w=1.2:g=2,equalizer=f=5500:t=q:w=2:g=-3,acompressor=threshold=-20dB:ratio=1.8:attack=15:release=200,volume=1.3'
-for gi,g in enumerate(groups):
+  a=synth(txt,who)
+  if not groups or groups[-1][0]!=who or groups[-1][2]>330:groups.append([who,[],0])
+  groups[-1][1].append((k,a));groups[-1][2]+=len(a)/SR
+  if i%100==0:print(i,round(time.time()-t0,1),flush=True)
+BASE='highpass=f=60,equalizer=f=140:t=q:w=1.2:g=3,equalizer=f=5500:t=q:w=2:g=-3,acompressor=threshold=-20dB:ratio=1.8:attack=15:release=200,volume=1.35'
+FIL={'f':'rubberband=pitch=0.88,'+BASE,'p':'rubberband=pitch=0.95,'+BASE}
+for gi,(who,g,_) in enumerate(groups):
   parts=[];pos=0
   for k,a in g:
     parts.append(np.zeros(GAP,np.int16));pos+=GAP
@@ -34,7 +35,7 @@ for gi,g in enumerate(groups):
   raw=np.concatenate(parts)
   wp=f'{SP}/vg{gi}.wav'
   with wave.open(wp,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes(raw.tobytes())
-  subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-i',wp,'-af',FILT,'-ac','1','-ar',str(SR),'-c:a','libmp3lame','-b:a','48k',f'{OUT}/v{gi}.mp3'],check=True)
-  print('group',gi,len(g),round(len(raw)/SR),'s',os.path.getsize(f'{OUT}/v{gi}.mp3')//1024,'KB')
+  subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-i',wp,'-af',FIL[who],'-ac','1','-ar',str(SR),'-c:a','libmp3lame','-b:a','48k',f'{OUT}/v{gi}.mp3'],check=True)
+  print('group',gi,who,len(g),round(len(raw)/SR),'s',flush=True)
 json.dump(idx,open(f'{OUT}/index.json','w'),separators=(',',':'))
 print('done',len(idx))
