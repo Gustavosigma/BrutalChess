@@ -1,7 +1,7 @@
 import json,urllib.request,urllib.parse,io,os,sys
 from PIL import Image,ImageOps,ImageEnhance,ImageFilter,ImageDraw
 import numpy as np,cv2
-SP=os.path.dirname(os.path.abspath(__file__));OUT=SP+'/por';os.makedirs(OUT,exist_ok=True)
+SP=os.path.dirname(os.path.abspath(__file__));OUT=SP+'/por'  # depois rode genav.js (mescla em ../avatars.json);os.makedirs(OUT,exist_ok=True)
 UA={'User-Agent':'BrutalChessAssetBot/1.0 (educational project)'}
 import time
 def get(u):

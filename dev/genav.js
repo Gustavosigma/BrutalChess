@@ -1,5 +1,5 @@
 const {createAvatar}=require('@dicebear/core');const c=require('@dicebear/collection');const fs=require('fs');const path=require('path');
-const SP=__dirname;
+const SP=__dirname;const OUTF=path.join(__dirname,'..','avatars.json');
 // id, head, hairColor, skin, accessory, facialHair, clothColor, bg, faces(n,h,s,t)
 const P=[
 ['lia','bun2','c93305','ffdbb4',null,null,'e279c7','f4a6c8',['smile','lovingGrin1','concerned','explaining']],
@@ -40,14 +40,14 @@ const P=[
 ['u_monster','noHair1','2c1b18','ae5d29',null,null,'e78276','c96b6b',['monster','smileLOL','veryAngry','cyclops']],
 ];
 const mix=(h,t)=>{const a=parseInt(h,16),b=0x1a1715;const f=s=>Math.round(((a>>s)&255)*(1-t)+((b>>s)&255)*t);return [16,8,0].map(s=>f(s).toString(16).padStart(2,'0')).join('')};
-const out={};const K=['n','h','s','t'];
+const out=fs.existsSync(OUTF)?JSON.parse(fs.readFileSync(OUTF,'utf8')):{};const K=['n','h','s','t'];
 for(const [id,head,hc,skin,acc,fh,cc,bg,faces] of P){out[id]={};K.forEach((k,i)=>{const o={seed:id,head:[head],headContrastColor:[hc],skinColor:[skin],clothingColor:[cc],face:[faces[i]],accessoriesProbability:acc?100:0,facialHairProbability:fh?100:0,maskProbability:0,backgroundColor:[mix(bg,.25),mix(bg,.62)],backgroundType:['gradientLinear'],backgroundRotation:[160],scale:92,translateY:4};if(acc)o.accessories=[acc];if(fh)o.facialHair=[fh];
  out[id][k]='data:image/svg+xml;utf8,'+encodeURIComponent(createAvatar(c.openPeeps,o).toString())})}
 for(const [id,seed,bg,bc] of [['r2','R2-Xeque','c4b5fd','1e88e5'],['turbo','TurboFish-9','fca5a5','546e7a'],['skynet','Neuron-X','93c5fd','26a69a'],['glitch','Glitch','f9a8d4','8e24aa']]){out[id]={};for(const k of K){const o={seed,backgroundColor:[mix(bg,.45),mix(bg,.82)],backgroundType:['gradientLinear'],backgroundRotation:[150],baseColor:[bc],mouth:[k==='s'?'grill03':k==='h'?'smile01':'bite']};out[id][k]='data:image/svg+xml;utf8,'+encodeURIComponent(createAvatar(c.bottts,o).toString())}}
 // portraits (legends + aura statues) and memes (emoji)
 const b64=f=>'data:image/'+(f.endsWith('.png')?'png':'webp')+';base64,'+fs.readFileSync(f).toString('base64');
-for(const f of fs.readdirSync(SP+'/por').filter(f=>f.endsWith('.webp'))){const id='p_'+f.slice(0,-5);const u=b64(SP+'/por/'+f);out[id]={n:u}}
-for(const f of fs.readdirSync(SP+'/emo2').filter(f=>f.endsWith('.webp'))){const id='e_'+f.slice(0,-5);const u=b64(SP+'/emo2/'+f);out[id]={n:u}}
-fs.writeFileSync('/home/user/xeque-lab/avatars.json',JSON.stringify(out));
-let html='<body style="margin:0;background:#1d1a17;display:flex;flex-wrap:wrap;gap:6px;padding:6px">';for(const id in out)for(const k of (out[id].h?['n','h','s']:['n']))html+=`<img src="${out[id][k]}" width=96 style="border-radius:16px" title="${id}">`;fs.writeFileSync(SP+'/avprev2.html',html);
-console.log(Object.keys(out).length,'avatars',fs.statSync('/home/user/xeque-lab/avatars.json').size);
+if(fs.existsSync(SP+'/por'))for(const f of fs.readdirSync(SP+'/por').filter(f=>f.endsWith('.webp'))){const id='p_'+f.slice(0,-5);const u=b64(SP+'/por/'+f);out[id]={n:u}}
+if(fs.existsSync(SP+'/emo2'))for(const f of fs.readdirSync(SP+'/emo2').filter(f=>f.endsWith('.webp'))){const id='e_'+f.slice(0,-5);const u=b64(SP+'/emo2/'+f);out[id]={n:u}}
+fs.writeFileSync(OUTF,JSON.stringify(out));
+let html='<body style="margin:0;background:#1d1a17;display:flex;flex-wrap:wrap;gap:6px;padding:6px">';for(const id in out)for(const k of (out[id].h?['n','h','s']:['n']))html+=`<img src="${out[id][k]}" width=96 style="border-radius:16px" title="${id}">`;
+console.log(Object.keys(out).length,'avatars',fs.statSync(OUTF).size);
