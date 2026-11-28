@@ -82,5 +82,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Rápida sem ninguém → oferece Lichess após 20 s, com rótulo claro (pedido de disfarçar Lichess como jogadores do site: recusado, explicado)
 - Login Lichess parecia estranho → painel de confiança (site oficial, sem senha, só permissão de jogar, desconectar)
 - Lobo mais animado → idle contínuo com balanço + reações espontâneas a cada ~16 s
+- Título e logo simples/pequenos → **feito**: título gigante com nome em gradiente animado e revelação letra a letra (`greet`), fundo com aura que segue o mouse, brasas flutuando (canvas), 'BRUTAL' fantasma ao fundo, borda em gradiente (`heroFx`); logo do menu maior com wordmark metálico
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
