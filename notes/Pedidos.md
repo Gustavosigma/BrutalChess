@@ -83,5 +83,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Login Lichess parecia estranho → painel de confiança (site oficial, sem senha, só permissão de jogar, desconectar)
 - Lobo mais animado → idle contínuo com balanço + reações espontâneas a cada ~16 s
 - Título e logo simples/pequenos → **feito**: título gigante com nome em gradiente animado e revelação letra a letra (`greet`), fundo com aura que segue o mouse, brasas flutuando (canvas), 'BRUTAL' fantasma ao fundo, borda em gradiente (`heroFx`); logo do menu maior com wordmark metálico
+- Hero exagerado e destoando do resto (quente dentro, frio fora) → **feito**: luz ambiente quente no fundo do site inteiro, cartões/menu em vidro fosco translúcido iguais em todo o site, hero no mesmo material, brasas mais sutis, sem 'BRUTAL' fantasma, nome em âmbar suave
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
