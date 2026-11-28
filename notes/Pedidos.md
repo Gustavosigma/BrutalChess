@@ -27,5 +27,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Login com Google → explicado: não prova dono da conta de xadrez; serviria só p/ salvar na nuvem (precisa projeto Firebase do Gustavo) → pendente de decisão
 - Mostrar foto e nick oficial da conta analisada; destacar no perfil → **feito**
 - Olho do lobo bugado (expressão 'h', olhar de lado) → **feito**: 'h' agora usa a expressão de óculos (nst). Fonte do mascote: `dev/mascot4.json`
+- Raio-X diferente do Chess.com (rating 738 −210) → **feito**: rating separado por ritmo (Bala/Blitz/Rápida pelo TimeControl), mostra o ritmo mais jogado + os outros
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
