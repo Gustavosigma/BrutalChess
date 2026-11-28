@@ -277,7 +277,7 @@ img.ic{width:22px;height:22px;flex:none;display:inline-block;vertical-align:midd
 .res-ic{width:78px;height:78px;border-radius:24px;display:grid;place-items:center;margin:0 auto;box-shadow:inset 0 -5px 0 #0003;animation:pop2 .6s var(--ease)}
 .res-ic svg{width:42px;height:42px;color:#fff}
 .res-ava{width:96px;height:96px;border-radius:26px;margin:0 auto;display:block;animation:pop2 .6s var(--ease)}
-#anPanes[data-t=sum]>:not(#anSum),#anPanes[data-t=moves]>:not(#anMoves),#anPanes[data-t=key]>:not(#anKey){display:none!important}
+#anPanes[data-t=sum]>:not(#anSum),#anPanes[data-t=moves]>:not(#anMoves),#anPanes[data-t=key]>:not(#anKey),#anPanes[data-t=exp]>:not(#anExp){display:none!important}#anPanes:not([data-t=exp])>#anExp{display:none!important}
 @media(min-width:981px){#anRun .play{--bw:min(600px,calc(100vh - 200px));grid-template-columns:minmax(0,var(--bw)) minmax(340px,1fr)}#anRun .side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px;scrollbar-width:thin}}
 .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
 .lesson{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--s2);border:0;text-align:left;font-weight:700;transition:background .15s,transform .15s}.lesson:hover{background:var(--s3);transform:translateY(-2px)}
@@ -461,6 +461,32 @@ body{background:var(--bg)!important}
 .stat,.tile,.bot,.opt,.li,.mission{box-shadow:none!important}
 .seg{border-radius:10px}.seg button{border-radius:8px}.seg button.on{box-shadow:none}
 .toast{box-shadow:0 10px 30px #0008}
+h1{font:800 clamp(28px,3.4vw,40px)/1.1 var(--font);text-transform:none;letter-spacing:-.02em}
+.hero h1{font-size:clamp(32px,4vw,48px)}
+h2{letter-spacing:.06em}
+.coach .ava.fen.nod{animation:fnod .5s ease-in-out}@keyframes fnod{40%{transform:translateY(-3px) rotate(-1.5deg)}}
+body.talking .bd#bOp,body.talking .bd#bLearn{cursor:wait}
+.exp{display:flex;flex-direction:column;gap:6px}.exp .row1{display:grid;grid-template-columns:62px 54px 1fr;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer}.exp .row1:hover{background:var(--s2)}
+.exp .wdb{display:flex;height:14px;border-radius:4px;overflow:hidden;font-size:10px;font-weight:800;line-height:14px}.exp .wdb i{display:block;text-align:center;font-style:normal}
+.qp{display:flex;align-items:center;gap:12px}.qp img{width:44px;height:44px;border-radius:10px}
+/* Fenrir: parado, sem halo */
+.coach .ava.fen,#tut .tava.fen{animation:none!important;filter:none!important;background:none!important;transform:none!important}
+.coach .ava.fen{transition:opacity .35s ease}.coach .ava.fen.swap{opacity:.0}
+img[data-av="pipo"]{background:none!important}
+/* barra lateral sóbria */
+.rail{padding:22px 14px 16px;gap:1px;background:#0b0e13;border-right:1px solid #1a1f29}
+.brand{font:800 20px/1 var(--font);text-transform:none;letter-spacing:-.02em;padding:0 10px 26px;gap:12px}.brand .logo{width:34px;height:34px;border-radius:9px;box-shadow:none}
+.rail .navlbl{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:14px 12px 6px}
+.rail .nav{gap:12px;padding:9px 12px;border-radius:8px;font-weight:600;color:#aab3c2}
+.rail .nav .ni{width:20px;height:20px;background:none!important;box-shadow:none;color:inherit!important}
+.rail .nav.on{background:#151a23;color:#fff;box-shadow:inset 2px 0 0 var(--br)}.rail .nav.on .ni{background:none!important;color:var(--br)!important}
+.rail .nav:hover{background:#121721;color:#fff}
+.rail .me{margin:10px 0 0;padding:10px;border-radius:10px;background:none;border:1px solid #1a1f29}
+.rail .streakbox{display:none}
+.rail .foot .nav .ni{background:none!important}
+/* assistir */
+.tvb{display:grid;grid-template-columns:1fr;gap:10px}.tvp{display:flex;align-items:center;gap:10px;font-weight:700}.tvp .tag{margin-left:auto}.tvp .clk{font-variant-numeric:tabular-nums;background:var(--s2);padding:3px 8px;border-radius:6px}
+.bcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:380;width:100%;height:100%}
 .bar{display:none}
 .foot-note{color:var(--dim);font-size:12px;margin-top:28px}
@@ -507,6 +533,7 @@ body{background:var(--bg)!important}
      <div class="card"><h2 style="justify-content:space-between"><span class="row"><svg class="i" data-i="list-checks" style="color:var(--g)"></svg>Missões de hoje</span><span class="tag" id="missReset"></span></h2><div id="homeMissions"></div></div>
      <div class="card"><h2><svg class="i" data-i="sparkles" style="color:#26c2a3"></svg>Seus lances especiais</h2><div class="trophy" id="homeTrophy"></div></div>
      <div class="card"><h2><svg class="i" data-i="chart-line" style="color:var(--blue)"></svg>Últimas análises</h2><div class="list" id="homeGames"></div></div>
+     <div class="card" id="homeQuick"></div>
      <div class="card" id="homeDaily"></div>
      <div class="card"><div class="row between" style="margin-bottom:8px"><h2 style="margin:0"><svg class="i" data-i="newspaper" style="color:#e07b2a"></svg>Novidades do xadrez</h2><span class="tag" id="newsUpd">ao vivo</span></div><div class="list" id="homeNews"><p class="mut small" style="margin:0">Carregando…</p></div></div>
     </div>
@@ -625,8 +652,8 @@ body{background:var(--bg)!important}
       <div class="xbar" id="anProg" hidden><span id="anProgN" style="min-width:44px">0%</span><div class="prog"><i id="anProgB" style="width:0"></i></div></div>
       <div class="row" id="anRetryRow" hidden><button class="btn sm pri" id="anRetry"><svg class="i" data-i="rotate-ccw"></svg>Tentar de novo</button><button class="btn sm" id="anShow"><svg class="i" data-i="eye"></svg>Mostrar melhor</button></div>
       <div class="graph" id="anGraph"></div>
-      <div class="seg" id="anTabs" style="margin:0"><button data-t="sum">Resumo</button><button class="on" data-t="moves">Lances</button><button data-t="key">Momentos</button></div>
-      <div id="anPanes" data-t="moves"><div class="card" id="anSum"></div><div class="card" id="anKey"></div><div class="moves" id="anMoves" style="max-height:360px"></div></div>
+      <div class="seg" id="anTabs" style="margin:0"><button data-t="sum">Resumo</button><button class="on" data-t="moves">Lances</button><button data-t="key">Momentos</button><button data-t="exp">Explorador</button></div>
+      <div id="anPanes" data-t="moves"><div class="card" id="anSum"></div><div class="card" id="anKey"></div><div class="moves" id="anMoves" style="max-height:360px"></div><div class="card" id="anExp"></div></div>
       <button class="btn ghost" id="anNew"><svg class="i" data-i="arrow-left"></svg>Analisar outra partida</button>
      </div>
     </div>
@@ -745,7 +772,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='18';
+const AVER='20';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -766,9 +793,9 @@ const MASCOT=/*MASCOT*/;
 const avSrc=(id,m='n')=>id==='pipo'?(MASCOT[m]||MASCOT.n):AV[id]?(AV[id][m]||AV[id].n):BLANK;
 const avImg=(id,m='n',cls='ava',st='')=>`<img class="${cls}" data-av="${id}" data-m="${m}" src="${avSrc(id,m)}" alt="" style="${st}">`;
 const MXC={h:'mx-h',w:'mx-w',s:'mx-s',a:'mx-a',p:'mx-p'};
-const setMood=(img,m)=>{if(!img)return;const prev=img.dataset.m;img.dataset.m=m;const id=img.dataset.av;if(id==='pipo'&&img.classList.contains('fen')){if(!img._react&&img._lock>performance.now())return;const mm=img._react?m:({w:'h',p:'s',a:'s'}[m]||m);img._react=false;const src=MASCOT[mm]||MASCOT.n;if(img._base===src)return;clearInterval(img._talk);img._talk=null;img.src=src;img._base=src;return}const one=id==='pipo'||(AV[id]&&!AV[id].h);if(!one){const s=avSrc(id,m);if(s)img.src=s;return}
+const setMood=(img,m)=>{if(!img)return;const prev=img.dataset.m;img.dataset.m=m;const id=img.dataset.av;if(id==='pipo'&&img.classList.contains('fen')){const _sw=src=>{if(img.src===src)return;img.classList.add('swap');setTimeout(()=>{img.src=src;img.classList.remove('swap')},180)};if(!img._react&&img._lock>performance.now())return;const mm=img._react?m:({w:'h',p:'s',a:'s'}[m]||m);img._react=false;const src=MASCOT[mm]||MASCOT.n;if(img._base===src)return;img._base=src;_sw(src);return}const one=id==='pipo'||(AV[id]&&!AV[id].h);if(!one){const s=avSrc(id,m);if(s)img.src=s;return}
  img.classList.toggle('mx-t',m==='t');if(MXC[m]&&S.set.anim&&prev!==m){Object.values(MXC).forEach(c=>img.classList.remove(c));void img.offsetWidth;img.classList.add(MXC[m]);clearTimeout(img._mx);img._mx=setTimeout(()=>img.classList.remove(MXC[m]),m==='p'?950:800)}};
-const MXMAP={w:'w',h:'h',s:'s',a:'a',p:'p'},MXPRI={p:4,w:3,a:3,s:2,h:1};let MXLAST={t:0,p:0};
+const MXMAP={w:'w',h:'h',s:'s',a:'a',p:'w'},MXPRI={p:4,w:3,a:3,s:2,h:1};let MXLAST={t:0,p:0};
 function mascotReact(m){if(!m)return;const now=performance.now(),pr=MXPRI[m]||1;if(now-MXLAST.t<2600&&pr<=MXLAST.p)return;MXLAST={t:now,p:pr};$$('img[data-av="pipo"]').forEach(i=>{if(!i.offsetParent)return;if(i.classList.contains('fen')){i._react=true;i._lock=now+3000}setMood(i,MXMAP[m]||m);clearTimeout(i._back);i._back=setTimeout(()=>{if(i.classList.contains('fen')){i._react=true;i._lock=0;setMood(i,'n')}},3200)})}
 const AVCAT=[['lobos','Lobos',[['w_hero','Chefe'],['w_crown','Coroado'],['w_king','Rei'],['w_hood','Capuz'],['w_phones','Fone'],['w_police','Patrulha'],['w_wizard','Mago'],['w_pixel','Thug life'],['w_purple','Aura roxa'],['w_book','Estudioso'],['w_smug','Tranquilo'],['w_laugh','Risada'],['w_kiss','Apaixonado'],['w_santa','Natal'],['pipo','Fenrir']]],
  ['pers','Personagens',[['c_jade','Punk'],['c_leo','Óculos'],['c_gustavo','Corrente'],['c_lia','Lia'],['c_nina','Nina'],['c_tonho','Tonho'],['c_bia','Bia'],['c_caio','Caio'],['c_ze','Seu Zé'],['c_carla','Carla'],['c_neide','Vó Neide'],['c_duda','Duda'],['c_rafa','Rafa'],['c_marta','Marta'],['c_edu','Edu'],['c_yuki','Yuki']]],
@@ -877,13 +904,14 @@ const vLoad=()=>VS.ld||(VS.ld=fetch('voice/index.json?v='+AVER).then(r=>r.json()
 function stopVoice(){try{TTS&&TTS.stop()}catch(e){}VS.tok++;if(VS.cur){try{VS.cur.pause()}catch(e){}VS.cur=null}if(AMB.on&&AMB.el&&VS.duck){VS.duck=false;fadeTo(ambVol(),600)}}
 let TTS=null;setTimeout(async()=>{try{if(window.claude&&window.claude.use)TTS=await window.claude.use('tts')}catch(e){}},1500);
 function voiceDone(){return VS.endP||Promise.resolve()}
-async function speak(html,who='f'){if(!S.set.voice||!html)return;let endR;VS.endP=new Promise(r=>endR=r);const fin=()=>{endR&&endR()};try{await speak2(html,who)}finally{fin()}}
+async function speak(html,who='f'){if(!S.set.voice||!html)return;let endR;VS.endP=new Promise(r=>endR=r);const my=++VS.sid;VS.speaking=true;document.body.classList.add('talking');const fin=()=>{if(VS.sid===my){VS.speaking=false;document.body.classList.remove('talking')}endR&&endR()};try{await speak2(html,who)}finally{fin()}}
+VS.sid=0;
 async function speak2(html,who){if(!AC){VS.pend=html;return}if(TTS){try{stopVoice();const txt=String(html).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(AMB.on&&AMB.el){VS.duck=true;fadeTo(ambVol()*.35,300)}await TTS.speak(txt,{voice:who==='p'?'rounded':'buttery',language:'pt-BR',rate:who==='p'?.88:.92});if(VS.duck){VS.duck=false;fadeTo(ambVol(),900)}return}catch(e){if(e&&(e.code==='not_granted'))TTS=null;else return}}const tk=++VS.tok;if(!VS.idx)await vLoad();if(tk!==VS.tok)return;stopVoice();const my=VS.tok;const seq=vSents(html).map(x=>{const k=vkey(x);return VS.idx[who+k]||VS.idx[k]||VS.idx[(who==='p'?'f':'p')+k]}).filter(Boolean);if(!seq.length)return;
  if(AMB.on&&AMB.el){VS.duck=true;fadeTo(ambVol()*.35,300)}
  for(const [f,st,du] of seq){if(my!==VS.tok)return;const a=VS.el[f]||(VS.el[f]=Object.assign(new Audio('voice/'+f+'.mp3'),{preload:'auto'}));VS.cur=a;a.volume=Math.min(1,S.set.vol/100+.15);
   try{a.currentTime=st;await new Promise(r=>{if(Math.abs(a.currentTime-st)<.05&&a.readyState>=3)return r();const ok=()=>{a.removeEventListener('seeked',ok);a.removeEventListener('canplay',ok);r()};a.addEventListener('seeked',ok);a.addEventListener('canplay',ok);setTimeout(ok,1500)});if(my!==VS.tok)return;await a.play();await sleep(du*1000);a.pause()}catch(e){return}if(my!==VS.tok)return;await sleep(140)}
  if(my===VS.tok&&VS.duck){VS.duck=false;if(AMB.on)fadeTo(ambVol(),900)}}
-function fenTalk(img,html){if(!S.set.anim||!MASCOT.k1)return;clearInterval(img._talk);img._talk=null;const base=img._base||img.src;if(base!==MASCOT.n)return;const L=Math.min(3200,500+String(html).replace(/<[^>]+>/g,'').length*38);const seq=[MASCOT.k1,MASCOT.k2,MASCOT.k1,base,MASCOT.k1,MASCOT.k2,base,base];let i=0;const t0=performance.now();
+function fenTalk(img,html){return;clearInterval(img._talk);img._talk=null;const base=img._base||img.src;if(base!==MASCOT.n)return;const L=Math.min(3200,500+String(html).replace(/<[^>]+>/g,'').length*38);const seq=[MASCOT.k1,MASCOT.k2,MASCOT.k1,base,MASCOT.k1,MASCOT.k2,base,base];let i=0;const t0=performance.now();
  img._talk=setInterval(()=>{if(performance.now()-t0>L||img._base!==base){clearInterval(img._talk);img._talk=null;img.src=img._base||base;return}img.src=seq[i++%seq.length]},140)}
 function Coach(el,id='coach',name='Professor Bento',talk=false){el.innerHTML=`${id==='pipo'?`<img class="ava fen" data-av="pipo" data-m="n" src="${MASCOT.full||MASCOT.n}" alt="">`:avImg(id)}<div class="cb"><span class="who">${esc(name)}</span><span class="tx"></span></div>`;const img=el.querySelector('img'),cb=el.querySelector('.cb'),tx=el.querySelector('.tx');let last='',lm='',lt='';
  return {say(html,mood='n',tone='',quiet,spk){if(html===last&&tone===lt)return;last=html;lt=tone;if(talk&&!quiet&&spk!==false&&curView!=='jogar'&&!(document.getElementById('tut')&&el.id==='homeCoach'))speak(typeof spk==='string'?spk:html,id==='coach'?'p':'f');cb.className='cb'+(tone?' '+tone:'');tx.innerHTML=html;if(img.classList.contains('fen'))fenTalk(img,html);if(S.set.anim){tx.classList.remove('txin');void tx.offsetWidth;tx.classList.add('txin')}
@@ -986,7 +1014,7 @@ function Board(el,o={}){
  b.fx=(sq,k)=>{fxl.querySelectorAll('.mfx').forEach(x=>x.remove());if(!S.set.anim||!sq)return;const[x,y]=xy(sq),col=CCOL[k]||'#fff';const add=cls=>{const e=document.createElement('div');e.className='mfx '+cls;e.style.cssText=`left:${x*12.5}%;top:${y*12.5}%;--c:${col}`;fxl.appendChild(e);setTimeout(()=>e.remove(),1300);return e};
   if(k==='blunder'){add('slam');add('crack');el.classList.remove('jolt');void el.offsetWidth;el.classList.add('jolt');snd('brutal');setTimeout(()=>{const g=fxl.querySelector('.bdg');if(g){g.classList.remove('slam');void g.offsetWidth;g.classList.add('slam')}},10)}else add('fill');
   if(k==='brilliant'||k==='great'){add('ring2');add('shine')}if(k==='brilliant')snd('brill');
-  mascotReact(k==='brilliant'||k==='great'?'w':k==='blunder'?'p':k==='miss'?'s':k==='mistake'?'a':null)};
+  const mine=o.reactSide?o.reactSide(sq):true;mascotReact(mine?(k==='brilliant'||k==='great'?'w':k==='blunder'?'a':k==='mistake'||k==='miss'?'s':null):(k==='blunder'||k==='mistake'||k==='miss'?'h':k==='brilliant'?'s':null))};
  drawSquares();b.set(o.fen||EMPTY,null,{anim:false});return b}
 
 /* ---------- engine ---------- */
@@ -1024,7 +1052,7 @@ const NAV=[['inicio','Início','house','#e3a72b'],['jogar','Jogar','swords','#d9
 const NSHORT={minigames:'Jogos',assistir:'TV'};const navHtml=NAV.map(([k,n,i,c])=>`<a class="nav" href="#${k}" data-v="${k}"><span class="ni" style="color:${c}">${icon(i)}</span><span class="nl">${n}</span><span class="ns">${NSHORT[k]||n}</span></a>`).join('');
 const LOGO=`<span class="logo"><img src="${MASCOT.logo}" alt=""></span>`;
 {const l=document.createElement('link');l.rel='icon';l.href=MASCOT.logo;document.head.appendChild(l)}
-$('#rail').innerHTML=`<div class="brand">${LOGO}<span>Brutal<span class="bc">Chess</span></span></div><a class="me" href="#perfil"><span class="pav" id="rAv" style="background:var(--g);color:#fff;width:40px;height:40px">V</span><div style="flex:1"><b id="rName" style="display:block;line-height:1.2">Você</b><div class="lvl"><span id="rLvl"></span><span id="rXp"></span></div><div class="xpbar"><i id="rBar"></i></div></div></a>${navHtml}<div class="foot"><div class="streakbox"><div class="row between"><span class="row" style="gap:6px;color:var(--gold)">${icon('flame')}<b class="num" id="stkN" style="font-size:22px">0</b></span><span class="mut small">dias seguidos</span></div><div class="week" id="wk"></div></div><button class="nav" data-tour style="border:0;background:none;width:100%"><span class="ni" style="background:#4b4843">${icon('circle-help')}</span>Tutorial</button><button class="nav" data-amb style="border:0;background:none;width:100%"><span class="ni" style="background:#4b4843">${icon('music')}</span>Música ambiente</button><button class="nav" data-settings style="border:0;background:none;width:100%"><span class="ni" style="background:#4b4843">${icon('palette')}</span>Personalizar</button></div>`;
+$('#rail').innerHTML=`<div class="brand">${LOGO}<span>Brutal<span class="bc">Chess</span></span></div>${navHtml}<a class="me" href="#perfil" style="order:99"><span class="pav" id="rAv" style="background:var(--g);color:#fff;width:40px;height:40px">V</span><div style="flex:1"><b id="rName" style="display:block;line-height:1.2">Você</b><div class="lvl"><span id="rLvl"></span><span id="rXp"></span></div><div class="xpbar"><i id="rBar"></i></div></div></a><div class="foot"><div class="streakbox"><div class="row between"><span class="row" style="gap:6px;color:var(--gold)">${icon('flame')}<b class="num" id="stkN" style="font-size:22px">0</b></span><span class="mut small">dias seguidos</span></div><div class="week" id="wk"></div></div><button class="nav" data-tour style="border:0;background:none;width:100%"><span class="ni" style="background:#4b4843">${icon('circle-help')}</span>Tutorial</button><button class="nav" data-amb style="border:0;background:none;width:100%"><span class="ni" style="background:#4b4843">${icon('music')}</span>Música ambiente</button><button class="nav" data-settings style="border:0;background:none;width:100%"><span class="ni" style="background:#4b4843">${icon('palette')}</span>Personalizar</button></div>`;
 $('#mtop').innerHTML=`<div class="brand">${LOGO}<span>Brutal<span class="bc">Chess</span></span></div><span style="flex:1"></span><span class="chip" style="color:var(--gold)">${icon('flame','width:16px;height:16px')}<span id="mStk">0</span></span><a class="chip" href="#perfil" id="mLvl">Nv 1</a><button class="iconbtn" data-amb aria-label="Música ambiente">${icon('music')}</button><button class="iconbtn" data-settings aria-label="Personalizar">${icon('palette')}</button>`;
 const BARK=['inicio','jogar','puzzles','analise','torneios'];$('#bar').innerHTML=NAV.filter(n=>BARK.includes(n[0])).map(([k,n,i,c])=>`<a class="nav" href="#${k}" data-v="${k}"><span class="ni" style="color:${c}">${icon(i)}</span><span class="nl">${n}</span><span class="ns">${n}</span></a>`).join('')+`<button class="nav" id="moreBtn" style="border:0;background:none"><span class="ni">${icon('list-checks')}</span><span class="ns">Mais</span></button>`;
 $('#moreBtn').onclick=()=>{snd('click');const M=modal(`<h2 style="justify-content:center">Mais</h2><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${NAV.filter(n=>!BARK.includes(n[0])).map(([k,n,i,c])=>`<a class="li" href="#${k}" data-close style="justify-content:flex-start;gap:10px"><span class="ni" style="color:${c};width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--s3)">${icon(i)}</span><b>${n}</b></a>`).join('')}<button class="li" data-close data-settings style="justify-content:flex-start;gap:10px"><span style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--s3)">${icon('palette')}</span><b>Personalizar</b></button><button class="li" data-close data-tour style="justify-content:flex-start;gap:10px"><span style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--s3)">${icon('circle-help')}</span><b>Tutorial</b></button></div>`)};
@@ -1150,6 +1178,9 @@ const TILES=[['jogar','Jogar contra bots',`${BOTS.length} personagens, do inicia
 const DEMO='e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#'.split(' ');
 let demoB=null,demoT=null,demoC=null,demoI=0;
 const TIPS=['Antes de cada lance, pergunte: o que meu adversário está ameaçando?','No começo da partida, desenvolva cavalos e bispos antes de mexer a dama.','Faça o roque cedo: rei seguro primeiro, ataque depois.','Peça parada é peça triste. Coloque todas para trabalhar!','Viu um lance bom? Procure um melhor antes de jogar.','Torres adoram colunas abertas.','Nos finais, o rei vira uma peça de ataque. Ative-o!','Cavalo na borda é cavalo sem força.'];
+function renderQuick(){const el=$('#homeQuick');if(!el)return;const pr=S.pr||1200;const pool=BOTS.filter(b=>AV[b.id]&&AV[b.id].h&&Math.abs(b.e-pr)<500);const B=pool.sort((a,b)=>Math.abs(a.e-pr)-Math.abs(b.e-pr))[hashStr(today())%Math.max(1,Math.min(3,pool.length))]||botById(S.sugBot||'lia');
+ el.innerHTML=`<h2>${icon('zap')}Partida rápida</h2><div class="qp">${avImg(B.id,'n','')}<div style="flex:1"><b>${esc(B.n)}</b> <span class="tag">${B.e}</span><div class="small mut">Adversário do dia para o seu nível · 10 minutos</div></div><button class="btn pri sm" id="qpGo">${icon('play')}Jogar</button></div>`;
+ $('#qpGo').onclick=()=>{PL.cup=null;PL.fr=null;PL.bot=B.id;PL.tc=600;setSeg('#tcTabs','t','600');location.hash='jogar';setTimeout(()=>startGame(false),80)}}
 function renderDaily(){const el=$('#homeDaily');if(!el)return;const got=S.chest===today(),st=streak(),bonus=Math.min(7,Math.max(1,st));const L=lvlOf(S.xp),nx=need(L+1)-S.xp;
  const A=ACH().filter(x=>!(S.ach[x[0]]||x[3]>=x[4])).sort((a,b)=>(b[3]/b[4])-(a[3]/a[4]))[0];
  el.innerHTML=`<h2>${icon('gift')}Recompensa diária</h2><div class="chest${got?'':' ready'}"><div class="bx">${icon(got?'check':'gift')}</div><div style="flex:1"><b>${got?'Coletada hoje':'Baú do dia disponível'}</b><div class="small mut">${got?'Volte amanhã: a sequência aumenta o prêmio.':`+${20*bonus} XP · sequência de ${st} dia${st===1?'':'s'} (x${bonus})`}</div></div>${got?'':`<button class="btn gold sm" id="chestGo">Abrir</button>`}</div>
@@ -1172,7 +1203,7 @@ VIEWS.inicio={enter(){
  const D=dm(),tm=new Date();tm.setHours(24,0,0,0);$('#missReset').textContent=`renova em ${Math.max(1,Math.round((tm-new Date())/3600000))}h`;
  $('#homeMissions').innerHTML=D.ids.map(id=>{const m=MISS.find(x=>x.id===id),p=Math.min(m.n,D.p[id]||0),done=D.done[id];return `<div class="mission${done?' done':''}"><span class="bx">${icon(done?'check':m.i)}</span><div style="flex:1"><div class="row between"><b>${m.t}</b><span class="xp">+50 XP</span></div><div class="row" style="flex-wrap:nowrap;gap:10px;margin-top:6px"><div class="prog gold" style="flex:1"><i style="width:${p/m.n*100}%"></i></div><span class="small mut">${p}/${m.n}</span></div></div></div>`}).join('');
  $('#homeTrophy').innerHTML=trophies(['brilliant','great','best','blunder']);
- renderDaily();loadNews();$('#homeGames').innerHTML=gameList(4)||'<p class="mut small" style="margin:0">Jogue contra um bot ou cole um PGN em Análise.</p>';
+ renderQuick();renderDaily();loadNews();$('#homeGames').innerHTML=gameList(4)||'<p class="mut small" style="margin:0">Jogue contra um bot ou cole um PGN em Análise.</p>';
  potdId().then(id=>{const p=pzById(id);if(!p)return;const c=new Chess(p[0]);const m=c.move(uciObj(p[1].split(' ')[0]));if(!VIEWS.inicio.b)VIEWS.inicio.b=mkBoard($('#potdBoard'),{nocoord:true,static:true});const b=VIEWS.inicio.b;b.setFlip(c.turn()==='b');b.set(c.fen(),m&&[m.from,m.to],{anim:false});
   const done=S.potd===today();$('#potdTxt').innerHTML=done?`<b style="color:var(--g)">Resolvido hoje!</b> Volte amanhã para um novo desafio.`:`Jogam as <b>${c.turn()==='w'?'brancas':'pretas'}</b>. Rating ${p[2]}. Vale <b style="color:var(--gold)">+30 XP</b>.`;$('#potdGo').hidden=done});
  hdr()},leave(){clearInterval(demoT)}};
@@ -1356,9 +1387,9 @@ VIEWS.puzzles={enter(){pzStats();if(PS.force!=null&&PS.mode!=='rated'){PS.mode='
 
 /* ======================= ANALYSIS ======================= */
 const AN={pending:null,you:'w',depth:14,data:null,ply:0,token:0,site:'chesscom',retry:false};
-const bAn=mkBoard($('#bAn'),{can:()=>AN.data&&AN.data.done,onMove:(f,t,p)=>AN.retry?anRetryMove(f,t,p):anVarMove(f,t,p)});
+const bAn=mkBoard($('#bAn'),{reactSide:()=>{const D=AN.data,m=D&&D.moves[AN.ply-1];return !D||D.you==='n'||!m||m.color===D.you},can:()=>AN.data&&AN.data.done,onMove:(f,t,p)=>AN.retry?anRetryMove(f,t,p):anVarMove(f,t,p)});
 const anCoach=Coach($('#anCoach'),'pipo','Fenrir');
-const anTab=t=>{$('#anPanes').dataset.t=t;setSeg('#anTabs','t',t)};seg('#anTabs',d=>anTab(d.t));
+const anTab=t=>{$('#anPanes').dataset.t=t;setSeg('#anTabs','t',t);if(t==='exp')expShow()};seg('#anTabs',d=>anTab(d.t));
 seg('#youTabs',d=>AN.you=d.c);seg('#depthTabs',d=>AN.depth=+d.d);seg('#siteTabs',d=>AN.site=d.s);
 const EX1='[White "Paul Morphy"]\n[Black "Duque de Brunswick e Conde Isouard"]\n[Event "Ópera de Paris"]\n[Date "1858.??.??"]\n[Result "1-0"]\n\n1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7 16.Qb8+ Nxb8 17.Rd8# 1-0';
 const EX2='[White "Adolf Anderssen"]\n[Black "Lionel Kieseritzky"]\n[Event "A Imortal, Londres"]\n[Date "1851.06.21"]\n[Result "1-0"]\n\n1.e4 e5 2.f4 exf4 3.Bc4 Qh4+ 4.Kf1 b5 5.Bxb5 Nf6 6.Nf3 Qh6 7.d3 Nh5 8.Nh4 Qg5 9.Nf5 c6 10.g4 Nf6 11.Rg1 cxb5 12.h4 Qg6 13.h5 Qg5 14.Qf3 Ng8 15.Bxf4 Qf6 16.Nc3 Bc5 17.Nd5 Qxb2 18.Bd6 Bxg1 19.e5 Qxa1+ 20.Ke2 Na6 21.Nxg7+ Kd8 22.Qf6+ Nxf6 23.Be7# 1-0';
@@ -1441,7 +1472,16 @@ function drillNext(){if(!AN.drill||AN.drillI>=AN.drill.length){AN.drill=null;anC
 function anShowEval(){const D=AN.data,ev=D.evs[AN.ply],e=ev?ev.e:null;const W=e?(e.m!=null?(e.m>0?100:0):Math.max(4,Math.min(96,50+50*(2/(1+Math.exp(-0.004*e.cp))-1)))):50;
  const flip=bAn.flip;$('#evb i').style.height=(flip?100-W:W)+'%';$('#evb').style.background=flip?'#f5f3ef':'#403d39';$('#evb i').style.background=flip?'#403d39':'#f5f3ef';
  const txt=e?evTxt(e):'',whiteAhead=e?wp(e)>=.5:true,atBottom=whiteAhead!==flip;$('#evBot').textContent=atBottom?txt:'';$('#evTop').textContent=atBottom?'':txt;$('#evBot').style.color=flip?'#f5f3ef':'#222';$('#evTop').style.color=flip?'#222':'#f5f3ef'}
-function anShow(){const D=AN.data;if(!D)return;AN.var=null;const i=AN.ply,fen=D.fens[i],mv=D.moves[i-1];AN.retry=false;
+const EXPC={};let expTok=0;
+async function expShow(){const D=AN.data,el=$('#anExp');if(!D||!el||$('#anPanes').dataset.t!=='exp')return;const fen=D.fens[AN.ply];const tk=++expTok;
+ el.innerHTML='<p class="mut small" style="margin:0">Buscando partidas de mestres…</p>';
+ try{const r=EXPC[fen]||(EXPC[fen]=await fetch('https://explorer.lichess.ovh/masters?topGames=0&fen='+encodeURIComponent(fen)).then(x=>{if(!x.ok)throw 0;return x.json()}));if(tk!==expTok)return;
+  const tot=r.white+r.draws+r.black;const op=r.opening?`<div class="small mut" style="margin-bottom:6px">${esc(r.opening.eco)} · <b style="color:var(--ink)">${esc(r.opening.name)}</b></div>`:'';
+  if(!r.moves.length){el.innerHTML=op+'<p class="mut small" style="margin:0">Nenhuma partida de mestre nesta posição. Você saiu da teoria.</p>';return}
+  el.innerHTML=`<h2 style="margin:0 0 6px">${icon('book-open')}Partidas de mestres</h2>${op}<div class="exp">${r.moves.slice(0,8).map(m=>{const n=m.white+m.draws+m.black,w=Math.round(m.white/n*100),d=Math.round(m.draws/n*100),b=100-w-d;return `<div class="row1" data-u="${esc(m.uci)}"><b>${esc(m.san)}</b><span class="small mut">${n>=1000?(n/1000).toFixed(1)+'k':n}</span><div class="wdb"><i style="width:${w}%;background:#e8e6e1;color:#222">${w>12?w+'%':''}</i><i style="width:${d}%;background:#6b7280;color:#fff">${d>12?d+'%':''}</i><i style="width:${b}%;background:#1f2328;color:#fff">${b>12?b+'%':''}</i></div></div>`}).join('')}</div><p class="small mut" style="margin:8px 0 0">${tot.toLocaleString('pt-BR')} partidas · base de mestres do Lichess. Toque num lance para ver a seta.</p>`;
+  el.onclick=e=>{const x=e.target.closest('[data-u]');if(!x)return;const u=x.dataset.u;bAn.arrows=[[u.slice(0,2),u.slice(2,4),'#4f8fd6']];bAn.render();snd('click')}}
+ catch(e){if(tk===expTok)el.innerHTML='<p class="mut small" style="margin:0">Explorador indisponível agora. Tente de novo em instantes.</p>'}}
+function anShow(){const D=AN.data;if(!D)return;setTimeout(expShow,0);AN.var=null;const i=AN.ply,fen=D.fens[i],mv=D.moves[i-1];AN.retry=false;
  bAn.arrows=[];bAn.marks={};bAn.badge=null;const ev=D.evs[i];const k=i>0&&D.done&&D.cls[i-1];
  if(D.done&&i>0){const pv=D.evs[i-1];if(pv&&pv.best&&!['best','brilliant','great','book'].includes(k))bAn.arrows=[[pv.best.slice(0,2),pv.best.slice(2,4),'#7cb342']]}
  if(k)bAn.badge={sq:mv.to,c:k};bAn.set(fen,mv&&[mv.from,mv.to]);if(mv&&D.done){sndMove(mv,new Chess(fen));if(k)setTimeout(()=>{if(AN.ply===i)bAn.fx(mv.to,k)},140)}anShowEval();
@@ -1491,7 +1531,7 @@ VIEWS.analise={enter(){Eng.start();if(AN.pending){const p=AN.pending;AN.pending=
 
 /* ======================= OPENINGS ======================= */
 const OP={o:null,li:0,mode:'learn',c:null,idx:0,line:[],err:0,busy:false,tries:0,tok:0};
-const bOp=mkBoard($('#bOp'),{can:()=>!OP.busy&&OP.idx<OP.line.length&&OP.c.turn()===OP.o.s,onMove:(f,t,p)=>opMove(f,t,p)});
+const bOp=mkBoard($('#bOp'),{can:()=>!OP.busy&&!VS.speaking&&OP.idx<OP.line.length&&OP.c.turn()===OP.o.s,onMove:(f,t,p)=>opMove(f,t,p)});
 const opCoach=Coach($('#opCoach'),'coach','Professor Bento',true);
 const mast=(o,li)=>S.op[o.id+':'+li]||0;
 function opGrid(f=''){$('#opGrid').innerHTML=OPENINGS.filter(o=>!f||o.s===f).map(o=>{const m=Math.round(o.L.reduce((s,_,i)=>s+mast(o,i),0)/o.L.length);return `<div class="card opc" data-o="${o.id}"><div class="mini" data-fen="${o.id}"></div><div class="row between"><h3 style="margin:0">${o.n}</h3>${m>=100?`<span style="color:var(--gold)">${icon('medal')}</span>`:''}</div><div class="row"><span class="tag">${o.s==='w'?'Brancas':'Pretas'}</span><span class="tag">${o.lv}</span><span class="tag">${o.L.length} ${o.L.length>1?'linhas':'linha'}</span></div><p class="mut small" style="margin:0">${o.d}</p><div class="row" style="flex-wrap:nowrap;gap:10px"><div class="prog" style="flex:1"><i style="width:${m}%"></i></div><b class="small">${m}%</b></div></div>`}).join('');
@@ -1600,11 +1640,29 @@ const onWeb=!/claude|anthropic/i.test(location.hostname)&&location.protocol.star
 function legGrid(){$('#legGrid').innerHTML=LEGENDS.map(g=>`<div class="card legend" data-lg="${g.id}"><div class="mini" data-lgb="${g.id}"></div><div><h3 style="margin:0">${g.n}</h3><div class="small mut">${esc(g.w)} × ${esc(g.b)} · ${g.y}</div></div><p class="small mut" style="margin:0">${g.d}</p><span class="btn sm pri" style="align-self:flex-start">${icon('play')}Assistir com comentários</span></div>`).join('');
  $$('#legGrid [data-lgb]').forEach(el=>{const g=LEGENDS.find(x=>x.id===el.dataset.lgb);const c=new Chess();g.m.split(' ').forEach(m=>c.move(m));const d=document.createElement('div');el.appendChild(d);const b=Board(d,{nocoord:true,static:true});b.set(c.fen(),null,{anim:false})})}
 $('#legGrid').onclick=e=>{const c=e.target.closest('[data-lg]');if(!c)return;const g=LEGENDS.find(x=>x.id===c.dataset.lg);snd('click');const pgn=`[White "${g.w}"]\n[Black "${g.b}"]\n[Event "${g.n}"]\n[Date "${g.y}.??.??"]\n[Result "${g.r}"]\n\n${g.m} ${g.r}`;AN.pending={pgn,you:'n',auto:true};location.hash='analise'};
-async function loadBroadcasts(){const el=$('#bcList');if(!onWeb){el.innerHTML=`<p class="small mut" style="margin:0">Dentro do app do Claude o site não pode acessar o Lichess. No site do GitHub esta lista aparece sozinha.</p><a class="btn sm" href="https://lichess.org/broadcast" target="_blank" rel="noopener" style="margin-top:10px">${icon('trophy')}Ver torneios no Lichess</a>`;return}
- try{const r=await fetch('https://lichess.org/api/broadcast/top?page=1');const j=await r.json();const L=[...(j.active||[]),...((j.upcoming||[]).slice(0,4))].slice(0,10);
-  el.innerHTML=L.map(b=>{const t=b.tour||{},rd=b.round||{};const url=rd.url||t.url||('https://lichess.org/broadcast/'+(t.slug||'')+'/'+(t.id||''));return `<a class="li" href="${String(url).startsWith('https://')?esc(url):'https://lichess.org/broadcast'}" target="_blank" rel="noopener"><span><b>${esc(t.name||'Torneio')}</b><br><span class="small mut">${esc(rd.name||'')}${rd.ongoing?' · <b style="color:var(--red)">AO VIVO</b>':''}</span></span>${icon('chevron-right')}</a>`}).join('')||'<p class="mut small" style="margin:0">Nenhum torneio ao vivo agora.</p>'}
- catch(e){el.innerHTML=`<a class="btn sm" href="https://lichess.org/broadcast" target="_blank" rel="noopener">${icon('trophy')}Ver torneios no Lichess</a>`}}
-VIEWS.assistir={enter(){if(!$('#legGrid').children.length)legGrid();$('#tvBox').innerHTML=onWeb?`<div class="tvwrap"><iframe src="https://lichess.org/tv/frame?theme=green&bg=dark" title="Lichess TV" allowtransparency="true"></iframe></div><p class="small mut" style="margin:8px 0 0">Lichess TV: a partida de maior rating acontecendo agora.</p>`:`<p class="small mut" style="margin:0">A transmissão ao vivo funciona no site do GitHub (o app do Claude bloqueia vídeos de outros sites).</p><a class="btn sm" href="https://lichess.org/tv" target="_blank" rel="noopener" style="margin-top:10px">${icon('tv')}Abrir Lichess TV</a>`;loadBroadcasts()},leave(){$('#tvBox').innerHTML=''}};
+async function loadBroadcasts(){const el=$('#bcList');
+ try{const r=await fetch('https://lichess.org/api/broadcast/top?page=1');const j=await r.json();const L=[...(j.active||[]),...((j.upcoming||[]).slice(0,4))].slice(0,12);
+  el.innerHTML=L.map(b=>{const t=b.tour||{},rd=b.round||{};return `<button class="li" data-rd="${esc(rd.id||'')}" data-tn="${esc(t.name||'')}" style="width:100%;text-align:left"><span><b>${esc(t.name||'Torneio')}</b><br><span class="small mut">${esc(rd.name||'')}${rd.ongoing?' · <b style="color:var(--red)">AO VIVO</b>':''}</span></span>${icon('chevron-right')}</button>`}).join('')||'<p class="mut small" style="margin:0">Nenhum torneio ao vivo agora.</p>';
+  el.onclick=e=>{const x=e.target.closest('[data-rd]');if(x&&x.dataset.rd)openRound(x.dataset.rd,x.dataset.tn)}}
+ catch(e){el.innerHTML=`<p class="mut small" style="margin:0">Não consegui carregar os torneios agora.</p>`}}
+async function openRound(id,name){snd('click');const M=modal(`<button class="iconbtn x" data-close>${icon('x')}</button><h2 style="justify-content:center">${esc(name)}</h2><p class="small mut" style="margin:0">Escolha uma partida para acompanhar no tabuleiro com análise do motor.</p><div class="bcg" id="rdG"><p class="mut small">Carregando partidas…</p></div>`,'wide');
+ try{const t=await fetch('https://lichess.org/api/broadcast/round/'+encodeURIComponent(id)+'.pgn').then(r=>{if(!r.ok)throw 0;return r.text()});const games=splitPgn(t).filter(g=>/\d\./.test(g));const G=M.el.querySelector('#rdG');
+  if(!games.length){G.innerHTML='<p class="mut small">A rodada ainda não começou.</p>';return}
+  G.innerHTML=games.slice(0,40).map((g,i)=>{const h=k=>(g.match(new RegExp('\\['+k+' "([^"]*)"'))||[])[1]||'';return `<button class="li" data-gi="${i}" style="text-align:left"><span><b>${esc(h('White'))}</b> ${h('WhiteElo')?'<span class="small mut">'+esc(h('WhiteElo'))+'</span>':''}<br><b>${esc(h('Black'))}</b> ${h('BlackElo')?'<span class="small mut">'+esc(h('BlackElo'))+'</span>':''}</span><span class="tag">${esc(h('Result')==='*'?'ao vivo':h('Result'))}</span></button>`}).join('');
+  G.onclick=e=>{const x=e.target.closest('[data-gi]');if(!x)return;M.close();AN.pending={pgn:games[+x.dataset.gi],you:'n',auto:false,noRec:true};location.hash='analise'}}
+ catch(e){M.el.querySelector('#rdG').innerHTML='<p class="mut small">Não consegui abrir esta rodada.</p>'}}
+const TV={ctl:null,b:null,ch:'best'};
+async function tvStart(ch){TV.ch=ch||TV.ch;try{TV.ctl&&TV.ctl.abort()}catch(e){}const box=$('#tvBox');
+ box.innerHTML=`<div class="seg" id="tvCh" style="margin-bottom:10px">${[['best','Destaque'],['blitz','Blitz'],['rapid','Rápida'],['classical','Clássica'],['bullet','Bullet']].map(([k,n])=>`<button data-c="${k}" class="${TV.ch===k?'on':''}">${n}</button>`).join('')}</div><div class="tvb"><div class="tvp" id="tvTop"></div><div class="mini" style="max-width:520px"><div id="tvBoard"></div></div><div class="tvp" id="tvBot"></div></div><p class="small mut" style="margin:8px 0 0">Ao vivo no Lichess, lance a lance.</p>`;
+ seg('#tvCh',d=>tvStart(d.c));TV.b=Board($('#tvBoard'),{static:true});
+ const pl=(p,sec)=>`<span class="pav" style="background:${p.color==='white'?'#e8e6e1':'#1f2328'};color:${p.color==='white'?'#222':'#fff'}">${esc(((p.user&&p.user.name)||'?')[0])}</span><span>${p.user&&p.user.title?`<span style="color:var(--gold)">${esc(p.user.title)}</span> `:''}${esc((p.user&&p.user.name)||'Anônimo')} <span class="small mut">${p.rating||''}</span></span><span class="clk">${sec!=null?Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'):''}</span>`;
+ const ctl=new AbortController();TV.ctl=ctl;
+ try{const r=await fetch(TV.ch==='best'?'https://lichess.org/api/tv/feed':'https://lichess.org/api/tv/'+TV.ch+'/feed',{signal:ctl.signal});const rd=r.body.getReader();const dec=new TextDecoder();let buf='',P=null,last=null;
+  for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let n;while((n=buf.indexOf('\n'))>=0){const line=buf.slice(0,n).trim();buf=buf.slice(n+1);if(!line)continue;let m;try{m=JSON.parse(line)}catch(e){continue}
+    if(m.t==='featured'){P=m.d.players;TV.b.setFlip(m.d.orientation==='black');TV.b.set(m.d.fen.split(' ')[0]+' w - - 0 1',null,{anim:false});const w=P.find(p=>p.color==='white'),bl=P.find(p=>p.color==='black');const top=TV.b.flip?w:bl,bot=TV.b.flip?bl:w;$('#tvTop').innerHTML=pl(top,top.seconds);$('#tvBot').innerHTML=pl(bot,bot.seconds)}
+    else if(m.t==='fen'&&P){const lm=m.d.lm;TV.b.set(m.d.fen.split(' ')[0]+' w - - 0 1',lm?[lm.slice(0,2),lm.slice(2,4)]:null);const w=P.find(p=>p.color==='white'),bl=P.find(p=>p.color==='black');w.seconds=m.d.wc;bl.seconds=m.d.bc;const top=TV.b.flip?w:bl,bot=TV.b.flip?bl:w;$('#tvTop').innerHTML=pl(top,top.seconds);$('#tvBot').innerHTML=pl(bot,bot.seconds)}}}}
+ catch(e){if(!ctl.signal.aborted)box.insertAdjacentHTML('beforeend','<p class="small mut">A transmissão caiu. Toque num canal para reconectar.</p>')}}
+VIEWS.assistir={enter(){if(!$('#legGrid').children.length)legGrid();if(onWeb)tvStart();else $('#tvBox').innerHTML=`<p class="small mut" style="margin:0">A transmissão ao vivo funciona no site do GitHub.</p>`;loadBroadcasts()},leave(){try{TV.ctl&&TV.ctl.abort()}catch(e){}$('#tvBox').innerHTML=''}};
 
 /* ======================= MINIGAMES ======================= */
 const MG=[{id:'coord',n:'Coordenadas',d:'Toque na casa pedida o mais rápido possível.',t:30,i:'target',c:'#4a8bd1'},{id:'knight',n:'Rota do Cavalo',d:'Leve o cavalo até a estrela pelo caminho mais curto.',t:60,i:'sparkles',c:'#d9534a'},{id:'memory',n:'Memória',d:'Memorize a posição e diga que peça estava em cada casa.',t:0,i:'brain',c:'#8e62c9'},{id:'legal',n:'Legal ou Ilegal?',d:'O lance da seta é permitido? Cuidado com cravadas.',t:60,i:'check',c:'#26a08f'},{id:'mate',n:'Mate Relâmpago',d:'Mates em 1, o mais rápido possível.',t:90,i:'zap',c:'#d8a01f'},{id:'hang',n:'Peça Pendurada',d:'Toque na peça adversária que dá para capturar de graça.',t:90,i:'hand',c:'#2f9e8f'},{id:'checks',n:'Caça aos Xeques',d:'Conte quantos lances dão xeque na posição.',t:90,i:'crosshair',c:'#c0392b'},{id:'fork',n:'Garfo!',d:'Ache a casa onde o cavalo ataca duas peças de uma vez.',t:60,i:'git-fork',c:'#c27a1d'},{id:'color',n:'Clara ou Escura',d:'Diga a cor da casa sem olhar o tabuleiro.',t:45,i:'eye',c:'#9b6b3d'}];
@@ -1806,7 +1864,7 @@ const LESSONS=[
  {id:'m_anastasia',n:'Mate de Anastasia',p:'wR',fen:'8/4Nppk/8/8/8/8/8/K3R3 w - - 0 1',goal:'mate',t:'<b>Mate de Anastasia:</b> o cavalo tira as fugas do rei e a torre ataca pela coluna. Dê o mate na coluna h.'}];
 const LR={i:0,P:{},stars:[],c:null,can:false};
 const learnCoach=Coach($('#learnCoach'),'coach','Professor Bento',true);
-const bLearn=mkBoard($('#bLearn'),{can:()=>LR.can,dests:sq=>lrDests(sq),onMove:(f,t,p)=>lrMove(f,t,p)});
+const bLearn=mkBoard($('#bLearn'),{can:()=>LR.can&&!VS.speaking,dests:sq=>lrDests(sq),onMove:(f,t,p)=>lrMove(f,t,p)});
 const ENDS=[{id:'kq',n:'Dama e rei',p:'wQ',fen:'8/8/8/4k3/8/8/8/3QK3 w - - 0 1',t:'Dama e rei contra rei. Empurre o rei preto para a borda com a dama, traga o seu rei e dê mate. Cuidado com o afogamento!'},{id:'kr',n:'Torre e rei',p:'wR',fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',t:'Torre e rei contra rei. Use a torre para cortar o rei preto, aproxime seu rei e dê mate na borda.'},{id:'rr',n:'Duas torres',p:'wR',fen:'8/8/8/4k3/8/8/8/R6R w - - 0 1',t:'O "mate da escada": as torres se revezam empurrando o rei até a borda.'},{id:'kp',n:'Peão: oposição',p:'wP',fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',t:'Rei e peão contra rei. Use a oposição para escoltar o peão até virar dama e depois dê mate.'}];
 function endList(){S.ends=S.ends||{};$('#endList').innerHTML=ENDS.map((x,i)=>`<button class="lesson" data-end="${i}"><i data-p="${x.p}"></i><span>${x.n}</span>${S.ends[x.id]?`<span class="ok">${icon('check')}</span>`:''}</button>`).join('')}
 $('#endList').onclick=e=>{const b=e.target.closest('[data-end]');if(!b)return;const x=ENDS[+b.dataset.end];snd('click');PL.endId=x.id;location.hash='jogar';setTimeout(()=>{PL.tc=0;setSeg('#tcTabs','t','0');startGame(false,x.fen,'turbo','w');playCoach.say(x.t,'h','info')},80)};

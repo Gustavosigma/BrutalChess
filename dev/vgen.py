@@ -9,7 +9,7 @@ cache=SP+'/vcache';os.makedirs(cache,exist_ok=True)
 def synth(t,who='f'):
   fn=f'{cache}/{who}{abs(hash(t))%10**12}.npy'
   if os.path.exists(fn):return np.load(fn)
-  f,_=KK.create(t,voice='pm_alex' if who=='f' else 'pm_santa',speed=0.9 if who=='f' else 0.84,lang='pt-br');a=(np.clip(f,-1,1)*32767).astype(np.int16)
+  f,_=KK.create(t,voice='wolf_a' if who=='f' else 'old_prof',speed=0.88 if who=='f' else 0.76,lang='pt-br');a=(np.clip(f,-1,1)*32767).astype(np.int16)
   # trim silence
   nz=np.where(np.abs(a)>300)[0]
   if len(nz):a=a[max(0,nz[0]-int(SR*.03)):nz[-1]+int(SR*.08)]
