@@ -74,5 +74,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Chess.com: sem API para jogar/rating → explicado; online externo = Lichess
 - Imagem principal impressionante → agendada (ForgeGUI sem créditos até 08/12; Figma renova 29/11 00:00 UTC)
 - Site mais impressionante e que segura a pessoa; lobo interativo → **feito (rodada 1)**: lobo da home com idle animado, entrada animada, toque = expressão + fala (`WOLFPOKE`, `wolfPoke`); cartões 'Continuar' (revanche/próximo bot), 'Meta de hoje' (anel de missões) e 'Sequência' com prêmios em 3/7/14/30/60/100 dias (`STKM`, `stkCheck`, `homeNext`); microinterações em botões/cartões
+- Lichess online funcionou (testado pelo Gustavo). Pré-lance no online → **feito**
+- Jogar sem login/conta → **feito**: aba 'Rápida' em Jogar online (fila P2P `brutalchess-q-<min>`, 3/5/10 min, `quickMatch`)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
