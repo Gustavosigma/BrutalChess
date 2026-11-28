@@ -20,7 +20,7 @@ Resumo do estado do trabalho para retomar sem reler código. Pedidos em [[Pedido
 - Patches: `patchNN.py` com `R(a,b)` (troca exata, falha se não achar).
 - Teste: Playwright em `localhost:8765` (servidor na pasta xeque-lab).
 - Push: `git pull --rebase` antes (a Action de notícias commita sozinha).
-- `AVER` (cache dos assets): hoje `41`.
+- `AVER` (cache dos assets): hoje `43`.
 
 ## Estado (v35–v36)
 - Raio-X ao vivo: aviso "pode sair desta tela", estatísticas ao vivo (#xLS), lista "Analisadas agora" (#xLive). Clicar numa partida pausa o Raio-X e abre a análise.
@@ -31,6 +31,9 @@ Resumo do estado do trabalho para retomar sem reler código. Pedidos em [[Pedido
   - Sem conectar: a análise roda igual, mas não soma no perfil.
 - Filtro de nomes/palavrões: `nameClean()`.
 
+## Damas (v37)
+- Motor genérico `DMVAR` (N, rows, back, fly, maj, mid). Bots `DMB` com retrato (índice 7 = id do avatar). Aulas `DMLES`. Estado `DM` (on, vi, hist, les).
+
 ## Próximo
-- Damas no padrão do xadrez: tela de escolha de adversário com retrato, barras de jogador, lista de lances com setas (← →), animação de entrada e de movimento, **arrastar peças**.
+- Xadrez: personalizar posição e peças. Minigame de plataforma. Tabuleiro da home com cara de estúdio.
 - Agendado 29/11: retratos dos bots (Figma AI) e folha de 8 quadros do Fenrir.

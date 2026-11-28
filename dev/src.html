@@ -564,6 +564,12 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
 .dmintro.go .x{animation:dmX .5s .2s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes dmL{from{opacity:0;transform:translateX(-50px)}}@keyframes dmR{from{opacity:0;transform:translateX(50px)}}@keyframes dmX{from{opacity:0;transform:scale(.4)}}
 .dmav{width:clamp(64px,12vw,92px);height:clamp(64px,12vw,92px);border-radius:20px;display:grid;place-items:center;font:700 clamp(28px,5vw,40px)/1 Oswald,sans-serif;box-shadow:0 6px 0 #0005}
+.seg#dmVar{display:grid;grid-template-columns:1fr 1fr}
+.dmimg{overflow:hidden;padding:0!important;background:#1a1f28}.dmimg img{width:100%;height:100%;object-fit:cover;display:block}
+.dsq.d.can{background:#8d5d3b}.dsq.d.can.sel,.dsq.sel{box-shadow:inset 0 0 0 100px #ffcf5a40,inset 0 0 0 3px #ffcf5a99}
+.dmintro{grid-template-rows:1fr auto}.dmintro .dmvar{grid-row:2;margin-bottom:12%;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:var(--mut)}
+.dmintro .vs{grid-row:1;align-self:end;margin-bottom:6%}
+.dlnum{width:30px;height:30px;border-radius:9px;background:var(--s3);display:grid;place-items:center;font-weight:800;flex:none}.dlnum.ok{background:var(--g);color:#fff}.dlnum svg{width:16px;height:16px}
 .dmtile{display:grid;place-items:center;width:100%;height:100%;font:700 34px/1 Oswald,sans-serif}
 .dmstav{display:grid;place-items:center;font:700 40px/1 Oswald,sans-serif}
 .dcap{display:flex;align-items:center;margin-top:3px;min-height:12px}.dcap small{margin-left:8px}
@@ -805,10 +811,11 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
      <div id="dmSetup">
       <div class="botstage" id="dmStage"></div>
       <div class="card">
-       <label class="f" style="margin-top:0">Adversário</label><div class="bgrid" id="dmOpp"></div>
+       <label class="f" style="margin-top:0">Variante</label><div class="seg" id="dmVar"><button data-v="br">Brasileira</button><button data-v="intl">Internacional</button><button data-v="am">Americana</button><button data-v="ru">Russa</button></div><p class="small mut" id="dmVarD" style="margin:6px 0 0"></p><label class="f">Adversário</label><div class="bgrid" id="dmOpp"></div>
        <label class="f">Suas peças</label><div class="seg" id="dmCol"><button class="on" data-c="w">Brancas</button><button data-c="b">Pretas</button></div>
        <button class="btn pri lg wide" id="dmGo"><svg class="i" data-i="play"></svg>Jogar</button>
       </div>
+      <div class="card"><div class="row between" style="margin-bottom:8px"><h2 style="margin:0"><svg class="i" data-i="graduation-cap"></svg>Aulas de damas</h2><span class="small mut" id="dmLesN"></span></div><div class="list" id="dmLes"></div></div>
       <div class="card"><h2>Regras rápidas</h2><p class="small mut" style="margin:0">Peças andam uma casa na diagonal para a frente e capturam para frente e para trás. Chegou na última fileira, vira dama e anda quantas casas quiser. Se puder capturar, é obrigatório. <b>Lei da maioria:</b> se mais de uma captura for possível, vale a que come mais peças.</p></div>
      </div>
      <div id="dmLive" hidden>
@@ -892,7 +899,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='42';
+const AVER='43';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1987,30 +1994,40 @@ function hangGo(){const hang=c=>{const me=c.turn(),op=me==='w'?'b':'w',P=parseFe
  G.onClick=sq=>{if(!G.data.h)return;if(G.data.h.includes(sq)){G.score++;snd('correct');flashSq(sq,'ok');G.data.h=null;setTimeout(nx,350)}else{snd('wrong');G.score=Math.max(0,G.score-1);flashSq(sq,'bad');G.data.h.forEach(s=>flashSq(s,'ok'));G.data.h=null;setTimeout(nx,800)}mgHud()};nx()}
 addEventListener('hashchange',()=>{if(/aberturas/.test(location.hash)&&AC)vPreload('p')});
 /* ======================= DAMAS (regras brasileiras) ======================= */
-const DMB=[['cida','Dona Cida',600,1,'Jogo damas na praça desde menina. Vai devagar comigo!',['Ai, essa eu não vi.','Uma pedrinha a menos, que pena.'],['Olha só, comi!','Hehe, peguei.']],['juca','Seu Juca',1100,2,'Campeão do boteco três anos seguidos.',['Opa, bem jogado.','Sorte de principiante.'],['Toma!','Essa é minha.']],['damiao','Mestre Damião',1600,3,'Ensina damas na escola do bairro. Não perdoa erro.',['Interessante…','Hmm, boa ideia.'],['Captura obrigatória, meu caro.','Viu o lance duplo?']],['rainha','A Rainha das Damas',2100,4,'Campeã estadual. Calcula fundo e joga rápido.',['Respeito.','Não esperava.'],['Previsível.','Mais uma.']]];
-window.DM={opp:'juca',b:null,turn:'w',you:'w',sel:null,lvl:2,over:false,hist:[],busy:false,on:false,vi:null,tok:0};
-const dmInit=()=>{const b=Array(64).fill(null);for(let r=0;r<8;r++)for(let c=0;c<8;c++){if((r+c)%2===1){if(r<3)b[r*8+c]='b';else if(r>4)b[r*8+c]='w'}}return b};
-const dmIn=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+const DMB=[['cida','Dona Cida',600,1,'Jogo damas na praça desde menina. Vai devagar comigo!',['Ai, essa eu não vi.','Uma pedrinha a menos, que pena.'],['Olha só, comi!','Hehe, peguei.'],'u_mohawk'],
+ ['juca','Seu Juca',1000,2,'Campeão do boteco três anos seguidos.',['Opa, bem jogado.','Sorte de principiante.'],['Toma!','Essa é minha.'],'u_beard'],
+ ['bruna','Bruna Punk',1300,3,'Aprendeu no celular, joga rápido e arriscado.',['Tá, essa foi boa.','Hm.'],['Já era.','Rápido demais pra você?'],'u_punk'],
+ ['damiao','Mestre Damião',1600,4,'Ensina damas na escola do bairro. Não perdoa erro.',['Interessante…','Hmm, boa ideia.'],['Captura obrigatória, meu caro.','Viu o lance duplo?'],'u_cool'],
+ ['chefe','O Chefe',1900,5,'Ninguém ganha dele no clube faz dez anos.',['Respeito isso.','Não vai se repetir.'],['Negócio fechado.','Simples.'],'u_boss'],
+ ['rainha','A Rainha das Damas',2200,6,'Campeã estadual. Calcula fundo e joga rápido.',['Respeito.','Não esperava.'],['Previsível.','Mais uma.'],'u_queen']];
+window.DM={var:(S.dmv||'br'),opp:'juca',b:null,turn:'w',you:'w',sel:null,lvl:2,over:false,hist:[],busy:false,on:false,vi:null,tok:0};
+const DMVAR={br:{n:'Brasileira',N:8,rows:3,back:1,fly:1,maj:1,mid:0,d:'8×8. Peças capturam para trás, dama voadora, lei da maioria.'},
+ intl:{n:'Internacional',N:10,rows:4,back:1,fly:1,maj:1,mid:0,d:'10×10, 20 peças cada. As mesmas regras da brasileira, tabuleiro maior.'},
+ am:{n:'Americana',N:8,rows:3,back:0,fly:0,maj:0,mid:0,d:'8×8 (checkers). Peças só capturam para frente, dama anda uma casa, escolhe qualquer captura.'},
+ ru:{n:'Russa',N:8,rows:3,back:1,fly:1,maj:0,mid:1,d:'8×8. Dama voadora, escolhe qualquer captura e vira dama no meio do lance.'}};
+const DMV=()=>DMVAR[DM.var]||DMVAR.br;
+const dmInit=()=>{const V=DMV(),N=V.N;const b=Array(N*N).fill(null);for(let r=0;r<N;r++)for(let c=0;c<N;c++){if((r+c)%2===1){if(r<V.rows)b[r*N+c]='b';else if(r>=N-V.rows)b[r*N+c]='w'}}return b};
+const dmIn=(r,c)=>{const N=DMV().N;return r>=0&&r<N&&c>=0&&c<N};
 const dmOwn=(p,s)=>p&&p.toLowerCase()===s;
-function dmCaps(b,i,side,path,seen){const p=b[i],K=p===p.toUpperCase(),r=(i/8)|0,c=i%8,out=[];
+function dmCaps(b,i,side,path,seen){const V=DMV(),N=V.N,p=b[i],K=p===p.toUpperCase(),r=(i/N)|0,c=i%N,out=[],fw=side==='w'?-1:1;
  for(const[dr,dc]of[[1,1],[1,-1],[-1,1],[-1,-1]]){
-  if(K){let rr=r+dr,cc=c+dc;while(dmIn(rr,cc)&&!b[rr*8+cc]){rr+=dr;cc+=dc}
-   if(dmIn(rr,cc)&&b[rr*8+cc]&&!dmOwn(b[rr*8+cc],side)&&!seen.includes(rr*8+cc)){const cap=rr*8+cc;let r2=rr+dr,c2=cc+dc;while(dmIn(r2,c2)&&!b[r2*8+c2]){const t=r2*8+c2;const nb=b.slice();nb[t]=p;nb[i]=null;const more=dmCaps(nb,t,side,[...path,t],[...seen,cap]);if(more.length)out.push(...more);else out.push({path:[...path,t],caps:[...seen,cap]});r2+=dr;c2+=dc}}}
-  else{const rr=r+dr,cc=c+dc,r2=r+2*dr,c2=c+2*dc;if(dmIn(r2,c2)&&b[rr*8+cc]&&!dmOwn(b[rr*8+cc],side)&&!seen.includes(rr*8+cc)&&!b[r2*8+c2]){const t=r2*8+c2;const nb=b.slice();nb[t]=p;nb[i]=null;const more=dmCaps(nb,t,side,[...path,t],[...seen,rr*8+cc]);if(more.length)out.push(...more);else out.push({path:[...path,t],caps:[...seen,rr*8+cc]})}}}
+  if(K&&V.fly){let rr=r+dr,cc=c+dc;while(dmIn(rr,cc)&&!b[rr*N+cc]){rr+=dr;cc+=dc}
+   if(dmIn(rr,cc)&&b[rr*N+cc]&&!dmOwn(b[rr*N+cc],side)&&!seen.includes(rr*N+cc)){const cap=rr*N+cc;let r2=rr+dr,c2=cc+dc;while(dmIn(r2,c2)&&!b[r2*N+c2]){const t=r2*N+c2;const nb=b.slice();nb[t]=p;nb[i]=null;const more=dmCaps(nb,t,side,[...path,t],[...seen,cap]);if(more.length)out.push(...more);else out.push({path:[...path,t],caps:[...seen,cap]});r2+=dr;c2+=dc}}}
+  else{if(!K&&!V.back&&dr!==fw)continue;const rr=r+dr,cc=c+dc,r2=r+2*dr,c2=c+2*dc;if(dmIn(r2,c2)&&b[rr*N+cc]&&!dmOwn(b[rr*N+cc],side)&&!seen.includes(rr*N+cc)&&!b[r2*N+c2]){const t=r2*N+c2;const nb=b.slice();let np=p;if(V.mid&&!K&&((side==='w'&&r2===0)||(side==='b'&&r2===N-1)))np=p.toUpperCase();nb[t]=np;nb[i]=null;const more=dmCaps(nb,t,side,[...path,t],[...seen,rr*N+cc]);if(more.length)out.push(...more);else out.push({path:[...path,t],caps:[...seen,rr*N+cc]})}}}
  return out}
-function dmMoves(b,side){let caps=[];for(let i=0;i<64;i++)if(dmOwn(b[i],side))dmCaps(b,i,side,[i],[]).forEach(m=>caps.push(m));
- if(caps.length){const mx=Math.max(...caps.map(m=>m.caps.length));return caps.filter(m=>m.caps.length===mx)}
- const mv=[];for(let i=0;i<64;i++)if(dmOwn(b[i],side)){const p=b[i],K=p===p.toUpperCase(),r=(i/8)|0,c=i%8,fw=side==='w'?-1:1;
-  for(const[dr,dc]of[[1,1],[1,-1],[-1,1],[-1,-1]]){if(!K&&dr!==fw)continue;let rr=r+dr,cc=c+dc;while(dmIn(rr,cc)&&!b[rr*8+cc]){mv.push({path:[i,rr*8+cc],caps:[]});if(!K)break;rr+=dr;cc+=dc}}}
+function dmMoves(b,side){const V=DMV(),N=V.N,L=N*N;let caps=[];for(let i=0;i<L;i++)if(dmOwn(b[i],side))dmCaps(b,i,side,[i],[]).forEach(m=>caps.push(m));
+ if(caps.length){if(!V.maj)return caps;const mx=Math.max(...caps.map(m=>m.caps.length));return caps.filter(m=>m.caps.length===mx)}
+ const mv=[];for(let i=0;i<L;i++)if(dmOwn(b[i],side)){const p=b[i],K=p===p.toUpperCase(),r=(i/N)|0,c=i%N,fw=side==='w'?-1:1;
+  for(const[dr,dc]of[[1,1],[1,-1],[-1,1],[-1,-1]]){if(!K&&dr!==fw)continue;let rr=r+dr,cc=c+dc;while(dmIn(rr,cc)&&!b[rr*N+cc]){mv.push({path:[i,rr*N+cc],caps:[]});if(!K||!V.fly)break;rr+=dr;cc+=dc}}}
  return mv}
-function dmApply(b,m){const nb=b.slice();const f=m.path[0],t=m.path[m.path.length-1];let p=nb[f];nb[f]=null;m.caps.forEach(x=>nb[x]=null);const r=(t/8)|0;if(p==='w'&&r===0)p='W';if(p==='b'&&r===7)p='B';nb[t]=p;return nb}
-function dmEval(b){let s=0;for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const v=(p===p.toUpperCase()?3.2:1)+(p==='w'?(7-((i/8)|0))*.04:p==='b'?((i/8)|0)*.04:0)+(([27,28,35,36].includes(i))?.08:0);s+=p.toLowerCase()==='w'?v:-v}return s}
+function dmApply(b,m){const N=DMV().N;const nb=b.slice();const f=m.path[0],t=m.path[m.path.length-1];let p=nb[f];nb[f]=null;m.caps.forEach(x=>nb[x]=null);const r=(t/N)|0;if(p==='w'&&r===0)p='W';if(p==='b'&&r===N-1)p='B';nb[t]=p;return nb}
+function dmEval(b){const N=DMV().N,h=N/2;let s=0;for(let i=0;i<b.length;i++){const p=b[i];if(!p)continue;const r=(i/N)|0,c=i%N;const v=(p===p.toUpperCase()?3.2:1)+(p==='w'?(N-1-r)*.04:p==='b'?r*.04:0)+((r>=h-1&&r<=h&&c>=h-1&&c<=h)?.08:0);s+=p.toLowerCase()==='w'?v:-v}return s}
 function dmSearch(b,side,d,a,be){const ms=dmMoves(b,side);if(!ms.length)return {s:side==='w'?-99:99};if(d===0)return {s:dmEval(b)};let best=null;
  for(const m of ms){const r=dmSearch(dmApply(b,m),side==='w'?'b':'w',d-1,a,be).s;if(side==='w'){if(!best||r>best.s)best={s:r,m};a=Math.max(a,r)}else{if(!best||r<best.s)best={s:r,m};be=Math.min(be,r)}if(be<=a)break}return best}
 const DMC={cida:['#c0703a','#7a3d18'],juca:['#4f9a5a','#24552d'],damiao:['#4a7fb8','#22466f'],rainha:['#b04a7e','#5e1f43']};
 const dmO=()=>DMB.find(x=>x[0]===DM.opp)||DMB[1];
-const dmAv=(k,cls='pav')=>{const O=DMB.find(x=>x[0]===k)||DMB[1];const c=DMC[k]||['#555','#222'];return `<span class="${cls}" style="background:linear-gradient(135deg,${c[0]},${c[1]});color:#fff">${O[1].replace(/^(Dona|Seu|Mestre|A) /,'')[0]}</span>`};
-const dmSqN=i=>'abcdefgh'[i%8]+(8-((i/8)|0));
+const dmAv=(k,cls='pav')=>{const O=DMB.find(x=>x[0]===k)||DMB[1];return `<span class="${cls} dmimg">${avImg(k==='prof'?'w_book':O[7],'n','')}</span>`};
+const dmSqN=i=>{const N=DMV().N;return 'abcdefghij'[i%N]+(N-((i/N)|0))};
 const dmTxt=m=>m.path.map(dmSqN).join(m.caps.length?'x':'-');
 const dmView=()=>DM.vi==null?DM.b:DM.vi<0?dmInit():DM.hist[DM.vi].b;
 function dmSay(t){const e=$('#dmSay');if(e&&t){e.textContent=t;e.classList.remove('txin');void e.offsetWidth;e.classList.add('txin')}}
@@ -2018,12 +2035,12 @@ window.dmRender=dmRender;
 function dmRender(deal){const el=$('#dmBoard');if(!el)return;const B=dmView();const live=DM.on&&DM.vi==null;const ms=live&&!DM.over?dmMoves(DM.b,DM.turn):[];const mine=live&&!DM.over&&DM.turn===DM.you&&!DM.busy;const fromSet=new Set(mine?ms.map(m=>m.path[0]):[]);
  const dests=DM.sel!=null&&mine?ms.filter(m=>m.path[0]===DM.sel):[];const dmap={};dests.forEach(m=>dmap[m.path.at(-1)]=m.caps.length);
  const H=DM.vi!=null&&DM.vi>=0?DM.hist[DM.vi]:null;const last=DM.vi==null?(DM.last||[]):H?[H.m.path[0],H.m.path.at(-1)]:[];
- let h='',n=0;for(let k=0;k<64;k++){const vi=DM.you==='w'?k:63-k;const r=(vi/8)|0,c=vi%8,dark=(r+c)%2===1,p=B[vi];
+ const N=DMV().N,L=N*N;el.style.gridTemplateColumns=el.style.gridTemplateRows=`repeat(${N},1fr)`;let h='',n=0;for(let k=0;k<L;k++){const vi=DM.you==='w'?k:L-1-k;const r=(vi/N)|0,c=vi%N,dark=(r+c)%2===1,p=B[vi];
   h+=`<div class="dsq ${dark?'d':'l'}${DM.sel===vi&&mine?' sel':''}${last.includes(vi)?' lm':''}${fromSet.has(vi)?' can':''}" data-i="${vi}">${p?`<i class="dpc ${p.toLowerCase()}${p===p.toUpperCase()?' k':''}"${deal?` style="--d:${450+(n++)*16}ms"`:''}></i>`:''}${vi in dmap?`<b class="ddot${dmap[vi]?' cap':''}"></b>`:''}</div>`}
  el.innerHTML=h;el.classList.toggle('deal',!!deal);el.classList.toggle('viewing',DM.vi!=null);dmBars();
  const info=$('#dmInfo');if(info)info.innerHTML=DM.over?`<b>${DM.over}</b>`:DM.vi!=null?'<span class="mut">Vendo um lance anterior. Toque no tabuleiro ou em ⟩⟩ para voltar.</span>':DM.turn===DM.you?`<b>Sua vez</b>${ms.length&&ms[0].caps.length?` · <span style="color:var(--br)">Captura obrigatória${ms[0].caps.length>1?`: ${ms[0].caps.length} peças`:''}</span>`:''}`:`<span class="mut">${dmO()[1]} pensando…</span>`}
-function dmBars(){const O=dmO(),B=dmView();const cnt=x=>B.filter(p=>p&&p.toLowerCase()===x).length;const opp=DM.you==='w'?'b':'w';
- const cap=x=>{const l=12-cnt(x);return `<span class="dcap">${l?`<i class="dmini ${x}"></i>`.repeat(l)+`<small>${l}</small>`:''}</span>`};
+function dmBars(){if(DM.les!=null){$('#dmTop').innerHTML='';$('#dmBot').innerHTML='';return}const O=dmO(),B=dmView();const cnt=x=>B.filter(p=>p&&p.toLowerCase()===x).length;const opp=DM.you==='w'?'b':'w';
+ const ini=dmInit().filter(Boolean).length/2;const cap=x=>{const l=Math.max(0,ini-cnt(x));return `<span class="dcap">${l?`<i class="dmini ${x}"></i>`.repeat(l)+`<small>${l}</small>`:''}</span>`};
  $('#dmTop').innerHTML=`${dmAv(DM.opp)}<span class="nm">${O[1]} <small>${O[2]}</small>${DM.on?cap(DM.you):''}</span>${DM.busy?'<span class="dthink"><i></i><i></i><i></i></span>':''}`;
  $('#dmBot').innerHTML=`<span class="pav" style="background:var(--g);color:#fff;overflow:hidden;padding:0">${myAvHtml()}</span><span class="nm">${esc(S.name)} <small>Nível ${lvlOf(S.xp)}</small>${DM.on?cap(opp):''}</span>`}
 function dmList(){const el=$('#dmMoves');if(!el)return;if(!DM.hist.length){el.innerHTML='<span class="n" style="grid-column:1/-1">Sem lances ainda</span>';return}const cur=DM.vi==null?DM.hist.length-1:DM.vi;
@@ -2034,19 +2051,36 @@ function dmAnim(m,prev,dragged){const el=$('#dmBoard');const q=i=>el.querySelect
  if(pc&&dur&&pc.animate){const d=to.getBoundingClientRect();const fr=m.path.map(i=>{const r=q(i).getBoundingClientRect();return {transform:`translate(${r.left-d.left}px,${r.top-d.top}px)`}});pc.style.zIndex=3;pc.animate(fr,{duration:dur,easing:seg>1?'linear':'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>{pc.style.zIndex=''}}
  m.caps.forEach((x,j)=>{const sq=q(x),p=prev[x];if(!sq||!p)return;sq.insertAdjacentHTML('beforeend',`<i class="dpc dghost ${p.toLowerCase()}${p===p.toUpperCase()?' k':''}" style="animation-delay:${dur?Math.round(dur*(j+.6)/seg):0}ms"></i>`)})}
 function dmPlay(m,dragged){const prev=DM.b,mover=DM.turn;DM.b=dmApply(DM.b,m);DM.hist.push({b:DM.b.slice(),m,turn:mover,txt:dmTxt(m)});DM.last=[m.path[0],m.path.at(-1)];DM.sel=null;DM.vi=null;DM.turn=mover==='w'?'b':'w';snd(m.caps.length?'capture':'move');dmRender();dmAnim(m,prev,dragged);dmList()}
-function dmUser(m,dragged){dmPlay(m,dragged);if(m.caps.length&&Math.random()<.5)dmSay(rnd(dmO()[5]));if(!dmEnd())dmBot()}
-function dmEnd(force){if(DM.over)return true;const ms=dmMoves(DM.b,DM.turn);if(ms.length&&!force)return false;const youWin=!force&&DM.turn!==DM.you;DM.over=youWin?'Você venceu!':force?'Você desistiu.':'Você perdeu.';DM.tok++;DM.busy=false;
+function dmUser(m,dragged){if(DM.les!=null){dmPlay(m,dragged);dmLesCheck(m);return}dmPlay(m,dragged);if(m.caps.length&&Math.random()<.5)dmSay(rnd(dmO()[5]));if(!dmEnd())dmBot()}
+function dmEnd(force){if(DM.over||DM.les!=null)return true;const ms=dmMoves(DM.b,DM.turn);if(ms.length&&!force)return false;const youWin=!force&&DM.turn!==DM.you;DM.over=youWin?'Você venceu!':force?'Você desistiu.':'Você perdeu.';DM.tok++;DM.busy=false;
  S.dmh=S.dmh||{};const h=S.dmh[DM.opp]||(S.dmh[DM.opp]={w:0,l:0});youWin?h.w++:h.l++;save();dmSay(youWin?rnd(['Parabéns, jogou bem.','Ganhou essa. Revanche?']):rnd(['Foi boa a partida.','Volte quando quiser.']));snd(youWin?'win':'lose');
  if(youWin){confetti(150);gainXP(15,'Vitória nas damas');S.dmw=(S.dmw||0)+1;save()}$('#dmPost').hidden=false;dmRender();return true}
-async function dmBot(){if(DM.over||!DM.on)return;const tok=DM.tok;DM.busy=true;dmRender();await sleep(420+Math.random()*350);if(tok!==DM.tok)return;const O=dmO();const r=dmSearch(DM.b,DM.turn,[2,3,5,7][O[3]-1]||4,-1e9,1e9);let m=r.m;const all=dmMoves(DM.b,DM.turn);
+async function dmBot(){if(DM.over||!DM.on)return;const tok=DM.tok;DM.busy=true;dmRender();await sleep(420+Math.random()*350);if(tok!==DM.tok)return;const O=dmO();const r=dmSearch(DM.b,DM.turn,Math.max(1,([2,3,4,5,6,7][O[3]-1]||4)-(DMV().N>8?2:0)),-1e9,1e9);let m=r.m;const all=dmMoves(DM.b,DM.turn);
  if(O[3]===1&&Math.random()<.4)m=rnd(all);if(O[3]===2&&Math.random()<.15)m=rnd(all);DM.busy=false;if(!m)return dmEnd();dmPlay(m);if(m.caps.length&&Math.random()<.5)dmSay(rnd(O[6]));dmEnd()}
-function dmOpp(){const O=dmO();const st=$('#dmStage');if(st)st.innerHTML=`${dmAv(DM.opp,'ava dmstav swap')}<div style="min-width:0"><div class="row" style="gap:8px;align-items:center"><div class="big" style="font-size:22px;margin:0">${O[1]}</div><span class="tag">${O[2]}</span></div><div class="cb" style="margin-top:8px;font-size:14px">${esc(O[4])}</div></div>`;
+function dmVarUI(){$$('#dmVar button').forEach(x=>x.classList.toggle('on',x.dataset.v===DM.var));const d=$('#dmVarD');if(d)d.textContent=DMV().d}
+const sqI=n=>(8-(+n.slice(1)))*8+'abcdefgh'.indexOf(n[0]);
+const DMLES=[['Andar','Peças andam uma casa na diagonal, sempre para a frente. Mova a peça de c3.',{w:['c3'],b:['h8']},m=>!m.caps.length],
+ ['Capturar','Pule por cima da peça preta para capturá-la. Na damas, capturar é obrigatório.',{w:['d4'],b:['e5','h8']},m=>m.caps.length===1],
+ ['Captura em cadeia','Depois de capturar, se ainda der para pular outra peça, o lance continua. Capture as duas.',{w:['c3'],b:['d4','f6','a7']},m=>m.caps.length===2],
+ ['Lei da maioria','Duas peças podem capturar, mas vale a captura que come mais. Ache o lance certo.',{w:['c3','a3'],b:['d4','f6','b4','h8']},m=>m.caps.length===2],
+ ['Virar dama','Chegou na última fileira, a peça vira dama. Coroe a peça de a7.',{w:['a7'],b:['h6']},m=>((m.path.at(-1)/8)|0)===0],
+ ['Dama voadora','A dama anda e captura de longe, quantas casas quiser na diagonal. Capture com a dama.',{w:['a1:K'],b:['e5','h8']},m=>m.caps.length===1]];
+window.DMLES=DMLES;function dmLesList(){const el=$('#dmLes');if(!el)return;const d=S.dml||{};el.innerHTML=DMLES.map((l,i)=>`<button class="li" data-dml="${i}"><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="dlnum${d[i]?' ok':''}">${d[i]?icon('check'):i+1}</span><span><b>${l[0]}</b><br><span class="small mut">${l[1].split('.')[0]}.</span></span></span>${icon('chevron-right')}</button>`).join('');$('#dmLesN').textContent=`${Object.keys(d).length}/${DMLES.length}`}
+function dmLesson(i){const L=DMLES[i];if(!L)return dmSetup();DM.var='br';DM.les=i;DM.lesDone=false;DM.you='w';DM.tok++;DM.on=true;const b=Array(64).fill(null);L[2].w.forEach(x=>{const[q,k]=x.split(':');b[sqI(q)]=k?'W':'w'});L[2].b.forEach(x=>b[sqI(x)]='b');
+ DM.b=b;DM.turn='w';DM.sel=null;DM.over=false;DM.last=[];DM.busy=false;DM.hist=[];DM.vi=null;$('#dmSetup').hidden=true;$('#dmLive').hidden=false;$('#dmPost').hidden=true;$('#dmUndo').hidden=true;$('#dmQuit').hidden=true;
+ $('#dmLiveWho').innerHTML=`${dmAv('prof','pav')}<div style="flex:1;min-width:0"><b>Aula ${i+1} · ${L[0]}</b><div class="cb" id="dmSay" style="margin-top:6px;font-size:14px">${L[1]}</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" id="dmLR">${icon('rotate-ccw')}Repetir</button><button class="btn sm" id="dmLB">${icon('arrow-left')}Aulas</button><button class="btn sm pri" id="dmLN" hidden>Próxima${icon('arrow-right')}</button></div></div>`;
+ $('#dmLR').onclick=()=>dmLesson(i);$('#dmLB').onclick=()=>{snd('click');dmSetup()};$('#dmLN').onclick=()=>dmLesson(i+1<DMLES.length?i+1:-1);if(i+1>=DMLES.length)$('#dmLN').textContent='Concluir';
+ snd('click');dmRender(true);dmList()}
+function dmLesCheck(m){const L=DMLES[DM.les];if(L[3](m)){DM.lesDone=true;S.dml=S.dml||{};const first=!S.dml[DM.les];S.dml[DM.les]=1;save();if(first)gainXP(5,'Aula de damas');dmSay('Isso! '+rnd(['Perfeito.','Muito bem.','Exatamente.']));snd('correct');$('#dmLN').hidden=false;dmRender()}
+ else{dmSay('Quase. Leia a dica e tente de novo.');snd('wrong');const i=DM.les;setTimeout(()=>{if(DM.les===i&&!DM.lesDone)dmLesson(i)},1100)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dml]');if(b)dmLesson(+b.dataset.dml)});
+function dmOpp(){dmVarUI();dmLesList();const O=dmO();const st=$('#dmStage');if(st)st.innerHTML=`${dmAv(DM.opp,'ava dmstav swap')}<div style="min-width:0"><div class="row" style="gap:8px;align-items:center"><div class="big" style="font-size:22px;margin:0">${O[1]}</div><span class="tag">${O[2]}</span></div><div class="cb" style="margin-top:8px;font-size:14px">${esc(O[4])}</div></div>`;
  const el=$('#dmOpp');if(el)el.innerHTML=DMB.map(([k,n,e])=>{const h=(S.dmh||{})[k]||{w:0,l:0};return `<button class="bcard${DM.opp===k?' on':''}" data-dmo="${k}"><span class="bimg">${dmAv(k,'dmtile')}</span><span class="binfo"><b>${n}</b><span>${e} · ${h.w}V ${h.l}D</span></span>${h.w?`<span class="bwin">${icon('trophy')}</span>`:''}</button>`}).join('')}
-function dmSetup(){DM.tok=(DM.tok||0)+1;DM.on=false;DM.vi=null;DM.b=dmInit();DM.turn='w';DM.sel=null;DM.over=false;DM.last=[];DM.hist=[];DM.busy=false;$('#dmSetup').hidden=false;$('#dmLive').hidden=true;$('#dmIntro').hidden=true;dmOpp();dmRender()}
-function dmNew(){DM.tok=(DM.tok||0)+1;DM.on=true;DM.b=dmInit();DM.turn='w';DM.sel=null;DM.over=false;DM.last=[];DM.busy=false;DM.hist=[];DM.vi=null;
+function dmSetup(){DM.les=null;DM.lesDone=false;DM.tok=(DM.tok||0)+1;DM.on=false;DM.vi=null;DM.b=dmInit();DM.turn='w';DM.sel=null;DM.over=false;DM.last=[];DM.hist=[];DM.busy=false;$('#dmSetup').hidden=false;$('#dmLive').hidden=true;$('#dmIntro').hidden=true;dmOpp();dmRender()}
+function dmNew(){DM.les=null;DM.lesDone=false;$('#dmUndo').hidden=false;$('#dmQuit').hidden=false;DM.tok=(DM.tok||0)+1;DM.on=true;DM.b=dmInit();DM.turn='w';DM.sel=null;DM.over=false;DM.last=[];DM.busy=false;DM.hist=[];DM.vi=null;
  $('#dmSetup').hidden=true;$('#dmLive').hidden=false;$('#dmPost').hidden=true;const O=dmO();
- $('#dmLiveWho').innerHTML=`${dmAv(DM.opp,'pav')}<div style="flex:1;min-width:0"><b>${O[1]}</b> <span class="tag">${O[2]}</span><div class="cb" id="dmSay" style="margin-top:6px;font-size:14px">${rnd(['Boa partida.','Vamos lá.','Sem pressa. Pode começar.'])}</div></div>`;
- const I=$('#dmIntro');I.innerHTML=`<div class="vs"><div class="s"><span class="dmav" style="background:var(--g);overflow:hidden;padding:0">${myAvHtml()}</span><b>${esc(S.name)}</b><span class="small mut">${DM.you==='w'?'Brancas':'Pretas'}</span></div><div class="x">VS</div><div class="s">${dmAv(DM.opp,'dmav')}<b>${O[1]}</b><span class="small mut">${O[2]}</span></div></div>`;
+ $('#dmLiveWho').innerHTML=`${dmAv(DM.opp,'pav')}<div style="flex:1;min-width:0"><b>${O[1]}</b> <span class="tag">${O[2]}</span> <span class="small mut">· ${DMV().n}</span><div class="cb" id="dmSay" style="margin-top:6px;font-size:14px">${rnd(['Boa partida.','Vamos lá.','Sem pressa. Pode começar.'])}</div></div>`;
+ const I=$('#dmIntro');I.innerHTML=`<div class="vs"><div class="s"><span class="dmav" style="background:var(--g);overflow:hidden;padding:0">${myAvHtml()}</span><b>${esc(S.name)}</b><span class="small mut">${DM.you==='w'?'Brancas':'Pretas'}</span></div><div class="x">VS</div><div class="s">${dmAv(DM.opp,'dmav')}<b>${O[1]}</b><span class="small mut">${O[2]}</span></div></div><div class="dmvar">Damas ${DMV().n}</div>`;
  I.hidden=false;I.classList.remove('go');void I.offsetWidth;I.classList.add('go');clearTimeout(DM.it);DM.it=setTimeout(()=>{I.hidden=true},1500);
  snd('start');dmRender(true);dmList();if(innerWidth<900)window.scrollTo({top:0,behavior:'smooth'});
  if(DM.you!=='w'){const t=DM.tok;setTimeout(()=>{if(t===DM.tok)dmBot()},1600)}}
@@ -2054,10 +2088,10 @@ function dmUndo(){if(!DM.on||DM.over||DM.busy)return;const h=DM.hist.slice();whi
  DM.b=L?L.b.slice():dmInit();DM.turn=L?(L.turn==='w'?'b':'w'):'w';DM.last=L?[L.m.path[0],L.m.path.at(-1)]:[];DM.sel=null;DM.vi=null;snd('click');dmRender();dmList();if(DM.turn!==DM.you)dmBot()}
 /* clique e arrastar */
 const DMD={i:null};
-$('#dmBoard').addEventListener('pointerdown',e=>{const q=e.target.closest('.dsq');if(!q)return;if(DM.on&&DM.vi!=null){dmGoTo(null);return}if(!DM.on||DM.over||DM.busy||DM.turn!==DM.you)return;e.preventDefault();const i=+q.dataset.i;const ms=dmMoves(DM.b,DM.turn);
+$('#dmBoard').addEventListener('pointerdown',e=>{const q=e.target.closest('.dsq');if(!q)return;if(DM.on&&DM.vi!=null){dmGoTo(null);return}if(!DM.on||DM.lesDone||DM.over||DM.busy||DM.turn!==DM.you)return;e.preventDefault();const i=+q.dataset.i;const ms=dmMoves(DM.b,DM.turn);
  if(DM.sel!=null&&DM.sel!==i){const m=ms.filter(x=>x.path[0]===DM.sel&&x.path.at(-1)===i).sort((a,b)=>b.caps.length-a.caps.length)[0];if(m){dmUser(m,false);return}}
  if(ms.some(x=>x.path[0]===i)){if(DM.sel!==i){DM.sel=i;snd('click');dmRender()}DMD.i=i;DMD.x=e.clientX;DMD.y=e.clientY;DMD.on=false;DMD.id=e.pointerId;DMD.pc=$('#dmBoard').querySelector(`[data-i="${i}"] .dpc`);return}
- DM.sel=null;if(DM.b[i]&&dmOwn(DM.b[i],DM.you)&&ms.length&&ms[0].caps.length){const own=dmCaps(DM.b,i,DM.you,[i],[]);toast('Captura obrigatória',own.length?`Lei da maioria: vale a captura que come mais peças (${ms[0].caps.length}). As peças que podem jogar estão destacadas.`:'Quem pode capturar tem que capturar. As peças que podem jogar estão destacadas.','info')}dmRender()});
+ DM.sel=null;if(DM.b[i]&&dmOwn(DM.b[i],DM.you)&&ms.length&&ms[0].caps.length){const own=dmCaps(DM.b,i,DM.you,[i],[]);toast('Captura obrigatória',own.length&&DMV().maj?`Lei da maioria: vale a captura que come mais peças (${ms[0].caps.length}). As peças que podem jogar estão destacadas.`:'Quem pode capturar tem que capturar. As peças que podem jogar estão destacadas.','info')}dmRender()});
 const dmDragEnd=e=>{if(DMD.i==null||e.pointerId!==DMD.id)return;const was=DMD.on,from=DMD.i;if(DMD.f)DMD.f.remove();if(DMD.pc)DMD.pc.classList.remove('dsrc');DMD.i=null;DMD.on=false;DMD.f=null;if(!was||e.type==='pointercancel')return;
  const t=document.elementFromPoint(e.clientX,e.clientY),q=t&&t.closest('#dmBoard .dsq');if(!q)return;const i=+q.dataset.i;if(i===from)return;const m=dmMoves(DM.b,DM.turn).filter(x=>x.path[0]===from&&x.path.at(-1)===i).sort((a,b)=>b.caps.length-a.caps.length)[0];if(m)dmUser(m,true)};
 addEventListener('pointermove',e=>{if(DMD.i==null||e.pointerId!==DMD.id||!DMD.pc)return;const bd=$('#dmBoard');if(!DMD.on){if(Math.hypot(e.clientX-DMD.x,e.clientY-DMD.y)<5)return;DMD.on=true;const w=DMD.pc.getBoundingClientRect().width;const f=DMD.pc.cloneNode();f.classList.add('dfly');f.style.width=w+'px';bd.appendChild(f);DMD.f=f;DMD.pc.classList.add('dsrc')}
@@ -2068,7 +2102,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('#dmMoves [data-d
  const o=e.target.closest('[data-dmo]');if(o&&!DM.on){DM.opp=o.dataset.dmo;snd('click');dmOpp()}});
 VIEWS.damas={enter(){if(!DM.on)dmSetup();else{dmRender();dmList()}}};
 $('#dmQuit').onclick=()=>{if(DM.over||!DM.on)return;dmEnd(true)};$('#dmUndo').onclick=dmUndo;$('#dmRe').onclick=()=>{snd('click');dmNew()};$('#dmBack').onclick=()=>{snd('click');dmSetup()};
-seg('#dmCol',d=>{DM.you=d.c;if(!DM.on)dmRender()});$('#dmGo').onclick=()=>dmNew();
+seg('#dmCol',d=>{DM.you=d.c;if(!DM.on)dmRender()});seg('#dmVar',d=>{if(DM.on)return;DM.var=d.v;S.dmv=d.v;save();snd('click');DM.b=dmInit();dmVarUI();dmRender(true)});$('#dmGo').onclick=()=>dmNew();
 VIEWS.minigames={enter(){if(!G.g)mgGrid()},leave(){if(G.t){mgStop();G.g=null;$('#mgList').hidden=false;$('#mgRun').hidden=true}}};
 
 /* ======================= PROFILE ======================= */

@@ -10,7 +10,14 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Impedir mentira em "esta conta é minha" → **feito**: conectar conta
 - Verificação parecia golpe/difícil → **feito**: Lichess com login oficial em 1 clique; Chess.com com texto claro ("não pedimos senha")
 - Salvar conta conectada e não pedir de novo → **feito** (`S.verAcc`)
-- Damas: animação de entrada, setas de voltar/avançar, lista de lances, tudo igual ao xadrez → **em andamento**
-- Damas: arrastar peças → **em andamento**
+- Damas: animação de entrada (VS), setas, lista de lances, desfazer, igual ao xadrez → **feito**
+- Damas: arrastar peças → **feito**
+- Damas: retratos nos bots (6 bots), destaque das peças que podem jogar → **feito**
+- Damas: variantes (Brasileira, Internacional 10×10, Americana, Russa) → **feito**
+- Damas: aulas (6 lições interativas) → **feito**
+- Captura obrigatória 'bugada' → era a lei da maioria; agora explica na hora → **feito**
+- Xadrez: modo personalizar (montar posição, escolher peças de cada lado e bot, iniciar dali) → pendente
+- Minigame de plataforma (pular de fase em fase, peças como inimigos, dificuldade crescente); corrigir tiro (peças sobrepostas) → pendente
+- Tabuleiro da tela inicial mais realista/estúdio (relevo, destaque) → pendente
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
