@@ -41,5 +41,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Dicas do Fenrir repetidas/fracas → **feito**: 120 dicas práticas por nível (`TIPS2`, fonte `dev/tips.py`) × 25 aberturas marrentas; não repete até esgotar; 75% do nível do jogador
 - Recarregar a página repetia a fala com som → **feito**: mesma fala, sem som, se recarregar em até 15 min (`S.homeMsg`)
 - Som de digitação incômodo → **feito**: seno suave, mais baixo, 1 a cada 3 letras
+- Assistir: bandeiras viravam texto 'UA' no Windows → imagem (flagcdn); avatar sem foto = círculo com iniciais e anel dourado p/ titulados; narrador no topo e comentando periodicamente; fala envelhece e some após alguns lances; mate some quando deixa de existir; zera ao trocar de partida → **feito**
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
