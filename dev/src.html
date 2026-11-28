@@ -597,6 +597,15 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
 .edcnt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:13px}.edcnt>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--s1);border-radius:10px;padding:8px 10px}.edcnt b{margin-right:4px}
 .edcnt span{display:inline-flex;align-items:center;font-weight:800}.edcnt i{width:20px;height:20px;background-size:100% 100%;display:inline-block}
 .edbot{display:flex;align-items:center;gap:10px;background:var(--s1);border-radius:12px;padding:10px;margin-top:14px}.edbot .ava{width:44px;height:44px;border-radius:12px}
+.xpf{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px;background:linear-gradient(120deg,#1b2230,var(--s1) 60%)}
+.xpfav{width:72px;height:72px;border-radius:16px;object-fit:cover;flex:none;box-shadow:0 6px 16px #0006,0 0 0 2px #ffffff14}
+.xpfmono{display:grid;place-items:center;background:linear-gradient(135deg,#3a4458,#222935);font:800 30px/1 var(--wm);color:#fff}
+.xpfi{flex:1;min-width:200px}.xpfn{font:800 22px/1.1 var(--wm)}.xttl{background:#b5862c;color:#fff;font-weight:800;font-size:12px;padding:2px 6px;border-radius:6px}
+.xpfr{gap:14px;margin-top:6px;font-size:13px;color:var(--mut)}.xpfr span{display:inline-flex;align-items:center;gap:4px}.xpfr b{color:var(--ink)}
+.xpfb{display:flex;flex-direction:column;gap:6px}
+.xacc{flex-direction:row!important;align-items:center;gap:8px!important}.xaccav{width:30px;height:30px;border-radius:8px;object-fit:cover;flex:none;font-size:14px}.xacct{display:flex;flex-direction:column}
+@media (max-width:600px){.xpfb{flex-direction:row;width:100%}.xpfb>*{flex:1}}
+.xaccs:empty{display:none}.xaccs{margin-top:10px}.xacc{border:0;background:var(--s2);border-radius:10px;padding:8px 12px;text-align:left;display:flex;flex-direction:column;gap:1px;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff0d}.xacc:hover{box-shadow:inset 0 0 0 1px var(--br)}.xacc b{font-size:13.5px}.xacc span{font-size:11.5px;color:var(--mut)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:380;width:100%;height:100%}
 .bar{display:none}
 .foot-note{color:var(--dim);font-size:12px;margin-top:28px}
@@ -709,9 +718,9 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
      <div class="grid g2">
       <div class="card">
        <h2><svg class="i" data-i="scan-search" style="color:#26c2a3"></svg>Raio-X de conta</h2>
-       <p class="mut small" style="margin-top:0">Analiso as partidas de uma conta num período inteiro: brilhantes por mês, precisão, aberturas, evolução de rating e cada partida com seus lances especiais. Partidas já analisadas ficam salvas.</p>
+       <p class="mut small" style="margin-top:0">Analiso as partidas de qualquer conta do Chess.com ou Lichess: brilhantes por mês, precisão, aberturas, evolução de rating e cada partida. Cada conta fica salva aqui para você acompanhar; isso não mexe no seu perfil do site.</p>
        <div class="seg" id="xSite"><button class="on" data-s="chesscom">Chess.com</button><button data-s="lichess">Lichess</button></div>
-       <input type="text" id="xUser" placeholder="nome de usuário" autocomplete="off"><div class="list" style="margin-top:8px"><button class="toggle" id="xMine"><span>Esta conta é minha <span class="small mut" id="xMineSub">(conectar)</span></span><span class="sw"></span></button></div>
+       <input type="text" id="xUser" placeholder="nome de usuário" autocomplete="off"><button class="toggle" id="xMine" hidden></button><div id="xAccs" class="xaccs"></div>
        <label class="f">Período</label>
        <div class="seg" id="xPer"><button data-p="1m">Este mês</button><button data-p="3m">3 meses</button><button data-p="6m">6 meses</button><button data-p="12m">1 ano</button><button class="on" data-p="all">Tudo</button></div>
        <label class="f" style="margin-top:0">Máximo de partidas</label>
@@ -912,7 +921,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='46';
+const AVER='48';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1662,7 +1671,7 @@ function verifyAcc(){const u=$('#xUser').value.trim();const site=XS.site;
    if(JSON.stringify(j).toUpperCase().includes(code)){S.verAcc=S.verAcc||{};S.verAcc[site]=u.toLowerCase();S.myAcc=S.myAcc||{};S.myAcc[site]=u;save();M.close();xMineSync();$('#xMine').classList.add('on');snd('win');toast('Conta verificada')}
    else m.innerHTML='<span style="color:var(--red)">Código ainda não aparece no perfil. Salve e tente de novo.</span>'}
   catch(e){m.innerHTML='<span style="color:var(--red)">Não consegui acessar o site agora. Tente de novo.</span>'}}}
-document.addEventListener('click',e=>{const b=e.target.closest('#xMine');if(!b)return;snd('click');if(b.classList.contains('on')){b.classList.remove('on');return}
+document.addEventListener('click',e=>{const b=e.target.closest('#xMine');if(!b||b.hidden)return;snd('click');if(b.classList.contains('on')){b.classList.remove('on');return}
  if(isVer(XS.site,$('#xUser').value)){b.classList.add('on');return}verifyAcc()});
 document.addEventListener('input',e=>{if(e.target.id!=='xUser')return;xMineSync();if(isVer(XS.site,e.target.value))$('#xMine').classList.add('on')});
 $('#anNew').onclick=()=>{anAuto(false);AN.token++;POOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;$('#anInput').hidden=false;$('#anRun').hidden=true};
@@ -2158,7 +2167,7 @@ VIEWS.minigames={enter(){if(!G.g)mgGrid()},leave(){if(G.t){mgStop();G.g=null;$('
 $('#setName').onchange=e=>{const v=nameClean(e.target.value);if(e.target.value.trim()&&!v)toast('Escolha outro nome','Esse não dá para usar aqui','info');S.name=v||'Você';save();hdr();VIEWS.perfil.enter()};
 document.addEventListener('click',e=>{if(!e.target.closest('#pfAv'))return;snd('click');const M=modal(`<button class="iconbtn x" data-close>${icon('x')}</button><h2 style="justify-content:center">Sua foto de perfil</h2><div id="pfPick"></div><button class="btn pri wide" data-close style="margin-top:12px">Pronto</button>`,'wide');avPicker(M.el.querySelector('#pfPick'),()=>{$('#pfAv').innerHTML=myAvHtml()})});
 VIEWS.perfil={enter(){const L=lvlOf(S.xp),a=need(L),b=need(L+1);$('#pfName').textContent=S.name;$('#setName').value=S.name;$('#pfAv').innerHTML=myAvHtml();$('#pfAv').style.overflow='hidden';$('#pfLvl').textContent=`Nível ${L} · ${titleOf(L)}`;$('#pfXpT').textContent=`${S.xp} XP no total`;$('#pfXpN').textContent=`faltam ${b-S.xp} XP para o nível ${L+1}`;$('#pfXp').style.width=Math.round((S.xp-a)/(b-a)*100)+'%';
- $('#pfTrophy').innerHTML=trophies();$$('#pfTrophy>div').forEach((d,i)=>{d.style.cursor='pointer';d.onclick=()=>clsGames(CL[i])});
+ pfPinCard();$('#pfTrophy').innerHTML=trophies();$$('#pfTrophy>div').forEach((d,i)=>{d.style.cursor='pointer';d.onclick=()=>clsGames(CL[i])});
  const A=ACH();$('#pfAchN').textContent=`${A.filter(x=>S.ach[x[0]]||x[3]>=x[4]).length}/${A.length}`;
  $('#pfAch').innerHTML=A.map(([id,n,d,v,g])=>{const done=S.ach[id]||v>=g;return `<div class="ach${done?' done':''}"><div class="medal">${done?icon('award'):icon('lock','width:18px;height:18px')}</div><div style="flex:1"><b>${n}</b><div class="mut small">${d}</div>${done?'':`<div class="prog gold" style="margin-top:6px"><i style="width:${Math.min(100,v/g*100)}%"></i></div>`}</div><span class="small mut">${Math.min(v,g)}/${g}</span></div>`}).join('');
  const tot=CL.reduce((s,k)=>s+(S.cls[k]||0),0);
@@ -2171,7 +2180,7 @@ $('#pfYes').onclick=()=>{const set=S.set;S=clone(DEF);S.set=set;save();$('#pfCon
 const XS={site:'chesscom',n:99999,per:'all',depth:9,tok:0};
 const XKEY='bc_xcache';let XC={};try{XC=JSON.parse(localStorage.getItem(XKEY)||'{}')}catch(e){XC={}}
 const xcSave=()=>{const ks=Object.keys(XC);if(ks.length>6000){ks.sort((a,b)=>(XC[a].d||'').localeCompare(XC[b].d||''));ks.slice(0,ks.length-6000).forEach(k=>delete XC[k])}const recent=ks.slice().sort((a,b)=>(XC[b].d||'').localeCompare(XC[a].d||''));recent.forEach((k,i)=>{const g=XC[k];if(g&&g.pgn&&i>250&&!(g.cnt&&(g.cnt.brilliant||g.cnt.great)))delete g.pgn});try{localStorage.setItem(XKEY,JSON.stringify(XC))}catch(e){try{for(const k in XC)delete XC[k].pgn;localStorage.setItem(XKEY,JSON.stringify(XC))}catch(_){}}};
-seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m==='prof';if(d.m==='prof'&&S.xray&&!$('#xOut').children.length)renderXray(S.xray);if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
+seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m==='prof';if(d.m==='prof'&&S.xray&&!$('#xOut').children.length)renderXray(S.xray);if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xAccs();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
 seg('#xSite',d=>{XS.site=d.s;xLink();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')});seg('#xN',d=>XS.n=+d.n);seg('#xPer',d=>{XS.per=d.p;xLink()});seg('#xDepth',d=>XS.depth=+d.d);
 const perStart=()=>{const d=new Date();const m={'1m':0,'3m':2,'6m':5,'12m':11}[XS.per];if(m==null)return null;return new Date(d.getFullYear(),d.getMonth()-m,1)};
 const xLink=()=>{const u=$('#xUser').value.trim();const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0');const st=perStart();
@@ -2239,8 +2248,31 @@ async function runXray(text,u,fromApi){XS.mine=!!($('#xMine')&&$('#xMine').class
   ops:Object.entries(ops).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([n,o])=>({n,g:o.n,sc:Math.round(o.pts/o.n*100)})),
   months:Object.values(months).sort((a,b)=>b.k.localeCompare(a.k)).map(m=>({...m,acc:Math.round(m.acc/m.n)})),
   elo:chron.map(g=>g.elo).filter(Boolean),accs:chron.map(g=>g.acc||0),gids:G.map(g=>g.gid)};
- R.mine=XS.mine;if(R.mine){S.myAcc=S.myAcc||{};S.myAcc[XS.site]=u;S.xray=R}else S.xrayO=R;save();act();snd('win');checkAch();renderXray(R)}
-function renderXray(R){const out=$('#xOut');const G=(R.gids||[]).map(id=>XC[id]).filter(Boolean);const tot=CL.reduce((a,k)=>a+R.cnt[k],0)||1;const e0=R.elo[0],e1=R.elo[R.elo.length-1];
+ R.mine=false;R.site=XS.site;R.user=u;if(u){S.xs=S.xs||{};const key=XS.site+':'+u.toLowerCase();S.xs[key]={...R,at:Date.now()};const ks=Object.keys(S.xs).sort((a,b)=>S.xs[b].at-S.xs[a].at);ks.slice(8).forEach(k=>delete S.xs[k]);S.myAcc=S.myAcc||{};S.myAcc[XS.site]=u}S.xray=R;xAccs();save();act();snd('win');checkAch();renderXray(R)}
+const XPF={};
+async function xPf(site,u){const k=site+':'+u.toLowerCase();if(XPF[k])return XPF[k];const sv=S.xs&&S.xs[k]&&S.xs[k].pf;if(sv&&Date.now()-(sv.t||0)<864e5)return XPF[k]=sv;
+ try{let pf;if(site==='lichess'){const j=await (await fetch('https://lichess.org/api/user/'+encodeURIComponent(u))).json();const pr=j.perfs||{};pf={n:j.username,name:[j.profile&&j.profile.realName].filter(Boolean)[0]||'',title:j.title||'',av:'',url:'https://lichess.org/@/'+j.username,r:[['Blitz',pr.blitz&&pr.blitz.rating],['Rápida',pr.rapid&&pr.rapid.rating],['Bala',pr.bullet&&pr.bullet.rating]].filter(x=>x[1])}}
+  else{const [a,b]=await Promise.all(['','/stats'].map(x=>fetch('https://api.chess.com/pub/player/'+encodeURIComponent(u.toLowerCase())+x).then(r=>r.json())));pf={n:a.username||u,name:a.name||'',title:a.title||'',av:a.avatar||'',url:a.url||('https://www.chess.com/member/'+u),r:[['Blitz',b.chess_blitz&&b.chess_blitz.last.rating],['Rápida',b.chess_rapid&&b.chess_rapid.last.rating],['Bala',b.chess_bullet&&b.chess_bullet.last.rating]].filter(x=>x[1])}}
+  pf.t=Date.now();if(S.xs&&S.xs[k]){S.xs[k].pf=pf;save()}return XPF[k]=pf}catch(e){return null}}
+const xAvH=(pf,u,cls='xpfav')=>pf&&pf.av?`<img class="${cls}" src="${esc(pf.av)}" alt="" referrerpolicy="no-referrer">`:`<span class="${cls} xpfmono">${esc((u||'?')[0].toUpperCase())}</span>`;
+async function xPfCard(R){const out=$('#xOut');if(!out||!R.user)return;out.querySelectorAll('.xpf').forEach(x=>x.remove());const site=R.site||XS.site,k=site+':'+R.user.toLowerCase();
+ const card=document.createElement('div');card.className='card xpf';out.prepend(card);
+ const draw=pf=>{const pin=S.xpin===k;card.innerHTML=`${xAvH(pf,R.user)}<div class="xpfi"><div class="row" style="gap:8px;align-items:center">${pf&&pf.title?`<span class="xttl">${esc(pf.title)}</span>`:''}<b class="xpfn">${esc(pf?pf.n:R.user)}</b><span class="tag">${site==='lichess'?'Lichess':'Chess.com'}</span></div>
+  ${pf&&pf.name?`<div class="small mut">${esc(pf.name)}</div>`:''}<div class="row xpfr">${(pf&&pf.r||[]).map(([n,v])=>`<span><b>${v}</b> ${n}</span>`).join('')}</div>
+  <div class="small mut" style="margin-top:6px">Os brilhantes e números abaixo são desta conta.</div></div>
+  <div class="xpfb"><a class="btn sm" href="${esc(pf?pf.url:'#')}" target="_blank" rel="noopener">${icon('external-link')}Perfil oficial</a><button class="btn sm${pin?' pri':''}" id="xPin">${icon(pin?'check':'pin')}${pin?'Destacada no perfil':'Destacar no meu perfil'}</button></div>`;
+  card.querySelector('#xPin').onclick=()=>{S.xpin=pin?null:k;save();snd('click');toast(pin?'Removida do perfil':'Conta destacada',pin?'':'Aparece no seu perfil com foto e link oficial','info');draw(pf)}};
+ draw(null);const pf=await xPf(site,R.user);if(pf&&card.isConnected)draw(pf);xAccs()}
+function pfPinCard(){const k=S.xpin,r=k&&S.xs&&S.xs[k];let el=$('#pfPin');if(!r){if(el)el.remove();return}
+ if(!el){el=document.createElement('div');el.id='pfPin';el.className='card xpf';el.style.marginBottom='14px';const t=$('#pfTrophy');if(!t)return;t.closest('.card').before(el)}
+ const pf=r.pf;el.innerHTML=`${xAvH(pf,r.user)}<div class="xpfi"><span class="small mut">Conta em destaque</span><div class="row" style="gap:8px;align-items:center">${pf&&pf.title?`<span class="xttl">${esc(pf.title)}</span>`:''}<b class="xpfn">${esc(pf?pf.n:r.user)}</b><span class="tag">${r.site==='lichess'?'Lichess':'Chess.com'}</span></div>
+ <div class="row xpfr"><span>${ic('brilliant',18)}<b>${r.cnt.brilliant}</b> brilhantes</span><span><b>${r.acc}%</b> precisão</span><span><b>${r.n}</b> partidas</span>${(pf&&pf.r||[]).slice(0,2).map(([n,v])=>`<span><b>${v}</b> ${n}</span>`).join('')}</div></div>
+ <div class="xpfb"><a class="btn sm" href="${esc(pf?pf.url:'#')}" target="_blank" rel="noopener">${icon('external-link')}Perfil oficial</a><button class="btn sm" data-xacc="${esc(k)}" onclick="location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=true},50)">${icon('scan-search')}Ver Raio-X</button></div>`;
+ if(!pf)xPf(r.site,r.user).then(p=>{if(p)pfPinCard()})}
+function xAccs(){const el=$('#xAccs');if(!el)return;const L=Object.entries(S.xs||{}).sort((a,b)=>b[1].at-a[1].at);if(!L.length){el.innerHTML='';return}
+ el.innerHTML=`<span class="small mut">Contas já analisadas</span><div class="row" style="gap:6px;margin-top:6px">${L.map(([k,r])=>`<button class="xacc" data-xacc="${esc(k)}">${xAvH(r.pf,r.user,'xaccav')}<span class="xacct"><b>${esc(r.pf?r.pf.n:r.user)}</b><span>${r.site==='lichess'?'Lichess':'Chess.com'} · ${r.n} partidas</span></span></button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-xacc]');if(!b)return;const r=(S.xs||{})[b.dataset.xacc];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;xLink();renderXray(r);$('#xOut').scrollIntoView({behavior:'smooth',block:'start'})});
+function renderXray(R){setTimeout(()=>xPfCard(R),0);const out=$('#xOut');const G=(R.gids||[]).map(id=>XC[id]).filter(Boolean);const tot=CL.reduce((a,k)=>a+R.cnt[k],0)||1;const e0=R.elo[0],e1=R.elo[R.elo.length-1];
  const spark=(arr,col,mn,mx)=>{if(arr.length<2)return'';const W=300,H=60;mn=mn??Math.min(...arr)-10;mx=mx??Math.max(...arr)+10;const pts=arr.map((v,i)=>[i*W/(arr.length-1),H-4-(v-mn)/((mx-mn)||1)*(H-8)]);return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:60px;display:block"><path d="M0 ${H} ${pts.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')} L${W} ${H}Z" fill="${col}22"/><polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}" vector-effect="non-scaling-stroke"/></svg>`};
  const resTxt={w:'Vitória',d:'Empate',l:'Derrota','?':'—'},resCol={w:'var(--g)',d:'var(--mut)',l:'var(--red)','?':'var(--mut)'};
  const maxBr=Math.max(1,...R.months.map(m=>m.br));const perTxt={'1m':'este mês','3m':'últimos 3 meses','6m':'últimos 6 meses','12m':'último ano','all':'todo o período'}[R.per]||'';
@@ -2257,7 +2289,7 @@ function renderXray(R){const out=$('#xOut');const G=(R.gids||[]).map(id=>XC[id])
  const drawGames=only=>{$('#xGames').innerHTML=G.filter(g=>!only||(g.cnt.brilliant||0)>0).slice(0,150).map(g=>`<button class="li" data-xg="${g.gid}"><span><b>vs ${esc(g.opp||'?')}</b><br><span class="small mut">${esc(g.d.split('-').reverse().join('/'))} · ${esc(g.op)}</span></span><span class="row" style="flex-wrap:nowrap;gap:6px">${g.cnt.brilliant?`<span class="row" style="gap:3px;flex-wrap:nowrap">${ic('brilliant',18)}<b>${g.cnt.brilliant}</b></span>`:''}${g.cnt.great?`<span class="row" style="gap:3px;flex-wrap:nowrap">${ic('great',18)}<b>${g.cnt.great}</b></span>`:''}<b style="color:${resCol[g.res]}">${resTxt[g.res]}</b><span class="tag">${g.acc??'–'}%</span></span></button>`).join('')||'<p class="mut small" style="margin:0">Nenhuma partida com brilhante nesse período.</p>'};
  let only=false;drawGames(false);$('#xOnlyBr').onclick=()=>{only=!only;$('#xOnlyBr').classList.toggle('on',only);snd('click');drawGames(only)};
  const best=R.months.slice().sort((a,b)=>b.br-a.br)[0],fav=R.ops[0];const c=Coach($('#xCoach2'),'pipo','Fenrir');
- c.say(`${R.mine===false?'<span class="tag" style="background:#3a2e1a;color:var(--gold)">Conta de outro jogador · não soma no seu perfil</span><br>':''}<b>Raio-X de ${esc(R.u)}</b> (${perTxt}): ${R.n} partidas, <b>${R.cnt.brilliant} brilhante${R.cnt.brilliant===1?'':'s'}</b> e ${R.cnt.great} ótimo${R.cnt.great===1?'':'s'}, precisão média de <b>${R.acc}%</b>.${best&&best.br?` Seu melhor mês foi <b>${mLabel(best.k)}</b>, com ${best.br} brilhante${best.br>1?'s':''}.`:''}${fav?` Abertura mais jogada: <b>${esc(fav.n)}</b> (${fav.sc}% de aproveitamento).`:''}`,R.cnt.brilliant?'w':'h','good');
+ c.say(`<b>Raio-X de ${esc(R.u)}</b> (${perTxt}): ${R.n} partidas, <b>${R.cnt.brilliant} brilhante${R.cnt.brilliant===1?'':'s'}</b> e ${R.cnt.great} ótimo${R.cnt.great===1?'':'s'}, precisão média de <b>${R.acc}%</b>.${best&&best.br?` Seu melhor mês foi <b>${mLabel(best.k)}</b>, com ${best.br} brilhante${best.br>1?'s':''}.`:''}${fav?` Abertura mais jogada: <b>${esc(fav.n)}</b> (${fav.sc}% de aproveitamento).`:''}`,R.cnt.brilliant?'w':'h','good');
  out.onclick=e=>{const b=e.target.closest('[data-xg]');if(!b)return;const g=XC[b.dataset.xg];if(g&&!g.pgn){toast('Partida antiga sem cópia salva','Analise de novo pelo Raio-X para abrir','info');return}if(g&&g.pgn){const first=g.best&&g.best.find(x=>x[0]==='brilliant');AN.pending={pgn:g.pgn,you:g.you,ply:first?first[1]:0,noRec:!R.mine,xg:g.gid};setSeg('#anMode','m','game');$('#anProf').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()}}}
 
 /* ======================= CONTA / NUVEM / RANKING ======================= */

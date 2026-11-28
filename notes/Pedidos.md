@@ -23,5 +23,8 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Tabuleiro da tela inicial mais realista/estúdio (relevo, destaque) → pendente
 - Brilhantes descontados ao reanalisar / contas de outros → **feito**: reanálise nunca desconta; só soma se for o mesmo lado; reparo único do total
 - Peças Tripulação bugadas → **feito**: refeitas em 2D (base clássica + acessórios)
+- Verificação dá muito trabalho → **feito**: removida; contas analisadas ficam salvas à parte, sem somar no perfil
+- Login com Google → explicado: não prova dono da conta de xadrez; serviria só p/ salvar na nuvem (precisa projeto Firebase do Gustavo) → pendente de decisão
+- Mostrar foto e nick oficial da conta analisada; destacar no perfil → **feito**
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)

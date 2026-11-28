@@ -20,11 +20,12 @@ Resumo do estado do trabalho para retomar sem reler código. Pedidos em [[Pedido
 - Patches: `patchNN.py` com `R(a,b)` (troca exata, falha se não achar).
 - Teste: Playwright em `localhost:8765` (servidor na pasta xeque-lab).
 - Push: `git pull --rebase` antes (a Action de notícias commita sozinha).
-- `AVER` (cache dos assets): hoje `46`.
+- `AVER` (cache dos assets): hoje `48`.
 
 ## Estado (v35–v36)
 - Raio-X ao vivo: aviso "pode sair desta tela", estatísticas ao vivo (#xLS), lista "Analisadas agora" (#xLive). Clicar numa partida pausa o Raio-X e abre a análise.
-- "Esta conta é minha" exige conectar:
+- **Verificação removida (dava trabalho).** Raio-X de qualquer conta fica salvo em `S.xs[site:user]` (lista "Contas já analisadas", máx. 8) e NÃO soma no perfil do site. Cartão `xPfCard` mostra foto, nick, título e ratings do perfil oficial (API Chess.com/Lichess) + link. "Destacar no meu perfil" → `S.xpin`, cartão `pfPinCard()` no Perfil.
+- (antigo, desativado) "Esta conta é minha" exigia conectar:
   - Lichess: botão **Entrar com Lichess** (OAuth PKCE, client_id `brutalchess-site`, sem escopo; token revogado logo depois).
   - Chess.com: código público `BRUTAL-XXXXX` em Configurações → Perfil → Localização (Chess.com não tem login para sites).
   - Fica salvo em `S.verAcc[site]`; não pede de novo para aquela conta.
