@@ -61,8 +61,15 @@ for k,f in [('jade','a_full.png'),('leo','b_full.png')]:
         fr[i]=Image.fromarray(A)
     save(k,{'n':fr[0],'h':fr[1],'t':fr[2],'s':fr[3]})
 save('gustavo',{'n':Image.open(SP+'/gem/c_full.png')})
-sheet=Image.new('RGB',(4*130,7*130),(30,30,30))
-for i,k in enumerate(['lia','nina','tonho','jade','leo','gustavo']):
+
+import glob
+for f in sorted(glob.glob(SP+'/fig/*.png')):
+    k=os.path.basename(f)[:-4];im=Image.open(f);P=panels_grid(im);P=sorted(P,key=lambda b:b[0])
+    if len(P)!=4:W=im.width//4;P=[(i*W,0,(i+1)*W,im.height) for i in range(4)];print('fallback',k)
+    fr=[im.crop(b) for b in P];save(k,{'n':fr[0],'h':fr[1],'t':fr[2],'s':fr[3]})
+ALL=['lia','nina','tonho','jade','leo','gustavo']+sorted(os.path.basename(f)[:-4] for f in glob.glob(SP+'/fig/*.png'))
+sheet=Image.new('RGB',(4*130,len(ALL)*130),(30,30,30))
+for i,k in enumerate(ALL):
     for j,m in enumerate('nhts'):
         p=f'{G}/out/{k}_{m}.webp'
         if os.path.exists(p):sheet.paste(Image.open(p).resize((126,126)),(j*130,i*130))

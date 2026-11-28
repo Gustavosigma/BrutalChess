@@ -4,7 +4,7 @@ SP=os.path.dirname(os.path.abspath(__file__))
 def fade(im,size):
     im=im.convert('RGBA').resize((size,size),Image.LANCZOS)
     m=Image.new('L',(size,size),0);d=ImageDraw.Draw(m)
-    d.ellipse((-size*.12,-size*.05,size*1.12,size*1.35),fill=255)
+    d.ellipse((size*.07,size*.02,size*.93,size*1.25),fill=255)
     m=m.filter(ImageFilter.GaussianBlur(size*.07))
     a=im.split()[3];im.putalpha(Image.fromarray(__import__('numpy').minimum(__import__('numpy').array(a),__import__('numpy').array(m))))
     return im
@@ -12,7 +12,7 @@ def uri(im,q=82):
     b=io.BytesIO();im.save(b,'WEBP',quality=q,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 W=SP+'/wolf/'
 # mascote: expressões do lobo (com fundo esfumado, sem caixa)
-M={'n':'cool','h':'smug','w':'shock','a':'angry','s':'cry','t':'think','p':'yell','c':'quest','k1':'talk1','k2':'talk2'}
+M={'n':'cool','h':'smug','w':'shock','a':'angry','s':'quest','t':'think','p':'cry','c':'quest','r':'crown','k1':'talk1','k2':'talk2'}
 mas={k:uri(fade(Image.open(W+v+'.png'),200)) for k,v in M.items()}
 old=json.load(open(SP+'/mascot2.json'));mas['logo']=old['logo'];mas['full']=mas['n']
 json.dump(mas,open(SP+'/mascot3.json','w'))
