@@ -692,6 +692,18 @@ html::-webkit-scrollbar-thumb:hover{background:#343d4e}
 .captured{display:flex;align-items:center;gap:5px;height:24px;margin-top:3px;flex-wrap:nowrap;overflow:hidden}
 .capg{display:inline-flex;align-items:center;gap:2px;background:#ffffff0f;border:1px solid #ffffff12;border-radius:999px;padding:1px 7px 1px 4px;height:22px}.capg i{width:18px!important;height:18px!important;margin-right:0!important;filter:drop-shadow(0 0 1px #fffc) drop-shadow(0 0 2px #fff6)}.capg b{font:800 11.5px/1 var(--wm);color:#e8ecf2}
 .capadv{font-size:12px;font-weight:800;color:var(--g);background:#7cb34222;padding:1px 6px;border-radius:999px;margin-left:4px}
+.smonly{display:none}#mCta{display:none}
+@media (max-width:700px){.lgonly{display:none}.smonly{display:inline}
+ body[data-view=jogar]:has(#playSetup:not([hidden])) #mCta{display:flex}
+ #mCta{position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:270;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:16px;background:rgba(18,22,30,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff14;box-shadow:0 12px 30px #000a;animation:ctaIn .35s var(--ease)}
+ @keyframes ctaIn{from{transform:translateY(20px);opacity:0}}
+ .mcta-who{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.mcta-av{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:none}
+ .mcta-who b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mcta-who small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #mCtaGo{padding:12px 22px;font-size:16px;border-radius:12px}
+ body[data-view=jogar]:has(#playSetup:not([hidden])) main{padding-bottom:170px}
+ .bcard .binfo b{font-size:12.5px}.bgrid{gap:8px}
+ .botstage{padding:14px;gap:14px}.botstage .ava{width:76px;height:76px;border-radius:16px}
+}
 @media (max-width:700px){body[data-view=jogar] #aiBtn,body[data-view=puzzles] #aiBtn,body[data-view=damas] #aiBtn,body[data-view=minigames] #aiBtn{display:none!important}
  #liveRow{flex-wrap:nowrap;gap:6px}#liveRow .btn{font-size:0;padding:11px 0;flex:1;justify-content:center;gap:0}#liveRow .btn svg{width:20px;height:20px;margin:0}#liveRow .plstars{flex:none;margin:0 2px}#liveRow #pResign{flex:1;margin-left:0!important}
  #aiBtn{width:48px!important;height:48px!important;right:12px!important;bottom:calc(84px + env(safe-area-inset-bottom))!important}#aiBtn svg{width:22px;height:22px}}
@@ -772,7 +784,7 @@ html::-webkit-scrollbar-thumb:hover{background:#343d4e}
        <label class="f" style="margin-top:0">Tempo</label>
        <div class="seg" id="tcTabs"><button class="on" data-t="0">Livre</button><button data-t="60">1 min</button><button data-t="180">3 min</button><button data-t="600">10 min</button></div>
        <button class="btn pri lg wide" id="startBot"><svg class="i" data-i="play"></svg>Jogar</button>
-       <button class="btn wide onbtn" id="startOnline" style="margin-top:8px"><svg class="i" data-i="globe"></svg>Jogar online <span class="small" style="opacity:.75;font-weight:600">· amigos ou Lichess</span></button><div class="row" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><button class="btn wide" id="startEdit"><svg class="i" data-i="sliders-horizontal"></svg>Personalizar posição</button><button class="btn ghost wide" id="startLocal">2 jogadores</button></div>
+       <button class="btn wide onbtn" id="startOnline" style="margin-top:8px"><svg class="i" data-i="globe"></svg>Jogar online <span class="small" style="opacity:.75;font-weight:600">· amigos ou Lichess</span></button><div class="row" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><button class="btn wide" id="startEdit"><svg class="i" data-i="sliders-horizontal"></svg><span class="lgonly">Personalizar posição</span><span class="smonly">Montar posição</span></button><button class="btn ghost wide" id="startLocal">2 jogadores</button></div>
       </div>
      </div>
      <div id="playLive" hidden class="side"><div class="row" id="postRow" hidden></div>
@@ -1016,7 +1028,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='84';
+const AVER='85';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1543,10 +1555,12 @@ function quickStart(id){if(TUT.on){PL.bot=id;snd('click');botCards();return}cons
  snd('pop');seg('#qsCol',d=>{PL.color=d.c;setSeg('#colorTabs','c',d.c)});seg('#qsTc',d=>{PL.tc=+d.t;setSeg('#tcTabs','t',d.t)});
  M.el.querySelector('#qsGo').onclick=()=>{M.close();PL.cup=null;PL.fr=null;PL.bot=id;startGame(false)}}
 const CATS_SHORT={Iniciantes:'Iniciante',Intermediários:'Intermediário',Avançados:'Avançado',Mestres:'Mestre','Lendas da história':'Lendas','Campeões do passado':'Campeões','Cultura pop e memes':'Memes',Máquinas:'Máquinas'};
+function mCta(){let el=$('#mCta');if(!el){el=document.createElement('div');el.id='mCta';document.body.appendChild(el);el.onclick=e=>{if(e.target.closest('#mCtaGo')){snd('click');$('#startBot').click()}else if(e.target.closest('#mCtaUp')){$('#playSetup').scrollIntoView({behavior:'smooth',block:'start'})}}}
+ const B=botById(PL.bot);if(!B)return;el.innerHTML=`<span id="mCtaUp" class="mcta-who">${avImg(B.id,'n','mcta-av')}<span><b>${esc(B.n)}</b><small>${B.e} · ${esc(B.style||'')}</small></span></span><button class="btn pri" id="mCtaGo">${icon('play')}Jogar</button>`}
 function botCards(){const B=botById(PL.bot);const cats=CATORD.filter(c=>BOTS.some(b=>b.cat===c));PL.cat=PL.cat&&cats.includes(PL.cat)?PL.cat:(B.cat&&cats.includes(B.cat)?B.cat:cats[0]);
  const L=BOTS.filter(b=>b.cat===PL.cat);const done=L.filter(b=>S.beat[b.id]).length;
  $('#botList').innerHTML=`<div class="bcats">${cats.map(c=>`<button data-cat="${esc(c)}" class="${c===PL.cat?'on':''}">${CATS_SHORT[c]||c}</button>`).join('')}</div><div class="bmeta"><span>${L.length} adversários</span><span>${done}/${L.length} derrotados</span></div><div class="bgrid">${L.map(b=>`<button class="bcard${b.id===PL.bot?' on':''}" data-b="${b.id}"><span class="bimg">${avImg(b.id,'n','')}</span><span class="binfo"><b>${esc(b.n)}</b><span>${b.e}</span></span>${(S.stars&&S.stars[b.id])||S.beat[b.id]?`<span class="bwin bst">${[1,2,3].map(i=>`<i class="${i<=((S.stars&&S.stars[b.id])||3)?'on':''}">${icon('star')}</i>`).join('')}</span>`:''}</button>`).join('')}</div>`;
- $('#botStage').innerHTML=`${avImg(B.id,'h','ava swap')}<div><h2 style="margin:0 0 2px;font-size:22px">${esc(B.n)} <span class="tag" style="font-size:13px">${B.e}</span></h2><div class="row" style="margin-bottom:8px"><span class="tag">${B.style}</span>${B.op.length?`<span class="tag">${icon('book-open','width:13px;height:13px')}${OPENINGS.find(o=>o.id===B.op[0]).n}</span>`:''}${S.beat[B.id]?`<span class="tag" style="background:var(--gold);color:#3a2600">${icon('crown','width:13px;height:13px')}Derrotado</span>`:''}</div><div class="cb anim" style="font-size:14px">${esc(B.hi)}</div><p class="mut small" style="margin:8px 0 0">${esc(B.bio)}</p></div>`}
+ mCta();$('#botStage').innerHTML=`${avImg(B.id,'h','ava swap')}<div><h2 style="margin:0 0 2px;font-size:22px">${esc(B.n)} <span class="tag" style="font-size:13px">${B.e}</span></h2><div class="row" style="margin-bottom:8px"><span class="tag">${B.style}</span>${B.op.length?`<span class="tag">${icon('book-open','width:13px;height:13px')}${OPENINGS.find(o=>o.id===B.op[0]).n}</span>`:''}${S.beat[B.id]?`<span class="tag" style="background:var(--gold);color:#3a2600">${icon('crown','width:13px;height:13px')}Derrotado</span>`:''}</div><div class="cb anim" style="font-size:14px">${esc(B.hi)}</div><p class="mut small" style="margin:8px 0 0">${esc(B.bio)}</p></div>`}
 $('#botList').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c){PL.cat=c.dataset.cat;snd('click');botCards()}});
 $('#botList').onclick=e=>{const b=e.target.closest('.bcard,.bot');if(!b)return;PL.bot=b.dataset.b;quickStart(b.dataset.b);botCards();if(!PL.c||PL.over)plPlayers()};
 seg('#colorTabs',d=>PL.color=d.c);seg('#tcTabs',d=>PL.tc=+d.t);
