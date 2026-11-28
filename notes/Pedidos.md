@@ -56,5 +56,11 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Composição desktop (sobra à direita, logo pequena, menu sem graça) → **feito**: conteúdo até 1720px centralizado, menu 268px com seções (Jogar e treinar/Aprender/Explorar/Você), item ativo com brilho laranja, logo maior, cartão de sequência, grade sutil no fundo, sem contorno verde de foco; adapta a telas baixas
 - Foto de perfil 'Tranquilo' (w_smug, olho bugado) → **feito**: removida; quem usava vira 'Chefe'
 - Ao escolher lobo no tutorial, o Fenrir vira aquele lobo e fala uma frase própria (`AVLINES`, 2 por lobo) → **feito**
+- Tutorial iniciante raso → **feito**: 5 mini-aulas jogáveis no próprio tutorial (peão, cavalo, captura, mate, roque; painel `mini`), depois Aulas/Jogar/Puzzles/Análise; Personalizar só no fim
+- Lobo no tutorial com fundo/sem animação → **feito**: recortes sem fundo (`avatars.json` modo `c`, gerados por cor exata do fundo) + animação de reação
+- Xadrez de Tiro: não dava pra parar de atirar; cursor sumia na pergunta → **feito**: atira só segurando clique/toque/espaço; cursor aparece nas perguntas
+- Casas vermelhas presas no tabuleiro → **feito**: marcas da peça cravada agora são removidas individualmente
+- Celular: capturadas feias, botões quebrando, chat cobrindo Desistir → **feito**: capturadas agrupadas com contador, botões só com ícone, chat escondido em partidas no celular
+- Saudação imprevisível → **feito**: recarregou <30 min = mesma fala sem som; voltou >3h = saudação com som; entre isso = fala nova sem som
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
