@@ -976,7 +976,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='71';
+const AVER='72';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -2524,17 +2524,25 @@ const TSTEPS=[
  {panel:'welcome',m:'n',t:'<b>Fala, eu sou o Fenrir.</b> Em um minuto eu te mostro o essencial do BrutalChess.'},
  {panel:'name',m:'n',t:'Primeiro: como posso te chamar?'},
  {panel:'avatar',m:'t',t:'Escolha uma foto de perfil. Dá para trocar depois no Perfil.'},
- {panel:'level',m:'t',t:'Qual é o seu nível hoje? Eu ajusto os puzzles e sugiro o adversário ideal.'},
- {sel:'[data-settings]',skip:true,soft:true,wait:'settings',m:'n',t:'No ícone de paleta fica o <b>Personalizar</b>. Abra se quiser dar uma olhada, ou toque em Próximo.'},
- {sel:'#stTabs',lite:true,skip:true,ifSet:true,m:'n',t:'Peças, tabuleiro, sons, música, efeitos e movimento. Passe pelas abas se quiser, sem precisar escolher nada agora.'},
- {sel:'.modal .x',wait:'settingsClosed',ifSet:true,m:'n',t:'Feche no X para continuar.'},
- {sel:'[data-v="jogar"]',wait:'route:jogar',m:'n',t:'<b>Toque em Jogar.</b>'},
- {sel:'#botList',skip:true,soft:true,m:'h',t:()=>`São ${BOTS.length} adversários, do iniciante à máquina. Toque em um para escolher cor e tempo. Para começar, eu sugiro <b>${botById(S.sugBot||'lia').n}</b>.`},
- {sel:'[data-v="puzzles"]',wait:'route:puzzles',m:'n',t:'<b>Toque em Puzzles.</b>'},
- {sel:'#pzModes',skip:true,soft:true,m:'t',t:'Táticas sem fim. O modo Classificado mexe no seu rating e Meus erros treina os erros das suas partidas.'},
+ {panel:'level',m:'t',t:'Qual é o seu nível hoje? Eu ajusto o tutorial, os puzzles e o adversário ideal.'},
+ {sel:'[data-settings]',lv:['nunca','ini'],skip:true,soft:true,wait:'settings',m:'n',t:'No ícone de paleta fica o <b>Personalizar</b>: peças, tabuleiro, sons e música. Abra se quiser, ou toque em Próximo.'},
+ {sel:'#stTabs',lv:['nunca','ini'],lite:true,skip:true,ifSet:true,m:'n',t:'Passe pelas abas se quiser, sem precisar escolher nada agora.'},
+ {sel:'.modal .x',lv:['nunca','ini'],wait:'settingsClosed',ifSet:true,m:'n',t:'Feche no X para continuar.'},
+ {sel:'[data-v="aulas"]',lv:['nunca'],wait:'route:aulas',m:'h',t:'Como você está começando, a parada mais importante é aqui. <b>Toque em Aulas.</b>'},
+ {sel:'main',lv:['nunca'],skip:true,soft:true,m:'h',t:'Em <b>Como jogar</b> você aprende cada peça jogando, em poucos minutos. Depois vêm xeque-mate, roque e os primeiros finais. Faz nessa ordem e você já joga uma partida de verdade.'},
+ {sel:'[data-v="jogar"]',wait:'route:jogar',m:'n',t:'<b>Toque em Jogar.</b>',tl:{adv:'Direto ao ponto. <b>Jogar</b>:'}},
+ {sel:'#botList',skip:true,soft:true,m:'h',t:()=>`São ${BOTS.length} adversários, do iniciante à máquina. Toque em um para escolher cor e tempo. Para começar, eu sugiro <b>${botById(S.sugBot||'lia').n}</b>.`,
+  tl:{nunca:()=>`Aqui ficam os bots. Comece pela <b>${botById(S.sugBot||'lia').n}</b>: ela joga devagar e erra bastante. Ganhou com 3 estrelas? Sobe para o próximo.`,med:()=>`${BOTS.length} bots, com rating de verdade. Vencer sem desfazer nem dica dá 3 estrelas e sobe o seu rating. Sugestão: <b>${botById(S.sugBot||'duda').n}</b>.`,adv:()=>`Bots até 3000, rating próprio e 3 estrelas só sem ajuda. Também dá para montar qualquer posição em <b>Personalizar posição</b>.`}},
+ {sel:'[data-v="puzzles"]',lv:['nunca','ini','med'],wait:'route:puzzles',m:'n',t:'<b>Toque em Puzzles.</b>'},
+ {sel:'#pzModes',lv:['nunca','ini','med'],skip:true,soft:true,m:'t',t:'Táticas sem fim. O modo Classificado mexe no seu rating e Meus erros treina os erros das suas partidas.',
+  tl:{nunca:'Puzzles são pequenos desafios: ache o melhor lance. Comece pelo <b>Classificado</b>, ele se ajusta a você. Dez por dia já fazem diferença.',med:'Classificado ajusta à sua força, Rush é contra o relógio e <b>Meus erros</b> transforma suas falhas em treino.'}},
  {sel:'[data-v="analise"]',wait:'route:analise',m:'n',t:'<b>Toque em Análise.</b>'},
- {sel:'#anMode',skip:true,soft:true,m:'h',t:'Aqui você analisa partidas lance a lance ou faz o Raio-X da sua conta do Chess.com ou do Lichess.'},
- {panel:'final',m:'h',t:'<b>Pronto.</b> Ainda tem Aulas, Torneios, Assistir e Minigames no menu. Por onde quer começar?'}];
+ {sel:'#anMode',skip:true,soft:true,m:'h',t:'Aqui você analisa partidas lance a lance ou faz o Raio-X da sua conta do Chess.com ou do Lichess.',
+  tl:{nunca:'Depois de cada partida, cole aqui e eu mostro o que foi bom e o que foi erro, com explicação. É o jeito mais rápido de aprender.',med:'Análise com Stockfish (profundidade 20+) e Raio-X da sua conta do Chess.com ou Lichess: brilhantes, precisão, aberturas e evolução de rating.',adv:'Stockfish até profundidade 24 com nuvem do Lichess. O <b>Raio-X</b> varre sua conta inteira do Chess.com ou Lichess e guarda tudo para acompanhar.'}},
+ {panel:'final',m:'h',t:'<b>Pronto.</b> Ainda tem Aulas, Torneios, Assistir e Minigames no menu. Por onde quer começar?',
+  tl:{nunca:'<b>Pronto.</b> Meu conselho: uma aula, depois uma partida contra um bot fácil. Bora?',adv:'<b>Feito.</b> Ainda tem Torneios, Assistir (TV ao vivo com motor) e Damas. Bom jogo.'}}];
+const tutLv=()=>S.lvlPick||'ini';
+const tutTxt=st=>{const lv=tutLv();const v=(st.tl&&st.tl[lv])||st.t;return typeof v==='function'?v():v};
 const visEl=sel=>{for(const s of sel.split(',')){const e=[...document.querySelectorAll(s.trim())].find(x=>x.offsetParent!==null&&x.getBoundingClientRect().width>0);if(e)return e}return null};
 function startTour(){if(TUT.on)return;TUT.on=true;try{document.activeElement&&document.activeElement.blur()}catch(e){}if(curView!=='inicio')location.hash='inicio';
  const el=document.createElement('div');el.id='tut';el.innerHTML='<div class="tb t1"></div><div class="tb t2"></div><div class="tb t3"></div><div class="tb t4"></div><div class="tring"></div><div class="tcard"><div class="tcoach"><img class="tava fen" data-av="pipo" alt=""><div class="cb"><span class="who">Fenrir</span><span class="tx"></span></div></div><div class="tpanel"></div><div class="tfoot"><div class="tprog"><i></i></div><button class="btn sm ghost" id="tSkip">Pular</button><button class="btn sm" id="tNext" hidden>Próximo</button></div></div>';
@@ -2542,8 +2550,8 @@ function startTour(){if(TUT.on)return;TUT.on=true;try{document.activeElement&&do
  $('#tNext').onclick=()=>{const st=TSTEPS[TUT.i];if(st&&st.choice){$('#tNext').classList.remove('pulse');tutOk(1200);return}snd('click');tutGo(TUT.i+1)};
  TUT.int=setInterval(tutPos,120);tutGo(0)}
 function tutSay(html,m,mute){const t=$('#tut');if(!t)return;m=m==='t'?'t':'n';const img=t.querySelector('.tava');img._base=MASCOT[m||'n']||MASCOT.n;img.src=img._base;fenTalk(img,html);const tx=t.querySelector('.tx');tx.innerHTML=html;tx.classList.remove('txin');void tx.offsetWidth;tx.classList.add('txin');if(!mute&&S.set.voice&&(S.set.vmode||'arcade')==='arcade'){stopVoice();typeOut(tx,'f')}else if(!mute)speak(html)}
-function tutGo(i){const t=$('#tut');if(!t)return;$$('.modal').forEach(m=>m.style.paddingBottom='');while(i<TSTEPS.length&&TSTEPS[i].ifSet&&!document.querySelector('.modalbg[data-kind="settings"]'))i++;if(i>=TSTEPS.length)return endTour();TUT.i=i;const st=TSTEPS[i];TUT.wait=st.wait||null;TUT.chosen=false;TUT.saidPick=false;
- t.classList.toggle('lite',!!st.lite);t.classList.toggle('soft',!!st.soft);t.querySelector('.tprog i').style.width=(i/(TSTEPS.length-1)*100)+'%';tutSay(typeof st.t==='function'?st.t():st.t,st.m);
+function tutGo(i){const t=$('#tut');if(!t)return;$$('.modal').forEach(m=>m.style.paddingBottom='');while(i<TSTEPS.length&&((TSTEPS[i].ifSet&&!document.querySelector('.modalbg[data-kind="settings"]'))||(TSTEPS[i].lv&&!TSTEPS[i].lv.includes(tutLv()))))i++;if(i>=TSTEPS.length)return endTour();TUT.i=i;const st=TSTEPS[i];TUT.wait=st.wait||null;TUT.chosen=false;TUT.saidPick=false;
+ t.classList.toggle('lite',!!st.lite);t.classList.toggle('soft',!!st.soft);t.querySelector('.tprog i').style.width=(i/(TSTEPS.length-1)*100)+'%';tutSay(tutTxt(st),st.m);
  const P=t.querySelector('.tpanel');P.innerHTML='';const nb=$('#tNext');nb.classList.remove('pulse','pri');nb.hidden=!(st.skip||st.choice||(!st.wait&&!st.panel));nb.textContent=st.choice?'Confirmar escolha':'Próximo';if(st.choice)nb.classList.add('pri');
  if(st.panel==='welcome'){P.innerHTML=`<button class="btn pri wide lg" id="tp1">${icon('play')}Bora começar</button>`;$('#tp1').onclick=()=>{snd('correct');tutGo(i+1)}}
  if(st.panel==='name'){P.innerHTML=`<input type="text" id="tpName" maxlength="20" placeholder="Seu nome ou apelido" value="${S.name&&S.name!=='Você'?esc(S.name):''}"><button class="btn pri wide" id="tp1" style="margin-top:10px">Continuar</button>`;setTimeout(()=>$('#tpName').focus(),100);const go=()=>{const v0=$('#tpName').value.trim(),v=nameClean(v0);if(v0&&!v){toast('Escolha outro nome','Esse não dá para usar aqui','info');$('#tpName').value='';return}if(v){S.name=v;save();hdr()}tutOk(900)};$('#tp1').onclick=go;$('#tpName').onkeydown=e=>{if(e.key==='Enter')go()}}

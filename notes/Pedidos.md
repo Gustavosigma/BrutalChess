@@ -52,5 +52,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Chat não entendia 'to de boa'/erros de digitação → **feito**: vocabulário de conversa na correção, desempate certo, 'estou bem' antes de 'como vai', Wikipédia só em pergunta
 - Fonte do título 'esfarelada' → **feito**: Unbounded trocada por Sora (Google Fonts) em títulos e números
 - Tutorial: som de fundo solto e áspero → **feito**: texto do tutorial digita com som sincronizado; todo som de fala = seno suave, volume ~40% menor
+- Tutorial igual para todos os níveis → **feito**: passos por nível (`lv`) e textos por nível (`tl`) em `TSTEPS`; Nunca joguei 14 passos (inclui Aulas), Sei mexer 12, Jogo bem 11 (sem Personalizar), Sou forte 9 (breve, sem Puzzles/Personalizar)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
