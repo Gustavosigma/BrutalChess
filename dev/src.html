@@ -110,7 +110,7 @@ label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px;font-wei
 .hx{position:absolute;width:12.5%;height:12.5%}
 .hx.lm{background:var(--hl)}.hx.sel{background:var(--hl2)}
 .hx.hov{box-shadow:inset 0 0 0 .55cqw rgba(255,255,255,.8)}
-.hx.dst::after{content:"";position:absolute;inset:37%;border-radius:50%;background:rgba(0,0,0,.2)}
+.hx.dst::after{content:"";position:absolute;inset:35%;border-radius:50%;background:rgba(10,12,16,.32)}.bd.dragging .hx.dst::after{inset:33%;background:rgba(10,12,16,.4)}
 .hx.cap::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 .8cqw rgba(0,0,0,.2)}
 .hx.chk{background:radial-gradient(circle,#ff2a2a 0,#ff2a2acc 32%,#ff2a2a00 72%);animation:chk 1s infinite alternate}
 @keyframes chk{to{opacity:.65}}
@@ -516,6 +516,13 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
 @media (max-width:700px){.coach .ava.fen{width:72px;height:72px}.mtop .chip:not(:first-of-type){display:none}.mtop{gap:6px}.mtop .iconbtn{width:36px;height:36px}.hero .tagline{font-size:10px;letter-spacing:.16em;line-height:1.5}.mtop .brand{padding:0}.mtop .brand .wm b{font-size:15px}.mtop .brand .wm i{font-size:9px;letter-spacing:.36em}.hero{padding:26px 20px!important}.stat{padding:14px}.brand .wm b{font-size:17px}}
 #tut .tring{box-shadow:0 0 0 2px var(--br)!important;animation:none!important;border-radius:12px;transition:none!important}#tut .tb{transition:none!important}
 #tut.soft .tb{background:rgba(6,8,12,.45)!important;pointer-events:none!important}
+#botList .botgrp{font:700 10.5px/1 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:16px 2px 8px;display:flex;align-items:center;gap:8px}#botList .botgrp::after{content:'';flex:1;height:1px;background:#ffffff10}
+#botList .botgrp:first-child{margin-top:2px}
+.bots{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))!important;gap:6px!important}
+.bot{padding:6px 2px 5px!important;border-width:2px!important;border-radius:12px!important;background:#141820!important;gap:3px!important}
+.bot:hover{background:#1a1f29!important;transform:translateY(-1px)}.bot.on{background:#221a1c!important}
+.bot .ava{width:48px!important;height:48px!important;border-radius:10px!important}
+.bot .bn{font-size:10.5px!important;font-weight:700!important;color:#cfd6e0}.bot small{font-size:10px!important;font-weight:700!important;color:var(--dim)!important;font-variant-numeric:tabular-nums}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:380;width:100%;height:100%}
 .bar{display:none}
 .foot-note{color:var(--dim);font-size:12px;margin-top:28px}
@@ -801,7 +808,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='23';
+const AVER='25';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1038,9 +1045,9 @@ function Board(el,o={}){
    else if(p&&p[0]===turn&&o.can&&o.can()){try{const c=new Chess(b.fen);const ps=c.moves({square:sq,verbose:true,legal:false});if(ps.length){const k=Object.keys(b.P).find(q=>b.P[q]===turn+'K');snd('pinned');const mk=Object.assign({},b.marks);if(k)b.marks[k]='bad';b.marks[sq]='bad';b.render();setTimeout(()=>{b.marks=mk;b.render()},650);if(window.toast&&!b._pinTold){b._pinTold=1;toast(c.in_check()?'Seu rei está em xeque':'Peça cravada','Mover essa peça deixaria o seu rei em xeque','info')}}}catch(e){}}}});
  let rq=0,lx=0,ly=0;
  el.addEventListener('pointermove',e=>{if(!drag||!drag.pe)return;lx=e.clientX;ly=e.clientY;
-  if(!drag.moved){if(Math.hypot(lx-drag.x0,ly-drag.y0)<4)return;drag.moved=true;drag.pe.classList.add('drag');drag.pe.style.transition='none';drag.r=el.getBoundingClientRect();drag.s=drag.r.width/8}
+  if(!drag.moved){if(Math.hypot(lx-drag.x0,ly-drag.y0)<4)return;drag.moved=true;drag.pe.classList.add('drag');el.classList.add('dragging');drawHL();drag.pe.style.transition='none';drag.r=el.getBoundingClientRect();drag.s=drag.r.width/8}
   if(!rq)rq=requestAnimationFrame(()=>{rq=0;if(!drag)return;const x=lx-drag.r.left-drag.s/2,y=ly-drag.r.top-drag.s/2;drag.pe.style.transform=`translate(${x}px,${y}px) scale(1.12)`;const s=sqFromPt(lx,ly),h=s&&s!==drag.sq&&b.dests(drag.sq).includes(s)?s:null;if(h!==hov){hov=h;drawHL()}})});
- const end=e=>{const d=drag;drag=null;if(!d)return;hov=null;if(!d.pe)return;
+ const end=e=>{el.classList.remove('dragging');const d=drag;drag=null;if(!d)return;hov=null;if(!d.pe)return;
   if(!d.moved){if(d.was){b.sel=null;drawHL()}return}
   d.pe.classList.remove('drag');const t=sqFromPt(e.clientX,e.clientY);
   if(d.pre){d.pe.style.transition='transform .15s';place(d.pe,d.sq);if(t&&t!==d.sq&&b.dests(d.sq).includes(t)){b.sel=null;b.mode=null;o.onPremove(d.sq,t)}drawHL();return}
@@ -1361,7 +1368,7 @@ document.addEventListener('keydown',e=>{if(curView!=='jogar'||!PL.c||$('#playLiv
 $('#pHint').onclick=async()=>{if(PL.over||PL.thinking||!PL.c)return;playCoach.say('Deixa eu pensar…','t');const ok=await Eng.start();const u=ok?(await Eng.search(PL.c.fen(),{depth:13})).best:miniBest(PL.c.fen(),3);if(u){bPlay.arrows=[[u.slice(0,2),u.slice(2,4),'#7cb342']];bPlay.render();snd('pop');playCoach.say(`Eu jogaria <b>${esc(san(PL.c.fen(),u))}</b>. Veja a seta no tabuleiro.`,'h','info')}};
 $('#pFlip').onclick=()=>{bPlay.setFlip(!bPlay.flip);plPlayers()};
 $('#pResign').onclick=()=>{if(PL.over||!PL.c)return;const M=modal(`<div class="big" style="font-size:28px">Desistir da partida?</div><p class="sub">Conta como derrota.</p><div class="row"><button class="btn red" style="flex:1" id="rsY">Desistir</button><button class="btn" style="flex:1" data-close>Continuar</button></div>`);M.el.querySelector('#rsY').onclick=()=>{M.close();gameOver('resign')}};
-VIEWS.jogar={enter(){botCards();if(!PL.c){bPlay.set(new Chess().fen(),null,{anim:false});plPlayers()}Eng.start()}};
+VIEWS.jogar={enter(){if(PL.c&&PL.over&&!$('#playLive').hidden){goNew();return}botCards();if(!PL.c){bPlay.set(new Chess().fen(),null,{anim:false});plPlayers()}Eng.start()}};
 
 /* ======================= PUZZLES ======================= */
 const PS={mode:'rated',theme:'',id:null,p:null,c:null,sol:[],step:0,failed:false,hint:0,done:false,busy:false,rush:null,recent:new Set(),force:null,isPotd:false,mine:null};
@@ -1953,7 +1960,7 @@ function lrDone(){LR.can=false;const L=LESSONS[LR.i];S.learn=S.learn||{};const f
 const TUT={on:false,i:0,wait:null,int:null,coach:null};
 const PRAISE=['Muito bem!','Isso aí!','Perfeito!','Mandou bem!','Boa!'];
 function tutOk(after){const t=$('#tut');if(!t)return;TUT.wait=null;snd('correct');const i=TUT.i;t.querySelector('.tcard').classList.add('ok');
- tutSay(`<span class="tokb">${icon('check')}</span><b>${rnd(PRAISE)}</b> Vamos para a próxima etapa.`,'h');$('#tNext').hidden=true;
+ tutSay(`<span class="tokb">${icon('check')}</span><b>${rnd(PRAISE)}</b>`,'h',true);$('#tNext').hidden=true;
  setTimeout(()=>{const c=$('#tut .tcard');if(c)c.classList.remove('ok');if(TUT.on&&TUT.i===i)tutGo(i+1)},after||1500)}
 function tutEvt(n){if(!TUT.on||TUT.wait!==n)return;const st=TSTEPS[TUT.i];
  if(st.choice){TUT.chosen=true;const b=$('#tNext');b.hidden=false;b.classList.add('pulse');snd('pop');const tx=$('#tut .tx');if(tx&&!TUT.saidPick){TUT.saidPick=true;tutSay('Gostou? Pode testar outros à vontade. Quando decidir, toque em <b>Confirmar escolha</b>.','h')}return}
@@ -1964,7 +1971,9 @@ const TSTEPS=[
  {panel:'name',m:'n',t:'Primeiro: como posso te chamar?'},
  {panel:'avatar',m:'t',t:'Escolha uma foto de perfil. Dá para trocar depois no Perfil.'},
  {panel:'level',m:'t',t:'Qual é o seu nível hoje? Eu ajusto os puzzles e sugiro o adversário ideal.'},
- {sel:'[data-settings]',skip:true,soft:true,m:'h',t:'No ícone de paleta fica o <b>Personalizar</b>: peças, tabuleiro, sons, música e efeitos. Pode abrir agora para dar uma olhada ou deixar para depois.'},
+ {sel:'[data-settings]',skip:true,soft:true,wait:'settings',m:'n',t:'No ícone de paleta fica o <b>Personalizar</b>. Abra se quiser dar uma olhada, ou toque em Próximo.'},
+ {sel:'#stTabs',lite:true,skip:true,ifSet:true,m:'n',t:'Peças, tabuleiro, sons, música, efeitos e movimento. Passe pelas abas se quiser, sem precisar escolher nada agora.'},
+ {sel:'.modal .x',wait:'settingsClosed',ifSet:true,m:'n',t:'Feche no X para continuar.'},
  {sel:'[data-v="jogar"]',wait:'route:jogar',m:'n',t:'<b>Toque em Jogar.</b>'},
  {sel:'#botList',skip:true,soft:true,m:'h',t:()=>`São ${BOTS.length} adversários, do iniciante à máquina. Toque em um para escolher cor e tempo. Para começar, eu sugiro <b>${botById(S.sugBot||'lia').n}</b>.`},
  {sel:'[data-v="puzzles"]',wait:'route:puzzles',m:'n',t:'<b>Toque em Puzzles.</b>'},
@@ -1978,8 +1987,8 @@ function startTour(){if(TUT.on)return;TUT.on=true;try{document.activeElement&&do
  document.body.appendChild(el);$('#tSkip').onclick=()=>{snd('click');endTour()};
  $('#tNext').onclick=()=>{const st=TSTEPS[TUT.i];if(st&&st.choice){$('#tNext').classList.remove('pulse');tutOk(1200);return}snd('click');tutGo(TUT.i+1)};
  TUT.int=setInterval(tutPos,120);tutGo(0)}
-function tutSay(html,m){const t=$('#tut');if(!t)return;m=m==='t'?'t':'n';const img=t.querySelector('.tava');img._base=MASCOT[m||'n']||MASCOT.n;img.src=img._base;fenTalk(img,html);const tx=t.querySelector('.tx');tx.innerHTML=html;tx.classList.remove('txin');void tx.offsetWidth;tx.classList.add('txin');speak(html)}
-function tutGo(i){const t=$('#tut');if(!t)return;$$('.modal').forEach(m=>m.style.paddingBottom='');if(i>=TSTEPS.length)return endTour();TUT.i=i;const st=TSTEPS[i];TUT.wait=st.wait||null;TUT.chosen=false;TUT.saidPick=false;
+function tutSay(html,m,mute){const t=$('#tut');if(!t)return;m=m==='t'?'t':'n';const img=t.querySelector('.tava');img._base=MASCOT[m||'n']||MASCOT.n;img.src=img._base;fenTalk(img,html);const tx=t.querySelector('.tx');tx.innerHTML=html;tx.classList.remove('txin');void tx.offsetWidth;tx.classList.add('txin');if(!mute)speak(html)}
+function tutGo(i){const t=$('#tut');if(!t)return;$$('.modal').forEach(m=>m.style.paddingBottom='');while(i<TSTEPS.length&&TSTEPS[i].ifSet&&!document.querySelector('.modalbg[data-kind="settings"]'))i++;if(i>=TSTEPS.length)return endTour();TUT.i=i;const st=TSTEPS[i];TUT.wait=st.wait||null;TUT.chosen=false;TUT.saidPick=false;
  t.classList.toggle('lite',!!st.lite);t.classList.toggle('soft',!!st.soft);t.querySelector('.tprog i').style.width=(i/(TSTEPS.length-1)*100)+'%';tutSay(typeof st.t==='function'?st.t():st.t,st.m);
  const P=t.querySelector('.tpanel');P.innerHTML='';const nb=$('#tNext');nb.classList.remove('pulse','pri');nb.hidden=!(st.skip||st.choice||(!st.wait&&!st.panel));nb.textContent=st.choice?'Confirmar escolha':'Próximo';if(st.choice)nb.classList.add('pri');
  if(st.panel==='welcome'){P.innerHTML=`<button class="btn pri wide lg" id="tp1">${icon('play')}Bora começar</button>`;$('#tp1').onclick=()=>{snd('correct');tutGo(i+1)}}

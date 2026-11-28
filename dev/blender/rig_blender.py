@@ -2,7 +2,7 @@
 import bpy,sys,math,os
 args=sys.argv[sys.argv.index('--')+1:]
 pre,outd,W,H,px,py=args[0],args[1],int(args[2]),int(args[3]),float(args[4]),float(args[5])
-FR=36;SIZE=220
+FR=int(os.environ.get('FR','36'));SIZE=220
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=4;sc.cycles.device='CPU';sc.cycles.use_denoising=False;sc.cycles.use_preview_denoising=False
 sc.render.film_transparent=True;sc.render.resolution_x=SIZE;sc.render.resolution_y=int(SIZE*H/W);sc.render.resolution_percentage=100
