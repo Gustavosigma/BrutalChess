@@ -37,3 +37,6 @@ Frases novas precisam entrar em `window.vHarvest` (no fim da seção do tutorial
 - `avatars.json`: gerado por `genav.js` (Open Peeps / Bottts da DiceBear, retratos e estátuas da Wikimedia via `portraits.py`, Fluent Emoji 3D).
 - `pieces/*.json`: conjuntos de peças do Lichess.
 - `music/*.mp3`: Kevin MacLeod (incompetech.com), CC BY 4.0.
+
+## Voz (atualizado)
+A voz agora usa Kokoro (kokoro-onnx, voz `pm_alex`). Modelo: huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (onnx/model.onnx → dev/models/kokoro.onnx; voices/pm_alex.bin → dev/models/voices.npz com numpy).
