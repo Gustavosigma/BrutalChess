@@ -51,5 +51,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Barra de rolagem branca e card do perfil estourando → **feito**: barras escuras finas, menu lateral compacto e sem barra, XP em %
 - Chat não entendia 'to de boa'/erros de digitação → **feito**: vocabulário de conversa na correção, desempate certo, 'estou bem' antes de 'como vai', Wikipédia só em pergunta
 - Fonte do título 'esfarelada' → **feito**: Unbounded trocada por Sora (Google Fonts) em títulos e números
+- Tutorial: som de fundo solto e áspero → **feito**: texto do tutorial digita com som sincronizado; todo som de fala = seno suave, volume ~40% menor
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
