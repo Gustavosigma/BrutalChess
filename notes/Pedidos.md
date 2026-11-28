@@ -54,5 +54,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Tutorial: som de fundo solto e áspero → **feito**: texto do tutorial digita com som sincronizado; todo som de fala = seno suave, volume ~40% menor
 - Tutorial igual para todos os níveis → **feito**: passos por nível (`lv`) e textos por nível (`tl`) em `TSTEPS`; Nunca joguei 14 passos (inclui Aulas), Sei mexer 12, Jogo bem 11 (sem Personalizar), Sou forte 9 (breve, sem Puzzles/Personalizar)
 - Composição desktop (sobra à direita, logo pequena, menu sem graça) → **feito**: conteúdo até 1720px centralizado, menu 268px com seções (Jogar e treinar/Aprender/Explorar/Você), item ativo com brilho laranja, logo maior, cartão de sequência, grade sutil no fundo, sem contorno verde de foco; adapta a telas baixas
+- Foto de perfil 'Tranquilo' (w_smug, olho bugado) → **feito**: removida; quem usava vira 'Chefe'
+- Ao escolher lobo no tutorial, o Fenrir vira aquele lobo e fala uma frase própria (`AVLINES`, 2 por lobo) → **feito**
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
