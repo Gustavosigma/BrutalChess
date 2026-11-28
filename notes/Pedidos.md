@@ -42,5 +42,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Recarregar a página repetia a fala com som → **feito**: mesma fala, sem som, se recarregar em até 15 min (`S.homeMsg`)
 - Som de digitação incômodo → **feito**: seno suave, mais baixo, 1 a cada 3 letras
 - Assistir: bandeiras viravam texto 'UA' no Windows → imagem (flagcdn); avatar sem foto = círculo com iniciais e anel dourado p/ titulados; narrador no topo e comentando periodicamente; fala envelhece e some após alguns lances; mate some quando deixa de existir; zera ao trocar de partida → **feito**
+- Contas já analisadas: mostrar brilhantes no chip + botão Reanalisar (só partidas novas, rápido; `xRe`, `XS.quick`) também no cartão e no perfil → **feito**
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
