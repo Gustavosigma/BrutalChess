@@ -78,5 +78,9 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Jogar sem login/conta → **feito**: aba 'Rápida' em Jogar online (fila P2P `brutalchess-q-<min>`, 3/5/10 min, `quickMatch`)
 - Online travava ao minimizar no celular → **feito**: Lichess reabre o stream ao voltar (`NET.resume`) e ressincroniza; P2P reconecta sozinho (`NET.remoteId`, sala dedicada `brutalchess-g-*` na Rápida), troca 'need/state' e reenvia lances pendentes
 - Toque no lobo com expressões aleatórias sem sentido → **feito**: sequência coerente (susto → curioso → bravo → bravo → convite), transição suave e movimento por emoção (`WOLFSEQ`)
+- Lichess: partida sumia ao recarregar / travava ao minimizar → **feito**: jogo ativo salvo (`bc_lgid`) e retomado via /api/account/playing; reconexão em focus/pageshow/online + vigia de 15 s sem dados (`NET.beat`)
+- Rápida sem ninguém → oferece Lichess após 20 s, com rótulo claro (pedido de disfarçar Lichess como jogadores do site: recusado, explicado)
+- Login Lichess parecia estranho → painel de confiança (site oficial, sem senha, só permissão de jogar, desconectar)
+- Lobo mais animado → idle contínuo com balanço + reações espontâneas a cada ~16 s
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
