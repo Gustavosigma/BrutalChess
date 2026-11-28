@@ -606,6 +606,28 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
 .xacc{flex-direction:row!important;align-items:center;gap:8px!important}.xaccav{width:30px;height:30px;border-radius:8px;object-fit:cover;flex:none;font-size:14px}.xacct{display:flex;flex-direction:column}
 @media (max-width:600px){.xpfb{flex-direction:row;width:100%}.xpfb>*{flex:1}}
 .xaccs:empty{display:none}.xaccs{margin-top:10px}.xacc{border:0;background:var(--s2);border-radius:10px;padding:8px 12px;text-align:left;display:flex;flex-direction:column;gap:1px;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff0d}.xacc:hover{box-shadow:inset 0 0 0 1px var(--br)}.xacc b{font-size:13.5px}.xacc span{font-size:11.5px;color:var(--mut)}
+.tvcard{background:radial-gradient(120% 120% at 0% 0%,#1d2a3a,var(--s1) 55%);border:1px solid #ffffff10;border-radius:18px;padding:18px;margin:6px 0 22px;box-shadow:0 20px 50px #0007}
+.tvcard.tvnew{animation:tvnew .6s var(--ease)}@keyframes tvnew{from{opacity:.4;transform:scale(.99)}}
+.tvhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.livedot{width:10px;height:10px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 #ff3b3b88;animation:livep 1.6s infinite}@keyframes livep{70%{box-shadow:0 0 0 10px #ff3b3b00}100%{box-shadow:0 0 0 0 #ff3b3b00}}
+.tvtabs{display:flex;gap:6px;flex-wrap:wrap}.tvtabs button{display:flex;align-items:center;gap:6px;border:0;background:var(--s2);color:var(--mut);font-weight:800;padding:8px 12px;border-radius:10px;cursor:pointer}.tvtabs button svg{width:15px;height:15px}.tvtabs button.on{background:var(--br);color:#fff}
+.tvgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}@media (max-width:900px){.tvgrid{grid-template-columns:1fr}}
+.tvboard{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;margin:8px 0}
+.tvbar{position:relative;background:#2b2b2b;border-radius:6px;overflow:hidden;display:flex;align-items:flex-end}.tvbar i{display:block;width:100%;background:linear-gradient(#fff,#e7e3da);transition:height .6s cubic-bezier(.2,.8,.3,1)}
+.tvbar span{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:9.5px;font-weight:800;color:#333;writing-mode:horizontal-tb}
+#tvBoard{width:100%;aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 16px 36px #0008}
+.tvpl{background:#ffffff08;border-radius:14px;padding:10px 12px;transition:box-shadow .3s,background .3s}.tvpl.on{box-shadow:inset 0 0 0 2px #ffffff22;background:#ffffff0d}
+.tvpl-top{display:flex;align-items:center;gap:12px}
+.tvav{position:relative;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 20px/1 var(--wm);flex:none}.tvav.white{background:linear-gradient(135deg,#f5f2ea,#cfc8b8);color:#222}.tvav.black{background:linear-gradient(135deg,#3a3f48,#15181d);color:#fff}
+.tvflag{position:absolute;right:-6px;bottom:-6px;font-style:normal;font-size:18px;line-height:1}
+.tvnm{flex:1;min-width:0}.tvnm>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tvnm b{font-size:16px}
+.tvttl{background:#b5862c;color:#fff;font-weight:800;font-size:11.5px;padding:2px 6px;border-radius:6px;cursor:help}.tvrt{color:var(--mut);font-weight:700}
+.tvclk{font:700 24px/1 var(--wm);font-variant-numeric:tabular-nums;background:#00000040;padding:8px 12px;border-radius:10px;color:var(--mut);min-width:84px;text-align:center}.tvclk.on{background:#f4f1ea;color:#111}.tvclk.on.low{background:#e0433a;color:#fff}
+.tvabout{margin-top:8px;padding-top:8px;border-top:1px solid #ffffff0d;display:flex;flex-direction:column;gap:6px;font-size:13px}.tvbio{font-style:italic}
+.tvabout a{color:var(--blue);display:inline-flex;align-items:center;gap:4px}.tvabout a svg{width:13px;height:13px}
+.tvrts{display:flex;gap:12px;flex-wrap:wrap}.tvrts span{display:flex;flex-direction:column;font-size:11px;color:var(--mut)}.tvrts b{font:800 16px/1.1 var(--wm);color:var(--ink)}
+.tvleft{max-width:600px;width:100%;justify-self:center}.tvabt{display:flex;flex-direction:column;gap:10px}.tvabt .tvpl{background:var(--s2)}
+.tvside{display:flex;flex-direction:column;gap:12px}.tvev{background:var(--s2);border-radius:12px;padding:12px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:380;width:100%;height:100%}
 .bar{display:none}
 .foot-note{color:var(--dim);font-size:12px;margin-top:28px}
@@ -812,10 +834,10 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
   <!-- ASSISTIR -->
   <section class="view" id="v-assistir" hidden>
    <h1>Assistir</h1><p class="sub">Partidas lendárias comentadas pelo Fenrir lance a lance, xadrez ao vivo e os torneios que estão acontecendo agora.</p>
+   <div class="tvcard" id="tvBox"></div>
    <h2><svg class="i" data-i="crown" style="color:var(--gold)"></svg>Partidas lendárias</h2>
    <div class="grid g3" id="legGrid" style="margin-bottom:20px"></div>
    <div class="grid g2">
-    <div class="card"><h2><svg class="i" data-i="tv" style="color:#2f9e8f"></svg>Ao vivo agora</h2><div id="tvBox"></div></div>
     <div class="card"><h2><svg class="i" data-i="trophy" style="color:var(--gold)"></svg>Torneios em andamento</h2><div class="list" id="bcList"><p class="mut small" style="margin:0">Carregando…</p></div></div>
     <div class="card" style="grid-column:1/-1"><h2><svg class="i" data-i="search" style="color:#7fa650"></svg>Jogadores do Chess.com</h2><div class="row" style="gap:8px;margin-bottom:10px"><input type="text" id="ccU" placeholder="nome de usuário (ex.: hikaru, magnuscarlsen)" style="flex:1;min-width:160px"><button class="btn pri" id="ccGo">Buscar</button></div><div class="row" style="gap:6px;margin-bottom:10px"><button class="btn sm ghost" data-ccf="magnuscarlsen">Magnus</button><button class="btn sm ghost" data-ccf="hikaru">Hikaru</button><button class="btn sm ghost" data-ccf="gothamchess">GothamChess</button><button class="btn sm ghost" data-ccf="firouzja2003">Alireza</button><button class="btn sm ghost" data-ccf="fabianocaruana">Caruana</button><button class="btn sm ghost" data-ccf="rafaelleitao">Rafael Leitão</button></div><div id="ccOut"></div></div>
    </div>
@@ -921,7 +943,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='51';
+const AVER='52';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1931,16 +1953,47 @@ async function openRound(id,name){snd('click');const M=modal(`<button class="ico
   G.innerHTML=games.slice(0,40).map((g,i)=>{const h=k=>(g.match(new RegExp('\\['+k+' "([^"]*)"'))||[])[1]||'';return `<button class="li" data-gi="${i}" style="text-align:left"><span><b>${esc(h('White'))}</b> ${h('WhiteElo')?'<span class="small mut">'+esc(h('WhiteElo'))+'</span>':''}<br><b>${esc(h('Black'))}</b> ${h('BlackElo')?'<span class="small mut">'+esc(h('BlackElo'))+'</span>':''}</span><span class="tag">${esc(h('Result')==='*'?'ao vivo':h('Result'))}</span></button>`}).join('');
   G.onclick=e=>{const x=e.target.closest('[data-gi]');if(!x)return;M.close();AN.pending={pgn:games[+x.dataset.gi],you:'n',auto:false,noRec:true};location.hash='analise'}}
  catch(e){M.el.querySelector('#rdG').innerHTML='<p class="mut small">Não consegui abrir esta rodada.</p>'}}
-const TV={ctl:null,b:null,ch:'best'};
-async function tvStart(ch){TV.ch=ch||TV.ch;try{TV.ctl&&TV.ctl.abort()}catch(e){}const box=$('#tvBox');
- box.innerHTML=`<div class="seg" id="tvCh" style="margin-bottom:10px">${[['best','Destaque'],['blitz','Blitz'],['rapid','Rápida'],['classical','Clássica'],['bullet','Bullet']].map(([k,n])=>`<button data-c="${k}" class="${TV.ch===k?'on':''}">${n}</button>`).join('')}</div><div class="tvb"><div class="tvp" id="tvTop"></div><div class="mini" style="max-width:520px"><div id="tvBoard"></div></div><div class="tvp" id="tvBot"></div></div><p class="small mut" style="margin:8px 0 0">Ao vivo no Lichess, lance a lance.</p>`;
- seg('#tvCh',d=>tvStart(d.c));TV.b=Board($('#tvBoard'),{static:true});
- const pl=(p,sec)=>`<span class="pav" style="background:${p.color==='white'?'#e8e6e1':'#1f2328'};color:${p.color==='white'?'#222':'#fff'}">${esc(((p.user&&p.user.name)||'?')[0])}</span><span>${p.user&&p.user.title?`<span style="color:var(--gold)">${esc(p.user.title)}</span> `:''}${esc((p.user&&p.user.name)||'Anônimo')} <span class="small mut">${p.rating||''}</span></span><span class="clk">${sec!=null?Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'):''}</span>`;
+const TV={ctl:null,b:null,ch:'best',P:null,U:{},mv:[],fen:null,tick:null,tok:0};
+const TVE=Engine();
+const TTL={GM:['Grande Mestre','O maior título da FIDE. Exige passar de 2500 de rating e fazer 3 normas em torneios fortes. Há menos de 2.000 no mundo.'],IM:['Mestre Internacional','Segundo maior título da FIDE: 2400 de rating e 3 normas internacionais.'],FM:['Mestre FIDE','Título da FIDE para quem chega a 2300 de rating.'],CM:['Candidato a Mestre','Título da FIDE para quem chega a 2200.'],NM:['Mestre Nacional','Título dado pela federação do país.'],
+ WGM:['Grande Mestre Feminina','Maior título feminino da FIDE (2300 e normas).'],WIM:['Mestre Internacional Feminina','Título feminino da FIDE (2200 e normas).'],WFM:['Mestre FIDE Feminina','Título feminino da FIDE (2100).'],WCM:['Candidata a Mestre','Título feminino da FIDE (2000).'],LM:['Mestre do Lichess','Título do próprio Lichess para jogadores muito fortes.'],BOT:['Robô','Conta de computador.']};
+const flagE=f=>/^[A-Z]{2}$/.test(f||'')?String.fromCodePoint(...[...f].map(c=>127397+c.charCodeAt(0))):'';
+const tvClk=s=>s==null?'':Math.floor(s/60)+':'+String(Math.max(0,s%60)).padStart(2,'0');
+const TVSP={best:['Destaque','flame'],bullet:['Bala','zap'],blitz:['Blitz','timer'],rapid:['Rápida','clock'],classical:['Clássica','hourglass']};
+async function tvUser(n){if(!n)return null;const k=n.toLowerCase();if(TV.U[k])return TV.U[k];try{const j=await (await fetch('https://lichess.org/api/user/'+encodeURIComponent(n))).json();return TV.U[k]=j}catch(e){return null}}
+function tvSan(P,lm){if(!lm)return '';const f=lm.slice(0,2),t=lm.slice(2,4),pr=lm[4];const p=P[f];if(!p)return f+'-'+t;const ty=p[1];
+ if(ty==='K'&&Math.abs(f.charCodeAt(0)-t.charCodeAt(0))===2)return t[0]==='g'?'O-O':'O-O-O';const cap=!!P[t]||(ty==='P'&&f[0]!==t[0]);
+ return ty==='P'?(cap?f[0]+'x':'')+t+(pr?'='+pr.toUpperCase():''):ty+(cap?'x':'')+t}
+function tvPlayer(p,side,full){const u=p.user||{},I=TV.U[(u.name||'').toLowerCase()],pf=I&&I.profile||{},T=TTL[u.title];const flag=flagE(pf.flag||pf.country);const prf=I&&I.perfs||{};
+ const rt=[['bullet','Bala'],['blitz','Blitz'],['rapid','Rápida'],['classical','Clássica']].filter(([k])=>prf[k]&&prf[k].games>20).map(([k,n])=>`<span><b>${prf[k].rating}</b>${n}</span>`).join('');
+ const on=TV.turn===p.color[0]&&TV.fen;return `<div class="tvpl${on?' on':''}" data-side="${side}"><div class="tvpl-top"><span class="tvav ${p.color}">${esc((u.name||'?')[0].toUpperCase())}${flag?`<i class="tvflag">${flag}</i>`:''}</span>
+ <div class="tvnm"><div>${u.title?`<span class="tvttl" title="${T?esc(T[0]):''}">${esc(u.title)}</span>`:''}<b>${esc(u.name||'Anônimo')}</b><span class="tvrt">${p.rating||''}</span></div><span class="small mut">${esc(pf.realName||pf.fullName||[pf.firstName,pf.lastName].filter(Boolean).join(' ')||'')}${I&&I.count?` · ${I.count.all.toLocaleString('pt-BR')} partidas`:''}</span></div>
+ ${full?'':`<span class="tvclk${on?' on':''}" data-tvc="${p.color[0]}">${tvClk(p.seconds)}</span>`}</div>
+ ${full&&(T||rt||pf.bio)?`<div class="tvabout">${T?`<div><b>${esc(u.title)} · ${T[0]}</b><span class="small mut"> — ${T[1]}</span></div>`:''}${pf.bio?`<div class="small mut tvbio">“${esc(pf.bio.slice(0,160))}${pf.bio.length>160?'…':''}”</div>`:''}${rt?`<div class="tvrts">${rt}</div>`:''}${I?`<a class="small" href="https://lichess.org/@/${esc(u.name)}" target="_blank" rel="noopener">Ver perfil no Lichess ${icon('external-link')}</a>`:''}</div>`:''}</div>`}
+function tvDraw(){const P=TV.P;if(!P)return;const w=P.find(p=>p.color==='white'),bl=P.find(p=>p.color==='black');const top=TV.b.flip?w:bl,bot=TV.b.flip?bl:w;$('#tvTop').innerHTML=tvPlayer(top,'t');$('#tvBot').innerHTML=tvPlayer(bot,'b');const A=$('#tvAbout');if(A)A.innerHTML=tvPlayer(w,'w',1)+tvPlayer(bl,'k',1);
+ const L=$('#tvMoves');if(L){let h='';for(let i=0;i<TV.mv.length;i+=2)h+=`<span class="n">${TV.n0+i/2}.</span><span>${TV.mv[i]||''}</span><span>${TV.mv[i+1]||''}</span>`;L.innerHTML=h||'<span class="n" style="grid-column:1/-1">Aguardando lances…</span>';L.scrollTop=L.scrollHeight}}
+async function tvEval(fen){const t=++TV.tok;TVE.cancel();const ok=await TVE.start();if(!ok)return;const r=await TVE.search(fen,{movetime:1400,multipv:1});if(!r||t!==TV.tok||!r.lines[0])return;const e=toW(r.lines[0],fen.split(' ')[1]);const p=wp(e);
+ $('#tvBar').style.height=(p*100).toFixed(1)+'%';$('#tvEvN').textContent=evTxt(e);const d=e.m!=null?(e.m>0?'Brancas têm mate':'Pretas têm mate'):Math.abs(e.cp)<40?'Posição equilibrada':Math.abs(e.cp)<150?(e.cp>0?'Brancas um pouco melhor':'Pretas um pouco melhor'):(e.cp>0?'Brancas bem melhor':'Pretas bem melhor');
+ let bm='';try{bm=san(fen,r.best)}catch(_){bm=''}$('#tvEvT').innerHTML=`<b>${d}</b>${bm?` · motor sugere <b>${esc(bm)}</b>`:''}`;
+ if(TV.prevP!=null&&Math.abs(p-TV.prevP)>.25){$('#tvSay').innerHTML=`<b>${p>TV.prevP?'Brancas':'Pretas'}</b> ganharam muita vantagem com o último lance.`;$('#tvSay').classList.remove('txin');void $('#tvSay').offsetWidth;$('#tvSay').classList.add('txin')}TV.prevP=p}
+async function tvStart(ch){TV.ch=ch||TV.ch;try{TV.ctl&&TV.ctl.abort()}catch(e){}clearInterval(TV.tick);TV.P=null;TV.mv=[];TV.fen=null;TV.prevP=null;const box=$('#tvBox');
+ box.innerHTML=`<div class="tvhead"><div class="row" style="gap:10px;align-items:center"><span class="livedot"></span><h2 style="margin:0">Ao vivo agora</h2><span class="small mut" id="tvMeta"></span></div>
+ <div class="tvtabs" id="tvCh">${Object.entries(TVSP).map(([k,[n,ic]])=>`<button data-c="${k}" class="${TV.ch===k?'on':''}">${icon(ic)}${n}</button>`).join('')}</div></div>
+ <div class="tvgrid"><div class="tvleft"><div id="tvTop"></div><div class="tvboard"><div class="tvbar"><i id="tvBar" style="height:50%"></i><span id="tvEvN">0.0</span></div><div id="tvBoard"></div></div><div id="tvBot"></div></div>
+ <div class="tvside"><div class="tvev"><span class="small mut">Avaliação do Stockfish ao vivo</span><div id="tvEvT" class="small" style="margin-top:4px">Calculando…</div></div>
+ <div class="cb" id="tvSay" style="font-size:14px">Assistindo pela TV do Lichess, lance a lance. O Fenrir avisa quando alguém erra feio.</div>
+ <div class="moves" id="tvMoves" style="max-height:180px"></div><span class="small mut" style="letter-spacing:1.5px;text-transform:uppercase;font-weight:800">Quem está jogando</span><div id="tvAbout" class="tvabt"></div><p class="small mut" style="margin:0">Partidas trocam sozinhas quando uma termina.</p></div></div>`;
+ $('#tvCh').onclick=e=>{const b=e.target.closest('[data-c]');if(b){snd('click');tvStart(b.dataset.c)}};
+ TV.b=Board($('#tvBoard'),{can:()=>false});TV.tick=setInterval(()=>{if(!TV.P||!TV.turn)return;const p=TV.P.find(x=>x.color[0]===TV.turn);if(p&&p.seconds>0){p.seconds--;const el=document.querySelector(`[data-tvc="${TV.turn}"]`);if(el){el.textContent=tvClk(p.seconds);el.classList.toggle('low',p.seconds<20)}}},1000);
  const ctl=new AbortController();TV.ctl=ctl;
- try{const r=await fetch(TV.ch==='best'?'https://lichess.org/api/tv/feed':'https://lichess.org/api/tv/'+TV.ch+'/feed',{signal:ctl.signal});const rd=r.body.getReader();const dec=new TextDecoder();let buf='',P=null,last=null;
+ try{const r=await fetch(TV.ch==='best'?'https://lichess.org/api/tv/feed':'https://lichess.org/api/tv/'+TV.ch+'/feed',{signal:ctl.signal});const rd=r.body.getReader();const dec=new TextDecoder();let buf='';
   for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let n;while((n=buf.indexOf('\n'))>=0){const line=buf.slice(0,n).trim();buf=buf.slice(n+1);if(!line)continue;let m;try{m=JSON.parse(line)}catch(e){continue}
-    if(m.t==='featured'){P=m.d.players;TV.b.setFlip(m.d.orientation==='black');TV.b.set(m.d.fen.split(' ')[0]+' w - - 0 1',null,{anim:false});const w=P.find(p=>p.color==='white'),bl=P.find(p=>p.color==='black');const top=TV.b.flip?w:bl,bot=TV.b.flip?bl:w;$('#tvTop').innerHTML=pl(top,top.seconds);$('#tvBot').innerHTML=pl(bot,bot.seconds)}
-    else if(m.t==='fen'&&P){const lm=m.d.lm;TV.b.set(m.d.fen.split(' ')[0]+' w - - 0 1',lm?[lm.slice(0,2),lm.slice(2,4)]:null);const w=P.find(p=>p.color==='white'),bl=P.find(p=>p.color==='black');w.seconds=m.d.wc;bl.seconds=m.d.bc;const top=TV.b.flip?w:bl,bot=TV.b.flip?bl:w;$('#tvTop').innerHTML=pl(top,top.seconds);$('#tvBot').innerHTML=pl(bot,bot.seconds)}}}}
+    if(m.t==='featured'){TV.P=m.d.players;TV.mv=[];TV.prevP=null;TV.b.setFlip(m.d.orientation==='black');const parts=m.d.fen.split(' ');TV.turn=parts[1]||'w';TV.n0=1;TV.fen=parts[0]+' '+TV.turn+' - - 0 1';TV.b.set(TV.fen,null,{anim:false});
+     $('#tvBox').classList.remove('tvnew');void $('#tvBox').offsetWidth;$('#tvBox').classList.add('tvnew');const sp=TVSP[TV.ch]?TVSP[TV.ch][0]:'';$('#tvMeta').textContent=sp?'· '+sp:'';
+     tvDraw();tvEval(TV.fen);Promise.all(TV.P.map(p=>tvUser(p.user&&p.user.name))).then(()=>{if(TV.P===m.d.players)tvDraw()})}
+    else if(m.t==='fen'&&TV.P){const lm=m.d.lm;const prevP=parseFen(TV.fen||m.d.fen);const bf=m.d.fen.split(' ')[0];const moved=lm&&parseFen(bf+' w - - 0 1')[lm.slice(2,4)];TV.turn=moved?(moved[0]==='w'?'b':'w'):(m.d.fen.split(' ')[1]||'w');
+     let sn=tvSan(prevP,lm);const nf=bf+' '+TV.turn+' - - 0 1';try{if(new Chess(nf).in_check())sn+='+'}catch(_){}if(lm){if(!TV.mv.length&&TV.turn==='w')TV.mv.push('…');TV.mv.push(sn)}
+     TV.fen=nf;TV.b.set(nf,lm?[lm.slice(0,2),lm.slice(2,4)]:null);const w=TV.P.find(p=>p.color==='white'),bl=TV.P.find(p=>p.color==='black');w.seconds=m.d.wc;bl.seconds=m.d.bc;tvDraw();tvEval(nf)}}}}
  catch(e){if(!ctl.signal.aborted)box.insertAdjacentHTML('beforeend','<p class="small mut">A transmissão caiu. Toque num canal para reconectar.</p>')}}
 async function ccLoad(u){u=String(u||'').trim().toLowerCase();if(!/^[a-z0-9_-]{2,30}$/.test(u))return;const out=$('#ccOut');out.innerHTML='<p class="mut small">Buscando…</p>';
  try{const [pf,st,ar]=await Promise.all(['','/stats','/games/archives'].map(x=>fetch('https://api.chess.com/pub/player/'+u+x).then(r=>{if(!r.ok)throw 0;return r.json()})));
@@ -1953,7 +2006,7 @@ async function ccLoad(u){u=String(u||'').trim().toLowerCase();if(!/^[a-z0-9_-]{2
  catch(e){out.innerHTML='<p class="small mut">Não encontrei esse jogador.</p>'}}
 document.addEventListener('click',e=>{if(e.target.closest('#ccGo'))ccLoad($('#ccU').value);const f=e.target.closest('[data-ccf]');if(f){$('#ccU').value=f.dataset.ccf;ccLoad(f.dataset.ccf)}});
 document.addEventListener('keydown',e=>{if(e.target.id==='ccU'&&e.key==='Enter')ccLoad(e.target.value)});
-VIEWS.assistir={enter(){if(!$('#legGrid').children.length)legGrid();if(onWeb)tvStart();else $('#tvBox').innerHTML=`<p class="small mut" style="margin:0">A transmissão ao vivo funciona no site do GitHub.</p>`;loadBroadcasts()},leave(){try{TV.ctl&&TV.ctl.abort()}catch(e){}$('#tvBox').innerHTML=''}};
+VIEWS.assistir={enter(){if(!$('#legGrid').children.length)legGrid();if(onWeb)tvStart();else $('#tvBox').innerHTML=`<p class="small mut" style="margin:0">A transmissão ao vivo funciona no site do GitHub.</p>`;loadBroadcasts()},leave(){try{TV.ctl&&TV.ctl.abort()}catch(e){}clearInterval(TV.tick);TVE.cancel();$('#tvBox').innerHTML=''}};
 
 /* ======================= MINIGAMES ======================= */
 const MG=[{id:'coord',n:'Coordenadas',d:'Toque na casa pedida o mais rápido possível.',t:30,i:'target',c:'#4a8bd1'},{id:'knight',n:'Rota do Cavalo',d:'Leve o cavalo até a estrela pelo caminho mais curto.',t:60,i:'sparkles',c:'#d9534a'},{id:'memory',n:'Memória',d:'Memorize a posição e diga que peça estava em cada casa.',t:0,i:'brain',c:'#8e62c9'},{id:'legal',n:'Legal ou Ilegal?',d:'O lance da seta é permitido? Cuidado com cravadas.',t:60,i:'check',c:'#26a08f'},{id:'mate',n:'Mate Relâmpago',d:'Mates em 1, o mais rápido possível.',t:90,i:'zap',c:'#d8a01f'},{id:'hang',n:'Peça Pendurada',d:'Toque na peça adversária que dá para capturar de graça.',t:90,i:'hand',c:'#2f9e8f'},{id:'checks',n:'Caça aos Xeques',d:'Conte quantos lances dão xeque na posição.',t:90,i:'crosshair',c:'#c0392b'},{id:'shoot',n:'Xadrez de Tiro',d:'Arcade: mova o seu rei e atire nas peças pretas que caem. Não acerte as brancas. Perguntas relâmpago dão tiro triplo.',t:45,i:'crosshair',c:'#b3121b'},{id:'fork',n:'Garfo!',d:'Ache a casa onde o cavalo ataca duas peças de uma vez.',t:60,i:'git-fork',c:'#c27a1d'},{id:'color',n:'Clara ou Escura',d:'Diga a cor da casa sem olhar o tabuleiro.',t:45,i:'eye',c:'#9b6b3d'}];
