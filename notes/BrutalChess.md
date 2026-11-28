@@ -18,7 +18,7 @@ atualizado: 2026-11-28
 
 ## Identidade
 - Vibe: noturna, máfia, fria (sigma), com acentos quentes (laranja `#ff5a3a`, dourado).
-- Fontes: Oswald (títulos), Manrope (texto).
+- Fontes: Sora (títulos e números), Oswald (rótulos), Manrope (texto).
 - Mascote: Fenrir. Ícone (logo) só no topo esquerdo. Nos balões usa as expressões da folha de lobos do Gustavo (n, h, w, a, s, t, p, c) e a boca mexe ao falar (quadros k1/k2 feitos sobre a expressão normal).
 - Retratos dos bots: ver [[Personagens]]. Bots sem retrato usam monograma até a arte chegar.
 
