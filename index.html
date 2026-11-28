@@ -528,13 +528,13 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
 .bcats button{flex:none;border:0;background:none;color:var(--mut);font:700 13px/1 var(--font);padding:9px 12px;border-radius:8px;white-space:nowrap}
 .bcats button:hover{color:#fff;background:#ffffff08}.bcats button.on{color:#fff;background:#ffffff10;box-shadow:inset 0 -2px 0 var(--br)}
 .bmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin:0 2px 10px}
-.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .bcard{position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;background:#141820;text-align:left;box-shadow:0 0 0 1px #ffffff0d;transition:box-shadow .15s,transform .15s}
 .bcard:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #ffffff24}.bcard.on{box-shadow:0 0 0 2px var(--br)}
 .bcard .bimg{display:block;aspect-ratio:1}.bcard .bimg img{width:100%;height:100%;display:block;object-fit:cover}
-.bcard .binfo{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:8px 10px 9px}.bcard .binfo b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bcard .binfo span{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bcard .binfo{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 7px 6px}.bcard .binfo b{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.bcard .binfo span{font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums}.bcard{border-radius:10px}
 .bcard .bwin{position:absolute;top:7px;right:7px;width:22px;height:22px;border-radius:50%;background:#0b0e13cc;display:grid;place-items:center;color:var(--gold)}.bcard .bwin svg{width:13px;height:13px}
-@media (max-width:700px){.bgrid{grid-template-columns:repeat(3,1fr);gap:8px}.bcard .binfo{padding:6px 7px}.bcard .binfo b{font-size:12px}}
+@media (max-width:700px){.bgrid{grid-template-columns:repeat(4,1fr);gap:6px}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:380;width:100%;height:100%}
 .bar{display:none}
 .foot-note{color:var(--dim);font-size:12px;margin-top:28px}
@@ -856,7 +856,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='27';
+const AVER='28';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1254,6 +1254,24 @@ const BOTS=[
  mkBot('l_sigma','Sr. Sigma',1800,'Cultura pop e memes','Lobo solitário. Acorda às 4h, não comemora vitórias.','Frio',['london','qgd'],'Não jogo pelo placar. Jogo pela disciplina.',420),
  mkBot('l_prof','O Professor',1950,'Cultura pop e memes','Mente por trás do maior assalto da história. Tudo segue o plano.','Estrategista',['ruy','eslava'],'Tudo está saindo exatamente como planejado.',540),
  mkBot('l_don','Don Corleão',2100,'Cultura pop e memes','O chefão da família. Faz ofertas que você não pode recusar.','Mafioso',['siciliana','ruy'],'Vou te fazer uma oferta que você não pode recusar.',650),
+ mkBot('mel','Mel',450,'Iniciantes','Joga pelo celular no ônibus. Sempre esquece de rocar.','Distraída',['italiana'],'Só mais uma partida antes do ponto!',280),
+ mkBot('bruno','Bruno',1650,'Avançados','Professor de educação física e campeão de clube. Joga rápido e físico.','Agressivo',['siciliana','reirei'],'Bora, sem enrolação.',300),
+ mkBot('iris','Íris',1800,'Avançados','Engenheira que calcula tudo três vezes antes de mexer.','Calculista',['caro','qgd'],'Deixa eu conferir as contas.',600),
+ mkBot('vitor','Vitor',2100,'Avançados','Treinador de base. Sólido, paciente e cheio de truques no final.','Finalista',['london','eslava'],'O jogo se decide no final.',520),
+ mkBot('kenji','Kenji',2400,'Mestres','Mestre internacional japonês. Silencioso e implacável.','Preciso',['inglesa','qgd'],'…',480),
+ mkBot('nadia','Nádia',2450,'Mestres','Grande mestre feminina. Ataques venenosos na Siciliana.','Agressiva',['siciliana'],'Cuidado com o seu rei.',420),
+ mkBot('arthur','Arthur',2550,'Mestres','Prodígio de 16 anos que já venceu grandes mestres.','Dinâmico',['ruy','kid'],'Idade é só um número.',260),
+ mkBot('raul','Raul',2600,'Mestres','Veterano das olimpíadas. Já viu de tudo no tabuleiro.','Universal',['qgd','ruy'],'Já joguei essa posição em 1998.',640),
+ mkBot('l_galileu','Galileu',1700,'Lendas da história','Astrônomo teimoso. Defende suas ideias até o fim.','Teimoso',['italiana'],'E, no entanto, ela se move.',520),
+ mkBot('l_darwin','Darwin',1600,'Lendas da história','Naturalista. Só as peças mais aptas sobrevivem.','Adaptável',['caro'],'Adapte-se ou seja capturado.',560),
+ mkBot('l_mago','O Mago',2500,'Campeões do passado','Inspirado no lendário mago de Riga. Sacrifícios que parecem magia.','Agressivo',['siciliana','kid'],'Você precisa levar seu adversário a uma floresta escura.',380),
+ mkBot('l_tigre','O Tigre',2450,'Campeões do passado','Defesa de ferro e paciência infinita. Espera você errar.','Defensivo',['francesa','caro'],'Paciência é a minha arma.',620),
+ mkBot('l_prodigio','O Prodígio',2650,'Campeões do passado','Campeão solitário dos anos 70. Tudo ou nada.','Clássico',['ruy','siciliana'],'Eu gosto do momento em que quebro o ego dele.',340),
+ mkBot('l_ferro','O Homem de Ferro',2700,'Campeões do passado','Campeão por décadas. Preparação científica e lógica fria.','Posicional',['qgd','caro'],'O xadrez é uma ciência.',520),
+ mkBot('m_byte','Byte',1400,'Máquinas','Robô de bolso. Pequeno, mas cheio de truques.','Tático',[],'BIP BOP. PRONTO.',240),
+ mkBot('m_atlas','Atlas',2200,'Máquinas','Supercomputador de estratégia. Planeja dez lances à frente.','Máquina',[],'PLANO CALCULADO.',320),
+ mkBot('m_nano','Nano',1800,'Máquinas','Drone enxadrista. Ataca de todos os lados.','Agressivo',[],'ZUMMMM. XEQUE.',220),
+ mkBot('m_titan','Titã',2950,'Máquinas','Motor de força bruta. Quase invencível.','Máquina',[],'RESISTÊNCIA INÚTIL.',300),
  mkBot('glitch','Glitch',1150,'Máquinas','Robô com defeito. Às vezes genial, às vezes absurdo.','Caótico',[],'ERRO 404: MEDO NÃO ENCONTRADO.',260),
  mkBot('skynet','Neuron-X',2750,'Máquinas','Rede neural experimental. Aprende com cada partida.','Máquina',[],'PADRÃO DETECTADO. ADAPTANDO.',380)].sort((a,b)=>a.e-b.e);
 {const SPD={lia:320,nina:300,tonho:260,bia:220,caio:240,ze:700,carla:420,neide:850,duda:450,rafa:260,leo:520,marta:650,edu:500,jade:300,yuki:350,fernanda:420,dante:260,omar:600,lucia:620,gustavo:480,helena:540,ivan:650,sofia:420,hugo:520,r2:300,turbo:280,coach:500};BOTS.forEach(b=>{if(!b.spd)b.spd=SPD[b.id]||450})}
