@@ -28,5 +28,15 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Mostrar foto e nick oficial da conta analisada; destacar no perfil → **feito**
 - Olho do lobo bugado (expressão 'h', olhar de lado) → **feito**: 'h' agora usa a expressão de óculos (nst). Fonte do mascote: `dev/mascot4.json`
 - Raio-X diferente do Chess.com (rating 738 −210) → **feito**: rating separado por ritmo (Bala/Blitz/Rápida pelo TimeControl), mostra o ritmo mais jogado + os outros
+- Análise mais fiel que Chess.com → **feito**: padrão prof. 20 (Máxima 24), Raio-X 15 (Máxima 18), Hash 64, nuvem do Lichess (`cloudEv`) nas 40 primeiras posições, reanálise se a profundidade salva for menor
+- Assistir mais 'uau' → **feito**: TV com barra de avaliação ao vivo, relógios, títulos explicados (`TTL`), bandeira, bio, ratings, foto do Chess.com (mesmo nick ou nome real, título precisa bater; `tvAvatar`), narrador Fenrir por ritmo (`tvNarrate`/`tvComment`: blitz fala pouco e empolgado, clássica explica; nunca corta a fala)
+- Damas: marcar captura obrigatória antes do clique; aviso só 1x; setas com botão direito → **feito**
+- Estrelas 3/2/1 contra bots; só 3★ dá XP cheio e rating (`S.cr`, `S.stars`) → **feito**
+- Rating não sobe infinito no mesmo bot: teto = rating do bot + 150 (xadrez e damas) → **feito**
+- Arrasto do xadrez com leve atraso → **feito** (transform direto no pointermove, sem filter)
+- Chat: centenas de falas/intenções (`AIX`), jogadores (`AIP`), peças, Wikipédia para perguntas gerais (`aiWiki`), contas (`aiMath`), recusa indecente (`AIBAD`); IA real no artifact responde tudo menos indecente → **feito**
+- Som de digitação sumiu / delay / som continua ao trocar de aba → **feito**: digitação mais rápida, só na tela inicial, a cada 30–90 s, para ao trocar de tela, também no chat
+- Avatares levemente animados e bordas cortadas → **feito**
+- Memes prontos famosos no lugar de emojis → pendente (memes costumam ter foto de pessoa real/direitos; ver com Gustavo)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
