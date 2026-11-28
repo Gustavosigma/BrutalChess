@@ -66,5 +66,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Tutorial iniciante mais completo → **feito**: 10 aulas (casas/coordenadas, peão, torre, bispo, cavalo, dama, rei, captura, mate, roque) com exemplo animado, casa-alvo destacada, tabuleiro grande, botões 'Já sei, próxima' e 'Pular aulas de peças'
 - Fotos de perfil animadas no seletor → **feito** (respiração + pulinho ao escolher)
 - Análise pós-partida lenta → **feito**: até 4 motores em paralelo, limite de tempo por posição (celular 0,65 s, PC 1,1 s; Máxima sem limite) junto com a profundidade, Hash 24 MB no celular; 40 lances ≈ 16 s
+- Animações de erro exageradas / brilhante feio → **feito**: sem tremor, sem 'Brutal'; erro = preenchimento suave; brilhante/ótimo = brilho + anel discreto
+- Modo online → **feito**: botão 'Jogar online' em Jogar. Com amigo: sala P2P (PeerJS/WebRTC, servidor público 0.peerjs.com), código ou link `?sala=CODE#jogar`, revanche. Aleatório: Lichess Board API (login OAuth com escopo board:play, token em localStorage `bc_lit`, seek casual 10+0/10+5/15+10/30+0). Chess.com não tem API para jogar. Código: `NET`, `p2pHost/p2pJoin/p2pWire`, `liSeek/liPlay`, `PL.net`
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
