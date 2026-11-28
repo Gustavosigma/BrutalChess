@@ -664,7 +664,7 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.03e
        <h2><svg class="i" data-i="scan-search" style="color:#26c2a3"></svg>Raio-X de conta</h2>
        <p class="mut small" style="margin-top:0">Analiso as partidas de uma conta num período inteiro: brilhantes por mês, precisão, aberturas, evolução de rating e cada partida com seus lances especiais. Partidas já analisadas ficam salvas.</p>
        <div class="seg" id="xSite"><button class="on" data-s="chesscom">Chess.com</button><button data-s="lichess">Lichess</button></div>
-       <input type="text" id="xUser" placeholder="nome de usuário" autocomplete="off"><div class="list" style="margin-top:8px"><button class="toggle" id="xMine"><span>Esta conta é minha <span class="small mut" id="xMineSub">(precisa verificar)</span></span><span class="sw"></span></button></div>
+       <input type="text" id="xUser" placeholder="nome de usuário" autocomplete="off"><div class="list" style="margin-top:8px"><button class="toggle" id="xMine"><span>Esta conta é minha <span class="small mut" id="xMineSub">(conectar)</span></span><span class="sw"></span></button></div>
        <label class="f">Período</label>
        <div class="seg" id="xPer"><button data-p="1m">Este mês</button><button data-p="3m">3 meses</button><button data-p="6m">6 meses</button><button data-p="12m">1 ano</button><button class="on" data-p="all">Tudo</button></div>
        <label class="f" style="margin-top:0">Máximo de partidas</label>
@@ -846,7 +846,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='40';
+const AVER='41';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1535,11 +1535,26 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)try{speechS
 $('#anGo').onclick=()=>{AN.noRec=false;startAnalysis($('#pgnIn').value,AN.you)};
 const isVer=(site,u)=>!!(S.verAcc&&u&&S.verAcc[site]===String(u).trim().toLowerCase());
 const anyVer=u=>!!(S.verAcc&&u&&Object.values(S.verAcc).includes(String(u).trim().toLowerCase()));
-function xMineSync(){const b=$('#xMine');if(!b)return;const u=$('#xUser').value.trim();const v=isVer(XS.site,u);if(!v)b.classList.remove('on');const t=$('#xMineSub');if(t)t.innerHTML=v?'<span style="color:var(--g)">verificada ✓</span> (soma no meu perfil)':'(precisa verificar)'}
-function verifyAcc(){const u=$('#xUser').value.trim();if(!u){$('#xMsg').innerHTML='<span style="color:var(--red)">Digite o usuário primeiro.</span>';return}
- const site=XS.site;if(!S.vcode){S.vcode='BRUTAL-'+Math.random().toString(36).slice(2,7).toUpperCase();save()}const code=S.vcode;
- const where=site==='lichess'?`<b>lichess.org → Perfil → Editar perfil → Biografia</b>`:`<b>chess.com → Configurações → Perfil → Localização</b>`;
- const M=modal(`<div class="big" style="font-size:22px">Provar que a conta é sua</div><p class="sub">Para somar <b>${esc(u)}</b> no seu perfil, cole este código em ${where} e salve. Depois de verificar pode apagar.</p>
+function xMineSync(){const b=$('#xMine');if(!b)return;const u=$('#xUser').value.trim();const v=isVer(XS.site,u);if(!v)b.classList.remove('on');const t=$('#xMineSub');if(t)t.innerHTML=v?'<span style="color:var(--g)">verificada ✓</span> (soma no meu perfil)':'(conectar)'}
+const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const LI_CID='brutalchess-site',liRedir=()=>location.origin+location.pathname;
+async function liLogin(){const v=b64u(crypto.getRandomValues(new Uint8Array(32))),st=b64u(crypto.getRandomValues(new Uint8Array(12)));const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ try{sessionStorage.setItem('bc_li',JSON.stringify({v,st}))}catch(e){}location.href=`https://lichess.org/oauth?response_type=code&client_id=${LI_CID}&redirect_uri=${encodeURIComponent(liRedir())}&code_challenge_method=S256&code_challenge=${ch}&state=${st}`}
+async function liBack(){const q=new URLSearchParams(location.search);if(!q.get('code')&&!q.get('error'))return;let k=null;try{k=JSON.parse(sessionStorage.getItem('bc_li')||'null');sessionStorage.removeItem('bc_li')}catch(e){}
+ history.replaceState(null,'',liRedir());location.hash='analise';if(!k||q.get('state')!==k.st){if(q.get('error'))toast('Login cancelado','Você pode tentar de novo quando quiser','info');return}
+ try{const r=await fetch('https://lichess.org/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'authorization_code',code:q.get('code'),code_verifier:k.v,redirect_uri:liRedir(),client_id:LI_CID})});const t=await r.json();if(!t.access_token)throw 0;
+  const a=await (await fetch('https://lichess.org/api/account',{headers:{Authorization:'Bearer '+t.access_token}})).json();fetch('https://lichess.org/api/token',{method:'DELETE',headers:{Authorization:'Bearer '+t.access_token}}).catch(()=>{});
+  S.verAcc=S.verAcc||{};S.verAcc.lichess=a.username.toLowerCase();S.myAcc=S.myAcc||{};S.myAcc.lichess=a.username;save();
+  setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=true;setSeg('#xSite','s','lichess');XS.site='lichess';$('#xUser').value=a.username;xLink();xMineSync();$('#xMine').classList.add('on')},600);snd('win');toast('Conta conectada',a.username+' agora soma no seu perfil')}
+ catch(e){toast('Não deu certo','Tente de novo em instantes','info')}}
+setTimeout(liBack,300);
+function verifyAcc(){const u=$('#xUser').value.trim();const site=XS.site;
+ if(site==='lichess'){const M=modal(`<div class="big" style="font-size:22px">Conectar sua conta do Lichess</div><p class="sub">Você entra pelo próprio site do Lichess e volta para cá. Nós nunca vemos sua senha e não pedimos nenhuma permissão: só confirmamos o seu nome de usuário.</p>
+  <button class="btn pri wide" id="liGo" style="margin-top:6px">Entrar com Lichess</button><button class="btn ghost wide" data-close style="margin-top:8px">Agora não</button>
+  <p class="small mut" style="margin:10px 0 0">Sem conectar, a análise funciona igual, só não entra no seu perfil e ranking.</p>`);M.el.querySelector('#liGo').onclick=()=>{snd('click');liLogin()};return}
+ if(!u){$('#xMsg').innerHTML='<span style="color:var(--red)">Digite o usuário primeiro.</span>';return}if(!S.vcode){S.vcode='BRUTAL-'+Math.random().toString(36).slice(2,7).toUpperCase();save()}const code=S.vcode;
+ const where=`<a href="https://www.chess.com/settings/profile" target="_blank" rel="noopener"><b>Configurações → Perfil → Localização</b></a>`;
+ const M=modal(`<div class="big" style="font-size:22px">Confirmar que <b>${esc(u)}</b> é você</div><p class="sub">O Chess.com não tem botão de login para outros sites, então usamos um jeito simples e seguro: <b>não pedimos senha nem dados</b>. É só colar este código público em ${where}, salvar e tocar em Verificar. Depois pode apagar.</p>
  <div class="row" style="flex-wrap:nowrap"><div class="tag" style="flex:1;font:800 20px/1 var(--wm);padding:12px;text-align:center;letter-spacing:1px" id="vcC">${code}</div><button class="btn sm" id="vcCp">Copiar</button></div>
  <p class="small mut" id="vcM" style="min-height:18px;margin:10px 0">${site==='chesscom'?'O Chess.com pode levar alguns minutos para atualizar o perfil.':''}</p>
  <div class="row"><button class="btn pri" style="flex:1" id="vcGo">Verificar</button><button class="btn" style="flex:1" data-close>Agora não</button></div>
