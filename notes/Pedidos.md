@@ -38,5 +38,8 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Som de digitação sumiu / delay / som continua ao trocar de aba → **feito**: digitação mais rápida, só na tela inicial, a cada 30–90 s, para ao trocar de tela, também no chat
 - Avatares levemente animados e bordas cortadas → **feito**
 - Memes prontos famosos no lugar de emojis → pendente (memes costumam ter foto de pessoa real/direitos; ver com Gustavo)
+- Dicas do Fenrir repetidas/fracas → **feito**: 120 dicas práticas por nível (`TIPS2`, fonte `dev/tips.py`) × 25 aberturas marrentas; não repete até esgotar; 75% do nível do jogador
+- Recarregar a página repetia a fala com som → **feito**: mesma fala, sem som, se recarregar em até 15 min (`S.homeMsg`)
+- Som de digitação incômodo → **feito**: seno suave, mais baixo, 1 a cada 3 letras
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
