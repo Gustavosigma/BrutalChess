@@ -4,7 +4,7 @@ from piper import PiperVoice,SynthesisConfig
 SP=os.path.dirname(os.path.abspath(__file__));OUT=os.path.join(SP,'..','voice');os.makedirs(OUT,exist_ok=True)
 lines=json.load(open(SP+'/vlines.json'))
 voice=PiperVoice.load(os.path.join(SP,'models','pt_BR-cadu-medium.onnx'))
-cfg=SynthesisConfig(length_scale=1.06,noise_scale=0.55,noise_w_scale=0.75)
+cfg=SynthesisConfig(length_scale=1.16,noise_scale=0.5,noise_w_scale=0.7)
 SR=voice.config.sample_rate;GAP=int(SR*.4)
 cache=SP+'/vcache';os.makedirs(cache,exist_ok=True)
 def synth(t):
@@ -25,7 +25,7 @@ for i,(k,t) in enumerate(lines):
   if dur>330:groups.append(cur);cur=[];dur=0
   if i%50==0:print(i,round(time.time()-t0,1),flush=True)
 if cur:groups.append(cur)
-FILT='asetrate=%d,aresample=%d,atempo=%.5f,equalizer=f=130:t=q:w=1:g=3.5,equalizer=f=3800:t=q:w=1.4:g=-3.5,lowpass=f=8000,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=120,aecho=0.85:0.6:35:0.10,volume=1.6'%(int(SR*.94),SR,1/.94)
+FILT='asetrate=%d,aresample=%d,atempo=%.5f,equalizer=f=140:t=q:w=1:g=4.5,equalizer=f=3500:t=q:w=1.6:g=-5,lowpass=f=6500,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=120,aecho=0.85:0.55:45:0.14,volume=1.6'%(int(SR*.92),SR,1/.92)
 for gi,g in enumerate(groups):
   parts=[];pos=0
   for k,a in g:
