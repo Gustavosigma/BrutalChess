@@ -76,5 +76,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Site mais impressionante e que segura a pessoa; lobo interativo → **feito (rodada 1)**: lobo da home com idle animado, entrada animada, toque = expressão + fala (`WOLFPOKE`, `wolfPoke`); cartões 'Continuar' (revanche/próximo bot), 'Meta de hoje' (anel de missões) e 'Sequência' com prêmios em 3/7/14/30/60/100 dias (`STKM`, `stkCheck`, `homeNext`); microinterações em botões/cartões
 - Lichess online funcionou (testado pelo Gustavo). Pré-lance no online → **feito**
 - Jogar sem login/conta → **feito**: aba 'Rápida' em Jogar online (fila P2P `brutalchess-q-<min>`, 3/5/10 min, `quickMatch`)
+- Online travava ao minimizar no celular → **feito**: Lichess reabre o stream ao voltar (`NET.resume`) e ressincroniza; P2P reconecta sozinho (`NET.remoteId`, sala dedicada `brutalchess-g-*` na Rápida), troca 'need/state' e reenvia lances pendentes
+- Toque no lobo com expressões aleatórias sem sentido → **feito**: sequência coerente (susto → curioso → bravo → bravo → convite), transição suave e movimento por emoção (`WOLFSEQ`)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
