@@ -6,6 +6,9 @@ atualizado: 2026-11-28
 
 > Vault do Obsidian: abra a pasta `notes/` como vault. Notas curtas para retomar o trabalho sem reler o código.
 
+## Notas
+- [[Contexto]] (ler primeiro) · [[Pedidos]] · [[Roadmap]]
+
 ## Links
 - Site: https://gustavosigma.github.io/BrutalChess/
 - Repositório: https://github.com/Gustavosigma/BrutalChess

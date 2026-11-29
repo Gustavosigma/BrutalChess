@@ -1,40 +1,36 @@
 ---
 tags: [brutalchess, contexto]
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 ---
 # Contexto atual (ler primeiro)
 
-Resumo do estado do trabalho para retomar sem reler código. Pedidos em [[Pedidos]]. Mapa em [[BrutalChess]].
+Estado do projeto para retomar sem reler código nem conversa. Pedidos e status em [[Pedidos]]. Próximos passos em [[Roadmap]]. Mapa geral em [[BrutalChess]].
 
-## Preferências do Gustavo
-- Respostas em português, diretas, economia máxima de tokens.
-- Não desenhar arte própria: usar assets prontos/arte dele. Sem fotos de pessoas reais.
-- Voz só em início/tutorial/aulas (estilo "arcade blip" preferido). Nada de voz nas partidas.
-- Efeitos sutis; site com cara profissional, não "cara de IA".
-- Análise não sobe nível. Capivarada = "brutal/seco".
-- Som de hover só na barra lateral e na lista da análise.
-- Toda ordem vai registrada em [[Pedidos]].
+## Preferências do Gustavo (regras fixas)
+- Português, direto, economia de tokens. Registrar toda ordem em [[Pedidos]].
+- **Não desenhar arte própria** nem inventar personagem/logo. Usar arte dele ou IA (Figma/ForgeGUI) no estilo aprovado.
+- **Não mudar o lobo Fenrir** (estilo dele é o certo); só melhorar animação. Folha nova do Figma foi rejeitada.
+- **Não trocar o tabuleiro 3D animado da home** por imagem (imagem dos reis foi rejeitada).
+- Retratos dos bots: estilo **vetor adulto igual ao retrato do Gustavo** (`gem/c_full.png`): traço fino, olhos naturais, cores calmas, fundo ardósia, **sem mãos**. Lia já está assim (`fig2/lia.png`).
+- Sem foto de pessoa real, sem personagens com direitos (One Piece só como referência de acessório).
+- Peças "Tripulação" = Staunton de madeira + 1 acessório cada (referência dele).
+- Visual: nada de "cara de IA": sem caixinhas por tudo, preferir layout aberto com linhas finas; grafite + laranja; animações sutis; texto nítido (sem filter em texto com gradiente).
+- Voz: blips suaves só na home (30–90 s), tutorial e chat; professor das aulas com voz calma (Web Speech).
+- Honestidade: nada de disfarçar Lichess como jogadores do site.
 
 ## Fluxo de trabalho (Claude)
-- Fonte de trabalho: `src4.html` no scratchpad → `build3.py` → `/home/user/xeque-lab/index.html` → copiar para `index.html` e `dev/src.html` do repo.
-- Patches: `patchNN.py` com `R(a,b)` (troca exata, falha se não achar).
-- Teste: Playwright em `localhost:8765` (servidor na pasta xeque-lab).
-- Push: `git pull --rebase` antes (a Action de notícias commita sozinha).
-- `AVER` (cache dos assets): hoje `108`.
+- Fonte: `scratchpad/src4.html` → `python3 build3.py` → `/home/user/xeque-lab/index.html` → copiar para repo `index.html` e `dev/src.html`.
+- Patches: `patchNN.py` com `R(a,b)` (troca exata). Teste: Playwright em `localhost:8765` (servidor `python3 -m http.server 8765` na pasta xeque-lab; precisa reiniciar após reinício da sessão). Hook de teste: `__ev("código")`.
+- Push: `git pull --rebase` antes (Action de notícias). Publicar artifact https://claude.ai/artifact/A7nZTcfwMRyVJbHdY7EnrH.
+- `AVER` (cache): hoje `119`. Retratos: `dev/addport.py <ids>` lê `fig2/<id>.png` (ou `fig/`), recorta 4 painéis n/h/t/s.
+- Créditos: Figma AI renova diariamente 00:00 UTC; ForgeGUI volta 08/12. Agendado 30/11 00:10 UTC: retratos estilo novo (`dev/p2.txt`).
 
-## Estado (v35–v36)
-- Raio-X ao vivo: aviso "pode sair desta tela", estatísticas ao vivo (#xLS), lista "Analisadas agora" (#xLive). Clicar numa partida pausa o Raio-X e abre a análise.
-- **Verificação removida (dava trabalho).** Raio-X de qualquer conta fica salvo em `S.xs[site:user]` (lista "Contas já analisadas", máx. 8) e NÃO soma no perfil do site. Cartão `xPfCard` mostra foto, nick, título e ratings do perfil oficial (API Chess.com/Lichess) + link. "Destacar no meu perfil" → `S.xpin`, cartão `pfPinCard()` no Perfil.
-- (antigo, desativado) "Esta conta é minha" exigia conectar:
-  - Lichess: botão **Entrar com Lichess** (OAuth PKCE, client_id `brutalchess-site`, sem escopo; token revogado logo depois).
-  - Chess.com: código público `BRUTAL-XXXXX` em Configurações → Perfil → Localização (Chess.com não tem login para sites).
-  - Fica salvo em `S.verAcc[site]`; não pede de novo para aquela conta.
-  - Sem conectar: a análise roda igual, mas não soma no perfil.
-- Filtro de nomes/palavrões: `nameClean()`.
-
-## Damas (v37)
-- Motor genérico `DMVAR` (N, rows, back, fly, maj, mid). Bots `DMB` com retrato (índice 7 = id do avatar). Aulas `DMLES`. Estado `DM` (on, vi, hist, les).
-
-## Próximo
-- Xadrez: personalizar posição e peças. Minigame de plataforma. Tabuleiro da home com cara de estúdio.
-- Agendado 29/11: retratos dos bots (Figma AI) e folha de 8 quadros do Fenrir.
+## Sistemas principais (nomes no código)
+- Partida: `PL`, `startGame`, `playMove(m,remote)`, `botMove`, `gameOver`, `postRow`, pré-lances em fila `PL.preQ`/`preRun`/`b.vState` (até 3, roque arrastando rei na torre), acréscimo `PL.inc`/`addInc`, estrelas `plStarN`, rating vs bots `S.cr` (teto bot+150), força dos bots `mkBot` (tol em centipeões, pb erro raro).
+- Extras: Xadrez 960 `fen960`, bot surpresa, bot do dia `botDay`/`S.bdDone`, modo cego `bPlay.hide`, avaliação `EV`/`plEval` (TVE), modo foco `body.focusmode`, atalhos F H U B E Z M, abertura ao vivo `openNow`, sequência `S.wst`/`S.wstBest`, frase do dia `QUOTES`.
+- Online: `NET`; Rápida sem login (PeerJS fila `brutalchess-q-<min>`), Amigos por @usuário (`S.uname`, `S.friends`, presença `brutalchess-u-*`), Link (`?sala=`), Lichess (OAuth board:play `bc_lit`, `liSeek`, `liAI` níveis 1–8, rated opcional, retoma partida `bc_lgid`). Reconexão ao voltar do segundo plano. Foto do adversário via `pic`.
+- Perfil: foto própria `S.avImg`, avatar animado `.myav-anim`. Raio-X: contas salvas `S.xs`, cartão oficial `xPfCard`, reanálise rápida `xRe`, cede a vez à tela.
+- Análise: profundidade 20 (Máxima 24), nuvem Lichess `cloudEv`, até 4 motores, limite de tempo por lance.
+- Fenrir: chat com IA real (Pollinations `/openai`, 3 tentativas) + reserva local `AIX`; dicas `TIPS2` por nível; toque na home `WOLFSEQ`; sons `wolfSfx`.
+- Tutorial: por nível `TSTEPS` (`lv`, `tl`), iniciante com 10 aulas jogáveis (`panel:'mini'`).
+- Aulas `LESSONS` (+6 táticas: promo, en passant, garfo, cravada, espeto, descoberto). Damas: `DMVAR` variantes, `DMB` 8 bots, `DMLES` aulas, rating `S.dmr`.
