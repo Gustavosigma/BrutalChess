@@ -139,3 +139,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - ATENÇÃO publicar Artifact: arquivos novos (pieces/*.json, av/*) precisam ir em 'files' — artifact não puxa do repo
 - Progressão (v143): 9 bugs (nuvem apagava progresso, partida alheia contava, reanálise inflava, vitória sem 3 estrelas, dica grátis...) + subir de nível animado, escudo de sequência, meta semanal, desafio com handicap, partida do dia, recordes, linha do tempo
 - Pedido: professora com nome, voz feminina jovem, sincronia das falas, aulas de movimentos (agente)
+- Conta 1x + Painel ADM (Ao vivo, Site, Agente IA, Jogadores, Estatísticas) via login do Claude (v144). Capabilities: user profile, db rules ranking/live/gifts, room, sample, tts
