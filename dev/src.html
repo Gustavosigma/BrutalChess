@@ -945,6 +945,7 @@ html,body{overflow-x:clip}#v-inicio .hero{overflow:clip;overflow-clip-margin:0}
 
 #hiTitle .hg,#hiTitle .hg .ch{background:none!important;color:#eceff3!important;-webkit-text-fill-color:#eceff3!important}
 #hiTitle .hn,#hiTitle .hn .ch{background:none!important;color:#ff8a52!important;-webkit-text-fill-color:#ff8a52!important;text-shadow:0 2px 24px rgba(255,110,60,.25)}
+@media (max-width:700px){#bMg{max-width:min(100%,50vh);margin:0 auto}#mgRun{scroll-margin-top:70px}}
 </style>
 
 <div class="app">
@@ -1243,7 +1244,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='123';
+const AVER='124';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['piratas','Piratas']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -2537,8 +2538,8 @@ function mgReset(){mgStop();G.can=null;G.dests=null;G.onMove=null;G.onClick=null
 function mgStop(){clearInterval(G.t);G.t=null}
 function mgHud(){if(!G.g)return;const left=G.g.t?Math.max(0,G.end-Date.now()):null;if(left!=null){$('#mgBar i').style.width=(left/(G.g.t*10))+'%';const sec=Math.ceil(left/1000);if(sec<=5&&sec!==G.lastSec&&sec>0){G.lastSec=sec;snd('tick')}}
  $('#mgHud').innerHTML=`<div>${left!=null?`<div class="mut small">Tempo</div><div class="num" style="${left<5500?'color:var(--red)':''}">${Math.ceil(left/1000)}s</div>`:G.data.round?`<div class="mut small">Rodada</div><div class="num">${G.data.round}/5</div>`:''}</div>${G.hudX||''}<div style="text-align:right"><div class="mut small">Pontos</div><div class="num" style="color:var(--g)">${G.score}</div></div>`;if(left===0)mgEnd()}
-async function mgStart(){mgReset();$('#mgOver').hidden=true;G.score=0;G.data={};G.lastSec=-1;act();snd('start');await Promise.all([loadBand(12),loadMate1()]);if(G.g.t){G.end=Date.now()+G.g.t*1000;G.t=setInterval(mgHud,200)}({coord:coordGo,knight:knightGo,memory:memGo,legal:legalGo,mate:mateGo,hang:hangGo,checks:checksGo,color:colorGo,fork:forkGo,shoot:shootGo,flee:fleeGo,capbr:capbrGo})[G.g.id]();mgHud()}
-function mgEnd(){mgStop();G.can=()=>false;G.onClick=null;const id=G.g.id,rec=G.score>(S.mg[id]||0);if(rec)S.mg[id]=G.score;S.mgn++;save();snd(rec&&G.score?'win':'draw');if(rec&&G.score)confetti(150);prog('mg');
+async function mgStart(){G.ended=false;{const sd=$('#mgSide');if(sd){sd.style.pointerEvents='';sd.style.opacity=''}}mgReset();$('#mgOver').hidden=true;G.score=0;G.data={};G.lastSec=-1;act();snd('start');await Promise.all([loadBand(12),loadMate1()]);if(G.g.t){G.end=Date.now()+G.g.t*1000;G.t=setInterval(mgHud,200)}({coord:coordGo,knight:knightGo,memory:memGo,legal:legalGo,mate:mateGo,hang:hangGo,checks:checksGo,color:colorGo,fork:forkGo,shoot:shootGo,flee:fleeGo,capbr:capbrGo})[G.g.id]();mgHud()}
+function mgEnd(){if(G.ended)return;G.ended=true;mgStop();{const sd=$('#mgSide');if(sd){sd.style.pointerEvents='none';sd.style.opacity='.55'}}G.can=()=>false;G.onClick=null;const id=G.g.id,rec=G.score>(S.mg[id]||0);if(rec)S.mg[id]=G.score;S.mgn++;save();snd(rec&&G.score?'win':'draw');if(rec&&G.score)confetti(150);prog('mg');
  $('#mgOver').hidden=false;$('#mgOver').innerHTML=`<div class="card"><div class="mut">${G.g.n}</div><div class="num" style="font-size:66px;color:var(--g);margin:6px 0" id="mgN">0</div><p>${rec&&G.score?'<b style="color:var(--gold)">Novo recorde!</b>':'Recorde: '+(S.mg[id]||0)}</p><button class="btn pri lg wide" id="mgGo">${icon('rotate-ccw')}Jogar de novo</button></div>`;countUp($('#mgN'),G.score);$('#mgGo').onclick=mgStart;gainXP(Math.min(30,5+G.score),G.g.n);checkAch()}
 const flashSq=(sq,c)=>{bMg.marks[sq]=c;bMg.render();setTimeout(()=>{if(bMg.marks[sq]===c){delete bMg.marks[sq];bMg.render()}},300)};
 const allSq=()=>{const a=[];for(const f of FILES)for(let r=1;r<=8;r++)a.push(f+r);return a};
