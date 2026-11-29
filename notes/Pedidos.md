@@ -96,5 +96,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Conjunto de peças novo estilo pirata (Figma) → **feito**: "Piratas" original (capitão, capitã, farol, papagaio, cavalo-marinho, marujo × lorde esqueleto, bruxa do mar, canhão, navegador, tubarão, esqueleto). One Piece literal recusado (personagens com direitos)
 - Retratos novos: fernanda, dante, omar, lucia → **feito** (`dev/addport.py <ids>` com fig/<id>.png)
 - Influencers reais (Gotham, Speed) → não gerar rosto de pessoa real; usar personagens inspirados com nome próprio
+- Bots fracos demais pro rating (1100 com lances óbvios) → **feito**: sem lance aleatório acima de 700; escolha entre os 5 melhores dentro de margem de centipeões que cai com o rating (1100 ≈ 51 cp, 1400 ≈ 26, 2000 = 8); chance rara de erro maior (1100 ≈ 2%); nunca larga mate
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)

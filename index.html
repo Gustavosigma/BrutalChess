@@ -1202,7 +1202,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='104';
+const AVER='105';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['piratas','Piratas']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1588,7 +1588,7 @@ async function pickPz(target,theme,avoid){const tb=Math.round(target/100);for(le
 const potdId=async()=>{const b=12+hashStr('band'+today())%4;const arr=await loadBand(b);return b*10000+hashStr('potd'+today())%arr.length};
 
 /* ======================= BOTS ======================= */
-const mkBot=(id,n,e,cat,bio,style,op,hi,spd)=>{const rand=e>=2000?0:Math.max(0,.78*Math.exp(-(e-200)/430)),sk=Math.max(0,Math.min(20,Math.round((e-700)/100))),d=Math.max(1,Math.min(18,Math.round(1+e/170))),mp=e<900?6:e<1300?4:e<1700?3:e<2000?2:1;return {id,n,e,cat,bio,style,op,hi,rand,sk,d,mp,spd}};
+const mkBot=(id,n,e,cat,bio,style,op,hi,spd)=>{const rand=e>=700?0:.5*Math.exp(-(e-200)/250),sk=20,d=Math.max(2,Math.min(18,Math.round(2+e/180))),mp=e<2000?5:e<2500?3:1,tol=Math.max(8,380*Math.exp(-(e-200)/450)),pb=e<1800?.25*Math.exp(-(e-200)/380):0;return {id,n,e,cat,bio,style,op,hi,rand,sk,d,mp,spd,tol,pb}};
 const BOTS=[
  mkBot('lia','Lia',200,'Iniciantes','Acabou de aprender as regras. Adora mexer o cavalo!','Distraída',[],'Oi! Vamos jogar? Pega leve comigo!'),
  mkBot('tonho','Tonho',400,'Iniciantes','Ataca tudo que vê e esquece de defender.','Agressivo',['reirei'],'Vou atacar com tudo!'),
@@ -1943,7 +1943,7 @@ function bookMove(B){const h=PL.c.history();const side=PL.c.turn();for(const id 
 async function botMove(){const myTok=PL.cancelBot||0;PL.thinking=true;plPlayers();const B=botById(PL.bot),fen=PL.c.fen(),t0=performance.now();let u=null;const ms=PL.c.moves({verbose:true});
  const bk=bookMove(B);if(bk){const m=new Chess(fen).move(bk);if(m)u=m.from+m.to+(m.promotion||'')}
  if(!u&&(Math.random()<B.rand||(B.id==='glitch'&&Math.random()<.18)||(B.id==='l_npc'&&Math.random()<.5))){const caps=ms.filter(m=>m.captured);const m=B.style==='Agressivo'&&caps.length&&Math.random()<.5?rnd(caps):rnd(ms);u=m.from+m.to+(m.promotion||'')}
- if(!u){const ok=await Eng.start();if(ok){const r=await Eng.search(fen,{skill:B.sk,depth:B.d,multipv:B.mp});if(r&&r.lines.length){const L=r.lines;let k=0;if(L.length>1){const w=L.map((l,i)=>(i===0?2.4:1)*(B.style==='Agressivo'&&/x|\+/.test(san(fen,l.pv[0]))?1.8:1));let x=Math.random()*w.reduce((a,b)=>a+b);while(k<w.length-1&&x>w[k]){x-=w[k];k++}}u=L[k].pv[0]}else u=r&&r.best}if(!u)u=miniBest(fen,B.e>1000?3:2)}
+ if(!u){const ok=await Eng.start();if(ok){const r=await Eng.search(fen,{skill:B.sk,depth:B.d,multipv:B.mp});if(r&&r.lines.length){const L=r.lines;const cp=l=>l.t==='mate'?(l.v>0?100000-l.v:-100000-l.v):l.v;const best=cp(L[0]);const lim=(Math.random()<(B.pb||0)?3:1)*(B.tol||0);const C=L.map((l,i)=>({l,loss:best-cp(l)})).filter(x=>x.loss<=lim&&!(cp(L[0])>50000&&x.loss>0));const w=C.map(x=>Math.exp(-x.loss/Math.max(8,(B.tol||8)/2))*(B.style==='Agressivo'&&/x|\+/.test(san(fen,x.l.pv[0]))?1.6:1));let k=0,x=Math.random()*w.reduce((a,b)=>a+b,0);while(k<w.length-1&&x>w[k]){x-=w[k];k++}u=(C[k]||C[0]||{l:L[0]}).l.pv[0]}else u=r&&r.best}if(!u)u=miniBest(fen,B.e>1000?3:2)}
  const sp=B.spd||450,think=(PL.tc?Math.min(sp,PL.tc<=60?140:260):sp)+Math.random()*(PL.tc?220:sp*.6)-(performance.now()-t0);if(think>0)await sleep(think);
  if(PL.an){PL.thinking=false;const tt=setInterval(()=>{if(!PL.an){clearInterval(tt);if(PL.c&&PL.c.fen()===fen&&!PL.over)botMove()}},400);return}
  if(!PL.c||PL.c.fen()!==fen||PL.over||(PL.cancelBot||0)!==myTok){if((PL.cancelBot||0)===myTok)PL.thinking=false;return}if(PL.vi!=null)plView(null);
