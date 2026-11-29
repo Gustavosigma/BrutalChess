@@ -115,5 +115,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Lichess limitado → **feito**: 3+2, 5+3, opção valendo rating, desafiar o computador do Lichess nível 1–8 (`liAI`)
 - Reanálise travava o site → **feito**: leitura e laço cedem a vez para a tela (máx ~80 ms travado)
 - 32 novidades → em andamento (ver Roadmap.md)
+- Ícones embaçados → **feito**: retratos restaurados do backup nítido, saturação 82% + nitidez (sem vinheta)
+- Fenrir parava de responder (limite do serviço) → **feito**: endpoint /openai com referrer, 3 tentativas com espera, alternativa GET, prompt mais humano; reserva local entende "to meio mal"
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
