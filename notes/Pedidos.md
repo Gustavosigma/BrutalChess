@@ -92,5 +92,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Ficou sem graça → **feito**: grafite mantido + cor de volta nos ícones com brilho, título com brilho animado, barras/anel em laranja, hover com brilho e reflexo, brasas mais presentes
 - Folha de 8 expressões do Fenrir (Figma) → gerada, NÃO usada: estilo diferente do lobo do Gustavo (`dev/art/fenrir_sheet_try.png`)
 - Fundo atrás do tabuleiro da home sem graça → **feito**: palco com chão de xadrez em perspectiva (`.hfloor`), foco de luz quente (`.hspot`) e sombra do tabuleiro
+- Braços bugados nos retratos (expressão "falando" com mão cortada/solta) → **feito**: t = n para lia, nina, bia, carla, duda, marta, jade, yuki, leo, neide, tonho, caio, rafa, ze. Novos retratos: gerar sem mãos
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
