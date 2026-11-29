@@ -936,7 +936,8 @@ body.focusmode .rail,body.focusmode .mtop,body.focusmode #aiBtn,body.focusmode .
 .wst{display:inline-flex;align-items:center;gap:6px;color:#ffb36b;font-weight:800;margin:2px 0 8px}.wst svg{width:16px;height:16px}
 .hquote{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;padding:14px 4px 22px;color:#aeb5c1;font-size:15px}.hquote span{font-style:italic}.hquote b{color:#ff8a5a;font-weight:700;font-size:13px}.hquote em{font-style:normal;display:inline-flex;gap:6px;align-items:center;margin-left:auto;color:#ffb36b;font-weight:700;font-size:13px}.hquote em svg{width:15px;height:15px}
 
-html,body{overflow-x:clip}#v-inicio .hero{overflow:clip;overflow-clip-margin:0}
+html,body{overflow-x:clip}#v-inicio .hero{overflow:visible}@media (max-width:1024px){#v-inicio .hero{overflow:clip}}
+html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}
 @media (max-width:700px){#v-inicio .hero .hfx{inset:0!important}#v-inicio .hero .hfloor{width:100%;right:0}}
 .bcats button{min-height:36px}@media (pointer:coarse){.btn.sm{min-height:40px}.bcats button{min-height:40px}.seg button{min-height:40px}}
 .bcard .binfo b{max-width:88px!important;white-space:normal!important;line-height:1.15;text-align:center}
@@ -1280,7 +1281,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='127';
+const AVER='128';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['piratas','Piratas']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};

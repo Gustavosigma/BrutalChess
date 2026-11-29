@@ -119,3 +119,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Fenrir parava de responder (limite do serviço) → **feito**: endpoint /openai com referrer, 3 tentativas com espera, alternativa GET, prompt mais humano; reserva local entende "to meio mal"
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
+- Tabuleiro da home cortado na lateral + barra de rolagem feia → hero sem clip no desktop, scrollbar oculta (v128)
