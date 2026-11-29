@@ -137,3 +137,5 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Pedido NOVO: contas (Google), tutorial só 1x na criação da conta, painel ADM gigante (mensagem na tela de todos, IA que edita, cores), checar níveis/brilhantes
 - Fenrir: animação de fala (FENX), desempenho: Raio-X em worker, Stockfish 1x, avatares divididos em av/ (rodar dev/split_av.py após addport), polimentos (v142)
 - ATENÇÃO publicar Artifact: arquivos novos (pieces/*.json, av/*) precisam ir em 'files' — artifact não puxa do repo
+- Progressão (v143): 9 bugs (nuvem apagava progresso, partida alheia contava, reanálise inflava, vitória sem 3 estrelas, dica grátis...) + subir de nível animado, escudo de sequência, meta semanal, desafio com handicap, partida do dia, recordes, linha do tempo
+- Pedido: professora com nome, voz feminina jovem, sincronia das falas, aulas de movimentos (agente)
