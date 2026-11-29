@@ -107,5 +107,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Foto aparece pro adversário no online (Rápida, Amigos, Link) → **feito** (`pic` no hi/hi2, `NET.oppPic`)
 - Tutorial iniciante travava em "Toque em Aulas" (seletor errado data-v="aulas") → **feito**: aberturas + botão Próximo
 - Pré-lance: só 1 lance → **feito**: fila de até 3 pré-lances (`PL.preQ`, `preRun`, `b.vState`), roque arrastando rei até a torre, cancela tudo se um ficar ilegal; vale contra bot e online
+- Aulas novas: promoção, en passant, garfo, cravada, espeto, xeque descoberto → **feito** (goal promo/move+sol)
+- Retratos infantis → novo estilo "vetor adulto como o Gustavo" (prompts em dev/p2.txt). Lia feita; resto agendado (créditos Figma voltam 30/11 00:00 UTC)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)

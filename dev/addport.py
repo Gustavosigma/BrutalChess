@@ -1,4 +1,4 @@
-import json,base64,io,sys,numpy as np
+import json,base64,io,sys,os,numpy as np
 from PIL import Image
 def runs(v,minw=40):
     out=[];s=None
@@ -21,7 +21,7 @@ def uri(im):b=io.BytesIO();im.convert('RGB').resize((192,192),Image.LANCZOS).sav
 for path in ['/home/user/brutalchess/avatars.json','/home/user/xeque-lab/avatars.json']:
     d=json.load(open(path))
     for k in sys.argv[1:]:
-        fr=[trim(x) for x in panels(Image.open(f'fig/{k}.png'))]
+        fr=[trim(x) for x in panels(Image.open(f'fig2/{k}.png' if os.path.exists(f'fig2/{k}.png') else f'fig/{k}.png'))]
         d[k]={'n':uri(fr[0]),'h':uri(fr[1]),'t':uri(fr[0]),'s':uri(fr[3])}
     json.dump(d,open(path,'w'),separators=(',',':'))
 prev=Image.new('RGB',(4*100,len(sys.argv[1:])*100))
