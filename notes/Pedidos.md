@@ -91,5 +91,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Expressões do lobo paradas e sem som → **feito**: animação por emoção em todo lugar (img.fen[data-m]), sons sutis sintetizados (`wolfSfx`: rosnado baixo no bravo, 'oh' na surpresa, risadinha no feliz)
 - Ficou sem graça → **feito**: grafite mantido + cor de volta nos ícones com brilho, título com brilho animado, barras/anel em laranja, hover com brilho e reflexo, brasas mais presentes
 - Folha de 8 expressões do Fenrir (Figma) → gerada, NÃO usada: estilo diferente do lobo do Gustavo (`dev/art/fenrir_sheet_try.png`)
+- Fundo atrás do tabuleiro da home sem graça → **feito**: palco com chão de xadrez em perspectiva (`.hfloor`), foco de luz quente (`.hspot`) e sombra do tabuleiro
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
