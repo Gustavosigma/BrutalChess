@@ -1287,7 +1287,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='131';
+const AVER='132';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['piratas','Piratas']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1429,7 +1429,7 @@ function confetti(n=140,x=.5,y=.35){if(!S.set.fx)return;const W=fx.width=innerWi
  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(4+Math.random()*9)*devicePixelRatio;parts.push({x:W*x,y:H*y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6*devicePixelRatio,r:Math.random()*6,w:(5+Math.random()*6)*devicePixelRatio,h:(3+Math.random()*4)*devicePixelRatio,c:rnd(cols),life:90+Math.random()*50})}
  if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
 function fxLoop(){const c=fx.getContext('2d');c.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life>0);for(const p of parts){p.vy+=.35*devicePixelRatio;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=.15;p.life--;c.save();c.globalAlpha=Math.min(1,p.life/30);c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()}if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;c.clearRect(0,0,fx.width,fx.height)}}
-function countUp(el,to,suf=''){if(!S.set.anim){el.textContent=to+suf;return}const t0=performance.now(),d=800;const f=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function countUp(el,to,suf=''){if(!S.set.anim){el.textContent=to+suf;return}const t0=performance.now(),d=800;const f=now=>{const k=Math.max(0,Math.min(1,(now-t0)/d)),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function floatTxt(anchor,txt,col){const r=anchor.getBoundingClientRect(),el=document.createElement('div');el.className='float';el.style.color=col;el.style.left=r.right+6+'px';el.style.top=r.top+'px';el.textContent=txt;document.body.appendChild(el);setTimeout(()=>el.remove(),1300)}
 
 /* ---------- coach ---------- */
@@ -2291,7 +2291,7 @@ function classify(D){const {fens,moves,evs}=D;D.cls=[];const acc={w:[],b:[]};
   const second=L2?pov(wp(L2.e)):null,nLegal=new Chess(fens[i]).moves().length,mates=new Chess(fens[i+1]).in_checkmate();
   const recap=i>0&&moves[i-1].captured&&moves[i-1].to===mv.to;let k;
   if(i<24&&BOOK.has(fkey(fens[i+1])))k='book';
-  else if((isBest||loss<=.008)&&before<.97&&before>.2&&after>=.55&&mv.piece!=='p'&&isSac(fens[i],mv))k='brilliant';
+  else if((isBest||loss<=.008)&&before<.995&&before>.2&&after>=.55&&mv.piece!=='p'&&isSac(fens[i],mv))k='brilliant';
   else if((isBest||loss<=.01)&&second!=null&&nLegal>3&&before-second>=.22&&second<.7&&!recap&&!mates&&before>.3)k='great';
   else if(isBest||loss<=.005)k='best';else if(loss<.02)k='excellent';else if(loss<.05)k='good';else if(loss<.1)k='inaccuracy';
   else{const p=D.cls[i-1];k=(p==='mistake'||p==='blunder'||p==='miss')&&before>=.7&&loss<.35?'miss':loss<.2?'mistake':'blunder'}
@@ -2838,7 +2838,7 @@ const xLink=()=>{const u=$('#xUser').value.trim();const d=new Date(),y=d.getFull
  $('#xDl').href=!u?'#':XS.site==='chesscom'?`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/${y}/${m}/pgn`:`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${XS.n}&clocks=false&evals=false${st?'&since='+st.getTime():''}`};
 $('#xUser').oninput=xLink;
 $('#xDl').onclick=e=>{if(!$('#xUser').value.trim()){e.preventDefault();$('#xMsg').innerHTML='<span style="color:var(--red)">Digite seu usuário primeiro.</span>'}};
-$('#xFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>runXray(String(r.result),$('#xUser').value.trim());r.readAsText(f);e.target.value=''};
+$('#xFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const tx=String(r.result);const ms=tx.match(/\[Site "([^"]*)"/);if(ms&&typeof XS!=='undefined'){if(/lichess/i.test(ms[1]))XS.site='lichess';else if(/chess\.com/i.test(ms[1]))XS.site='chesscom'}runXray(tx,$('#xUser').value.trim())};r.readAsText(f);e.target.value=''};
 $('#pgnIn').addEventListener('input',()=>{$('#anMulti').hidden=($('#pgnIn').value.match(/\[Event /g)||[]).length<2});
 $('#anMulti').onclick=()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=true;runXray($('#pgnIn').value,'')};
 $('#xAuto').onclick=async(ev)=>{if(ev&&ev.isTrusted)XS.quick=false;const u=$('#xUser').value.trim();const msg=$('#xMsg');if(!u){msg.innerHTML='<span style="color:var(--red)">Digite seu usuário.</span>';return}msg.innerHTML='<span class="mut">Buscando partidas…</span>';
@@ -2868,7 +2868,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#xLive [data-xg]
  const M=modal(`<div class="big" style="font-size:22px">Abrir esta partida?</div><p class="sub">O Raio-X pausa enquanto você vê a partida. Tudo que já foi analisado fica salvo e não é refeito.</p><div class="row"><button class="btn pri" style="flex:1" id="xoY">Abrir</button><button class="btn" style="flex:1" data-close>Continuar analisando</button></div>`);M.el.querySelector('#xoY').onclick=()=>{M.close();XS.tok++;POOL.forEach(x=>x.cancel());xPill(0,0);go()}});
 function xPill(a,n){let p=$('#xPill');if(!n){if(p)p.remove();return}if(curView==='analise'&&!$('#anProf').hidden){if(p)p.hidden=true;return}if(!p){p=document.createElement('div');p.id='xPill';p.innerHTML='<span>Raio-X</span><i><b></b></i><span class="xn"></span>';p.onclick=()=>{location.hash='analise';setTimeout(()=>setSeg('#anMode','m','prof'),60)};document.body.appendChild(p)}p.hidden=false;p.querySelector('b').style.width=(a/n*100)+'%';p.querySelector('.xn').textContent=`${a}/${n}`}
 async function runXray(text,u,fromApi){XS.mine=!!($('#xMine')&&$('#xMine').classList.contains('on')&&(fromApi?isVer(XS.site,u):anyVer(u)));const games=splitPgn(text);const out=$('#xOut');if(!games.length){$('#xMsg').innerHTML='<span style="color:var(--red)">Não achei partidas.</span>';return}
- const parsed=[],yld=()=>new Promise(r=>setTimeout(r,0));for(let gi=0;gi<games.length;gi++){const g=games[gi];const c=loadGame(g);if(c&&c.history().length>=6)parsed.push({c,H:c.header(),pgn:g.replace(/\{[^}]*\}/g,'')});if(gi%6===5){const m=$('#xMsg');if(m)m.innerHTML=`<span class="mut">Lendo partidas… ${gi+1}/${games.length}</span>`;await yld()}}
+ const parsed=[],yld=()=>new Promise(r=>setTimeout(r,0));for(let gi=0;gi<games.length;gi++){const g=games[gi];const c=loadGame(g);if(c&&c.history().length>=6)parsed.push({c,H:c.header(),pgn:g.replace(/\{[^}]*\}/g,'')});if(gi%6===5){const m=$('#xMsg');if(m)m.innerHTML=`<span class="mut">Lendo partidas… ${gi+1}/${games.length}</span>`;await yld()}}{const m=$('#xMsg');if(m)m.innerHTML=`<span class="mut">${parsed.length} partidas lidas. Analisando…</span>`}
  if(!u){const cnt={};parsed.forEach(p=>[p.H.White,p.H.Black].forEach(n=>{if(n)cnt[n.toLowerCase()]=(cnt[n.toLowerCase()]||0)+1}));u=(Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]||[''])[0]}
  const ul=u.toLowerCase(),st=perStart();
  let list=parsed.filter(p=>(p.H.White||'').toLowerCase()===ul||(p.H.Black||'').toLowerCase()===ul);
