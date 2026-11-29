@@ -122,3 +122,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Tabuleiro da home cortado na lateral + barra de rolagem feia → hero sem clip no desktop, scrollbar oculta (v128)
 - Agentes: animações novas, online social (chat rápido/empate/série), análise: brilhante em posição vencendo, ótimo exige >3 lances, lobo neutro em partida alheia, som brutal mais baixo (v131)
 - Pedido: agente diretor de arte (design) — pausado pelo limite, retomar
+- Revisão do diretor de arte aplicada em parte (v133): tabuleiro da home volta no celular, botão laranja com contraste AA, textos cinza legíveis, sem 'Fala, Você', bio do Lichess oculta na TV, caixa alta menos espaçada, minigames sem 12 botões laranja. Pendentes: aulas em lista, perfil vazio, torneios vazio, abas unificadas, retrato Mel, toolbar única na partida mobile

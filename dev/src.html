@@ -14,7 +14,7 @@
    COLOUR warm charcoal ground, chalk ink, club green for action, gold for rewards, move-class colours
    TYPE Nunito 900 for titles and numbers, Nunito 600 for text
    LAYOUT laptop: left rail + board column + side panel; phone: top bar, board first, panel below, tab bar */
-:root{color-scheme:dark;--font:Manrope,system-ui,sans-serif;--disp:Oswald,"Arial Narrow",sans-serif;--br:#ff5a3a;--brd:#a8291a;--bg:#0a0c10;--s1:#11141a;--s2:#181c24;--s3:#212734;--s4:#2b3242;--ln:#232937;--ink:#e8edf3;--mut:#93a0b2;--dim:#5d6878;--ice:#8fc9ff;
+:root{color-scheme:dark;--font:Manrope,system-ui,sans-serif;--disp:Oswald,"Arial Narrow",sans-serif;--br:#ff5a3a;--brd:#a8291a;--bg:#0a0c10;--s1:#11141a;--s2:#181c24;--s3:#212734;--s4:#2b3242;--ln:#232937;--ink:#e8edf3;--mut:#93a0b2;--dim:#7a8597;--ice:#8fc9ff;
 --g:#7cb342;--gd:#5a8a2a;--gold:#f4b73a;--goldd:#b8841c;--red:#e5533f;--redd:#a8361f;--blue:#4f8fd6;--blued:#2f6aab;
 --lt:#ebecd3;--dk:#7d945d;--hl:rgba(255,226,64,.42);--hl2:rgba(255,226,64,.6);--ease:cubic-bezier(.22,.8,.3,1)}
 [hidden]{display:none!important}
@@ -988,6 +988,18 @@ html.noanim :is(.view,.view.venter .bcard,.view.venter .mission,.view.venter .li
 .netrow{flex-wrap:wrap;gap:6px;margin-top:8px}.netrow .btn{padding:7px 11px;font-size:13px}#nDraw{margin-left:auto}
 .netbub{position:absolute;left:58px;z-index:40}
 .netser{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;padding:8px 12px;border-radius:12px;background:var(--s2);color:#ffb36b;white-space:nowrap}.netser svg{width:16px;height:16px}
+
+/* revisão de design */
+.btn.pri{background:linear-gradient(180deg,#e2502f,#c93c22)!important}.btn.pri:hover{background:linear-gradient(180deg,#ea5a38,#d0432a)!important}
+.bot small,.bcard .binfo span{font-size:11px!important}
+.view{padding-bottom:96px}
+.tvbio{display:none}.tvav{background:var(--s3)!important;color:var(--mut)!important}
+.hero .tagline{letter-spacing:.12em!important}#hiDate{letter-spacing:.12em!important}
+.mCta{background:var(--s1);border-top:1px solid var(--ln)}
+@media(max-width:760px){#v-inicio .hero .demo{display:block!important;max-width:min(300px,78vw);margin:22px auto 0;transform:perspective(900px) rotateX(8deg)}
+ .play .coach .ava{width:36px!important;height:36px!important}.play .coach .cb{font-size:13px;padding:8px 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+#mgGrid .btn.pri{background:none!important;color:var(--br)!important;box-shadow:none!important;padding-left:0;padding-right:0}
+#v-inicio .hero .tagline,#v-inicio .tagline{letter-spacing:.12em!important}
 </style>
 
 <div class="app">
@@ -1287,7 +1299,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='132';
+const AVER='133';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['piratas','Piratas']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1429,6 +1441,7 @@ function confetti(n=140,x=.5,y=.35){if(!S.set.fx)return;const W=fx.width=innerWi
  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(4+Math.random()*9)*devicePixelRatio;parts.push({x:W*x,y:H*y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6*devicePixelRatio,r:Math.random()*6,w:(5+Math.random()*6)*devicePixelRatio,h:(3+Math.random()*4)*devicePixelRatio,c:rnd(cols),life:90+Math.random()*50})}
  if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
 function fxLoop(){const c=fx.getContext('2d');c.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life>0);for(const p of parts){p.vy+=.35*devicePixelRatio;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=.15;p.life--;c.save();c.globalAlpha=Math.min(1,p.life/30);c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()}if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;c.clearRect(0,0,fx.width,fx.height)}}
+const NMc=()=>S.name&&S.name!=='Você'?', '+S.name:'';
 function countUp(el,to,suf=''){if(!S.set.anim){el.textContent=to+suf;return}const t0=performance.now(),d=800;const f=now=>{const k=Math.max(0,Math.min(1,(now-t0)/d)),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function floatTxt(anchor,txt,col){const r=anchor.getBoundingClientRect(),el=document.createElement('div');el.className='float';el.style.color=col;el.style.left=r.right+6+'px';el.style.top=r.top+'px';el.textContent=txt;document.body.appendChild(el);setTimeout(()=>el.remove(),1300)}
 
@@ -3129,7 +3142,7 @@ function aiLev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;cons
 function aiFix(t){return t.split(' ').map(w=>{if(w.length<3||AIVOC.includes(w)||/^\d+$/.test(w))return w;let best=w,bd=w.length>6?2:1;for(const v of AIVOC){const d=aiLev(w,v);if(d<bd||(d===bd&&best===w&&d<=(w.length>6?2:1))){bd=d;best=v}}return best}).join(' ').replace(/\bq\b/g,'que').replace(/\bpq\b|\bpor que\b/g,'porque').replace(/\bvc\b/g,'voce').replace(/\bcmo\b|\bcomo q\b/g,'como')}
 const AIFAQ=[
  [/(como|quero|dicas?|ajuda).*(melhor|evolu|subir|ficar bom|ficar melhor|aprender|treinar|estudar)|^(melhorar|evoluir)|como (eu )?(fico|ficar) (bom|melhor)/,()=>'Plano direto: 1) quinze puzzles por dia no modo Classificado; 2) partidas de 10 minutos ou mais, nunca só bullet; 3) toda derrota passa na Análise e os erros viram exercício em Meus erros; 4) uma abertura de brancas e uma de pretas, bem treinadas nas Aulas; 5) finais básicos uma vez por semana. Em um mês você sente a diferença.'],
- [/^(oi|ola|eai|e ai|opa|salve|fala|bom dia|boa tarde|boa noite|hey|hello)\b/,()=>rnd([`Fala, ${S.name}. Bora treinar? Pergunte o que quiser sobre xadrez.`,`E aí, ${S.name}. Tô aqui. Qual a dúvida de hoje?`,'Salve. Manda a pergunta.'])],
+ [/^(oi|ola|eai|e ai|opa|salve|fala|bom dia|boa tarde|boa noite|hey|hello)\b/,()=>rnd([`Fala${NMc()}. Bora treinar? Pergunte o que quiser sobre xadrez.`,`E aí${NMc()}. Tô aqui. Qual a dúvida de hoje?`,'Salve. Manda a pergunta.'])],
  [/tudo (bem|bom|certo)|como (voce )?(esta|vai)|beleza/,()=>rnd(['Tudo certo por aqui, analisando umas partidas. E você?','Firme. Pronto pra te ajudar a subir de rating.'])],
  [/obrigad|valeu|vlw|tmj/,()=>rnd(['Tamo junto.','Disponha. Agora vai jogar.','Valeu você. Bons lances.'])],
  [/tchau|ate mais|flw|falou/,()=>'Até mais. Não esquece de abrir o baú diário amanhã.'],
@@ -3175,7 +3188,7 @@ const aiMyBot=()=>{const r=S.cr||(S.pr?Math.round(S.pr*.7):600);const L=BOTS.fil
 const AIX=[
  [/^(eu )?(to|tou|estou|t[oô]|ta|tá)? ?(bem|otimo|de boa|tranquilo|tranquila|suave|firmeza|feliz|legal|show|na paz|tudo certo|tudo bem|beleza)( e voce| e vc| e tu| tambem| tb)?$/,()=>rnd(['Boa. Então bora aproveitar: um puzzle rápido?','Gosto assim. Cabeça boa joga melhor.','Ótimo. Mantém esse clima e vai jogar.','Show. Quer jogar, treinar puzzle ou ver uma aula?','Firmeza. Então manda: o que vamos treinar hoje?'])],
  [/(como (anda|move|mexe|funciona)|movimento d[oa]) (o |a )?(cavalo|bispo|torre|dama|rainha|rei|peao)|^(cavalo|bispo|torre|rainha|rei|peao)$/,q=>{const k=['cavalo','bispo','torre','dama','rainha','rei','peao'].find(x=>q.includes(x));return AIPC[k==='rainha'?'dama':k]}],
- [/^(oi|ola|oii+|eai|e ai|opa|salve|fala|bom dia|boa tarde|boa noite|hey|hello|iae|coe|alo)( fenrir| lobo)?$/,()=>rnd([`Fala, ${S.name}. Bora treinar?`,`E aí, ${S.name}. Manda a pergunta.`,'Salve. Tô por aqui, analisando umas partidas.',`Opa, ${S.name}. O tabuleiro tá esperando.`,`${new Date().getHours()<12?'Bom dia':new Date().getHours()<18?'Boa tarde':'Boa noite'}. Qual vai ser hoje: puzzle, bot ou análise?`])],
+ [/^(oi|ola|oii+|eai|e ai|opa|salve|fala|bom dia|boa tarde|boa noite|hey|hello|iae|coe|alo)( fenrir| lobo)?$/,()=>rnd([`Fala${NMc()}. Bora treinar?`,`E aí${NMc()}. Manda a pergunta.`,'Salve. Tô por aqui, analisando umas partidas.',`Opa${NMc()}. O tabuleiro tá esperando.`,`${new Date().getHours()<12?'Bom dia':new Date().getHours()<18?'Boa tarde':'Boa noite'}. Qual vai ser hoje: puzzle, bot ou análise?`])],
  [/(tudo (bem|bom|certo|tranquilo|joia|em cima)|como (voce )?(esta|ta|vai|anda)|beleza|suave|de boa|como vai|como cê ta|como ce ta|ta bem)/,()=>rnd(['Firme e frio, como sempre. E você, como tá?','Tudo certo. Acabei de ver um brilhante bonito numa partida. E contigo?','Tranquilo. Só esperando alguém pra ensinar. E aí, como você tá?','Na paz. Pronto pra te ajudar a subir de rating. E você?'])],
  [/(to|tou|estou|tô|me sinto|ando)( meio| um pouco| muito| bem| mt| mto)? (triste|mal|pra baixo|desanimado|cansado|chateado|pessimo|estressado|ansioso)/,()=>rnd(['Acontece. Xadrez também é descanso pra cabeça: um puzzle leve ajuda. E se quiser só conversar, tô aqui.','Dia ruim passa. Que tal uma partida tranquila contra um bot fácil, sem pressão?','Respira. Ninguém joga bem cansado. Descansa um pouco e volta depois.'])],
  [/(perdi|to perdendo|so perco|perco muito|nao consigo ganhar|odeio perder)/,()=>rnd(['Todo mundo perde. A diferença é olhar na Análise onde a partida virou. Quer abrir a última?','Perder ensina mais que ganhar. Dica de ouro: antes de cada lance, pergunte "o que ele ameaça?". Corta metade das capivaradas.','Normal. Desce um nível de bot, ganha confiança e sobe de novo.']),'analise','Abrir Análise'],
@@ -3226,7 +3239,7 @@ function aiMath(q){const e=q.replace(/x/g,'*').replace(/vezes/g,'*').replace(/di
 let AIS=null,AIH=[];async function aiInit(){const b=document.createElement('button');b.id='aiBtn';b.title='Pergunte ao Fenrir';b.innerHTML=icon('message-circle');document.body.appendChild(b);b.onclick=aiToggle;try{if(window.claude&&window.claude.use)AIS=await window.claude.use('sample')}catch(e){}}
 function aiToggle(){let x=$('#aiBox');if(x){x.remove();return}snd('click');x=document.createElement('div');x.id='aiBox';x.innerHTML=`<header><img src="${MASCOT.logo}" alt=""><div><b>Fenrir</b><div class="small mut">IA · converse sobre qualquer coisa</div></div><button class="iconbtn" style="margin-left:auto;width:32px;height:32px" id="aiX">${icon('x')}</button></header><div id="aiLog"></div><form id="aiForm"><input id="aiIn" placeholder="Pergunte algo…" autocomplete="off" maxlength="500"><button class="btn pri sm">${icon('send')}</button></form>`;document.body.appendChild(x);
  $('#aiX').onclick=()=>x.remove();const log=$('#aiLog');const add=(t,c)=>{const m=document.createElement('div');m.className='m '+c;m.textContent=t;log.appendChild(m);log.scrollTop=1e6;return m};
- if(!AIH.length)add(`Fala, ${S.name}. Sou o Fenrir. Pergunte sobre aberturas, táticas, regras, finais, jogadores ou qualquer parte do site.`,'a');else AIH.forEach(h=>add(h.content,h.role==='user'?'u':'a'));setTimeout(()=>$('#aiIn').focus(),50);
+ if(!AIH.length)add(`Fala${NMc()}. Sou o Fenrir. Pergunte sobre aberturas, táticas, regras, finais, jogadores ou qualquer parte do site.`,'a');else AIH.forEach(h=>add(h.content,h.role==='user'?'u':'a'));setTimeout(()=>$('#aiIn').focus(),50);
  $('#aiForm').onsubmit=async e=>{e.preventDefault();const q=$('#aiIn').value.trim();if(!q)return;$('#aiIn').value='';add(q,'u');AIH.push({role:'user',content:q});const m=add('…','a');
   if(AIS){try{const sys=`Você é o Fenrir, lobo mascote do site de xadrez BrutalChess: frio, direto, confiante, com humor seco. Responda em português do Brasil, em até 150 palavras, sem markdown, com personalidade. Pode responder qualquer assunto (escola, curiosidades, contas, conversa), com foco em xadrez quando fizer sentido. Recuse apenas conteúdo sexual, violento ou indecente. O site tem: Jogar contra bots (200 a 3000), Puzzles (Classificado, Rush, Mates, Meus erros), Análise de partidas e Raio-X de conta do Chess.com/Lichess, Aulas (regras, finais, 13 aberturas), Torneios (copa contra bots, com amigos), Assistir (partidas lendárias, Lichess TV), Minigames, Perfil com conquistas e baú diário. Setas com botão direito no tabuleiro. Jogador: ${S.name}, nível ${lvlOf(S.xp)}, rating de puzzles ${Math.round(S.pr)}.`;
     const msgs=[{role:'user',content:sys+'\n\nPergunta: '+AIH[0].content},...AIH.slice(1)];const r=await AIS(msgs.slice(-12),{cache:false,modelTier:'quick',onText:u=>{m.textContent=u.text}});m.textContent=r.text;AIH.push({role:'assistant',content:r.text});return}catch(err){if(err&&err.code==='not_granted')AIS=null}}
