@@ -127,3 +127,5 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Pedido: retratos todos no mesmo estilo (olhos iguais, traço limpo) + damas sem rabisco → tarefa agendada 30/11 00:10 UTC (Figma) com dm_* em gen/p2.txt
 - Pedido: aulas maiores/animadas com voz calma de professor + módulo Raciocínio e foco (agente)
 - Pedido: Fenrir com animação de fala fluida + desempenho (agente)
+- Peças 2D (v135): Tripulação refeita (brancas heróis chapéu de palha / pretas vilões), Piratas removido, sets novos Neon/Papel/Vitral/Geométrico, efeitos rastro/captura/promoção, painel Aparência estilo seletor com prévia e Salvar
+- Precisão: fórmula igual Lichess/Chess.com (média ponderada por volatilidade + harmônica, 1 casa decimal) e usa precisão OFICIAL do Chess.com quando a partida vem da API
