@@ -869,6 +869,26 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
 #v-inicio .hero .hspot{position:absolute;right:2%;top:-10%;width:48%;height:130%;background:radial-gradient(45% 40% at 55% 62%,rgba(255,170,110,.22),rgba(255,120,70,.08) 45%,transparent 72%),conic-gradient(from 180deg at 60% -5%,transparent 160deg,rgba(255,210,170,.07) 175deg,rgba(255,210,170,.12) 180deg,rgba(255,210,170,.07) 185deg,transparent 200deg);filter:blur(6px)}
 #v-inicio .hero .demo::before{box-shadow:inset 0 2px 0 #ffffff26,inset 0 -3px 0 #0008,0 60px 70px -30px #000,0 0 140px -20px rgba(255,140,80,.45)!important}
 #v-inicio .hero{background:radial-gradient(700px 420px at 78% 55%,rgba(60,34,24,.55),transparent 70%),linear-gradient(120deg,#13161b 0%,#15161a 45%,#1d1714 100%)!important}
+
+/* ===== HOME SEM CAIXAS: layout aberto, editorial ===== */
+#v-inicio .hero{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:28px 4px 40px!important;overflow:visible}
+#v-inicio .hero::before{display:none!important}
+#v-inicio .hero .hfx{inset:-60px -40px -40px -40px;border-radius:0;-webkit-mask-image:radial-gradient(80% 90% at 70% 45%,#000 40%,transparent 85%);mask-image:radial-gradient(80% 90% at 70% 45%,#000 40%,transparent 85%)}
+#v-inicio .stats{background:transparent!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;border-bottom:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;box-shadow:none!important;padding:6px 0!important}
+#v-inicio .stat{background:transparent!important;border-radius:0!important;padding:18px 22px!important}
+#v-inicio .stat .bx{background:transparent!important;box-shadow:none!important;width:30px!important;height:30px!important}
+#v-inicio .stat .num{font-size:34px!important}
+#v-inicio .hnext{gap:0;margin:8px 0 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+#v-inicio .hn-card{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:20px 22px!important}
+#v-inicio .hn-card+.hn-card{border-left:1px solid rgba(255,255,255,.08)!important}
+#v-inicio .hn-go{background:linear-gradient(90deg,rgba(255,106,69,.10),transparent 80%)!important;border-left:2px solid #ff6a45!important}
+#v-inicio .hn-go:hover{transform:none;background:linear-gradient(90deg,rgba(255,106,69,.18),transparent 80%)!important}
+#v-inicio .home .card{background:transparent!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;box-shadow:none!important;padding:20px 4px!important}
+#v-inicio .home .card:hover{border-color:rgba(255,140,90,.25)!important;box-shadow:none!important}
+#v-inicio .home .card h2{font-size:12px!important;letter-spacing:.14em!important;color:#c3c9d2!important;margin-bottom:14px}
+#v-inicio .home .card h2 svg{color:#ff7a4a!important}
+#v-inicio .home .tile.card{background:rgba(255,255,255,.02)!important}
+@media (max-width:900px){#v-inicio .hn-card+.hn-card{border-left:0!important;border-top:1px solid rgba(255,255,255,.08)!important}#v-inicio .stat{padding:14px 10px!important}}
 </style>
 
 <div class="app">
@@ -1167,7 +1187,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='108';
+const AVER='109';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['piratas','Piratas']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
