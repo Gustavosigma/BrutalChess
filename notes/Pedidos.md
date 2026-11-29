@@ -109,5 +109,11 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Pré-lance: só 1 lance → **feito**: fila de até 3 pré-lances (`PL.preQ`, `preRun`, `b.vState`), roque arrastando rei até a torre, cancela tudo se um ficar ilegal; vale contra bot e online
 - Aulas novas: promoção, en passant, garfo, cravada, espeto, xeque descoberto → **feito** (goal promo/move+sol)
 - Retratos infantis → novo estilo "vetor adulto como o Gustavo" (prompts em dev/p2.txt). Lia feita; resto agendado (créditos Figma voltam 30/11 00:00 UTC)
+- Letras pixeladas → **feito**: sem filtro sobre texto com gradiente
+- Cartões de bots grandes e sem graça → **feito**: avatares redondos de 58px, anel laranja no escolhido, nome e rating embaixo
+- Fenrir pouco inteligente → **feito**: IA de verdade no site (Pollinations, grátis, sem chave), com contexto da conversa, do jogador e da partida; regras locais como reserva
+- Lichess limitado → **feito**: 3+2, 5+3, opção valendo rating, desafiar o computador do Lichess nível 1–8 (`liAI`)
+- Reanálise travava o site → **feito**: leitura e laço cedem a vez para a tela (máx ~80 ms travado)
+- 32 novidades → em andamento (ver Roadmap.md)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
