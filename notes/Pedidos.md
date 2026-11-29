@@ -102,5 +102,8 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Tempo com acréscimo (3+2, 5+3, 15+10) → **feito** (`PL.inc`, `addInc`)
 - Retratos vívidos demais → **feito**: cor suavizada no tom do Gustavo (saturação 60%, contraste menor, fundo puxado pro ardósia com vinheta; marca `_g`; backup em scratchpad/gen/avatars_backup_vivid.json)
 - Home "cheiro de IA" por causa das caixinhas → **feito**: layout aberto editorial — topo sem moldura, números e cartões separados só por linhas finas, seções com linha no topo em vez de caixa
+- Foto de perfil animada (perfil, menu, partida) → **feito** (`.myav-anim`: respira e balança; pulinho ao passar o mouse)
+- Usar foto própria → **feito**: botão "Usar minha própria foto" no seletor (recorte quadrado 256px, `S.avImg`, `S.avatar=custom`)
+- Foto aparece pro adversário no online (Rápida, Amigos, Link) → **feito** (`pic` no hi/hi2, `NET.oppPic`)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
