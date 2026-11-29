@@ -105,5 +105,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Foto de perfil animada (perfil, menu, partida) → **feito** (`.myav-anim`: respira e balança; pulinho ao passar o mouse)
 - Usar foto própria → **feito**: botão "Usar minha própria foto" no seletor (recorte quadrado 256px, `S.avImg`, `S.avatar=custom`)
 - Foto aparece pro adversário no online (Rápida, Amigos, Link) → **feito** (`pic` no hi/hi2, `NET.oppPic`)
+- Tutorial iniciante travava em "Toque em Aulas" (seletor errado data-v="aulas") → **feito**: aberturas + botão Próximo
+- Pré-lance: só 1 lance → **feito**: fila de até 3 pré-lances (`PL.preQ`, `preRun`, `b.vState`), roque arrastando rei até a torre, cancela tudo se um ficar ilegal; vale contra bot e online
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
