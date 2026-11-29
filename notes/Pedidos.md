@@ -131,3 +131,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Precisão: fórmula igual Lichess/Chess.com (média ponderada por volatilidade + harmônica, 1 casa decimal) e usa precisão OFICIAL do Chess.com quando a partida vem da API
 - Tripulação v2 fiel à referência (chapéu de palha no rei, tangerina dama, goggles bispo, cavalo loiro de terno, torre brincos+haramaki, peão aviador; pretas vilões roxos) v136
 - Tripulação v3: recortada da referência nova do dono (dev/art/tripulacao_ref.png, script dev/cutref.py), 2D suavizado, escala uniforme (v138)
+- Tripulação: peças mais largas e maiores (estilo ícone), contorno claro nas pretas, sombra suave (v139)

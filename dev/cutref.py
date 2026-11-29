@@ -36,9 +36,21 @@ for ri,(y0,y1) in enumerate(rows):
     p=rgb.convert('RGBA');p.putalpha(a)
     bb=a.point(lambda v:255 if v>40 else 0).getbbox();p=p.crop(bb)
     out[('w' if ri==0 else 'b')+names[ci]]=p
-M=max(max(p.size) for p in out.values());C=M
+C=512;HF={'K':.97,'Q':.93,'B':.88,'N':.86,'R':.82,'P':.74};XS=1.32
+from PIL import ImageChops
 for k,p in list(out.items()):
-  cv=Image.new('RGBA',(C,C),(0,0,0,0));cv.paste(p,((C-p.size[0])//2,C-p.size[1]),p);out[k]=cv.resize((256,256),Image.LANCZOS)
+  H=int(C*HF[k[1]]);W=min(int(C*.96),int(p.size[0]*H/p.size[1]*XS))
+  q=p.resize((W,H),Image.LANCZOS)
+  cv=Image.new('RGBA',(C,C),(0,0,0,0))
+  a=q.split()[3]
+  # contorno externo: claro nas pretas, escuro nas brancas
+  ring=a.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1))
+  col=(235,228,215) if k[0]=='b' else (25,22,20)
+  rl=Image.new('RGBA',q.size,col+(0,));rl.putalpha(ring.point(lambda v:int(v*(.55 if k[0]=='b' else .35))))
+  sh=Image.new('RGBA',q.size,(0,0,0,0));sh.putalpha(a.filter(ImageFilter.GaussianBlur(6)).point(lambda v:int(v*.35)))
+  x=(C-W)//2;y=C-H-int(C*.02)
+  cv.alpha_composite(sh,(x+4,y+8));cv.alpha_composite(rl,(x,y));cv.alpha_composite(q,(x,y))
+  out[k]=cv.resize((256,256),Image.LANCZOS)
 import os;os.makedirs('ref/cut',exist_ok=True)
 for k,v in out.items():v.save(f'ref/cut/{k}.png')
 # prancha checker
