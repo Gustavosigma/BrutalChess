@@ -861,6 +861,13 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
 .btn.pri:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 26px -6px rgba(229,72,42,.8)!important;transform:translateY(-1px)}
 .rail .nav.on{background:linear-gradient(90deg,rgba(255,106,69,.16),transparent 80%)!important}
 .rail .nav:hover .ni{color:#ff8a5a!important}
+
+/* ===== HERO COM IMAGEM ===== */
+#v-inicio .hero{background:linear-gradient(90deg,#0d0f13 0%,rgba(13,15,19,.92) 30%,rgba(13,15,19,.35) 58%,rgba(13,15,19,0) 75%),url('hero.webp?v=1') right center/cover no-repeat,#0d0f13!important;min-height:min(62vh,560px)}
+#v-inicio .hero .demo{display:none!important}
+#v-inicio .hero::after{display:none!important}
+#v-inicio .hero .hfx::before{opacity:.5}
+@media (max-width:700px){#v-inicio .hero{background:linear-gradient(180deg,rgba(13,15,19,.2) 0%,rgba(13,15,19,.75) 45%,#0d0f13 75%),url('hero.webp?v=1') 70% top/auto 340px no-repeat,#0d0f13!important;min-height:0;padding-top:200px!important}}
 </style>
 
 <div class="app">
@@ -1159,7 +1166,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='98';
+const AVER='99';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};

@@ -72,7 +72,8 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Voz 'Brutal' de volta no brilhante (animação continua suave) → **feito**
 - Amigos no site: @usuário, adicionar amigo, convidar para partida → **feito** (presença PeerJS `brutalchess-u-<usuario>`, `S.uname`, `S.friends`, aba Amigos em Jogar online; amigo precisa estar com o site aberto)
 - Chess.com: sem API para jogar/rating → explicado; online externo = Lichess
-- Imagem principal impressionante → agendada (ForgeGUI sem créditos até 08/12; Figma renova 29/11 00:00 UTC)
+- Imagem principal impressionante → **feito**: `hero.webp` (Figma gpt-image), rei preto de pé e rei branco caído, fundo do .hero; tabuleiro animado escondido na home
+- (antes) Imagem principal → agendada (ForgeGUI sem créditos até 08/12; Figma renova 29/11 00:00 UTC)
 - Site mais impressionante e que segura a pessoa; lobo interativo → **feito (rodada 1)**: lobo da home com idle animado, entrada animada, toque = expressão + fala (`WOLFPOKE`, `wolfPoke`); cartões 'Continuar' (revanche/próximo bot), 'Meta de hoje' (anel de missões) e 'Sequência' com prêmios em 3/7/14/30/60/100 dias (`STKM`, `stkCheck`, `homeNext`); microinterações em botões/cartões
 - Lichess online funcionou (testado pelo Gustavo). Pré-lance no online → **feito**
 - Jogar sem login/conta → **feito**: aba 'Rápida' em Jogar online (fila P2P `brutalchess-q-<min>`, 3/5/10 min, `quickMatch`)
@@ -89,5 +90,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Visual com 'cara de IA' → **feito (rodada 1)**: tema grafite/metal (`--metal`, `--panel`), cantos menores, sem vidro, ícones monocromáticos, números e título metálicos, barras finas prateadas, botões com relevo, textos mais curtos
 - Expressões do lobo paradas e sem som → **feito**: animação por emoção em todo lugar (img.fen[data-m]), sons sutis sintetizados (`wolfSfx`: rosnado baixo no bravo, 'oh' na surpresa, risadinha no feliz)
 - Ficou sem graça → **feito**: grafite mantido + cor de volta nos ícones com brilho, título com brilho animado, barras/anel em laranja, hover com brilho e reflexo, brasas mais presentes
+- Folha de 8 expressões do Fenrir (Figma) → gerada, NÃO usada: estilo diferente do lobo do Gustavo (`dev/art/fenrir_sheet_try.png`)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
