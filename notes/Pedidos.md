@@ -123,3 +123,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Agentes: animações novas, online social (chat rápido/empate/série), análise: brilhante em posição vencendo, ótimo exige >3 lances, lobo neutro em partida alheia, som brutal mais baixo (v131)
 - Pedido: agente diretor de arte (design) — pausado pelo limite, retomar
 - Revisão do diretor de arte aplicada em parte (v133): tabuleiro da home volta no celular, botão laranja com contraste AA, textos cinza legíveis, sem 'Fala, Você', bio do Lichess oculta na TV, caixa alta menos espaçada, minigames sem 12 botões laranja. Pendentes: aulas em lista, perfil vazio, torneios vazio, abas unificadas, retrato Mel, toolbar única na partida mobile
+- Pedido: bot de design de peças — Tripulação em 2D flat fiel ao Staunton (brancas = tripulação heroica de chapéu de palha, pretas = vilões), remover set Piratas, revisar sets bugados, 3-4 sets 2D novos, efeitos novos no tabuleiro
