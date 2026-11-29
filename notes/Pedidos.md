@@ -120,3 +120,5 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
 - Tabuleiro da home cortado na lateral + barra de rolagem feia → hero sem clip no desktop, scrollbar oculta (v128)
+- Agentes: animações novas, online social (chat rápido/empate/série), análise: brilhante em posição vencendo, ótimo exige >3 lances, lobo neutro em partida alheia, som brutal mais baixo (v131)
+- Pedido: agente diretor de arte (design) — pausado pelo limite, retomar

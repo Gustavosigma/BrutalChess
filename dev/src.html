@@ -124,7 +124,7 @@ label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px;font-wei
 @keyframes pin{from{opacity:0}}@keyframes pout{to{opacity:0}}
 .arw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 .arw g.ua{animation:none}.arw g{animation:pin .12s}
-.bdg{position:absolute;width:5.4cqw;height:5.4cqw;transform:translate(-62%,-38%);z-index:8;filter:drop-shadow(0 .3cqw .4cqw #0006);animation:pop .4s var(--ease)}
+.bdg{position:absolute;width:max(22px,5.4cqw);height:max(22px,5.4cqw);transform:translate(-62%,-38%);z-index:8;filter:drop-shadow(0 .3cqw .4cqw #0006);animation:pop .4s var(--ease)}
 .rip{position:absolute;width:12.5%;height:12.5%;border-radius:50%;box-shadow:0 0 0 .6cqw #fff;opacity:.0;animation:rip .45s ease-out;z-index:7}
 @keyframes rip{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(1.15)}}
 @keyframes pop{0%{transform:translate(-62%,-38%) scale(0)}65%{transform:translate(-62%,-38%) scale(1.25)}100%{transform:translate(-62%,-38%) scale(1)}}
@@ -1287,7 +1287,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='130';
+const AVER='131';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['piratas','Piratas']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1415,7 +1415,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-amb]'))ambToggl
 document.addEventListener('pointerdown',()=>{actx();preloadPack();setTimeout(ambStart,400);if(VS.pend&&performance.now()-(VS.pendAt||0)<6000){const h=VS.pend;setTimeout(()=>speak(h),150)}VS.pend=null;setTimeout(vPreload,300)},{once:true});
 
 /* ---------- fx ---------- */
-let BRA=null;function brutalVO(){if(S.set.sound==='mudo')return;try{BRA=BRA||new Audio('brutal.mp3');BRA.currentTime=0;BRA.volume=Math.min(1,S.set.vol/100+.1);BRA.play().catch(()=>{})}catch(e){}}
+let BRA=null;function brutalVO(){if(S.set.sound==='mudo')return;try{BRA=BRA||new Audio('brutal.mp3');BRA.currentTime=0;if(performance.now()-(window._bvoT||-1e9)<45000)return;window._bvoT=performance.now();BRA.volume=Math.min(1,S.set.vol/100*.7);BRA.play().catch(()=>{})}catch(e){}}
 function noSignal(){const bd=$('#bPlay');if(!bd)return;const v=rnd(['static','drop','glitch','vig','crack']);bd.classList.remove('back');bd.classList.add('lost-gray');
  bd.querySelectorAll('.lostb').forEach(x=>x.remove());const L=document.createElement('div');L.className='lostb v-'+v;bd.appendChild(L);
  if(v==='static'){const c=document.createElement('canvas');L.appendChild(c);const W=c.width=96,H=c.height=96,x=c.getContext('2d'),img=x.createImageData(W,H),t0=performance.now();const f=n=>{if(!L.isConnected||n-t0>650)return;const d=img.data;for(let i=0;i<d.length;i+=4){const q=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=q;d[i+3]=255}x.putImageData(img,0,0);requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -1578,7 +1578,7 @@ function Board(el,o={}){
  b.fx=(sq,k)=>{fxl.querySelectorAll('.mfx').forEach(x=>x.remove());if(!S.set.anim||!sq)return;const[x,y]=xy(sq),col=CCOL[k]||'#fff';const add=cls=>{const e=document.createElement('div');e.className='mfx '+cls;e.style.cssText=`left:${x*12.5}%;top:${y*12.5}%;--c:${col}`;fxl.appendChild(e);setTimeout(()=>e.remove(),1300);return e};
   add(k==='brilliant'||k==='great'?'soft':'fill');
   if(k==='great')add('ringq');if(k==='brilliant'){add('ringq');const key=(b.fen||'')+sq;window._bseen=window._bseen||new Set();if(!window._bseen.has(key)){window._bseen.add(key);add('ringo');brutalVO()}}
-  const mine=o.reactSide?o.reactSide(sq):true;mascotReact(mine?(k==='brilliant'||k==='great'?'w':k==='blunder'?'a':k==='mistake'||k==='miss'?'s':null):(k==='blunder'||k==='mistake'||k==='miss'?'h':k==='brilliant'?'s':null))};
+  const mine=o.reactSide?o.reactSide(sq):true;if(mine!==null)mascotReact(mine?(k==='brilliant'||k==='great'?'w':k==='blunder'?'a':k==='mistake'||k==='miss'?'s':null):(k==='blunder'||k==='mistake'||k==='miss'?'h':k==='brilliant'?'s':null))};
  drawSquares();b.set(o.fen||EMPTY,null,{anim:false});return b}
 
 /* ---------- engine ---------- */
@@ -2202,7 +2202,7 @@ VIEWS.puzzles={enter(){pzStats();if(PS.force!=null&&PS.mode!=='rated'){PS.mode='
 
 /* ======================= ANALYSIS ======================= */
 const AN={pending:null,you:'w',depth:20,data:null,ply:0,token:0,site:'chesscom',retry:false};
-const bAn=mkBoard($('#bAn'),{reactSide:()=>{const D=AN.data,m=D&&D.moves[AN.ply-1];return !D||D.you==='n'||!m||m.color===D.you},can:()=>AN.data&&AN.data.done,onMove:(f,t,p)=>AN.retry?anRetryMove(f,t,p):anVarMove(f,t,p)});
+const bAn=mkBoard($('#bAn'),{reactSide:()=>{const D=AN.data,m=D&&D.moves[AN.ply-1];if(D&&D.you==='n')return null;return !D||!m||m.color===D.you},can:()=>AN.data&&AN.data.done,onMove:(f,t,p)=>AN.retry?anRetryMove(f,t,p):anVarMove(f,t,p)});
 const anCoach=Coach($('#anCoach'),'pipo','Fenrir');
 const anTab=t=>{$('#anPanes').dataset.t=t;setSeg('#anTabs','t',t);if(t==='exp')expShow()};seg('#anTabs',d=>anTab(d.t));
 seg('#youTabs',d=>AN.you=d.c);seg('#depthTabs',d=>AN.depth=+d.d);seg('#siteTabs',d=>AN.site=d.s);
@@ -2291,8 +2291,8 @@ function classify(D){const {fens,moves,evs}=D;D.cls=[];const acc={w:[],b:[]};
   const second=L2?pov(wp(L2.e)):null,nLegal=new Chess(fens[i]).moves().length,mates=new Chess(fens[i+1]).in_checkmate();
   const recap=i>0&&moves[i-1].captured&&moves[i-1].to===mv.to;let k;
   if(i<24&&BOOK.has(fkey(fens[i+1])))k='book';
-  else if((isBest||loss<=.008)&&before<.88&&before>.2&&!(evs[i].e.m!=null&&pov(wp(evs[i].e))>.9)&&after>=.55&&mv.piece!=='p'&&isSac(fens[i],mv))k='brilliant';
-  else if((isBest||loss<=.01)&&second!=null&&nLegal>1&&before-second>=.22&&second<.7&&!recap&&!mates&&before>.3)k='great';
+  else if((isBest||loss<=.008)&&before<.97&&before>.2&&after>=.55&&mv.piece!=='p'&&isSac(fens[i],mv))k='brilliant';
+  else if((isBest||loss<=.01)&&second!=null&&nLegal>3&&before-second>=.22&&second<.7&&!recap&&!mates&&before>.3)k='great';
   else if(isBest||loss<=.005)k='best';else if(loss<.02)k='excellent';else if(loss<.05)k='good';else if(loss<.1)k='inaccuracy';
   else{const p=D.cls[i-1];k=(p==='mistake'||p==='blunder'||p==='miss')&&before>=.7&&loss<.35?'miss':loss<.2?'mistake':'blunder'}
   D.cls[i]=k;acc[side].push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*loss*100)-3.1669)))}
@@ -2305,9 +2305,9 @@ function recordGame(D,quiet){const id=D.moves.map(m=>m.san).join('').slice(0,400
  S.games.push({id:gid,date:quiet&&D.H.Date?D.H.Date.replace(/\./g,'/'):new Date().toLocaleDateString('pt-BR'),w:D.H.White||'Brancas',b:D.H.Black||'Pretas',res:D.H.Result||'*',you:D.you,acc:D.acc[D.you],cnt,pgn:String(D.pgn||'').replace(/\{[^}]*\}/g,'')});S.games=S.games.slice(-60);if(quiet)return true;act();save();prog('an');
  const br=cnt.brilliant||0;setTimeout(()=>{if(br){toast(br>1?`${br} lances brilhantes`:'Lance brilhante','Somado ao seu perfil','ach')}if(newPz)toast(`${newPz} erro${newPz>1?'s':''} virou puzzle`,'Treine em Puzzles › Meus erros','info');gainXP(5,'Partida analisada');checkAch()},700)}
 const mvHead=(k,sn,ev)=>`<div class="mvh"><img src="${CLSICONS[k]}" alt=""><div><div class="mvn">${esc(sn)}</div><div class="mvc" style="color:${CCOL[k]}">${CN[k]}</div></div>${ev?`<span class="ev">${ev}</span>`:''}</div>`;
-const COACH2={brilliant:['Sacrifício preciso. Um lance de alto nível.','Você entregou material e a posição sustenta. Lance brilhante.'],great:['O único lance que mantinha a vantagem.','Achou o lance crítico da posição.'],best:['O melhor lance da posição.','Exatamente o que o motor jogaria.'],excellent:['Quase perfeito.','Lance muito preciso.'],good:['Lance sólido, mas havia algo um pouco melhor.'],book:['Lance de teoria de abertura.'],inaccuracy:['Dava para fazer melhor aqui.'],mistake:['Esse lance piora a posição.'],miss:['O adversário tinha errado e a chance passou.'],blunder:['Erro grave: aqui a partida virou.']};
+const COACH2={brilliant:['Sacrifício preciso. Um lance de alto nível.','O lance entrega material e a posição sustenta. Brilhante.'],great:['O único lance que mantinha a vantagem.','Achou o lance crítico da posição.'],best:['O melhor lance da posição.','Exatamente o que o motor jogaria.'],excellent:['Quase perfeito.','Lance muito preciso.'],good:['Lance sólido, mas havia algo um pouco melhor.'],book:['Lance de teoria de abertura.'],inaccuracy:['Dava para fazer melhor aqui.'],mistake:['Esse lance piora a posição.'],miss:['O adversário tinha errado e a chance passou.'],blunder:['Erro grave: aqui a partida virou.']};
 const COACH={brilliant:['é brilhante. Um sacrifício preciso, lance de alto nível.','é brilhante: entregou material e a posição sustenta. Brutal.'],great:['é um ótimo lance: o único que mantinha a vantagem.','achou o lance crítico da posição. Muito bem!'],best:['é o melhor lance. Perfeito.','é exatamente o que o motor jogaria.'],excellent:['é excelente, quase perfeito.'],good:['é um bom lance, mas havia algo um pouco melhor.'],book:['é teoria de abertura. Conhecimento é força!'],inaccuracy:['é uma imprecisão: dava para fazer melhor.'],mistake:['é um erro: a posição piorou.'],miss:['deixou passar a chance: o adversário tinha errado.'],blunder:['é uma capivarada. Aqui a partida virou.','é uma capivarada: um erro grave que muda o resultado.']};
-const MOOD={brilliant:'w',great:'r',best:'h',excellent:'nst',good:'n',book:'t',inaccuracy:'c',mistake:'p',miss:'p',blunder:'a'};
+const MOOD={brilliant:'w',great:'r',best:'h',excellent:'nst',good:'n',book:'t',inaccuracy:'c',mistake:'s',miss:'s',blunder:'a'};
 const TONE={brilliant:'good',great:'info',best:'good',excellent:'good',good:'',book:'gold',inaccuracy:'gold',mistake:'bad',miss:'bad',blunder:'bad'};
 function anSummary(){const D=AN.data;const C={w:{},b:{}};D.moves.forEach((m,i)=>{C[m.color][D.cls[i]]=(C[m.color][D.cls[i]]||0)+1});anNames();
  $('#anSum').innerHTML=`<div class="accs"><div class="acc w"><div class="small" style="font-weight:800;opacity:.7;margin-bottom:4px">${esc(D.H.White||'Brancas')}</div><div class="num" data-cu="${D.acc.w??0}">0</div></div><div class="mut small" style="font-weight:900">Precisão</div><div class="acc"><div class="small mut" style="font-weight:800;margin-bottom:4px">${esc(D.H.Black||'Pretas')}</div><div class="num" data-cu="${D.acc.b??0}">0</div></div></div>
