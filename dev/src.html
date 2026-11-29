@@ -935,6 +935,11 @@ body.focusmode .rail,body.focusmode .mtop,body.focusmode #aiBtn,body.focusmode .
 .botday{margin-top:10px}.bd-in{width:100%;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,190,90,.22);background:linear-gradient(90deg,rgba(244,183,58,.08),transparent);border-radius:12px;padding:8px 10px;color:var(--ink);text-align:left;cursor:pointer}.bd-in:disabled{opacity:.6;cursor:default}.bd-in>span{flex:1;display:flex;flex-direction:column}.bd-in small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#d2a56a;font-weight:800}.bd-in b{font-size:14px}.bd-in span span{font-size:12px;color:var(--mut)}.bd-av{width:40px;height:40px;border-radius:50%;object-fit:cover}.bd-in svg{width:18px;height:18px;color:#d2a56a}
 .wst{display:inline-flex;align-items:center;gap:6px;color:#ffb36b;font-weight:800;margin:2px 0 8px}.wst svg{width:16px;height:16px}
 .hquote{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;padding:14px 4px 22px;color:#aeb5c1;font-size:15px}.hquote span{font-style:italic}.hquote b{color:#ff8a5a;font-weight:700;font-size:13px}.hquote em{font-style:normal;display:inline-flex;gap:6px;align-items:center;margin-left:auto;color:#ffb36b;font-weight:700;font-size:13px}.hquote em svg{width:15px;height:15px}
+
+html,body{overflow-x:clip}#v-inicio .hero{overflow:clip;overflow-clip-margin:0}
+@media (max-width:700px){#v-inicio .hero .hfx{inset:0!important}#v-inicio .hero .hfloor{width:100%;right:0}}
+.bcats button{min-height:36px}@media (pointer:coarse){.btn.sm{min-height:40px}.bcats button{min-height:40px}.seg button{min-height:40px}}
+.bcard .binfo b{max-width:88px!important;white-space:normal!important;line-height:1.15;text-align:center}
 </style>
 
 <div class="app">
@@ -1233,7 +1238,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='119';
+const AVER='120';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['piratas','Piratas']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -2453,7 +2458,7 @@ function tvPlayer(p,side,full){const u=p.user||{},I=TV.U[(u.name||'').toLowerCas
  <div class="tvnm"><div>${u.title?`<span class="tvttl" title="${T?esc(T[0]):''}">${esc(u.title)}</span>`:''}<b>${esc(u.name||'Anônimo')}</b><span class="tvrt">${p.rating||''}</span></div><span class="small mut">${esc(pf.realName||pf.fullName||[pf.firstName,pf.lastName].filter(Boolean).join(' ')||'')}${I&&I.count?` · ${I.count.all.toLocaleString('pt-BR')} partidas`:''}</span></div>
  ${full?'':`<span class="tvclk${on?' on':''}" data-tvc="${p.color[0]}">${tvClk(p.seconds)}</span>`}</div>
  ${full&&(T||rt||pf.bio)?`<div class="tvabout">${T?`<div><b>${esc(u.title)} · ${T[0]}</b><span class="small mut"> — ${T[1]}</span></div>`:''}${pf.bio?`<div class="small mut tvbio">“${esc(pf.bio.slice(0,160))}${pf.bio.length>160?'…':''}”</div>`:''}${rt?`<div class="tvrts">${rt}</div>`:''}${I?`<a class="small" href="https://lichess.org/@/${esc(u.name)}" target="_blank" rel="noopener">Ver perfil no Lichess ${icon('external-link')}</a>`:''}</div>`:''}</div>`}
-function tvDraw(){const P=TV.P;if(!P)return;const w=P.find(p=>p.color==='white'),bl=P.find(p=>p.color==='black');const top=TV.b.flip?w:bl,bot=TV.b.flip?bl:w;$('#tvTop').innerHTML=tvPlayer(top,'t');$('#tvBot').innerHTML=tvPlayer(bot,'b');const A=$('#tvAbout');if(A)A.innerHTML=tvPlayer(w,'w',1)+tvPlayer(bl,'k',1);
+function tvDraw(){const P=TV.P;if(!P||!$('#tvTop')||!$('#tvBot'))return;const w=P.find(p=>p.color==='white'),bl=P.find(p=>p.color==='black');const top=TV.b.flip?w:bl,bot=TV.b.flip?bl:w;$('#tvTop').innerHTML=tvPlayer(top,'t');$('#tvBot').innerHTML=tvPlayer(bot,'b');const A=$('#tvAbout');if(A)A.innerHTML=tvPlayer(w,'w',1)+tvPlayer(bl,'k',1);
  const L=$('#tvMoves');if(L){let h='';for(let i=0;i<TV.mv.length;i+=2)h+=`<span class="n">${TV.n0+i/2}.</span><span>${TV.mv[i]||''}</span><span>${TV.mv[i+1]||''}</span>`;L.innerHTML=h||'<span class="n" style="grid-column:1/-1">Aguardando lances…</span>';L.scrollTop=L.scrollHeight}}
 const NAR={busy:0,next:0,last:''};
 function tvSpeed(){const P=TV.P||[];const s0=TV.s0||0;return s0&&s0<180?'bullet':s0&&s0<600?'blitz':s0&&s0<1800?'rapid':s0?'classical':(TV.ch==='best'?'blitz':TV.ch)}
@@ -2620,7 +2625,7 @@ function hangGo(){const hang=c=>{const me=c.turn(),op=me==='w'?'b':'w',P=parseFe
  const nx=()=>{let c,h=[];for(let k=0;k<80&&!h.length;k++){const p=rnd(PZ12());c=new Chess(p[0]);c.move(uciObj(p[1].split(' ')[0]));h=hang(c)}G.data={h};bMg.setFlip(c.turn()==='b');bMg.arrows=[];bMg.marks={};bMg.badge=null;bMg.set(c.fen(),null,{anim:false});
   $('#mgSide').innerHTML=`<h3>Peça pendurada</h3><p style="margin:0">Jogam as <b>${c.turn()==='w'?'brancas':'pretas'}</b>. Toque na peça adversária que dá para capturar de graça.</p>`};
  G.onClick=sq=>{if(!G.data.h)return;if(G.data.h.includes(sq)){G.score++;snd('correct');flashSq(sq,'ok');G.data.h=null;setTimeout(nx,350)}else{snd('wrong');G.score=Math.max(0,G.score-1);flashSq(sq,'bad');G.data.h.forEach(s=>flashSq(s,'ok'));G.data.h=null;setTimeout(nx,800)}mgHud()};nx()}
-addEventListener('hashchange',()=>{if(/aberturas/.test(location.hash)&&AC)vPreload('p')});
+
 /* ======================= DAMAS (regras brasileiras) ======================= */
 const DMB=[['cida','Dona Cida',600,1,'Jogo damas na praça desde menina. Vai devagar comigo!',['Ai, essa eu não vi.','Uma pedrinha a menos, que pena.'],['Olha só, comi!','Hehe, peguei.'],'u_mohawk'],
  ['juca','Seu Juca',1000,2,'Campeão do boteco três anos seguidos.',['Opa, bem jogado.','Sorte de principiante.'],['Toma!','Essa é minha.'],'u_beard'],
