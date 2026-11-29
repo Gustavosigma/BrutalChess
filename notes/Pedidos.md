@@ -72,7 +72,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Voz 'Brutal' de volta no brilhante (animação continua suave) → **feito**
 - Amigos no site: @usuário, adicionar amigo, convidar para partida → **feito** (presença PeerJS `brutalchess-u-<usuario>`, `S.uname`, `S.friends`, aba Amigos em Jogar online; amigo precisa estar com o site aberto)
 - Chess.com: sem API para jogar/rating → explicado; online externo = Lichess
-- Imagem principal impressionante → **feito**: `hero.webp` (Figma gpt-image), rei preto de pé e rei branco caído, fundo do .hero; tabuleiro animado escondido na home
+- Imagem principal (rei preto/rei branco) → testada e REVERTIDA: Gustavo prefere o tabuleiro 3D animado. Não trocar o tabuleiro da home. Não mudar o lobo (estilo dele é o certo; só melhorar animação).
 - (antes) Imagem principal → agendada (ForgeGUI sem créditos até 08/12; Figma renova 29/11 00:00 UTC)
 - Site mais impressionante e que segura a pessoa; lobo interativo → **feito (rodada 1)**: lobo da home com idle animado, entrada animada, toque = expressão + fala (`WOLFPOKE`, `wolfPoke`); cartões 'Continuar' (revanche/próximo bot), 'Meta de hoje' (anel de missões) e 'Sequência' com prêmios em 3/7/14/30/60/100 dias (`STKM`, `stkCheck`, `homeNext`); microinterações em botões/cartões
 - Lichess online funcionou (testado pelo Gustavo). Pré-lance no online → **feito**
