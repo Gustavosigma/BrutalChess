@@ -87,5 +87,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Pré-lance: peça fica na casa de destino enquanto espera; vale ou volta → **feito** (`drawPre` no Board, classe `.pc.pm`)
 - Lichess sem confiança → recomendado Firebase (login Google, perfil na nuvem, pareamento próprio); aguardando Gustavo criar projeto e mandar firebaseConfig. Rápida (sem login) virou aba padrão
 - Visual com 'cara de IA' → **feito (rodada 1)**: tema grafite/metal (`--metal`, `--panel`), cantos menores, sem vidro, ícones monocromáticos, números e título metálicos, barras finas prateadas, botões com relevo, textos mais curtos
+- Expressões do lobo paradas e sem som → **feito**: animação por emoção em todo lugar (img.fen[data-m]), sons sutis sintetizados (`wolfSfx`: rosnado baixo no bravo, 'oh' na surpresa, risadinha no feliz)
+- Ficou sem graça → **feito**: grafite mantido + cor de volta nos ícones com brilho, título com brilho animado, barras/anel em laranja, hover com brilho e reflexo, brasas mais presentes
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
