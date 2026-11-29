@@ -99,5 +99,7 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Bots fracos demais pro rating (1100 com lances óbvios) → **feito**: sem lance aleatório acima de 700; escolha entre os 5 melhores dentro de margem de centipeões que cai com o rating (1100 ≈ 51 cp, 1400 ≈ 26, 2000 = 8); chance rara de erro maior (1100 ≈ 2%); nunca larga mate
 - Peças Tripulação refeitas como na referência do Gustavo: Staunton de madeira com só 1 acessório (chapéu de palha, laranja, óculos, franja+terno, faixa verde, óculos de aviador) → **feito**
 - Braços estranhos nos retratos → **feito**: todos os retratos com zoom em cabeça e ombros (marca `_z`); helena adicionada
+- Tempo com acréscimo (3+2, 5+3, 15+10) → **feito** (`PL.inc`, `addInc`)
+- Retratos vívidos demais → **feito**: cor suavizada no tom do Gustavo (saturação 60%, contraste menor, fundo puxado pro ardósia com vinheta; marca `_g`; backup em scratchpad/gen/avatars_backup_vivid.json)
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)

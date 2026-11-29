@@ -713,6 +713,7 @@ html::-webkit-scrollbar-thumb:hover{background:#343d4e}
 .avp button img{animation:avbreath2 4.5s ease-in-out infinite}.avp button:nth-child(2n) img{animation-delay:-1.5s}.avp button:nth-child(3n) img{animation-delay:-3s}.avp button:hover img{animation:avhop .5s ease}.avp button.on img{animation:avhop .55s cubic-bezier(.3,1.6,.5,1),avbreath2 4.5s ease-in-out .6s infinite}@keyframes avhop{40%{transform:translateY(-6px) scale(1.06)}}
 .frme{display:flex;align-items:center;gap:10px;background:var(--s2);border-radius:12px;padding:10px 12px}.frme b{flex:1;font:800 18px/1 var(--wm);color:var(--br)}.frrow{cursor:default}
 .trust{display:grid;grid-template-columns:1fr 1fr;gap:6px}.trust span{display:flex;align-items:center;gap:6px;font-size:12.5px;background:#7cb3421a;color:#bfe3a0;border-radius:10px;padding:8px}.trust svg{width:15px;height:15px;flex:none}.qmfb{margin-top:12px;background:var(--s2);border-radius:12px;padding:12px}
+.tcseg{flex-wrap:wrap}.tcseg button{flex:1 0 30%}
 .onbtn{background:linear-gradient(135deg,#1f3b5c,#163049);border:1px solid #4a8bd155;color:#fff}.onbtn:hover{filter:brightness(1.12)}
 .onroom{display:flex;flex-direction:column;align-items:center;background:var(--s2);border-radius:14px;padding:14px;margin-bottom:10px}.onroom b{font:800 34px/1.1 var(--wm);letter-spacing:.18em;color:var(--br)}
 @media (min-width:701px){
@@ -920,7 +921,7 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
        <label class="f">Suas peças</label>
        <div class="seg" id="colorTabs"><button data-c="w">Brancas</button><button class="on" data-c="r">Aleatório</button><button data-c="b">Pretas</button></div>
        <label class="f" style="margin-top:0">Tempo</label>
-       <div class="seg" id="tcTabs"><button class="on" data-t="0">Livre</button><button data-t="60">1 min</button><button data-t="180">3 min</button><button data-t="600">10 min</button></div>
+       <div class="seg tcseg" id="tcTabs"><button class="on" data-t="0" data-inc="0">Livre</button><button data-t="60" data-inc="0">1+0</button><button data-t="180" data-inc="2">3+2</button><button data-t="300" data-inc="3">5+3</button><button data-t="600" data-inc="0">10+0</button><button data-t="900" data-inc="10">15+10</button></div>
        <button class="btn pri lg wide" id="startBot"><svg class="i" data-i="play"></svg>Jogar</button>
        <button class="btn wide onbtn" id="startOnline" style="margin-top:8px"><svg class="i" data-i="globe"></svg>Jogar online <span class="small" style="opacity:.75;font-weight:600">· amigos ou Lichess</span></button><div class="row" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><button class="btn wide" id="startEdit"><svg class="i" data-i="sliders-horizontal"></svg>Montar posição</button><button class="btn ghost wide" id="startLocal">2 jogadores</button></div>
       </div>
@@ -1202,7 +1203,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='106';
+const AVER='108';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['piratas','Piratas']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1768,7 +1769,7 @@ function botCards(){const B=botById(PL.bot);const cats=CATORD.filter(c=>BOTS.som
  mCta();$('#botStage').innerHTML=`${avImg(B.id,'h','ava swap')}<div><h2 style="margin:0 0 2px;font-size:22px">${esc(B.n)} <span class="tag" style="font-size:13px">${B.e}</span></h2><div class="row" style="margin-bottom:8px"><span class="tag">${B.style}</span>${B.op.length?`<span class="tag">${icon('book-open','width:13px;height:13px')}${OPENINGS.find(o=>o.id===B.op[0]).n}</span>`:''}${S.beat[B.id]?`<span class="tag" style="background:var(--gold);color:#3a2600">${icon('crown','width:13px;height:13px')}Derrotado</span>`:''}</div><div class="cb anim" style="font-size:14px">${esc(B.hi)}</div><p class="mut small" style="margin:8px 0 0">${esc(B.bio)}</p></div>`}
 $('#botList').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c){PL.cat=c.dataset.cat;snd('click');botCards()}});
 $('#botList').onclick=e=>{const b=e.target.closest('.bcard,.bot');if(!b)return;PL.bot=b.dataset.b;quickStart(b.dataset.b);botCards();if(!PL.c||PL.over)plPlayers()};
-seg('#colorTabs',d=>PL.color=d.c);seg('#tcTabs',d=>PL.tc=+d.t);
+seg('#colorTabs',d=>PL.color=d.c);seg('#tcTabs',d=>{PL.tc=+d.t;PL.inc=+(d.inc||0)});
 const fmtT=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function capInfo(color){if(!PL.c)return{h:'',mat:0};let start={p:8,n:2,b:2,r:2,q:1};if(PL.start){start={p:0,n:0,b:0,r:0,q:0};for(const r of new Chess(PL.start).board())for(const p of r)if(p&&p.color!==color&&p.type!=='k')start[p.type]++}const cur={p:0,n:0,b:0,r:0,q:0};for(const r of PL.c.board())for(const p of r)if(p&&p.color!==color&&p.type!=='k')cur[p.type]++;let h='',mat=0;
  for(const t of ['q','r','b','n','p']){const n=Math.max(0,start[t]-cur[t]);if(n)h+=`<span class="capg">${pcI((color==='w'?'b':'w')+t.toUpperCase())}${n>1?`<b>${n}</b>`:''}</span>`;mat+=n*VAL[t]}return {h,mat}}
@@ -1936,7 +1937,8 @@ function reactMove(mv,byBot){if(PL.local||!mv)return;const c=PL.c;
  if(c.in_checkmate())return mascotReact(byBot?'p':'w');
  if(byBot){if(mv.captured&&kingZone(c,PL.you).includes(mv.to))return mascotReact('p');if(mv.captured&&VAL[mv.captured]>=9)return mascotReact('p');if(c.in_check())return mascotReact('s');if(mv.captured&&VAL[mv.captured]>=3)return mascotReact('s');if(mv.captured)return mascotReact('a')}
  else{if(mv.captured&&VAL[mv.captured]>=9)return mascotReact('w');if(c.in_check())return mascotReact('h');if(mv.captured&&VAL[mv.captured]>=3)return mascotReact('h');if(mv.flags&&/[kq]/.test(mv.flags))return mascotReact('h');if(mv.promotion)return mascotReact('w')}}
-function playMove(m,remote){if(PL.net&&!remote&&PL.c&&PL.c.turn()!==PL.you){bPlay.render();return}if(!$('#playSetup').hidden){const c0=new Chess();if(!c0.move(m)){bPlay.render();return}PL.cup=null;PL.fr=null;startGame(false,null,PL.bot,'w');setTimeout(()=>playMove(m),60);return}if(PL.an){const mv=PL.an.move(m);if(!mv){bPlay.render();return}sndMove(mv,PL.an);bPlay.set(PL.an.fen(),[mv.from,mv.to]);return}if(PL.vi!=null)plView(null);const mv=PL.c.move(m);if(!mv){bPlay.render();return}PL.last=performance.now();if(PL.net&&!remote)PL.net.send(mv);sndMove(mv,PL.c);bPlay.arrows=[];bPlay.set(PL.c.fen(),[mv.from,mv.to]);plPlayers();plUpdate();
+function addInc(){if(PL.tc&&PL.inc&&!(PL.net&&PL.net.kind==='lichess')&&PL.c){const mover=PL.c.turn()==='w'?'b':'w';PL.t[mover]+=PL.inc*1000;const el=document.querySelector(`[data-clk="${mover}"]`);if(el)el.textContent=fmtT(PL.t[mover])}}
+function playMove(m,remote){if(PL.net&&!remote&&PL.c&&PL.c.turn()!==PL.you){bPlay.render();return}if(!$('#playSetup').hidden){const c0=new Chess();if(!c0.move(m)){bPlay.render();return}PL.cup=null;PL.fr=null;startGame(false,null,PL.bot,'w');setTimeout(()=>playMove(m),60);return}if(PL.an){const mv=PL.an.move(m);if(!mv){bPlay.render();return}sndMove(mv,PL.an);bPlay.set(PL.an.fen(),[mv.from,mv.to]);return}if(PL.vi!=null)plView(null);const mv=PL.c.move(m);if(!mv){bPlay.render();return}PL.last=performance.now();if(PL.c.history().length>1)addInc();if(PL.net&&!remote)PL.net.send(mv);sndMove(mv,PL.c);bPlay.arrows=[];bPlay.set(PL.c.fen(),[mv.from,mv.to]);plPlayers();plUpdate();
  if(!PL.local){if(PL.c.in_check()&&Math.random()<.6)say('youCheck','t');else if(mv.captured&&VAL[mv.captured]>=3&&Math.random()<.7)say('youCap','s');reactMove(mv,false)}
  if(PL.c.game_over())return gameOver();if(PL.net){if(remote&&PL.pre){const[f,t]=PL.pre;PL.pre=null;bPlay.pre=null;setTimeout(()=>{const ok=new Chess(PL.c.fen()).move({from:f,to:t,promotion:'q'});if(ok)playMove({from:f,to:t,promotion:'q'});else bPlay.render()},40)}return}if(!PL.local&&PL.c.turn()!==PL.you){if(mv.captured&&VAL[mv.captured]>=3)coachPlay('won');botMove()}else coachPlay(PL.c.in_check()?'check':'tick')}
 function bookMove(B){const h=PL.c.history();const side=PL.c.turn();for(const id of B.op){const o=OPENINGS.find(x=>x.id===id);if(!o||o.s!==side)continue;for(const L of o.L){const ms=L.m.split(' ');if(h.length<ms.length&&h.every((m,i)=>m===ms[i]))return ms[h.length]}}return null}
@@ -1947,7 +1949,7 @@ async function botMove(){const myTok=PL.cancelBot||0;PL.thinking=true;plPlayers(
  const sp=B.spd||450,think=(PL.tc?Math.min(sp,PL.tc<=60?140:260):sp)+Math.random()*(PL.tc?220:sp*.6)-(performance.now()-t0);if(think>0)await sleep(think);
  if(PL.an){PL.thinking=false;const tt=setInterval(()=>{if(!PL.an){clearInterval(tt);if(PL.c&&PL.c.fen()===fen&&!PL.over)botMove()}},400);return}
  if(!PL.c||PL.c.fen()!==fen||PL.over||(PL.cancelBot||0)!==myTok){if((PL.cancelBot||0)===myTok)PL.thinking=false;return}if(PL.vi!=null)plView(null);
- PL.thinking=false;const mv=PL.c.move(uciObj(u));PL.last=performance.now();if(mv){sndMove(mv,PL.c);bPlay.set(PL.c.fen(),[mv.from,mv.to])}plPlayers();plUpdate();
+ PL.thinking=false;const mv=PL.c.move(uciObj(u));PL.last=performance.now();if(mv&&PL.c.history().length>1)addInc();if(mv){sndMove(mv,PL.c);bPlay.set(PL.c.fen(),[mv.from,mv.to])}plPlayers();plUpdate();
  if(mv){if(PL.c.in_check()&&Math.random()<.7)say('botCheck','h');else if(mv.captured&&VAL[mv.captured]>=3&&Math.random()<.6)say('botCap','h');reactMove(mv,true)}
  if(PL.c.game_over())gameOver();else{coachPlay(PL.c.in_check()?'check':mv&&mv.captured&&VAL[mv.captured]>=3?'lost':'tick');if(PL.pre){const[f,t]=PL.pre;PL.pre=null;bPlay.pre=null;const ok=new Chess(PL.c.fen()).move({from:f,to:t,promotion:'q'});if(ok)setTimeout(()=>playMove({from:f,to:t,promotion:'q'}),40);else bPlay.render()}}}
 const goAn=()=>{AN.pending={pgn:PL.pgn,you:PL.local?'n':PL.you};location.hash='analise'};
