@@ -135,3 +135,5 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Aulas v2 (agente): voz frase a frase com legenda e controles, aulas em passos animadas, módulo Raciocínio e foco (9), finais e estrutura de peões (6)
 - Tripulação compacta estilo ícone: corpo encurtado, contorno preto, cores chapadas, bispo sem bolsa, falha do cavalo corrigida (v141)
 - Pedido NOVO: contas (Google), tutorial só 1x na criação da conta, painel ADM gigante (mensagem na tela de todos, IA que edita, cores), checar níveis/brilhantes
+- Fenrir: animação de fala (FENX), desempenho: Raio-X em worker, Stockfish 1x, avatares divididos em av/ (rodar dev/split_av.py após addport), polimentos (v142)
+- ATENÇÃO publicar Artifact: arquivos novos (pieces/*.json, av/*) precisam ir em 'files' — artifact não puxa do repo
