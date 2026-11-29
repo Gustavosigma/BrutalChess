@@ -942,6 +942,9 @@ html,body{overflow-x:clip}#v-inicio .hero{overflow:clip;overflow-clip-margin:0}
 .bcard .binfo b{max-width:88px!important;white-space:normal!important;line-height:1.15;text-align:center}
 @media (pointer:coarse),(max-width:700px){.kbh{display:none!important}}
 #tut .tcard{max-height:calc(100dvh - 16px);overflow:auto}
+
+#hiTitle .hg,#hiTitle .hg .ch{background:none!important;color:#eceff3!important;-webkit-text-fill-color:#eceff3!important}
+#hiTitle .hn,#hiTitle .hn .ch{background:none!important;color:#ff8a52!important;-webkit-text-fill-color:#ff8a52!important;text-shadow:0 2px 24px rgba(255,110,60,.25)}
 </style>
 
 <div class="app">
@@ -1276,7 +1279,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='122';
+const AVER='123';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['piratas','Piratas']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
