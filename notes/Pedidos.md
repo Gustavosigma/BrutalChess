@@ -86,5 +86,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Hero exagerado e destoando do resto (quente dentro, frio fora) → **feito**: luz ambiente quente no fundo do site inteiro, cartões/menu em vidro fosco translúcido iguais em todo o site, hero no mesmo material, brasas mais sutis, sem 'BRUTAL' fantasma, nome em âmbar suave
 - Pré-lance: peça fica na casa de destino enquanto espera; vale ou volta → **feito** (`drawPre` no Board, classe `.pc.pm`)
 - Lichess sem confiança → recomendado Firebase (login Google, perfil na nuvem, pareamento próprio); aguardando Gustavo criar projeto e mandar firebaseConfig. Rápida (sem login) virou aba padrão
+- Visual com 'cara de IA' → **feito (rodada 1)**: tema grafite/metal (`--metal`, `--panel`), cantos menores, sem vidro, ícones monocromáticos, números e título metálicos, barras finas prateadas, botões com relevo, textos mais curtos
 - Recomendações do que adicionar → respondido no chat
 - Registrar tudo no Obsidian e consultar antes → **feito** (esta pasta `notes/`)
