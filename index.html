@@ -1230,7 +1230,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='112';
+const AVER='113';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['piratas','Piratas']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -2877,7 +2877,13 @@ const LESSONS=[
  {id:'m_escada',n:'Mate da escada',p:'wR',fen:'k7/7R/8/8/8/8/8/6RK w - - 0 1',goal:'mate',t:'<b>Mate da escada:</b> duas torres trabalham juntas. Uma corta a fileira, a outra dá o xeque. Termine a escada.'},
  {id:'m_beijo',n:'Mate do beijo',p:'wQ',fen:'6k1/8/6K1/8/8/2Q5/8/8 w - - 0 1',goal:'mate',t:'<b>Mate do beijo:</b> a dama encosta no rei inimigo, protegida pelo seu rei. Ele não pode capturá-la. Dê o mate.'},
  {id:'m_damarei',n:'Dama e rei na borda',p:'wK',fen:'k7/8/1K6/8/8/8/8/7Q w - - 0 1',goal:'mate',t:'<b>Dama e rei:</b> com o rei inimigo na borda e o seu rei perto, a dama fecha a rede. Encontre um dos dois mates.'},
- {id:'m_anastasia',n:'Mate de Anastasia',p:'wR',fen:'8/4Nppk/8/8/8/8/8/K3R3 w - - 0 1',goal:'mate',t:'<b>Mate de Anastasia:</b> o cavalo tira as fugas do rei e a torre ataca pela coluna. Dê o mate na coluna h.'}];
+ {id:'m_anastasia',n:'Mate de Anastasia',p:'wR',fen:'8/4Nppk/8/8/8/8/8/K3R3 w - - 0 1',goal:'mate',t:'<b>Mate de Anastasia:</b> o cavalo tira as fugas do rei e a torre ataca pela coluna. Dê o mate na coluna h.'},
+ {id:'t_promo',n:'Promoção',p:'wP',fen:'8/4P1k1/8/8/8/8/8/4K3 w - - 0 1',goal:'promo',t:'<b>Promoção:</b> o peão que chega à última fileira vira outra peça, quase sempre dama. Promova o peão.'},
+ {id:'t_passant',n:'En passant',p:'wP',fen:'4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1',goal:'move',sol:['e5d6'],hint:'O peão preto acabou de andar duas casas e parou ao lado do seu. Capture na diagonal, como se ele tivesse andado uma.',t:'<b>En passant:</b> o peão preto andou de d7 para d5 e passou pelo seu peão. Neste lance, e só agora, você pode capturá-lo indo para d6.'},
+ {id:'t_garfo',n:'Garfo',p:'wN',fen:'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1',goal:'move',sol:['b5c7'],hint:'Procure a casa onde o cavalo ataca o rei e a torre ao mesmo tempo.',t:'<b>Garfo:</b> uma peça ataca duas ao mesmo tempo. O cavalo é o rei do garfo. Ataque o rei e a torre de uma vez.'},
+ {id:'t_cravada',n:'Cravada',p:'wB',fen:'4k3/3n4/8/8/8/8/8/4KB2 w - - 0 1',goal:'move',sol:['f1b5'],hint:'Coloque o bispo na diagonal que passa pelo cavalo e chega ao rei.',t:'<b>Cravada:</b> a peça atacada não pode sair do lugar porque deixaria o rei em xeque. Crave o cavalo preto no rei.'},
+ {id:'t_espeto',n:'Espeto',p:'wR',fen:'2q5/8/8/8/2k5/8/8/R6K w - - 0 1',goal:'move',sol:['a1c1'],hint:'Dê xeque pela coluna c: o rei sai e a dama atrás dele fica sem proteção.',t:'<b>Espeto:</b> você ataca a peça mais valiosa, ela foge e a de trás cai. Espete o rei e a dama.'},
+ {id:'t_descoberto',n:'Xeque descoberto',p:'wB',fen:'q3k3/8/8/8/4B3/8/8/4R1K1 w - - 0 1',goal:'move',sol:['e4a8'],hint:'Mova o bispo para fora da coluna e: a torre dá xeque sozinha e o bispo come o que quiser.',t:'<b>Xeque descoberto:</b> uma peça sai da frente e a de trás dá xeque. Enquanto o rei se defende, a peça que saiu faz o estrago. Ganhe a dama.'}];
 const LR={i:0,P:{},stars:[],c:null,can:false};
 const learnCoach=Coach($('#learnCoach'),'coach','Professor Bento',true);
 const bLearn=mkBoard($('#bLearn'),{can:()=>LR.can&&!VS.speaking,dests:sq=>lrDests(sq),onMove:(f,t,p)=>lrMove(f,t,p)});
@@ -2903,8 +2909,8 @@ function lrDests(sq){if(LR.c){try{return LR.c.moves({square:sq,verbose:true}).ma
  if(p[1]==='P'){const f=sq[0],r=+sq[1],o=[];const a=f+(r+1);if(r<8&&!LR.P[a]){o.push(a);const b=f+(r+2);if(r===2&&!LR.P[b])o.push(b)}return o}return[]}
 function lrMove(f,t,p){const L=LESSONS[LR.i];
  if(LR.c){const m=LR.c.move({from:f,to:t,promotion:p});if(!m)return bLearn.render();sndMove(m,LR.c);bLearn.set(LR.c.fen(),[f,t]);
-  const ok=L.goal==='mate'?LR.c.in_checkmate():/[kq]/.test(m.flags);
-  if(ok)return lrDone();LR.can=false;{const fst=LR.wr!==LR.i;LR.wr=LR.i;learnCoach.say(L.goal==='mate'?'Esse lance não dá mate. Procure um lance em que o rei preto não tenha saída.':'Ainda não é o roque. Mova o rei duas casas na direção da torre.','s','bad',false,fst?undefined:false)}snd('wrong');
+  const ok=L.sol?L.sol.includes(m.from+m.to):L.goal==='mate'?LR.c.in_checkmate():L.goal==='promo'?/p/.test(m.flags):/[kq]/.test(m.flags);
+  if(ok)return lrDone();LR.can=false;{const fst=LR.wr!==LR.i;LR.wr=LR.i;learnCoach.say(L.sol?(L.hint||'Não é esse. Releia a dica e tente de novo.'):L.goal==='promo'?'Leve o peão até a última fileira.':L.goal==='mate'?'Esse lance não dá mate. Procure um lance em que o rei preto não tenha saída.':'Ainda não é o roque. Mova o rei duas casas na direção da torre.','s','bad',false,fst?undefined:false)}snd('wrong');
   setTimeout(()=>{LR.c=new Chess(L.fen);bLearn.set(L.fen,null);LR.can=true},1100);return}
  const cap=LR.P[t]&&LR.P[t][0]==='b';LR.P[t]=LR.P[f];delete LR.P[f];
  const hit=LR.stars.indexOf(t);if(hit>=0)LR.stars.splice(hit,1);lrDraw(true,[f,t]);snd(cap?'capture':'move');
