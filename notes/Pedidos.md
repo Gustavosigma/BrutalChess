@@ -132,3 +132,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Tripulação v2 fiel à referência (chapéu de palha no rei, tangerina dama, goggles bispo, cavalo loiro de terno, torre brincos+haramaki, peão aviador; pretas vilões roxos) v136
 - Tripulação v3: recortada da referência nova do dono (dev/art/tripulacao_ref.png, script dev/cutref.py), 2D suavizado, escala uniforme (v138)
 - Tripulação: peças mais largas e maiores (estilo ícone), contorno claro nas pretas, sombra suave (v139)
+- Aulas v2 (agente): voz frase a frase com legenda e controles, aulas em passos animadas, módulo Raciocínio e foco (9), finais e estrutura de peões (6)
+- Tripulação compacta estilo ícone: corpo encurtado, contorno preto, cores chapadas, bispo sem bolsa, falha do cavalo corrigida (v141)
+- Pedido NOVO: contas (Google), tutorial só 1x na criação da conta, painel ADM gigante (mensagem na tela de todos, IA que edita, cores), checar níveis/brilhantes

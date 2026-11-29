@@ -495,6 +495,65 @@ img[data-av="pipo"]{background:none!important}
 .lpill{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:30;display:none;align-items:center;gap:10px;background:#0d1117e6;border:1px solid #ffffff1a;color:#e8edf3;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;backdrop-filter:blur(4px);cursor:pointer;white-space:nowrap}
 body.talking .bd .lpill{display:flex}.lpill .eq{display:flex;gap:2px;align-items:flex-end;height:14px}.lpill .eq i{width:3px;background:var(--br);border-radius:2px;animation:eq 1s ease-in-out infinite}.lpill .eq i:nth-child(2){animation-delay:.2s}.lpill .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}.lpill u{text-decoration:none;color:var(--mut);font-weight:600}
+.lmods{display:flex;flex-direction:column;gap:18px}
+.lmh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #ffffff12}
+.lmh b{font-size:15px}.lmh .small{margin-top:2px}
+.lnew{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--br);border:1px solid var(--br);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.lshead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.lshead b{color:var(--ink)}
+.lsteps{display:flex;gap:4px;margin-top:-4px}
+.lsteps i{flex:1;height:5px;border-radius:3px;background:#ffffff14;transition:background .45s;position:relative;overflow:hidden}
+.lsteps i.dn{background:var(--g)}.lsteps i.go{cursor:pointer}.lsteps i.go:hover{filter:brightness(1.25)}
+.lsteps i.on{background:#ffffff22}
+.lsteps i.on::after{content:"";position:absolute;inset:0;background:var(--br);transform-origin:left;animation:lsfill 1.8s ease-in-out infinite alternate}
+@keyframes lsfill{from{transform:scaleX(.2);opacity:.7}to{transform:scaleX(1);opacity:1}}
+.lvbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lvbar button{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid #ffffff1c;color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s}
+.lvbar button:hover{background:#ffffff0d;border-color:#ffffff33}
+.lvbar button .i{width:15px;height:15px}
+.lvbar button.off{color:var(--mut)}
+.lveq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-left:auto}
+.lveq i{width:3px;height:3px;background:var(--mut);border-radius:2px}
+.lvbar.live .lveq i{background:var(--br);animation:eq 1s ease-in-out infinite}.lvbar.live .lveq i:nth-child(2){animation-delay:.2s}.lvbar.live .lveq i:nth-child(3){animation-delay:.4s}
+.cb .tx .sn{transition:color .35s,background-color .35s;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cb .tx.lvon .sn{color:#93a0b2c0}
+.cb .tx.lvon .sn.dn{color:var(--ink)}
+.cb .tx.lvon .sn.on{color:#fff;background:#ff5a3a24;box-shadow:0 0 0 2px #ff5a3a24}
+.lq{display:flex;flex-direction:column;gap:8px}
+.lq p{margin:0;font-weight:700;font-size:15px;line-height:1.4}
+.lqo{display:flex;flex-direction:column;gap:6px}
+.lqo .btn{justify-content:flex-start;text-align:left;white-space:normal;line-height:1.35;min-height:40px}
+.lqo .btn.ok{background:#7cb34233!important;border-color:var(--g)!important;color:#fff!important}
+.lqo .btn.no{background:#e5533f1f!important;border-color:#e5533f88!important;opacity:.7;text-decoration:line-through}
+.lclock{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:999px;border:1px solid #ffffff22;font-size:14px;margin-left:auto}
+.lclock .i{width:15px;height:15px}
+.lclock.low{color:#ffb4a6;border-color:#e5533f;animation:pulse .5s infinite alternate}
+.lclock.out{color:#e5533f;border-color:#e5533f}.lclock.stop{opacity:.55;animation:none}
+.hx.pul{background:#ff5a3a2b;box-shadow:inset 0 0 0 .45cqw #ff5a3acc;animation:lpul 1.2s ease-in-out infinite}
+.hx.grn{background:#7cb34244;box-shadow:inset 0 0 0 .45cqw #7cb342;animation:lpul 1.2s ease-in-out infinite}
+.hx.red{background:#e5533f44;box-shadow:inset 0 0 0 .45cqw #e5533f;animation:lpul 1.2s ease-in-out infinite}
+.hx.zone{background:#f4b73a2e;animation:lzone 2.4s ease-in-out infinite}
+@keyframes lpul{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes lzone{0%,100%{opacity:.45}50%{opacity:1}}
+.arw g.dw line,.arw g.dw polyline{stroke-dasharray:1;stroke-dashoffset:1;animation:ardw .6s cubic-bezier(.3,.6,.3,1) forwards}
+.arw g.dw polygon{opacity:0;transform-box:fill-box;transform-origin:center;animation:arhd .25s .5s ease-out forwards}
+@keyframes ardw{to{stroke-dashoffset:0}}@keyframes arhd{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.arw g.dw line,.arw g.dw polyline{animation:none;stroke-dasharray:none}.arw g.dw polygon{animation:none;opacity:1}}
+.lbreath{position:absolute;inset:0;z-index:25;display:none;place-items:center;pointer-events:none;background:#0d1117b0}
+.lbreath.on{display:grid}
+.lbreath i{position:absolute;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ff5a3a50,#ff5a3a10 70%);border:2px solid #ff5a3a88;animation:brth 8s ease-in-out infinite}
+.lbreath b{position:relative;font-size:clamp(18px,4.5cqw,30px);color:#fff;letter-spacing:.04em;text-align:center}
+.lbreath b small{display:block;font-size:.5em;color:var(--mut);font-weight:600;margin-top:4px}
+@keyframes brth{0%{transform:scale(.42)}45%,55%{transform:scale(1)}100%{transform:scale(.42)}}
+.lblind{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:24;display:none;align-items:center;gap:8px;background:#0d1117e6;border:1px solid #ffffff1a;color:#e8edf3;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;pointer-events:none;white-space:nowrap}
+.lblind .i{width:16px;height:16px}
+#bLearn.blind .lblind{display:flex}
+.btn.lpulse{animation:btnp 1.6s ease-in-out infinite}
+@keyframes btnp{0%,100%{box-shadow:0 0 0 0 #ff5a3a66}50%{box-shadow:0 0 0 8px #ff5a3a00}}
+#learnBtns{flex-wrap:wrap;gap:8px}
+#learnRun .play .coach .cb{display:block;-webkit-line-clamp:unset;overflow:visible}
+@media (max-width:800px){#learnBtns{padding-right:62px}#learnRun .lvbar button{padding:6px 9px}}
+
 /* BRUTAL */
 .mfx.slash{overflow:visible}.mfx.slash::before{content:'';position:absolute;left:-30%;top:50%;width:160%;height:.5cqw;background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent);box-shadow:0 0 1.5cqw #ff2a2a;transform:rotate(-35deg) scaleX(0);transform-origin:left;animation:slash .28s cubic-bezier(.2,.9,.2,1) forwards}
 @keyframes slash{to{transform:rotate(-35deg) scaleX(1)}}
@@ -1160,9 +1219,9 @@ html.noanim :is(.view,.view.venter .bcard,.view.venter .mission,.view.venter .li
 
   <!-- OPENINGS -->
   <section class="view" id="v-aberturas" hidden>
-   <div id="learnBox" class="card" style="margin-bottom:18px;background:radial-gradient(120% 140% at 0% 0%,#3a1912,var(--s1) 60%)"><div class="row between" style="margin-bottom:12px"><div><div class="small" style="color:var(--br);font-weight:800;letter-spacing:.08em;text-transform:uppercase">Comece aqui</div><h2 style="margin:4px 0 0;font-size:20px">Como jogar xadrez</h2><div class="mut small">9 lições interativas: cada peça, captura, xeque-mate e roque.</div></div><button class="btn pri" id="learnGo"><svg class="i" data-i="play"></svg>Começar</button></div><div class="lessons" id="lessonList"></div></div>
+   <div id="learnBox" class="card" style="margin-bottom:18px;background:radial-gradient(120% 140% at 0% 0%,#3a1912,var(--s1) 60%)"><div class="row between" style="margin-bottom:12px"><div><div class="small" style="color:var(--br);font-weight:800;letter-spacing:.08em;text-transform:uppercase">Comece aqui</div><h2 style="margin:4px 0 0;font-size:20px">Como jogar xadrez</h2><div class="mut small">Do zero ao raciocínio de torneio: peças, mates, táticas, finais, peões e foco. Aulas em passos, com voz e exercícios.</div></div><button class="btn pri" id="learnGo"><svg class="i" data-i="play"></svg>Começar</button></div><div class="lessons" id="lessonList"></div></div>
    <div id="endBox" class="card" style="margin-bottom:18px"><div class="row between" style="margin-bottom:10px"><div><div class="small" style="color:var(--gold);font-weight:800;letter-spacing:.08em;text-transform:uppercase">Técnica</div><h2 style="margin:4px 0 0;font-size:20px">Finais essenciais</h2><div class="mut small">Converta vantagens contra o motor na força máxima.</div></div></div><div class="lessons" id="endList"></div></div>
-   <div id="learnRun" hidden><div class="play"><div><div class="hud"><button class="btn sm" id="learnBack"><svg class="i" data-i="arrow-left"></svg>Aulas</button><b id="learnTitle" style="font-size:18px"></b></div><div class="boardwrap"><div id="bLearn"></div></div></div><div class="side"><div class="coach" id="learnCoach"></div><div class="xbar"><span id="learnN" class="small mut" style="min-width:70px"></span><div class="prog"><i id="learnBar"></i></div></div><div class="row" id="learnBtns"></div></div></div></div>
+   <div id="learnRun" hidden><div class="play"><div><div class="hud"><button class="btn sm" id="learnBack"><svg class="i" data-i="arrow-left"></svg>Aulas</button><b id="learnTitle" style="font-size:18px"></b><span id="lrClock" class="lclock" hidden></span></div><div class="boardwrap"><div id="bLearn"></div></div></div><div class="side"><div class="lshead"><span id="lrStepT"></span></div><div class="lsteps" id="lrSteps"></div><div class="coach" id="learnCoach"></div><div class="lvbar" id="lvBar"><button id="lvP" type="button"></button><button id="lvR" type="button"><svg class="i" data-i="rotate-ccw"></svg>Repetir</button><button id="lvS" type="button"></button><button id="lvM" type="button"></button><span class="lveq"><i></i><i></i><i></i></span></div><div class="lq" id="lrQ" hidden></div><div class="xbar"><span id="learnN" class="small mut" style="min-width:70px"></span><div class="prog"><i id="learnBar"></i></div></div><div class="row" id="learnBtns"></div></div></div></div>
    <div id="opList"><h1>Aulas de abertura</h1><p class="sub">O Professor Bento ensina lance a lance e você joga cada lance no tabuleiro. Depois treine de memória e jogue contra ele a partir da posição.</p><div class="seg" id="opFilter" style="max-width:420px"><button class="on" data-f="">Todas</button><button data-f="w">De brancas</button><button data-f="b">De pretas</button></div><div class="grid g3" id="opGrid"></div></div>
    <div id="opRun" hidden>
     <div class="play">
@@ -1300,7 +1359,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='139';
+const AVER='141';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['neon','Neon'],['papel','Papel'],['vitral','Vitral'],['geo','Geométrico']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -1462,11 +1521,42 @@ function typeOut(el,who){const nodes=[];const w=document.createTreeWalker(el,Nod
   let dl=15;if(/[.!?]/.test(ch))dl=130;else if(/[,;:]/.test(ch))dl=60;else if(/[a-zà-ú0-9]/i.test(ch)&&(cnt++%3===0)&&AC&&AC.state==='running'){const a=AC,tt=a.currentTime,o=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;o.type='sine';o.frequency.value=(who==='p'?420:360)*(1+((ch.charCodeAt(0)*7)%4)*.035);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.013*vol(),tt+.008);g.gain.exponentialRampToValueAtTime(.0003,tt+.06);o.connect(lp).connect(g).connect(a.destination);o.start(tt);o.stop(tt+.06)}
   setTimeout(step,dl)};VS.speaking=true;document.body.classList.add('talking');step()}
 addEventListener('pointerdown',()=>{setTimeout(()=>{const tx=document.querySelector('#homeCoach .tx');if(curView==='inicio'&&tx&&S.set.voice&&(S.set.vmode||'arcade')==='arcade'&&AC&&AC.state==='running'&&!VS.speaking)typeOut(tx,'f')},120)},{once:true});
-let CALMV=null;function calmVoice(){if(!('speechSynthesis' in window))return null;const V=speechSynthesis.getVoices().filter(v=>/^pt(-|_)BR/i.test(v.lang)||/portugu/i.test(v.name));if(!V.length)return null;
- const sc=v=>(/natural|online|neural/i.test(v.name)?10:0)+(/antonio|daniel|google/i.test(v.name)?3:0)+(/brasil|brazil|BR/.test(v.name+v.lang)?2:0);return V.sort((a,b)=>sc(b)-sc(a))[0]}
+let CALMV=null;function calmVoice(){if(!('speechSynthesis' in window))return null;const A=speechSynthesis.getVoices();const V=A.filter(v=>/^pt(-|_)BR/i.test(v.lang)||(/portugu|brasil|brazil/i.test(v.name)&&!/portugal|pt[-_]PT/i.test(v.name+' '+v.lang)));if(!V.length)return A.find(v=>/^pt/i.test(v.lang))||null;
+ const sc=v=>{const n=v.name;let s=0;if(/natural|neural|online/i.test(n))s+=20;if(/google/i.test(n))s+=12;if(/francisca|antonio|thalita|brenda|donato|elza|fabio|giovanna|humberto|julio|leila|leticia|manuela|nicolau|valerio|yara/i.test(n))s+=8;if(/luciana|felipe|fernanda/i.test(n))s+=5;if(/^pt[-_]BR$/i.test(v.lang))s+=3;if(/compact|espeak|eloquence/i.test(n))s-=12;return s};return V.sort((a,b)=>sc(b)-sc(a))[0]}
 try{if(S.set.calmVoice===undefined)S.set.calmVoice=true}catch(e){}if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{CALMV=calmVoice()};
-function calmSpeak(html){if(S.set.calmVoice===false||!S.set.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const t=String(html).replace(/<[^>]+>/g,' ').replace(/[*_#]/g,'').replace(/\s+/g,' ').trim();if(!t)return;const u=new SpeechSynthesisUtterance(t);CALMV=CALMV||calmVoice();if(CALMV)u.voice=CALMV;u.lang='pt-BR';u.rate=.92;u.pitch=.88;u.volume=Math.min(1,.45*vol()+.15);speechSynthesis.speak(u)}catch(e){}}
-addEventListener('hashchange',()=>{try{if(!/aberturas/.test(location.hash))speechSynthesis.cancel()}catch(e){}});
+/* professor das aulas: fala frase a frase, com pausas, e destaca a frase falada na legenda */
+const LV={q:[],i:0,tok:0,paused:false,busy:false,el:null,fail:0};
+const LVR=[[.8,'Devagar'],[.92,'Normal'],[1.06,'Rápido']];
+const lvRate=()=>S.set.lvRate||.92;
+const lvOn=()=>S.set.calmVoice!==false&&S.set.sound!=='mudo'&&('speechSynthesis' in window);
+const lvPlain=h=>String(h).replace(/<[^>]+>/g,' ').replace(/[*_#]/g,'').replace(/\s+/g,' ').trim();
+const lvSplit=h=>String(h).split(/(?<=[.!?…](?:<\/b>|<\/i>)?)\s+(?=[^a-zà-ú\s])/).map(x=>x.trim()).filter(Boolean);
+function lvSay(h,el){lvStop();const parts=lvSplit(h);LV.el=el;LV.q=parts.map(lvPlain);LV.i=0;
+ if(el){el.innerHTML=parts.map((p,i)=>`<span class="sn" data-n="${i}">${p}</span>`).join(' ');el.classList.toggle('lvon',lvOn())}
+ if(lvOn()&&LV.q.length)lvGo();else lvUI()}
+function lvGo(){LV.paused=false;LV.busy=true;const tk=++LV.tok;lvUI();lvNext(tk)}
+function lvMark(i){if(!LV.el)return;LV.el.querySelectorAll('.sn').forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('dn',i<0||j<i)});if(i<0)LV.el.classList.remove('lvon');else LV.el.classList.add('lvon')}
+function lvNext(tk){if(tk!==LV.tok||LV.paused)return;const i=LV.i;if(i>=LV.q.length){LV.busy=false;lvMark(-1);lvUI();return}
+ lvMark(i);const t=LV.q[i],r=lvRate(),est=t.length*66/r+700,t0=Date.now();let done=0,w=0;
+ const fin=()=>{if(done)return;done=1;clearTimeout(w);if(tk!==LV.tok||LV.paused)return;LV.i++;setTimeout(()=>lvNext(tk),/[.!?…]$/.test(t)?420:220)};
+ const soft=()=>{const left=est-(Date.now()-t0);if(left>150){clearTimeout(w);w=setTimeout(fin,left)}else fin()};
+ if(LV.fail>2){w=setTimeout(fin,est);return}
+ try{const u=new SpeechSynthesisUtterance(t);const v=CALMV||(CALMV=calmVoice());if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-BR';u.rate=r;u.pitch=.95;u.volume=Math.min(1,.55*vol()+.35);
+  u.onend=()=>{if(Date.now()-t0<est*.25){LV.fail++;soft()}else fin()};
+  u.onerror=e=>{const k=e&&e.error||'';if(k==='interrupted'||k==='canceled')return fin();LV.fail++;soft()};
+  w=setTimeout(fin,est*1.9+2500);speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){LV.fail++;w=setTimeout(fin,est)}}
+function lvStop(){LV.tok++;LV.busy=false;LV.paused=false;try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}if(LV.el){LV.el.querySelectorAll('.sn').forEach(x=>{x.classList.remove('on');x.classList.add('dn')});LV.el.classList.remove('lvon')}lvUI()}
+function lvToggle(){if(!lvOn())return lvMute();if(LV.busy&&!LV.paused){LV.paused=true;LV.tok++;try{speechSynthesis.cancel()}catch(e){}lvUI()}else if(LV.paused)lvGo();else lvRepeat()}
+function lvRepeat(){if(!LV.q.length)return;try{speechSynthesis.cancel()}catch(e){}LV.i=0;if(lvOn())lvGo()}
+function lvSpeed(){const k=LVR.findIndex(x=>x[0]===lvRate());S.set.lvRate=LVR[(k+1)%LVR.length][0];save();if(LV.busy&&!LV.paused){LV.tok++;try{speechSynthesis.cancel()}catch(e){}lvGo()}lvUI()}
+function lvMute(){if(S.set.sound==='mudo'){lvUI();return}S.set.calmVoice=S.set.calmVoice===false;save();if(S.set.calmVoice&&LV.q.length){LV.i=Math.min(LV.i,LV.q.length-1);if(LV.i>=LV.q.length-1&&!LV.busy)LV.i=0;lvGo()}else lvStop()}
+function lvUI(){const b=document.getElementById('lvBar');if(!b)return;const on=lvOn(),play=LV.busy&&!LV.paused;b.classList.toggle('live',play);
+ const p=b.querySelector('#lvP'),m=b.querySelector('#lvM'),sp=b.querySelector('#lvS');if(!p)return;
+ p.innerHTML=play?icon('pause')+'Pausar':LV.paused?icon('play')+'Continuar':icon('play')+'Ouvir';p.disabled=!on;p.classList.toggle('off',!on);
+ sp.innerHTML=icon('gauge')+(LVR.find(x=>x[0]===lvRate())||LVR[1])[1];
+ m.innerHTML=on?icon('volume-2')+'Voz':icon('volume-x')+'Sem voz';m.classList.toggle('off',!on);m.title=S.set.sound==='mudo'?'O som está desligado nas configurações':'Ligar ou desligar a voz do professor'}
+function calmSpeak(html){lvSay(html,null)}
+addEventListener('hashchange',()=>{try{if(!/aberturas/.test(location.hash)){speechSynthesis.cancel();lvStop();if(typeof LR!=='undefined'){LR.tok++;lrClock(0);lrBreath(0)}}}catch(e){}});
 let BLIPT=0;function blipSpeak(html,who){if(!AC)return;if(VS.typing&&VS.tok===VS.typing)return;stopVoice();const t=String(html).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();const my=++VS.tok;VS.speaking=true;document.body.classList.add('talking');
  const base=who==='p'?150:118,a=AC;let i=0;const step=()=>{if(my!==VS.tok)return;if(i>=t.length){VS.speaking=false;document.body.classList.remove('talking');return}const ch=t[i++];let dl=22;
   if(/[.!?]/.test(ch))dl=160;else if(/[,;:]/.test(ch))dl=80;else if(/[a-zà-ú0-9]/i.test(ch)&&i%3===0){const tt=a.currentTime,o=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;o.type='sine';o.frequency.value=(who==='p'?420:360)*(1+((ch.charCodeAt(0)*7)%4)*.035);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.013*vol(),tt+.008);g.gain.exponentialRampToValueAtTime(.0005,tt+.05);o.connect(lp).connect(g).connect(a.destination);o.start(tt);o.stop(tt+.06)}
@@ -1553,11 +1643,11 @@ function Board(el,o={}){
   if(b.last){add(b.last[0],'lm');add(b.last[1],'lm')}(b.preQ&&b.preQ.length?b.preQ:b.pre?[b.pre]:[]).forEach(([f,t],i,a)=>{add(f,'pre');add(t,'pre')});for(const sq in b.marks)add(sq,b.marks[sq]);if(b.check)add(b.check,'chk');
   if(b.sel){add(b.sel,'sel');if(S.set.dots)for(const d of b.dests(b.sel))add(d,b.P[d]?'cap':'dst')}if(hov)add(hov,'hov');for(const sq in b.uc){const[x,y]=xy(sq);h+=`<i class="hx uc" style="left:${x*12.5}%;top:${y*12.5}%;--uc:${b.uc[sq]}"></i>`}hls.innerHTML=h;
   };
- const drawArrows=()=>{svg.innerHTML=b.arrows.concat(b.ua.map(a=>[a[0],a[1],a[2],1])).map(([a,z,col,user])=>{const[x1,y1]=xy(a),[x2,y2]=xy(z);const adx=Math.abs(x2-x1),ady=Math.abs(y2-y1);col=col||'#4f8fd6';
+ let arH='';const drawArrows=()=>{const H=b.arrows.concat(b.ua.map(a=>[a[0],a[1],a[2],1])).map(([a,z,col,user,an])=>{const[x1,y1]=xy(a),[x2,y2]=xy(z);const adx=Math.abs(x2-x1),ady=Math.abs(y2-y1);col=col||'#4f8fd6';
   if((adx===1&&ady===2)||(adx===2&&ady===1)){const C=v=>v*12.5+6.25;const mx=adx===2?x2:x1,my=adx===2?y1:y2;const X1=C(x1),Y1=C(y1),MX=C(mx),MY=C(my),X2=C(x2),Y2=C(y2);const ux=Math.sign(X2-MX),uy=Math.sign(Y2-MY),hx=X2-ux*5.4,hy=Y2-uy*5.4,sx=X1+Math.sign(MX-X1)*2.6,sy=Y1+Math.sign(MY-Y1)*2.6;
-   return `<g opacity=".85"${user?' class="ua"':''}><polyline points="${sx},${sy} ${MX},${MY} ${hx},${hy}" fill="none" stroke="${col}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><polygon points="${X2-ux*1.2},${Y2-uy*1.2} ${hx-uy*3.6},${hy+ux*3.6} ${hx+uy*3.6},${hy-ux*3.6}" fill="${col}"/></g>`}
+   return `<g opacity=".85"${user?' class="ua"':an?' class="dw"':''}><polyline pathLength="1" points="${sx},${sy} ${MX},${MY} ${hx},${hy}" fill="none" stroke="${col}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><polygon points="${X2-ux*1.2},${Y2-uy*1.2} ${hx-uy*3.6},${hy+ux*3.6} ${hx+uy*3.6},${hy-ux*3.6}" fill="${col}"/></g>`}
   const X1=x1*12.5+6.25,Y1=y1*12.5+6.25,X2=x2*12.5+6.25,Y2=y2*12.5+6.25,dx=X2-X1,dy=Y2-Y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,hx=X2-ux*5.4,hy=Y2-uy*5.4,sx=X1+ux*2.6,sy=Y1+uy*2.6;col=col||'#4f8fd6';
-  return `<g opacity=".85"${user?' class="ua"':''}><line x1="${sx}" y1="${sy}" x2="${hx}" y2="${hy}" stroke="${col}" stroke-width="2.3" stroke-linecap="round"/><polygon points="${X2-ux*1.2},${Y2-uy*1.2} ${hx-uy*3.6},${hy+ux*3.6} ${hx+uy*3.6},${hy-ux*3.6}" fill="${col}"/></g>`}).join('')};
+  return `<g opacity=".85"${user?' class="ua"':an?' class="dw"':''}><line pathLength="1" x1="${sx}" y1="${sy}" x2="${hx}" y2="${hy}" stroke="${col}" stroke-width="2.3" stroke-linecap="round"/><polygon points="${X2-ux*1.2},${Y2-uy*1.2} ${hx-uy*3.6},${hy+ux*3.6} ${hx+uy*3.6},${hy-ux*3.6}" fill="${col}"/></g>`}).join('');if(H!==arH){arH=H;svg.innerHTML=H}};
  const drawBadge=()=>{const k=b.badge?b.badge.sq+b.badge.c+(b.flip?1:0):'';if(k===bkey)return;bkey=k;fxl.querySelectorAll('.bdg').forEach(x=>x.remove());if(!b.badge)return;const[x,y]=xy(b.badge.sq);const i=document.createElement('img');i.className='bdg';i.src=CLSICONS[b.badge.c];i.style.left=(x+1)*12.5+'%';i.style.top=y*12.5+'%';fxl.appendChild(i)};
  const drawPre=()=>{const Q=b.preQ&&b.preQ.length?b.preQ:b.pre?[b.pre]:[];const V=Q.length?(b.preQ&&b.preQ.length?b.vState():(()=>{const P=Object.assign({},b.P),org={};for(const k in P)org[k]=k;const[f,t]=b.pre;if(P[f]){P[t]=P[f];org[t]=f;delete P[f];delete org[f]}return {P,org}})()):null;const at={};if(V)for(const t in V.org)at[V.org[t]]=t;
  for(const sq in b.els){const e=b.els[sq];if(!e)continue;const dest=V?at[sq]:sq;if(V&&dest&&dest!==sq){if(!e.classList.contains('pm')){e.classList.add('pm');e.style.transition='transform .12s ease'}place(e,dest)}else if(e.classList.contains('pm')){e.classList.remove('pm');e.style.transition='transform .16s ease';place(e,sq)}e.classList.toggle('pmcap',!!(V&&!dest))}};
@@ -3044,45 +3134,258 @@ const LESSONS=[
  {id:'t_garfo',n:'Garfo',p:'wN',fen:'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1',goal:'move',sol:['b5c7'],hint:'Procure a casa onde o cavalo ataca o rei e a torre ao mesmo tempo.',t:'<b>Garfo:</b> uma peça ataca duas ao mesmo tempo. O cavalo é o rei do garfo. Ataque o rei e a torre de uma vez.'},
  {id:'t_cravada',n:'Cravada',p:'wB',fen:'4k3/3n4/8/8/8/8/8/4KB2 w - - 0 1',goal:'move',sol:['f1b5'],hint:'Coloque o bispo na diagonal que passa pelo cavalo e chega ao rei.',t:'<b>Cravada:</b> a peça atacada não pode sair do lugar porque deixaria o rei em xeque. Crave o cavalo preto no rei.'},
  {id:'t_espeto',n:'Espeto',p:'wR',fen:'2q5/8/8/8/2k5/8/8/R6K w - - 0 1',goal:'move',sol:['a1c1'],hint:'Dê xeque pela coluna c: o rei sai e a dama atrás dele fica sem proteção.',t:'<b>Espeto:</b> você ataca a peça mais valiosa, ela foge e a de trás cai. Espete o rei e a dama.'},
- {id:'t_descoberto',n:'Xeque descoberto',p:'wB',fen:'q3k3/8/8/8/4B3/8/8/4R1K1 w - - 0 1',goal:'move',sol:['e4a8','e4b7','e4c6','e4d5','e4f3','e4g2','e4h1','e4f5','e4g6','e4h7','e4d3','e4c2','e4b1'],hint:'Mova o bispo para fora da coluna e: a torre dá xeque sozinha e o bispo come o que quiser.',t:'<b>Xeque descoberto:</b> uma peça sai da frente e a de trás dá xeque. Enquanto o rei se defende, a peça que saiu faz o estrago. Ganhe a dama.'}];
-const LR={i:0,P:{},stars:[],c:null,can:false};
-const learnCoach=Coach($('#learnCoach'),'coach','Professor Bento',true);setTimeout(()=>{const o=learnCoach.say;learnCoach.say=(h,...a)=>{o(h,...a);calmSpeak(h)}},0);
+ {id:'t_descoberto',n:'Xeque descoberto',p:'wB',fen:'q3k3/8/8/8/4B3/8/8/4R1K1 w - - 0 1',goal:'move',sol:['e4a8','e4b7','e4c6','e4d5','e4f3','e4g2','e4h1','e4f5','e4g6','e4h7','e4d3','e4c2','e4b1'],hint:'Mova o bispo para fora da coluna e: a torre dá xeque sozinha e o bispo come o que quiser.',t:'<b>Xeque descoberto:</b> uma peça sai da frente e a de trás dá xeque. Enquanto o rei se defende, a peça que saiu faz o estrago. Ganhe a dama.'},
+ /* ---------- Finais básicos ---------- */
+ {id:'f_oposicao',m:'fin',n:'Oposição',p:'wK',steps:[
+  {fen:'8/8/4k3/8/3K4/4P3/8/8 w - - 0 1',hl:{d4:'pul',e6:'pul'},t:'Nos finais de rei e peão, os reis brigam por espaço. <b>Oposição</b> é quando os dois reis ficam frente a frente, com uma casa vazia no meio. Quem não precisa mexer nessa hora leva vantagem, porque o outro rei é obrigado a ceder caminho.'},
+  {k:'Demonstração',fen:'8/8/4k3/8/4K3/8/8/8 b - - 0 1',hl:{e5:'zone'},ar:[['e4','e5','g'],['e6','e5','r']],mv:['e6d6','e4f5'],t:'Aqui os reis estão em oposição. É a vez das pretas. Qualquer lance do rei preto abre passagem. Veja: ele sai para d6, e o rei branco avança para f5.'},
+  {fen:'8/8/4k3/8/3K4/4P3/8/8 w - - 0 1',ex:{goal:'move',sol:['d4e4'],hint:'Coloque seu rei na mesma coluna do rei preto, com uma casa no meio.',why:{e3e4:'Avançar o peão agora entrega a oposição para as pretas. O final vira empate. Primeiro o rei, depois o peão.'}},t:'Sua vez. Tome a oposição: deixe seu rei de frente para o rei preto, com uma casa no meio.',ok:'<b>Oposição!</b> Agora é a vez das pretas, e o rei delas precisa ceder espaço. O seu rei avança na frente do peão.'},
+  {t:'Regra de ouro: o rei vai na frente do peão, não atrás. Se o seu rei chegar na sexta fileira, na frente do peão, a vitória é garantida.',fen:'4k3/8/3K4/4P3/8/8/8/8 w - - 0 1',hl:{d6:'pul',e5:'pul'}},
+  {fen:'4k3/8/3K4/4P3/8/8/8/8 w - - 0 1',ex:{goal:'move',sol:['d6e6'],hint:'Coloque o rei bem na frente do rei preto, na coluna do peão.',why:{e5e6:'O peão foi cedo demais. Com o rei preto na frente, o final é empate.'}},t:'Agora encontre o único lance que ganha.',ok:'<b>Isso.</b> Rei na sexta fileira, na frente do peão, com a oposição. Daqui em diante, o peão vira dama.'}]},
+ {id:'f_quadrado',m:'fin',n:'Regra do quadrado',p:'wP',steps:[
+  {fen:'8/8/8/8/2k4P/8/8/7K w - - 0 1',hl:{d4:'zone',e4:'zone',f4:'zone',g4:'zone',d5:'zone',e5:'zone',f5:'zone',g5:'zone',h5:'zone',d6:'zone',e6:'zone',f6:'zone',g6:'zone',h6:'zone',d7:'zone',e7:'zone',f7:'zone',g7:'zone',h7:'zone',d8:'zone',e8:'zone',f8:'zone',g8:'zone',h8:'zone',h4:'pul'},t:'A <b>regra do quadrado</b> responde, sem calcular, se um rei consegue pegar um peão. Imagine um quadrado que vai do peão até a casa de promoção. Se o rei adversário consegue entrar no quadrado, ele alcança o peão.'},
+  {k:'Demonstração',fen:'8/8/8/8/2k4P/8/8/7K w - - 0 1',hl:{e5:'zone',f5:'zone',g5:'zone',h5:'zone',e6:'zone',f6:'zone',g6:'zone',h6:'zone',e7:'zone',f7:'zone',g7:'zone',h7:'zone',e8:'zone',f8:'zone',g8:'zone',h8:'zone',c4:'red'},ar:[['h4','h5','g'],['c4','d5','r']],t:'Agora o truque. Quando o peão avança, o quadrado encolhe. Depois de h5, o quadrado vai de e5 até h8. O rei preto em c4 fica do lado de fora.'},
+  {fen:'8/8/8/8/2k4P/8/8/7K w - - 0 1',ex:{goal:'move',sol:['h4h5'],hint:'Não perca tempo com o rei. O peão precisa correr agora.',why:{h1g2:'Mexer o rei dá tempo para o rei preto entrar no quadrado. Empate.',h1g1:'Mexer o rei dá tempo para o rei preto entrar no quadrado. Empate.',h1h2:'Mexer o rei dá tempo para o rei preto entrar no quadrado. Empate.'}},t:'Sua vez. Ganhe a corrida.',ok:'<b>Fora do quadrado!</b> O peão precisa de três lances para virar dama, e o rei preto não chega a tempo.'},
+  {k:'Demonstração',fen:'8/8/8/8/2k4P/8/8/7K w - - 0 1',pre:['h4h5'],mv:['c4d5','h5h6','d5e6','h6h7','e6f7','h7h8q'],t:'Veja a corrida até o fim. O rei preto chega perto, mas não alcança. O peão vira dama.'}]},
+ {id:'f_afogado',m:'fin',n:'Cuidado com o afogamento',p:'wQ',steps:[
+  {fen:'k7/2Q5/1K6/8/8/8/8/8 b - - 0 1',hl:{a8:'red',a7:'zone',b7:'zone',b8:'zone'},t:'<b>Afogamento</b> é quando o lado que vai jogar não está em xeque, mas não tem nenhum lance legal. A partida termina empatada, mesmo com uma dama a mais. Aqui o rei preto não está em xeque, e todas as casas em volta estão atacadas. Empate.'},
+  {fen:'k7/8/1K6/8/8/8/8/2Q5 w - - 0 1',ex:{goal:'mate',hint:'O mate precisa ser com xeque. A oitava fileira está livre para a dama.',why:{c1c7:'Afogou! O rei preto não está em xeque e não tem lances. É empate. Procure um lance que dê xeque.'}},t:'Sua vez. Dê mate em um lance, sem afogar o rei preto.',ok:'<b>Mate!</b> A diferença é o xeque. No mate, o rei está atacado e não tem saída. No afogamento, ele não está atacado e não pode se mexer.'},
+  {t:'Dica prática: quando o rei adversário estiver quase sem casas, antes de cada lance pergunte: ele ainda tem algum lance? Se não tiver e não estiver em xeque, é afogamento.',fen:'k7/8/1K6/8/8/8/8/2Q5 w - - 0 1',pre:['c1c8'],hl:{a8:'red'}}]},
+ /* ---------- Estrutura de peões ---------- */
+ {id:'p_passado',m:'peoes',n:'Peão passado',p:'wP',steps:[
+  {fen:'8/5k2/p5p1/1p6/1P2P3/6P1/5K2/8 w - - 0 1',hl:{e4:'pul',e5:'zone',e6:'zone',e7:'zone',e8:'zone'},t:'<b>Peão passado</b> é aquele que não tem peões adversários na frente, nem nas colunas do lado. Nenhum peão consegue pará-lo. Nos finais, ele vale ouro.'},
+  {fen:'8/5k2/p5p1/1p6/1P2P3/6P1/5K2/8 w - - 0 1',ex:{goal:'choice',q:'Qual peão branco é passado?',opts:['b4','e4','g3'],ans:1,why:{0:'O peão preto de b5 está bem na frente dele.',2:'O peão preto de g6 está na frente dele.'},show:{hl:{e4:'grn',e5:'zone',e6:'zone',e7:'zone',e8:'zone'}}},t:'Sua vez. Olhe as colunas na frente de cada peão branco.',ok:'Isso: o peão de e4. Nas colunas d, e e f não há nenhum peão preto.'},
+  {fen:'7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1',hl:{a5:'pul',b5:'pul',c5:'pul'},t:'Agora um golpe clássico para criar um peão passado: a <b>ruptura</b>. Três peões contra três, frente a frente, e o rei preto longe.'},
+  {fen:'7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1',ex:{goal:'move',sol:['b5b6'],hint:'Sacrifique o peão do meio.',why:{h1g2:'Também ganha, mas devagar. Existe um golpe imediato com os peões.',a5a6:'Depois de bxa6 não sobra peão passado.',c5c6:'Depois de bxc6 não sobra peão passado.'}},t:'Encontre o lance que cria um peão passado à força.',ok:'<b>Ruptura!</b> Se axb6, vem c6, e o peão de a5 corre. Se cxb6, vem a6, e o de c5 corre. Um peão sempre passa.'},
+  {k:'Demonstração',fen:'7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1',pre:['b5b6'],mv:['a7b6','c5c6','b7c6','a5a6'],t:'Veja uma das variantes. Dois sacrifícios, e o peão de a fica livre para virar dama.'}]},
+ {id:'p_isolado',m:'peoes',n:'Peões isolados e dobrados',p:'wP',steps:[
+  {fen:'3r2k1/pp3ppp/8/3p4/8/2N5/PP3PPP/3R2K1 w - - 0 1',hl:{d5:'red',c7:'zone',e7:'zone',c6:'zone',e6:'zone'},t:'<b>Peão isolado</b> não tem peões amigos nas colunas vizinhas. Nenhum peão pode defendê-lo, então ele vira alvo. O peão preto de d5 está sozinho.'},
+  {fen:'6k1/pp3ppp/8/8/8/2P5/P1P2PPP/6K1 w - - 0 1',ex:{goal:'choice',q:'Quais peões brancos são <b>dobrados</b>?',opts:['c2 e c3','a2 e c2','g2 e h2'],ans:0,why:{1:'Dobrados ficam na mesma coluna, um atrás do outro.',2:'Esses estão lado a lado, protegendo um ao outro. Isso é bom.'},show:{hl:{c2:'red',c3:'red'}}},t:'Peões <b>dobrados</b> ficam um atrás do outro na mesma coluna. Costumam ser fracos, porque não se protegem.',ok:'Isso. E repare: o peão de a2 também está isolado. Essa estrutura dá trabalho para as brancas.'},
+  {fen:'3r2k1/pp3ppp/8/3p4/8/2N5/PP3PPP/3R2K1 w - - 0 1',ar:[['c3','d5','r'],['d1','d5','r'],['d8','d5','b']],ex:{goal:'move',sol:['c3d5','d1d5'],hint:'Conte: cavalo e torre atacam d5. Só a torre preta defende.',why:{d1d4:'Bom lance, prepara a pressão. Mas a conta já fecha agora: capture o peão.'}},t:'Contra um peão isolado: ataque mais vezes do que ele é defendido. Aqui são dois ataques contra uma defesa. Ganhe o peão.',ok:'<b>Peão ganho.</b> Dois atacantes contra um defensor: a conta fecha a seu favor.'},
+  {t:'Resumo: peões isolados e dobrados são fracos porque nenhum peão os defende. Bloqueie a casa da frente, ataque mais vezes do que eles são defendidos, e capture.',fen:'3r2k1/pp3ppp/8/3p4/8/2N5/PP3PPP/3R2K1 w - - 0 1',hl:{d5:'red'}}]},
+ {id:'p_cadeia',m:'peoes',n:'Cadeia de peões',p:'wP',steps:[
+  {fen:'4k3/ppp2ppp/4p3/3pP3/3P4/8/PP3PPP/4K3 b - - 0 1',hl:{d4:'red',e5:'grn'},ar:[['d4','e5','g']],t:'Uma <b>cadeia de peões</b> são peões em diagonal, um protegendo o outro. O peão de e5 é protegido pelo de d4. E o de d4? Ninguém o protege. Ele é a <b>base</b> da cadeia.'},
+  {k:'Demonstração',fen:'4k3/ppp2ppp/4p3/3pP3/3P4/8/PP3PPP/4K3 b - - 0 1',hl:{d4:'red'},mv:['c7c5'],ar2:[['c5','d4','r']],t:'Por isso a regra é atacar a base. As pretas jogam c5 e pressionam d4. Se a base cair, a cadeia toda enfraquece.'},
+  {fen:'4k3/8/8/4P3/3P4/2P5/1P6/4K3 w - - 0 1',ex:{goal:'choice',q:'Na cadeia b2, c3, d4 e e5, qual peão é a base?',opts:['e5','d4','b2'],ans:2,why:{0:'Esse é a ponta, o mais avançado.',1:'O d4 é protegido pelo c3. Procure o de trás.'},show:{hl:{b2:'red'}}},t:'Sua vez.',ok:'Isso: b2, o peão de trás, que ninguém protege.'},
+  {fen:'4k3/8/8/4P3/3P4/2P5/1P6/4K3 w - - 0 1',ex:{goal:'choice',q:'Onde é melhor atacar uma cadeia de peões?',opts:['Na ponta, o peão mais avançado','Na base, o peão de trás','Tanto faz'],ans:1,why:{0:'A ponta está protegida. Atacá-la custa caro.',2:'Não é igual: a base não tem proteção de peão.'}},t:'Última pergunta.',ok:'Exato. Ataque a base. É o plano de muitas aberturas, como a Defesa Francesa.'}]},
+ /* ---------- Raciocínio e foco ---------- */
+ {id:'r_ameacas',m:'foco',n:'Contar ameaças',p:'wQ',steps:[
+  {fen:'r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1',t:'Bem-vindo ao módulo de raciocínio. Aqui a gente treina a cabeça, não só as peças. O primeiro hábito é simples: antes de escolher um lance, conte o que está acontecendo no tabuleiro. Quais xeques existem? Quais capturas? O que cada lado ameaça?'},
+  {k:'Demonstração',fen:'r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1',hl:{d1:'pul'},ar:[['d1','b3','o'],['d1','d5','o'],['d1','d8','o']],t:'Vamos contar juntos. A dama branca tem três xeques: em b3, em d5 e em d8. Três setas, três possibilidades. Ainda não precisa decidir nada. Só enxergar.'},
+  {fen:'r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1',hl:{a8:'pul',g8:'pul'},t:'Agora o outro lado. As pretas não têm xeque nem captura neste momento. Contar os dois lados evita surpresas: você sabe o que pode fazer e o que pode sofrer.'},
+  {fen:'6k1/pp3ppp/2n5/8/1bB5/P4N2/1P3PPP/3R2K1 w - - 0 1',ex:{goal:'choice',q:'Quantos <b>xeques</b> as brancas podem dar?',opts:['Nenhum','Um','Dois','Três'],ans:2,why:{0:'Tem sim. Olhe o bispo de c4 e a torre de d1.',1:'Tem mais de um. Olhe também a torre na coluna d.',3:'Menos. Conte só os lances que atacam o rei.'},show:{ar:[['c4','f7','o'],['d1','d8','o']]}},t:'Sua vez de contar. Olhe com calma para cada peça branca.',ok:'Isso: Bxf7 e Td8, dois xeques. Repare que nenhum deles é bom: o rei come o bispo, e o cavalo come a torre. Contar não é jogar. É enxergar primeiro.'},
+  {fen:'6k1/pp3ppp/2n5/8/1bB5/P4N2/1P3PPP/3R2K1 w - - 0 1',ex:{goal:'choice',q:'E quantas <b>capturas</b> as brancas têm?',opts:['Uma','Duas','Três'],ans:1,why:{0:'Tem mais uma. Olhe os peões.',2:'Menos. Conte só os lances que comem uma peça.'},show:{ar:[['c4','f7','r'],['a3','b4','r']]}},t:'Agora as capturas.',ok:'Duas: Bxf7 e axb4. E as pretas? Elas ameaçam Bxa3, comendo um peão. Viu como a contagem já mostra o que importa?'},
+  {fen:'6k1/pp3ppp/2n5/8/1bB5/P4N2/1P3PPP/3R2K1 w - - 0 1',ex:{goal:'move',sol:['a3b4'],hint:'Um peão vale menos que um bispo. Troque o pequeno pelo grande.',why:{c4f7:'O rei come o bispo, e você trocou uma peça por um peão.',d1d8:'O cavalo de c6 come a torre. Xeque não é sempre bom.'},punish:{c4f7:['g8f7'],d1d8:['c6d8']}},t:'Agora decida. Das capturas que você contou, qual ganha material de verdade? Jogue.',ok:'<b>Perfeito.</b> O peão come o bispo. Se o cavalo recapturar, você trocou um peão por um bispo.'},
+  {t:'Resumo: xeques, capturas e ameaças, para os dois lados, antes de cada lance. No começo parece lento. Com o tempo vira um olhar rápido, de poucos segundos.',fen:'6k1/pp3ppp/2n5/8/1bB5/P4N2/1P3PPP/3R2K1 w - - 0 1',pre:['a3b4']}]},
+ {id:'r_cct',m:'foco',n:'Rotina CCT',p:'wN',steps:[
+  {fen:'r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1',t:'Os treinadores chamam isso de rotina <b>C C T</b>: xeques, capturas e ameaças, nessa ordem. Por que nessa ordem? Porque lances forçantes limitam a resposta do adversário. Depois de um xeque, ele é obrigado a cuidar do rei.'},
+  {k:'Demonstração',fen:'r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1',hl:{a8:'red',g8:'red'},ar:[['d1','d8','r'],['d1','b3','b'],['d1','d5','g'],['d5','a8','g']],t:'Lembra dos três xeques desta posição? Agora avaliamos cada um. Dd8 perde a dama para a torre. Db3 é só um xeque. Mas Dd5 ataca o rei e, ao mesmo tempo, a torre de a8.'},
+  {fen:'r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1',ex:{goal:'move',sol:['d1d5'],hint:'Procure o xeque que ataca mais alguma coisa na mesma jogada.',why:{d1d8:'A torre come a dama. Xeque não é sempre bom: confira a resposta.'},punish:{d1d8:['a8d8']}},t:'Sua vez. Jogue o xeque que ganha material.',ok:'<b>Isso!</b> Xeque com ataque duplo: o rei sai e a torre cai. Foi só seguir a rotina.'},
+  {k:'Demonstração',fen:'r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1',pre:['d1d5'],mv:['g8f8','d5a8'],t:'Veja o final: o rei foge e a dama come a torre.'},
+  {fen:'3q3k/6pp/8/4N3/8/8/5PPP/6K1 w - - 0 1',ex:{goal:'move',sol:['e5f7'],hint:'O cavalo pula. De onde ele dá xeque no rei de h8?'},t:'Outra. As pretas têm uma dama, e parece que está tudo perdido. Mas faça a rotina: existe algum xeque?',ok:'<b>Garfo com xeque!</b> O cavalo ataca o rei e a dama. Quem segue a rotina encontra esses golpes.'},
+  {k:'Demonstração',fen:'3q3k/6pp/8/4N3/8/8/5PPP/6K1 w - - 0 1',pre:['e5f7'],mv:['h8g8','f7d8'],t:'O rei sai do xeque, e o cavalo come a dama.'},
+  {t:'Resumo da rotina. Primeiro, todos os xeques. Depois, todas as capturas. Por último, as ameaças que você pode criar. E faça a mesma conta pelo adversário.',fen:'3q3k/6pp/8/4N3/8/8/5PPP/6K1 w - - 0 1',pre:['e5f7','h8g8','f7d8']}]},
+ {id:'r_adv',m:'foco',n:'O lance do adversário',p:'bQ',steps:[
+  {fen:'start',t:'Um erro muito comum: o adversário joga e a gente nem pergunta por quê. Todo lance tem uma intenção. Depois de cada lance dele, pergunte: o que ele quer agora? O que mudou no tabuleiro?'},
+  {k:'Demonstração',fen:'start',mv:['e2e4','e7e5','f1c4','b8c6','d1h5'],t:'Veja o começo desta partida. No quinto lance, as brancas levam a dama para h5. Por que a dama foi para lá?'},
+  {k:'Demonstração',fen:'start',pre:['e2e4','e7e5','f1c4','b8c6','d1h5'],flip:true,hl:{f7:'red'},ar:[['h5','f7','r'],['c4','f7','r']],t:'A dama e o bispo miram f7, uma casa defendida só pelo rei. A ameaça é Dxf7, xeque-mate. É o famoso mate do pastor.'},
+  {fen:'start',pre:['e2e4','e7e5','f1c4','b8c6','d1h5'],flip:true,ex:{goal:'move',sol:['d8e7','g7g6','d8f6','g8h6'],hint:'Uma peça preta precisa proteger f7, ou um peão precisa fechar o caminho da dama.',why:{g8f6:'Cf6 parece natural: desenvolve e ataca a dama. Mas não defende f7. Veja.',d7d5:'Esse lance entrega um peão. Existe uma defesa mais simples.'}},t:'Você joga de pretas. Defenda f7 ou feche o caminho da dama.',ok:'<b>Boa defesa.</b> Quem pergunta "o que ele quer?" nunca toma o mate do pastor.'},
+  {fen:'r1b2rk1/ppp2ppp/1n1b4/8/7q/8/PPP1BPPP/RNBQ1RK1 w - - 0 1',hl:{h4:'pul'},ex:{goal:'choice',q:'As pretas acabaram de levar a dama para h4. O que elas ameaçam?',opts:['Dxh2, xeque-mate','Dxf2, ganhando um peão','Nada, a dama só saiu para passear'],ans:0,why:{1:'O peão de f2 está defendido pela torre e pelo rei. Olhe a diagonal do bispo de d6.',2:'Todo lance tem uma intenção. Siga a linha do bispo de d6.'},show:{ar:[['d6','h2','r'],['h4','h2','r']],hl:{h2:'red'}}},t:'Outra posição. Você está de brancas.',ok:'Isso. Dama e bispo miram h2. Se nada mudar, Dxh2 é mate.'},
+  {fen:'r1b2rk1/ppp2ppp/1n1b4/8/7q/8/PPP1BPPP/RNBQ1RK1 w - - 0 1',ex:{goal:'move',sol:['g2g3'],hint:'Um peão pode fechar a diagonal do bispo e ainda atacar a dama.',why:{f2f4:'f4 fecha a diagonal, mas deixa a casa e3 e o rei fracos. Existe um lance melhor, que também ataca a dama.',h2h3:'h3 não fecha a diagonal do bispo, e o rei continua em perigo.'}},t:'Agora defenda. Só um lance segura tudo com folga.',ok:'<b>Exato.</b> g3 bloqueia o bispo e ainda ataca a dama. Você viu a ameaça antes de ela acontecer.'},
+  {t:'Resumo: depois de cada lance do adversário, faça três perguntas. O que essa peça ataca agora? Que linha se abriu? O que ele ameaça no próximo lance? Só depois pense no seu plano.',fen:'r1b2rk1/ppp2ppp/1n1b4/8/7q/8/PPP1BPPP/RNBQ1RK1 w - - 0 1',pre:['g2g3']}]},
+ {id:'r_calc',m:'foco',n:'Calcular dois lances',p:'wR',steps:[
+  {fen:'6k1/8/8/8/8/8/R7/1R4K1 w - - 0 1',t:'Calcular é jogar a partida na cabeça antes de tocar nas peças. Comece pequeno: o meu lance, a resposta dele, e o meu próximo lance.'},
+  {k:'Demonstração',fen:'6k1/8/8/8/8/8/R7/1R4K1 w - - 0 1',mv:['a2a7','g8f8','b1b8'],t:'Veja a ideia. A torre vai para a sétima fileira e prende o rei. O rei responde. A outra torre dá o mate na oitava. Lance, resposta, lance.'},
+  {fen:'4k3/8/8/8/8/8/1R6/R5K1 w - - 0 1',ex:{goal:'mate2',sol:['a1a7','b2b7'],hint:'Uma torre prende o rei, tomando a sétima fileira.',mid:'Boa. Ele respondeu. Agora termine.'},t:'Sua vez. Mate em dois lances. Antes de mover, diga na cabeça: eu jogo, ele responde, eu dou mate.',ok:'<b>Mate em dois!</b> Você planejou dois lances seus e um dele no meio.'},
+  {fen:'4r2k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1',hl:{h8:'pul',g8:'pul'},t:'Agora um cálculo com sacrifício. Às vezes o primeiro lance parece absurdo. Mas, se a resposta dele é forçada, o golpe vem em seguida.'},
+  {fen:'4r2k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1',ex:{goal:'move',seq:['b3g8','e8g8','h6f7'],hint:'A dama em g8 dá xeque. O rei não pode comê-la por causa do cavalo. Quem come?',mid:'Ele é obrigado a comer com a torre. E agora?'},t:'Mate em dois. Dica de cálculo: comece pelos xeques, mesmo os que entregam a dama.',ok:'<b>Mate abafado!</b> A dama se sacrificou para a torre tapar a última saída do rei.'},
+  {t:'Resumo: calcule sempre em três tempos. Meu lance. A melhor resposta dele, não a que eu quero. Meu lance seguinte. Se a resposta dele é forçada, o cálculo fica fácil.',fen:'4r2k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1',pre:['b3g8','e8g8','h6f7']}]},
+ {id:'r_visual',m:'foco',n:'Visualizar sem mover',p:'wB',steps:[
+  {fen:'start',t:'Visualizar é ver o tabuleiro na cabeça. Os bons jogadores enxergam a posição alguns lances à frente, sem mexer nas peças. Isso se treina, como um músculo.'},
+  {k:'Demonstração',fen:'start',mv:['e2e4','e7e5','g1f3','b8c6','f1c4'],t:'Acompanhe só com os olhos, sem pressa. Peão e4, peão e5. Cavalo f3, cavalo c6. Bispo c4. Tente guardar onde cada peça parou.'},
+  {fen:'start',pre:['e2e4','e7e5','g1f3','b8c6','f1c4'],ex:{goal:'choice',peek:7,q:'Para qual casa perto do rei preto o bispo de c4 está mirando?',opts:['f7','e7','d7','h7'],ans:0,hint:'Siga a diagonal do bispo de c4 até perto do rei preto.',show:{unhide:1,ar:[['c4','f7','o']],hl:{f7:'red'}}},t:'Olhe bem para o bispo branco. Em alguns segundos eu escondo as peças.',ok:'Isso: f7, a casa mais fraca das pretas no começo do jogo.'},
+  {fen:'start',pre:['e2e4','e7e5','g1f3','b8c6','f1c4','g8f6'],ex:{goal:'choice',blind:1,q:'Com o cavalo em g5, quantas peças brancas atacam f7?',opts:['Uma','Duas','Três'],ans:1,hint:'Conte o cavalo que acabou de chegar e o bispo de c4.',show:{unhide:1,mv:['f3g5'],ar:[['g5','f7','r'],['c4','f7','r']]}},t:'Agora sem ver nada. As pretas jogaram cavalo f6. Imagine o cavalo branco de f3 pulando para g5.',ok:'Duas: o cavalo de g5 e o bispo de c4. Você viu isso só na cabeça.'},
+  {fen:'start',pre:['e2e4','f7f6','d2d4','g7g5'],ex:{goal:'choice',peek:6,q:'Sem ver: se a dama branca de d1 for para h5, o que acontece?',opts:['É xeque-mate','É só xeque','Não é xeque'],ans:0,hint:'Siga a diagonal de h5 até e8. Alguma peça preta está no caminho?',show:{unhide:1,mv:['d1h5']}},t:'Última. Olhe a posição: as pretas abriram o caminho do próprio rei.',ok:'<b>Xeque-mate!</b> A diagonal de h5 até e8 estava aberta, e nenhuma peça preta consegue bloquear.'},
+  {t:'Treino para casa: em cada partida, antes de jogar, imagine a posição depois da resposta dele. Comece com um lance. Depois tente dois.',fen:'start',pre:['e2e4','f7f6','d2d4','g7g5','d1h5']}]},
+ {id:'r_melhor',m:'foco',n:'Procure o melhor lance',p:'wQ',steps:[
+  {fen:'6k1/5ppp/8/8/2N5/8/1q3PPP/3Q2K1 w - - 0 1',t:'Achou um bom lance? Ótimo. Agora procure um melhor. O campeão mundial Emanuel Lasker repetia esse conselho. A pressa de jogar o primeiro lance bom faz a gente perder lances ótimos.'},
+  {k:'Demonstração',fen:'6k1/5ppp/8/8/2N5/8/1q3PPP/3Q2K1 w - - 0 1',ar:[['c4','b2','b']],hl:{b2:'pul'},t:'Nesta posição, o cavalo pode comer a dama preta. Parece ótimo, certo? Ganhar uma dama é muito bom. Mas antes de jogar, faça a rotina: existe algum xeque?'},
+  {fen:'6k1/5ppp/8/8/2N5/8/1q3PPP/3Q2K1 w - - 0 1',ex:{goal:'mate',hint:'O rei preto está preso atrás dos próprios peões. A dama tem caminho livre até a oitava fileira.',why:{c4b2:'Ganha a dama. É um bom lance! Mas existe um ainda melhor. Procure os xeques.'}},t:'Encontre o melhor lance.',ok:'<b>Mate!</b> Dd8 acaba a partida na hora. Comer a dama era bom. Dar mate é melhor.'},
+  {fen:'6k1/5ppp/8/8/2N5/8/1q3PPP/3Q2K1 w - - 0 1',ex:{goal:'choice',q:'Qual é o hábito certo quando você encontra um lance bom?',opts:['Jogar logo, antes que eu esqueça','Procurar um lance ainda melhor e conferir a resposta dele','Pedir uma dica'],ans:1,why:{0:'O lance não foge. Alguns segundos a mais podem achar um mate.',2:'Na partida não tem dica. Tem a sua rotina.'}},t:'Para fechar.',ok:'Isso. Bom lance encontrado, procure um melhor. Depois confira a resposta dele.'}]},
+ {id:'r_blunder',m:'foco',n:'Conferir antes de jogar',p:'wK',steps:[
+  {fen:'4r1k1/p4ppp/2n5/8/8/8/PB3PPP/2R3K1 w - - 0 1',t:'A maioria das partidas entre iniciantes não é decidida por golpes brilhantes, e sim por descuidos. Por isso existe a última conferência. Com a mão quase na peça, pergunte: depois deste lance, quais xeques, capturas e ameaças ele terá?'},
+  {k:'Demonstração',fen:'4r1k1/p4ppp/2n5/8/8/8/PB3PPP/2R3K1 w - - 0 1',hl:{e1:'red',c6:'pul'},ar:[['c1','c6','b'],['e8','e1','r']],t:'Aqui o cavalo de c6 parece de graça. Mas olhe a torre preta em e8. Hoje, a sua torre de c1 protege a primeira fileira. Se ela sair para comer o cavalo, Te1 é mate.'},
+  {fen:'4r1k1/p4ppp/2n5/8/8/8/PB3PPP/2R3K1 w - - 0 1',ex:{goal:'safe',bad:['c1c6','c1c5','c1c4','c1c3','c1c2','c1e1','b2g7','b2f6','b2e5','b2d4'],hint:'Dar uma casa de fuga para o rei é sempre uma boa ideia. Um peão na frente do rei pode subir.',why:{c1c6:'O cavalo era uma isca. Veja a resposta.',b2g7:'O rei come o bispo. Confira as capturas dele antes de jogar.',b2f6:'O peão come o bispo. Confira as capturas dele antes de jogar.',b2e5:'O cavalo come o bispo. Confira as capturas dele antes de jogar.',b2d4:'O cavalo come o bispo. Confira as capturas dele antes de jogar.'},punish:{b2g7:['g8g7'],b2f6:['g7f6'],b2e5:['c6e5'],b2d4:['c6d4']}},t:'Faça a conferência e jogue um lance seguro.',ok:'<b>Seguro.</b> Você não caiu na isca. Dar ar ao rei, com h3 ou g3, acaba com o mate do corredor de vez.'},
+  {fen:'start',pre:['e2e4','e7e5','g1f3','d7d6','f1c4','c8g4','b1c3','g7g6','f3e5'],flip:true,hl:{d1:'pul',e5:'pul'},t:'Agora você joga de pretas, numa armadilha famosa: o <b>mate de Legal</b>. As brancas acabaram de jogar Cxe5 e deixaram a dama de d1 sem defesa. Parece um presente.'},
+  {fen:'start',pre:['e2e4','e7e5','g1f3','d7d6','f1c4','c8g4','b1c3','g7g6','f3e5'],flip:true,ex:{goal:'move',sol:['d6e5','g4e6','d6d5'],hint:'Depois de Bxd1, as brancas têm Bxf7 com xeque. Para onde o rei vai? E depois?',why:{g4d1:'Você ganhou a dama... mas faltou conferir os xeques dele. Veja.'},punish:{g4d1:['c4f7','e8e7','c3d5']}},t:'Antes de comer a dama, faça a conferência. Depois de Bxd1, quais xeques as brancas têm? Escolha o lance mais seguro.',ok:'<b>Muito bem.</b> Bxd1 perdia para Bxf7, Re7 e Cd5, mate. Você saiu da armadilha perdendo só um peão.'},
+  {t:'Resumo da conferência: antes de soltar a peça, olhe o tabuleiro com os olhos do adversário. Quais xeques ele tem? Quais capturas? Alguma peça minha ficou sem defesa? Leva cinco segundos e salva partidas.',fen:'4r1k1/p4ppp/2n5/8/8/8/PB3PPP/2R3K1 w - - 0 1',pre:['h2h3']}]},
+ {id:'r_tempo',m:'foco',n:'Gestão de tempo',p:'wK',steps:[
+  {fen:'start',t:'O relógio também faz parte do jogo. Quem gasta tudo na abertura joga o final no desespero. A regra é simples: lances óbvios saem rápido. Momentos difíceis recebem o seu tempo.'},
+  {fen:'start',ex:{goal:'choice',q:'Você tem 3 minutos para cerca de 30 lances. Quanto tempo, em média, por lance?',opts:['Cerca de 6 segundos','Cerca de 30 segundos','Um minuto'],ans:0,why:{1:'30 lances vezes 30 segundos dá 15 minutos. Você só tem 3.',2:'Assim o tempo acaba no terceiro lance.'}},t:'Vamos fazer uma conta rápida.',ok:'Isso: 180 segundos divididos por 30 lances dá 6 segundos. Por isso, em partidas rápidas, os lances simples precisam sair quase sozinhos.'},
+  {fen:'start',ex:{goal:'choice',q:'Em qual momento vale a pena pensar mais?',opts:['Para recapturar uma peça que ele acabou de trocar','Quando aparecem capturas e xeques, ou a posição muda de cara','Nos primeiros lances, que eu já conheço'],ans:1,why:{0:'Recaptura óbvia não pede tempo.',2:'Abertura conhecida deve sair rápido, para sobrar tempo depois.'}},t:'Agora pense em onde gastar.',ok:'Exato. Gaste o tempo onde as decisões são difíceis.'},
+  {fen:'start',pre:['e2e4','e7e5','g1f3','b8c6','d2d4','e5d4','f3d4','c6d4'],hl:{d4:'pul'},ex:{goal:'move',sol:['d1d4'],time:12,hint:'A dama recaptura em d4.'},t:'Agora com relógio. As pretas acabaram de trocar cavalos em d4. Recapture rápido: você tem 12 segundos.',ok:'Rápido e certo. Recaptura óbvia não pede minutos.'},
+  {fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',ex:{goal:'mate',time:15,hint:'O rei preto está preso atrás dos peões. Procure a oitava fileira.'},t:'Mais um. Quinze segundos para achar o mate. Use a rotina: xeques primeiro.',ok:'<b>Mate do corredor.</b> Quem conhece os padrões, joga rápido.'},
+  {t:'Dicas práticas: jogue a abertura no ritmo que você conhece. Guarde tempo para o meio do jogo. Com pouco tempo, prefira lances seguros e simples. E nunca deixe o relógio zerar com a partida ganha.',fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',pre:['d1d8']}]},
+ {id:'r_calma',m:'foco',n:'Calma depois do erro',p:'wK',steps:[
+  {fen:'2r2rk1/5ppp/8/3N4/8/8/5PPP/3R2K1 w - - 0 1',t:'Todo mundo erra, até os campeões. O que separa um bom jogador é o lance seguinte. Depois de um erro, o coração acelera e a vontade é jogar rápido para consertar. É aí que vem o segundo erro.'},
+  {k:'Respiração',fen:'2r2rk1/5ppp/8/3N4/8/8/5PPP/3R2K1 w - - 0 1',br:3,t:'Vamos treinar a pausa. Respire comigo. Puxe o ar devagar enquanto o círculo cresce. Solte devagar enquanto ele diminui. Três vezes.'},
+  {fen:'2r2rk1/5ppp/8/3N4/8/8/5PPP/3R2K1 w - - 0 1',ex:{goal:'choice',q:'Você acabou de perder material. Qual é a melhor atitude?',opts:['Jogar rápido para recuperar logo','Respirar, aceitar o erro e procurar o melhor lance da nova posição','Desistir da partida'],ans:1,why:{0:'A pressa é o caminho mais curto para o segundo erro.',2:'Muitas partidas viram. O adversário também pode errar.'}},t:'Antes do tabuleiro, uma pergunta.',ok:'Isso. O erro já passou. A partida recomeça a partir desta posição.'},
+  {fen:'2r2rk1/5ppp/8/3N4/8/8/5PPP/3R2K1 w - - 0 1',ex:{goal:'move',sol:['d5e7'],hint:'Xeques primeiro. O cavalo dá xeque em algum lugar e ataca outra peça?'},t:'Situação: você perdeu uma torre e tem só um cavalo no lugar dela. Respirou? Agora faça a rotina com a cabeça fria. Existe um recurso.',ok:'<b>Recuperou!</b> O garfo devolve o material e a partida fica igual. Quem se desespera não vê esse lance.'},
+  {k:'Demonstração',fen:'2r2rk1/5ppp/8/3N4/8/8/5PPP/3R2K1 w - - 0 1',pre:['d5e7'],mv:['g8h8','e7c8','f8c8'],t:'Veja: o rei sai, o cavalo come a torre, e a partida segue equilibrada.'},
+  {t:'Rotina depois do erro: respire, aceite e reavalie. E lembre: muitas partidas viram porque quem ganhou material relaxa. Fique na partida até o fim.',fen:'2r2rk1/5ppp/8/3N4/8/8/5PPP/3R2K1 w - - 0 1',pre:['d5e7','g8h8','e7c8','f8c8']}]}];
+/* passos extras para aulas antigas: demonstração e explicação do porquê */
+const LX={
+ t_promo:{ok:'<b>O peão virou dama!</b> Quase sempre a dama é a melhor escolha, porque é a peça mais forte.'},
+ t_passant:{steps:[
+  {fen:'4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1',hl:{e5:'pul'},mv:['d7d5'],ar2:[['d7','d5','b']],t:'Olhe com atenção. O peão preto vai andar duas casas, de d7 para d5, e parar bem ao lado do seu peão de e5.'},
+  {fen:'4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1',hl:{d6:'grn',d5:'red'},ar:[['e5','d6','g']],t:'O <b>en passant</b> é uma regra especial: você pode capturar esse peão como se ele tivesse andado só uma casa. O seu peão vai para d6, e o peão de d5 sai do tabuleiro. Só vale no lance logo em seguida.'},
+  {fen:'4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1',ex:{goal:'move',sol:['e5d6'],hint:'Capture na diagonal, indo para d6.'},t:'Sua vez. Capture en passant.',ok:'<b>En passant!</b> O peão preto sumiu de d5. Lembre: se você não capturar agora, perde o direito.'}]},
+ t_garfo:{steps:[
+  {fen:'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1',hl:{b5:'pul'},t:'<b>Garfo</b> é quando uma peça ataca duas ao mesmo tempo. O adversário só consegue salvar uma delas. O cavalo é especialista nisso: ataca em todas as direções e não pode ser bloqueado.'},
+  {k:'Demonstração',fen:'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1',dots:'b5',hl:{e8:'red',a8:'red'},ar:[['c7','e8','r'],['c7','a8','r']],t:'Os pontos mostram as casas que o cavalo alcança. Uma delas, c7, encosta no rei e na torre ao mesmo tempo.'},
+  {fen:'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1',ex:{goal:'move',sol:['b5c7'],hint:'Procure a casa onde o cavalo ataca o rei e a torre ao mesmo tempo.'},t:'Agora é com você. Jogue o garfo.',ok:'<b>Garfo!</b> O rei é obrigado a sair do xeque, e a torre cai.'},
+  {k:'Demonstração',fen:'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1',pre:['b5c7'],mv:['e8d8','c7a8'],t:'Veja o final do golpe: o rei foge e o cavalo come a torre. Sempre que o rei e uma peça grande estiverem a um salto da mesma casa, procure o garfo.'}]},
+ t_cravada:{steps:[
+  {fen:'4k3/3n4/8/8/8/8/8/4KB2 w - - 0 1',hl:{d7:'pul',e8:'red'},t:'<b>Cravada:</b> a peça da frente não pode sair do lugar, porque atrás dela está o rei. Se ela se mexer, o rei fica em xeque, e isso é proibido.'},
+  {k:'Demonstração',fen:'4k3/3n4/8/8/8/8/8/4KB2 w - - 0 1',hl:{a4:'zone',b5:'zone',c6:'zone',d7:'red',e8:'red'},t:'Olhe a diagonal que passa pelo cavalo e chega ao rei: a4, b5, c6, d7, e8. Um bispo nessa linha prende o cavalo.'},
+  {fen:'4k3/3n4/8/8/8/8/8/4KB2 w - - 0 1',ex:{goal:'move',sol:['f1b5'],hint:'Coloque o bispo na diagonal que passa pelo cavalo e chega ao rei.'},t:'Sua vez. Crave o cavalo preto no rei.',ok:'<b>Cravado!</b> O cavalo de d7 não pode se mexer. Agora é só atacá-lo de novo com outra peça.'}]},
+ t_espeto:{steps:[
+  {fen:'2q5/8/8/8/2k5/8/8/R6K w - - 0 1',hl:{c4:'red',c8:'red'},t:'<b>Espeto</b> é o contrário da cravada: você ataca a peça mais valiosa, ela é obrigada a sair, e a peça de trás fica exposta. Aqui o rei e a dama pretos estão na mesma coluna.'},
+  {fen:'2q5/8/8/8/2k5/8/8/R6K w - - 0 1',ex:{goal:'move',sol:['a1c1'],hint:'Dê xeque pela coluna c: o rei sai e a dama atrás dele fica sem proteção.'},t:'Sua vez. Espete o rei e a dama.',ok:'<b>Espeto!</b> O rei precisa sair da coluna.'},
+  {k:'Demonstração',fen:'2q5/8/8/8/2k5/8/8/R6K w - - 0 1',pre:['a1c1'],mv:['c4b4','c1c8'],t:'Veja: o rei sai do xeque, e a torre come a dama que estava atrás dele.'}]},
+ t_descoberto:{steps:[
+  {fen:'q3k3/8/8/8/4B3/8/8/4R1K1 w - - 0 1',hl:{e4:'pul',e1:'pul',e8:'red'},ar:[['e1','e8','o']],t:'<b>Xeque descoberto:</b> uma peça sai da frente, e a peça de trás dá xeque. Aqui o bispo está na frente da torre. Se ele sair da coluna e, a torre dá xeque sozinha.'},
+  {fen:'q3k3/8/8/8/4B3/8/8/4R1K1 w - - 0 1',ex:{goal:'move',sol:['e4a8','e4b7','e4c6','e4d5','e4f3','e4g2','e4h1','e4f5','e4g6','e4h7','e4d3','e4c2','e4b1'],hint:'Mova o bispo para fora da coluna e. Se puder, já ataque a dama.'},t:'Sua vez. Ganhe a dama.',ok:'<b>Descoberto!</b> Enquanto o rei se defende, o bispo faz o estrago.'},
+  {k:'Demonstração',fen:'q3k3/8/8/8/4B3/8/8/4R1K1 w - - 0 1',pre:['e4b7'],mv:['e8d7','b7a8'],t:'Com o bispo em b7, a torre dá xeque e o bispo ataca a dama. O rei sai, e a dama cai.'}]},
+ mate:{ok:'<b>Xeque-mate!</b> O rei está atacado e não tem nenhuma casa para fugir. Fim de jogo.'},
+ castle:{ok:'<b>Roque feito!</b> O rei ficou protegido no canto, e a torre saiu para o jogo.'},
+ m_corredor:{ok:'<b>Mate do corredor!</b> Os peões que protegiam o rei viraram a prisão dele. Dica: em partidas, abra uma casa de fuga para o seu rei.'},
+ m_pastor:{ok:'<b>Mate do pastor!</b> A dama, apoiada pelo bispo, comeu em f7. Para evitar, defenda f7 cedo.'},
+ m_abafado:{ok:'<b>Mate abafado!</b> O rei ficou cercado pelas próprias peças, e só o cavalo, que pula, consegue atacá-lo.'},
+ m_escada:{ok:'<b>Mate da escada!</b> Uma torre prende a fileira, a outra dá o xeque. Funciona em qualquer borda.'},
+ m_beijo:{ok:'<b>Mate do beijo!</b> A dama encostou no rei, protegida pelo seu rei.'},
+ m_damarei:{ok:'<b>Mate!</b> Dama e rei trabalhando juntos fecham a rede na borda.'},
+ m_anastasia:{ok:'<b>Mate de Anastasia!</b> O cavalo tirou as fugas, e a torre deu o golpe pela coluna.'}};
+LESSONS.forEach(L=>{const x=LX[L.id];if(x)Object.assign(L,x)});
+
+const LR={i:0,P:{},stars:[],c:null,can:false,si:0,S:[],tok:0,ex:null,max:0,hl:{}};
+const learnCoach=Coach($('#learnCoach'),'coach','Professor Bento',true);setTimeout(()=>{const o=learnCoach.say;learnCoach.say=(h,...a)=>{o(h,...a);const tx=learnCoach.el.querySelector('.tx');if(a[2]||a[3]===false){lvStop();return}lvSay(h,tx)}},0);setTimeout(()=>{const bl=$('#bLearn');const br=document.createElement('div');br.className='lbreath';br.innerHTML='<i></i><b></b>';bl.appendChild(br);const bd=document.createElement('div');bd.className='lblind';bd.innerHTML=icon('eye')+'Peças escondidas: use a memória';bl.appendChild(bd);$('#lvP').onclick=lvToggle;$('#lvR').onclick=lvRepeat;$('#lvS').onclick=lvSpeed;$('#lvM').onclick=lvMute;$('#lrSteps').onclick=e=>{const x=e.target.closest('[data-st]');if(!x)return;const k=+x.dataset.st;if(k<=LR.max&&k!==LR.si){snd('click');lrStep(k)}};lvUI()},0);
 const bLearn=mkBoard($('#bLearn'),{can:()=>LR.can&&!VS.speaking,dests:sq=>lrDests(sq),onMove:(f,t,p)=>lrMove(f,t,p)});
 ['#bOp','#bLearn'].forEach(q=>{const e=$(q);if(!e)return;const p=document.createElement('div');p.className='lpill';p.innerHTML='<span class="eq"><i></i><i></i><i></i></span>Ouça a explicação <u>· pular</u>';p.addEventListener('pointerdown',ev=>{ev.stopPropagation();stopVoice();VS.speaking=false;document.body.classList.remove('talking')});e.appendChild(p)});
 const ENDS=[{id:'kq',n:'Dama e rei',p:'wQ',fen:'8/8/8/4k3/8/8/8/3QK3 w - - 0 1',t:'Dama e rei contra rei. Empurre o rei preto para a borda com a dama, traga o seu rei e dê mate. Cuidado com o afogamento!'},{id:'kr',n:'Torre e rei',p:'wR',fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',t:'Torre e rei contra rei. Use a torre para cortar o rei preto, aproxime seu rei e dê mate na borda.'},{id:'rr',n:'Duas torres',p:'wR',fen:'8/8/8/4k3/8/8/8/R6R w - - 0 1',t:'O "mate da escada": as torres se revezam empurrando o rei até a borda.'},{id:'kp',n:'Peão: oposição',p:'wP',fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',t:'Rei e peão contra rei. Use a oposição para escoltar o peão até virar dama e depois dê mate.'}];
 function endList(){S.ends=S.ends||{};$('#endList').innerHTML=ENDS.map((x,i)=>`<button class="lesson" data-end="${i}"><i data-p="${x.p}"></i><span>${x.n}</span>${S.ends[x.id]?`<span class="ok">${icon('check')}</span>`:''}</button>`).join('')}
 $('#endList').onclick=e=>{const b=e.target.closest('[data-end]');if(!b)return;const x=ENDS[+b.dataset.end];snd('click');PL.endId=x.id;location.hash='jogar';setTimeout(()=>{PL.tc=0;setSeg('#tcTabs','t','0');startGame(false,x.fen,'turbo','w');playCoach.say(x.t,'h','info')},80)};
-function lessonList(){endList();S.learn=S.learn||{};$('#lessonList').innerHTML=LESSONS.map((l,i)=>`<button class="lesson" data-ls="${i}"><i data-p="${l.p}"></i><span>${i+1}. ${l.n}</span>${S.learn[l.id]?`<span class="ok">${icon('check')}</span>`:''}</button>`).join('')}
+const LMODS=[['base','Como jogar','As peças, a captura, o xeque-mate e o roque.'],['mates','Mates clássicos','Padrões de mate que aparecem em toda partida.'],['tat','Táticas','Golpes que ganham material.'],['fin','Finais básicos','Oposição, regra do quadrado e afogamento.'],['peoes','Estrutura de peões','Peões passados, isolados, dobrados e cadeias.'],['foco','Raciocínio e foco','Como pensar antes de cada lance: o hábito dos bons jogadores.']];
+const lmod=l=>l.m||(/^m_/.test(l.id)?'mates':/^t_/.test(l.id)?'tat':'base');
+const LCOL={g:'#7cb342',r:'#e5533f',b:'#4f8fd6',o:'#f0a02a',y:'#f4b73a'};
+function lessonList(){endList();S.learn=S.learn||{};const el=$('#lessonList');el.className='lmods';
+ el.innerHTML=LMODS.map(([k,n,d])=>{const L=LESSONS.map((l,i)=>[l,i]).filter(([l])=>lmod(l)===k);if(!L.length)return'';const dn=L.filter(([l])=>S.learn[l.id]).length;
+  return `<div class="lmod" data-mod="${k}"><div class="lmh"><div><b>${n}</b>${k==='foco'?'<span class="lnew">novo</span>':''}<div class="small mut">${d}</div></div><span class="small mut">${dn}/${L.length}</span></div><div class="lessons">${L.map(([l,i])=>`<button class="lesson" data-ls="${i}"><i data-p="${l.p}"></i><span>${i+1}. ${l.n}</span>${S.learn[l.id]?`<span class="ok">${icon('check')}</span>`:''}</button>`).join('')}</div></div>`}).join('')}
 $('#lessonList').onclick=e=>{const b=e.target.closest('[data-ls]');if(b){snd('click');lrOpen(+b.dataset.ls)}};
 $('#learnGo').onclick=()=>{S.learn=S.learn||{};const i=LESSONS.findIndex(l=>!S.learn[l.id]);lrOpen(i<0?0:i)};
-$('#learnBack').onclick=()=>{LR.can=false;$('#learnRun').hidden=true;$('#opList').hidden=false;$('#learnBox').hidden=false;$('#endBox').hidden=false;lessonList()};
+$('#learnBack').onclick=()=>{LR.can=false;LR.tok++;LR.ex=null;lvStop();lrClock(0);lrBreath(0);$('#learnRun').hidden=true;$('#opList').hidden=false;$('#learnBox').hidden=false;$('#endBox').hidden=false;lessonList()};
+function lrSteps(L){if(L.steps)return L.steps;const g=L.goal||'stars';const P=L.fen?parseFen(L.fen):L.P;const hl={};for(const s in P)if(P[s]===L.p)hl[s]='pul';
+ const s1={t:L.t,hl};if(!L.fen&&L.stars&&L.stars.length)s1.dots=Object.keys(hl)[0];
+ const ins={stars:L.stars&&L.stars.length?'Agora é com você. Pegue todas as estrelas, uma de cada vez. Sem pressa.':'Agora é com você. Capture todas as peças pretas, uma de cada vez.',mate:'Agora é com você. Procure um lance que dê xeque e não deixe nenhuma casa de fuga para o rei preto.',promo:'Agora é com você. Avance o peão até a última fileira.',castle:'Agora é com você. Arraste o rei duas casas na direção da torre, de e1 para g1.',move:'Agora é com você. Encontre o lance.'}[g];
+ return [s1,{t:ins,ex:{goal:g,sol:L.sol,hint:L.hint},ok:L.ok||(LX[g]&&LX[g].ok)}]}
+const lrKind=s=>s.k||(s.ex?'Exercício':s.mv||s.ar?'Demonstração':s.br?'Respiração':'Explicação');
 function lrOpen(i){LR.i=i;const L=LESSONS[i];$('#opList').hidden=true;$('#opRun').hidden=true;$('#learnBox').hidden=true;$('#endBox').hidden=true;$('#learnRun').hidden=false;$('#learnTitle').textContent=`Lição ${i+1}: ${L.n}`;
- $('#learnN').textContent=`${i+1} de ${LESSONS.length}`;$('#learnBar').style.width=((i)/LESSONS.length*100)+'%';$('#learnBtns').innerHTML=`<button class="btn sm ghost" id="lrRe">${icon('rotate-ccw')}Recomeçar</button>`;$('#lrRe').onclick=()=>lrOpen(LR.i);
- bLearn.setFlip(false);bLearn.arrows=[];bLearn.badge=null;
- if(L.fen){LR.c=new Chess(L.fen);LR.P=null;bLearn.marks={};bLearn.set(L.fen,null,{anim:false})}else{LR.c=null;LR.P={...L.P};LR.stars=[...L.stars];lrDraw(false)}
- LR.can=true;learnCoach.say(L.t,'h');window.scrollTo(0,0)}
-function lrDraw(anim=true,last){bLearn.marks={};LR.stars.forEach(s=>bLearn.marks[s]='tgt');bLearn.set(mapFen(LR.P),last,{anim})}
+ $('#learnN').textContent=`${i+1} de ${LESSONS.length}`;$('#learnBar').style.width=(i/LESSONS.length*100)+'%';LR.S=lrSteps(L);LR.max=0;lrStep(0);window.scrollTo(0,0)}
+function lrShow(f,last){const ch=f!==bLearn.fen;bLearn.set(f,last||null,{anim:false});if(ch&&S.set.anim&&bLearn.fen!==EMPTY)try{$('#bLearn').animate([{opacity:.3,transform:'scale(.985)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}catch(e){}}
+function lrPos(st,L){const fen=st.fen||(!st.P&&L.fen);bLearn.hide=false;$('#bLearn').classList.remove('blind');
+ if(fen){LR.c=fen==='start'?new Chess():new Chess(fen);(st.pre||[]).forEach(u=>LR.c.move(uciObj(u)));LR.P=null;const h=LR.c.history({verbose:true}),l=h[h.length-1];lrShow(LR.c.fen(),l&&[l.from,l.to])}
+ else{LR.c=null;LR.P={...(st.P||L.P)};LR.stars=[...(st.stars||L.stars||[])];lrShow(mapFen(LR.P))}}
+function lrMarks(){bLearn.marks={...LR.hl};if(!LR.c)LR.stars.forEach(s=>bLearn.marks[s]='tgt');bLearn.render()}
+function lrArrow(a){const c=LCOL[a[2]]||a[2]||'#4f8fd6';bLearn.arrows.forEach(x=>x[4]=0);bLearn.arrows.push([a[0],a[1],c,0,S.set.anim?1:0]);bLearn.render()}
+function lrIn(){if(!S.set.anim)return;['#learnCoach .cb','#lrQ'].forEach(q=>{const e=$(q);if(e&&!e.hidden)try{e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'})}catch(x){}})}
+function lrProg(){const N=LR.S.length;$('#lrSteps').innerHTML=LR.S.map((s,i)=>`<i class="${LR.fin||i<LR.si?'dn':i===LR.si?'on':''}${i<=LR.max&&i!==LR.si?' go':''}" data-st="${i}" title="${esc(lrKind(s))}"></i>`).join('');
+ $('#lrStepT').innerHTML=LR.fin?`<b>Aula concluída</b>`:`Passo ${LR.si+1} de ${N} · <b>${lrKind(LR.S[LR.si])}</b>`}
+async function lrDemoMoves(list,tk){for(const u of list){await sleep(700);if(tk!==LR.tok)return false;const m0=uciObj(u);lrArrow([m0.from,m0.to,'o']);await sleep(650);if(tk!==LR.tok)return false;const m=LR.c.move(m0);if(!m)break;bLearn.arrows=[];bLearn.set(LR.c.fen(),[m.from,m.to]);sndMove(m,LR.c)}return true}
+async function lrStep(si){const L=LESSONS[LR.i],st=LR.S[si];if(!st)return;LR.si=si;LR.max=Math.max(LR.max,si);LR.fin=false;const tk=++LR.tok;LR.can=false;LR.ex=null;LR.solved=false;lrClock(0);lrQ(null);lrBreath(0);
+ const alive=()=>tk===LR.tok&&!$('#learnRun').hidden;
+ bLearn.arrows=[];bLearn.badge=null;bLearn.setFlip(!!(st.flip!=null?st.flip:L.flip));LR.hl={...(st.hl||{})};lrPos(st,L);
+ if(st.dots){const ds=LR.c?LR.c.moves({square:st.dots,verbose:true}).map(m=>m.to):lrDests(st.dots);ds.forEach(d=>{if(!LR.hl[d])LR.hl[d]='dst'})}
+ lrMarks();lrProg();lrBtns();learnCoach.say(st.t,'h',st.tone||'');lrIn();
+ if(st.br)lrBreath(st.br);
+ for(const a of st.ar||[]){await sleep(a[3]||900);if(!alive())return;lrArrow(a)}
+ if(st.mv){await sleep(400);if(!await lrDemoMoves(st.mv,tk)||!alive())return}
+ for(const a of st.ar2||[]){await sleep(a[3]||700);if(!alive())return;lrArrow(a)}
+ if(st.ex&&alive())lrExStart(st.ex)}
+function lrBtns(){const st=LR.S[LR.si],last=LR.si>=LR.S.length-1,ex=st&&st.ex;let h='';
+ if(LR.si>0)h+=`<button class="btn sm ghost" id="lrPrev">${icon('chevron-left')}Voltar</button>`;
+ if(ex&&!LR.solved){h+=`<button class="btn sm ghost" id="lrHint">${icon('lightbulb')}Dica</button>`;if(ex.peek||ex.blind)h+=`<button class="btn sm ghost" id="lrPeek">${icon('eye')}Espiar</button>`;h+=`<button class="btn sm ghost" id="lrRe">${icon('rotate-ccw')}Recomeçar</button>`}
+ else{if(st.mv||st.ar||st.br||st.ar2)h+=`<button class="btn sm ghost" id="lrRe">${icon('rotate-ccw')}Ver de novo</button>`;h+=`<button class="btn pri${ex?' lpulse':''}" id="lrNx">${last?'Concluir aula':'Continuar'}${icon('chevron-right')}</button>`}
+ $('#learnBtns').innerHTML=h;const on=(id,f)=>{const b=$('#'+id);if(b)b.onclick=f};
+ on('lrPrev',()=>{snd('click');lrStep(LR.si-1)});on('lrRe',()=>{snd('click');lrStep(LR.si)});on('lrHint',lrHint);on('lrPeek',lrPeek);
+ on('lrNx',()=>{snd('click');if(LR.si>=LR.S.length-1)lrDone();else lrStep(LR.si+1)})}
+function lrExStart(ex){LR.ex=ex;LR.k=0;LR.tries=0;LR.hn=0;LR.t0=Date.now();LR.busy=false;
+ if(ex.goal==='choice')lrQ(ex);else LR.can=true;
+ if(ex.time)lrClock(ex.time);
+ if(ex.blind)lrHide(true);else if(ex.peek){const tk=LR.tok;setTimeout(()=>{if(tk===LR.tok&&!LR.solved)lrHide(true)},ex.peek*1000)}
+ lrBtns()}
+function lrHide(on){bLearn.hide=on;$('#bLearn').classList.toggle('blind',on);bLearn.arrows=[];bLearn.marks=on?{}:{...LR.hl};bLearn.set(bLearn.fen,bLearn.last);if(on)snd('pop')}
+function lrPeek(){if(!bLearn.hide)return;snd('click');LR.tries++;lrHide(false);const tk=LR.tok;setTimeout(()=>{if(tk===LR.tok&&!LR.solved)lrHide(true)},1600)}
+function lrQ(ex){const el=$('#lrQ');if(!ex){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+ el.innerHTML=`<p>${ex.q}</p><div class="lqo">${ex.opts.map((o,i)=>`<button class="btn" data-o="${i}">${o}</button>`).join('')}</div>`;
+ el.onclick=e=>{const b=e.target.closest('[data-o]');if(!b||LR.ex!==ex||LR.solved||b.disabled)return;const i=+b.dataset.o;
+  if(i===ex.ans){b.classList.add('ok');el.querySelectorAll('button').forEach(x=>x.disabled=true);lrSolved()}
+  else{b.classList.add('no');b.disabled=true;LR.tries++;snd('wrong');learnCoach.say((ex.why&&ex.why[i])||ex.hint||'Não é essa. Olhe de novo, com calma.','s','bad')}}}
+function lrClock(n){clearInterval(LR.ck);const el=$('#lrClock');if(!el)return;if(!n){el.hidden=true;return}if(n<0){el.classList.add('stop');return}
+ let left=n;el.hidden=false;el.className='lclock';const draw=()=>{el.innerHTML=icon('timer')+`<b>${Math.max(0,left)}s</b>`;el.classList.toggle('low',left<=5&&left>0)};draw();
+ LR.ck=setInterval(()=>{left--;draw();if(left<=0){clearInterval(LR.ck);el.classList.remove('low');el.classList.add('out');const ex=LR.ex;if(ex&&!LR.solved)learnCoach.say(ex.tout||'O tempo acabou. Sem pânico: respire e termine o lance. Na partida, lances óbvios precisam sair rápido para sobrar tempo nos difíceis.','t','info')}},1000)}
+function lrBreath(n){clearTimeout(LR.bt);const o=$('#bLearn .lbreath');if(!o)return;if(!n){o.classList.remove('on');return}
+ const b=o.querySelector('b'),i=o.querySelector('i');o.classList.add('on');if(i){i.style.animation='none';void i.offsetWidth;i.style.animation=''}let k=0;const tk=LR.tok;
+ const step=()=>{if(tk!==LR.tok)return;if(k>=n*2){b.innerHTML='Pronto<small>Cabeça fria. Vamos seguir.</small>';LR.bt=setTimeout(()=>o.classList.remove('on'),1800);return}
+  b.innerHTML=k%2?`Solte o ar<small>${Math.floor(k/2)+1} de ${n}</small>`:`Puxe o ar<small>${Math.floor(k/2)+1} de ${n}</small>`;k++;LR.bt=setTimeout(step,4000)};step()}
+function lrSolMove(){const ex=LR.ex;if(!ex||!LR.c)return null;if(ex.seq)return ex.seq[LR.k].split('|')[0];if(ex.goal==='mate2'&&LR.k===0||ex.sol&&ex.goal!=='mate2')return ex.sol[0];
+ const M=LR.c.moves({verbose:true});const f=m=>{LR.c.move(m);let r=false;if(ex.goal==='mate'||ex.goal==='mate2')r=LR.c.in_checkmate();LR.c.undo();if(ex.goal==='promo')r=/p/.test(m.flags);if(ex.goal==='castle')r=/[kq]/.test(m.flags);if(ex.goal==='safe')r=!(ex.bad||[]).includes(m.from+m.to)&&/^[a-h][1-8][a-h][1-8]$/.test(m.from+m.to)&&m.piece==='p';return r};const m=M.find(f);return m?m.from+m.to:null}
+function lrHint(){const ex=LR.ex;if(!ex||LR.solved)return;snd('click');LR.hn++;LR.tries++;
+ if(ex.goal==='choice'){learnCoach.say(ex.hint||'Leia a pergunta de novo e olhe para cada peça.','t','info');return}
+ if(!LR.c){const sq=Object.keys(LR.P).find(s=>LR.P[s][0]==='w');if(sq){bLearn.marks={...bLearn.marks,[sq]:'hint'};bLearn.render()}learnCoach.say('Toque na peça branca e veja os pontos: são as casas para onde ela pode ir.','t','info');return}
+ const u=lrSolMove();if(!u){learnCoach.say(ex.hint||'Olhe com calma para cada peça.','t','info');return}
+ if(LR.hn===1){bLearn.marks={...bLearn.marks,[u.slice(0,2)]:'hint'};bLearn.render();learnCoach.say(ex.hint||'Olhe para a peça que está piscando.','t','info')}
+ else{lrArrow([u.slice(0,2),u.slice(2,4),'g']);learnCoach.say('Siga a seta verde.','t','info')}}
+function lrReply(){const c=LR.c,M=c.moves({verbose:true});let best=null,bn=1e9;for(const m of M){c.move(m);const n=c.moves({verbose:true}).filter(x=>{c.move(x);const r=c.in_checkmate();c.undo();return r}).length;c.undo();if(n<bn){bn=n;best=m}}return best&&best.from+best.to+(best.promotion||'')}
+function lrMove(f,t,p){const ex=LR.ex;if(!ex){bLearn.render();return}
+ if(!LR.c){const cap=LR.P[t]&&LR.P[t][0]==='b';LR.P[t]=LR.P[f];delete LR.P[f];LR.hl={};
+  const hit=LR.stars.indexOf(t);if(hit>=0)LR.stars.splice(hit,1);bLearn.marks={};LR.stars.forEach(s=>bLearn.marks[s]='tgt');bLearn.set(mapFen(LR.P),[f,t]);snd(cap?'capture':'move');
+  if(hit>=0||cap)setTimeout(()=>snd('correct'),90);
+  const left=LR.stars.length+Object.values(LR.P).filter(x=>x[0]==='b').length;
+  if(!left)return lrSolved();if(hit>=0||cap)learnCoach.say(rnd(['Isso.','Muito bem.','Boa.'])+` Faltam ${left}.`,'h','good');return}
+ const m=LR.c.move({from:f,to:t,promotion:p});if(!m)return bLearn.render();sndMove(m,LR.c);bLearn.arrows=[];bLearn.badge=null;bLearn.marks={};bLearn.set(LR.c.fen(),[f,t]);const u=m.from+m.to;
+ const total=ex.seq?ex.seq.length:ex.goal==='mate2'?3:1;let ok;
+ if(ex.seq){ok=ex.seq[LR.k].split('|').includes(u)||(LR.k===ex.seq.length-1&&ex.goal==='mate'&&LR.c.in_checkmate())}
+ else if(ex.goal==='mate2')ok=LR.k===0?ex.sol.includes(u):LR.c.in_checkmate();
+ else if(ex.goal==='safe')ok=!(ex.bad||[]).includes(u)&&!lrMateIn1();
+ else ok=ex.sol?ex.sol.includes(u):ex.goal==='mate'?LR.c.in_checkmate():ex.goal==='promo'?/p/.test(m.flags):ex.goal==='castle'?/[kq]/.test(m.flags):false;
+ if(ok){LR.k++;if(LR.k>=total)return lrSolved(m);bLearn.badge={sq:t,c:'great'};bLearn.render();LR.can=false;snd('correct');learnCoach.say(ex.mid||'Isso. Agora veja a resposta.','h','good');const tk=LR.tok;
+  setTimeout(()=>{if(tk!==LR.tok||LR.ex!==ex)return;const r=ex.seq?ex.seq[LR.k].split('|')[0]:lrReply();const rm=r&&LR.c.move(uciObj(r));LR.k++;bLearn.badge=null;if(rm){bLearn.set(LR.c.fen(),[rm.from,rm.to]);sndMove(rm,LR.c)}if(LR.k>=total)return lrSolved(rm);LR.can=true;if(!ex.mid)learnCoach.say('Sua vez de novo. Termine o trabalho.','h','info')},1100);return}
+ LR.can=false;LR.tries++;bLearn.badge={sq:t,c:'mistake'};bLearn.render();setTimeout(()=>snd('wrong'),60);
+ let pun=ex.punish&&ex.punish[u];if(!pun){const mm=lrMateIn1();if(mm)pun=[mm]}
+ const stale=LR.c.in_stalemate();
+ const why=(ex.why&&ex.why[u])||(stale?'Afogou! O rei não está em xeque e não tem lances. Isso é empate. Procure um lance com xeque.':pun&&pun.length===1&&lrMateIn1()?'Cuidado! Depois desse lance, o adversário dá mate. Veja.':ex.goal==='mate'?'Esse lance não dá mate. Procure um lance em que o rei preto não tenha saída.':ex.goal==='promo'?'Leve o peão até a última fileira.':ex.goal==='castle'?'Ainda não é o roque. Mova o rei duas casas na direção da torre.':(ex.hint||'Não é esse. Olhe de novo, com calma.'));
+ learnCoach.say(why,'s','bad');const tk=LR.tok;
+ (async()=>{let n=1;if(pun){await sleep(900);for(const r of pun){if(tk!==LR.tok)return;const rm=LR.c.move(uciObj(r));if(!rm)break;n++;bLearn.badge=null;bLearn.set(LR.c.fen(),[rm.from,rm.to]);sndMove(rm,LR.c);await sleep(950)}await sleep(1300)}else await sleep(1200);
+  if(tk!==LR.tok)return;for(let i=0;i<n;i++)LR.c.undo();bLearn.badge=null;const h=LR.c.history({verbose:true}),l=h[h.length-1];bLearn.set(LR.c.fen(),l&&[l.from,l.to]);LR.can=true})()}
+function lrMateIn1(){const c=LR.c;for(const x of c.moves({verbose:true})){c.move(x);const r=c.in_checkmate();c.undo();if(r)return x.from+x.to+(x.promotion||'')}return null}
+async function lrSolved(m){const ex=LR.ex,st=LR.S[LR.si];LR.solved=true;LR.can=false;lrClock(-1);snd('correct');if(m)bLearn.badge={sq:m.to,c:'best'};
+ const sec=Math.round((Date.now()-LR.t0)/1000);let txt=st.ok||ex.ok||rnd(['<b>Muito bem.</b>','<b>Isso mesmo.</b>','<b>Perfeito.</b>']);
+ if(ex.time)txt+=sec<=ex.time?` Você levou ${sec} segundos, dentro do tempo.`:` Você levou ${sec} segundos. Tudo bem: com treino, o olho fica mais rápido.`;
+ if(LR.tries===0&&ex.goal!=='stars')confetti(36);
+ const sh=ex.show||{};if(sh.unhide||bLearn.hide)lrHide(false);if(sh.hl){LR.hl={...sh.hl};lrMarks()}else bLearn.render();
+ const last=LR.si>=LR.S.length-1;if(last)lrDone(txt);else{learnCoach.say(txt,'h','good');lrBtns()}
+ const tk=LR.tok;for(const a of sh.ar||[]){await sleep(700);if(tk!==LR.tok)return;lrArrow(a)}if(sh.mv)await lrDemoMoves(sh.mv,tk)}
+function lrDone(txt){LR.can=false;LR.ex=null;LR.fin=true;lrClock(0);const L=LESSONS[LR.i];S.learn=S.learn||{};const first=!S.learn[L.id];S.learn[L.id]=1;save();act();snd('win');confetti(90);if(first)gainXP(L.m==='foco'?15:10,'Lição: '+L.n);
+ $('#learnBar').style.width=((LR.i+1)/LESSONS.length*100)+'%';lrProg();const last=LR.i>=LESSONS.length-1;const nx=LESSONS[LR.i+1];
+ learnCoach.say((txt?txt+' ':'')+(last?'<b>Você concluiu todas as aulas!</b> Agora leve a rotina para as partidas: comece com um bot do seu nível.':LR.i===8?'<b>Você concluiu o básico!</b> Já dá para jogar uma partida de verdade. Ou siga para a próxima aula.':`<b>Aula concluída.</b> Próxima: ${nx.n}.`),'h','good');
+ $('#learnBtns').innerHTML=last?`<button class="btn pri" id="lrPlay">${icon('swords')}Jogar contra um bot</button>`:`<button class="btn pri" id="lrNext">Próxima aula${icon('chevron-right')}</button><button class="btn sm ghost" id="lrRe">${icon('rotate-ccw')}Repetir</button>${LR.i===8?`<button class="btn sm ghost" id="lrPlay">${icon('swords')}Jogar</button>`:''}`;
+ if($('#lrPlay'))$('#lrPlay').onclick=()=>{location.hash='jogar'};if(!last){$('#lrNext').onclick=()=>lrOpen(LR.i+1);$('#lrRe').onclick=()=>lrOpen(LR.i)}}
 function slide(sq,dirs,max){const f=FILES.indexOf(sq[0]),r=+sq[1]-1,out=[];for(const[dx,dy]of dirs){let x=f+dx,y=r+dy,n=0;while(x>=0&&x<8&&y>=0&&y<8&&n<max){const t=FILES[x]+(y+1),p=LR.P[t];if(p&&p[0]==='w')break;out.push(t);if(p)break;x+=dx;y+=dy;n++}}return out}
 function lrDests(sq){if(LR.c){try{return LR.c.moves({square:sq,verbose:true}).map(m=>m.to)}catch(e){return[]}}const p=LR.P[sq];if(!p||p[0]!=='w')return[];
  const O=[[1,0],[-1,0],[0,1],[0,-1]],D=[[1,1],[1,-1],[-1,1],[-1,-1]];
  if(p[1]==='R')return slide(sq,O,8);if(p[1]==='B')return slide(sq,D,8);if(p[1]==='Q')return slide(sq,[...O,...D],8);if(p[1]==='K')return slide(sq,[...O,...D],1);
  if(p[1]==='N')return slide(sq,[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],1);
  if(p[1]==='P'){const f=sq[0],r=+sq[1],o=[];const a=f+(r+1);if(r<8&&!LR.P[a]){o.push(a);const b=f+(r+2);if(r===2&&!LR.P[b])o.push(b)}return o}return[]}
-function lrMove(f,t,p){const L=LESSONS[LR.i];
- if(LR.c){const m=LR.c.move({from:f,to:t,promotion:p});if(!m)return bLearn.render();sndMove(m,LR.c);bLearn.set(LR.c.fen(),[f,t]);
-  const ok=L.sol?L.sol.includes(m.from+m.to):L.goal==='mate'?LR.c.in_checkmate():L.goal==='promo'?/p/.test(m.flags):/[kq]/.test(m.flags);
-  if(ok)return lrDone();LR.can=false;{const fst=LR.wr!==LR.i;LR.wr=LR.i;learnCoach.say(L.sol?(L.hint||'Não é esse. Releia a dica e tente de novo.'):L.goal==='promo'?'Leve o peão até a última fileira.':L.goal==='mate'?'Esse lance não dá mate. Procure um lance em que o rei preto não tenha saída.':'Ainda não é o roque. Mova o rei duas casas na direção da torre.','s','bad',false,fst?undefined:false)}snd('wrong');
-  setTimeout(()=>{LR.c=new Chess(L.fen);bLearn.set(L.fen,null);LR.can=true},1100);return}
- const cap=LR.P[t]&&LR.P[t][0]==='b';LR.P[t]=LR.P[f];delete LR.P[f];
- const hit=LR.stars.indexOf(t);if(hit>=0)LR.stars.splice(hit,1);lrDraw(true,[f,t]);snd(cap?'capture':'move');
- if(hit>=0||cap)setTimeout(()=>snd('correct'),90);
- const left=LR.stars.length+Object.values(LR.P).filter(x=>x[0]==='b').length;
- if(!left)return lrDone();if(hit>=0||cap)learnCoach.say(rnd(['Isso.','Muito bem.','Boa.'])+` Faltam ${left}.`,'h','good')}
-function lrDone(){LR.can=false;const L=LESSONS[LR.i];S.learn=S.learn||{};const first=!S.learn[L.id];S.learn[L.id]=1;save();act();snd('win');confetti(90);if(first)gainXP(10,'Lição: '+L.n);
- $('#learnBar').style.width=((LR.i+1)/LESSONS.length*100)+'%';const last=LR.i>=LESSONS.length-1;
- learnCoach.say(last?'<b>Você concluiu o básico!</b> Agora já dá para jogar uma partida de verdade. Comece com um bot iniciante.':`<b>Lição concluída.</b> Próxima: ${LESSONS[LR.i+1].n}.`,'h','good');
- $('#learnBtns').innerHTML=last?`<button class="btn pri" id="lrPlay">${icon('swords')}Jogar contra um bot</button>`:`<button class="btn pri" id="lrNext">Próxima lição${icon('chevron-right')}</button><button class="btn sm ghost" id="lrRe">${icon('rotate-ccw')}Repetir</button>`;
- if(last)$('#lrPlay').onclick=()=>{location.hash='jogar'};else{$('#lrNext').onclick=()=>lrOpen(LR.i+1);$('#lrRe').onclick=()=>lrOpen(LR.i)}}
 
 /* ======================= TUTORIAL INTERATIVO ======================= */
 const TUT={on:false,i:0,wait:null,int:null,coach:null};
