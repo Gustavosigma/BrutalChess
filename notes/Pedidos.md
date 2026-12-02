@@ -161,3 +161,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 02/12: feat_home aplicado (home nova com partidas históricas no tabuleiro 3D + eventos raros, painel Hoje, Rival, missões da semana, perfil novo, fontes sem negrito sintético). AVER 156.
 - 02/12: feat_rev aplicado (Revisão da Partida estilo Chess.com com Fenrir falando, gráfico interativo, brilhante novo com selo único). AVER 157.
 - 02/12: 30 avatares de memes gerados por IA (Pollinations/FLUX) em memes/*.webp. AVER 158. Conectores novos: Pollinations funciona; AICreate sem cota hoje.
+- 02/12: feat_online aplicado (partida rápida 1/3/5/10, salas com relógio+QR, correspondência por link, espectador, arena relâmpago, chat rápido, Lichess sem login 1+0/1+1, painel Chess.com novo, Fenrir Ops no ADM com telemetria/notícias/conteúdo automático). Firestore: publicar dev/firestore.rules e ligar FB.tele. AVER 159.

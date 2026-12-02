@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Telemetria anônima do Fenrir Ops: qualquer visitante só CRIA/ATUALIZA o próprio pacote; ninguém lê pelo site.
+    match /tele/{id} {
+      allow read: if false;
+      allow write: if request.resource.size() < 30000
+        && request.resource.data.keys().hasOnly(['d','t','j'])
+        && request.resource.data.d is string && request.resource.data.j is string;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
