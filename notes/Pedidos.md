@@ -145,3 +145,5 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Retratos estilo único rodando (agente, Figma) — revisar antes de publicar
 - Retratos estilo único: 10 feitos (nina tonho bia caio ze carla neide duda rafa leo). Resto (marta edu jade yuki... dm_*, mel e 42 só-letra) quando o crédito Figma voltar 03/12 00:00 UTC; gerar linhas de gen/p2.txt sem fig2/<id>.png
 - UX v147: vitrine na home + Raio-X/puzzle do dia/missões, mobile sem rolar, opções avançadas na análise, Arena Arcade (Minigames/960/Damas saíram do menu), aulas com progresso e combo, card de jogador PNG, veredito do Fenrir, chama de sequência + som de moeda, online com 3 cartões e busca de perfil
+- Bugs dos vídeos (v148): aulas en passant/garfo, botão Continuar escondido, fundo próprio, peças pretas em tabuleiro escuro, fantasmas na home, vão na barra Jogar, legenda da prévia
+- Vídeo 3 (narrado): home trava rolagem no tabuleiro, topo poluído, partida: subir tabuleiro e adversário, controles escondidos → agente
