@@ -140,3 +140,6 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Progressão (v143): 9 bugs (nuvem apagava progresso, partida alheia contava, reanálise inflava, vitória sem 3 estrelas, dica grátis...) + subir de nível animado, escudo de sequência, meta semanal, desafio com handicap, partida do dia, recordes, linha do tempo
 - Pedido: professora com nome, voz feminina jovem, sincronia das falas, aulas de movimentos (agente)
 - Conta 1x + Painel ADM (Ao vivo, Site, Agente IA, Jogadores, Estatísticas) via login do Claude (v144). Capabilities: user profile, db rules ranking/live/gifts, room, sample, tts
+- v94 publicado (rastro desligado no celular)
+- Pedido: sugestões de UX (vitrine na home, mobile sem rolar, Stockfish lazy, opções avançadas na análise, Arena Arcade, card compartilhável, veredito pós-partida, chama de sequência, tela online com 3 cartões) → agente feat_ux2
+- Retratos estilo único rodando (agente, Figma) — revisar antes de publicar
