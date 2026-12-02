@@ -143,3 +143,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - v94 publicado (rastro desligado no celular)
 - Pedido: sugestões de UX (vitrine na home, mobile sem rolar, Stockfish lazy, opções avançadas na análise, Arena Arcade, card compartilhável, veredito pós-partida, chama de sequência, tela online com 3 cartões) → agente feat_ux2
 - Retratos estilo único rodando (agente, Figma) — revisar antes de publicar
+- Retratos estilo único: 10 feitos (nina tonho bia caio ze carla neide duda rafa leo). Resto (marta edu jade yuki... dm_*, mel e 42 só-letra) quando o crédito Figma voltar 03/12 00:00 UTC; gerar linhas de gen/p2.txt sem fig2/<id>.png
