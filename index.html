@@ -225,6 +225,20 @@ img.ic{width:22px;height:22px;flex:none;display:inline-block;vertical-align:midd
 .ach .medal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--s3);color:var(--dim);flex:none}
 .ach.done .medal{background:radial-gradient(circle at 35% 30%,#ffe08a,var(--gold) 60%,var(--goldd));color:#3a2600;box-shadow:0 0 0 3px #f4b73a33}
 .list{display:flex;flex-direction:column;gap:6px}
+.hsr{margin-top:14px;border-top:1px solid var(--line,rgba(255,255,255,.08));padding-top:12px}
+.hsr-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.hsr-in{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid transparent;border-radius:12px;padding:0 10px;transition:border-color .15s}
+.hsr-in:focus-within{border-color:var(--acc,#f58a1f)}
+.hsr-in>.i{width:18px;height:18px;opacity:.6;flex:none}
+.hsr-in input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;font-size:16px;padding:11px 0}
+.hsr-in input::-webkit-search-cancel-button{display:none}
+.hsr-x{background:none;border:0;color:inherit;opacity:.6;padding:4px;cursor:pointer;display:flex}
+.hsr-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0}
+.hsr-chips::-webkit-scrollbar{display:none}
+.hsr-chips button{flex:none;background:var(--s2);border:0;color:inherit;font:inherit;font-size:13px;padding:6px 11px;border-radius:999px;cursor:pointer;opacity:.75}
+.hsr-chips button.on{background:var(--acc,#f58a1f);color:#111;opacity:1;font-weight:600}
+.hsr mark{background:rgba(245,138,31,.28);color:inherit;border-radius:3px;padding:0 1px}
+.hsr .tag.w{color:var(--g)}.hsr .tag.l{color:var(--red)}
 .li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 13px;background:var(--s2);border-radius:12px;cursor:pointer;border:0;text-align:left;width:100%;transition:background .15s}
 .li:hover{background:var(--s3)}
 .mini{width:100%}.mini .bd{box-shadow:none}
@@ -1641,6 +1655,10 @@ html.noanim .fzchip .fz .fo,html.noanim .fzchip .fz .fi{animation:none}
       <div class="acct"><div class="seg" id="siteTabs"><button class="on" data-s="chesscom">Chess.com</button><button data-s="lichess">Lichess</button></div><input type="text" id="userIn" placeholder="nickname" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nickname"><button class="btn pri" id="userGo">Buscar</button></div>
       <div class="small" id="userMsg" style="margin-top:10px"></div>
       <div class="list" id="userGames" style="margin-top:8px"></div>
+      <div class="hsr" id="anHistBox"><div class="hsr-h"><b>Histórico</b><span class="mut small" id="anHistN"></span></div>
+       <label class="hsr-in"><svg class="i" data-i="search"></svg><input type="search" id="anSrch" placeholder="Buscar adversário, data, abertura, resultado…" autocomplete="off" spellcheck="false" aria-label="Buscar partida"><button type="button" class="hsr-x" id="anSrchX" hidden aria-label="Limpar"><svg class="i" data-i="x"></svg></button></label>
+       <div class="hsr-chips" id="anSrchF"><button data-f="" class="on">Todas</button><button data-f="w">Vitórias</button><button data-f="l">Derrotas</button><button data-f="d">Empates</button><button data-f="br">Com brilhante</button></div>
+       <div class="list" id="anHist"></div></div>
       <details class="adv" id="anAdv"><summary><span>Opções avançadas</span><small id="anAdvS">Colar PGN, profundidade</small><svg class="i" data-i="chevron-down"></svg></summary>
        <label class="f" for="pgnIn" style="margin-top:4px">Colar PGN</label>
        <textarea id="pgnIn" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bb5 ..."></textarea>
@@ -1860,7 +1878,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='150';
+const AVER='151';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['neon','Neon'],['papel','Papel'],['vitral','Vitral'],['geo','Geométrico']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -3170,7 +3188,21 @@ function drawGraph(){const D=AN.data,g=$('#anGraph');if(!D||!D.moves.length){g.h
  g.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><rect width="${W}" height="${H}" fill="#2a2522"/>${pts.length?`<path d="M0 ${H} ${pts.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')} L${pts[pts.length-1][0]} ${H}Z" fill="#dcd5ca"/>`:''}<line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#8a8f98" stroke-dasharray="3 4" opacity=".6"/><line x1="${AN.ply*W/n}" x2="${AN.ply*W/n}" y1="0" y2="${H}" stroke="#7cb342" stroke-width="2.5"/>${dots}</svg>`}
 $('#anGraph').onclick=e=>{const D=AN.data;if(!D)return;const r=e.currentTarget.getBoundingClientRect();AN.ply=Math.max(0,Math.min(D.fens.length-1,Math.round((e.clientX-r.left)/r.width*(D.fens.length-1))));anShow()};
 new ResizeObserver(()=>{if(curView==='analise')drawGraph()}).observe($('#anGraph'));
-VIEWS.analise={enter(){Eng.start();if(AN.pending){const p=AN.pending;AN.pending=null;AN.noRec=!!p.noRec;AN.gdd=p.gdd?p.pgn:null;AN.jump=p.jump||null;AN.xg=p.xg||null;if(p.fen){setYou('n');startAnalysis('','n',p.fen)}else{setYou(p.you);startAnalysis(p.pgn,p.you,null,p.ply).then(()=>{if(p.auto&&AN.data&&AN.data.done){AN.ply=0;anShow();anAuto(true)}})}}}};
+const HS={q:'',f:''};const hsNorm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function hsRes(g){const r=g.res||'';if(r==='1/2-1/2')return'd';if(!g.you||g.you==='n'||r==='*')return'';return(r==='1-0')===(g.you==='w')?'w':'l'}
+function hsHay(g){const h=k=>((g.pgn||'').match(new RegExp('\\['+k+' "([^"]*)"'))||[])[1]||'';const r=hsRes(g);return hsNorm([g.w,g.b,g.date,g.res,h('Opening'),h('ECO'),h('Event'),h('TimeControl'),r==='w'?'vitoria venceu ganhou':r==='l'?'derrota perdeu':r==='d'?'empate':'',g.acc!=null?g.acc+'%':'',g.cnt&&g.cnt.brilliant?'brilhante':''].join(' '))}
+function hsMark(t,qs){const raw=String(t||''),n=hsNorm(raw);for(const q of qs){if(q.length<2)continue;const i=n.indexOf(q);if(i>=0&&n.length===raw.length)return esc(raw.slice(0,i))+'<mark>'+esc(raw.slice(i,i+q.length))+'</mark>'+esc(raw.slice(i+q.length))}return esc(raw)}
+function anHist(){const L=$('#anHist');if(!L)return;const all=[...(S.games||[])].reverse().concat([...(S.gArc||[])].reverse());const qs=hsNorm(HS.q).split(/\s+/).filter(Boolean);
+ const res=all.filter(g=>{if(HS.f==='br'){if(!(g.cnt&&g.cnt.brilliant))return false}else if(HS.f&&hsRes(g)!==HS.f)return false;if(!qs.length)return true;const H=hsHay(g);return qs.every(q=>H.includes(q))});
+ $('#anHistN').textContent=all.length?(qs.length||HS.f?`${res.length} de ${all.length}`:`${all.length} partida${all.length>1?'s':''}`):'';
+ const show=qs.length||HS.f?res.slice(0,50):res.slice(0,5);
+ L.innerHTML=show.map(g=>{const r=hsRes(g);return `<button class="li" data-hg="${esc(g.id)}"><span><b>${hsMark(g.w,qs)}</b> <span class="mut">vs</span> <b>${hsMark(g.b,qs)}</b><br><span class="mut small">${hsMark(g.date,qs)} · ${esc(g.res)}</span></span><span class="row" style="flex-wrap:nowrap">${g.cnt&&g.cnt.brilliant?ic('brilliant')+'<b>'+g.cnt.brilliant+'</b>':''}<span class="tag ${r}">${g.acc!=null?g.acc+'%':'–'}</span></span></button>`}).join('')||`<p class="mut small" style="margin:4px 0">${all.length?'Nenhuma partida encontrada.':'As partidas que você analisar aparecem aqui.'}</p>`;
+ const U=$('#userGames');if(U&&AN.ug)U.querySelectorAll('[data-ug]').forEach(b=>{const g=AN.ug[+b.dataset.ug];b.hidden=!!qs.length&&!qs.every(q=>hsNorm([g.w,g.b,g.date,g.res,g.tc].join(' ')).includes(q))})}
+(()=>{const I=$('#anSrch'),X=$('#anSrchX');if(!I)return;let t;I.addEventListener('input',()=>{X.hidden=!I.value;clearTimeout(t);t=setTimeout(()=>{HS.q=I.value;anHist()},90)});
+ X.onclick=e=>{e.preventDefault();I.value='';X.hidden=true;HS.q='';anHist();I.focus()};
+ $('#anSrchF').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;snd('click');$('#anSrchF').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));HS.f=b.dataset.f;anHist()};
+ $('#anHist').onclick=e=>{const b=e.target.closest('[data-hg]');if(!b)return;const G=(S.games||[]).find(x=>x.id===b.dataset.hg)||(S.gArc||[]).find(x=>x.id===b.dataset.hg);if(!G||!G.pgn)return toast('Partida sem PGN','Não dá para reabrir esta partida.','info');snd('click');AN.noRec=true;AN.gdd=null;AN.jump=null;AN.xg=null;setYou(G.you||'n');startAnalysis(G.pgn,G.you||'n');window.scrollTo({top:0,behavior:'smooth'})}})();
+VIEWS.analise={enter(){try{anHist()}catch(e){}Eng.start();if(AN.pending){const p=AN.pending;AN.pending=null;AN.noRec=!!p.noRec;AN.gdd=p.gdd?p.pgn:null;AN.jump=p.jump||null;AN.xg=p.xg||null;if(p.fen){setYou('n');startAnalysis('','n',p.fen)}else{setYou(p.you);startAnalysis(p.pgn,p.you,null,p.ply).then(()=>{if(p.auto&&AN.data&&AN.data.done){AN.ply=0;anShow();anAuto(true)}})}}}};
 
 /* ======================= OPENINGS ======================= */
 const OP={o:null,li:0,mode:'learn',c:null,idx:0,line:[],err:0,busy:false,tries:0,tok:0};
