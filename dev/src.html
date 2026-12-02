@@ -2663,7 +2663,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='157';
+const AVER='158';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['neon','Neon'],['papel','Papel'],['vitral','Vitral'],['geo','Geométrico'],['linha','Staunton'],['brutal','Brutal'],['jade','Jade kintsugi'],['brasa','Brasa']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -2720,6 +2720,7 @@ const MMAV=(()=>{const O='#15171c',W=`stroke="${O}" stroke-width="4" stroke-line
  L.m_aura=T('#5b2a86','#140a24',`<circle cx="60" cy="58" r="44" fill="#26c2a3" opacity=".22"/><circle cx="60" cy="58" r="32" fill="#c07ae0" opacity=".3"/>${knight(58,52,.82,'#2b3242')}<rect x="22" y="92" width="76" height="20" rx="10" fill="#101216" ${W}/><text x="60" y="107" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="12" fill="#5ff0d0">+1000 AURA</text>`,12);
  const out={};for(const k in L)out[k]={n:L[k]};return out})();
 const MMLIST=[['m_alien','Alien sagaz'],['m_horse','Pula tudo'],['m_enpass','En passant'],['m_brick','Holy hell'],['m_naked','Rei pelado'],['m_cryq','Virei dama'],['m_stale','Afogado'],['m_bong','Bongcloud'],['m_capi','Capivarada'],['m_hang','Pendurada'],['m_flag','Caiu a bandeira'],['m_aura','+1000 aura']];
+for(const k of ['m_alien','m_horse','m_enpass','m_brick','m_naked','m_cryq','m_bong','m_stale','m_capi','m_hang','m_flag','m_aura','e_moai','e_skull','e_cold','e_shades','e_steam','e_goat','e_clown','e_nerd','e_brain','e_boom','e_monocle','e_melt','e_money','e_alien','e_robot','e_ghost','e_frog','e_hundred']){const u='memes/'+k+'.webp?v='+AVER;MMAV[k]={n:u,h:u,s:u,a:u,w:u,r:u}}
 Object.assign(AV,MMAV);
 
 const BLANK='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E';
@@ -6402,7 +6403,7 @@ setInterval(()=>{if(curView==='inicio'&&!document.hidden)hxHi()},60000);
 
 /* ---------- 12. Transições entre telas (View Transitions API, com fallback leve) ---------- */
 if(document.startViewTransition){document.documentElement.classList.add('hxvt');const _r=route;removeEventListener('hashchange',_r);
- route=function(){const nv=location.hash.slice(1)||'inicio';if(calm()||!curView||nv===curView||document.hidden){return _r.apply(this,arguments)}const H=document.documentElement;H.classList.add('vtx');let t;try{t=document.startViewTransition(()=>{_r()})}catch(e){H.classList.remove('vtx');return _r()}t.finished.finally(()=>H.classList.remove('vtx'))};
+ route=function(){const nv=location.hash.slice(1)||'inicio';if(calm()||!curView||nv===curView||document.hidden){return _r.apply(this,arguments)}const H=document.documentElement;H.classList.add('vtx');let t;try{t=document.startViewTransition(()=>{_r()})}catch(e){H.classList.remove('vtx');return _r()}t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>H.classList.remove('vtx'))};
  addEventListener('hashchange',()=>route())}
 /* toque leve na barra inferior */
 document.addEventListener('click',e=>{if(e.target.closest('#bar a.nav,#moreBtn'))sv(()=>hap(6))},{passive:true});

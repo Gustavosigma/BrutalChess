@@ -160,3 +160,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 02/12: feat_arte aplicado (7 animações de peça, painel Aparência estilo Chess.com, temas Jade/Obsidiana, peças Jade/Brasa/Staunton(linha)/Brutal, Tripulação corrigida). AVER 155.
 - 02/12: feat_home aplicado (home nova com partidas históricas no tabuleiro 3D + eventos raros, painel Hoje, Rival, missões da semana, perfil novo, fontes sem negrito sintético). AVER 156.
 - 02/12: feat_rev aplicado (Revisão da Partida estilo Chess.com com Fenrir falando, gráfico interativo, brilhante novo com selo único). AVER 157.
+- 02/12: 30 avatares de memes gerados por IA (Pollinations/FLUX) em memes/*.webp. AVER 158. Conectores novos: Pollinations funciona; AICreate sem cota hoje.
