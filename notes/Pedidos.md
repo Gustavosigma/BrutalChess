@@ -147,3 +147,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - UX v147: vitrine na home + Raio-X/puzzle do dia/missões, mobile sem rolar, opções avançadas na análise, Arena Arcade (Minigames/960/Damas saíram do menu), aulas com progresso e combo, card de jogador PNG, veredito do Fenrir, chama de sequência + som de moeda, online com 3 cartões e busca de perfil
 - Bugs dos vídeos (v148): aulas en passant/garfo, botão Continuar escondido, fundo próprio, peças pretas em tabuleiro escuro, fantasmas na home, vão na barra Jogar, legenda da prévia
 - Vídeo 3 (narrado): home trava rolagem no tabuleiro, topo poluído, partida: subir tabuleiro e adversário, controles escondidos → agente
+- Profa. Lumi (v149): voz feminina (Francisca/Thalita/Google; TTS airy no artifact), sincronia frase↔seta/lance, aulas de movimento corrigidas (peão completo, cavalo pula, rei/roque regras). Card baixa via capability downloads
