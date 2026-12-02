@@ -2161,7 +2161,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const icon=(n,st='')=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${st}">${ICONS[n]||''}</svg>`;
 const fillIcons=(root=document)=>root.querySelectorAll('svg[data-i]').forEach(s=>{s.outerHTML=icon(s.dataset.i,s.getAttribute('style')||'')});
 const CL=['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder'];const CLORD=['brilliant','great','book','best','excellent','good','inaccuracy','mistake','miss','blunder'];
-const CN={brilliant:'Brilhante',great:'Excelente',best:'Melhor',excellent:'Ótimo',good:'Bom',book:'Livro',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Chance perdida',blunder:'Capivarada'};
+const CN={brilliant:'Brilhante',great:'Ótimo',best:'Melhor',excellent:'Excelente',good:'Bom',book:'Livro',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Chance perdida',blunder:'Capivarada'};
 const CCOL={brilliant:'#26c2a3',great:'#5c8bd6',best:'#81b64c',excellent:'#81b64c',good:'#95af8a',book:'#a88b5e',inaccuracy:'#f2c13b',mistake:'#f09836',miss:'#f06b5b',blunder:'#d9362b'};
 const ic=(k,sz)=>`<img class="ic" src="${CLSICONS[k]}" alt="${CN[k]}"${sz?` style="width:${sz}px;height:${sz}px"`:''}>`;
 const pcI=p=>`<i data-p="${p}"></i>`;
@@ -3443,7 +3443,7 @@ async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';
  AN._cm=0;anNames();anShow();window.scrollTo(0,0);anCoach.say('Analisando a partida. Leva só alguns segundos.','t');
  const engs=await pool(moves.length?nEng():1);
  if(!engs.length){anCoach.say('O motor Stockfish não carregou neste navegador. Atualize a página.','s','bad');return}
- const t0=performance.now();const dead=()=>tok!==AN.token;const offP=moves.length?Promise.race([offAcc(H),new Promise(r=>setTimeout(r,4000))]):null;const[fm,dm]=aTimes(AN.depth);
+ const t0=performance.now();const dead=()=>tok!==AN.token;const offP=null;const[fm,dm]=aTimes(AN.depth);
  await evalTwo(AN.data,AN.depth,engs,dead,(pct,i)=>{$('#anProgN').textContent=Math.round(pct)+'%';$('#anProgB').style.width=pct+'%';if(i===AN.ply)anShowEval();drawGraph()},fm,dm,true);if(dead())return;
  if(offP)await offP;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(AN.jump){const jk=AN.jump;AN.jump=null;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.xg&&XC[AN.xg]){const X=XC[AN.xg];if(X.cls&&X.cls.length===moves.length)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly)AN.ply=Math.min(goPly,fens.length-1);else anTab('sum');anShow();drawGraph();snd('notify');
  if(AN.gdd&&AN.gdd===pgn&&S.gdd!==today()){S.gdd=today();AN.gdd=null;save();setTimeout(()=>{gainXP(25,'Partida do dia');toast('Partida do dia estudada','+25 XP','xp')},900)}if(moves.length&&you!=='n'){if(!AN.noRec)recordGame(AN.data);else{const gid='g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+H.White+H.Black);if(S.games.some(g=>g.id===gid))recordGame(AN.data)}}}
@@ -3471,7 +3471,7 @@ function classify(D){const {fens,moves,evs}=D;D.cls=[];const acc={w:[],b:[]};
   for(const s of ['w','b']){const A=acc[s];if(!A.length){D.acc[s]=null;continue}let sw=0,sa=0,hi=0;
    for(const [i,a] of A){sw+=1;sa+=a;hi+=1/Math.max(a,1)}
    D.acc[s]=Math.round(((sa/sw)+(A.length/hi))/2*10)/10}
-  const off=window.OFFACC&&D.H&&(OFFACC[D.H.Link]||OFFACC[D.H.Site]);if(off&&off.white!=null){D.acc={w:+(+off.white).toFixed(1),b:+(+off.black).toFixed(1)};D.accSrc='Chess.com'}}}
+  const off=null;if(off){D.acc={w:+(+off.white).toFixed(1),b:+(+off.black).toFixed(1)};D.accSrc='Chess.com'}}}
 function recordGame(D,quiet){const id=D.moves.map(m=>m.san).join('').slice(0,400)+D.H.White+D.H.Black;const gid='g'+hashStr(id);
  const old=S.games.find(g=>g.id===gid)||(S.gArc||[]).find(g=>g.id===gid);if(old){const nc={};D.moves.forEach((m,i)=>{if(m.color===D.you)nc[D.cls[i]]=(nc[D.cls[i]]||0)+1});if(old.you&&old.you!==D.you)return false;const oc=old.cnt||{};let ch=false;CL.forEach(k=>{const d=(nc[k]||0)-(oc[k]||0);if(d){S.cls[k]=Math.max(0,(S.cls[k]||0)+d);ch=true}});if(ch){old.cnt=nc;if(D.acc&&D.acc[D.you]!=null)old.acc=D.acc[D.you];save()}return false}const cnt={};let newPz=0;
  D.moves.forEach((m,i)=>{if(m.color!==D.you)return;cnt[D.cls[i]]=(cnt[D.cls[i]]||0)+1;S.cls[D.cls[i]]++;
