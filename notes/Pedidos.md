@@ -163,3 +163,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 02/12: 30 avatares de memes gerados por IA (Pollinations/FLUX) em memes/*.webp. AVER 158. Conectores novos: Pollinations funciona; AICreate sem cota hoje.
 - 02/12: feat_online aplicado (partida rápida 1/3/5/10, salas com relógio+QR, correspondência por link, espectador, arena relâmpago, chat rápido, Lichess sem login 1+0/1+1, painel Chess.com novo, Fenrir Ops no ADM com telemetria/notícias/conteúdo automático). Firestore: publicar dev/firestore.rules e ligar FB.tele. AVER 159.
 - 02/12: painel Aparência refeito (grade com prévia, abas, aplica na hora; bug data-sp corrigido). AVER 160.
+- 02/12: feat_motor (Stockfish 19 NNUE, erro 5.5→4.0 vs Chess.com, 3x mais rápido, livro 12k posições) e feat_game (partida mobile estilo app, capturadas Chess.com, modal resultado novo, veredito de treinador, 1+1, bots recalibrados, lag 3x menor) aplicados. AVER 162. Todos os agentes concluídos.
