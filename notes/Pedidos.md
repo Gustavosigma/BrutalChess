@@ -144,3 +144,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Pedido: sugestões de UX (vitrine na home, mobile sem rolar, Stockfish lazy, opções avançadas na análise, Arena Arcade, card compartilhável, veredito pós-partida, chama de sequência, tela online com 3 cartões) → agente feat_ux2
 - Retratos estilo único rodando (agente, Figma) — revisar antes de publicar
 - Retratos estilo único: 10 feitos (nina tonho bia caio ze carla neide duda rafa leo). Resto (marta edu jade yuki... dm_*, mel e 42 só-letra) quando o crédito Figma voltar 03/12 00:00 UTC; gerar linhas de gen/p2.txt sem fig2/<id>.png
+- UX v147: vitrine na home + Raio-X/puzzle do dia/missões, mobile sem rolar, opções avançadas na análise, Arena Arcade (Minigames/960/Damas saíram do menu), aulas com progresso e combo, card de jogador PNG, veredito do Fenrir, chama de sequência + som de moeda, online com 3 cartões e busca de perfil
