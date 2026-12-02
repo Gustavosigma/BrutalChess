@@ -1,8 +1,10 @@
 ---
 tags: [brutalchess, contexto]
-atualizado: 2026-11-29
+atualizado: 2026-12-02
 ---
 # Contexto atual (ler primeiro)
+
+> **REGRA DO DONO:** após /clear, o contexto vem SÓ destas notas ([[Contexto]] → [[Sessão 02-12]] → [[Pedidos]]). Nunca reler o transcript/chat inteiro.
 
 Estado do projeto para retomar sem reler código nem conversa. Pedidos e status em [[Pedidos]]. Próximos passos em [[Roadmap]]. Mapa geral em [[BrutalChess]].
 
@@ -22,7 +24,7 @@ Estado do projeto para retomar sem reler código nem conversa. Pedidos e status 
 - Fonte: `scratchpad/src4.html` → `python3 build3.py` → `/home/user/xeque-lab/index.html` → copiar para repo `index.html` e `dev/src.html`.
 - Patches: `patchNN.py` com `R(a,b)` (troca exata). Teste: Playwright em `localhost:8765` (servidor `python3 -m http.server 8765` na pasta xeque-lab; precisa reiniciar após reinício da sessão). Hook de teste: `__ev("código")`.
 - Push: `git pull --rebase` antes (Action de notícias). Publicar artifact https://claude.ai/artifact/A7nZTcfwMRyVJbHdY7EnrH.
-- `AVER` (cache): hoje `119`. Retratos: `dev/addport.py <ids>` lê `fig2/<id>.png` (ou `fig/`), recorta 4 painéis n/h/t/s.
+- `AVER` (cache): hoje `162`. Retratos: `dev/addport.py <ids>` lê `fig2/<id>.png` (ou `fig/`), recorta 4 painéis n/h/t/s.
 - Créditos: Figma AI renova diariamente 00:00 UTC; ForgeGUI volta 08/12. Agendado 30/11 00:10 UTC: retratos estilo novo (`dev/p2.txt`).
 
 ## Sistemas principais (nomes no código)
@@ -35,3 +37,9 @@ Estado do projeto para retomar sem reler código nem conversa. Pedidos e status 
 - Tutorial: por nível `TSTEPS` (`lv`, `tl`), iniciante com 10 aulas jogáveis (`panel:'mini'`).
 - Aulas `LESSONS` (+6 táticas: promo, en passant, garfo, cravada, espeto, descoberto). Damas: `DMVAR` variantes, `DMB` 8 bots, `DMLES` aulas, rating `S.dmr`.
 - REGRA: só usar agentes quando o dono pedir explicitamente (consomem muito).
+
+## Atualização 02/12 (resumo completo em [[Sessão 02-12]])
+- SP (scratchpad) = `/tmp/claude-0/-home-user/62e09c38-19d4-5d89-a92f-97c5b5fa43ab/scratchpad`. Se sumir: `cp dev/src.html SP/src4.html` e `cp dev/{build3.py,openings.js,clsicons.json,mascot4.json} SP/` (precisa `node_modules/lucide-static` no SP: `npm i lucide-static`).
+- Análise: Stockfish 19 NNUE lite (`stockfish19.js/.wasm`, fallback antigo), busca por nós (determinística), `evalTwo` 2 passadas, livro 12.460 posições, modelo de pontos esperados. Sem precisão oficial do Chess.com (dono rejeitou cópia).
+- Símbolos definitivos: ! = Excelente (`great`), 👍 = Ótimo (`excellent`), Livro, Chance Perdida. `CL` ordem interna (não mexer); `CLORD` ordem de exibição.
+- Agentes: dono reclamou do gasto (6 em paralelo ≈ 2,2M tokens). Só criar/retomar com pedido explícito, 1 por vez, avisando custo. Regras para agentes: `dev/AGENTS_BRIEF.md`.
