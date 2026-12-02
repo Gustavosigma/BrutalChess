@@ -34,3 +34,4 @@ Estado do projeto para retomar sem reler código nem conversa. Pedidos e status 
 - Fenrir: chat com IA real (Pollinations `/openai`, 3 tentativas) + reserva local `AIX`; dicas `TIPS2` por nível; toque na home `WOLFSEQ`; sons `wolfSfx`.
 - Tutorial: por nível `TSTEPS` (`lv`, `tl`), iniciante com 10 aulas jogáveis (`panel:'mini'`).
 - Aulas `LESSONS` (+6 táticas: promo, en passant, garfo, cravada, espeto, descoberto). Damas: `DMVAR` variantes, `DMB` 8 bots, `DMLES` aulas, rating `S.dmr`.
+- REGRA: só usar agentes quando o dono pedir explicitamente (consomem muito).
