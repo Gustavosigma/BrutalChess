@@ -2667,6 +2667,16 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
 /* --- desempenho: nada de animação contínua na tela de jogo --- */
 body.lock .fzchip .fz .fo,body.lock .fzchip .fz .fi,body.cockpit .fzchip .fz .fo,body.cockpit .fzchip .fz .fi{animation:none!important}
 
+
+/* home: tabuleiro levemente 3D, nítido; sequência legível; sem barra */
+.hx-board{transform:rotateX(5deg) rotateY(-6deg)!important;transition:box-shadow .3s ease,opacity .35s ease!important}
+.hx-stage:hover .hx-board{transform:rotateX(5deg) rotateY(-6deg)!important}
+.hx-board .pc{will-change:auto!important}
+.hx-cap{padding-bottom:0!important}.hx-cap-bar{display:none!important}
+.rail .brand .rfz{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px 0 7px;margin:0;position:absolute!important;right:6px;top:44px;border-radius:999px;background:#ff6a2b1a;border:1px solid #ff6a2b3d;color:#ffb48a;font:800 14px/1 var(--font);font-variant-numeric:tabular-nums;letter-spacing:0;transform:none!important}
+.rail .brand .rfz svg *{stroke:#ff8a52}
+.rail .brand .rfz svg{width:15px;height:15px;flex:none}
+.rail .brand .rfz b{font:inherit;color:inherit}
 </style>
 
 <div class="app">

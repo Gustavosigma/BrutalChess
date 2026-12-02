@@ -165,3 +165,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 02/12: painel Aparência refeito (grade com prévia, abas, aplica na hora; bug data-sp corrigido). AVER 160.
 - 02/12: feat_motor (Stockfish 19 NNUE, erro 5.5→4.0 vs Chess.com, 3x mais rápido, livro 12k posições) e feat_game (partida mobile estilo app, capturadas Chess.com, modal resultado novo, veredito de treinador, 1+1, bots recalibrados, lag 3x menor) aplicados. AVER 162. Todos os agentes concluídos.
 - 02/12 Personalizar: modal compacto (640px), prévia do tabuleiro em cima (220px) + abas embaixo; Peças antes, Combinações prontas por último e menores. ✅ (não publicado)
+- 02/12 Vídeo home: tabuleiro 3D sutil e nítido (sem inclinação forte nem efeito no mouse), barra laranja da legenda removida, selo de sequência maior na linha do CHESS. ✅
