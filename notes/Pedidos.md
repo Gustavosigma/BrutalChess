@@ -167,3 +167,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 02/12 Personalizar: modal compacto (640px), prévia do tabuleiro em cima (220px) + abas embaixo; Peças antes, Combinações prontas por último e menores. ✅ (não publicado)
 - 02/12 Vídeo home: tabuleiro 3D sutil e nítido (sem inclinação forte nem efeito no mouse), barra laranja da legenda removida, selo de sequência maior na linha do CHESS. ✅
 - 02/12 Jogar desktop: tabuleiro cabe na altura da tela (barra do jogador não corta mais). Manutenção semanal atualizada p/ build3 (falhou hoje por limite de uso). ✅
+- 02/12 PEDIDO (agentes autorizados): QA mobile multi-aparelho + minigames (tiro infinito, plataforma) [m_qa]; harmonia Jogar/bots, login só Google, modal vitória/derrota, dicas de recursos escondidos [m_ux]; voz realista/aveludada + Fenrir falando com boca [m_voz]; marketing/diferencial [m_mkt]. Em andamento.
