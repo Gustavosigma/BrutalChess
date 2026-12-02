@@ -148,3 +148,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - Bugs dos vídeos (v148): aulas en passant/garfo, botão Continuar escondido, fundo próprio, peças pretas em tabuleiro escuro, fantasmas na home, vão na barra Jogar, legenda da prévia
 - Vídeo 3 (narrado): home trava rolagem no tabuleiro, topo poluído, partida: subir tabuleiro e adversário, controles escondidos → agente
 - Profa. Lumi (v149): voz feminina (Francisca/Thalita/Google; TTS airy no artifact), sincronia frase↔seta/lance, aulas de movimento corrigidas (peão completo, cavalo pula, rei/roque regras). Card baixa via capability downloads
+- v150: home rola sobre o tabuleiro, topo da home enxuto no celular, partida com tabuleiro/adversário mais altos e controles visíveis

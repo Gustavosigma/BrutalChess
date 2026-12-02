@@ -1479,6 +1479,38 @@ html.noanim .fzchip .fz .fo,html.noanim .fzchip .fz .fi{animation:none}
  body[data-view=puzzles] main{padding-top:10px}
 }
 @media (max-width:360px){#plNav #plAnBtn span{display:none}#plNav #plAnBtn{flex:1}}
+
+/* ===== feat_vbug2 ===== */
+/* 1) home: tabuleiro decorativo nao segura o toque; puzzle do dia so segura o toque em cima das pecas */
+#demoBoard{pointer-events:none!important;touch-action:auto!important}
+#demoBoard *{touch-action:auto!important}
+#potdBoard{touch-action:pan-y!important}
+#potdBoard .pc{pointer-events:auto;touch-action:none!important}
+/* 2) home: topo mais enxuto no celular */
+@media (max-width:700px){
+ #v-inicio .hero{padding:18px 16px 20px!important}
+ #v-inicio #hiDate{display:none}
+ #v-inicio #hiTitle.hgreet{margin:0 0 8px!important;font-size:14px!important}
+ #v-inicio .hvt{font-size:clamp(25px,7.2vw,31px)!important;line-height:1.06;margin:0 0 14px}
+ #v-inicio .hvs{display:none}
+ #v-inicio .hcta{gap:8px}
+ #v-inicio .hcta .btn{min-height:46px;padding:10px 14px;font-size:15px}
+ #v-inicio .hcta .btn:not(.pri){min-height:42px;font-size:14px}
+ #v-inicio #homeCoach{margin-top:14px!important}
+ #v-inicio #homeCoach .ava{width:46px!important;height:46px!important}
+ #v-inicio #homeCoach .cb{font-size:13.5px;line-height:1.45;padding:10px 12px}
+ #v-inicio .hero .demo{max-width:min(250px,64vw)!important;margin:18px auto 4px!important}
+}
+/* 3) partida no celular: tabuleiro mais alto e controles + Fenrir sem rolar (Pixel 7 / iPhone SE) */
+@media (max-width:700px){
+ body[data-view=jogar]:has(#playLive:not([hidden])) main{padding-top:4px}
+ body[data-view=jogar]:has(#playLive:not([hidden])) .play>div:first-child{max-width:min(100%,calc(100svh - 372px))!important}
+ body[data-view=jogar]:has(#playLive:not([hidden])) .player{min-height:38px;padding:1px 2px}
+ body[data-view=jogar]:has(#playLive:not([hidden])) .player .ava,body[data-view=jogar]:has(#playLive:not([hidden])) .player .pav{width:32px!important;height:32px!important;border-radius:9px}
+ body[data-view=jogar]:has(#playLive:not([hidden])) .player .captured{flex-basis:auto;height:16px;margin:0}
+ body[data-view=jogar]:has(#playLive:not([hidden])) #liveRow .btn,body[data-view=jogar]:has(#playLive:not([hidden])) #plNav .btn{min-height:38px}
+ body[data-view=jogar]:has(#playLive:not([hidden])) #playLive{gap:6px}
+}
 @media (max-width:700px) and (max-height:620px){body[data-view=jogar]:has(#playLive:not([hidden])) .mtop{display:none}body[data-view=jogar]:has(#playLive:not([hidden])) main{padding-top:6px}body[data-view=jogar]:has(#playLive:not([hidden])) .play>div:first-child{max-width:min(100%,calc(100svh - 254px))!important}body[data-view=jogar]:has(#playLive:not([hidden])) .player{min-height:40px}body[data-view=jogar]:has(#playLive:not([hidden])) .player .ava,body[data-view=jogar]:has(#playLive:not([hidden])) .player .pav{width:34px!important;height:34px!important}}
 </style>
 
@@ -1792,7 +1824,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='149';
+const AVER='150';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['neon','Neon'],['papel','Papel'],['vitral','Vitral'],['geo','Geométrico']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
