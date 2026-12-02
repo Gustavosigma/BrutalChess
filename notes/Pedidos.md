@@ -159,3 +159,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 02/12: símbolos DEFINITIVOS iguais Chess.com: ! = Excelente, 👍 = Ótimo, Livro, Chance Perdida; ordem Brilhante, Excelente, Livro, Melhor, Ótimo, Bom, Imprecisão, Erro, Chance Perdida, Capivarada. Memes com IA: sem créditos (ForgeGUI volta 08/12; Figma no agendamento de 03/12 00:15 UTC, que agora faz memes primeiro).
 - 02/12: feat_arte aplicado (7 animações de peça, painel Aparência estilo Chess.com, temas Jade/Obsidiana, peças Jade/Brasa/Staunton(linha)/Brutal, Tripulação corrigida). AVER 155.
 - 02/12: feat_home aplicado (home nova com partidas históricas no tabuleiro 3D + eventos raros, painel Hoje, Rival, missões da semana, perfil novo, fontes sem negrito sintético). AVER 156.
+- 02/12: feat_rev aplicado (Revisão da Partida estilo Chess.com com Fenrir falando, gráfico interativo, brilhante novo com selo único). AVER 157.
