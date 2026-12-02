@@ -2197,7 +2197,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const icon=(n,st='')=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${st}">${ICONS[n]||''}</svg>`;
 const fillIcons=(root=document)=>root.querySelectorAll('svg[data-i]').forEach(s=>{s.outerHTML=icon(s.dataset.i,s.getAttribute('style')||'')});
 const CL=['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder'];const CLORD=['brilliant','great','book','best','excellent','good','inaccuracy','mistake','miss','blunder'];
-const CN={brilliant:'Brilhante',great:'Ótimo',best:'Melhor',excellent:'Excelente',good:'Bom',book:'Livro',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Chance perdida',blunder:'Capivarada'};
+const CN={brilliant:'Brilhante',great:'Excelente',best:'Melhor',excellent:'Ótimo',good:'Bom',book:'Livro',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Chance Perdida',blunder:'Capivarada'};
 const CCOL={brilliant:'#26c2a3',great:'#5c8bd6',best:'#81b64c',excellent:'#81b64c',good:'#95af8a',book:'#a88b5e',inaccuracy:'#f2c13b',mistake:'#f09836',miss:'#f06b5b',blunder:'#d9362b'};
 const ic=(k,sz)=>`<img class="ic" src="${CLSICONS[k]}" alt="${CN[k]}"${sz?` style="width:${sz}px;height:${sz}px"`:''}>`;
 const pcI=p=>`<i data-p="${p}"></i>`;
