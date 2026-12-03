@@ -3002,6 +3002,15 @@ html,body{overflow-x:clip}
 .gom .go-av{overflow:visible}
 @media (max-height:860px){#onb.mux-in{padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}.mux-in-art{width:92px;height:102px;margin-bottom:2px}.mux-in-wm{margin-top:8px;gap:6px}.mux-in-wm b{font-size:28px}.mux-in-w h1{margin:14px 0 6px;font-size:19px}.mux-in-w p.mux-in-sub{margin-bottom:14px;font-size:13px}}
 #onb.mux-in{scrollbar-width:none;overscroll-behavior:none}#onb.mux-in::-webkit-scrollbar{display:none}
+/* boas-vindas: hero fixo, fundo e botões mais fortes */
+#onb.mux-in{background:radial-gradient(ellipse 120% 60% at 50% 0%,#3a1a0f 0,#0d0f13 62%),#0b0d11}
+.mux-in-art{width:200px;height:200px;margin-bottom:6px}
+.mux-in-fen{object-fit:cover;border-radius:30%;box-shadow:0 18px 50px #000b,0 0 0 1px #ffffff14;animation:muxFade .5s ease-out both}
+.mux-in-wm b{font-size:38px;letter-spacing:.01em}
+.mux-in-w h1{font-size:22px}
+.mux-in-w .acx-pri,.mux-in-w #acUp{box-shadow:0 10px 28px #e8541c55,inset 0 1px 0 #ffffff40;font-size:17px;min-height:54px}
+@media (max-height:860px){.mux-in-art{width:150px;height:150px}.mux-in-wm b{font-size:30px}}
+@media (max-height:680px){.mux-in-art{width:110px;height:110px}}
 </style>
 
 <div class="app">
@@ -8394,9 +8403,9 @@ async function gaClick(btn){if(GA.busy)return;GA.busy=true;muxErr('');muxBusy(bt
  try{const u=await gaSignIn();if(u){await gaApply(u);gaDone()}}catch(e){const m=gaMsg(e);if(m)muxErr(m)}finally{GA.busy=false;muxBusy(btn,false)}}
 const gaWarm=()=>{if(!gaReady()&&!GA.p)gaLoad().catch(()=>{})};
 onbOpen=function(){if(mq('#onb'))return;const bg=document.createElement('div');bg.className='modalbg mux-in';bg.id='onb';
- bg.innerHTML=`<div class="mux-in-w" role="dialog" aria-modal="true" aria-labelledby="muxInT"><div class="mux-in-art"><img class="mux-in-fen" src="${MASCOT.full||MASCOT.h||MASCOT.n}" alt="Fenrir, o lobo do BrutalChess"></div>
+ bg.innerHTML=`<div class="mux-in-w" role="dialog" aria-modal="true" aria-labelledby="muxInT"><div class="mux-in-art"><img class="mux-in-fen" src="ob-hero.webp" alt="Fenrir, o lobo do BrutalChess"></div>
   <div class="mux-in-wm" aria-label="BrutalChess"><b>Brutal</b><i>Chess</i></div>
-  <h1 id="muxInT">Xadrez com garra.</h1><p class="mux-in-sub">Bots com personalidade, aulas curtas e revisão lance a lance. Entre e seu perfil fica pronto num toque.</p>
+  <h1 id="muxInT">Xadrez com garra.</h1><p class="mux-in-sub">Bots, aulas curtas e revisão lance a lance.</p>
   <p class="mux-in-err" id="muxErr" role="alert" hidden></p>
   <button class="mux-g" id="muxG" type="button">${GSVG}Entrar com Google</button>
   <button class="mux-skip" id="muxSkip" type="button">Jogar sem conta</button>

@@ -18,7 +18,7 @@ jobs:
       - name: Web assets
         run: |
           mkdir -p apk/www
-          for f in index.html manifest.json fenrir.png fenrir_idle.webp fenrir_idle_slow.webp thumb.png brutal.mp3 avatars.json stockfish.js stockfish.wasm stockfish.wasm.js stockfish19.js stockfish19.wasm; do [ -e "$f" ] && cp "$f" apk/www/; done
+          for f in index.html manifest.json fenrir.png ob-hero.webp fenrir_idle.webp fenrir_idle_slow.webp thumb.png brutal.mp3 avatars.json stockfish.js stockfish.wasm stockfish.wasm.js stockfish19.js stockfish19.wasm; do [ -e "$f" ] && cp "$f" apk/www/; done
           for d in av boards memes music pieces pz sounds voice; do [ -d "$d" ] && cp -r "$d" apk/www/; done
           echo "window.BC_APK_VER=${{ github.run_number }};" > apk/www/apkver.js
       - name: Android project
