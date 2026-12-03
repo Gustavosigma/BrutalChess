@@ -2916,6 +2916,14 @@ body.arcplay{overscroll-behavior:none}
  html body #playSetup #startBot{position:sticky;bottom:0;z-index:3;box-shadow:0 -14px 18px 4px var(--s1,#12151b)}
  #playSetup .tcseg button{padding-left:4px;padding-right:4px}
 }
+
+details.pfd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+details.pfd>summary::-webkit-details-marker{display:none}
+details.pfd>summary h2{margin:0}
+details.pfd>summary::after{content:'';width:8px;height:8px;border-right:2px solid #8b95a6;border-bottom:2px solid #8b95a6;transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 0}
+details.pfd[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.pfd[open]>summary{margin-bottom:12px}
+#pfAch{max-height:420px;overflow:auto}
 </style>
 
 <div class="app">
@@ -3173,19 +3181,19 @@ body.arcplay{overscroll-behavior:none}
   <section class="view" id="v-perfil" hidden>
    <div class="pfh" id="pfHead"><div class="pfh-id"><button class="pav pfh-av" id="pfAv" type="button" title="Trocar foto" aria-label="Trocar foto">V</button><div class="pfh-txt"><div class="pfh-kick" id="pfLvl">Nível 1</div><h1 id="pfName">Você</h1><div class="pfh-meta" id="pfMeta"></div></div><div class="pfh-act"><button class="btn sm pfcardbtn" id="pfCardBtn" type="button"><svg class="i" data-i="id-card"></svg>Card de jogador</button><button class="btn sm ghost" type="button" data-settings><svg class="i" data-i="palette"></svg><span>Personalizar</span></button></div></div><div class="pfh-xp"><div class="lvl"><span id="pfXpT"></span><span id="pfXpN"></span></div><div class="xpbar"><i id="pfXp"></i></div></div><div class="pfh-st" id="pfHSt"></div></div>
    
-<div class="card" style="margin-bottom:14px"><h2><svg class="i" data-i="sparkles" style="color:#26c2a3"></svg>Classificação dos seus lances</h2><div class="trophy" id="pfTrophy"></div></div>
+<details class="card pfd" style="margin-bottom:14px"><summary><h2><svg class="i" data-i="sparkles" style="color:#26c2a3"></svg>Classificação dos seus lances</h2></summary><div class="trophy" id="pfTrophy"></div></details>
    <div class="grid g2">
     <div class="card"><h2><svg class="i" data-i="award" style="color:var(--gold)"></svg>Conquistas <span class="tag" id="pfAchN"></span></h2><div class="list" id="pfAch"></div></div>
     <div class="side">
      <div class="card" id="acct"></div>
      <div class="card"><h2><svg class="i" data-i="trophy" style="color:var(--gold)"></svg>Ranking</h2><div class="list" id="rankList"><p class="mut small" style="margin:0">Carregando…</p></div></div>
      <div class="card"><h2><svg class="i" data-i="palette" style="color:#c07ae0"></svg>Aparência e sons</h2><p class="mut small" style="margin-top:0">Peças, tabuleiro, sons e movimento.</p><label class="f" for="setName">Seu nome</label><input type="text" id="setName" maxlength="20"><div class="row" style="margin-top:12px"><button class="btn blue" style="flex:1" data-settings><svg class="i" data-i="sliders-horizontal"></svg>Personalizar</button><button class="btn" style="flex:1" data-tour><svg class="i" data-i="circle-help"></svg>Ver tutorial</button></div></div>
-     <div class="card"><h2><svg class="i" data-i="medal" style="color:var(--gold)"></svg>Recordes pessoais</h2><div class="recs" id="pfRec"></div></div>
-     <div class="card"><h2><svg class="i" data-i="history"></svg>Linha do tempo</h2><div id="pfTl"></div></div>
-     <div class="card"><h2><svg class="i" data-i="chart-line"></svg>Números</h2><div id="pfNums" class="cnt" style="grid-template-columns:1fr auto"></div></div>
-     <div class="card"><h2><svg class="i" data-i="swords"></svg>Partidas contra bots</h2><div class="list" id="pfBots" style="max-height:420px;overflow:auto"></div></div>
-     <div class="card"><h2><svg class="i" data-i="list-checks"></svg>Partidas analisadas</h2><div class="list" id="pfGames"></div></div>
-     <div class="card"><h2>Dados</h2><p class="mut small" style="margin-top:0">O progresso fica salvo neste navegador. Faça um backup para não perder nada.</p><div class="row bk-b" style="margin-bottom:10px"><button class="btn sm" data-bkx><svg class="i" data-i="download"></svg>Exportar backup (.json)</button><button class="btn sm" data-bki><svg class="i" data-i="upload"></svg>Importar backup</button></div><div class="row"><button class="btn sm red" id="pfReset">Apagar progresso</button><span id="pfConfirm" hidden class="row"><span class="small">Tem certeza?</span><button class="btn sm red" id="pfYes">Sim, apagar</button><button class="btn sm" id="pfNo">Cancelar</button></span></div></div>
+     <details class="card pfd"><summary><h2><svg class="i" data-i="medal" style="color:var(--gold)"></svg>Recordes pessoais</h2></summary><div class="recs" id="pfRec"></div></details>
+     <details class="card pfd"><summary><h2><svg class="i" data-i="history"></svg>Linha do tempo</h2></summary><div id="pfTl"></div></details>
+     <details class="card pfd"><summary><h2><svg class="i" data-i="chart-line"></svg>Números</h2></summary><div id="pfNums" class="cnt" style="grid-template-columns:1fr auto"></div></details>
+     <details class="card pfd"><summary><h2><svg class="i" data-i="swords"></svg>Partidas contra bots</h2></summary><div class="list" id="pfBots" style="max-height:420px;overflow:auto"></div></details>
+     <details class="card pfd"><summary><h2><svg class="i" data-i="list-checks"></svg>Partidas analisadas</h2></summary><div class="list" id="pfGames"></div></details>
+     <details class="card pfd"><summary><h2>Dados</h2></summary><p class="mut small" style="margin-top:0">O progresso fica salvo neste navegador. Faça um backup para não perder nada.</p><div class="row bk-b" style="margin-bottom:10px"><button class="btn sm" data-bkx><svg class="i" data-i="download"></svg>Exportar backup (.json)</button><button class="btn sm" data-bki><svg class="i" data-i="upload"></svg>Importar backup</button></div><div class="row"><button class="btn sm red" id="pfReset">Apagar progresso</button><span id="pfConfirm" hidden class="row"><span class="small">Tem certeza?</span><button class="btn sm red" id="pfYes">Sim, apagar</button><button class="btn sm" id="pfNo">Cancelar</button></span></div></details>
     </div>
    </div>
    <p class="foot-note">Motor: Stockfish (GPL). Puzzles: banco aberto do Lichess (CC0). Peças e sons: coleção do Lichess (cburnett, merida, california, cardinal, maestro, staunty, pixel, horsey, alpha, companion, kosal; sons de Enigmahack e outros; licenças GPL/AGPL/CC BY-NC-SA). Personagens: Avataaars (Pablo Stanley) e Bottts via DiceBear. Ícones: Lucide.</p>

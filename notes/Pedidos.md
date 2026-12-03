@@ -189,3 +189,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 04/12: Conta com senha corrigida (erro de escopo GA impedia criar); Perfil mostra Sair, Editar nome/@ e esconde Google quando logado; testado com Firebase real.
 - 12-03 Troca rápida de abas: snapshot da transição cobria a barra; barra fora da transição + sem transição sobreposta. (Perfil/PC pendentes)
 - 12-03 Transição de abas (View Transition) desativada: bug de sobreposição persistia.
+- 12-03 Perfil enxuto: 7 cards secundários recolhidos (details) e lista de conquistas com rolagem.
