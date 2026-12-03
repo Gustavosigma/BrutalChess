@@ -181,3 +181,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 03/12: Online: corrigido bug da peça voltando (checagem de amigo online roubava a conexão da partida); sem avaliação/dica/desfazer/análise durante partida online; chat escrito; emojis animados reais + aplausos; limitador anti-spam progressivo.
 - 03/12: Online: modo Análise bloqueado durante a partida (sai sozinho se estiver ligado).
 - 03/12: Online: partida termina quando o tempo do adversário zera (não depende mais do aparelho dele) e, se ele cair por 30s, opção Reivindicar vitória/Esperar.
+- 04/12: Online: lances voltam a chegar ao adversário (conexão nova da partida não era usada); @ aceita maiúsculas; erro de senha desativada no Firebase explicado.
