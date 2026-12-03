@@ -7950,21 +7950,21 @@ window.fxSay=(t,o)=>{try{(window.fxSayImpl||fxSayDefault)(t,o||{})}catch(e){}};
 
 /* ---------- narrador: frases (sem repetir em sequência) ---------- */
 const FXT={
- abre:['Rola a bola! Começa a partida no BrutalChess.','Tudo pronto, juiz autoriza, começa o jogo!','Primeiro lance na mesa. Vamos ver quem manda hoje.','Abriu o placar de lances: {m}. Começou!','Começa o clássico! Tabuleiro cheio, coração na mão.','Saída de bola com {m}. Jogo jogado!'],
- calmo:['Trabalha a peça, sem pressa...','Toca de lado, procura espaço.','Jogo estudado, cada um no seu canto.','Movimenta {p} para {sq}. Paciência.','Partida morna, mas o lobo tá de olho.','Cozinhando a posição em fogo baixo.','{m}. Lance de quem sabe o que quer.','Vai rodando a bola no meio-campo.'],
- xeque:['XEQUE! O rei sente o perigo!','Xeque em {sq}! Corre, rei, corre!','Olha o xeque! Tem que resolver agora!','Xequezinho para esquentar o jogo.','XEQUE! A defesa tá sem cobertura!','Pressão no rei: {m}!','Xeque! O rei vai ter que se mexer.'],
- captura:['Tomou {c}! Roubada de bola.','Levou {c} em {sq}. Desarme limpo.','Pegou {c}! Quem não marca, toma.','Captura em {sq}. Segue o jogo.','{m}: comeu {c} e nem pediu licença.','Bola recuperada: caiu {c}.','Troca de peças, o jogo vai abrindo.'],
- grande:['CAIU {C}! Que lance!','Levou {c}! O estádio vem abaixo!','MEU DEUS, {C} FOI EMBORA!','Que pancada: perdeu {c} em {sq}!','{C} no papo! Isso muda o jogo!'],
- brilha:['{P}','{P} Que coisa linda!','BRILHANTE! {P}','Não acredito! {P} Lance de cinema!','{P} Sacrifício de quem tem coragem!','É DE PLACA! {m}!','Isso é arte, minha gente! {m}!!'],
- otimo:['Lance de mestre: {m}.','Que lance! {m}, exatamente o que a posição pedia.','Classe pura: {m}.','Bonito demais! {m}.'],
- capi:['CAPIVARADAAA! Inacreditável!','Ih, entregou! Capivarada histórica!','NÃO, NÃO, NÃO! Que capivarada!','Silêncio no estádio... que lance foi esse?','Ele deu de presente! Capivarada!','Isso não se faz com o torcedor! {m}?!','A capivara entrou em campo!'],
- erro:['Ihhh, escorregou feio.','Lance duvidoso, a torcida não gostou.','Errou o passe! {m} não era por aí.','Hmm, deixou espaço para o contra-ataque.'],
- perdeu:['Perdeu a chance! Estava ali, na cara do gol!','Era só empurrar pra rede... e não foi!','A chance passou e ninguém viu.'],
- virada:['VIROU! O jogo mudou de dono!','Reviravolta! Quem estava perdendo agora sorri!','Que virada, minha gente!','O jogo virou de cabeça pra baixo!'],
- roque:['Roque feito: rei guardado no vestiário.','Rocou! Rei protegido, torre no jogo.','Fecha a casinha: roque.'],
- promo:['PROMOVEU! Nasce uma nova dama!','O peão chegou lá! Coroação!','Promoção! Esse peão subiu na vida!'],
- mate:['XEQUE-MATE! É FIM DE JOGO!','ACABOOOU! XEQUE-MATE!','É MATE! Pode apagar a luz do estádio!','Xeque-mate! Que final, que final!','FIM! O rei não tem pra onde ir!','MATE! Vai pro replay, minha gente!'],
- empate:['Fim de papo: empate.','Ninguém ganha hoje. Empate!','Divisão de pontos. Apito final.']};
+ abre:['Boa abertura. Joga com calma.','Começou. Foque no centro e desenvolva as peças.'],
+ calmo:['Posição equilibrada.','Sem pressa: melhore a peça pior.','{m}. Lance sólido.'],
+ xeque:['Xeque em {sq}.','Xeque. O rei precisa responder.','{m}: xeque.'],
+ captura:['Captura de {c} em {sq}.','{m}: levou {c}.','Troca de peças.'],
+ grande:['Perdeu {c}. Isso pesa na partida.','{C} saiu do tabuleiro em {sq}.','Captura grande: {c}.'],
+ brilha:['Lance brilhante: {m}.','Que ideia. {m} é difícil de ver.','Brilhante. {m}.'],
+ otimo:['Ótimo lance: {m}.','{m}, exatamente o que a posição pedia.'],
+ capi:['Esse lance entregou a partida. Respire e procure recuperar.','Erro grave. Ainda dá para lutar.','Capivarada. Acontece, segue o jogo.'],
+ erro:['Lance impreciso.','{m} deixou espaço para o adversário.','Havia algo melhor.'],
+ perdeu:['A chance estava ali e passou.','Dava para ganhar vantagem nesse lance.'],
+ virada:['A partida virou.','Mudança de rumo: a vantagem trocou de lado.'],
+ roque:['Roque feito. Rei seguro.','Rei protegido, torre no jogo.'],
+ promo:['Promoção! Nasce uma nova dama.','O peão chegou ao fim do tabuleiro.'],
+ mate:['Xeque-mate.','Fim de jogo: xeque-mate.'],
+ empate:['Empate.','Ninguém vence desta vez.']};
 const FXPN={p:'o peão',n:'o cavalo',b:'o bispo',r:'a torre',q:'a dama',k:'o rei'};
 const FXSH={p:'OLHA O PEÃOOO!',n:'OLHA O CAVALOOO!',b:'OLHA O BISPOOO!',r:'OLHA A TORREEE!',q:'OLHA A DAMAAA!',k:'OLHA O REEEI!'};
 function fxLine(cat,mv){const L=FXT[cat]||FXT.calmo,u=FX.used[cat]=FX.used[cat]||[];let pool=L.map((_,i)=>i).filter(i=>!u.includes(i));if(!pool.length){u.length=0;pool=L.map((_,i)=>i).filter(i=>i!==FX.lastI)}
@@ -7973,8 +7973,8 @@ function fxLine(cat,mv){const L=FXT[cat]||FXT.calmo,u=FX.used[cat]=FX.used[cat]|
 function fxBoardWrap(){const id=curView==='analise'?'#bAn':'#bPlay';const b=$(id);return b&&b.closest('.boardwrap')||b&&b.parentElement}
 function fxCap(txt,it){const w=fxBoardWrap();if(!w)return;let c=w.querySelector(':scope>.fxcap');
  if(!c){if(getComputedStyle(w).position==='static')w.style.position='relative';c=document.createElement('div');c.className='fxcap';c.setAttribute('role','status');c.setAttribute('aria-live','polite');c.innerHTML=`<img class="fxw" alt="" src="${MASCOT.h||MASCOT.n||''}"><span class="fxt"></span><button type="button" class="fxrec" hidden data-fxrec>${icon('video')}Gravar</button>`;w.appendChild(c)}
- c.querySelector('.fxt').textContent=txt;c.className='fxcap on i'+it;const r=c.querySelector('.fxrec');r.hidden=!(FX.recOk&&it>=2&&FX.log);clearTimeout(FX.capT);FX.capT=setTimeout(()=>c.classList.remove('on'),it>=2?5200:3400)}
-function fxNarrate(cat,it,mv,ctx){const now=performance.now();if(it<3&&now-FX.last<(it>=2?2200:3800))return;FX.last=now;const t=fxLine(cat,mv);
+ c.querySelector('.fxt').textContent=txt;c.className='fxcap on i'+it;const r=c.querySelector('.fxrec');r.hidden=true;clearTimeout(FX.capT);FX.capT=setTimeout(()=>c.classList.remove('on'),it>=2?5200:3400)}
+function fxNarrate(cat,it,mv,ctx){const now=performance.now();if(cat!=='mate'&&cat!=='empate'){if(it<2)return;if(now-FX.last<(it>=3?12000:25000)||Math.random()<.35)return}FX.last=now;const t=fxLine(cat,mv);
  if(ctx&&it>=2)FX.log=Object.assign({text:t,it},ctx);fxCap(t,it);fxSay(t,{intensidade:it});if(it>=3)try{hap('bril')}catch(e){}}
 /* partida ao vivo: material, xeque, mate; com Avaliação ligada (já conta como ajuda) usa a variação dela */
 function fxEvRead(){const b=$('#piEv b');if(!b)return null;const t=b.textContent.trim();if(/^-?M/.test(t))return t[0]==='-'?0:1;if(t==='1-0')return 1;if(t==='0-1')return 0;const v=parseFloat(t);return isFinite(v)?1/(1+Math.exp(-0.00368208*v*100)):null}
