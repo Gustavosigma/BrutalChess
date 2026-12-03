@@ -7126,7 +7126,7 @@ function startTour(from){if(TUT.on)return;TUT.on=true;try{document.activeElement
  document.body.appendChild(el);$('#tSkip').onclick=()=>{snd('click');endTour()};
  $('#tNext').onclick=()=>{const st=TSTEPS[TUT.i];if(st&&st.choice){$('#tNext').classList.remove('pulse');tutOk(1200);return}snd('click');tutGo(TUT.i+1)};
  TUT.int=setInterval(tutPos,120);tutGo(typeof from==='number'?from:0)}
-function tutSay(html,m,mute){const t=$('#tut');if(!t)return;m=m==='t'?'t':'n';const img=t.querySelector('.tava');img._base=MASCOT[m||'n']||MASCOT.n;img.src=img._base;const tx=t.querySelector('.tx');FENX.skip(tx);tx.innerHTML=html;const _vo=!mute&&S.set.voice&&(S.set.vmode||'arcade')==='arcade';if(_vo){stopVoice();typeOut(tx,'f')}else if(!mute)speak(html);FENX.say(t.querySelector('.tcoach'),t.querySelector('.tcoach .cb'),tx,img,!_vo)}
+function tutSay(html,m,mute){const t=$('#tut');if(!t)return;m=m==='t'?'t':'n';const img=t.querySelector('.tava');img._base=MASCOT[m||'n']||MASCOT.n;img.src=img._base;const tx=t.querySelector('.tx');FENX.skip(tx);tx.innerHTML=html;tx.style.display='block';tx.style.minHeight='';tx.style.minHeight=tx.getBoundingClientRect().height+'px';const _vo=!mute&&S.set.voice&&(S.set.vmode||'arcade')==='arcade';if(_vo){stopVoice();typeOut(tx,'f')}else if(!mute)speak(html);FENX.say(t.querySelector('.tcoach'),t.querySelector('.tcoach .cb'),tx,img,!_vo)}
 function tutGo(i){const t=$('#tut');if(!t)return;$$('.modal').forEach(m=>m.style.paddingBottom='');while(i<TSTEPS.length&&((TSTEPS[i].ifSet&&!document.querySelector('.modalbg[data-kind="settings"]'))||(TSTEPS[i].lv&&!TSTEPS[i].lv.includes(tutLv()))||(TSTEPS[i].desk&&innerWidth<1025)))i++;if(i>=TSTEPS.length)return endTour();TUT.i=i;const st=TSTEPS[i];TUT.wait=st.wait||null;TUT.chosen=false;TUT.saidPick=false;
  t.classList.toggle('lite',!!st.lite);t.classList.toggle('soft',!!st.soft);t.querySelector('.tprog i').style.width=(i/(TSTEPS.length-1)*100)+'%';tutSay(tutTxt(st),st.m);
  const P=t.querySelector('.tpanel');P.innerHTML='';const nb=$('#tNext');nb.classList.remove('pulse','pri');nb.hidden=!(st.skip||st.choice||(!st.wait&&!st.panel));nb.textContent=st.choice?'Confirmar escolha':'Próximo';if(st.choice)nb.classList.add('pri');
@@ -8370,6 +8370,7 @@ function gaMsg(e){const c=(e&&e.code)||'';
 function gaPic(u){return new Promise(ok=>{let done=false;const fin=v=>{if(!done){done=true;ok(v)}};const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';
  i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=128;c.getContext('2d').drawImage(i,0,0,128,128);fin(c.toDataURL('image/webp',.86))}catch(e){fin(null)}};i.onerror=()=>fin(null);setTimeout(()=>fin(null),5000);i.src=u})}
 async function gaApply(u){if(!u)return;const full=lvTxt(u.displayName||'',40);const first=nameClean(full.split(' ')[0])||nameClean(full);
+ try{const mt=u.metadata;if(mt&&mt.creationTime&&mt.lastSignInTime&&Math.abs(new Date(mt.lastSignInTime)-new Date(mt.creationTime))>6e4)S.tour=1}catch(e){}
  S.g={uid:u.uid,email:lvTxt(u.email||'',80),name:full,photo:u.photoURL||''};if(first)S.name=first;
  if(u.photoURL){const big=u.photoURL.replace(/=s\d+(-c)?$/,'=s128-c');const d=await gaPic(big);S.avImg=d||big;S.avatar='custom';S.g.photo=d||big}
  S.gaPopup=0;save();try{hdr()}catch(e){}try{renderAcct()}catch(e){}}
@@ -8709,7 +8710,7 @@ var FRIG=(()=>{
   const cr=await fb.auth().createUserWithEmailAndPassword(mailOf(u),p);try{await AC.claim(u,cr.user.uid,mailOf(u))}catch(e){if(e.code==='acx/taken'){try{await cr.user.delete()}catch(_){}throw e}}
   try{await cr.user.updateProfile({displayName:u})}catch(e){}S.unameT=Date.now();try{await cr.user.updateProfile({displayName:d||u})}catch(e){}setAcc(u,cr.user.uid,'pw',d)}
  async function login(u,p){const fb=await AC.load();let em=mailOf(u);try{const r=await AC.reg(u);if(r&&r.email)em=r.email}catch(e){}
-  const cr=await fb.auth().signInWithEmailAndPassword(em,p);setAcc(u,cr.user.uid,'pw',cr.user.displayName)}
+  const cr=await fb.auth().signInWithEmailAndPassword(em,p);S.tour=1;setAcc(u,cr.user.uid,'pw',cr.user.displayName)}
  window.acSignOut=async()=>{try{(await window.gaLoad()).auth().signOut()}catch(e){}S.acc=null;save();renderAcct();toast('Você saiu da conta','Seu progresso continua neste aparelho.','info')};
  /* ---------- telas ---------- */
  function view(root,kind,done){root.innerHTML='';const W=document.createElement('div');W.className='acx';root.appendChild(W);

@@ -213,3 +213,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 Tela de vitória: fala do bot/lobo não sobrepõe mais, avatar sem animação de pulo, rótulo curto
 Entrada: removida listra vermelha do mascote e reduzido tamanho (fonte 220px estava borrada)
 APK: login Google desativado no app (WebView não suporta redirect); usar e-mail
+Tutorial: sem tremor (altura do texto fixa) e não aparece em login de conta existente (e-mail ou Google já criado)
