@@ -8393,7 +8393,7 @@ function gaMsg(e){const c=(e&&e.code)||'';
  if(c==='auth/operation-not-allowed')return 'O login com Google está desligado no momento. Jogue sem conta por enquanto.';
  if(c==='auth/web-storage-unsupported')return 'Seu navegador está bloqueando o armazenamento do site. Saia da aba anônima ou libere cookies.';
  if(c==='mux/redirect-empty')return 'O Google não devolveu o login. Toque de novo: agora vou abrir numa janela.';
- return 'Não deu para entrar agora. Tente de novo em instantes.'+(c?' ('+c+(e&&e.message?': '+String(e.message).replace(/Firebase: /,'').slice(0,90):'')+')':'')}
+ return 'Não deu para entrar agora. Tente de novo em instantes.'+' ['+((c||'')+' '+String((e&&(e.message||e))||'').replace(/Firebase: /,'')).trim().slice(0,110)+' v3]'}
 function gaPic(u){return new Promise(ok=>{let done=false;const fin=v=>{if(!done){done=true;ok(v)}};const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';
  i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=128;c.getContext('2d').drawImage(i,0,0,128,128);fin(c.toDataURL('image/webp',.86))}catch(e){fin(null)}};i.onerror=()=>fin(null);setTimeout(()=>fin(null),5000);i.src=u})}
 async function gaApply(u){if(!u)return;const full=lvTxt(u.displayName||'',40);const first=nameClean(full.split(' ')[0])||nameClean(full);
