@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fenrir" class="exp-neutral" viewBox="0 0 220 243" width="220" height="243">
+<!-- Fenrir (BrutalChess) — SVG vetorial animável. Gerado por src/gen.py a partir de src/fenrir.tpl.svg.
+     Expressões: classe no <svg>: exp-neutral | exp-calm | exp-angry | exp-surprised | exp-thinking | exp-crown
+     Extras: .blink (pálpebras fechadas). Fala: girar #jaw com rotate(0..7 118 150). -->
+<style>
+  #fenrir{--ol:#170f16;--fur:#56475a;--furD:#3f3343;--furDD:#2c232e;--furL:#6c5a6a;--rim:#9c8797;--cr:#e6d4cd;--crD:#c8b1b2;--ear:#c8acb8;--earL:#eadbe0;--suit:#1e1a1f;--suitL:#2e2830;--shirt:#ece4ea;--shirtD:#b7a9b6;--gold:#efb22c;--goldD:#b47c17;--goldL:#ffd970}
+  #fenrir .ol{fill:none;stroke:var(--ol);stroke-linecap:round;stroke-linejoin:round}
+  #fenrir .s{stroke:var(--ol);stroke-width:1.7;stroke-linejoin:round}
+  #fenrir .fur{fill:var(--fur)} #fenrir .furD{fill:var(--furD)} #fenrir .furDD{fill:var(--furDD)} #fenrir .furL{fill:var(--furL)}
+  #fenrir .cr{fill:var(--cr)} #fenrir .crD{fill:var(--crD)}
+  #fenrir .rim{fill:none;stroke:var(--rim);stroke-linecap:round;stroke-linejoin:round}
+  #fenrir #brows path{transform-box:view-box;transition:transform .2s ease}
+  #fenrir #body{transform-box:view-box;transform-origin:110px 243px}
+  #fenrir.breathe #body{animation:fnBreath 4.2s ease-in-out infinite}
+  @keyframes fnBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.012)}}
+  /* ---- visibilidade por expressão ---- */
+  #fenrir #wrinkles,#fenrir #crown,#fenrir #hand,#fenrir #anger,#fenrir #lids,#fenrir #lidAngry,#fenrir #eyesWide,#fenrir #mouthO,#fenrir #smirk{display:none}
+  #fenrir.exp-neutral #smirk,#fenrir.exp-crown #smirk{display:inline}
+  #fenrir.exp-calm #glasses,#fenrir.exp-angry #glasses,#fenrir.exp-surprised #glasses,#fenrir.exp-thinking #glasses{display:none}
+  #fenrir.exp-crown #crown{display:inline}
+  #fenrir.exp-neutral #eyes,#fenrir.exp-crown #eyes{display:none}
+  #fenrir.exp-angry #anger,#fenrir.exp-angry #wrinkles{display:inline}
+  #fenrir.exp-thinking #hand{display:inline}
+  #fenrir.exp-surprised #eyesNormal,#fenrir.exp-surprised #lidHalf{display:none}
+  #fenrir.exp-surprised #eyesWide{display:inline}
+  #fenrir.exp-surprised #mouthO{display:inline}
+  #fenrir.exp-surprised #lipLine{display:none}
+  #fenrir.blink #lids{display:inline}
+  #fenrir.exp-angry #lidAngry{display:inline}
+  #fenrir.exp-angry #lidHalf{display:none}
+  /* ---- sobrancelhas ---- */
+  #browN{transform-origin:94px 92px} #browF{transform-origin:184px 104px}
+  #fenrir.exp-neutral #browN,#fenrir.exp-crown #browN{transform:translate(0,-15px) rotate(-3deg)}
+  #fenrir.exp-neutral #browF,#fenrir.exp-crown #browF{transform:translate(0,-11px) rotate(-8deg)}
+  #fenrir.exp-calm #browN{transform:translate(2px,5px) rotate(11deg)}
+  #fenrir.exp-calm #browF{transform:translate(-1px,3px) rotate(-13deg)}
+  #fenrir.exp-angry #browN{transform:translate(3px,9px) rotate(18deg)}
+  #fenrir.exp-angry #eyesNormal circle{transform:translate(-2px,3.5px)}
+  #fenrir.exp-angry #browF{transform:translate(-2px,5px) rotate(-20deg)}
+  #fenrir.exp-surprised #browN{transform:translate(0,-12px) rotate(-4deg)}
+  #fenrir.exp-surprised #browF{transform:translate(0,-10px) rotate(6deg)}
+  #fenrir.exp-thinking #browN{transform:translate(2px,5px) rotate(11deg)}
+  #fenrir.exp-thinking #browF{transform:translate(-1px,2px) rotate(-10deg)}
+</style>
+<g id="body">
+ <!-- ================= TERNO ================= -->
+ <g id="suit">
+  <path class="furL s" d="M88,198 L98,166 L150,170 L172,184 L168,198 L128,208 Z"/>
+  <path class="s" fill="var(--suit)" d="M2,243 L12,224 Q26,212 46,205 L92,190 L128,204 L168,188 L196,201 Q208,212 212,226 L218,243 Z"/>
+  <path fill="var(--suitL)" d="M12,226 Q28,212 52,204 L36,218 L22,243 L6,243 Z"/>
+  <path fill="var(--suitL)" d="M198,204 Q208,214 211,228 L215,243 L205,243 Q204,222 198,204 Z"/>
+  <path class="s" fill="var(--shirt)" d="M94,190 L128,204 L166,189 L160,214 L141,243 L118,243 L104,216 Z"/>
+  <path fill="var(--shirtD)" d="M104,216 L118,243 L126,243 L112,214 Z"/>
+  <!-- lapelas -->
+  <path class="s" fill="var(--suitL)" d="M46,205 L92,190 L106,214 L117,243 L92,243 L84,224 L60,212 Z"/>
+  <path fill="var(--suit)" d="M84,224 L92,243 L100,243 L90,224 Z"/>
+  <path class="s" fill="var(--suitL)" d="M168,188 L196,201 L186,214 L176,226 L164,243 L141,243 L159,214 Z"/>
+  <path class="rim" stroke="#4a4450" stroke-width="1" d="M50,207 L90,193 M170,191 L193,202"/>
+  <!-- colarinho -->
+  <path class="s" fill="var(--shirt)" d="M92,186 L128,203 L114,222 L99,204 Z"/>
+  <path class="s" fill="var(--shirt)" d="M168,185 L130,203 L150,220 L162,204 Z"/>
+  <path fill="var(--shirtD)" d="M128,203 L114,222 L110,214 Z M130,203 L150,220 L153,212 Z"/>
+  <!-- gravata -->
+  <path class="s" fill="#121014" d="M120,201 L139,200 L137,214 L123,215 Z"/>
+  <path class="s" fill="#121014" d="M123,214 L137,213 L147,243 L115,243 Z"/>
+  <path fill="#2e2a33" d="M128,217 L132,217 L136,243 L128,243 Z" opacity=".6"/>
+ </g>
+ <!-- broche: rei de xadrez dourado -->
+ <g id="pin" transform="translate(80 223) rotate(-10) scale(1.35)">
+  <path class="s" stroke-width="1.1" fill="var(--gold)" d="M-1.1,-13 h2.2 v1.6 h1.6 v2 h-1.6 v1.2 Q4.2,-7.4 3.6,-4.6 Q3,-3.2 1.8,-2.8 L3,4 L5.4,5 L5.4,8 L-5.4,8 L-5.4,5 L-3,4 L-1.8,-2.8 Q-3,-3.2 -3.6,-4.6 Q-4.2,-7.4 -1.1,-8.2 v-1.2 h-1.6 v-2 h1.6 Z"/>
+  <path fill="var(--goldD)" d="M1.8,-2.8 L3,4 L5.4,5 L5.4,8 L1.2,8 L0.4,-2.6 Z M3.6,-4.6 Q3,-3.2 1.8,-2.8 L0.6,-3 Q2.6,-4.6 2.4,-7.4 Q4,-6.6 3.6,-4.6 Z"/>
+  <path fill="var(--goldL)" d="M-2.6,-6.4 Q-2.4,-7.6 -1,-7.8 L-1.6,-5 Z M-4.4,5.6 h2.4 v1.2 h-2.4 Z"/>
+ </g>
+
+ <g id="head">
+  <!-- sombra do pescoço (fica atrás da mandíbula) -->
+  <path class="furL" d="M106,158 L174,168 L168,186 L140,197 L98,190 Z"/>
+  <path class="furD" d="M118,178 L166,182 L150,194 L124,192 Z" opacity=".6"/>
+
+  <!-- ================= BOCA (interior, atrás da mandíbula) ================= -->
+  <g id="mouth">
+   <g id="mouthOpen">
+    <path fill="#2a0e14" d="M124,146 Q152,140 175,153 L172,170 L150,171 L126,158 Z"/>
+    <path fill="#b9475a" d="M140,161 Q157,156 171,161 L170,170 L146,170 Z"/>
+    <path fill="#efe9ea" d="M165,152.6 L169.5,154 L168,157.6 Z"/>
+   </g>
+  </g>
+
+  <!-- ================= MANDÍBULA (gira em torno de 118,150) ================= -->
+  <g id="jaw">
+   <path class="cr" d="M116,147 Q152,144 175,155 Q177,165 170,173 L174,178 L163,178 Q156,182 147,181 L114,175 Z"/>
+   <path class="crD" d="M120,171 L160,177 Q155,181 147,181 L116,176 Z"/>
+   <path class="ol" stroke-width="1.8" d="M175,156 Q177,165 170,173 L174,178 L163,178 Q156,182 146,181"/>
+   <path class="ol" stroke-width="1.2" stroke-dasharray="34 200" d="M175,155.6 Q152.2,147.3 128,150.2"/>
+  </g>
+
+  <!-- ================= PELO DA CABEÇA ================= -->
+  <path id="headFur" class="fur s" d="{{HEAD}}"/>
+  <path class="furD" d="{{MANE_D}}"/>
+  <path class="furD" d="{{MANE_D2}}"/>
+  <!-- ================= ORELHAS ================= -->
+  <g id="ears">
+   <g id="earF">
+    <path class="fur s" d="M124,66 Q140,40 159,22 Q166,16 170,24 Q174,54 179,88 Z"/>
+    <path fill="var(--ear)" d="M140,64 Q150,46 162,32 Q166,52 167,76 Z"/>
+    <path fill="var(--earL)" d="M151,56 Q156,44 162,37 Q163,50 162,62 Z"/>
+    <path class="furD" d="M146,70 L154,56 L156,66 L162,58 L166,78 Z"/>
+    <path class="rim" stroke-width="1.6" d="M160,26 Q145,42 130,62"/>
+   </g>
+   <g id="earN">
+    <path class="fur s" d="M46,100 Q54,52 64,11 Q70,3 76,10 Q92,34 110,64 Z"/>
+    <path fill="var(--ear)" d="M57,90 Q61,58 67,25 Q82,44 95,66 L78,80 Z"/>
+    <path fill="var(--earL)" d="M61,74 Q63,50 67,30 Q76,44 84,58 Z"/>
+    <path class="furD" d="M64,92 L70,74 L74,82 L82,68 L88,80 L95,66 L100,86 Z"/>
+    <path class="rim" stroke-width="2" d="M50,94 Q56,52 65,14"/>
+   </g>
+  </g>
+
+  <path class="fur" d="{{FRONT}}"/>
+  <path class="ol" stroke-width="1.7" d="{{FRONT_OL}}"/>
+  <path class="furL" d="{{FORE_L}}"/>
+  <path class="furD" d="{{FORE_D}}"/>
+  <path class="rim" stroke-width="1.4" opacity=".65" d="{{RIMS}}"/>
+  
+  <!-- ================= FOCINHO / BOCHECHAS ================= -->
+  <g id="muzzle">
+   <path id="cheek" class="cr" d="{{CHEEK}}"/>
+   <path class="crD" d="M88,172 L98,182 L112,176 L124,164 L116,170 L100,175 Z"/>
+   <path class="crD" d="M128,150 L174,155 L176,158 Q150,154 130,156 Z" opacity=".0"/>
+   <!-- ponte do focinho -->
+   <path class="fur" d="M130,128 Q140,116 152,112 Q164,113 174,119 L176,129 L160,131 Z"/>
+   <path class="furD" d="M140,124 Q150,116 162,116 Q152,120 146,128 Z"/>
+   <path class="ol" stroke-width="1.6" d="M148,112 Q161,113 173,120"/>
+   <!-- contorno da frente do focinho -->
+   <path class="ol" stroke-width="1.8" d="M185,141 Q189,149 175,155.5"/>
+  </g>
+
+  <!-- ================= OLHOS ================= -->
+  <g id="eyes">
+   <path class="furDD" d="M90,106 Q112,95 142,104 L142,122 Q118,130 96,121 Z M149,111 Q166,104 184,112 L182,127 Q164,131 151,125 Z"/>
+   <g id="eyesNormal">
+    <path fill="#f6f2f4" class="s" d="M99,111 Q104,101 118,101 Q131,102 136,110 Q131,122 117,123 Q104,122 99,111 Z"/>
+    <circle cx="124" cy="109" r="8" fill="#0e0c10"/>
+    <circle cx="121.2" cy="106.6" r="1.9" fill="#fff"/>
+    <path fill="#f6f2f4" class="s" d="M156,117 Q161,110 170,110 Q178,112 179,118 Q174,126 165,126 Q158,124 156,117 Z"/>
+    <circle cx="173" cy="115.6" r="5.6" fill="#0e0c10"/>
+    <circle cx="171.3" cy="113.7" r="1.3" fill="#fff"/>
+    <!-- pálpebra superior pesada (olhar "entediado" do lobo) -->
+    <g id="lidHalf">
+     <path class="furDD" d="M96,98 L140,100 L138,112 Q120,103 98,106 Z M153,106 L183,107 L181,113 Q168,110 156,118 Z"/>
+     <path class="ol" stroke-width="3.4" d="M97,106 Q119,103 138,112 M156,118 Q168,110 181,113"/>
+    </g>
+   </g>
+   <g id="eyesWide">
+    <ellipse cx="117" cy="111" rx="16" ry="17" fill="#f6f2f4" class="s" stroke-width="2.6"/>
+    <circle cx="119" cy="112" r="4.6" fill="#0e0c10"/>
+    <circle cx="117.6" cy="110.4" r="1.2" fill="#fff"/>
+    <ellipse cx="169" cy="116" rx="10" ry="13.5" fill="#f6f2f4" class="s" stroke-width="2.4"/>
+    <circle cx="171" cy="117" r="3.4" fill="#0e0c10"/>
+   </g>
+  </g>
+  <!-- pálpebras: piscada (fechado) e bravo (meio-fechado, inclinado) -->
+  <g id="lids">
+   <path class="fur" d="M95,100 Q118,94 140,103 L139,118 Q118,127 97,117 Z M153,107 Q168,103 183,110 L181,125 Q166,129 154,123 Z"/>
+   <path class="ol" stroke-width="2.2" d="M100,114 Q118,121 136,113 M157,120 Q168,124 179,119"/>
+  </g>
+  <g id="lidAngry">
+   <path class="furDD" d="M96,98 L140,100 L139,116 Q120,104 98,104 Z M153,104 L184,107 L182,110 Q168,110 156,118 Z"/>
+   <path class="ol" stroke-width="3.8" d="M97,104 Q120,104 139,116 M156,118 Q168,110 182,110"/>
+  </g>
+
+  <!-- rugas de raiva no focinho -->
+  <g id="wrinkles"><path class="ol" stroke-width="1.4" d="M146,121 Q151,117 157,118 M150,126 Q155,122 161,123 M140,104 Q144,108 143,113"/></g>
+  <!-- ================= SOBRANCELHAS ================= -->
+  <g id="brows">
+   <path id="browN" fill="#141116" d="M80,98 Q86,90 96,87 L98,83 L104,86 L110,82 L114,86 Q130,86 145,99 Q134,96 122,95.5 Q102,94 80,98 Z"/>
+   <path id="browF" fill="#141116" d="M145,107 Q152,99 162,97 L166,93 L170,97 Q182,97 191,109 Q181,103 170,103 Q157,103 145,107 Z"/>
+  </g>
+
+  <!-- ================= TRAÇOS DA BOCA (fechada) ================= -->
+  <g id="mouthClosed">
+   <path id="lipLine" class="ol" stroke-width="1.9" stroke-dasharray="40 200" d="M177,159.5 L175,155.5 Q152.2,147.1 128,150"/>
+   <path id="smirk" class="ol" stroke-width="1.8" d="M97,133 Q101,131 103,134 Q106,139 106,146"/>
+  </g>
+  <g id="mouthO">
+   <path fill="#2a0e14" class="s" d="M149,151 Q160,146 167,153 Q170,163 161,169 Q150,170 147,160 Z"/>
+   <path fill="#b9475a" d="M150,163 Q158,159 165,164 Q161,169 154,168 Z"/>
+  </g>
+
+  <!-- ================= ÓCULOS ================= -->
+  <g id="glasses">
+   <path class="ol" stroke-width="3.2" d="M90,100 L54,93"/>
+   <path fill="#0c0a0e" class="s" d="M87,98 L146,102 Q146,118 140,127 Q119,132 101,127 Q90,121 87,98 Z"/>
+   <path fill="#0c0a0e" class="s" d="M150,106 L195,110 Q194,124 188,132 Q171,136 158,132 Q151,122 150,106 Z"/>
+   <path class="ol" stroke-width="3.4" d="M85,98 L146,102 L150,106 L197,110"/>
+   <path fill="#2b2731" d="M97,104 L133,106 L103,120 Z M158,111 L182,113 L162,123 Z" opacity=".85"/>
+  </g>
+
+  <!-- nariz -->
+   <g id="nose">
+    <path fill="#121015" class="s" d="M169,129 C169,120 184,116 196,121 C201,127 198,139 188,143 C178,146 169,139 169,129 Z"/>
+    <path fill="#3e3844" d="M175,123 Q184,119 191,121 Q184,124 177,127 Z"/>
+    <path fill="#000" d="M188,135 Q192,133 194,135 Q192,138 189,138 Z" opacity=".8"/>
+   </g>
+  <!-- ================= COROA ================= -->
+  <g id="crown" transform="translate(-8 15) rotate(-7 132 30) scale(1.08)">
+   <path class="s" fill="var(--gold)" d="M108,40 L102,14 L119,27 L131,3 L142,24 L159,10 L157,36 Z"/>
+   <path fill="var(--goldD)" d="M131,3 L142,24 L159,10 L157,36 L132,38 Z"/>
+   <path fill="var(--goldL)" d="M106,20 L117,30 L112,36 Z M129,10 L131,30 L124,28 Z"/>
+   <path class="s" fill="var(--gold)" d="M106,37 L158,33 L159,43 L108,47 Z"/>
+   <path fill="var(--goldD)" d="M108,44 L159,40 L159,43 L108,47 Z"/>
+   <circle class="s" stroke-width="1.3" cx="102" cy="13" r="2.8" fill="var(--gold)"/><circle class="s" stroke-width="1.3" cx="131" cy="3" r="2.8" fill="var(--gold)"/><circle class="s" stroke-width="1.3" cx="159" cy="9" r="2.8" fill="var(--gold)"/>
+  </g>
+  <!-- ================= SÍMBOLO DE RAIVA ================= -->
+  <g id="anger" transform="translate(190 64)" fill="none" stroke-linecap="round">
+   <g stroke="#2a0c0c" stroke-width="5.4"><path d="M-9,-3 Q-3,-3 -3,-9 M3,-9 Q3,-3 9,-3 M9,3 Q3,3 3,9 M-3,9 Q-3,3 -9,3"/></g>
+   <g stroke="#e0322e" stroke-width="3.2"><path d="M-9,-3 Q-3,-3 -3,-9 M3,-9 Q3,-3 9,-3 M9,3 Q3,3 3,9 M-3,9 Q-3,3 -9,3"/></g>
+  </g>
+ </g>
+
+ <!-- ================= MÃO (pensativo) ================= -->
+ <g id="hand">
+  <path class="s" fill="var(--suit)" d="M112,243 L124,214 L172,211 L180,243 Z"/>
+  <path class="s" fill="var(--shirt)" d="M123,214 L172,211 L173,219 L124,222 Z"/>
+  <path class="s" fill="#3c3140" d="M122,215 Q110,198 120,184 Q132,170 150,168 L168,163 Q181,161 182,170 Q182,178 173,180 Q184,185 179,194 Q185,201 176,207 Q175,216 160,218 Q140,222 122,215 Z"/>
+  <path fill="#52445a" d="M122,190 Q134,174 152,171 L168,166 Q176,166 176,170 Q160,172 150,178 Q136,182 126,196 Z"/>
+  <path class="ol" stroke-width="1.4" d="M173,180 Q161,182 151,187 M179,194 Q167,195 157,197 M176,207 Q167,208 159,208 M150,178 Q140,184 134,196"/>
+ </g>
+ </g>
+</g>
+</svg>

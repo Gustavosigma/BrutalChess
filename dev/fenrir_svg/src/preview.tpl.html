@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fenrir SVG — prévia</title>
+<style>
+  :root{--bg:#1b1a1f;--ink:#e9e4ea;--mut:#8f8796;--line:#34313a;--acc:#e8823a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:1180px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+  h1{font-size:18px;font-weight:600;margin:0 0 4px} p.sub{color:var(--mut);margin:0 0 16px}
+  .stage{background:#26242b;border:1px solid var(--line);border-radius:6px;display:flex;justify-content:center;padding:12px}
+  .stage svg{width:100%;max-width:440px;height:auto;display:block}
+  .bar{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+  button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}
+  button:hover{border-color:#5a5562} button.on{border-color:var(--acc);color:var(--acc)}
+  button.talk{background:var(--acc);border-color:var(--acc);color:#1b1a1f;font-weight:600}
+  label{color:var(--mut);display:flex;gap:8px;align-items:center;margin-top:8px}
+  input[type=range]{flex:1;accent-color:var(--acc)}
+  .meter{height:4px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--acc)}
+  .refs h2{font-size:14px;font-weight:600;margin:0 0 4px} .refs p{color:var(--mut);margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  figure{margin:0;border-top:1px solid var(--line);padding-top:6px;cursor:pointer}
+  figure img{width:100%;height:auto;display:block}
+  figcaption{color:var(--mut);font-size:12px}
+  figure.hit figcaption{color:var(--acc)}
+  .cmp{margin-top:18px} .cmp img{width:100%;max-width:440px;display:block;margin:0 auto}
+  @media (max-width:820px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+ <section>
+  <h1>Fenrir — SVG vetorial</h1>
+  <p class="sub">Desenho único; expressões por classe; boca e mandíbula fazem parte do rosto.</p>
+  <div class="stage" id="stage">{{SVG}}</div>
+  <div class="bar" id="exprs">
+   <button data-e="neutral" data-r="h">Neutro (óculos)</button>
+   <button data-e="calm" data-r="c">Sem óculos</button>
+   <button data-e="angry" data-r="a">Bravo</button>
+   <button data-e="surprised" data-r="p">Surpreso</button>
+   <button data-e="thinking" data-r="t">Pensativo</button>
+   <button data-e="crown" data-r="r">Coroa</button>
+  </div>
+  <div class="bar">
+   <button class="talk" id="talk">Falar</button>
+   <button id="breath" class="on">Respiração</button>
+   <button id="blinkBtn" class="on">Piscar</button>
+  </div>
+  <label>Mandíbula <input type="range" id="jawR" min="0" max="7" step="0.1" value="0"><span id="jawV">0°</span></label>
+  <div class="meter"><i id="amp"></i></div>
+ </section>
+ <section class="refs">
+  <h2>Arte atual (referência)</h2>
+  <p>Clique numa imagem para ir à expressão equivalente.</p>
+  <div class="grid" id="refs">
+   <figure data-e="neutral" data-r="h"><img src="ref/h.webp" alt=""><figcaption>h · óculos</figcaption></figure>
+   <figure data-e="angry" data-r="a"><img src="ref/a.webp" alt=""><figcaption>a · bravo</figcaption></figure>
+   <figure data-e="surprised" data-r="p"><img src="ref/p.webp" alt=""><figcaption>p · surpreso</figcaption></figure>
+   <figure data-e="surprised" data-r="w"><img src="ref/w.webp" alt=""><figcaption>w · surpreso</figcaption></figure>
+   <figure data-e="calm" data-r="c"><img src="ref/c.webp" alt=""><figcaption>c · pensativo</figcaption></figure>
+   <figure data-e="thinking" data-r="s"><img src="ref/s.webp" alt=""><figcaption>s · pensativo</figcaption></figure>
+   <figure data-e="thinking" data-r="t"><img src="ref/t.webp" alt=""><figcaption>t · pensativo</figcaption></figure>
+   <figure data-e="crown" data-r="r"><img src="ref/r.webp" alt=""><figcaption>r · coroa</figcaption></figure>
+  </div>
+  <div class="cmp"><img id="bigRef" src="ref/h.webp" alt="referência ampliada"></div>
+ </section>
+</main>
+<script>
+/* ===== Controle do Fenrir (reutilizável no site depois) ===== */
+const F=document.getElementById('fenrir');
+const JAW=F.querySelector('#jaw');
+const PIVOT='118 150', JAW_MAX=7;
+let expr='neutral', talking=false, blinkOn=true;
+function setJaw(deg){JAW.setAttribute('transform',`rotate(${deg.toFixed(2)} ${PIVOT})`);}
+function setExpression(e){
+  expr=e; const keep=[...F.classList].filter(c=>!c.startsWith('exp-'));
+  F.setAttribute('class',['exp-'+e,...keep].join(' '));
+  document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle(b.tagName==='BUTTON'?'on':'hit',b.dataset.e===e));
+}
+const hasGlasses=()=>expr==='neutral'||expr==='crown';
+/* piscada a cada 3–6 s, só sem óculos */
+(function blinkLoop(){
+  setTimeout(()=>{ if(blinkOn&&!hasGlasses()&&expr!=='surprised'){F.classList.add('blink');setTimeout(()=>F.classList.remove('blink'),130);}
+    blinkLoop(); },3000+Math.random()*3000);
+})();
+/* fala: amp(t) 0..1 — sílabas ~4,5/s, intensidade variável e pausas curtas entre "palavras" */
+function makeAmp(dur){
+  const syl=[];let t=0;
+  while(t<dur){const len=1/4.5*(0.75+Math.random()*0.5);syl.push({t0:t,len,a:0.45+Math.random()*0.55});t+=len;
+    if(Math.random()<0.14)t+=0.12+Math.random()*0.18;}
+  return time=>{const s=syl.find(s=>time>=s.t0&&time<s.t0+s.len);if(!s)return 0;
+    const x=(time-s.t0)/s.len;return s.a*Math.pow(Math.sin(Math.PI*x),0.85);};
+}
+let smooth=0;
+function talk(dur=4){
+  if(talking)return;talking=true;const amp=makeAmp(dur);const t0=performance.now();const m=document.getElementById('amp');
+  (function frame(now){const t=(now-t0)/1000;let a=t<dur?amp(t):0;
+    smooth+= (a-smooth)*0.55; setJaw(smooth*JAW_MAX); m.style.width=(smooth*100)+'%';
+    if(t<dur+0.25)requestAnimationFrame(frame);else{smooth=0;setJaw(0);m.style.width='0';talking=false;}})(t0);
+}
+/* ===== UI ===== */
+document.querySelectorAll('[data-e]').forEach(el=>el.addEventListener('click',()=>{setExpression(el.dataset.e);document.getElementById('bigRef').src='ref/'+el.dataset.r+'.webp';}));
+document.getElementById('talk').onclick=()=>talk(4);
+document.getElementById('breath').onclick=e=>{F.classList.toggle('breathe');e.target.classList.toggle('on');};
+document.getElementById('blinkBtn').onclick=e=>{blinkOn=!blinkOn;e.target.classList.toggle('on',blinkOn);};
+const jr=document.getElementById('jawR');jr.oninput=()=>{setJaw(+jr.value);document.getElementById('jawV').textContent=jr.value+'°';};
+F.classList.add('breathe');setExpression('neutral');
+window.fenrir={setExpression,talk,setJaw};
+</script>
+</body>
+</html>
