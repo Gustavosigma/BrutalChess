@@ -173,3 +173,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 03/12: Jogar estilo app (cabeçalho bot+balão, grade por categoria, barra Opções/cor/Jogar), login só Google, modal de resultado, dicas de recursos, tutorial contextual.
 - 03/12: QA mobile: tiro só no botão Atirar, novo minigame Rei Saltador, pausa global, número da Análise leva ao lance (pílula ›/×), carga 2x mais rápida, barra Jogar não cobre cards.
 - 03/12: Personalizar: miniaturas das combinações com casas quadradas (3x2) e peças dentro da casa.
+- 03/12: Fenrir animado (mandíbula sincronizada ao áudio, piscar, cabeça, troca sem atraso) + 26 falas gravadas; vozes do sistema filtradas (sem voz feminina com tom grave forçado).
