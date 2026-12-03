@@ -179,3 +179,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 03/12: 44 bots sem retrato ganharam retrato (neutro+feliz, AICreate grátis; Pollinations recusou); Damas usa bots com retrato completo.
 - 03/12: Conta com @usuário único + senha (medidor fraca/média/forte, aceita média+), entrar, troca de nome/@ a cada 14 dias, Google pede @ depois; precisa ativar E-mail/senha e Firestore no Firebase.
 - 03/12: Online: corrigido bug da peça voltando (checagem de amigo online roubava a conexão da partida); sem avaliação/dica/desfazer/análise durante partida online; chat escrito; emojis animados reais + aplausos; limitador anti-spam progressivo.
+- 03/12: Online: modo Análise bloqueado durante a partida (sai sozinho se estiver ligado).
