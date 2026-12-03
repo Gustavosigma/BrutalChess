@@ -6055,14 +6055,14 @@ addEventListener('hashchange',()=>{const ch=$('#anCyc');if(ch&&curView!=='analis
 
 
 /* ======================= DAMAS (regras brasileiras) ======================= */
-const DMB=[['cida','Dona Cida',600,1,'Jogo damas na praça desde menina. Vai devagar comigo!',['Ai, essa eu não vi.','Uma pedrinha a menos, que pena.'],['Olha só, comi!','Hehe, peguei.'],'u_mohawk'],
- ['juca','Seu Juca',1000,2,'Campeão do boteco três anos seguidos.',['Opa, bem jogado.','Sorte de principiante.'],['Toma!','Essa é minha.'],'u_beard'],
- ['bruna','Bruna Punk',1300,3,'Aprendeu no celular, joga rápido e arriscado.',['Tá, essa foi boa.','Hm.'],['Já era.','Rápido demais pra você?'],'u_punk'],
- ['damiao','Mestre Damião',1600,4,'Ensina damas na escola do bairro. Não perdoa erro.',['Interessante…','Hmm, boa ideia.'],['Captura obrigatória, meu caro.','Viu o lance duplo?'],'u_cool'],
- ['chefe','O Chefe',1900,5,'Ninguém ganha dele no clube faz dez anos.',['Respeito isso.','Não vai se repetir.'],['Negócio fechado.','Simples.'],'u_boss'],
- ['ze_praca','Zé da Praça',800,2,'Joga damas no banco da praça há 40 anos. Bigode e paciência.',['Ô loco!','Essa doeu.'],['Comi, meu filho.','Damas é assim.'],'u_twist'],
- ['vovo','Vovó Lurdes',1400,3,'Campeã do clube das senhoras. Doce na conversa, cruel no tabuleiro.',['Que gracinha de lance.','Ai, meu Deus.'],['Desculpa, querido.','Hihi, peguei.'],'u_dread'],
- ['rainha','A Rainha das Damas',2200,6,'Campeã estadual. Calcula fundo e joga rápido.',['Respeito.','Não esperava.'],['Previsível.','Mais uma.'],'u_queen']];
+const DMB=[['cida','Dona Cida',600,1,'Jogo damas na praça desde menina. Vai devagar comigo!',['Ai, essa eu não vi.','Uma pedrinha a menos, que pena.'],['Olha só, comi!','Hehe, peguei.'],'lucia'],
+ ['juca','Seu Juca',1000,2,'Campeão do boteco três anos seguidos.',['Opa, bem jogado.','Sorte de principiante.'],['Toma!','Essa é minha.'],'rafa'],
+ ['bruna','Bruna Punk',1300,3,'Aprendeu no celular, joga rápido e arriscado.',['Tá, essa foi boa.','Hm.'],['Já era.','Rápido demais pra você?'],'jade'],
+ ['damiao','Mestre Damião',1600,4,'Ensina damas na escola do bairro. Não perdoa erro.',['Interessante…','Hmm, boa ideia.'],['Captura obrigatória, meu caro.','Viu o lance duplo?'],'omar'],
+ ['chefe','O Chefe',1900,5,'Ninguém ganha dele no clube faz dez anos.',['Respeito isso.','Não vai se repetir.'],['Negócio fechado.','Simples.'],'dante'],
+ ['ze_praca','Zé da Praça',800,2,'Joga damas no banco da praça há 40 anos. Bigode e paciência.',['Ô loco!','Essa doeu.'],['Comi, meu filho.','Damas é assim.'],'ze'],
+ ['vovo','Vovó Lurdes',1400,3,'Campeã do clube das senhoras. Doce na conversa, cruel no tabuleiro.',['Que gracinha de lance.','Ai, meu Deus.'],['Desculpa, querido.','Hihi, peguei.'],'neide'],
+ ['rainha','A Rainha das Damas',2200,6,'Campeã estadual. Calcula fundo e joga rápido.',['Respeito.','Não esperava.'],['Previsível.','Mais uma.'],'fernanda']];
 window.DM={var:(S.dmv||'br'),opp:'juca',b:null,turn:'w',you:'w',sel:null,lvl:2,over:false,hist:[],busy:false,on:false,vi:null,tok:0};
 const DMVAR={br:{n:'Brasileira',N:8,rows:3,back:1,fly:1,maj:1,mid:0,d:'8×8. Peças capturam para trás, dama voadora, lei da maioria.'},
  intl:{n:'Internacional',N:10,rows:4,back:1,fly:1,maj:1,mid:0,d:'10×10, 20 peças cada. As mesmas regras da brasileira, tabuleiro maior.'},
