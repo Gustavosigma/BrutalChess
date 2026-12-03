@@ -6018,7 +6018,7 @@ function hopGo(){const imgs={};const pc=k=>{if(imgs[k])return imgs[k];const d=PC
   ctx.fillStyle='#0b0e13';ctx.fillRect(0,Y(-1),w,h);
   const ly=Y(st.lava);const g=ctx.createLinearGradient(0,ly-u*1.2,0,ly);g.addColorStop(0,'#ff5a3a00');g.addColorStop(1,'#ff5a3acc');ctx.fillStyle=g;ctx.fillRect(0,ly-u*1.2,w,u*1.2);ctx.fillStyle='#ff5a3a';ctx.fillRect(0,ly,w,h-ly);
   const sh=now-st.shake<200?Math.sin(now)*u*.06:0;const im=pc('wN');if(im.complete&&!(st.dead&&st.lava>=pr)){ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(ox+(pcx+.5)*u,Y(pr)+u*.88,u*.3,u*.08,0,0,7);ctx.fill();ctx.drawImage(im,ox+pcx*u+u*.06+sh,Y(pr)+u*.06-arc*u,u*.88,u*.88)}
-  ctx.fillStyle='#e8edf3';ctx.font=`800 ${u*.3}px Manrope,sans-serif`;ctx.textAlign='left';ctx.fillText('Cavalos pulam por cima. Fuja da lava.',ox+u*.08,u*.4)}
+  }
  A.start();
  $('#mgSide').innerHTML=`<h3>Salto do Cavalo</h3><p class="mut small" style="margin:0">Cavalo em fuga: a lava sobe sem parar. ${A.pad?'<b>Use os botões</b>':'<b>← →</b> (ou clique à esquerda/direita) pulam 2 casas à frente e 1 de lado; <b>Q / E</b> pulam 1 à frente e 2 de lado'}. Caiu em peça preta, perdeu. Cada pulo à frente soma pontos. ${A.pad?'':'<b>Esc</b> pausa.'}</p>`}
 MGRUN.hop=()=>hopGo();
