@@ -194,3 +194,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 12-03 APK: projeto Capacitor em apk/ + workflow GitHub Actions (gera Release apk-latest) + aviso de atualização no app.
 - 12-03 Narrador na partida: tom de treinador (sem futebol), só lances importantes, intervalo longo, botão Gravar removido.
 - 12-03 Aula: botão de voz com aviso/estado correto; boca do Fenrir sincronizada com a fala (palavra a palavra). Voz neural pendente.
+- 12-03 Home mobile enxuta: sem textos de apoio/selos/novidades/semana; título e espaçamento refinados.
