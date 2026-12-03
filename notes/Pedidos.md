@@ -238,3 +238,4 @@ APK: ícone v17 (dois cavalos Maestro atrás do lobo, espelhados, olhando para f
 APK: tela de entrada compacta (sem rolagem) e login Google nativo com fallback de token e erro visível
 Boas-vindas: hero fixo com arte do ícone, fundo brasa, botão Criar conta com destaque, texto curto
 Partida: peças capturadas com a cor do lado, tabuleiro ~10% mais baixo
+APK: atualização em tempo real (app carrega o site; sw.js cache offline; aviso 'Atualização pronta')
