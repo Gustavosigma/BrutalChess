@@ -8460,7 +8460,7 @@ var FRIG=(()=>{
   t:{E:[[49.5,54.7,6,4.2,'#221c22'],[77.8,56.5,2.9,2.9,'#221c22']]}};
  G.h=G.n;
  /* poses com a boca já desenhada aberta: sem mandíbula animada (ficava duplicada e estranha) */
- delete G.w.L;delete G.w.J;delete G.a.L;delete G.a.J;
+ delete G.w.L;delete G.w.J;delete G.a.L;delete G.a.J;G.h=Object.assign({},G.n);delete G.h.L;delete G.h.J;
  const KEY=new Map();let keysOk=0;
  function keyOf(img){const s=img.currentSrc||img.src||'';if(/fenrir_idle/.test(s))return 'n';if(!keysOk&&typeof MASCOT!=='undefined'){keysOk=1;['h','w','a','t','r'].forEach(k=>{if(MASCOT[k]&&!KEY.has(MASCOT[k]))KEY.set(MASCOT[k],k)})}
   for(const [u,k] of KEY)if(s===u||img.getAttribute('src')===u)return k;return null}
