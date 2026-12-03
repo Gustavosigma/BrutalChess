@@ -241,3 +241,4 @@ Partida: peças capturadas com a cor do lado, tabuleiro ~10% mais baixo
 APK: atualização em tempo real (app carrega o site; sw.js cache offline; aviso 'Atualização pronta')
 Voz do Fenrir: -8% de volume e ~7% mais lenta/calma
 Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS) nas aulas do APK
+- 2026-12-03 Xadrez de Tiro: 2 joysticks no mobile; novo minigame Salto do Cavalo.

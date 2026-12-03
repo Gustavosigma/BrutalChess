@@ -2866,6 +2866,11 @@ html body #mCta #mCtaGo{flex:1;min-width:0;min-height:48px;justify-content:cente
 .mgpad button.on{background:var(--hx-or,#ff8a52);border-color:var(--hx-or,#ff8a52);color:#1a1208}
 .mgpad .pz{flex:0 0 48px;padding:0}
 .mgpad .big{flex:1.5}
+.mgpad.joys{align-items:center;justify-content:space-between;margin-top:14px;padding-bottom:6px}
+.joy{position:relative;width:min(36vw,150px);aspect-ratio:1;border-radius:50%;background:radial-gradient(#1b2029,#12151b);border:1px solid #ffffff22;display:flex;align-items:flex-end;justify-content:center;touch-action:none}
+.joy i{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21%;border-radius:50%;background:#2a3140;border:1px solid #ffffff30;box-shadow:0 3px 8px #0008;pointer-events:none}
+.joy.on i{background:var(--hx-or,#ff8a52)}
+.joy em{font:700 10px/1 Manrope,sans-serif;color:var(--mut);margin-bottom:9px;font-style:normal;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
 .mgpad .tip{flex:1.2;align-self:center;font-size:12px;color:var(--mut);line-height:1.25;text-align:center}
 .mgpause{position:absolute;inset:0;z-index:65;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0b0e13e6;border-radius:6px;text-align:center;padding:16px}
 .mgpause b{font:400 clamp(28px,8vw,44px)/1 var(--disp);color:#fff}
@@ -5678,6 +5683,7 @@ const MG=[
 {id:'legal',n:'Legal ou Ilegal?',cat:'tat',d:'O lance da seta é permitido? Cravadas e xeques decidem.',how:['Veja de quem é a vez','Decida se o lance da seta pode ser jogado','Fique de olho em cravadas e no rei em xeque'],t:60,i:'check',c:'#26a08f',md:[10,22,36],lv:6},
 {id:'checks',n:'Caça aos Xeques',cat:'tat',d:'Conte quantos lances dão xeque na posição.',how:['Veja de quem é a vez','Conte todos os lances que dão xeque','Errou? As setas mostram todos eles'],t:60,i:'crosshair',c:'#c0392b',md:[8,18,30],lv:5},
 {id:'capbr',n:'Brilhante ou Capivarada?',cat:'tat',d:'Duas setas, um só lance vencedor. Qual é o brilhante?',how:['Uma seta é o lance que ganha','A outra parece boa, mas não funciona','Escolha a cor da seta certa'],t:60,i:'sparkles',c:'#e0663a',md:[8,18,30],lv:5},
+{id:'hop',n:'Salto do Cavalo',cat:'arc',d:'Fuja da lava pulando como cavalo: só o salto em L salva você das peças pretas.',how:['Setas ou botões: pulo em L para a frente','Q e E: pulo longo de lado','Não caia em peça preta nem deixe a lava alcançar'],i:'target',c:'#3b6fd4',md:[10,25,45],lv:0},
 {id:'shoot',n:'Xadrez de Tiro',cat:'arc',d:'Mova o seu rei e atire nas peças pretas que caem. Não acerte as brancas.',how:['Mova o mouse ou as setas para andar','Segure o clique ou espaço para atirar','Perguntas relâmpago dão tiro triplo'],t:45,i:'crosshair',c:'#b3121b',md:[40,90,150],lv:0},
 {id:'flee',n:'Rei Fujão',cat:'arc',d:'Seu rei está sozinho e o exército preto só cresce. Fuja!',how:['Cada lance vivo vale 1 ponto','Comer uma peça vale 3','A cada 2 lances chega reforço preto'],t:0,i:'crown',c:'#7b4bd1',md:[15,30,50],lv:0}];
 const G={g:null,score:0,end:0,t:null,data:{}};
@@ -5945,13 +5951,13 @@ function shootGo(){const imgs={};
   ()=>{const p=rnd([['O cavalo anda em','L','diagonal'],['O bispo anda na','diagonal','linha reta'],['Roque grande leva o rei para a coluna','c','b'],['Peão chega na última fileira e','promove','volta'],['Afogamento é','empate','vitória']]);const sw=Math.random()<.5;return {q:p[0]+'…',o:sw?[p[2],p[1]]:[p[1],p[2]],ok:sw?1:0}}];
  const answer=i=>{if(!st.quiz)return;if(i===st.quiz.ok){st.triple=performance.now()+8000;snd('correct');G.score+=5}else snd('wrong');st.quiz=null;st.nextQ=performance.now()+15000;mgHud()};
  const A=arcMake({id:'shoot',keys:{Space:'F',ArrowLeft:'L',ArrowRight:'R',KeyA:'L',KeyD:'R',Digit1:'Q1',Digit2:'Q2'},
-  btns:[{k:'pause',i:'pause',l:'Pausar',c:'pz'},{k:'hint',t:'Arraste no tabuleiro para andar',c:'tip'},{k:'F',i:'crosshair',l:'Atirar',t:'Segure: atira',c:'big'}],
+  joy:1,btns:[{k:'pause',i:'pause',l:'Pausar',c:'pz'}],
   press:k=>{if(k==='Q1')answer(0);else if(k==='Q2')answer(1)},
   resume:dt=>{st.nextQ+=dt;if(st.triple)st.triple+=dt;st.spawn+=dt;st.last+=dt},frame});
  Object.defineProperty(st,'firing',{get:()=>A.key('F')});
  const cv=A.cv,ctx=A.ctx,xOf=cx=>{const r=cv.getBoundingClientRect();return Math.max(.06,Math.min(.94,(cx-r.left)/r.width))};
  A.on(cv,'pointerdown',e=>{actx();if(st.quiz){const r=cv.getBoundingClientRect();const y=(e.clientY-r.top)/r.height;if(y>.55&&y<.75)answer((e.clientX-r.left)/r.width<.5?0:1);return}
-  st.x=xOf(e.clientX);st.drag=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  if(A.pad)return;  st.x=xOf(e.clientX);st.drag=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}
   if(e.pointerType==='mouse'||!A.pad)A.mk.F=true});
  A.on(cv,'pointermove',e=>{if(e.pointerType==='mouse'||st.drag===e.pointerId)st.x=xOf(e.clientX)});
  const up=e=>{if(st.drag===e.pointerId)st.drag=null;A.mk.F=false};['pointerup','pointercancel','lostpointercapture'].forEach(ev=>A.on(cv,ev,up));
@@ -5963,7 +5969,7 @@ function shootGo(){const imgs={};
    st.quiz.o.forEach((o,i)=>{ctx.fillStyle='#2b3242';ctx.fillRect(i?w*.52:w*.04,h*.57,w*.44,h*.16);ctx.fillStyle='#fff';ctx.font=`700 ${u*.3}px Manrope,sans-serif`;ctx.fillText(o,(i?w*.74:w*.26),h*.665)});
    ctx.fillStyle='#93a0b2';ctx.font=`500 ${u*.24}px Manrope,sans-serif`;ctx.fillText('Acertou: tiro triplo por 8 s e +5',w/2,h*.82);return}
   if(now>st.nextQ){const q=rnd(QS)();if(q){st.quiz=q;A.mk.F=false;snd('notify');return}st.nextQ=now+3000}
-  if(A.key('L'))st.x=Math.max(.06,st.x-dt*.0011);if(A.key('R'))st.x=Math.min(.94,st.x+dt*.0011);
+  if(A.jx)st.x=Math.max(.06,Math.min(.94,st.x+A.jx*dt*.0014));if(A.key('L'))st.x=Math.max(.06,st.x-dt*.0011);if(A.key('R'))st.x=Math.min(.94,st.x+dt*.0011);
   const lvl=1+G.score/30;if(now-st.spawn>Math.max(330,900/lvl)){st.spawn=now;const white=Math.random()<.16;const k=white?rnd(['wQ','wR','wN','wP']):rnd(['bP','bP','bP','bN','bB','bR','bQ']);st.en.push({x:.08+Math.random()*.84,y:-.1,k,v:(.10+Math.random()*.08)*Math.min(2.2,lvl)})}
   if(A.key('F')&&now-st.last>230){st.last=now;const tr=now<st.triple;(tr?[-.04,0,.04]:[0]).forEach(dx=>st.sh.push({x:st.x+dx,y:.86}));gun()}
   st.sh.forEach(b=>b.y-=dt*.0016);st.sh=st.sh.filter(b=>b.y>-.05);st.en.forEach(e=>e.y+=dt*e.v/1000);
@@ -5975,7 +5981,7 @@ function shootGo(){const imgs={};
   if(A.key('F')){ctx.fillStyle='#ff8a5266';ctx.beginPath();ctx.arc(st.x*w,h*.86,u*.12,0,7);ctx.fill()}
   st.fx=st.fx.filter(f=>now-f.t<600);ctx.textAlign='center';for(const f of st.fx){const k=(now-f.t)/600;ctx.globalAlpha=1-k;ctx.fillStyle=f.v>0?'#7cb342':'#e5533f';ctx.font=`800 ${u*.4}px Manrope,sans-serif`;ctx.fillText((f.v>0?'+':'')+f.v,f.x*w,f.y*h-k*u)}ctx.globalAlpha=1}
  A.start();
- $('#mgSide').innerHTML=`<h3>Xadrez de Tiro</h3><p class="mut small" style="margin:0">${A.pad?'<b>Arraste o dedo no tabuleiro</b> para mover o seu rei e <b>segure o botão Atirar</b> para disparar. Soltou, parou.':'Mova o mouse (ou ← →) para andar. <b>Segure o clique (ou espaço) para atirar</b>; soltou, parou.'} Peças pretas valem pontos; as brancas são suas, não atire. Pergunta relâmpago certa dá tiro triplo.${A.pad?'':' <b>Esc</b> pausa.'}</p>`}
+ $('#mgSide').innerHTML=`<h3>Xadrez de Tiro</h3><p class="mut small" style="margin:0">${A.pad?'<b>Joystick esquerdo</b> move o rei; <b>joystick direito</b>, empurrado, atira. Soltou, parou.':'Mova o mouse (ou ← →) para andar. <b>Segure o clique (ou espaço) para atirar</b>; soltou, parou.'} Peças pretas valem pontos; as brancas são suas, não atire. Pergunta relâmpago certa dá tiro triplo.${A.pad?'':' <b>Esc</b> pausa.'}</p>`}
 function shootFx(sq){const a=AC||actx();if(a){const t=a.currentTime,n=a.createBufferSource(),len=Math.floor(a.sampleRate*.18),bf=a.createBuffer(1,len,a.sampleRate),d=bf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);n.buffer=bf;const g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;g.gain.value=.35*vol();n.connect(f).connect(g).connect(a.destination);n.start(t)}
  const el=$('#bMg');const r=el.getBoundingClientRect();const f=FILES.indexOf(sq[0]),rk=+sq[1]-1;const x=(bMg.flip?7-f:f)*12.5,y=(bMg.flip?rk:7-rk)*12.5;const h=document.createElement('div');h.className='bhole';h.style.left=x+'%';h.style.top=y+'%';el.querySelector('.fxl').appendChild(h);setTimeout(()=>h.remove(),600)}
 function fleeGo(){const TYPES=['p','p','n','b','r','q'];const FUN=['O rei tá correndo de chinelo.','Fuga digna de novela.','Isso é estratégia ou pânico?','O exército preto tá com raiva.','Corre que o bispo vem aí!','Rei fujão, coração valente.','A coroa tá pesando, hein?','Nem o GPS acha esse rei.','Respira, majestade.'];
@@ -5989,6 +5995,33 @@ function fleeGo(){const TYPES=['p','p','n','b','r','q'];const FUN=['O rei tá co
   setTimeout(()=>{if(c.game_over()){mgEnd();return}const ms=c.moves({verbose:true});const ck=ms.filter(x=>{c.move(x);const k=c.in_check();c.undo();return k});const bm=(ck.length&&Math.random()<.55)?rnd(ck):rnd(ms);c.move(bm);c._lm=[bm.from,bm.to];if(turns%2===0)spawn();snd(c.in_check()?'check':'move');
    if(c.game_over()){draw(c.in_checkmate()?'Xeque-mate. O rei foi capturado pela burocracia.':'Afogado! Nem fugir dá mais.');setTimeout(mgEnd,900);return}draw(c.in_check()?'Xeque! Corre!':null)},380)};
  draw('Fuja! O exército preto acordou.')}
+function hopGo(){const imgs={};const pc=k=>{if(imgs[k])return imgs[k];const d=PC[(S.set.pieces||'cburnett').split('@')[0]]||PC.cburnett;const im=new Image();im.src=d[k];return imgs[k]=im};
+ const C=5,VR=9,rows=new Map();const st={r:0,c:2,fr:0,fc:2,t:0,j:0,lava:-4,max:0,dead:0,shake:0};G.data.st=st;
+ const row=r=>{if(rows.has(r))return rows.get(r);const o=[];if(r>1){const n=Math.min(3,1+Math.floor(r/14)+(Math.random()<.4?1:0));while(o.length<n){const c=Math.floor(Math.random()*C);if(!o.includes(c))o.push(c)}}const v=o.map(c=>({c,k:rnd(['bP','bP','bN','bB','bR'])}));rows.set(r,v);return v};
+ const hit=(r,c)=>row(r).some(x=>x.c===c);
+ const go=(dr,dc)=>{if(st.dead||st.j)return;const nr=st.r+dr,nc=st.c+dc;if(nc<0||nc>=C){snd('wrong');st.shake=performance.now();return}
+  st.j={t:0,fr:st.r,fc:st.c};st.r=nr;st.c=nc;arcBlip(520+nr*8,120,.05,'triangle',.03)};
+ const A=arcMake({id:'hop',keys:{ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',KeyQ:'LW',KeyE:'RW',ArrowUp:'R'},
+  btns:[{k:'pause',i:'pause',l:'Pausar',c:'pz'},{k:'LW',l:'Longo esquerda',t:'⇖ 2',c:'big'},{k:'L',l:'Esquerda',t:'↖ 1',c:'big'},{k:'R',l:'Direita',t:'↗ 1',c:'big'},{k:'RW',l:'Longo direita',t:'⇗ 2',c:'big'}],
+  press:k=>{if(k==='L')go(2,-1);else if(k==='R')go(2,1);else if(k==='LW')go(1,-2);else if(k==='RW')go(1,2)},
+  resume:()=>{},frame});
+ const cv=A.cv,ctx=A.ctx;
+ A.on(cv,'pointerdown',e=>{if(A.pad)return;const r=cv.getBoundingClientRect();A.press&&0;const left=(e.clientX-r.left)/r.width<.5;go(2,left?-1:1)});
+ function frame(dt,now){const w=A.w,h=A.h,u=Math.min(w/C,h/VR);const ox=(w-u*C)/2;
+  if(st.j){st.j.t+=dt/170;if(st.j.t>=1){st.j=0;if(hit(st.r,st.c)){st.dead=1;snd('wrong');G.score=st.max;mgHud();setTimeout(()=>{G.score=st.max;mgEnd()},500)}else{if(st.r>st.max){st.max=st.r;G.score=Math.floor(st.r/1.5);mgHud()}}}}
+  const k=st.j?st.j.t:1,e=k*k*(3-2*k),pr=st.j?st.j.fr+(st.r-st.j.fr)*e:st.r,pcx=st.j?st.j.fc+(st.c-st.j.fc)*e:st.c,arc=st.j?Math.sin(k*Math.PI)*.7:0;
+  if(!st.dead){st.lava+=dt/1000*(.45+st.r*.012);if(st.lava>=pr-.2&&!st.j){st.dead=1;snd('wrong');setTimeout(mgEnd,500)}}
+  const top=pr+VR-3.2,Y=r=>(top-r)*u;
+  ctx.fillStyle='#0b0e13';ctx.fillRect(0,0,w,h);
+  for(let r=Math.floor(top-VR)-1;r<=Math.ceil(top)+1;r++){if(r<0)continue;for(let c=0;c<C;c++){ctx.fillStyle=(r+c)%2?'#2a2f2c':'#1b1f1d';ctx.fillRect(ox+c*u,Y(r),u+1,u+1)}}
+  for(let r=Math.floor(top-VR)-1;r<=Math.ceil(top)+1;r++){if(r<1)continue;for(const o of row(r)){const im=pc(o.k);if(im.complete)ctx.drawImage(im,ox+o.c*u+u*.06,Y(r)+u*.06,u*.88,u*.88)}}
+  ctx.fillStyle='#0b0e13';ctx.fillRect(0,Y(-1),w,h);
+  const ly=Y(st.lava);const g=ctx.createLinearGradient(0,ly-u*1.2,0,ly);g.addColorStop(0,'#ff5a3a00');g.addColorStop(1,'#ff5a3acc');ctx.fillStyle=g;ctx.fillRect(0,ly-u*1.2,w,u*1.2);ctx.fillStyle='#ff5a3a';ctx.fillRect(0,ly,w,h-ly);
+  const sh=now-st.shake<200?Math.sin(now)*u*.06:0;const im=pc('wN');if(im.complete&&!(st.dead&&st.lava>=pr)){ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(ox+(pcx+.5)*u,Y(pr)+u*.88,u*.3,u*.08,0,0,7);ctx.fill();ctx.drawImage(im,ox+pcx*u+u*.06+sh,Y(pr)+u*.06-arc*u,u*.88,u*.88)}
+  ctx.fillStyle='#e8edf3';ctx.font=`800 ${u*.3}px Manrope,sans-serif`;ctx.textAlign='left';ctx.fillText('Cavalos pulam por cima. Fuja da lava.',ox+u*.08,u*.4)}
+ A.start();
+ $('#mgSide').innerHTML=`<h3>Salto do Cavalo</h3><p class="mut small" style="margin:0">Cavalo em fuga: a lava sobe sem parar. ${A.pad?'<b>Use os botões</b>':'<b>← →</b> (ou clique à esquerda/direita) pulam 2 casas à frente e 1 de lado; <b>Q / E</b> pulam 1 à frente e 2 de lado'}. Caiu em peça preta, perdeu. Cada pulo à frente soma pontos. ${A.pad?'':'<b>Esc</b> pausa.'}</p>`}
+MGRUN.hop=()=>hopGo();
 MGRUN.shoot=()=>shootGo();MGRUN.flee=()=>fleeGo();
 /* m_qa: motor comum dos jogos arcade (canvas único, controles na tela, pausa, sem rAF órfão) */
 const ARC={cur:null};
@@ -6004,6 +6037,11 @@ function arcMake(o){arcKill();arcViewHook();const host=$('#bMg'),wrap=host.paren
  if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe(host);A.off.push(()=>ro.disconnect())}else A.on(window,'resize',fit);
  if(o.btns&&arcTouch()){const pad=document.createElement('div');pad.id='mgPad';pad.className='mgpad';
   pad.innerHTML=o.btns.map(b=>b.c==='tip'?`<span class="tip">${b.t}</span>`:`<button type="button" class="${b.c||''}" data-k="${b.k}" aria-label="${b.l}">${b.i?icon(b.i):''}${b.t?`<span>${b.t}</span>`:''}</button>`).join('');wrap.after(pad);A.pad=pad;
+  if(o.joy){pad.classList.add('joys');pad.innerHTML=`<div class="joy" data-j="L"><i></i><em>Mover</em></div><button type="button" class="pz" data-k="pause" aria-label="Pausar">${icon('pause')}</button><div class="joy" data-j="R"><i></i><em>Atirar</em></div>`;A.jx=0;
+   pad.querySelectorAll('.joy').forEach(j=>{const kn=j.firstChild;let id=null;const mv=e=>{const r=j.getBoundingClientRect(),R=r.width*.34;let dx=(e.clientX-r.left-r.width/2)/R,dy=(e.clientY-r.top-r.height/2)/R;const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}kn.style.transform=`translate(${dx*R}px,${dy*R}px)`;if(j.dataset.j==='L')A.jx=Math.abs(dx)<.12?0:dx;else A.pk.F=Math.hypot(dx,dy)>.3};
+    A.on(j,'pointerdown',e=>{e.preventDefault();e.stopPropagation();actx();id=e.pointerId;try{j.setPointerCapture(id)}catch(_){}j.classList.add('on');hap(6);mv(e)});
+    A.on(j,'pointermove',e=>{if(e.pointerId===id)mv(e)});
+    const up=e=>{if(e.pointerId!==id)return;id=null;j.classList.remove('on');kn.style.transform='';if(j.dataset.j==='L')A.jx=0;else A.pk.F=false};['pointerup','pointercancel','lostpointercapture'].forEach(ev=>A.on(j,ev,up))});}
   const P=new Map(),bs=[...pad.querySelectorAll('[data-k]')];
   const upd=()=>{const s=new Set(P.values());for(const b of bs){const k=b.dataset.k,on=s.has(k);b.classList.toggle('on',on);if(k!=='pause')A.pk[k]=on}};
   const hit=(x,y)=>{for(const b of bs){const r=b.getBoundingClientRect();if(x>=r.left-6&&x<=r.right+6&&y>=r.top-12&&y<=r.bottom+12)return b.dataset.k}return null};
