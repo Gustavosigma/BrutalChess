@@ -263,3 +263,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 2026-12-03 Otimização: script principal externo (app.js) com cache de código; index.html 1,8MB -> 365KB.
 - 2026-12-03 Capturadas sempre em clássico; Tripulação com proporções iguais às da Merida.
 - 2026-12-03 Tripulação: molde exato da Merida (corpo, torre, bispo, cavalo esquerda só cabeça, peão) + acessórios.
+- 2026-12-03 Início: seta do lance e toque para pausar no tabuleiro da home.

@@ -3049,6 +3049,10 @@ html,body{overflow-x:clip}
 }
 
 @media (max-width:700px){#v-puzzles #pzModes{display:flex!important;flex-wrap:nowrap!important;min-height:0}#v-puzzles #pzModes button{flex:1 1 auto!important;padding:0 8px!important;font-size:13px!important;min-height:40px}}
+
+.hx-arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.hx-arr path{stroke:#ff8a52;stroke-width:1.5;stroke-linecap:round;fill:none;opacity:0;animation:hxArr 1s ease-out forwards}.hx-arr .h{fill:#ff8a52;stroke:none}.hx-arr.cap path{stroke:#ff5a3a}.hx-arr.cap .h{fill:#ff5a3a}
+@keyframes hxArr{0%{opacity:0}18%{opacity:.8}70%{opacity:.7}100%{opacity:0}}
+#hxBoard.hcp::after{content:"";position:absolute;inset:0;z-index:4;background:#0b0e1380 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/18% no-repeat;border-radius:inherit;pointer-events:none}
 </style>
 
 <div class="app">
@@ -3331,4 +3335,4 @@ html,body{overflow-x:clip}
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<script src="app.js?v=c1059eb4"></script>
+<script src="app.js?v=fda68de8"></script>
