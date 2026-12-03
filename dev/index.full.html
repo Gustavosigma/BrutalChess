@@ -3578,7 +3578,7 @@ function ambNext(){let tr=S.set.track||'mix';if((!tr.startsWith('mix')&&!TRACKS.
  AMB.el.play().then(()=>fadeTo(ambVol(),1800)).catch(()=>{AMB.on=false;ambBtns()})}
 function ambStart(){if(!S.set.amb||AMB.on||S.set.sound==='mudo')return;AMB.on=true;if(!AMB.el){AMB.el=new Audio();AMB.el.preload='auto';AMB.el.addEventListener('ended',()=>{if(AMB.on&&!AMB.el.loop)ambNext()})}ambNext();ambBtns()}
 function ambStop(){if(!AMB.on)return;AMB.on=false;fadeTo(0,700,()=>{if(AMB.el&&!AMB.on)AMB.el.pause()});ambBtns()}
-const ambSet=()=>{if(!AMB.el||!AMB.on)return;if(document.hidden)AMB.el.pause();else{AMB.el.play().catch(()=>{});fadeTo(ambVol(),400)}};
+const ambSet=()=>{if(!AMB.el||!AMB.on)return;if(document.hidden)AMB.el.pause();else{AMB.el.play().catch(()=>{});clearInterval(AMB.fd);try{AMB.el.volume=ambVol()}catch(e){}}};
 document.addEventListener('visibilitychange',ambSet);
 let hovT=0,hovEl=null;if(matchMedia('(hover:hover)').matches)document.addEventListener('mouseover',e=>{const el=e.target.closest('.rail .nav,#bar .nav,#anMoves span,#anMoves .mv,.anmv');if(!el||el===hovEl)return;hovEl=el;const n=performance.now();if(n-hovT<90)return;hovT=n;snd('hover')});
 document.addEventListener('mouseout',e=>{if(hovEl&&!hovEl.contains(e.relatedTarget))hovEl=null});
@@ -5173,7 +5173,7 @@ function loadGame(pgn){const c=new Chess();let ok=false;try{ok=c.load_pgn(pgn.tr
 const ATM={9:[15e3,4e4],12:[2e4,5e4],15:[3e4,8e4],16:[3e4,8e4],18:[4e4,1e5],20:[4e4,1e5],24:[15e4,5e5]};
 const ATMC={9:[30e3,120e3],12:[50e3,200e3],15:[70e3,300e3],16:[80e3,350e3],18:[100e3,450e3],20:[120e3,600e3],24:[300e3,15e5]};
 const aTimes=(d,kind)=>{const nn=(kind||(POOL[0]&&POOL[0].kind)||'nnue')==='nnue',t=(nn?ATM:ATMC)[d]||(nn?ATM:ATMC)[20],k=!nn&&IS_MOB?.6:1;return[Math.round(t[0]*k),Math.round(t[1]*k)]};
-const nEng=()=>Math.max(1,Math.min(IS_MOB?2:6,(navigator.hardwareConcurrency||2)-1));
+const nEng=()=>Math.max(1,Math.min(IS_MOB?3:6,(navigator.hardwareConcurrency||2)-1));
 const EVC=new Map();
 async function evOne(E,fen,o){const cc=new Chess(fen);if(cc.in_checkmate())return{e:{cp:cc.turn()==='w'?-10000:10000},lines:[],deep:1};if(cc.in_stalemate()||cc.insufficient_material())return{e:{cp:0},lines:[],deep:1};
  if(cc.moves().length===1)o={...o,nodes:Math.min(o.nodes||8000,8000),multipv:1};
@@ -7900,12 +7900,13 @@ function moreSheet(){snd('click');const tg=(id,ic,n,on)=>`<button class="toggle$
  const M=modal(`<div class="msh-grip"></div><div class="msh-hd"><b>Mais</b><button class="iconbtn" data-close aria-label="Fechar">${icon('x')}</button></div>
  <div class="msh-sec">Jogar</div><div class="msh-g">${it('href="#torneios" data-close','trophy','Torneios','Copas e amigos')}${it('href="#assistir" data-close','tv','Assistir','Lendárias e ao vivo')}${it('href="#arena" data-close','gamepad-2','Arena Arcade','Minigames e modos')}${it('href="#damas" data-close','circle-dot','Damas','Variantes e aulas')}${it('href="#jogar" data-close data-mgo="960"','shuffle','Xadrez 960','Posição sorteada')}${it('href="#jogar" data-close data-mgo="edit"','sliders-horizontal','Montar posição','Editor de tabuleiro')}</div>
  <div class="msh-sec">Ferramentas</div><div class="msh-g">${it('href="#analise" data-close data-mgo="pgn"','clipboard-paste','PGN manual','Colar e analisar')}${it('href="#perfil" data-close','user','Perfil','Conquistas e card')}</div>
- <div class="msh-sec">Ajustes rápidos</div><div class="msh-l"><div class="msh-v">${icon('volume-2')}<span>Volume</span><input type="range" id="mshVol" min="0" max="100" value="${S.set.vol}"></div>${tg('mshSnd','volume-2','Som e efeitos',S.set.sound!=='mudo')}<button data-amb>${icon('music')}Música ambiente</button>${tg('mshVoz','mic','Vozes (Fenrir e professora)',S.set.rvVoice!==false&&S.set.calmVoice!==false)}${tg('mshAnim','zap','Animações',S.set.anim!==false)}${'vibrate' in navigator?tg('mshHap','vibrate','Vibração ao mover',S.set.hap!==false):''}</div>
+ <div class="msh-sec">Ajustes rápidos</div><div class="msh-l"><div class="msh-v">${icon('volume-2')}<span>Volume</span><input type="range" id="mshVol" min="0" max="100" value="${S.set.vol}"></div>${tg('mshSnd','volume-2','Som e efeitos',S.set.sound!=='mudo')}${tg('mshAmbT','music','Música ambiente',!!S.set.amb)}<div class="msh-v">${icon('music')}<span>Volume da música</span><input type="range" id="mshAmb" min="0" max="100" value="${S.set.ambv}"></div>${tg('mshVoz','mic','Vozes (Fenrir e professora)',S.set.rvVoice!==false&&S.set.calmVoice!==false)}${tg('mshAnim','zap','Animações',S.set.anim!==false)}${'vibrate' in navigator?tg('mshHap','vibrate','Vibração ao mover',S.set.hap!==false):''}</div>
  <div class="msh-sec">Mais ajustes</div><div class="msh-l"><button data-close data-settings>${icon('palette')}Personalizar e configurações</button><button data-close data-tour>${icon('circle-help')}Tutorial</button><button id="bcUpd" data-upd>${icon('refresh-cw')}<span class="msh-st"><b>Atualizar o app</b><small id="bcUpdS">Versão ${bcVerTxt()}</small></span></button>${LIVE.owner?`<button data-close data-adm>${icon('shield')}Painel ADM</button>`:''}</div>`,'sheet');
  const tb=(id,fn)=>{const b=M.el.querySelector('#'+id);if(b)b.onclick=()=>{const on=!b.classList.contains('on');b.classList.toggle('on',on);fn(on);save()}};
  tb('mshHap',on=>{S.set.hap=on;if(on)hap('mv')});tb('mshAnim',on=>{S.set.anim=on;document.documentElement.classList.toggle('noanim',!on)});
  tb('mshVoz',on=>{S.set.rvVoice=on;S.set.calmVoice=on;S.set.voice=on;if(!on){try{lvStop()}catch(e){}try{rvHush()}catch(e){}}});
  tb('mshSnd',on=>{if(on){S.set.sound=S.set.soundPrev&&S.set.soundPrev!=='mudo'?S.set.soundPrev:'standard'}else{if(S.set.sound!=='mudo')S.set.soundPrev=S.set.sound;S.set.sound='mudo'}try{ambSet&&ambSet()}catch(e){}});
+ const at=M.el.querySelector('#mshAmbT');if(at)at.onclick=()=>{ambToggle();at.classList.toggle('on',!!S.set.amb)};const av=M.el.querySelector('#mshAmb');if(av){av.oninput=()=>{S.set.ambv=+av.value;ambSet()};av.onchange=()=>save()}
  const vl=M.el.querySelector('#mshVol');if(vl){vl.oninput=()=>{S.set.vol=+vl.value;try{ambSet()}catch(e){}};vl.onchange=()=>{save();snd('pop')}}
  const ub=M.el.querySelector('[data-upd]');if(ub)ub.onclick=()=>bcUpdate();
  try{const AP=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;AP&&AP.getInfo&&AP.getInfo().then(i=>{const e=M.el.querySelector('#bcUpdS');if(e&&/^Versão/.test(e.textContent))e.textContent='Versão '+i.version+' (app '+i.build+')'}).catch(()=>{})}catch(e){}
