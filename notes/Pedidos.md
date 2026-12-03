@@ -206,3 +206,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 12-03 Boca do Fenrir refeita: geometria medida na pose de óculos, abertura leve (7°) logo abaixo do lábio; todas as poses falam com essa face (idle animado desalinhava).
 - 12-03 Boca do Fenrir por pose: óculos, bravo e coroa com mandíbula própria (7°, recorte abaixo do lábio). Surpreso e mão-no-queixo trocam p/ óculos ao falar.
 - 12-03 Chat do Fenrir: sem efeito de digitação (cortava/piscava a resposta), indicador de 3 pontos, overflow-x clip, max_tokens 600.
+- 12-03 Fenrir: boca antiga ficava desenhada por cima da pose surpreso (traço vermelho) -> limpa ao trocar de pose; piscada removida (pálpebras desalinhadas).

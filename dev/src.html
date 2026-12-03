@@ -8447,7 +8447,7 @@ var FRIG=(()=>{
   t:{E:[[49.5,54.7,6,4.2,'#221c22'],[77.8,56.5,2.9,2.9,'#221c22']]}};
  G.h=G.n;
  /* poses com a boca já desenhada aberta: sem mandíbula animada (ficava duplicada e estranha) */
- delete G.w.L;delete G.w.J;G.h={L:[[62,63.2],[65,62.5],[69,62.3],[73,62.7],[76,63.5],[78,64.6]],J:[[79,66.5],[77.5,69],[74,70.6],[68,71.2],[63,70.8],[60,68.5],[60.5,65]],P:[61,64],D:7,cl:1.1};delete G.n.L;delete G.n.J;for(const k in G){if(G[k]&&G[k].L){G[k].D=Math.min(G[k].D,7);G[k].cl=1.1}}
+ delete G.w.L;delete G.w.J;G.h={L:[[62,63.2],[65,62.5],[69,62.3],[73,62.7],[76,63.5],[78,64.6]],J:[[79,66.5],[77.5,69],[74,70.6],[68,71.2],[63,70.8],[60,68.5],[60.5,65]],P:[61,64],D:7,cl:1.1};delete G.n.L;delete G.n.J;for(const k in G){if(G[k]&&G[k].L){G[k].D=Math.min(G[k].D,7);G[k].cl=1.1}}for(const k in G){if(G[k])delete G[k].E}
  const KEY=new Map();let keysOk=0;
  function keyOf(img){const s=img.currentSrc||img.src||'';if(/fenrir_idle/.test(s))return 'n';if(!keysOk&&typeof MASCOT!=='undefined'){keysOk=1;['h','w','a','t','r'].forEach(k=>{if(MASCOT[k]&&!KEY.has(MASCOT[k]))KEY.set(MASCOT[k],k)})}
   for(const [u,k] of KEY)if(s===u||img.getAttribute('src')===u)return k;return null}
@@ -8481,7 +8481,7 @@ var FRIG=(()=>{
    const f=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);const M=B.map((b,i)=>[b[0]+(T[i][0]-b[0])*.42,b[1]+(T[i][1]-b[1])*.42]);
    r.ms.firstChild.setAttribute('d',r.open?'M'+T.map(f).join('L')+'L'+B.slice().reverse().map(f).join('L')+'Z':'');
    r.ms.lastChild.setAttribute('d',r.open>.25?'M'+M.map(f).join('L')+'L'+B.slice().reverse().map(f).join('L')+'Z':'');
-   r.jaw.style.rotate=(r.open*g.D).toFixed(2)+'deg';r.jaw.style.visibility=r.open?'visible':'hidden'}
+   r.jaw.style.rotate=(r.open*g.D).toFixed(2)+'deg';r.jaw.style.visibility=r.open?'visible':'hidden'}else{r.ms.firstChild.setAttribute('d','');r.ms.lastChild.setAttribute('d','');r.jaw.style.visibility='hidden';r.jaw.style.rotate='0deg'}
   /* piscada: pálpebra desce e sobe */
   let b=0;if(r.blink){const t=Math.max(0,(now-r.blink)/150);if(t>=2)r.blink=0;else b=t<1?t:2-t}
   if(g.E){const rs=r.es.querySelectorAll('rect'),ls=r.es.querySelectorAll('line');g.E.forEach((e,i)=>{const hh=(e[3]*2+2)*c.h/100*b,y0=(e[1]-e[3]-1)*c.h/100;if(rs[i])rs[i].setAttribute('height',hh.toFixed(1));if(ls[i]){const y=(y0+hh).toFixed(1);ls[i].setAttribute('x1',((e[0]-e[2])*c.w/100).toFixed(1));ls[i].setAttribute('x2',((e[0]+e[2])*c.w/100).toFixed(1));ls[i].setAttribute('y1',y);ls[i].setAttribute('y2',y);ls[i].style.opacity=b>.05?1:0}})}
