@@ -225,3 +225,4 @@ APK: ícone v4 flat (disco laranja + lobo), sem efeitos
 APK: ícone v5 (tabuleiro escuro sutil, lobo, BRUTAL, sem laranja grande)
 APK: ícone v6 (tabuleiro em losango, moldura laranja, sem texto)
 APK: ícone v7 (rei e cavalo brancos atrás do lobo)
+APK: ícone v8 com peças 3D renderizadas (three.js) e profundidade
