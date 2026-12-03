@@ -2986,6 +2986,7 @@ img{decoding:async}
 .mfx.brpc{animation:brpcs2 .55s cubic-bezier(.2,1.6,.4,1)!important}
 @keyframes brpcs2{0%{transform:scale(1)}30%{transform:scale(1.28)}100%{transform:scale(1)}}
 .rvw{opacity:0;transition:opacity .14s}.rvw.on{opacity:1}
+html:not(.bc-native) #bcApk{display:none}
 .brshk{animation:brthud .28s ease-out!important}
 .mfx.brtr{width:calc(var(--d)*12.5%);height:.9cqw;margin:-.45cqw 0 0;transform-origin:0 50%;background:linear-gradient(90deg,#26c2a300,#26c2a3);border-radius:1cqw;opacity:0;z-index:5;animation:brtr .9s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes brtr{0%{opacity:.9;transform:rotate(var(--a)) scaleX(0)}35%{opacity:.9;transform:rotate(var(--a)) scaleX(1)}100%{opacity:0;transform:rotate(var(--a)) scaleX(1)}}
@@ -4165,7 +4166,7 @@ function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add
    <h4 class="a2h">Interface</h4>${tg('ui','Som leve ao navegar')}${lk('sound','Voz do Fenrir e narração')}${lk('music','Música ambiente')}`}
   else{h=`<h4 class="a2h">Notação das peças</h4>${chips('pnot',[['fig','Desenho'],['txt','Letras']])}<div class="a2smp" id="a2Smp"></div>
    <h4 class="a2h">Estilo de classificação</h4>${chips('clsty',[['icon','Ícones'],['soft','Discreto'],['none','Oculto']])}<p class="a2hint">Os selos de lance (melhor, brilhante, erro...) no tabuleiro da análise.</p>
-   <h4 class="a2h">Outros ajustes</h4>${lk('fx','Efeitos visuais dos lances')}${lk('move','Velocidade e pré-lances')}${lk('data','Dados e backup')}<h4 class="a2h">Aplicativo</h4><button class="a2tg" id="bcUpd" type="button"><span>Conferir atualização<small id="bcUpdS">Toque para verificar</small></span></button>`}
+   <h4 class="a2h">Outros ajustes</h4>${lk('fx','Efeitos visuais dos lances')}${lk('move','Velocidade e pré-lances')}${lk('data','Dados e backup')}<h4 class="a2h">Aplicativo</h4><button class="a2tg" id="bcUpd" type="button"><span>Conferir atualização<small id="bcUpdS">Toque para verificar</small></span></button><button class="a2tg" id="bcApk" type="button"><span>Baixar o app mais recente<small id="bcApkS">Instala por cima, sem perder a conta</small></span></button>`}
   SC.innerHTML=h;fillIcons&&fillIcons(SC);SC.scrollTop=0;loadThumbs();smp()};
  const smp=()=>{const e=SC.querySelector('#a2Smp');if(e)e.innerHTML=D.pnot==='fig'?'1. e4 e5 2. <i class="fgi" data-fp="wN"></i>f3 <i class="fgi" data-fp="wN"></i>c6 3. <i class="fgi" data-fp="wB"></i>c4':'1. e4 e5 2. Nf3 Nc6 3. Bc4'};
  const refresh=()=>{const b=apBd(D.board,D),h=ahl(D.board);V.className='apv a2v'+(D.cpos==='out'?' coout':'')+(D.cpos==='none'?' conone':'')+(D.lmhl?'':' nolm')+(D.dots?'':' nodots')+(D.clsty!=='icon'?' cls-'+D.clsty:'')+(b.img?' isimg':'');V.dataset.bd=D.board;
@@ -9045,5 +9046,16 @@ async function bcUpdate(){const st=document.querySelector('#bcUpdS'),b=document.
   await window.__bcTagP;const r=await fetch(location.pathname,{cache:'no-store'}),t=r.headers.get('etag')||r.headers.get('last-modified')||'';
   if(t&&window.__bcTag&&t!==window.__bcTag){say('Atualizando…');try{const rg=await navigator.serviceWorker.getRegistrations();await Promise.all(rg.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}setTimeout(()=>location.reload(),400);return}
   say('Você já está na versão mais recente.')}catch(e){say('Sem conexão. Tente de novo.')}finally{if(b)delete b.dataset.busy}}
+
+/* APK: baixa a versão mais recente para instalar por cima (mesma assinatura = mantém dados e conta) */
+async function bcApk(){const st=document.querySelector('#bcApkS'),say=t=>{if(st)st.textContent=t};say('Conferindo…');
+ try{const AP=Capacitor.Plugins&&Capacitor.Plugins.App,info=AP&&await AP.getInfo(),cur=info?+info.build:0;
+  const r=await fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json());const v=+((r.body||'').match(/v=(\d+)/)||[])[1],a=(r.assets||[])[0];
+  if(!a){say('APK indisponível agora. Tente em 2 minutos.');return}
+  const mb=a.size?Math.round(a.size/1048576)+' MB':'';
+  say(v&&cur&&v<=cur?`Você já tem a versão ${cur}. Baixando de novo…`:`Versão ${v||'?'} (${mb}). Baixando…`);
+  setTimeout(()=>{try{window.open(a.browser_download_url,'_blank')}catch(e){location.href=a.browser_download_url}say('Abra o arquivo baixado e toque em Instalar. Sua conta é mantida.')},500)}catch(e){say('Sem conexão. Tente de novo.')}}
+document.addEventListener('click',e=>{if(e.target.closest('#bcApk'))bcApk()});
+setTimeout(async()=>{try{if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))return;const AP=Capacitor.Plugins&&Capacitor.Plugins.App,info=AP&&await AP.getInfo(),cur=info?+info.build:0;if(!cur)return;const r=await fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json());const v=+((r.body||'').match(/v=(\d+)/)||[])[1];if(v>cur&&typeof toast==='function')toast('Nova versão do app disponível. Veja em Configurações → Baixar o app mais recente.')}catch(e){}},9000);
 ;try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.documentElement.classList.add('bc-native')}catch(e){}
 </script>
