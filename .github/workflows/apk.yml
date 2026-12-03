@@ -1,0 +1,38 @@
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html','apk/**','.github/workflows/apk.yml','fenrir.png','manifest.json']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - name: Web assets
+        run: |
+          mkdir -p apk/www
+          for f in index.html manifest.json fenrir.png fenrir_idle.webp fenrir_idle_slow.webp thumb.png brutal.mp3 avatars.json stockfish.js stockfish.wasm stockfish.wasm.js stockfish19.js stockfish19.wasm; do [ -e "$f" ] && cp "$f" apk/www/; done
+          for d in av boards memes music pieces pz sounds voice; do [ -d "$d" ] && cp -r "$d" apk/www/; done
+          echo "window.BC_APK_VER=${{ github.run_number }};" > apk/www/apkver.js
+      - name: Android project
+        working-directory: apk
+        run: |
+          npm install --no-audit --no-fund
+          npx cap add android
+          npx cap sync android
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/;s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+          mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - name: Release
+        env: {GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+        run: |
+          cp apk/android/app/build/outputs/apk/debug/app-debug.apk BrutalChess.apk
+          gh release delete apk-latest --yes --cleanup-tag || true
+          gh release create apk-latest BrutalChess.apk --title "APK ${{ github.run_number }}" --notes "v=${{ github.run_number }}"
