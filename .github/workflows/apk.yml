@@ -27,6 +27,8 @@ jobs:
           npm install --no-audit --no-fund
           npx cap add android
           cp google-services.json android/app/google-services.json
+          R=android/app/src/main/res; rm -rf $R/mipmap-anydpi-v26
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do cp icons/ic_$d.png $R/mipmap-$d/ic_launcher.png; cp icons/ic_${d}_round.png $R/mipmap-$d/ic_launcher_round.png; rm -f $R/mipmap-$d/ic_launcher_foreground.png; done
           npx cap sync android
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/;s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
           mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
