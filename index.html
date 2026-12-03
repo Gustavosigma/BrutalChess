@@ -2994,6 +2994,12 @@ html,body{overflow-x:clip}
 .m.aityp i{width:6px;height:6px;border-radius:50%;background:#8b95a6;animation:aiDot 1.1s infinite ease-in-out}
 .m.aityp i:nth-child(2){animation-delay:.15s}.m.aityp i:nth-child(3){animation-delay:.3s}
 @keyframes aiDot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+
+/* fim de jogo: avatar sem pulo, sem sobreposição de falas */
+.gom .go-p{animation:goFade .35s ease both;transform:none}.gom .go-p:last-child{animation-delay:.05s}
+@keyframes goFade{from{opacity:0}}
+.gom .go-cr{animation:none;top:-7px;right:-7px;width:22px;height:22px;box-shadow:0 0 0 3px var(--s2,#12161d)}
+.gom .go-av{overflow:visible}
 </style>
 
 <div class="app">
@@ -4943,7 +4949,7 @@ function gameOver(why){if(PL.net&&PL.net.kind==='lichess'){try{localStorage.remo
  c.header('White',PL.local?(PL.fr?PL.fr.w:'Brancas'):PL.you==='w'?S.name:B.n,'Black',PL.local?(PL.fr?PL.fr.b:'Pretas'):PL.you==='b'?S.name:B.n,'Result',res,'Date',today().replace(/-/g,'.'));if(PL.start)c.header('FEN',PL.start,'SetUp','1');
  PL.trBack=false;PL.cupTie=false;if(PL.cup&&!PL.local){const cr=cupResult(youWin?'w':draw?'d':'l');PL.cupTie=cr==='tie';PL.trBack=true;PL.trKind='cup'}if(PL.fr&&PL.local&&S.fr){PL.trKind='fr';const fm=S.fr.rounds[PL.fr.ri]&&S.fr.rounds[PL.fr.ri][PL.fr.mi];if(fm)fm[2]=res;save();PL.fr=null;PL.trBack=true}
  PL.pgn=c.pgn();plPlayers();postRow(true);if(!PL.local){S.botHist=S.botHist||[];S.botHist.unshift({b:B.id,r:draw?'d':youWin?'w':'l',d:today(),n:Math.ceil(c.history().length/2),c:PL.you,tc:PL.tc,pgn:PL.pgn,why:why||''});S.botHist=S.botHist.slice(0,60);save()}if(!PL.local)setMood(botRow().querySelector('.botface'),draw?'n':youWin?'s':'h');
- playCoach.say(youWin?'<b>Boa vitória.</b> Na análise você vê seus melhores lances.':draw?'Empate. Na análise eu mostro onde havia chance de vencer.':'Faz parte do processo. Na análise eu mostro onde a partida virou.',youWin?'h':'n',youWin?'good':'info');
+ if(PL.local)playCoach.say(youWin?'<b>Boa vitória.</b> Na análise você vê seus melhores lances.':draw?'Empate. Na análise eu mostro onde havia chance de vencer.':'Faz parte do processo. Na análise eu mostro onde a partida virou.',youWin?'h':'n',youWin?'good':'info');
  const title=PL.net?(res==='*'?'Partida encerrada':draw?'Empate':youWin?'Vitória':'Derrota'):PL.local?(res==='1-0'?'Brancas vencem':res==='0-1'?'Pretas vencem':'Empate'):draw?'Empate':youWin?'Vitória':'Derrota';
  PL.lastGO={title,msg,youWin,draw,res,why:why||''};setTimeout(()=>{if(lost){if(xp)gainXP(xp,'Partida jogada');checkAch();return}if(window.goModal&&curView==='jogar'){goModal(PL.lastGO);if(xp)gainXP(xp,youWin?'Vitória contra '+B.n:'Partida jogada');checkAch();return}const M=modal(`${PL.local?`<div class="res-ic" style="background:var(--blue)">${icon('swords')}</div>`:`<img class="res-ava" src="${avSrc(B.id,draw?'n':youWin?'s':'h')}">`}<div class="big">${title}</div>${PL.net&&serTxt()?`<div class="wst netsr">${icon('trophy')} ${serTxt()} contra ${esc(PL.net.opp||'o adversário')}</div>`:''}${youWin&&!PL.local?starRow(PL.lastStars):''}${!PL.local&&(S.wst||0)>=2?`<div class="wst">${icon('flame')} ${S.wst} vitórias seguidas</div>`:''}<p class="sub">${msg}${youWin&&!PL.local&&PL.lastStars<3?' <b>Sem desfazer e sem dica você leva 3 estrelas e o rating sobe.</b>':''}${youWin&&PL.capped?` <span class="tag">Esse bot já não sobe o seu rating (${S.cr}). Enfrente um mais forte.</span>`:''}${!PL.local&&PL.lastDR?` <span class="tag" style="color:${PL.lastDR>0?'var(--g)':'var(--red)'}">Rating ${S.cr} (${PL.lastDR>0?'+':''}${PL.lastDR})</span>`:''}${PL.local?'':` ${esc(rnd(CHAT[draw?'draw':youWin?'win':'lose']))}`}</p><div class="side"><button class="btn pri wide lg" id="goAn">${icon('search')}Analisar partida</button><div class="row"><button class="btn" style="flex:1" id="goAgain">${icon('rotate-ccw')}Revanche</button><button class="btn" style="flex:1" id="goNew">Novo jogo</button></div></div>`);
   M.el.querySelector('#goAn').onclick=()=>{M.close();goAn()};M.el.querySelector('#goAgain').onclick=()=>{M.close();goAgain()};M.el.querySelector('#goNew').onclick=()=>{M.close();goNew()};
@@ -8299,7 +8305,7 @@ muxSetup();try{if(PL.bot){muxList();muxHero()}}catch(e){}
 
 /* ---------- 2. Resultado da partida ---------- */
 const muxTc=()=>!PL.tc?'Livre':`${Math.round(PL.tc/60)}+${PL.inc||0}`;
-function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('.modalbg').forEach(m=>{if(m.querySelector('#goAn,#lpAn'))m.remove()});
+function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('.bubble,.fxcap').forEach(x=>x.remove());document.querySelectorAll('.modalbg').forEach(m=>{if(m.querySelector('#goAn,#lpAn'))m.remove()});
  const B=botById(PL.bot)||{},loc=PL.local&&!PL.net,you=PL.you,res=o.res,hw=gmHow(o),howT=hw[1],n=PL.c.history().length,nm=Math.ceil(n/2);
  const pl=s=>{if(loc)return {nm:PL.fr?(s==='w'?PL.fr.w:PL.fr.b):(s==='w'?'Brancas':'Pretas'),av:`<span class="go-pc">${pcI(s+'K')}</span>`,sub:s==='w'?'brancas':'pretas'};
   if(s===you)return {nm:S.name||'Você',av:myAvHtml(),sub:PL.net?'você':(!PL.local&&S.cr?S.cr+'':'Nível '+lvlOf(S.xp))};
@@ -8315,7 +8321,7 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  if(false&&PL.net&&typeof serTxt==='function'&&serTxt())xt.push(`<span>${icon('trophy')}${esc(serTxt())}</span>`);
  /* números: rating · precisão · lances */
  const st=[];
- if(!loc){let v,sub='Rating';if(PL.net){const z=NET.ser;v=z&&(z.w+z.l+z.d)?`${serN(z.w+z.d/2)}–${serN(z.l+z.d/2)}`:(o.youWin?'1–0':o.draw?'½–½':'0–1');sub='Placar da série'}else if(PL.lastDR){v=`${S.cr}<em class="${PL.lastDR>0?'up':'dn'}">${PL.lastDR>0?'+':'−'}${Math.abs(PL.lastDR)}</em>`}else if(PL.capped){v=S.cr;sub='Máx. neste bot'}else if((PL.helps||0)>0){v=S.cr||'—';sub='Não contou (ajuda)'}else if(PL.start){v=S.cr||'—';sub='Posição livre'}else{v=S.cr||'—'}st.push(`<div><b>${v}</b><small>${sub}</small></div>`)}
+ if(!loc){let v,sub='Rating';if(PL.net){const z=NET.ser;v=z&&(z.w+z.l+z.d)?`${serN(z.w+z.d/2)}–${serN(z.l+z.d/2)}`:(o.youWin?'1–0':o.draw?'½–½':'0–1');sub='Placar da série'}else if(PL.lastDR){v=`${S.cr}<em class="${PL.lastDR>0?'up':'dn'}">${PL.lastDR>0?'+':'−'}${Math.abs(PL.lastDR)}</em>`}else if(PL.capped){v=S.cr;sub='Máx. neste bot'}else if((PL.helps||0)>0){v=S.cr||'—';sub='Sem pontos'}else if(PL.start){v=S.cr||'—';sub='Posição livre'}else{v=S.cr||'—'}st.push(`<div><b>${v}</b><small>${sub}</small></div>`)}
  const accOk=n>=6&&!loc;if(PL.net&&!accOk)st.push(`<div><b>${PL.tc?fmtT(Math.max(0,(PL.t&&PL.t[you])||0)):'—'}</b><small>${PL.tc?'Seu relógio':'Sem relógio'}</small></div>`);else st.push(`<div><b id="goAcc">${accOk?'<i class="mux-sk"></i>':'—'}</b><small>${accOk?'Sua precisão':'Precisão'}</small></div>`);
  st.push(`<div><b>${nm}</b><small>Lance${nm===1?'':'s'}</small></div>`);
  const kind=o.youWin?' win':o.draw?' draw':res==='*'?'':(loc?'':' loss');
