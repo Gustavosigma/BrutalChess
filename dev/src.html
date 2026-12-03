@@ -3029,6 +3029,9 @@ html,body{overflow-x:clip}
 #botList .mux-c,.mgcard,.bcard{content-visibility:auto;contain-intrinsic-size:auto 120px}}
 
 .lesson i[data-p^=b],.lesson i[data-p^=b]{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #ffffffb0)}
+
+.a2pt{grid-template-columns:repeat(5,1fr)!important;aspect-ratio:1!important}.a2pt b{inset:0!important}.a2pcs.img .a2pt{background:var(--img) 0 0/200% 200%!important}
+.a2pcs{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media (min-width:700px){.a2pcs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}}
 </style>
 
 <div class="app">
@@ -3346,7 +3349,7 @@ const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return M
 
 /* ---------- pieces & board themes ---------- */
 const AVER='162';
-const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['neon','Neon'],['papel','Papel'],['vitral','Vitral'],['geo','Geométrico'],['linha','Staunton'],['brutal','Brutal'],['jade','Jade kintsugi'],['brasa','Brasa']];
+const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['mjade','Jade'],['mbrasa','Brasa'],['mgelo','Gelo'],['mouro','Ouro e ônix']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
 const loadSet=s=>PC[s]?Promise.resolve(PC[s]):fetch('pieces/'+s+'.json?v='+AVER).then(r=>r.json()).then(d=>(PC[s]=d));
@@ -4122,7 +4125,7 @@ function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add
  const pcsVars=()=>{const b=apBd(D.board,D);return `--lt:${b.lt};--dk:${b.dk};${b.img?`--img:url(${b.img})`:''}`};
  const loadThumbs=()=>{const need=new Set();SC.querySelectorAll('[data-tp]').forEach(e=>need.add(e.dataset.ts));need.forEach(k=>loadSet(k).then(d=>{if(!SC.isConnected)return;SC.querySelectorAll(`[data-ts="${k}"]`).forEach(e=>{e.style.backgroundImage=`url("${d[e.dataset.tp]}")`})}).catch(()=>{}))};
  const draw=()=>{let h='';
-  if(cur==='pieces'){h=`<h4 class="a2h">Peças</h4><div class="a2grid a2pcs${apBd(D.board,D).img?' img':''}" style="${pcsVars()}">${PSETS.map(([k,n])=>`<button type="button" data-pc="${k}" class="${k===D.pieces?'on':''}"><span class="a2th a2pt"><i><b data-ts="${k}" data-tp="wK"></b></i><i class="d"><b data-ts="${k}" data-tp="bQ"></b></i><i><b data-ts="${k}" data-tp="wN"></b></i></span><span class="a2n">${n}</span></button>`).join('')}</div>`}
+  if(cur==='pieces'){h=`<h4 class="a2h">Peças</h4><div class="a2grid a2pcs${apBd(D.board,D).img?' img':''}" style="${pcsVars()}">${PSETS.map(([k,n])=>`<button type="button" data-pc="${k}" class="${k===D.pieces?'on':''}"><span class="a2th a2pt">${[[1,'bQ'],[3,'bK'],[5,'bN'],[12,'wN'],[19,'wQ'],[21,'wK']].reduce((a,[i,p])=>(a[i]=p,a),Array(25).fill(0)).map((p,i)=>`<i class="${(Math.floor(i/5)+i%5)%2?'d':''}">${p?`<b data-ts="${k}" data-tp="${p}"></b>`:''}</i>`).join('')}</span><span class="a2n">${n}</span></button>`).join('')}</div>`}
   else if(cur==='board'){h=`<h4 class="a2h">Tabuleiro</h4><div class="a2grid a2bds">${boards.map(([k,n])=>`<button type="button" data-bdk="${k}" class="${k===D.board?'on':''}"><span class="a2th a2bt" style="${thumbBd(k)}"></span><span class="a2n">${n}</span></button>`).join('')}</div>
    <div class="a2col" id="a2Col"${D.board==='custom'?'':' hidden'}><label>Casas claras <input type="color" id="apLt" value="${D.lt}"></label><label>Casas escuras <input type="color" id="apDk" value="${D.dk}"></label></div>
    <h4 class="a2h">Coordenadas</h4>${chips('cpos',[['in','Por dentro'],['out','Por fora'],['none','Nenhuma']])}

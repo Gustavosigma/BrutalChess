@@ -250,3 +250,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 2026-12-03 Otimização mobile (sem backdrop-filter/animações decorativas).
 - 2026-12-03 Peças pretas com contorno claro na lista de aulas.
 - 2026-12-03 Personalizar: removidas combinações prontas; miniaturas de tabuleiro com textura em 4x4.
+- 2026-12-03 Peças: removidas 9 sets feios; 4 novos (Jade/Brasa/Gelo/Ouro) sobre o Maestro; miniaturas 5x5.
