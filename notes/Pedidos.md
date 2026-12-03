@@ -177,3 +177,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 03/12: Recursos opcionais (desligados por padrão): Narrador Fenrir + clipe narrado, DNA do Lobo no Perfil (pôster), Detector de Trapaça na Arena, cartão compartilhável, Análise com exemplo/Colar PGN, Perfil com metas.
 - 03/12: Jogar com abas Bots/Online/Amigos: partida rápida com ritmo, amigos por @ com status online, desafio com ritmo, link de convite (?add=) que adiciona dos dois lados; modos extras em 'Mais modos'.
 - 03/12: 44 bots sem retrato ganharam retrato (neutro+feliz, AICreate grátis; Pollinations recusou); Damas usa bots com retrato completo.
+- 03/12: Conta com @usuário único + senha (medidor fraca/média/forte, aceita média+), entrar, troca de nome/@ a cada 14 dias, Google pede @ depois; precisa ativar E-mail/senha e Firestore no Firebase.
