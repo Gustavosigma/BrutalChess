@@ -2885,6 +2885,13 @@ body.arcplay{overscroll-behavior:none}
 #moreBtn::after,#mLvl::after,.hx-cap-go::after{content:'';position:absolute;inset:-5px}
 @media (max-width:360px){#v-puzzles .btn.sm{min-width:40px}}
 @media (max-width:900px){#playSetup:not([hidden]){padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}
+/* combos: miniatura 4x2 com casas quadradas e peças dentro da casa */
+.a2combo .a2bt{aspect-ratio:3/2!important;background-size:66.667% 100%!important}
+.a2combo .a2bt[style*="url("]{background-size:266.667% 400%!important}
+.a2combo .a2bt b{bottom:auto!important;width:33.333%!important;height:50%!important;aspect-ratio:auto!important;background-size:92% 92%!important;background-position:center!important;background-repeat:no-repeat!important}
+.a2combo .a2bt b.w{left:0!important;top:50%!important}
+.a2combo .a2bt b.k{left:66.667%!important;right:auto!important;top:0!important}
+.a2combo button.on .a2bt::after{right:auto!important;left:6px!important}
 </style>
 
 <div class="app">
