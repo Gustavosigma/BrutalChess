@@ -7904,7 +7904,7 @@ setInterval(()=>{if(curView==='inicio'&&!document.hidden)hxHi()},60000);
 
 /* ---------- 12. Transições entre telas (View Transitions API, com fallback leve) ---------- */
 if(document.startViewTransition){document.documentElement.classList.add('hxvt');const _r=route;removeEventListener('hashchange',_r);
- route=function(){const nv=location.hash.slice(1)||'inicio';if(calm()||!curView||nv===curView||document.hidden||window.__vtBusy){return _r.apply(this,arguments)}const H=document.documentElement;H.classList.add('vtx');window.__vtBusy=1;let t;try{t=document.startViewTransition(()=>{_r()})}catch(e){H.classList.remove('vtx');return _r()}t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{window.__vtBusy=0;H.classList.remove('vtx')})};
+ route=function(){const nv=location.hash.slice(1)||'inicio';if(calm()||!curView||nv===curView||document.hidden||1){return _r.apply(this,arguments)}const H=document.documentElement;H.classList.add('vtx');window.__vtBusy=1;let t;try{t=document.startViewTransition(()=>{_r()})}catch(e){H.classList.remove('vtx');return _r()}t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{window.__vtBusy=0;H.classList.remove('vtx')})};
  addEventListener('hashchange',()=>route())}
 /* toque leve na barra inferior */
 document.addEventListener('click',e=>{if(e.target.closest('#bar a.nav,#moreBtn'))sv(()=>hap(6))},{passive:true});

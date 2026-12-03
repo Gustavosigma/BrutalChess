@@ -188,3 +188,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 04/12: Fim online: placar da série e seu relógio no lugar de 'Sem rating/—'; Análise: botão 'Ver exemplo' sem vazar; PC: lista de bots grande com Jogar fixo embaixo, cabeçalho do bot sem sobrepor.
 - 04/12: Conta com senha corrigida (erro de escopo GA impedia criar); Perfil mostra Sair, Editar nome/@ e esconde Google quando logado; testado com Firebase real.
 - 12-03 Troca rápida de abas: snapshot da transição cobria a barra; barra fora da transição + sem transição sobreposta. (Perfil/PC pendentes)
+- 12-03 Transição de abas (View Transition) desativada: bug de sobreposição persistia.
