@@ -243,3 +243,4 @@ Voz do Fenrir: -8% de volume e ~7% mais lenta/calma
 Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS) nas aulas do APK
 - 2026-12-03 Xadrez de Tiro: 2 joysticks no mobile; novo minigame Salto do Cavalo.
 - 2026-12-03 Atualização automática silenciosa fora de partida.
+- 2026-12-03 Tela de fim de partida/conquista simplificada (sem confete, coroa, chips, marcadores no tabuleiro).
