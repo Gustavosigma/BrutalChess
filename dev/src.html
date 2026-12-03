@@ -2678,6 +2678,186 @@ body.lock .fzchip .fz .fo,body.lock .fzchip .fz .fi,body.cockpit .fzchip .fz .fo
 .rail .brand .rfz svg *{stroke:#ff8a52}
 .rail .brand .rfz svg{width:15px;height:15px;flex:none}
 .rail .brand .rfz b{font:inherit;color:inherit}
+
+/* m_ux */
+/* ---- Jogar: cabeçalho do bot, uma rolagem por categoria, rodapé fixo ---- */
+html body #playSetup{display:flex;flex-direction:column}
+html body #playSetup>.card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;margin:0!important;display:flex;flex-direction:column;min-height:0}
+html body #botStage{display:block!important;padding:4px 0 14px!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;border-radius:0!important}
+.mux-hero{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;text-align:left}
+html body #botStage .mux-hero .ava{width:96px!important;height:96px!important;border-radius:14px!important;margin:0!important;object-fit:cover;object-position:50% 15%;background:#1d222b;box-shadow:none}
+.mux-say{position:relative;font-size:14px;line-height:1.35;color:#1b2029;background:#eef1f5;border-radius:12px;padding:8px 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:fit-content;max-width:100%;font-weight:600}
+.mux-hi{position:relative;min-width:0}
+.mux-hi:before{content:"";position:absolute;left:-6px;top:14px;width:12px;height:12px;background:#eef1f5;transform:rotate(45deg);border-radius:2px}
+.mux-hi:not(:has(.mux-say)):before{display:none}
+.mux-nm{display:flex;align-items:center;gap:8px;min-width:0;margin-top:10px}
+.mux-nm b{font:700 20px/1.15 var(--wm);color:#fff;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mux-elo{flex:none;font:600 13px/1 var(--font);color:var(--mut);font-variant-numeric:tabular-nums}
+.mux-won{flex:none;display:inline-grid;place-items:center;color:var(--gold)}.mux-won svg{width:15px;height:15px}
+.mux-st{font-size:12px;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* seções por categoria + cartões quadrados */
+html body #botList{display:block}
+.mux-sec{padding:2px 0 16px}
+.mux-sec h3{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;font:700 15px/1.2 var(--font);color:#fff;letter-spacing:0;text-transform:none}
+.mux-sec h3 small{font-size:13px;font-weight:600;color:var(--dim)}
+.mux-sec h3 em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:var(--mut);display:inline-flex;align-items:center;gap:4px}.mux-sec h3 em svg{width:13px;height:13px;color:var(--gold)}
+.mux-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+html body #botList .mux-c{position:relative;display:block!important;aspect-ratio:1;width:100%;padding:0!important;border:0!important;border-radius:10px!important;background:#1d222b!important;overflow:hidden!important;box-shadow:none!important;cursor:pointer;transform:none!important;transition:box-shadow .15s}
+html body #botList .mux-c>img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+html body #botList .mux-c:hover{box-shadow:0 0 0 1px #ffffff40!important}
+html body #botList .mux-c.on{box-shadow:0 0 0 3px var(--br)!important}
+.mux-bst{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);display:flex;padding:2px 4px;border-radius:6px;background:#0b0d11d9;line-height:0}
+.mux-bst i{display:inline-flex;color:#4a5262}.mux-bst i.on{color:var(--gold)}.mux-bst svg{width:9px;height:9px;fill:currentColor}
+/* opções (desktop: no painel; celular: folha) */
+.mux-ph{display:none}
+.mux-opts{display:grid;gap:14px;margin:0 0 14px}
+.mux-l{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:0 0 6px;text-align:left}
+html body .mux-o .seg{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px!important;background:#ffffff06!important;border:1px solid var(--line)!important;border-radius:10px!important;padding:3px!important;margin:0!important;box-shadow:none!important;overflow:visible!important;flex-wrap:nowrap!important}
+html body .mux-o .seg button{min-height:36px!important;border-radius:7px!important;font:600 13px/1 var(--font)!important;color:var(--mut)!important;background:none!important;padding:0 2px!important;border:0!important;box-shadow:none!important;white-space:nowrap;letter-spacing:0!important;flex:none!important;min-width:0!important;text-transform:none!important}
+html body .mux-o .seg button:hover{color:#fff!important}
+html body .mux-o .seg button.on{background:#ffffff16!important;color:#fff!important}
+html body #startBot{min-height:52px;font:700 16px/1 var(--font);border-radius:12px;margin:0!important}
+.mux-more{margin-top:12px;border-top:1px solid var(--line)}
+.mux-more>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;color:var(--ink);font:600 14px/1 var(--font);user-select:none;-webkit-tap-highlight-color:transparent}
+.mux-more>summary::-webkit-details-marker{display:none}
+.mux-more>summary small{color:var(--dim);font-size:12px;font-weight:500;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mux-more>summary svg{width:18px;height:18px;color:var(--mut);flex:none;transition:transform .2s var(--ez)}
+.mux-more[open]>summary svg{transform:rotate(180deg)}
+.mux-list{display:flex;flex-direction:column;padding-bottom:4px}
+html body .mux-list .mux-row{display:flex!important;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0!important;margin:0!important;background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;color:var(--ink)!important;text-align:left;cursor:pointer;box-shadow:none!important;font:inherit!important;justify-content:flex-start!important}
+.mux-ri{width:36px;height:36px;border-radius:10px;background:#ffffff0b;display:grid;place-items:center;color:#cfd6df;flex:none}.mux-ri svg{width:18px;height:18px;margin:0!important}
+.mux-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.mux-rt b{font-size:14px;font-weight:600;color:var(--ink)}.mux-rt small{font-size:12px;color:var(--mut);font-weight:500}
+html body .mux-list .mux-row>svg:last-child{width:16px;height:16px;color:var(--dim);margin:0!important;flex:none}
+html body .mux-list .mux-row:hover .mux-ri{background:#ffffff14;color:#fff}
+html body .mux-list .botday{margin:0!important;padding:0!important;border:0!important;background:none!important}
+html body .mux-list .bd-in{display:flex!important;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0!important;background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;color:var(--ink);text-align:left}
+html body .mux-list .bd-in .bd-av{width:36px!important;height:36px!important;border-radius:10px!important;object-fit:cover;flex:none;margin:0!important}
+html body .mux-list .bd-in>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+html body .mux-list .bd-in small{font:600 11px/1 var(--font)!important;letter-spacing:.08em!important;text-transform:uppercase;color:var(--gold)!important}
+html body .mux-list .bd-in b{font-size:14px!important;font-weight:600!important}
+html body .mux-list .bd-in>span>span{font-size:12px!important;color:var(--mut)!important}
+html body .mux-list .bd-in>svg{width:16px;height:16px;color:var(--dim);flex:none}
+html body .mux-list .hx-rvj{display:flex!important;align-items:center;gap:12px;min-height:56px;padding:8px 0!important;margin:0!important;background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
+html body .mux-list .hx-rvj img{width:36px!important;height:36px!important;border-radius:10px!important}
+html body .mux-list .hx-rvj small{font:600 11px/1 var(--font)!important;letter-spacing:.08em!important;color:var(--br)!important}
+html body .mux-list .hx-rvj b{font-size:14px!important;font-weight:600!important}
+html body .mux-list .hx-rvj .btn{min-height:36px!important;padding:0 12px!important;background:#ffffff0b!important;color:#fff!important;border:1px solid #ffffff1a!important;box-shadow:none!important;font:600 13px/1 var(--font)!important}
+html body .mux-list .hx-rvj .btn svg{width:15px;height:15px}
+/* folha de opções (celular) */
+#muxScrim{position:fixed;inset:0;z-index:390;background:#000b;animation:muxFade .2s both}
+.mux-pan.sheet{position:fixed;left:0;right:0;bottom:0;z-index:400;max-height:86dvh;overflow:auto;background:#12151b;border:1px solid #ffffff12;border-bottom:0;border-radius:18px 18px 0 0;padding:4px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:muxUp .24s var(--ez) both;scrollbar-width:none}
+@keyframes muxUp{from{transform:translateY(40px);opacity:0}}
+.mux-pan.sheet .mux-ph{display:flex;align-items:center;justify-content:space-between;min-height:52px}
+.mux-pan.sheet .mux-ph b{font:700 16px/1 var(--font)}
+.mux-pan.sheet .mux-oc{display:none}
+/* rodapé fixo do celular */
+html body #mCta .mux-fo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:54px;height:48px;border:0;border-radius:10px;background:#ffffff0b;color:#dfe4ea;font:600 11px/1 var(--font);flex:none;cursor:pointer;padding:0}
+html body #mCta .mux-fo svg{width:18px;height:18px}
+.mux-col{display:flex;gap:6px;flex:none}
+.mux-k{width:34px;height:34px;border-radius:8px;border:0;padding:0;background:#ffffff0b;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff14}
+.mux-k i{width:18px;height:18px;border-radius:4px;display:block}
+.mux-k.w i{background:#eef1f5}.mux-k.b i{background:#1a1d23;box-shadow:inset 0 0 0 1.5px #7a8597}.mux-k.r i{background:linear-gradient(135deg,#eef1f5 50%,#1a1d23 50%);box-shadow:inset 0 0 0 1.5px #7a8597}
+.mux-k.on{box-shadow:inset 0 0 0 2px var(--br);background:#ff5a3a18}
+html body #mCta #mCtaGo{flex:1;min-width:0;min-height:48px;justify-content:center;font:700 16px/1 var(--font);padding:0 12px;border-radius:12px}
+@media (max-width:700px){
+ html body #botStage{position:sticky!important;top:60px;z-index:20;background:var(--bg)!important;margin:0 calc(-1 * var(--gut))!important;padding:8px var(--gut) 12px!important;border-bottom:1px solid var(--line)!important}
+ html body #botList{padding-top:14px}
+ html body #playSetup>.card>#startBot,html body #playSetup>.card>.mux-pan:not(.sheet){display:none!important}
+ html body #mCta{gap:8px!important;padding:8px!important;border:1px solid #ffffff14!important;box-shadow:0 10px 30px #000a!important;background:#151922f5!important}
+ html body #mCta .mcta-who{display:none}
+}
+@media (max-width:360px){.mux-hero{grid-template-columns:80px minmax(0,1fr)}html body #botStage .mux-hero .ava{width:80px!important;height:80px!important}.mux-k{width:30px;height:30px}html body #mCta .mux-fo{width:46px}.mux-say{font-size:13px}}
+/* desktop: mesma linguagem, painel com lista rolável */
+@media (min-width:701px){
+ html body #playSetup{background:#12151b;border:1px solid var(--line);border-radius:16px;padding:18px 18px 4px;max-height:calc(100dvh - 48px);position:sticky;top:24px}
+ html body #botList{flex:1 1 auto;min-height:180px;overflow:auto;margin:0 -18px;padding:14px 18px 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#ffffff22 transparent}
+ .mux-pan{padding-top:14px}
+ html body #botStage,html body #playSetup .mux-pan,html body #playSetup #startBot{flex:none!important}
+ html body #playSetup>.card{flex:1 1 auto}
+ #mCta{display:none!important}
+}
+/* ---- Modal de resultado ---- */
+.modal.gom.mux-go{width:min(100%,380px);padding:18px 18px 14px;text-align:center}
+.mux-go .go-hd{padding:0 26px}
+.mux-go .go-t{font:800 28px/1.05 var(--wm);letter-spacing:-.02em;color:#fff}
+.mux-go.loss .go-t{color:#e9edf2}.mux-go.draw .go-t{color:#dfe4ea}
+.mux-go .go-s{color:var(--mut);font-size:13px;margin-top:6px}
+.mux-go .go-s b{color:#dfe4ea;font-weight:600}
+.mux-go .go-vs{margin:14px 0 4px}
+.mux-go .go-nm{font-size:13px;font-weight:700}
+.mux-go .go-sub{font-size:12px}
+.mux-go .mux-xtra{display:flex;justify-content:center;align-items:center;gap:12px;font-size:12px;color:var(--mut);min-height:18px;margin:2px 0 0}
+.mux-go .mux-xtra:empty{display:none}
+.mux-go .mux-xtra>span{display:inline-flex;align-items:center;gap:4px}
+.mux-go .mux-xtra svg{width:14px;height:14px}
+.mux-go .mux-xtra .go-stars i{display:inline-flex;color:#3a4150}.mux-go .mux-xtra .go-stars i.on{color:var(--gold)}.mux-go .mux-xtra .go-stars svg{fill:currentColor}
+.mux-go .mux-xtra .go-fl svg{color:#ff7a3d}
+.mux-stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:12px 0 12px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mux-stats>div{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:0 4px}
+.mux-stats>div+div{border-left:1px solid var(--line)}
+.mux-stats b{font:700 18px/1.1 var(--wm);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:baseline;gap:4px}
+.mux-stats b em{font:700 13px/1 var(--font);font-style:normal}
+.mux-stats .up{color:var(--g)}.mux-stats .dn{color:#ff7a66}
+.mux-stats small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mux-sk{display:inline-block;width:34px;height:14px;border-radius:4px;background:#ffffff14;animation:muxPulse 1s ease-in-out infinite alternate}
+@keyframes muxPulse{to{opacity:.4}}
+.mux-go .go-vd{margin:0 0 12px!important;padding:0!important;border:0!important}
+.mux-go .vd2-acc{display:none}
+.mux-go .vd2-f{width:34px;height:34px}
+.mux-go .vd2-h{font-size:13.5px;margin-top:3px}
+.mux-go .vd2-p+.vd2-p{display:none}
+.mux-go .go-b{margin-top:8px}
+.mux-go .go-b .btn{min-height:44px}
+@media (max-height:700px){.mux-go.modal.gom{padding:14px 14px 12px}.mux-go .go-t{font-size:24px}.mux-go .go-vs{margin:10px 0 2px}.mux-stats{margin:10px 0;padding:8px 0}.mux-stats b{font-size:17px}.mux-go .vd2-p,.mux-go .vd2-lk{display:none}.mux-go .vd2-f{width:28px;height:28px}.mux-go .vd2-h{font-size:13px}.mux-go .vd2-k{font-size:10px}}
+@media (max-height:600px){.mux-go .go-av{width:48px!important;height:48px!important}.mux-go .go-sc{height:48px!important;font-size:19px}.mux-go .go-vd{display:-webkit-box}.mux-go .go-vd .vd2-h{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+
+/* ---- Entrada (login só Google) ---- */
+#onb.mux-in{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0d11;backdrop-filter:none;-webkit-backdrop-filter:none;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto;animation:muxFade .3s ease-out both}
+#onb.mux-in.out{animation:muxFadeOut .22s ease-in forwards}
+@keyframes muxFade{from{opacity:0}}@keyframes muxFadeOut{to{opacity:0}}
+.mux-in-w{width:min(100%,360px);display:flex;flex-direction:column;align-items:center;text-align:center;margin:auto 0}
+.mux-in-art{position:relative;width:176px;height:176px;margin-bottom:6px}
+.mux-in-art:after{content:"";position:absolute;left:18px;right:18px;bottom:6px;height:1px;background:var(--br);opacity:.55}
+.mux-in-fen{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;animation:muxRise .6s var(--ez) both,muxBreath 3.2s ease-in-out .6s 3}
+@keyframes muxRise{from{opacity:0;transform:translateY(12px)}}
+@keyframes muxBreath{50%{transform:translateY(-3px)}}
+.mux-in-wm{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:18px}
+.mux-in-wm b{font:900 34px/1 var(--wm);letter-spacing:-.01em;color:#f1f3f6;text-transform:uppercase}
+.mux-in-wm i{font:400 12px/1 var(--wm);font-style:normal;letter-spacing:.55em;margin-right:-.55em;color:var(--br);text-transform:uppercase}
+.mux-in-w h1{font:700 20px/1.25 var(--font);margin:26px 0 8px;color:#fff;letter-spacing:-.01em}
+.mux-in-w p.mux-in-sub{font-size:14px;color:var(--mut);line-height:1.5;margin:0 0 26px;max-width:300px}
+.mux-g{width:100%;min-height:52px;border-radius:12px;background:#fff;color:#1f1f1f;font:600 16px/1 var(--font);display:flex;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;box-shadow:0 1px 0 #ffffff30 inset,0 8px 24px #0006;transition:transform .15s,background .15s}
+.mux-g:hover{background:#f2f4f7}.mux-g:active{transform:translateY(1px)}
+.mux-g svg{width:20px;height:20px;flex:none}
+.mux-g[disabled]{opacity:.75;cursor:progress}
+.mux-g .mux-spin{width:18px;height:18px;border-radius:50%;border:2px solid #1f1f1f33;border-top-color:#1f1f1f;animation:muxSpin .7s linear infinite}
+@keyframes muxSpin{to{transform:rotate(360deg)}}
+.mux-skip{margin-top:12px;background:none;border:0;color:#c3cad4;font:600 14px/1 var(--font);padding:12px 16px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff33}
+.mux-skip:hover{color:#fff}
+.mux-in-fine{font-size:12px;color:var(--dim);margin:6px 0 0;line-height:1.4}
+.mux-in-err{font-size:13px;line-height:1.4;color:#ffc2b6;background:#ff5a3a14;border-radius:10px;padding:10px 12px;margin:0 0 14px;width:100%;text-align:left}
+@media (max-height:600px){.mux-in-art{width:120px;height:120px}.mux-in-w h1{margin-top:16px}.mux-in-w p.mux-in-sub{margin-bottom:18px}.mux-in-wm b{font-size:28px}}
+/* Perfil: conta */
+.mux-acc{display:flex;align-items:center;gap:12px}
+.mux-acc img{width:48px;height:48px;border-radius:14px;object-fit:cover;flex:none;background:#1a1f28}
+.mux-acc>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mux-acc b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mux-acc small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acct .mux-g{min-height:46px;font-size:15px;box-shadow:none}
+
+/* ---- Dicas de descoberta (1 linha, seta, 1x por recurso) ---- */
+.mux-tip{position:fixed;z-index:10050;max-width:min(320px,calc(100vw - 24px));display:flex;align-items:center;gap:8px;padding:8px 6px 8px 12px;background:#f4f6f9;color:#151a22;border-radius:10px;font:600 13px/1.3 var(--font);box-shadow:0 10px 28px #000a;animation:muxTipIn .26s var(--ez) both;pointer-events:auto}
+.mux-tip b{color:#000;font-weight:800}
+.mux-tip .mux-td{width:7px;height:7px;border-radius:50%;background:var(--br);flex:none}
+.mux-tip button{width:26px;height:26px;border:0;background:none;color:#5b6576;display:grid;place-items:center;flex:none;padding:0;cursor:pointer;border-radius:6px}
+.mux-tip button svg{width:15px;height:15px}
+.mux-tip .mux-ar{position:absolute;left:var(--ax,20px);width:10px;height:10px;background:#f4f6f9;transform:rotate(45deg);border-radius:2px}
+.mux-tip.below .mux-ar{top:-4px}.mux-tip.above .mux-ar{bottom:-4px}
+.mux-tip.out{animation:muxTipOut .18s ease-in forwards}
+@keyframes muxTipIn{from{opacity:0;transform:translateY(var(--ty,6px))}}
+@keyframes muxTipOut{to{opacity:0}}
+.mux-tip.below{--ty:-6px}
+@media (prefers-reduced-motion:reduce){.mux-tip,.mux-in-fen,#onb.mux-in,.mux-sk{animation:none!important}}
+/* /m_ux */
 </style>
 
 <div class="app">
@@ -6600,8 +6780,8 @@ const TSTEPS=[
  {sel:'[data-v="aberturas"]',lv:['nunca'],desk:true,skip:true,wait:'route:aberturas',m:'h',t:'Para fixar o que você acabou de aprender, as aulas têm tudo isso com mais calma. <b>Toque em Aulas.</b>'},
  {sel:'main',lv:['nunca'],skip:true,soft:true,m:'h',t:'Em <b>Como jogar</b> você aprende cada peça jogando, em poucos minutos. Depois vêm xeque-mate, roque e os primeiros finais. Faz nessa ordem e você já joga uma partida de verdade.'},
  {sel:'[data-v="jogar"]',wait:'route:jogar',m:'n',t:'<b>Toque em Jogar.</b>',tl:{adv:'Direto ao ponto. <b>Jogar</b>:'}},
- {sel:'#botList',skip:true,soft:true,m:'h',t:()=>`São ${BOTS.length} adversários, do iniciante à máquina. Toque em um para escolher cor e tempo. Para começar, eu sugiro <b>${botById(S.sugBot||'lia').n}</b>.`,
-  tl:{nunca:()=>`Aqui ficam os bots. Comece pela <b>${botById(S.sugBot||'lia').n}</b>: ela joga devagar e erra bastante. Ganhou com 3 estrelas? Sobe para o próximo.`,med:()=>`${BOTS.length} bots, com rating de verdade. Vencer sem desfazer nem dica dá 3 estrelas e sobe o seu rating. Sugestão: <b>${botById(S.sugBot||'duda').n}</b>.`,adv:()=>`Bots até 3000, rating próprio e 3 estrelas só sem ajuda. Também dá para montar qualquer posição em <b>Personalizar posição</b>.`}},
+ {sel:'#botList',skip:true,soft:true,m:'h',t:()=>window.muxBotTip?window.muxBotTip():`Toque num bot e depois em <b>Jogar</b>.`,
+  tl:{nunca:()=>(window.muxBotTip?window.muxBotTip():'')+(Object.keys(S.beat||{}).length?'':' Vencer sem desfazer nem dica dá 3 estrelas.'),med:()=>window.muxBotTip?window.muxBotTip():'',adv:()=>(window.muxBotTip?window.muxBotTip():'')+' Posição própria: <b>Opções › Montar posição</b>.'}},
  {sel:'[data-v="puzzles"]',lv:['nunca','ini','med'],wait:'route:puzzles',m:'n',t:'<b>Toque em Puzzles.</b>'},
  {sel:'#pzModes',lv:['nunca','ini','med'],skip:true,soft:true,m:'t',t:'Táticas sem fim. O modo Classificado mexe no seu rating e Meus erros treina os erros das suas partidas.',
   tl:{nunca:'Puzzles são pequenos desafios: ache o melhor lance. Comece pelo <b>Classificado</b>, ele se ajusta a você. Dez por dia já fazem diferença.',med:'Classificado ajusta à sua força, Rush é contra o relógio e <b>Meus erros</b> transforma suas falhas em treino.'}},
@@ -7492,6 +7672,184 @@ if(/hxdbg/.test(location.search))window.__hx={HC,SC,hcLoad,hcRain,hcCameo,hcPeek
 /* primeira render se a home já estiver aberta */
 sv(hxCoachPlace);if(curView==='inicio')sv(()=>VIEWS.inicio.enter());else if(curView==='perfil')sv(()=>VIEWS.perfil.enter());else if(curView==='jogar')sv(rvJogar);
 })();
+
+
+/* ======================= m_ux: Jogar enxuto, entrada com Google, resultado, dicas ======================= */
+{
+const GSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+const mq=(s,r)=>(r||document).querySelector(s);
+
+/* ---------- 1. Jogar: cabeçalho do bot + uma rolagem por categoria + rodapé fixo ---------- */
+const CATN={Iniciantes:'Iniciante',Intermediários:'Intermediário',Avançados:'Avançado',Mestres:'Mestre','Lendas da história':'Lendas','Campeões do passado':'Campeões','Cultura pop e memes':'Memes',Máquinas:'Máquinas'};
+function muxSetup(){const ps=mq('#playSetup');if(!ps||ps.dataset.mux)return;const card=ps.querySelector('.card');if(!card)return;ps.dataset.mux='1';
+ card.querySelectorAll(':scope>label.f').forEach(l=>l.remove());
+ const pan=document.createElement('div');pan.className='mux-pan';pan.innerHTML=`<div class="mux-ph"><b>Opções</b><button type="button" class="iconbtn" data-muxx aria-label="Fechar">${icon('x')}</button></div><div class="mux-opts"><div class="mux-o mux-oc"><span class="mux-l">Suas peças</span></div><div class="mux-o"><span class="mux-l">Ritmo</span></div></div>`;
+ const oo=pan.querySelectorAll('.mux-o');oo[0].append(mq('#colorTabs'));oo[1].append(mq('#tcTabs'));
+ const more=document.createElement('details');more.className='mux-more';more.open=!!S.muxMore;
+ more.innerHTML=`<summary><span>Mais opções</span><small>Online, 960, bot do dia</small>${icon('chevron-down')}</summary><div class="mux-list"></div>`;
+ more.addEventListener('toggle',()=>{S.muxMore=more.open;save()});
+ const L=more.querySelector('.mux-list');const bd=mq('#botDay');if(bd)L.append(bd);
+ const row=(id,ic,t,d)=>{const b=mq(id);if(!b)return;b.className='mux-row';b.removeAttribute('style');b.innerHTML=`<span class="mux-ri">${icon(ic)}</span><span class="mux-rt"><b>${t}</b><small>${d}</small></span>${icon('chevron-right')}`;L.append(b)};
+ row('#startOnline','globe','Jogar online','Amigos, link ou Lichess');row('#start960','shuffle','Xadrez 960','Peças de trás sorteadas');row('#startSurp','dices','Bot surpresa','Um adversário do seu nível');row('#startEdit','sliders-horizontal','Montar posição','Comece de qualquer posição');row('#startLocal','users','2 jogadores','No mesmo aparelho');
+ pan.append(more);card.querySelectorAll(':scope>.row').forEach(r=>{if(!r.children.length)r.remove()});
+ const sb=mq('#startBot');card.append(pan);if(sb)card.append(sb);
+ const ph=document.createElement('i');ph.hidden=true;pan.before(ph);MUXP.pan=pan;MUXP.ph=ph;
+ pan.addEventListener('click',e=>{if(e.target.closest('[data-muxx]'))muxOpts(false);else if(e.target.closest('.mux-row,.bd-in,#tcTabs button,[data-rvgo]')&&MUXP.open)setTimeout(()=>muxOpts(false),e.target.closest('#tcTabs')?260:0)});
+ mq('#colorTabs').addEventListener('click',()=>setTimeout(muxFoot,0));
+ const rv=()=>{const r=mq('#hxRvJ');if(r&&r.parentElement===ps)L.prepend(r)};rv();new MutationObserver(rv).observe(ps,{childList:true})}
+const MUXP={open:false,pan:null,ph:null};
+function muxOpts(on){const p=MUXP.pan;if(!p)return;let sc=mq('#muxScrim');
+ if(on){if(MUXP.open)return;MUXP.open=true;snd('click');if(!sc){sc=document.createElement('div');sc.id='muxScrim';sc.onclick=()=>muxOpts(false);document.body.append(sc)}sc.hidden=false;document.body.append(p);p.classList.add('sheet');const m=p.querySelector('.mux-more');if(m)m.open=true}
+ else{if(!MUXP.open)return;MUXP.open=false;if(sc)sc.hidden=true;p.classList.remove('sheet');MUXP.ph.after(p)}}
+addEventListener('hashchange',()=>muxOpts(false));
+const muxSt=id=>{const n=(S.stars&&S.stars[id])||(S.beat&&S.beat[id]?3:0);return n?`<span class="mux-bst" aria-label="${n} estrelas">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}">${icon('star')}</i>`).join('')}</span>`:''};
+function muxList(){const el=mq('#botList');if(!el)return;const cats=CATORD.filter(c=>BOTS.some(b=>b.cat===c));
+ el.innerHTML=cats.map(c=>{const Lc=BOTS.filter(b=>b.cat===c),d=Lc.filter(b=>S.beat&&S.beat[b.id]).length;return `<section class="mux-sec" data-cat="${esc(c)}"><h3><span>${esc(CATN[c]||c)}</span><small>${Lc.length}</small>${d?`<em>${icon('crown')}${d}/${Lc.length}</em>`:''}</h3><div class="mux-grid">${Lc.map(b=>`<button class="bcard mux-c${b.id===PL.bot?' on':''}" data-b="${b.id}" aria-label="${esc(b.n)}${b.e?', '+b.e:''}" title="${esc(b.n)}${b.e?' · '+b.e:''}">${avImg(b.id,'n','')}${muxSt(b.id)}</button>`).join('')}</div></section>`}).join('')}
+function muxHero(){const B=botById(PL.bot),el=mq('#botStage');if(!B||!el)return;let op=null;try{op=B.op&&B.op.length?OPENINGS.find(o=>o.id===B.op[0]):null}catch(e){}
+ const st=[B.style,op&&op.n].filter(Boolean).map(esc).join(' · ');
+ el.innerHTML=`<div class="mux-hero">${avImg(B.id,'h','ava swap')}<div class="mux-hi">${B.hi?`<div class="mux-say">${esc(B.hi)}</div>`:''}<div class="mux-nm"><b>${esc(B.n)}</b>${B.e?`<span class="mux-elo">${B.e}</span>`:''}${S.beat&&S.beat[B.id]?`<span class="mux-won" title="Você já venceu">${icon('crown')}</span>`:''}</div>${st?`<div class="mux-st">${st}</div>`:''}</div></div>`;
+ const sb=mq('#startBot');if(sb)sb.innerHTML=`${icon('play')}Jogar contra ${esc(B.n.split(' ')[0])}`;muxFoot()}
+function muxFoot(){const el=mq('#mCta');if(!el)return;const c=PL.color||'r';
+ if(!el.dataset.mux){el.dataset.mux='1';el.addEventListener('click',e=>{const k=e.target.closest('[data-muxc]');if(k){const t=mq(`#colorTabs [data-c="${k.dataset.muxc}"]`);if(t)t.click();snd('click');return}if(e.target.closest('#muxOpt'))muxOpts(true)})}
+ el.innerHTML=`<button type="button" id="muxOpt" class="mux-fo" aria-label="Opções">${icon('sliders-horizontal')}<span>Opções</span></button><div class="mux-col" role="radiogroup" aria-label="Cor das peças">${[['w','Brancas'],['r','Aleatório'],['b','Pretas']].map(([k,n])=>`<button type="button" data-muxc="${k}" class="mux-k ${k}${c===k?' on':''}" role="radio" aria-checked="${c===k}" aria-label="${n}" title="${n}"><i></i></button>`).join('')}</div><button class="btn pri" id="mCtaGo">${icon('play')}Jogar</button>`}
+{const _mc=mCta;mCta=function(){const r=_mc.apply(this,arguments);try{muxFoot()}catch(e){}return r}}
+{const _bc=botCards;botCards=function(){const r=_bc.apply(this,arguments);try{muxList();muxHero()}catch(e){}return r};try{window.botCards=botCards}catch(e){}}
+/* tocar num bot só escolhe (sem modal repetindo cor/tempo) */
+mq('#botList').onclick=e=>{const b=e.target.closest('.bcard,.bot');if(!b||!b.dataset.b)return;if(TUT.on){quickStart(b.dataset.b);return}if(b.dataset.b!==PL.bot){PL.bot=b.dataset.b;snd('click');try{hap&&hap('mv')}catch(x){}}
+ document.querySelectorAll('#botList .bcard.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');muxHero();if(!PL.c||PL.over)plPlayers()};
+/* recomendação real para o tutorial e o Fenrir */
+window.muxNextBot=()=>{const L=BOTS.filter(b=>b.e&&b.id!=='coach'),beat=L.filter(b=>S.beat&&S.beat[b.id]),r=S.cr||((botById(S.sugBot||'lia')||{}).e)||400;const top=beat.reduce((m,b)=>Math.max(m,b.e),0);if(!beat.length)return {B:botById(S.sugBot||'lia')||L[0],n:0};
+ const cand=L.filter(b=>!(S.beat&&S.beat[b.id])&&b.e>=Math.min(r,top||r)-50).sort((a,b)=>Math.abs(a.e-r-60)-Math.abs(b.e-r-60));return {B:cand[0]||L.filter(b=>!(S.beat&&S.beat[b.id])).sort((a,b)=>a.e-b.e)[0]||botById('lia'),n:beat.length}};
+window.muxBotTip=()=>{const x=window.muxNextBot(),B=x.B;if(!x.n)return `Toque num bot e depois em <b>Jogar</b>. Para começar: <b>${esc(B.n)}</b> (${B.e}).`;return `Você já venceu <b>${x.n}</b> bot${x.n>1?'s':''}. Próximo desafio do seu nível: <b>${esc(B.n)}</b> (${B.e}).`};
+muxSetup();try{if(PL.bot){muxList();muxHero()}}catch(e){}
+
+/* ---------- 2. Resultado da partida ---------- */
+const muxTc=()=>!PL.tc?'Livre':`${Math.round(PL.tc/60)}+${PL.inc||0}`;
+function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('.modalbg').forEach(m=>{if(m.querySelector('#goAn,#lpAn'))m.remove()});
+ const B=botById(PL.bot)||{},loc=PL.local&&!PL.net,you=PL.you,res=o.res,hw=gmHow(o),howT=hw[1],n=PL.c.history().length,nm=Math.ceil(n/2);
+ const pl=s=>{if(loc)return {nm:PL.fr?(s==='w'?PL.fr.w:PL.fr.b):(s==='w'?'Brancas':'Pretas'),av:`<span class="go-pc">${pcI(s+'K')}</span>`,sub:s==='w'?'brancas':'pretas'};
+  if(s===you)return {nm:S.name||'Você',av:myAvHtml(),sub:PL.net?'você':(!PL.local&&S.cr?S.cr+'':'Nível '+lvlOf(S.xp))};
+  if(PL.net)return {nm:PL.net.opp||'Adversário',av:NET.oppPic&&PL.net.kind==='p2p'?`<img src="${esc(NET.oppPic)}" alt="">`:`<span class="go-l">${esc((PL.net.opp||'?')[0].toUpperCase())}</span>`,sub:PL.net.oppR?PL.net.oppR+'':'online'};
+  return {nm:B.n,av:`<img src="${avSrc(B.id,o.draw?'n':o.youWin?'s':'h')}" alt="">`,sub:B.e?B.e+'':''}};
+ const L=loc?'w':you,R=L==='w'?'b':'w',won=s=>(res==='1-0'&&s==='w')||(res==='0-1'&&s==='b');
+ const sc=s=>res==='1/2-1/2'?'½':res==='*'?'–':won(s)?'1':'0';
+ const card=s=>{const p=pl(s);return `<div class="go-p${won(s)?' won':''}"><div class="go-av">${p.av}${won(s)?`<i class="go-cr">${icon('crown')}</i>`:''}</div><div class="go-nm">${esc(p.nm)}</div><div class="go-sub">${esc(p.sub)}</div></div>`};
+ const title=loc?(res==='1-0'?'Brancas vencem':res==='0-1'?'Pretas vencem':'Empate'):res==='*'?'Partida encerrada':o.draw?'Empate':o.youWin?'Você venceu!':'Você perdeu';
+ const why=howT?howT.charAt(0).toUpperCase()+howT.slice(1):(o.msg||'').replace(/[.!]$/,'');
+ const xt=[];if(o.youWin&&!PL.local&&PL.lastStars)xt.push(`<span class="go-stars">${[1,2,3].map(i=>`<i class="${i<=PL.lastStars?'on':''}">${icon('star')}</i>`).join('')}</span>`);
+ if(!PL.local&&(S.wst||0)>=2&&o.youWin)xt.push(`<span class="go-fl">${icon('flame')}${S.wst} seguidas</span>`);
+ if(PL.net&&typeof serTxt==='function'&&serTxt())xt.push(`<span>${icon('trophy')}${esc(serTxt())}</span>`);
+ /* números: rating · precisão · lances */
+ const st=[];
+ if(!loc){let v,sub='Rating';if(PL.net){v=PL.net.oppR?'—':'—';sub='Sem rating'}else if(PL.lastDR){v=`${S.cr}<em class="${PL.lastDR>0?'up':'dn'}">${PL.lastDR>0?'+':'−'}${Math.abs(PL.lastDR)}</em>`}else if(PL.capped){v=S.cr;sub='Máx. neste bot'}else if((PL.helps||0)>0){v=S.cr||'—';sub='Não contou (ajuda)'}else if(PL.start){v=S.cr||'—';sub='Posição livre'}else{v=S.cr||'—'}st.push(`<div><b>${v}</b><small>${sub}</small></div>`)}
+ const accOk=n>=6&&!loc;st.push(`<div><b id="goAcc">${accOk?'<i class="mux-sk"></i>':'—'}</b><small>${accOk?'Sua precisão':'Precisão'}</small></div>`);
+ st.push(`<div><b>${nm}</b><small>Lance${nm===1?'':'s'}</small></div>`);
+ const kind=o.youWin?' win':o.draw?' draw':res==='*'?'':(loc?'':' loss');
+ const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><div class="go-hd"><div class="go-t">${title}</div><div class="go-s"><b>${esc(why)}</b>${loc?'':' · '+muxTc()}</div></div>
+  <div class="go-vs">${card(L)}<div class="go-sc"><b>${sc(L)}</b><i>–</i><b>${sc(R)}</b></div>${card(R)}</div><div class="mux-xtra">${xt.join('')}</div>
+  <div class="mux-stats">${st.join('')}</div>
+  <div class="go-vd" id="goVd" hidden></div>
+  <button class="btn pri wide lg" id="goAn">${icon('search')}Revisão da partida</button>
+  <div class="go-b">${PL.trBack?`<button class="btn" id="goTr">${icon('trophy')}Torneio</button>`:`<button class="btn" id="goAgain">${icon('rotate-ccw')}Revanche</button>`}<button class="btn" id="goNew">${icon(loc?'swords':'users')}${loc?'Novo jogo':'Novo bot'}</button></div>`,'gom mux-go'+kind);
+ const q=s=>M.el.querySelector(s);q('#goAn').onclick=()=>{M.close();goAn()};const ga=q('#goAgain');if(ga)ga.onclick=()=>{M.close();goAgain()};const gt=q('#goTr');if(gt)gt.onclick=()=>{M.close();location.hash='torneios'};
+ q('#goNew').onclick=()=>{M.close();if(PL.net){netClose();onlineModal()}else{goNew();if(!loc)setTimeout(()=>{const g=mq('#botList');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},120)}};
+ if(PL.net){const gn=q('#goNew');gn.innerHTML=icon('globe')+'Nova online';if(ga&&!(PL.net.kind==='p2p'&&PL.net.open&&PL.net.open()))ga.remove();else if(ga)ga.onclick=()=>{M.close();PL.net.rematch()}}
+ try{gmKings({res,how:hw[0]})}catch(e){}try{vdPaint()}catch(e){}muxAcc();
+ {const bg=M.el.closest('.modalbg');if(bg&&!(S.tips&&S.tips.rev)){const mo=new MutationObserver(()=>{if(bg.isConnected)return;mo.disconnect();setTimeout(()=>{if(curView!=='jogar')return;const t=[...document.querySelectorAll('#v-jogar button')].find(b=>/Revis/.test(b.textContent)&&b.getBoundingClientRect().width>4);if(t)muxTip('rev',t,'<b>Revisão</b>: veja lance a lance onde a partida virou.',{force:1})},450)});mo.observe(document.body,{childList:true})}}return M}
+function muxAcc(){const el=mq('#goAcc');if(!el||el.textContent==='—'&&!el.querySelector('.mux-sk'))return;const v=VD.st;if(!v||v.wait)return;el.textContent=v.accY!=null?v.accY+'%':'—'}
+{const _vp=vdPaint;vdPaint=function(){const r=_vp.apply(this,arguments);try{muxAcc()}catch(e){}return r}}
+goModal=muxGo;window.goModal=muxGo;
+
+/* ---------- 3. Entrada: só Google (Firebase Auth, SDK carregado sob demanda) ---------- */
+const GA={busy:false,p:null,ver:'10.14.1',cfg:{apiKey:"AIzaSyBGhk-s-aMQNqOziSY9Lyij53VD8mAwOpY",authDomain:"brutalchess.firebaseapp.com",projectId:"brutalchess",storageBucket:"brutalchess.firebasestorage.app",messagingSenderId:"280262048389",appId:"1:280262048389:web:c4692ef53a54799ab207ec",measurementId:"G-5R0MS19JP4"}};
+const gaReady=()=>!!(window.firebase&&firebase.auth&&firebase.apps&&firebase.apps.length);
+function gaLoad(){if(gaReady())return Promise.resolve(firebase);if(GA.p)return GA.p;const V=GA.ver;
+ const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=ok;s.onerror=()=>{s.remove();no(Object.assign(new Error('load'),{code:'mux/load'}))};document.head.appendChild(s)});
+ const SRC=[[`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`,`https://www.gstatic.com/firebasejs/${V}/firebase-auth-compat.js`],[`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-app-compat.js`,`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-auth-compat.js`]];
+ GA.p=(async()=>{let err;for(const [a,b] of SRC){try{if(!window.firebase)await js(a);if(!firebase.auth)await js(b);if(!firebase.apps.length)firebase.initializeApp(GA.cfg);return firebase}catch(e){err=e}}GA.p=null;throw err||Object.assign(new Error('load'),{code:'mux/load'})})();return GA.p}
+const gaMob=()=>matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<820;
+const gaFramed=()=>{try{return window.top!==window.self}catch(e){return true}};
+function gaPend(on){try{on?localStorage.setItem('bc_gpend',String(Date.now())):localStorage.removeItem('bc_gpend')}catch(e){}}
+/* desktop: popup. celular: redirect (se o redirect já falhou uma vez neste aparelho, tenta popup) */
+function gaSignIn(){const go=fb=>{const auth=fb.auth(),pr=new fb.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});try{auth.languageCode='pt-BR'}catch(e){}
+  if(gaMob()&&!S.gaPopup&&!gaFramed()){gaPend(true);return auth.signInWithRedirect(pr).then(()=>null)}
+  return auth.signInWithPopup(pr).then(r=>r&&r.user).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')&&!gaFramed()){gaPend(true);return auth.signInWithRedirect(pr).then(()=>null)}throw e})};
+ return gaReady()?go(firebase):gaLoad().then(go)}
+function gaMsg(e){const c=(e&&e.code)||'';
+ if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/user-cancelled')return '';
+ if(c==='auth/unauthorized-domain')return 'Este endereço ainda não está liberado para entrar com Google. Por enquanto, jogue sem conta: nada se perde.';
+ if(c==='auth/popup-blocked')return 'O navegador bloqueou a janela do Google. Libere pop-ups para este site e toque de novo.';
+ if(c==='auth/operation-not-supported-in-this-environment'||gaFramed()&&/popup|redirect|storage|environment/.test(c))return 'Aqui dentro a janela do Google não abre. Abra o BrutalChess direto no navegador para entrar.';
+ if(c==='auth/network-request-failed'||c==='mux/load')return 'Não consegui falar com o Google. Confira a internet e tente de novo.';
+ if(c==='auth/operation-not-allowed')return 'O login com Google está desligado no momento. Jogue sem conta por enquanto.';
+ if(c==='auth/web-storage-unsupported')return 'Seu navegador está bloqueando o armazenamento do site. Saia da aba anônima ou libere cookies.';
+ if(c==='mux/redirect-empty')return 'O Google não devolveu o login. Toque de novo: agora vou abrir numa janela.';
+ return 'Não deu para entrar agora. Tente de novo em instantes.'}
+function gaPic(u){return new Promise(ok=>{let done=false;const fin=v=>{if(!done){done=true;ok(v)}};const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';
+ i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=128;c.getContext('2d').drawImage(i,0,0,128,128);fin(c.toDataURL('image/webp',.86))}catch(e){fin(null)}};i.onerror=()=>fin(null);setTimeout(()=>fin(null),5000);i.src=u})}
+async function gaApply(u){if(!u)return;const full=lvTxt(u.displayName||'',40);const first=nameClean(full.split(' ')[0])||nameClean(full);
+ S.g={uid:u.uid,email:lvTxt(u.email||'',80),name:full,photo:u.photoURL||''};if(first)S.name=first;
+ if(u.photoURL){const big=u.photoURL.replace(/=s\d+(-c)?$/,'=s128-c');const d=await gaPic(big);S.avImg=d||big;S.avatar='custom';S.g.photo=d||big}
+ S.gaPopup=0;save();try{hdr()}catch(e){}try{renderAcct()}catch(e){}}
+function muxBusy(b,on){if(!b)return;if(on){b._h=b._h||b.innerHTML;b.disabled=true;b.innerHTML='<i class="mux-spin"></i>Entrando…'}else if(b._h){b.disabled=false;b.innerHTML=b._h}}
+function muxErr(t){const e=mq('#muxErr');if(e){e.textContent=t||'';e.hidden=!t}else if(t){GA.msg=t;if(S.acct)toast('Login com Google',t,'info')}}
+function onbFinish(how){const bg=mq('#onb');const first=!S.tour;S.acct=Date.now();S.tour=1;save();try{hdr()}catch(e){}if(typeof cloudSave==='function')cloudSave();lvSnd('correct');
+ if(bg){bg.classList.add('out');setTimeout(()=>bg.remove(),220)}
+ if(how==='g')setTimeout(()=>toast('Bem-vindo, '+S.name,'Conectado com Google','info'),250);
+ if(first)setTimeout(()=>startTour(Math.max(0,TSTEPS.findIndex(s=>s.panel==='level'))),320)}
+function gaDone(){if(mq('#onb'))onbFinish('g');else toast('Conectado com Google',S.name,'info');if(curView==='perfil')try{renderAcct()}catch(e){}}
+async function gaClick(btn){if(GA.busy)return;GA.busy=true;muxErr('');muxBusy(btn,true);snd('click');
+ try{const u=await gaSignIn();if(u){await gaApply(u);gaDone()}}catch(e){const m=gaMsg(e);if(m)muxErr(m)}finally{GA.busy=false;muxBusy(btn,false)}}
+const gaWarm=()=>{if(!gaReady()&&!GA.p)gaLoad().catch(()=>{})};
+onbOpen=function(){if(mq('#onb'))return;const bg=document.createElement('div');bg.className='modalbg mux-in';bg.id='onb';
+ bg.innerHTML=`<div class="mux-in-w" role="dialog" aria-modal="true" aria-labelledby="muxInT"><div class="mux-in-art"><img class="mux-in-fen" src="${MASCOT.full||MASCOT.h||MASCOT.n}" alt="Fenrir, o lobo do BrutalChess"></div>
+  <div class="mux-in-wm" aria-label="BrutalChess"><b>Brutal</b><i>Chess</i></div>
+  <h1 id="muxInT">Xadrez com garra.</h1><p class="mux-in-sub">Bots com personalidade, aulas curtas e revisão lance a lance. Entre e seu perfil fica pronto num toque.</p>
+  <p class="mux-in-err" id="muxErr" role="alert" hidden></p>
+  <button class="mux-g" id="muxG" type="button">${GSVG}Entrar com Google</button>
+  <button class="mux-skip" id="muxSkip" type="button">Jogar sem conta</button>
+  <p class="mux-in-fine">Sem conta você joga igual. Dá para entrar depois, no Perfil.</p></div>`;
+ document.body.appendChild(bg);const g=bg.querySelector('#muxG');
+ g.addEventListener('pointerenter',gaWarm,{once:true});g.addEventListener('touchstart',gaWarm,{once:true,passive:true});g.addEventListener('focus',gaWarm,{once:true});
+ g.onclick=()=>gaClick(g);bg.querySelector('#muxSkip').onclick=()=>{snd('click');onbFinish('guest')};
+ if(GA.busy)muxBusy(g,true);if(GA.msg){muxErr(GA.msg);GA.msg=''}};
+try{window.onbOpen=onbOpen}catch(e){}
+/* volta do redirect (celular) */
+(()=>{let p=0;try{p=+localStorage.getItem('bc_gpend')||0}catch(e){}if(!p)return;gaPend(false);if(Date.now()-p>15*60e3)return;GA.busy=true;
+ gaLoad().then(fb=>fb.auth().getRedirectResult().then(r=>(r&&r.user)||fb.auth().currentUser)).then(async u=>{GA.busy=false;muxBusy(mq('#muxG'),false);if(u){await gaApply(u);gaDone()}else{S.gaPopup=1;save();muxErr(gaMsg({code:'mux/redirect-empty'}))}})
+ .catch(e=>{GA.busy=false;muxBusy(mq('#muxG'),false);S.gaPopup=1;save();const m=gaMsg(e);if(m)muxErr(m)})})();
+function gaOut(){S.g=null;save();try{if(gaReady())firebase.auth().signOut().catch(()=>{});else gaLoad().then(fb=>fb.auth().signOut()).catch(()=>{})}catch(e){}renderAcct();toast('Você saiu da conta Google','Seu progresso continua neste aparelho','info')}
+renderAcct=function(){const el=mq('#acct');if(!el)return;const g=S.g;
+ if(g){el.innerHTML=`<h2>${icon('user-check')}Sua conta</h2><div class="mux-acc"><img alt="" referrerpolicy="no-referrer"><div><b></b><small></small></div><button class="btn sm ghost" id="muxOut">${icon('log-out')}Sair</button></div><p class="small mut" style="margin:12px 0 0">Conectado com Google.${CLD&&CLD.id?' Progresso sincronizado.':''}</p>`;
+  el.querySelector('img').src=g.photo||S.avImg||BLANK;el.querySelector('.mux-acc b').textContent=g.name||S.name;el.querySelector('.mux-acc small').textContent=g.email||'';el.querySelector('#muxOut').onclick=gaOut}
+ else{el.innerHTML=`<h2>${icon('user')}Sua conta</h2><p class="small mut" style="margin:0 0 12px">Você está jogando sem conta. Entre com Google para usar seu nome e sua foto.</p><p class="mux-in-err" id="muxErr" role="alert" hidden></p><button class="mux-g" id="muxGIn" type="button">${GSVG}Entrar com Google</button>`;
+  const b=el.querySelector('#muxGIn');b.addEventListener('pointerenter',gaWarm,{once:true});b.addEventListener('touchstart',gaWarm,{once:true,passive:true});b.onclick=()=>gaClick(b)}};
+try{window.renderAcct=renderAcct}catch(e){}
+try{if(curView==='perfil')renderAcct()}catch(e){}
+
+/* ---------- 4. Dicas de descoberta (1x por recurso, salvas em S.tips) ---------- */
+const MUXT={el:null,last:0,t0:Date.now()};
+function muxTip(key,sel,txt,o){o=o||{};S.tips=S.tips||{};if(S.tips[key]||MUXT.el||TUT.on||!S.acct)return false;
+ if(!o.force&&(Date.now()-MUXT.last<45e3||Date.now()-(S.acct||0)<30e3||Date.now()-MUXT.t0<6e3))return false;
+ if(!o.modal&&document.querySelector('.modalbg'))return false;
+ const t=typeof sel==='string'?[...document.querySelectorAll(sel)].find(x=>{const r=x.getBoundingClientRect();return r.width>4&&r.height>4}):sel;if(!t)return false;
+ const r=t.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)return false;
+ S.tips[key]=1;save();MUXT.last=Date.now();
+ const el=document.createElement('div');el.className='mux-tip';el.setAttribute('role','status');el.innerHTML=`<i class="mux-td"></i><span>${txt}</span><button type="button" aria-label="Entendi">${icon('x')}</button><i class="mux-ar"></i>`;document.body.appendChild(el);
+ const w=el.offsetWidth,h=el.offsetHeight,cx=r.left+r.width/2,below=o.above?r.top-h-12<8:r.bottom+h+12<innerHeight;
+ const x=Math.max(12,Math.min(innerWidth-12-w,cx-w/2));el.style.left=x+'px';el.style.top=(below?r.bottom+10:r.top-h-10)+'px';el.classList.add(below?'below':'above');el.style.setProperty('--ax',Math.max(10,Math.min(w-20,cx-x-5))+'px');
+ MUXT.el=el;let tm=0;const close=()=>{clearTimeout(tm);removeEventListener('pointerdown',close,true);removeEventListener('scroll',close,true);removeEventListener('resize',close);removeEventListener('hashchange',close);if(MUXT.el===el)MUXT.el=null;if(!el.isConnected)return;el.classList.add('out');setTimeout(()=>el.remove(),200)};
+ setTimeout(()=>{if(!el.isConnected)return;addEventListener('pointerdown',close,true);addEventListener('scroll',close,true);addEventListener('resize',close);addEventListener('hashchange',close)},400);tm=setTimeout(close,o.ms||7000);return true}
+function muxTipsRoute(){if(!S.acct||TUT.on||MUXT.el)return;const setup=curView==='jogar'&&mq('#playSetup')&&!mq('#playSetup').hidden;if(curView!=='inicio'&&!setup)return;
+ if(innerWidth<=900){muxTip('more','#moreBtn','Torneios, Arena, Damas e ajustes ficam em <b>Mais</b>.')}
+ else{muxTip('pers','button.nav[data-settings]','<b>Personalizar</b>: troque peças, tabuleiro e sons.')||muxTip('arena','a.nav[data-v="arena"]','<b>Arena Arcade</b>: minigames rápidos de xadrez.')}}
+addEventListener('hashchange',()=>setTimeout(muxTipsRoute,2600));setTimeout(muxTipsRoute,9000);
+{const _ms=moreSheet;moreSheet=function(){S.tips=S.tips||{};if(!S.tips.more){S.tips.more=1;save()}const r=_ms.apply(this,arguments);
+ setTimeout(()=>{muxTip('pers','.modal.sheet [data-settings]','Peças, tabuleiro e sons: deixe com a sua cara.',{modal:1,force:1})||muxTip('arena','.modal.sheet a[href="#arena"]','<b>Arena Arcade</b>: minigames rápidos de xadrez.',{modal:1,force:1})},450);return r};try{window.moreSheet=moreSheet}catch(e){}}
+/* quem acha sozinho não recebe a dica */
+document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;S.tips=S.tips||{};const k=t.closest('#moreBtn')?'more':t.closest('[data-settings]')?'pers':t.closest('a[href="#arena"],[data-v="arena"]')?'arena':t.closest('#goAn,#plAnBtn')?'rev':'';if(k&&!S.tips[k]){S.tips[k]=1;save()}},true);
+}
+/* /m_ux */
 
 }
 </script>
