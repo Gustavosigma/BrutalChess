@@ -3018,6 +3018,8 @@ html,body{overflow-x:clip}
 @media (max-height:680px){.mux-in-art{width:110px;height:110px}}
 .captured .cg i[data-p^=w]{filter:brightness(0) invert(.93)!important}
 .captured .cg i[data-p^=b]{filter:brightness(0) drop-shadow(0 0 .5px #fff) drop-shadow(0 0 .5px #fff) drop-shadow(0 0 .5px #fff)!important}
+
+.mux-go,.mux-go .go-p,.gom .go-p{animation:none!important}
 </style>
 
 <div class="app">
@@ -3774,7 +3776,7 @@ const MISS=[{id:'pz5',t:'Resolva 5 puzzles',k:'pz',n:5,i:'puzzle'},{id:'pz15',t:
 function dm(){const d=today();if(!S.dm||S.dm.d!==d){let h=hashStr(d);const pool=[...MISS],ids=[];while(ids.length<3){ids.push(pool.splice(h%pool.length,1)[0].id);h=Math.floor(h/7)+13}S.dm={d,ids,p:{},done:{}};save()}return S.dm}
 function prog(k,v=1,isMax=false){const D=dm();for(const id of D.ids){const m=MISS.find(x=>x.id===id);if(!m||m.k!==k||D.done[id])continue;D.p[id]=isMax?Math.max(D.p[id]||0,v):(D.p[id]||0)+v;if(D.p[id]>=m.n){D.done[id]=1;save();snd('notify');toast('Missão concluída',m.t,'mission');gainXP(50,'Missão diária')}}save()}
 const ACH=()=>[['b1','Primeiro brilhante','Faça um lance brilhante',S.cls.brilliant,1],['b10','Artista do sacrifício','10 lances brilhantes',S.cls.brilliant,10],['g25','Olho de águia','25 lances ótimos',S.cls.great,25],['an5','Analista','Analise 5 partidas suas',S.games.length,5],['p50','Tático','Resolva 50 puzzles',S.ps,50],['p500','Máquina tática','Resolva 500 puzzles',S.ps,500],['r1500','Rating 1500','Chegue a 1500 em puzzles',Math.round(S.pr),1500],['r2000','Rating 2000','Chegue a 2000 em puzzles',Math.round(S.pr),2000],['s10','Imparável','10 puzzles seguidos sem erro',S.pbest,10],['rush20','Velocista','20 pontos no Puzzle Rush',S.rush,20],['op5','Estudioso','Complete 5 aulas de abertura',S.opn,5],['w5','Vencedor','Vença 5 partidas contra bots',S.bot.w,5],['beat10','Caçador de bots','Vença 10 bots diferentes',Object.keys(S.beat).length,10],['hugo','Matador de gigantes','Vença o Mestre Hugo',S.beat.hugo?1:0,1],['cup1','Campeão','Vença uma copa',S.cups||0,1],['cup5','Dinastia','Vença 5 copas',S.cups||0,5],['d7','Disciplina','Treine 7 dias seguidos',streak(),7],['mg20','Gamer','Jogue 20 minigames',S.mgn,20],['lv5','Estrategista','Alcance o nível 7',lvlOf(S.xp),7],['lv11','Expert','Alcance o nível 11',lvlOf(S.xp),11]];
-function checkAch(){for(const [id,n,,v,g] of ACH()){if(!S.ach[id]&&v>=g){S.ach[id]=today();save();setTimeout(()=>{snd('notify');confetti(80,.5,.12);toast('Conquista desbloqueada',n,'ach')},300);gainXP(30,'Conquista')}}}
+function checkAch(){for(const [id,n,,v,g] of ACH()){if(!S.ach[id]&&v>=g){S.ach[id]=today();save();setTimeout(()=>{snd('notify');toast('Conquista desbloqueada',n,'ach')},300);gainXP(30,'Conquista')}}}
 
 /* ---------- board ---------- */
 function parseFen(fen){const P={};fen.split(' ')[0].split('/').forEach((row,i)=>{let f=0;for(const ch of row){if(/\d/.test(ch))f+=+ch;else{P[FILES[f]+(8-i)]=(ch===ch.toUpperCase()?'w':'b')+ch.toUpperCase();f++}}});return P}
@@ -7645,7 +7647,7 @@ function goModal(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll
   return {nm:B.n,av:`<img src="${avSrc(B.id,o.draw?'n':o.youWin?'s':'h')}" alt="">`,sub:B.e?B.e+'':''}};
  const L=loc?'w':you,R=L==='w'?'b':'w',won=s=>(res==='1-0'&&s==='w')||(res==='0-1'&&s==='b');
  const sc=s=>res==='1/2-1/2'?'½':res==='*'?'–':won(s)?'1':'0';
- const card=s=>{const p=pl(s);return `<div class="go-p${won(s)?' won':''}"><div class="go-av">${p.av}${won(s)?`<i class="go-cr">${icon('crown')}</i>`:''}</div><div class="go-nm">${esc(p.nm)}</div><div class="go-sub">${esc(p.sub)}</div></div>`};
+ const card=s=>{const p=pl(s);return `<div class="go-p${won(s)?' won':''}"><div class="go-av">${p.av}</div><div class="go-nm">${esc(p.nm)}</div><div class="go-sub">${esc(p.sub)}</div></div>`};
  const title=loc?(res==='1-0'?'Brancas vencem':res==='0-1'?'Pretas vencem':'Empate'):res==='*'?'Partida encerrada':o.draw?'Empate':o.youWin?'Você venceu!':'Você perdeu';
  const meta=[];if(o.youWin&&!PL.local&&PL.lastStars)meta.push(`<span class="go-stars">${[1,2,3].map(i=>`<i class="${i<=PL.lastStars?'on':''}">${icon('star')}</i>`).join('')}</span>`);
  if(!PL.local&&PL.lastDR)meta.push(`<span>Rating <b>${S.cr}</b> <b class="${PL.lastDR>0?'up':'dn'}">${PL.lastDR>0?'+':'−'}${Math.abs(PL.lastDR)}</b></span>`);else if(!PL.local&&o.youWin&&PL.capped)meta.push(`<span>Rating <b>${S.cr}</b> · este bot já não vale pontos</span>`);
@@ -8371,7 +8373,7 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
   return {nm:B.n,av:`<img src="${avSrc(B.id,o.draw?'n':o.youWin?'s':'h')}" alt="">`,sub:B.e?B.e+'':''}};
  const L=loc?'w':you,R=L==='w'?'b':'w',won=s=>(res==='1-0'&&s==='w')||(res==='0-1'&&s==='b');
  const sc=s=>res==='1/2-1/2'?'½':res==='*'?'–':won(s)?'1':'0';
- const card=s=>{const p=pl(s);return `<div class="go-p${won(s)?' won':''}"><div class="go-av">${p.av}${won(s)?`<i class="go-cr">${icon('crown')}</i>`:''}</div><div class="go-nm">${esc(p.nm)}</div><div class="go-sub">${esc(p.sub)}</div></div>`};
+ const card=s=>{const p=pl(s);return `<div class="go-p${won(s)?' won':''}"><div class="go-av">${p.av}</div><div class="go-nm">${esc(p.nm)}</div><div class="go-sub">${esc(p.sub)}</div></div>`};
  const title=loc?(res==='1-0'?'Brancas vencem':res==='0-1'?'Pretas vencem':'Empate'):res==='*'?'Partida encerrada':o.draw?'Empate':o.youWin?'Você venceu!':'Você perdeu';
  const why=howT?howT.charAt(0).toUpperCase()+howT.slice(1):(o.msg||'').replace(/[.!]$/,'');
  const xt=[];if(o.youWin&&!PL.local&&PL.lastStars)xt.push(`<span class="go-stars">${[1,2,3].map(i=>`<i class="${i<=PL.lastStars?'on':''}">${icon('star')}</i>`).join('')}</span>`);
@@ -8384,7 +8386,7 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  st.push(`<div><b>${nm}</b><small>Lance${nm===1?'':'s'}</small></div>`);
  const kind=o.youWin?' win':o.draw?' draw':res==='*'?'':(loc?'':' loss');
  const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><div class="go-hd"><div class="go-t">${title}</div><div class="go-s"><b>${esc(why)}</b>${loc?'':' · '+muxTc()}</div></div>
-  <div class="go-vs">${card(L)}<div class="go-sc"><b>${sc(L)}</b><i>–</i><b>${sc(R)}</b></div>${card(R)}</div><div class="mux-xtra">${xt.join('')}</div>
+  <div class="go-vs">${card(L)}<div class="go-sc"><b>${sc(L)}</b><i>–</i><b>${sc(R)}</b></div>${card(R)}</div>
   <div class="mux-stats">${st.join('')}</div>
   <div class="go-vd" id="goVd" hidden></div>
   <button class="btn pri wide lg" id="goAn">${icon('search')}Revisão da partida</button>
@@ -8392,7 +8394,7 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  const q=s=>M.el.querySelector(s);q('#goAn').onclick=()=>{M.close();goAn()};const ga=q('#goAgain');if(ga)ga.onclick=()=>{M.close();goAgain()};const gt=q('#goTr');if(gt)gt.onclick=()=>{M.close();location.hash='torneios'};
  q('#goNew').onclick=()=>{M.close();if(PL.net){netClose();onlineModal()}else{goNew();if(!loc)setTimeout(()=>{const g=mq('#botList');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},120)}};
  if(PL.net){const gn=q('#goNew');gn.innerHTML=icon('globe')+'Nova online';if(ga&&!(PL.net.kind==='p2p'&&PL.net.open&&PL.net.open()))ga.remove();else if(ga)ga.onclick=()=>{M.close();PL.net.rematch()}}
- try{gmKings({res,how:hw[0]})}catch(e){}try{vdPaint()}catch(e){}muxAcc();
+ try{vdPaint()}catch(e){}muxAcc();
  {const bg=M.el.closest('.modalbg');if(bg&&!(S.tips&&S.tips.rev)){const mo=new MutationObserver(()=>{if(bg.isConnected)return;mo.disconnect();setTimeout(()=>{if(curView!=='jogar')return;const t=[...document.querySelectorAll('#v-jogar button')].find(b=>/Revis/.test(b.textContent)&&b.getBoundingClientRect().width>4);if(t)muxTip('rev',t,'<b>Revisão</b>: veja lance a lance onde a partida virou.',{force:1})},450)});mo.observe(document.body,{childList:true})}}return M}
 function muxAcc(){const el=mq('#goAcc');if(!el||el.textContent==='—'&&!el.querySelector('.mux-sk'))return;const v=VD.st;if(!v||v.wait)return;el.textContent=v.accY!=null?v.accY+'%':'—'}
 {const _vp=vdPaint;vdPaint=function(){const r=_vp.apply(this,arguments);try{muxAcc()}catch(e){}return r}}
