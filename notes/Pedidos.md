@@ -247,3 +247,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 2026-12-03 Ícone do APK: adaptive icon 432px, sem borda apagada.
 - 2026-12-03 Fenrir do card de nível +6%.
 - 2026-12-03 Botão Conferir atualização nas Configurações (web + APK).
+- 2026-12-03 Otimização mobile (sem backdrop-filter/animações decorativas).
