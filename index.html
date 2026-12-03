@@ -5397,7 +5397,7 @@ try{if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschang
 function rvHush(){RV.vt++;clearTimeout(RV.vT);if(RV.speaking){RV.speaking=0;try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}try{const t=typeof TTS!=='undefined'&&TTS;if(t&&t.stop)t.stop()}catch(e){}}rvTalk(false)}
 function rvVoice(txt,delay=300,force){rvHush();if(!rvVoiceOn()||!txt||!(RV.started||force))return;const my=RV.vt;RV.vT=setTimeout(()=>{if(my!==RV.vt||curView!=='analise'||document.hidden||RV.scrub)return;rvSpeakNow(txt,my)},delay)}
 function rvSpeakNow(txt,my){const t=typeof TTS!=='undefined'&&TTS,est=txt.length*62+500;
- if(t&&!RV.ttsOff){RV.speaking=1;rvTalk(true);Promise.resolve(t.speak(txt,{voice:'buttery',language:'pt-BR',rate:1.04})).then(()=>{if(my===RV.vt)rvTalk(false)},e=>{if(e&&e.code==='not_granted')RV.ttsOff=1;if(my===RV.vt)rvTalk(false)});return}
+ if(t&&!RV.ttsOff){RV.speaking=1;rvTalk(true);Promise.resolve(t.speak(txt,{voice:'buttery',language:'pt-BR',rate:.95})).then(()=>{if(my===RV.vt)rvTalk(false)},e=>{if(e&&e.code==='not_granted')RV.ttsOff=1;if(my===RV.vt)rvTalk(false)});return}
  if(!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(txt);const v=RVVO||(RVVO=rvPickVoice());if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-BR';
   const male=v&&/antonio|ant[oô]nio|daniel|felipe|ricardo|paulo|jo[aã]o|fabio|julio|male/i.test(v.name);u.rate=1.06;u.pitch=male?.95:.78;u.volume=Math.min(1,.5*vol()+.4);
   u.onstart=()=>{if(my===RV.vt)rvTalk(true)};u.onboundary=e=>{if(my===RV.vt&&e.name==='word')rvChomp()};u.onend=u.onerror=()=>{if(my===RV.vt)rvTalk(false)};
@@ -8480,7 +8480,7 @@ var VOX=(()=>{
  if(HAS){try{speechSynthesis.addEventListener('voiceschanged',()=>{reset()})}catch(e){}ready()}
  const ok=who=>!!pick(who);
  const pitch=(who,v)=>who==='f'?.92:1;
- const rate=(who,v)=>{const g=v&&/google/i.test(v.name);return who==='f'?(g?.9:.94):(g?.96:1)};
+ const rate=(who,v)=>{const g=v&&/google/i.test(v.name);return who==='f'?(g?.83:.87):(g?.9:.94)};
  /* ---------- clipes do Fenrir ---------- */
  const PH={'Acontece com todo mundo. Vamos ver o que tinha.':'p_z6','Presente do adversário. Hora de cobrar.':'p_z5','Erro do adversário. Agora a chance é sua.':'p_x4','Lance de livro. Milhares de mestres já passaram por aqui.':'p_k2','Sacrifício limpo. Tinha que ver muito longe pra jogar isso.':'p_b2','Achou a agulha no palheiro.':'p_g4','Xeque-mate. Fim de papo.':'c_mate'};
  const BUF={},BAD_CLIP={};
@@ -8492,7 +8492,7 @@ var VOX=(()=>{
  /* toca um clipe; resolve true quando termina, false se não deu (sem arquivo/sem áudio) */
  function play(id,img,onStart){const a=typeof AC!=='undefined'&&AC;if(!a||a.state!=='running')return Promise.resolve(false);const tk={};stopClip();cur={tk};
   return load(id).then(buf=>new Promise(res=>{if(!cur||cur.tk!==tk)return res(false);const src=a.createBufferSource(),an=a.createAnalyser(),g=a.createGain();src.buffer=buf;an.fftSize=512;an.smoothingTimeConstant=.2;
-   g.gain.value=Math.min(1,(typeof S!=='undefined'?S.set.vol:80)/100*.95+.12);src.connect(an);an.connect(g);g.connect(a.destination);cur={tk,src,an};
+   g.gain.value=.92*Math.min(1,(typeof S!=='undefined'?S.set.vol:80)/100*.95+.12);src.playbackRate.value=.95;src.connect(an);an.connect(g);g.connect(a.destination);cur={tk,src,an};
    const d=new Float32Array(an.fftSize);let pk=.02;const amp=()=>{if(!cur||cur.src!==src)return -1;an.getFloatTimeDomainData(d);let s=0;for(let i=0;i<d.length;i++)s+=d[i]*d[i];const r=Math.sqrt(s/d.length);pk=Math.max(pk*.995,r);return Math.max(0,Math.min(1,(r/pk-.12)*1.35))};
    src.onended=()=>{if(cur&&cur.src===src)cur=null;if(img)FRIG.stop(img);res(true)};src.start(a.currentTime+.03);onStart&&onStart();if(img)FRIG.drive(img,amp)}),()=>{if(cur&&cur.tk===tk)cur=null;return false})}
  /* texto falado: lances em palavras (Qb5+ -> dama bê 5 xeque) */
@@ -8601,8 +8601,8 @@ var FRIG=(()=>{
  rvSpeakNow=function(txt,my){const c=PEND&&PEND.txt===txt?PEND.c:null;PEND=null;const img=fimg();const alive=()=>my===RV.vt;
   const tts=typeof TTS!=='undefined'&&TTS&&!RV.ttsOff?TTS:null,sv=VOX.pick('f');VOX.prefetch();
   const say=()=>{if(!alive())return;
-   if(tts){RV.speaking=1;rvTalk(true);let done=0;const s=img&&FRIG.syl(img,txt,1.04,()=>done);Promise.resolve(tts.speak(txt,{voice:'buttery',language:'pt-BR',rate:1.04})).then(()=>{done=1;if(alive())rvTalk(false)},e=>{done=1;if(e&&e.code==='not_granted')RV.ttsOff=1;if(alive())rvTalk(false)});return}
-   if(sv){try{const u=new SpeechSynthesisUtterance(VOX.spk(txt));u.voice=sv;u.lang=sv.lang;u.rate=VOX.rate('f',sv);u.pitch=VOX.pitch('f',sv);u.volume=Math.min(1,.5*vol()+.45);let done=0,syl=null;
+   if(tts){RV.speaking=1;rvTalk(true);let done=0;const s=img&&FRIG.syl(img,txt,.95,()=>done);Promise.resolve(tts.speak(txt,{voice:'buttery',language:'pt-BR',rate:.95})).then(()=>{done=1;if(alive())rvTalk(false)},e=>{done=1;if(e&&e.code==='not_granted')RV.ttsOff=1;if(alive())rvTalk(false)});return}
+   if(sv){try{const u=new SpeechSynthesisUtterance(VOX.spk(txt));u.voice=sv;u.lang=sv.lang;u.rate=VOX.rate('f',sv);u.pitch=VOX.pitch('f',sv);u.volume=.92*Math.min(1,.5*vol()+.45);let done=0,syl=null;
      u.onstart=()=>{if(!alive())return;rvTalk(true);if(img)syl=FRIG.syl(img,u.text,u.rate,()=>done)};u.onboundary=e=>{if(alive()&&e.name==='word'){rvChomp();syl&&syl.word(e.charIndex)}};
      u.onend=u.onerror=()=>{done=1;if(alive())rvTalk(false)};RV.speaking=1;speechSynthesis.cancel();speechSynthesis.speak(u);clearTimeout(RV.safeT);RV.safeT=setTimeout(()=>{done=1;if(alive())rvTalk(false)},txt.length*90+4000);return}catch(e){}}
    /* sem voz boa: não fala com voz feia; boca acompanha o texto */

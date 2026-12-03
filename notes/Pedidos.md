@@ -239,3 +239,4 @@ APK: tela de entrada compacta (sem rolagem) e login Google nativo com fallback d
 Boas-vindas: hero fixo com arte do ícone, fundo brasa, botão Criar conta com destaque, texto curto
 Partida: peças capturadas com a cor do lado, tabuleiro ~10% mais baixo
 APK: atualização em tempo real (app carrega o site; sw.js cache offline; aviso 'Atualização pronta')
+Voz do Fenrir: -8% de volume e ~7% mais lenta/calma
