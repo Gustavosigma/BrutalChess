@@ -182,3 +182,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 03/12: Online: modo Análise bloqueado durante a partida (sai sozinho se estiver ligado).
 - 03/12: Online: partida termina quando o tempo do adversário zera (não depende mais do aparelho dele) e, se ele cair por 30s, opção Reivindicar vitória/Esperar.
 - 04/12: Online: lances voltam a chegar ao adversário (conexão nova da partida não era usada); @ aceita maiúsculas; erro de senha desativada no Firebase explicado.
+- 04/12: Online: chat num botão com contador de mensagens (painel por cima, tabuleiro não encolhe ao digitar), reações pequenas ao lado da foto estilo live, aplausos leves; narração sem voz na partida; voz do Fenrir mais grave/aveludada; grade de bots mais espaçosa.
