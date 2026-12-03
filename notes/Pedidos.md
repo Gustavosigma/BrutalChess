@@ -190,3 +190,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 12-03 Troca rápida de abas: snapshot da transição cobria a barra; barra fora da transição + sem transição sobreposta. (Perfil/PC pendentes)
 - 12-03 Transição de abas (View Transition) desativada: bug de sobreposição persistia.
 - 12-03 Perfil enxuto: 7 cards secundários recolhidos (details) e lista de conquistas com rolagem.
+- 12-03 Polimento: entrada escalonada das abas, feedback de toque em botões/nav (respeita reduzir movimento).
