@@ -245,3 +245,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 2026-12-03 Atualização automática silenciosa fora de partida.
 - 2026-12-03 Tela de fim de partida/conquista simplificada (sem confete, coroa, chips, marcadores no tabuleiro).
 - 2026-12-03 Ícone do APK: adaptive icon 432px, sem borda apagada.
+- 2026-12-03 Fenrir do card de nível +6%.
