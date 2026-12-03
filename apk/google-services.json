@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "280262048389",
+    "project_id": "brutalchess",
+    "storage_bucket": "brutalchess.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:280262048389:android:d5381f1ba4a5f9afb207ec",
+        "android_client_info": {
+          "package_name": "app.brutalchess.game"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "280262048389-e2vj0cb57jak71aal37klva6mpactvll.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCE3wxMvEWE0p66cHOjdtUi2jnlyaAmYho"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "280262048389-e2vj0cb57jak71aal37klva6mpactvll.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

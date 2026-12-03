@@ -217,3 +217,4 @@ Tutorial: sem tremor (altura do texto fixa) e não aparece em login de conta exi
 Tutorial: termina sozinho ao iniciar partida (não manda mais ir a Puzzles)
 Progresso salvo na nuvem (Firestore saves/{uid}) para contas com login; regra em notes/firestore-saves.rules.txt
 Partida mobile: tabuleiro alinhado ao topo (sem vão de ~140px acima)
+APK: login Google nativo (plugin social-login + google-services.json); falta SHA-1 registrado no Firebase

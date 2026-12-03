@@ -3000,7 +3000,6 @@ html,body{overflow-x:clip}
 @keyframes goFade{from{opacity:0}}
 .gom .go-cr{animation:none;top:-7px;right:-7px;width:22px;height:22px;box-shadow:0 0 0 3px var(--s2,#12161d)}
 .gom .go-av{overflow:visible}
-html.bc-native .mux-g{display:none!important}
 </style>
 
 <div class="app">
@@ -8358,7 +8357,7 @@ const gaMob=()=>matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,inne
 const gaFramed=()=>{try{return window.top!==window.self}catch(e){return true}};
 function gaPend(on){try{on?localStorage.setItem('bc_gpend',String(Date.now())):localStorage.removeItem('bc_gpend')}catch(e){}}
 /* desktop: popup. celular: redirect (se o redirect já falhou uma vez neste aparelho, tenta popup) */
-function gaSignIn(){if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())return Promise.reject({code:'mux/native'});const go=fb=>{const auth=fb.auth(),pr=new fb.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});try{auth.languageCode='pt-BR'}catch(e){}
+function gaSignIn(){if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){const SL=Capacitor.Plugins&&Capacitor.Plugins.SocialLogin;if(!SL)return Promise.reject({code:'mux/native'});return (async()=>{await SL.initialize({google:{webClientId:'280262048389-e2vj0cb57jak71aal37klva6mpactvll.apps.googleusercontent.com'}});const r=await SL.login({provider:'google',options:{}});const tok=r&&r.result&&r.result.idToken;if(!tok)throw {code:'auth/user-cancelled'};const fb=gaReady()?firebase:await gaLoad();const res=await fb.auth().signInWithCredential(fb.auth.GoogleAuthProvider.credential(tok));return res.user})()}const go=fb=>{const auth=fb.auth(),pr=new fb.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});try{auth.languageCode='pt-BR'}catch(e){}
   if(gaMob()&&!S.gaPopup&&!gaFramed()){gaPend(true);return auth.signInWithRedirect(pr).then(()=>null)}
   return auth.signInWithPopup(pr).then(r=>r&&r.user).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')&&!gaFramed()){gaPend(true);return auth.signInWithRedirect(pr).then(()=>null)}throw e})};
  return gaReady()?go(firebase):gaLoad().then(go)}
