@@ -235,3 +235,4 @@ APK: ícone v14 centralizado e equilibrado
 APK: ícone v15 com dama e torre atrás do lobo
 APK: ícone v16 simétrico (lobo centralizado, duas torres iguais), revisado por agente de design
 APK: ícone v17 (dois cavalos Maestro atrás do lobo, espelhados, olhando para fora)
+APK: tela de entrada compacta (sem rolagem) e login Google nativo com fallback de token e erro visível

@@ -3000,6 +3000,8 @@ html,body{overflow-x:clip}
 @keyframes goFade{from{opacity:0}}
 .gom .go-cr{animation:none;top:-7px;right:-7px;width:22px;height:22px;box-shadow:0 0 0 3px var(--s2,#12161d)}
 .gom .go-av{overflow:visible}
+@media (max-height:860px){#onb.mux-in{padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}.mux-in-art{width:92px;height:102px;margin-bottom:2px}.mux-in-wm{margin-top:8px;gap:6px}.mux-in-wm b{font-size:28px}.mux-in-w h1{margin:14px 0 6px;font-size:19px}.mux-in-w p.mux-in-sub{margin-bottom:14px;font-size:13px}}
+#onb.mux-in{scrollbar-width:none;overscroll-behavior:none}#onb.mux-in::-webkit-scrollbar{display:none}
 </style>
 
 <div class="app">
@@ -8321,11 +8323,13 @@ const gaMob=()=>matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,inne
 const gaFramed=()=>{try{return window.top!==window.self}catch(e){return true}};
 function gaPend(on){try{on?localStorage.setItem('bc_gpend',String(Date.now())):localStorage.removeItem('bc_gpend')}catch(e){}}
 /* desktop: popup. celular: redirect (se o redirect já falhou uma vez neste aparelho, tenta popup) */
-function gaSignIn(){if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){const SL=Capacitor.Plugins&&Capacitor.Plugins.SocialLogin;if(!SL)return Promise.reject({code:'mux/native'});return (async()=>{await SL.initialize({google:{webClientId:'280262048389-e2vj0cb57jak71aal37klva6mpactvll.apps.googleusercontent.com'}});const r=await SL.login({provider:'google',options:{}});const tok=r&&r.result&&r.result.idToken;if(!tok)throw {code:'auth/user-cancelled'};const fb=gaReady()?firebase:await gaLoad();const res=await fb.auth().signInWithCredential(fb.auth.GoogleAuthProvider.credential(tok));return res.user})()}const go=fb=>{const auth=fb.auth(),pr=new fb.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});try{auth.languageCode='pt-BR'}catch(e){}
+function gaSignIn(){if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){const SL=Capacitor.Plugins&&Capacitor.Plugins.SocialLogin;if(!SL)return Promise.reject({code:'mux/native'});return (async()=>{await SL.initialize({google:{webClientId:'280262048389-e2vj0cb57jak71aal37klva6mpactvll.apps.googleusercontent.com'}});const r=await SL.login({provider:'google',options:{}});const tok=r&&r.result&&r.result.idToken;const acc=r&&r.result&&r.result.accessToken;const at=acc&&(acc.token||acc);if(!tok&&!at)throw {code:'mux/notoken'};const fb=gaReady()?firebase:await gaLoad();const res=await fb.auth().signInWithCredential(fb.auth.GoogleAuthProvider.credential(tok||null,tok?null:at));return res.user})().catch(e=>{if(e&&e.code&&e.code!=='mux/notoken'&&!/^auth\//.test(e.code)&&!/cancel|dismiss|12501/i.test((e.message||'')+e.code))e.code='mux/ndetail',e.detail=String(e.message||e.code).slice(0,120);throw e})}const go=fb=>{const auth=fb.auth(),pr=new fb.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});try{auth.languageCode='pt-BR'}catch(e){}
   if(gaMob()&&!S.gaPopup&&!gaFramed()){gaPend(true);return auth.signInWithRedirect(pr).then(()=>null)}
   return auth.signInWithPopup(pr).then(r=>r&&r.user).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')&&!gaFramed()){gaPend(true);return auth.signInWithRedirect(pr).then(()=>null)}throw e})};
  return gaReady()?go(firebase):gaLoad().then(go)}
 function gaMsg(e){const c=(e&&e.code)||'';
+ if(c==='mux/ndetail')return 'Google no app: '+((e&&e.detail)||'erro');
+ if(c==='mux/notoken')return 'O Google não devolveu a credencial. Tente de novo.';
  if(c==='mux/native')return 'No app, entre com e-mail e senha. O Google funciona no site pelo navegador.';
  if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/user-cancelled')return '';
  if(c==='auth/unauthorized-domain')return 'Este endereço ainda não está liberado para entrar com Google. Por enquanto, jogue sem conta: nada se perde.';
