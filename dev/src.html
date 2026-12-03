@@ -2971,6 +2971,19 @@ img{decoding:async}
 .bdg.brb{animation:brbIn2 .4s cubic-bezier(.2,.9,.3,1) both!important;filter:drop-shadow(0 .3cqw .5cqw #0007)!important}
 @keyframes brbIn2{0%{opacity:0;transform:translate(-62%,-38%) scale(.5)}100%{opacity:1;transform:translate(-62%,-38%) scale(1)}}
 .hx.rvk-brilliant{--rk:#2fb89c}
+
+/* brilhante: impacto seco, na cor da marca */
+.mfx.braura{border:0!important;background:none!important;animation:none!important;display:block!important}
+.mfx.braura::before{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid #ff6a3d;animation:brImp .55s cubic-bezier(.1,.8,.2,1) forwards}
+.mfx.braura::after{content:'';position:absolute;left:-60%;right:-60%;top:calc(50% - 1.5px);height:3px;background:linear-gradient(90deg,transparent,#fff 45%,#fff 55%,transparent);transform:rotate(-38deg) scaleX(0);animation:brSlash .5s .05s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes brImp{0%{opacity:1;transform:scale(.3);border-width:6px}100%{opacity:0;transform:scale(1.7);border-width:1px}}
+@keyframes brSlash{0%{opacity:1;transform:rotate(-38deg) scaleX(0)}40%{opacity:1;transform:rotate(-38deg) scaleX(1)}100%{opacity:0;transform:rotate(-38deg) scaleX(1)}}
+.mfx.brpc{animation:brpcs2 .55s cubic-bezier(.2,1.6,.4,1)!important}
+@keyframes brpcs2{0%{transform:scale(1)}30%{transform:scale(1.28)}100%{transform:scale(1)}}
+.brshk{animation:brthud .28s ease-out!important}
+@keyframes brthud{0%{translate:0 0}25%{translate:0 .5cqw}60%{translate:0 -.2cqw}100%{translate:0 0}}
+.bdg.brb{animation:brbIn3 .5s cubic-bezier(.2,1.5,.4,1) both!important}
+@keyframes brbIn3{0%{opacity:0;transform:translate(-62%,-38%) scale(.2) rotate(-25deg)}100%{opacity:1;transform:translate(-62%,-38%) scale(1) rotate(0)}}
 </style>
 
 <div class="app">
@@ -3471,8 +3484,8 @@ function toast(title,sub='',kind='xp'){const col={xp:'var(--gold)',mission:'var(
  const el=document.createElement('div');el.className='toast';el.innerHTML=`<div class="bx" style="background:${col};color:#1b1400">${icon(ico)}</div><div><b>${esc(title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>`;const T=$('#toasts');T.appendChild(el);while(T.children.length>2)T.firstChild.remove();setTimeout(()=>el.remove(),3000)}
 function modal(html,cls=''){const bg=document.createElement('div');bg.className='modalbg';bg.innerHTML=`<div class="modal ${cls}">${html}</div>`;document.body.appendChild(bg);fillIcons(bg);const close=()=>{if(bg.dataset.kind)tutEvt(bg.dataset.kind+'Closed');bg.style.animation='pout .2s forwards';setTimeout(()=>bg.remove(),180)};const t0=Date.now();bg.addEventListener('click',e=>{if(e.target===bg&&Date.now()-t0<450)return;if(e.target===bg||e.target.closest('[data-close]'))close()});return {el:bg,close}}
 const fx=$('#fx');let parts=[],fxOn=false;
-function confetti(n=140,x=.5,y=.35){if(!S.set.fx)return;const W=fx.width=innerWidth*devicePixelRatio,H=fx.height=innerHeight*devicePixelRatio;const cols=['#7cb342','#f4b73a','#4f8fd6','#26c2a3','#e5533f','#f3f0ea','#c07ae0'];
- for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(4+Math.random()*9)*devicePixelRatio;parts.push({x:W*x,y:H*y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6*devicePixelRatio,r:Math.random()*6,w:(5+Math.random()*6)*devicePixelRatio,h:(3+Math.random()*4)*devicePixelRatio,c:rnd(cols),life:90+Math.random()*50})}
+function confetti(n=140,x=.5,y=.35){if(!S.set.fx)return;const W=fx.width=innerWidth*devicePixelRatio,H=fx.height=innerHeight*devicePixelRatio;const cols=['#ff6a3d','#f3f0ea','#f4b73a','#e5482a','#f3f0ea'];n=Math.round(n*.42);
+ for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.1,v=(5+Math.random()*8)*devicePixelRatio;parts.push({x:W*x,y:H*y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6,w:(3+Math.random()*3)*devicePixelRatio,h:(8+Math.random()*6)*devicePixelRatio,c:rnd(cols),life:70+Math.random()*40})}
  if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
 function fxLoop(){const c=fx.getContext('2d');c.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life>0);for(const p of parts){p.vy+=.35*devicePixelRatio;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=.15;p.life--;c.save();c.globalAlpha=Math.min(1,p.life/30);c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()}if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;c.clearRect(0,0,fx.width,fx.height)}}
 const NMc=()=>S.name&&S.name!=='Você'?', '+S.name:'';

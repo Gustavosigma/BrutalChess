@@ -202,3 +202,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 12-03 Boca do Fenrir: sem mandíbula animada nas poses surpreso/bravo (boca já desenhada).
 - 12-03 Prévia de efeitos (TEMPORÁRIA, remover quando o dono pedir): card no Perfil; bloco PREVIA_FX no fim do script.
 - 12-03 Fenrir de óculos: removida a mandíbula sobreposta (boca dupla).
+- 12-03 Brilhante com impacto seco (anel + corte + pancada); confete discreto na paleta da marca.
