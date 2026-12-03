@@ -196,3 +196,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 12-03 Aula: botão de voz com aviso/estado correto; boca do Fenrir sincronizada com a fala (palavra a palavra). Voz neural pendente.
 - 12-03 Home mobile enxuta: sem textos de apoio/selos/novidades/semana; título e espaçamento refinados.
 - 12-03 Dicas do Fenrir na partida: até 5 por jogo, 60 dicas sem repetir entre partidas; eventos limitados a 3 por jogo.
+- 12-03 Acabamento anti-IA e desempenho: botão sólido, 'Erro grave' no lugar de Capivarada na UI, content-visibility, sem blur no mobile.
