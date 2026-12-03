@@ -228,3 +228,4 @@ APK: ícone v7 (rei e cavalo brancos atrás do lobo)
 APK: ícone v8 com peças 3D renderizadas (three.js) e profundidade
 APK: ícone v9 = v7 com rei e cavalo sombreados em 3D
 APK: ícone v10 com peças do set brutal (rei e cavalo de pedra)
+APK: ícone v11 com peças clássicas (rei e cavalo) sobre chão escuro em perspectiva
