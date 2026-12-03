@@ -233,3 +233,4 @@ APK: ícone v12 (peças clássicas atrás, maiores e inclinadas 20°)
 APK: ícone v13 (peças do set maestro, marfim)
 APK: ícone v14 centralizado e equilibrado
 APK: ícone v15 com dama e torre atrás do lobo
+APK: ícone v16 simétrico (lobo centralizado, duas torres iguais), revisado por agente de design
