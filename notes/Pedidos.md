@@ -214,3 +214,4 @@ Tela de vitória: fala do bot/lobo não sobrepõe mais, avatar sem animação de
 Entrada: removida listra vermelha do mascote e reduzido tamanho (fonte 220px estava borrada)
 APK: login Google desativado no app (WebView não suporta redirect); usar e-mail
 Tutorial: sem tremor (altura do texto fixa) e não aparece em login de conta existente (e-mail ou Google já criado)
+Tutorial: termina sozinho ao iniciar partida (não manda mais ir a Puzzles)

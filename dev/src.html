@@ -7070,7 +7070,7 @@ const TSTEPS=[
  {sel:'[data-v="aberturas"]',lv:['nunca'],desk:true,skip:true,wait:'route:aberturas',m:'h',t:'Para fixar o que você acabou de aprender, as aulas têm tudo isso com mais calma. <b>Toque em Aulas.</b>'},
  {sel:'main',lv:['nunca'],skip:true,soft:true,m:'h',t:'Em <b>Como jogar</b> você aprende cada peça jogando, em poucos minutos. Depois vêm xeque-mate, roque e os primeiros finais. Faz nessa ordem e você já joga uma partida de verdade.'},
  {sel:'[data-v="jogar"]',wait:'route:jogar',m:'n',t:'<b>Toque em Jogar.</b>',tl:{adv:'Direto ao ponto. <b>Jogar</b>:'}},
- {sel:'#botList',skip:true,soft:true,m:'h',t:()=>window.muxBotTip?window.muxBotTip():`Toque num bot e depois em <b>Jogar</b>.`,
+ {sel:'#botList',end:1,skip:true,soft:true,m:'h',t:()=>window.muxBotTip?window.muxBotTip():`Toque num bot e depois em <b>Jogar</b>.`,
   tl:{nunca:()=>(window.muxBotTip?window.muxBotTip():'')+(Object.keys(S.beat||{}).length?'':' Vencer sem desfazer nem dica dá 3 estrelas.'),med:()=>window.muxBotTip?window.muxBotTip():'',adv:()=>(window.muxBotTip?window.muxBotTip():'')+' Posição própria: <b>Opções › Montar posição</b>.'}},
  {sel:'[data-v="puzzles"]',lv:['nunca','ini','med'],wait:'route:puzzles',m:'n',t:'<b>Toque em Puzzles.</b>'},
  {sel:'#pzModes',lv:['nunca','ini','med'],skip:true,soft:true,m:'t',t:'Táticas sem fim. O modo Classificado mexe no seu rating e Meus erros treina os erros das suas partidas.',
@@ -7091,7 +7091,7 @@ function startTour(from){if(TUT.on)return;TUT.on=true;try{document.activeElement
  $('#tNext').onclick=()=>{const st=TSTEPS[TUT.i];if(st&&st.choice){$('#tNext').classList.remove('pulse');tutOk(1200);return}snd('click');tutGo(TUT.i+1)};
  TUT.int=setInterval(tutPos,120);tutGo(typeof from==='number'?from:0)}
 function tutSay(html,m,mute){const t=$('#tut');if(!t)return;m=m==='t'?'t':'n';const img=t.querySelector('.tava');img._base=MASCOT[m||'n']||MASCOT.n;img.src=img._base;const tx=t.querySelector('.tx');FENX.skip(tx);tx.innerHTML=html;tx.style.display='block';tx.style.minHeight='';tx.style.minHeight=tx.getBoundingClientRect().height+'px';const _vo=!mute&&S.set.voice&&(S.set.vmode||'arcade')==='arcade';if(_vo){stopVoice();typeOut(tx,'f')}else if(!mute)speak(html);FENX.say(t.querySelector('.tcoach'),t.querySelector('.tcoach .cb'),tx,img,!_vo)}
-function tutGo(i){const t=$('#tut');if(!t)return;$$('.modal').forEach(m=>m.style.paddingBottom='');while(i<TSTEPS.length&&((TSTEPS[i].ifSet&&!document.querySelector('.modalbg[data-kind="settings"]'))||(TSTEPS[i].lv&&!TSTEPS[i].lv.includes(tutLv()))||(TSTEPS[i].desk&&innerWidth<1025)))i++;if(i>=TSTEPS.length)return endTour();TUT.i=i;const st=TSTEPS[i];TUT.wait=st.wait||null;TUT.chosen=false;TUT.saidPick=false;
+function tutGo(i){const t=$('#tut');if(!t)return;$$('.modal').forEach(m=>m.style.paddingBottom='');while(i<TSTEPS.length&&((TSTEPS[i].ifSet&&!document.querySelector('.modalbg[data-kind="settings"]'))||(TSTEPS[i].lv&&!TSTEPS[i].lv.includes(tutLv()))||(TSTEPS[i].desk&&innerWidth<1025)))i++;if(i>=TSTEPS.length)return endTour();TUT.i=i;TUT.endT=0;const st=TSTEPS[i];TUT.wait=st.wait||null;TUT.chosen=false;TUT.saidPick=false;
  t.classList.toggle('lite',!!st.lite);t.classList.toggle('soft',!!st.soft);t.querySelector('.tprog i').style.width=(i/(TSTEPS.length-1)*100)+'%';tutSay(tutTxt(st),st.m);
  const P=t.querySelector('.tpanel');P.innerHTML='';const nb=$('#tNext');nb.classList.remove('pulse','pri');nb.hidden=!(st.skip||st.choice||(!st.wait&&!st.panel));nb.textContent=st.choice?'Confirmar escolha':'Próximo';if(st.choice)nb.classList.add('pri');
  if(st.panel==='welcome'){P.innerHTML=`<button class="btn pri wide lg" id="tp1">${icon('play')}Bora começar</button>`;$('#tp1').onclick=()=>{snd('correct');tutGo(i+1)}}
@@ -7120,6 +7120,7 @@ function tutGo(i){const t=$('#tut');if(!t)return;$$('.modal').forEach(m=>m.style
  tutPos(true)}
 function tutPos(force){const t=$('#tut');if(!t)return;const st=TSTEPS[TUT.i];const W=innerWidth,H=innerHeight;const card=t.querySelector('.tcard'),ring=t.querySelector('.tring');const [b1,b2,b3,b4]=t.querySelectorAll('.tb');
  const tg=st.sel?visEl(st.sel):null;
+ if(st.end&&!tg&&curView==='jogar'&&TUT.endT&&Date.now()-TUT.endT>700){endTour();return}if(st.end&&!TUT.endT)TUT.endT=Date.now();
  if(st.lite){[b1,b2,b3,b4].forEach(b=>{b.style.width='0';b.style.height='0'});ring.style.opacity=0;const cw=card.offsetWidth,ch=card.offsetHeight;const r=tg?tg.getBoundingClientRect():null;
   if(r&&W>=1000&&r.left>=cw+24){card.style.left=Math.max(10,r.left-cw-16)+'px';card.style.top=Math.max(10,Math.min(H-ch-10,r.top+40))+'px'}
   else if(r&&W>=1000&&W-r.right>=cw+24){card.style.left=(r.right+16)+'px';card.style.top=Math.max(10,Math.min(H-ch-10,r.top+40))+'px'}
