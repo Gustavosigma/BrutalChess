@@ -4330,7 +4330,7 @@ let lastSec=-1;
 function clockTick(){if(PL.over||!PL.c)return;const now=performance.now(),dt=now-PL.last;PL.last=now;if(!PL.c.history().length)return;const s=PL.c.turn();PL.t[s]-=dt;
  const el=document.querySelector(`[data-clk="${s}"]`);if(el){const tx=fmtT(PL.t[s]),lo=PL.t[s]<10000;if(el.textContent!==tx)el.textContent=tx;if(el.classList.contains('low')!==lo)el.classList.toggle('low',lo)}
  const sec=Math.ceil(PL.t[s]/1000);if((PL.local||s===PL.you)&&sec<=10&&sec!==lastSec&&sec>0){lastSec=sec;snd('tick')}
- if(PL.t[s]<=0){PL.t[s]=0;if(!PL.net)gameOver('time');else if(PL.net.kind==='p2p'&&s===PL.you){PL.net.flag&&PL.net.flag();gameOver('time')}}}
+ if(PL.t[s]<=0){PL.t[s]=0;if(!PL.net)gameOver('time');else if(PL.net.kind==='p2p'&&s===PL.you){PL.net.flag&&PL.net.flag();gameOver('time')}else if(PL.net.kind==='p2p'){PL.oflag=PL.oflag||now;if(now-PL.oflag>2500)gameOver('time')}}}
 /* ---------- ONLINE ---------- */
 const NET={peer:null,conn:null,lt:null,ctl:null};
 function netClose(){try{NET.conn&&NET.conn.close()}catch(e){}try{NET.peer&&NET.peer.destroy()}catch(e){}try{NET.ctl&&NET.ctl.abort()}catch(e){}NET.peer=NET.conn=NET.ctl=null;PL.net=null}
@@ -8705,8 +8705,11 @@ var FRIG=(()=>{
   let c=el.querySelector('.nchat');if(!c){c=document.createElement('div');c.className='nchat';c.innerHTML=`<div class="nchat-log" aria-live="polite"><div class="sys sys0">Chat da partida. Seja gentil.</div></div><form class="nchat-in"><input maxlength="140" placeholder="Escreva uma mensagem…" autocomplete="off" enterkeyhint="send"><button type="submit">Enviar</button></form>`;el.appendChild(c);
    const l=c.querySelector('.nchat-log');LOG.forEach(m=>{const d=document.createElement('div');d.className='m'+(m.me?' me':'');const b=document.createElement('b');b.textContent=m.who;d.appendChild(b);d.appendChild(document.createTextNode(m.txt));l.appendChild(d)});if(LOG.length)l.querySelector('.sys0').remove();
    const f=c.querySelector('form'),i=f.querySelector('input'),b=f.querySelector('button');f.onsubmit=e=>{e.preventDefault();send(i,b)};paint(b,LT)}};
- const _ns=netStart;netStart=function(){LOG.length=0;return _ns.apply(this,arguments)};
- if(/bcdbg/.test(location.search))window.__bc={pl:()=>PL,start:o=>netStart(o),ui:()=>netUI(),send:f=>{netSend=f}};
+ const _ns=netStart;netStart=function(){LOG.length=0;PL.oflag=0;PL.discT=0;PL.discM=null;return _ns.apply(this,arguments)};
+ setInterval(()=>{if(!live()||!PL.net||PL.net.kind!=='p2p'||!PL.net.open)return;if(PL.net.open()){PL.discT=0;if(PL.discM){try{PL.discM.close()}catch(e){}PL.discM=null;toast('Conexão de volta',(PL.net.opp||'O adversário')+' voltou.','info')}return}
+  PL.discT=PL.discT||Date.now();if(Date.now()-PL.discT>30000&&!PL.discM){const o=esc(PL.net.opp||'O adversário');const M=modal(`<div class="big" style="font-size:24px">${o} saiu da partida</div><p class="sub">A conexão caiu há mais de 30 segundos. Você pode esperar ele voltar ou encerrar e ficar com a vitória.</p><div class="row"><button class="btn pri" style="flex:1" id="dcWin">Reivindicar vitória</button><button class="btn" style="flex:1" id="dcWait">Esperar</button></div>`);PL.discM=M;
+   M.el.querySelector('#dcWin').onclick=()=>{M.close();PL.discM=null;PL.netSt='abandon';if(!PL.over)gameOver('nwin')};M.el.querySelector('#dcWait').onclick=()=>{M.close();PL.discM=null;PL.discT=Date.now()}}},1000);
+ if(/bcdbg/.test(location.search))window.__bc={pm:(m,r)=>playMove(m,r),view:()=>curView,pl:()=>PL,start:o=>netStart(o),ui:()=>netUI(),send:f=>{netSend=f}};
 })();
 /* ===== /m_chat ===== */
 
