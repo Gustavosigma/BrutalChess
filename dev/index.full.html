@@ -8706,7 +8706,7 @@ var FRIG=(()=>{
   return {clip:you==='n'?'s_intro':br?'s_bril':a>=90?'s_machine':win?'s_win':loss&&bl?'s_lossbl':loss?'s_loss':res==='1/2-1/2'?'s_draw':'s_intro'}}catch(e){return null}});
  rvBest=W(rvBest,()=>({clip:'x_best',alt:1}));
  rvExplain=W(rvExplain,()=>({clip:'x_line',alt:1}));
- const _rv=rvVoice;rvVoice=function(txt){let c=CTX;if(c&&c.mv!=null){const x=RV.cur,ph=RV.ph[c.mv];c={clip:(ph&&VOX.PH[rvPl(ph)])||(x&&x.mate?'c_mate':'c_'+(x&&x.k))}}PEND={txt,c};return _rv.apply(this,arguments)};
+ const _rv=rvVoice;rvVoice=function(txt){let c=CTX;if(c&&c.mv!=null){const x=RV.cur,ph=RV.ph[c.mv];c={clip:(ph&&VOX.PH[rvPl(ph)])||(x&&x.mate?'c_mate':'c_'+(x&&x.k))};{const T=window._rvCT||(window._rvCT={}),now=Date.now(),id=c.clip;/* o mesmo clipe não repete em sequência: só 1x a cada 90s, e nada de dois clipes em 15s */if((T[id]&&now-T[id]<90000)||(now-(T._any||0)<15000))c=null;else{T[id]=now;T._any=now}}}PEND={txt,c};return _rv.apply(this,arguments)};
  const _hush=rvHush;rvHush=function(){VOX.stopClip();const i=fimg();if(i)FRIG.stop(i);return _hush.apply(this,arguments)};
  rvPickVoice=()=>VOX.pick('f');
  rvSpeakNow=function(txt,my){const c=PEND&&PEND.txt===txt?PEND.c:null;PEND=null;const img=fimg();const alive=()=>my===RV.vt;
