@@ -3401,7 +3401,7 @@ function noSignal(){const bd=$('#bPlay');if(!bd)return;const v=rnd(['static','dr
 function lostPop(){if(curView!=='jogar')return;if(window.goModal&&PL.lastGO){goModal(PL.lastGO);return}const B=botById(PL.bot);const M=modal(`<button class="iconbtn x" data-close>${icon('x')}</button><img class="res-ava" src="${avSrc(B.id,'h')}" alt="" style="width:72px;height:72px"><div class="big" style="font-size:26px">Derrota</div>${PL.net&&PL.net.kind==='p2p'&&serTxt()?`<div class="wst netsr">${icon('trophy')} ${serTxt()} contra ${esc(PL.net.opp||'o adversário')}</div>`:''}<p class="sub" style="margin:4px 0 14px">${esc(rnd(['Respira. Revanche ou análise?','Toda derrota tem uma lição. Quer ver onde virou?','Faz parte. Volta mais forte.']))}</p><div class="side"><button class="btn pri wide" id="lpAn">${icon('search')}Ver onde errei</button><div class="row"><button class="btn" style="flex:1" id="lpAg">${icon('rotate-ccw')}Revanche</button><button class="btn" style="flex:1" id="lpHome">${icon('house')}Início</button></div></div>`);M.el.querySelector('#lpAn').onclick=()=>{M.close();goAn()};M.el.querySelector('#lpAg').onclick=()=>{M.close();goAgain()};M.el.querySelector('#lpHome').onclick=()=>{M.close();goNew();location.hash='inicio'}}
 function toast(title,sub='',kind='xp'){const col={xp:'var(--gold)',mission:'var(--g)',ach:'var(--gold)',info:'var(--blue)'}[kind];const ico={xp:'zap',mission:'list-checks',ach:'trophy',info:'sparkles'}[kind];
  const el=document.createElement('div');el.className='toast';el.innerHTML=`<div class="bx" style="background:${col};color:#1b1400">${icon(ico)}</div><div><b>${esc(title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>`;const T=$('#toasts');T.appendChild(el);while(T.children.length>2)T.firstChild.remove();setTimeout(()=>el.remove(),3000)}
-function modal(html,cls=''){const bg=document.createElement('div');bg.className='modalbg';bg.innerHTML=`<div class="modal ${cls}">${html}</div>`;document.body.appendChild(bg);fillIcons(bg);const close=()=>{if(bg.dataset.kind)tutEvt(bg.dataset.kind+'Closed');bg.style.animation='pout .2s forwards';setTimeout(()=>bg.remove(),180)};bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-close]'))close()});return {el:bg,close}}
+function modal(html,cls=''){const bg=document.createElement('div');bg.className='modalbg';bg.innerHTML=`<div class="modal ${cls}">${html}</div>`;document.body.appendChild(bg);fillIcons(bg);const close=()=>{if(bg.dataset.kind)tutEvt(bg.dataset.kind+'Closed');bg.style.animation='pout .2s forwards';setTimeout(()=>bg.remove(),180)};const t0=Date.now();bg.addEventListener('click',e=>{if(e.target===bg&&Date.now()-t0<450)return;if(e.target===bg||e.target.closest('[data-close]'))close()});return {el:bg,close}}
 const fx=$('#fx');let parts=[],fxOn=false;
 function confetti(n=140,x=.5,y=.35){if(!S.set.fx)return;const W=fx.width=innerWidth*devicePixelRatio,H=fx.height=innerHeight*devicePixelRatio;const cols=['#7cb342','#f4b73a','#4f8fd6','#26c2a3','#e5533f','#f3f0ea','#c07ae0'];
  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(4+Math.random()*9)*devicePixelRatio;parts.push({x:W*x,y:H*y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6*devicePixelRatio,r:Math.random()*6,w:(5+Math.random()*6)*devicePixelRatio,h:(3+Math.random()*4)*devicePixelRatio,c:rnd(cols),life:90+Math.random()*50})}
@@ -4778,7 +4778,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-px]');if(!
  if(k==='blind'){bPlay.hide=!bPlay.hide;b.classList.toggle('on',bPlay.hide);bPlay.set(PL.c?PL.c.fen():bPlay.fen,null,{anim:false});if(bPlay.hide)toast('Modo cego','As peças somem. Jogue de memória (lista de lances ao lado).','info')}
  else if(k==='eval'){EV.on=!EV.on;b.classList.toggle('on',EV.on);if(EV.on&&!PL.over){PL.helps=(PL.helps||0)+1;plStars();toast('Avaliação ligada','Ajuda conta como dica: a partida vale menos estrelas.','info')}plEval()}
  else if(k==='focus'){document.body.classList.toggle('focusmode');b.classList.toggle('on')}
- else if(k==='fs'){const el=document.querySelector('#v-jogar .play');try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()}catch(_){}}});
+ else if(k==='fs'){bcFsToggle()}});
 addEventListener('keydown',e=>{if(curView!=='jogar'||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();const c=s=>{const b=$(s);if(b&&!b.hidden&&b.offsetParent)b.click()};
  if(k==='f')c('#pFlip');else if(k==='h')c('#pHint');else if(k==='u')c('#pUndo');else if(k==='b')c('[data-px="blind"]');else if(k==='e')c('[data-px="eval"]');else if(k==='z')c('[data-px="focus"]');else if(k==='m'){S.set.sound=S.set.sound==='mudo'?'standard':'mudo';save();toast(S.set.sound==='mudo'?'Som desligado':'Som ligado','Atalho M','info')}});
 function addInc(){if(PL.tc&&PL.inc&&!(PL.net&&PL.net.kind==='lichess')&&PL.c){const mover=PL.c.turn()==='w'?'b':'w';PL.t[mover]+=PL.inc*1000;const el=document.querySelector(`[data-clk="${mover}"]`);if(el)el.textContent=fmtT(PL.t[mover])}}
@@ -4854,14 +4854,14 @@ function pzLoad(p,id,review){clearTimeout(PS.autoT);if(PS.p&&!review&&PS.p!==p){
  const th=(p[3]||'').split(' ').filter(t=>TH[t]&&!['short','long','middlegame','endgame','opening','mate','veryLong'].includes(t)).map(t=>TH[t]);
  PS.info=own?'Erro da sua partida':`Rating ${p[2]}`+(th.length?' · '+th.slice(0,2).join(', '):'');
  const go=()=>{PS.busy=false;pzCoach.say(`${PS.isPotd?'<b>Puzzle do dia!</b> ':own?'<b>Da sua partida:</b> aqui você errou. ':''}Encontre o melhor lance para as <b>${PS.side==='w'?'brancas':'pretas'}</b>.`,'n')};
- if(own){PS.step=0;go()}else setTimeout(()=>{pzApply(PS.sol[0]);PS.step=1;go()},280);pzPrefetch()}
+ if(own){PS.step=0;go()}else{const c0=PS.c;setTimeout(()=>{if(PS.c!==c0)return;pzApply(PS.sol[0]);PS.step=1;go()},280)};pzPrefetch()}
 function pzPrefetch(){if(PS.mode==='rush'||PS.mode==='mine')return;const thm=PS.mode==='mates'?'mate':PS.theme,key=PS.mode+thm,t=PS.mode==='free'?S.pr+Math.random()*600-300:S.pr+20;pickPz(t,thm,PS.recent).then(id=>{if(id!=null)PS.pre={key,id}})}
-function pzApply(u){const m=PS.c.move(uciObj(u));if(m){sndMove(m,PS.c);bPz.set(PS.c.fen(),[m.from,m.to])}}
+function pzApply(u){if(!PS.c)return;const m=PS.c.move(uciObj(u));if(m){sndMove(m,PS.c);bPz.set(PS.c.fen(),[m.from,m.to])}}
 function pzMove(f,t,p){const exp=PS.sol[PS.step];const c2=new Chess(PS.c.fen());const m=c2.move({from:f,to:t,promotion:p});if(!m)return bPz.render();
  const u=f+t+(m.promotion||'');const ok=u===exp||(PS.step===PS.sol.length-1&&c2.in_checkmate())||(PS.p[4]==='mine'&&PS.p[5]&&PS.p[5].includes(u));
  bPz.arrows=[];bPz.marks={};
  if(ok){PS.c.move({from:f,to:t,promotion:p});sndMove(m,PS.c);bPz.badge={sq:t,c:PS.step===PS.sol.length-1?'best':'great'};bPz.set(PS.c.fen(),[f,t]);PS.step++;
-  if(PS.step>=PS.sol.length)return pzSolved();PS.busy=true;pzCoach.say(rnd(['Correto. Continue.','Isso. Qual o próximo?','Exato. Continue.']),'h','good');setTimeout(()=>{bPz.badge=null;pzApply(PS.sol[PS.step]);PS.step++;PS.busy=false},480)}
+  if(PS.step>=PS.sol.length)return pzSolved();PS.busy=true;pzCoach.say(rnd(['Correto. Continue.','Isso. Qual o próximo?','Exato. Continue.']),'h','good');{const c0=PS.c;setTimeout(()=>{if(PS.c!==c0){PS.busy=false;return}bPz.badge=null;pzApply(PS.sol[PS.step]);PS.step++;PS.busy=false},480)}}
  else{bPz.badge={sq:t,c:'mistake'};bPz.set(c2.fen(),[f,t]);setTimeout(()=>snd('wrong'),60);bPz.flash();PS.busy=true;
   if(!PS.failed){PS.failed=true;mascotReact('a');if(PS.mode==='rated'||PS.mode==='mates')pzRate(0);S.pst=0;S.pf++;save();pzStats()}
   if(PS.mode==='rush'){rushStrike();return}
@@ -4892,7 +4892,7 @@ $('#pzNext').onclick=()=>{clearTimeout(PS.autoT);if(PS.mode==='rush')return;snd(
 $('#pzHint').onclick=()=>{if(PS.done||PS.busy||!PS.c)return;PS.hint++;snd('pop');if(PS.hint===1&&!PS.failed&&PS.mode!=='rush'){PS.failed=true;if(PS.mode==='rated'||PS.mode==='mates')pzRate(0);S.pst=0;S.pf++;save();pzStats()}const u=PS.sol[PS.step];
  if(PS.hint===1){bPz.marks={[u.slice(0,2)]:'hint'};bPz.render();pzCoach.say('Dica: mova a peça que está piscando.','t','info')}else{bPz.arrows=[[u.slice(0,2),u.slice(2,4),'#7cb342']];bPz.render();pzCoach.say('Siga a seta!','h','info')}};
 $('#pzSol').onclick=async()=>{if(PS.done||!PS.c||PS.mode==='rush'||PS.busy)return;if(!PS.failed&&PS.mode==='rated'){pzRate(0);S.pst=0;S.pf++;save()}PS.failed=true;PS.busy=true;
- while(PS.step<PS.sol.length){pzApply(PS.sol[PS.step]);PS.step++;await sleep(650)}PS.busy=false;pzSolved()};
+ const c0=PS.c;while(PS.step<PS.sol.length){if(PS.c!==c0){PS.busy=false;return}pzApply(PS.sol[PS.step]);PS.step++;await sleep(650)}PS.busy=false;if(PS.c!==c0)return;pzSolved()};
 $('#pzAnalyze').onclick=()=>{if(!PS.c)return;AN.pending={fen:PS.c.fen()};location.hash='analise'};
 function rushIntro(){stopRush();$('#pzOver').hidden=false;$('#pzOver').innerHTML=`<div class="card"><div class="res-ic" style="background:var(--gold)">${icon('zap')}</div><h2 style="justify-content:center;font-size:26px;margin:12px 0 4px">Puzzle Rush</h2><p class="mut">3 minutos, 3 vidas. Fica mais difícil a cada acerto.</p><p>Recorde: <b>${S.rush}</b></p><button class="btn gold lg wide" id="rushGo">${icon('play')}Começar</button></div>`;$('#rushGo').onclick=startRush;pzCoach.say('Pronto para correr? Seja rápido e preciso!','h');$('#pzHud').innerHTML=''}
 function startRush(){$('#pzOver').hidden=true;snd('start');PS.rush={r:600,score:0,strikes:0,end:Date.now()+180000,last:-1};PS.rush.t=setInterval(rushHud,200);rushHud();pzNext()}
@@ -8703,6 +8703,57 @@ var FRIG=(()=>{
  /* narração sem voz na partida */
  try{window.fxSayImpl=function(){}}catch(e){}
 })();
+
+
+/* ===== m_bug ===== */
+var bcFsToggle;
+(()=>{
+ const st=document.createElement('style');st.textContent=`
+body.fsplay .rail,body.fsplay #mtop,body.fsplay #bar,body.fsplay #aiBtn,body.fsplay #mCta,body.fsplay #homeCoach{display:none!important}
+body.fsplay .app{grid-template-columns:minmax(0,1fr)!important;min-height:100vh;min-height:100dvh}
+body.fsplay main{padding-top:max(10px,env(safe-area-inset-top))!important}
+body.fsplay [data-px="fs"]{color:var(--acc,#ff7a3d)}
+body.lland .lockplay>div:first-child{display:grid!important;grid-template-columns:var(--lbs) minmax(224px,250px);column-gap:14px;align-content:start;justify-content:center}
+body.lland .lockplay>div:first-child>*{grid-column:1;grid-row:2;min-width:0}
+body.lland .lockplay>div:first-child>#plTop{grid-row:1}
+body.lland .lockplay>div:first-child>#plBot{grid-row:3}
+body.lland .lockplay>div:first-child>.gmrow{grid-column:2;grid-row:1/3;align-self:start;height:auto!important;min-height:36px;margin:6px 0 0!important}
+body.lland .lockplay>div:first-child>.gmbar{grid-column:2;grid-row:2/4;align-self:end}
+body.lland .lockplay{justify-content:center!important}
+body.lland .gmbar button{font-size:10.5px!important;letter-spacing:-.01em}
+.hx-m .hx-mp span{flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+`;document.head.appendChild(st);
+ const B=document.body,D=document,de=D.documentElement;
+ const fsEl=()=>D.fullscreenElement||D.webkitFullscreenElement||null;
+ let pseudo=false;
+ const paint=()=>{const on=B.classList.contains('fsplay');D.querySelectorAll('[data-px="fs"]').forEach(b=>{b.classList.toggle('on',on);b.title=on?'Sair da tela cheia':'Tela cheia';b.setAttribute('aria-pressed',on);const sv=b.querySelector('svg');if(sv&&typeof icon==='function'){const t=D.createElement('span');t.innerHTML=icon(on?'minimize':'maximize');const n=t.firstElementChild;n.setAttribute('class',sv.getAttribute('class')||'i');sv.replaceWith(n)}})};
+ const set=on=>{B.classList.toggle('fsplay',on);paint();try{layQ()}catch(e){}setTimeout(()=>{try{layQ()}catch(e){}},120)};
+ const exit=()=>{pseudo=false;if(fsEl()){try{const r=(D.exitFullscreen||D.webkitExitFullscreen).call(D);if(r&&r.catch)r.catch(()=>{})}catch(e){}}set(false)};
+ bcFsToggle=()=>{if(B.classList.contains('fsplay')||fsEl()){exit();return}
+  const req=de.requestFullscreen||de.webkitRequestFullscreen;
+  const fallback=()=>{pseudo=true;set(true)};
+  if(!req){fallback();return}
+  try{const r=req.call(de,{navigationUI:'hide'});set(true);if(r&&r.catch)r.catch(()=>fallback())}catch(e){fallback()}};
+ const onChg=()=>{if(fsEl())set(true);else if(!pseudo)set(false)};
+ D.addEventListener('fullscreenchange',onChg);D.addEventListener('webkitfullscreenchange',onChg);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&pseudo&&!D.querySelector('.modalbg'))exit()});
+ /* celular deitado: tabuleiro à esquerda, barra e recado à direita (antes ficava minúsculo e com rótulos sobrepostos) */
+ try{const _lf=layFit;layFit=function(){const r=_lf.apply(this,arguments);try{landFix()}catch(e){}return r}}catch(e){}
+ function landFix(){const land=B.classList.contains('lock')&&B.dataset.lay==='game'&&innerWidth>innerHeight&&innerHeight<=560;B.classList.toggle('lland',land);if(!land)return;
+  const play=D.querySelector('#v-jogar .lockplay'),main=D.querySelector('main');if(!play||!main)return;const col=play.firstElementChild;
+  const cs=getComputedStyle(main),pv=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),ph=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
+  const hh=e=>e&&e.offsetParent?e.offsetHeight:0,other=hh(D.querySelector('#plTop'))+hh(D.querySelector('#plBot'))+8;
+  const R=Math.min(250,Math.max(224,(main.clientWidth-ph)*.3));
+  const bs=Math.max(150,Math.floor(Math.min(main.clientHeight-pv-other,main.clientWidth-ph-R-14)));
+  lset(col,'--lbs',bs+'px');lset(col,'width',(bs+R+14)+'px');lset(col,'max-width','none')}
+ /* relógio de partida contra bot não corre enquanto você está em outra tela */
+ try{const J=VIEWS.jogar,oe=J.enter,ol=J.leave;
+  J.leave=function(){try{if(PL.c&&!PL.over&&!PL.net&&PL.tc&&PL.tick){clearInterval(PL.tick);PL.tick=0;PL._bcPause=1}}catch(e){}return ol?ol.apply(this,arguments):undefined};
+  J.enter=function(){try{if(PL._bcPause){PL._bcPause=0;if(PL.c&&!PL.over&&!PL.tick){PL.last=performance.now();PL.tick=setInterval(clockTick,100)}}}catch(e){}return oe.apply(this,arguments)};
+ }catch(e){}
+ new MutationObserver(()=>{if(B.dataset.view!=='jogar'&&(B.classList.contains('fsplay')||fsEl()))exit()}).observe(B,{attributes:true,attributeFilter:['data-view']});
+})();
+/* ===== /m_bug ===== */
 
 }
 </script>

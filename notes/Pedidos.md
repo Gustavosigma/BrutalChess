@@ -184,3 +184,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 04/12: Online: lances voltam a chegar ao adversário (conexão nova da partida não era usada); @ aceita maiúsculas; erro de senha desativada no Firebase explicado.
 - 04/12: Online: chat num botão com contador de mensagens (painel por cima, tabuleiro não encolhe ao digitar), reações pequenas ao lado da foto estilo live, aplausos leves; narração sem voz na partida; voz do Fenrir mais grave/aveludada; grade de bots mais espaçosa.
 - 04/12: Online: ao atualizar a página aparece 'Partida em andamento → Voltar à partida' (reconecta e recupera os lances, até 10 min).
+- 04/12: Caça a bugs: tela cheia refeita (modais visíveis, iPhone com pseudo tela cheia), duplo clique em modal, timers de puzzle, relógio do bot pausa fora da tela, celular deitado, texto vazando em 320px.
