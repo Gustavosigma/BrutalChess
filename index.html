@@ -8814,6 +8814,28 @@ var FRIG=(()=>{
  /* narração sem voz na partida */
  try{window.fxSayImpl=function(){}}catch(e){}
 })();
+/* ===== PREVIA_FX (temporário: remover quando o dono pedir) ===== */
+(function(){
+ const card=document.createElement('div');card.className='card';card.id='prevFxCard';
+ card.innerHTML='<h2>Prévia de efeitos <span class="tag">temporário</span></h2><p class="mut small" style="margin-top:0">Veja animações e expressões sem jogar uma partida.</p><button class="btn" id="prevFxBtn" type="button">Abrir prévia</button>';
+ const host=document.querySelector('#v-perfil .side');if(host)host.insertBefore(card,host.firstChild);
+ const CLS=[['brilliant','Brilhante'],['great','Excelente'],['best','Melhor'],['good','Bom'],['inaccuracy','Imprecisão'],['mistake','Erro'],['miss','Chance perdida'],['blunder','Erro grave']];
+ const FX=[['confetti','Confete'],['shake','Tremer'],['howl','Uivo'],['rain','Chuva de peças']];
+ const POSES=[['n','Neutro'],['h','Óculos'],['p','Surpreso'],['w','Surpreso 2'],['a','Bravo'],['t','Pensando'],['r','Coroa'],['s','Sério'],['c','Calmo']];
+ const TXT='Confira as peças do adversário antes de jogar. Isso evita muita dor de cabeça.';
+ const css=document.createElement('style');css.textContent='.pvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0 16px}.pvg .btn{justify-content:center;font-size:13px;padding:10px 8px}.pvw{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:8px 0 16px}.pvw div{text-align:center;font-size:12px;color:#8b95a6}.pvw img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px;background:#161a22;cursor:pointer}.pvh{font:700 12px Manrope,system-ui;letter-spacing:.08em;text-transform:uppercase;color:#8b95a6;margin:14px 0 2px}';document.head.appendChild(css);
+ function open(){
+  const M=modal('<button class="iconbtn x" data-close aria-label="Fechar">'+icon('x')+'</button><h2 style="justify-content:center">Prévia de efeitos</h2><div class="mini" style="max-width:300px;margin:0 auto 6px"><div id="pvB"></div></div><div class="pvh">Lances no tabuleiro</div><div class="pvg">'+CLS.map(([k,n])=>'<button class="btn" data-cl="'+k+'">'+n+'</button>').join('')+'<button class="btn pri" data-cl="brilliant" data-big="1">Brilhante grande</button></div><div class="pvh">Efeitos de tela</div><div class="pvg">'+FX.map(([k,n])=>'<button class="btn" data-fx="'+k+'">'+n+'</button>').join('')+'</div><div class="pvh">Expressões do Fenrir (toque para falar)</div><div class="pvw">'+POSES.map(([m,n])=>'<div><img class="fen" data-m="'+m+'" src="'+avSrc('pipo',m)+'" alt="'+n+'">'+n+'</div>').join('')+'</div>','wide');
+  const pb=Board(M.el.querySelector('#pvB'),{fxAll:true});pb.set('r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4',null,{anim:false});
+  M.el.addEventListener('click',e=>{let b;
+   if(b=e.target.closest('[data-cl]')){const k=b.dataset.cl;pb.badge={sq:'f7',c:k};try{pb.render()}catch(x){}pb.fx('f7',k,{big:!!b.dataset.big});return}
+   if(b=e.target.closest('[data-fx]')){runFx(b.dataset.fx,0,true);return}
+   if(b=e.target.closest('img.fen')){try{FRIG.scan();FRIG.mumble(b,TXT)}catch(x){}}});
+  setTimeout(()=>{try{FRIG.scan()}catch(e){}},300)}
+ document.addEventListener('click',e=>{if(e.target.closest('#prevFxBtn'))open()});
+})();
+/* ===== /PREVIA_FX ===== */
+
 
 
 /* ===== m_bug ===== */
