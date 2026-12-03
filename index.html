@@ -8252,7 +8252,7 @@ goModal=muxGo;window.goModal=muxGo;
 
 /* ---------- 3. Entrada: só Google (Firebase Auth, SDK carregado sob demanda) ---------- */
 const GA={busy:false,p:null,ver:'10.14.1',cfg:{apiKey:"AIzaSyBGhk-s-aMQNqOziSY9Lyij53VD8mAwOpY",authDomain:"brutalchess.firebaseapp.com",projectId:"brutalchess",storageBucket:"brutalchess.firebasestorage.app",messagingSenderId:"280262048389",appId:"1:280262048389:web:c4692ef53a54799ab207ec",measurementId:"G-5R0MS19JP4"}};
-const gaReady=()=>!!(window.firebase&&firebase.auth&&firebase.apps&&firebase.apps.length);
+window.GA=GA;const gaReady=()=>!!(window.firebase&&firebase.auth&&firebase.apps&&firebase.apps.length);
 function gaLoad(){if(gaReady())return Promise.resolve(firebase);if(GA.p)return GA.p;const V=GA.ver;
  const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=ok;s.onerror=()=>{s.remove();no(Object.assign(new Error('load'),{code:'mux/load'}))};document.head.appendChild(s)});
  const SRC=[[`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`,`https://www.gstatic.com/firebasejs/${V}/firebase-auth-compat.js`],[`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-app-compat.js`,`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-auth-compat.js`]];
@@ -8287,7 +8287,7 @@ function onbFinish(how){const bg=mq('#onb');const first=!S.tour;S.acct=Date.now(
  if(bg){bg.classList.add('out');setTimeout(()=>bg.remove(),220)}
  if(how==='g')setTimeout(()=>toast('Bem-vindo, '+S.name,'Conectado com Google','info'),250);
  if(first)setTimeout(()=>startTour(Math.max(0,TSTEPS.findIndex(s=>s.panel==='level'))),320)}
-function gaDone(){if(mq('#onb'))onbFinish('g');else toast('Conectado com Google',S.name,'info');if(curView==='perfil')try{renderAcct()}catch(e){}}
+function gaDone(){try{window.__acGD&&__acGD()}catch(e){}if(mq('#onb'))onbFinish('g');else toast('Conectado com Google',S.name,'info');if(curView==='perfil')try{renderAcct()}catch(e){}}
 async function gaClick(btn){if(GA.busy)return;GA.busy=true;muxErr('');muxBusy(btn,true);snd('click');
  try{const u=await gaSignIn();if(u){await gaApply(u);gaDone()}}catch(e){const m=gaMsg(e);if(m)muxErr(m)}finally{GA.busy=false;muxBusy(btn,false)}}
 const gaWarm=()=>{if(!gaReady()&&!GA.p)gaLoad().catch(()=>{})};
@@ -8314,7 +8314,8 @@ renderAcct=function(){const el=mq('#acct');if(!el)return;const g=S.g;
   el.querySelector('img').src=g.photo||S.avImg||BLANK;el.querySelector('.mux-acc b').textContent=g.name||S.name;el.querySelector('.mux-acc small').textContent=g.email||'';el.querySelector('#muxOut').onclick=gaOut}
  else{el.innerHTML=`<h2>${icon('user')}Sua conta</h2><p class="small mut" style="margin:0 0 12px">Você está jogando sem conta. Entre com Google para usar seu nome e sua foto.</p><p class="mux-in-err" id="muxErr" role="alert" hidden></p><button class="mux-g" id="muxGIn" type="button">${GSVG}Entrar com Google</button>`;
   const b=el.querySelector('#muxGIn');b.addEventListener('pointerenter',gaWarm,{once:true});b.addEventListener('touchstart',gaWarm,{once:true,passive:true});b.onclick=()=>gaClick(b)}};
-try{window.renderAcct=renderAcct}catch(e){}
+{const _r0=renderAcct;renderAcct=function(){const r=_r0.apply(this,arguments);try{window.__acRA&&__acRA()}catch(e){}return r}}try{window.renderAcct=renderAcct}catch(e){}
+window.gaLoad=gaLoad;window.gaClick=gaClick;window.onbFinish=onbFinish;
 try{if(curView==='perfil')renderAcct()}catch(e){}
 
 /* ---------- 4. Dicas de descoberta (1x por recurso, salvas em S.tips) ---------- */
@@ -8574,7 +8575,7 @@ var FRIG=(()=>{
  const AC={fs:null};window.AC=AC;
  const mailOf=u=>u+'@'+DOM;
  const ok=u=>unameOk(u)&&!RES.includes(u);
- AC.load=async()=>{const fb=await gaLoad();if(!fb.firestore){const V=GA.ver;for(const u of[`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-compat.js`,`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-firestore-compat.js`]){try{await new Promise((a,b)=>{const s=document.createElement('script');s.src=u;s.onload=a;s.onerror=b;document.head.appendChild(s)});break}catch(e){}}}return fb};
+ AC.load=async()=>{const fb=await window.gaLoad();if(!fb.firestore){const V=window.GA.ver;for(const u of[`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-compat.js`,`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-firestore-compat.js`]){try{await new Promise((a,b)=>{const s=document.createElement('script');s.src=u;s.onload=a;s.onerror=b;document.head.appendChild(s)});break}catch(e){}}}return fb};
  AC.db=()=>{try{return firebase.firestore()}catch(e){return null}};
  AC.reg=async u=>{const db=AC.db();if(!db)throw 0;const d=await db.collection('usernames').doc(u).get();return d.exists?d.data():null};
  AC.avail=async u=>{try{await AC.load();return !(await AC.reg(u))}catch(e){return null}};
@@ -8608,13 +8609,13 @@ var FRIG=(()=>{
   <ul class="acx-ck"><li>Pelo menos 8 caracteres</li><li>Letras maiúsculas e minúsculas</li><li>Um número</li><li>Um símbolo (!@#$…)</li><li>12 caracteres ou mais (mais forte)</li></ul></div>
   <div><label for="acP2">Confirme a senha</label><div class="acx-f"><input id="acP2" type="password" autocomplete="new-password" placeholder="Digite de novo">${eye()}</div><p class="acx-hint" id="acP2H"></p></div>`;
  function busy(b,on,txt){if(on){b._h=b._h||b.innerHTML;b.disabled=true;b.innerHTML='<i class="mux-spin"></i>'+(txt||'Aguarde…')}else if(b._h){b.disabled=false;b.innerHTML=b._h}}
- function setAcc(u,uid,kind,d){const was=S.uname;S.uname=u;S.unameD=(d&&d.toLowerCase()===u)?d:(S.unameD&&S.unameD.toLowerCase()===u?S.unameD:u);S.acc={kind,u,uid};if(!S.unameT)S.unameT=Date.now();if(!S.name||S.name==='Você'||S.name==='Jogador')S.name=u;save();try{hdr()}catch(e){}if(was!==u&&typeof presStart==='function'){try{NET.pres&&NET.pres.destroy();NET.pres=null}catch(e){}presStart()}}
+ function setAcc(u,uid,kind,d){const was=S.uname;S.uname=u;S.unameD=(d&&d.toLowerCase()===u)?d:(S.unameD&&S.unameD.toLowerCase()===u?S.unameD:u);S.acc={kind,u,uid};if(!S.unameT)S.unameT=Date.now();if(!S.name||S.name==='Você'||S.name==='Jogador')S.name=S.unameD||u;save();try{hdr()}catch(e){}if(was!==u&&typeof presStart==='function'){try{NET.pres&&NET.pres.destroy();NET.pres=null}catch(e){}presStart()}}
  async function signup(u,p,d){const fb=await AC.load();const a=await AC.avail(u);if(a===false)throw {code:'acx/taken'};
   const cr=await fb.auth().createUserWithEmailAndPassword(mailOf(u),p);try{await AC.claim(u,cr.user.uid,mailOf(u))}catch(e){if(e.code==='acx/taken'){try{await cr.user.delete()}catch(_){}throw e}}
   try{await cr.user.updateProfile({displayName:u})}catch(e){}S.unameT=Date.now();try{await cr.user.updateProfile({displayName:d||u})}catch(e){}setAcc(u,cr.user.uid,'pw',d)}
  async function login(u,p){const fb=await AC.load();let em=mailOf(u);try{const r=await AC.reg(u);if(r&&r.email)em=r.email}catch(e){}
   const cr=await fb.auth().signInWithEmailAndPassword(em,p);setAcc(u,cr.user.uid,'pw',cr.user.displayName)}
- window.acSignOut=async()=>{try{(await gaLoad()).auth().signOut()}catch(e){}S.acc=null;save();renderAcct();toast('Você saiu da conta','Seu progresso continua neste aparelho.','info')};
+ window.acSignOut=async()=>{try{(await window.gaLoad()).auth().signOut()}catch(e){}S.acc=null;save();renderAcct();toast('Você saiu da conta','Seu progresso continua neste aparelho.','info')};
  /* ---------- telas ---------- */
  function view(root,kind,done){root.innerHTML='';const W=document.createElement('div');W.className='acx';root.appendChild(W);
   const err=t=>{const e=W.querySelector('#acErr');e.textContent=t||'';e.hidden=!t};
@@ -8635,23 +8636,23 @@ var FRIG=(()=>{
   const W=M.el.querySelector('#acPick'),B=W.querySelector('#acPGo');const a=wireU(W,'acPU',st=>{B.disabled=!st.ok});const i=W.querySelector('#acPU');if(i.value)i.dispatchEvent(new Event('input'));
   B.onclick=async()=>{const e=W.querySelector('#acErr');e.hidden=true;busy(B,true,'Salvando…');try{const fb=await AC.load();const u=fb.auth().currentUser;if(u)await AC.claim(a.u,u.uid,null);else if(await AC.avail(a.u)===false)throw {code:'acx/taken'};S.unameT=Date.now();setAcc(a.u,u?u.uid:null,u?'g':'local',a.d);if(!u)S.acc=null,save();M.close();toast('Pronto','Seu @ agora é @'+a.u,'info');after&&after();try{renderAcct()}catch(_){}}catch(err){e.textContent=msg(err);e.hidden=false}finally{busy(B,false)}};fillIcons&&fillIcons(M.el)};
  /* ---------- entrada ---------- */
- const _open=onbOpen;onbOpen=function(){_open.apply(this,arguments);const bg=document.getElementById('onb');if(!bg)return;const g=bg.querySelector('#muxG');if(!g)return;
+ const _open=window.onbOpen;window.onbOpen=function(){_open.apply(this,arguments);const bg=document.getElementById('onb');if(!bg)return;const g=bg.querySelector('#muxG');if(!g)return;
   const box=document.createElement('div');box.className='acx-b';box.innerHTML=`<button class="acx-pri" id="acUp" type="button">Criar conta</button><button class="acx-sec" id="acIn" type="button">Já tenho conta</button><div class="acx-or">ou</div>`;g.parentNode.insertBefore(box,g);g.innerHTML=g.innerHTML.replace('Entrar com Google','Continuar com Google');
   const pane=document.createElement('div');pane.className='acx-b';pane.hidden=true;g.parentNode.insertBefore(pane,box);
   const hideMain=on=>{bg.classList.toggle('acx-on',on);box.hidden=on;g.hidden=on;const sk=bg.querySelector('#muxSkip');if(sk)sk.hidden=on;pane.hidden=!on};
-  const show=k=>{snd&&snd('click');hideMain(true);view(pane,k,r=>{if(r==='back'){hideMain(false);pane.innerHTML=''}else if(r==='g'){hideMain(false);pane.innerHTML='';gaClick(g)}else onbFinish('pw')})};
+  const show=k=>{snd&&snd('click');hideMain(true);view(pane,k,r=>{if(r==='back'){hideMain(false);pane.innerHTML=''}else if(r==='g'){hideMain(false);pane.innerHTML='';window.gaClick(g)}else window.onbFinish('pw')})};
   box.querySelector('#acUp').onclick=()=>show('up');box.querySelector('#acIn').onclick=()=>show('in');AC.load().catch(()=>{})};
- try{window.onbOpen=onbOpen}catch(e){}
+ try{onbOpen=window.onbOpen}catch(e){}
  /* depois do Google: pedir @ se ainda não tem */
- const _gd=gaDone;gaDone=function(){_gd.apply(this,arguments);setTimeout(async()=>{try{const fb=await AC.load();const u=fb.auth().currentUser;if(!u)return;if(S.acc&&S.acc.uid===u.uid&&S.uname)return;
+ window.__acGD=function(){setTimeout(async()=>{try{const fb=await AC.load();const u=fb.auth().currentUser;if(!u)return;if(S.acc&&S.acc.uid===u.uid&&S.uname)return;
   const db=AC.db();let mine=null;if(db){const q=await db.collection('usernames').where('uid','==',u.uid).limit(1).get();if(!q.empty)mine=q.docs[0].id}
   if(mine){setAcc(mine,u.uid,'g')}else acPickUser()}catch(e){if(!S.uname)acPickUser()}},700)};
  /* ---------- Perfil: editar nome e @ com espera ---------- */
  const left=t=>{const r=(t||0)+CD-Date.now();return r>0?Math.ceil(r/864e5):0};
- const _ra=renderAcct;renderAcct=function(){_ra.apply(this,arguments);const el=document.getElementById('acct');if(!el)return;
+ window.__acRA=function(){const el=document.getElementById('acct');if(!el)return;
   if(S.acc&&S.acc.kind==='pw'&&!S.g){el.innerHTML=`<h2>${icon('user-check')}Sua conta</h2><div class="mux-acc"><span class="frav" style="width:44px;height:44px">${esc((S.uname||'?')[0].toUpperCase())}</span><div><b>${esc(S.name||S.uname)}</b><small>@${esc(S.unameD||S.uname)} · conta com senha</small></div><button class="btn sm ghost" id="acOut">${icon('log-out')}Sair</button></div>`;el.querySelector('#acOut').onclick=acSignOut}
   else if(!S.g){const b=document.createElement('div');b.className='acx-b';b.style.marginTop='10px';b.innerHTML=`<div class="acx-or">ou</div><button class="acx-pri" id="acPUp" type="button">Criar conta com @ e senha</button><button class="acx-sec" id="acPIn" type="button">Já tenho conta</button>`;el.appendChild(b);
-   const run=k=>{const M=modal(`<div id="acM"></div>`);view(M.el.querySelector('#acM'),k,r=>{M.close();if(r==='g'){const gb=el.querySelector('#muxGIn');gb&&gaClick(gb)}else if(r==='pw'){toast('Conta pronta','Você entrou como @'+(S.unameD||S.uname),'info');renderAcct()}})};
+   const run=k=>{const M=modal(`<div id="acM"></div>`);view(M.el.querySelector('#acM'),k,r=>{M.close();if(r==='g'){const gb=el.querySelector('#muxGIn');gb&&window.gaClick(gb)}else if(r==='pw'){toast('Conta pronta','Você entrou como @'+(S.unameD||S.uname),'info');renderAcct()}})};
    b.querySelector('#acPUp').onclick=()=>run('up');b.querySelector('#acPIn').onclick=()=>run('in');fillIcons&&fillIcons(el);return}
   const nl=left(S.nameT),ul=left(S.unameT);const box=document.createElement('div');box.style.marginTop='8px';
   box.innerHTML=`<div class="acrow"><div class="k"><small>Nome</small><b>${esc(S.name||'')}</b></div>${nl?`<span class="w">Pode trocar em ${nl} dia${nl>1?'s':''}</span>`:`<button class="btn sm" id="acEN">${icon('pencil')}Editar</button>`}</div>
@@ -8665,10 +8666,9 @@ var FRIG=(()=>{
     if(u){await AC.claim(a.u,u.uid,em||(S.acc&&S.acc.kind==='pw'?mailOf(old):null));await AC.free(old)}else if(S.acc&&S.acc.kind==='pw')throw {code:'acx/db'};
     S.unameT=Date.now();S.unameD=a.d;setAcc(a.u,u?u.uid:null,S.acc?S.acc.kind:'local',a.d);M.close();toast('@ atualizado','Agora você é @'+a.u,'info');renderAcct()}catch(err){e.textContent=msg(err);e.hidden=false}finally{busy(B,false)}};fillIcons&&fillIcons(M.el)});
   fillIcons&&fillIcons(box)};
- try{window.renderAcct=renderAcct}catch(e){}
  /* Amigos sem @: levar para criar conta */
  const _fp=friendsPanel;friendsPanel=function(B){if(!S.uname){B.innerHTML=`<p class="small mut" style="margin:0 0 12px">Crie sua conta para ter um <b style="color:var(--ink)">@usuário único</b>. É por ele que os amigos te acham e te desafiam.</p><button class="acx-pri" id="acFU">Criar conta</button><button class="acx-sec" id="acFI" style="margin-top:8px">Já tenho conta</button>`;
-   const run=k=>{const M=modal(`<div id="acM"></div>`);view(M.el.querySelector('#acM'),k,r=>{M.close();if(r==='g'){gaClick(document.createElement('button'))}else if(r==='pw'){window.pmSet?pmSet('fr'):_fp(B)}})};B.querySelector('#acFU').onclick=()=>run('up');B.querySelector('#acFI').onclick=()=>run('in');return}return _fp(B)};
+   const run=k=>{const M=modal(`<div id="acM"></div>`);view(M.el.querySelector('#acM'),k,r=>{M.close();if(r==='g'){window.gaClick(document.createElement('button'))}else if(r==='pw'){window.pmSet?pmSet('fr'):_fp(B)}})};B.querySelector('#acFU').onclick=()=>run('up');B.querySelector('#acFI').onclick=()=>run('in');return}return _fp(B)};
 })();
 /* ===== /m_acc ===== */
 
