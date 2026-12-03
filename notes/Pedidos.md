@@ -212,3 +212,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 12-03 Removido rascunho dev/fenrir_svg (vetor descartado).
 Tela de vitória: fala do bot/lobo não sobrepõe mais, avatar sem animação de pulo, rótulo curto
 Entrada: removida listra vermelha do mascote e reduzido tamanho (fonte 220px estava borrada)
+APK: login Google desativado no app (WebView não suporta redirect); usar e-mail

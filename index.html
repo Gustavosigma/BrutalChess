@@ -3000,6 +3000,7 @@ html,body{overflow-x:clip}
 @keyframes goFade{from{opacity:0}}
 .gom .go-cr{animation:none;top:-7px;right:-7px;width:22px;height:22px;box-shadow:0 0 0 3px var(--s2,#12161d)}
 .gom .go-av{overflow:visible}
+html.bc-native .mux-g{display:none!important}
 </style>
 
 <div class="app">
@@ -8351,11 +8352,12 @@ const gaMob=()=>matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,inne
 const gaFramed=()=>{try{return window.top!==window.self}catch(e){return true}};
 function gaPend(on){try{on?localStorage.setItem('bc_gpend',String(Date.now())):localStorage.removeItem('bc_gpend')}catch(e){}}
 /* desktop: popup. celular: redirect (se o redirect já falhou uma vez neste aparelho, tenta popup) */
-function gaSignIn(){const go=fb=>{const auth=fb.auth(),pr=new fb.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});try{auth.languageCode='pt-BR'}catch(e){}
+function gaSignIn(){if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())return Promise.reject({code:'mux/native'});const go=fb=>{const auth=fb.auth(),pr=new fb.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});try{auth.languageCode='pt-BR'}catch(e){}
   if(gaMob()&&!S.gaPopup&&!gaFramed()){gaPend(true);return auth.signInWithRedirect(pr).then(()=>null)}
   return auth.signInWithPopup(pr).then(r=>r&&r.user).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')&&!gaFramed()){gaPend(true);return auth.signInWithRedirect(pr).then(()=>null)}throw e})};
  return gaReady()?go(firebase):gaLoad().then(go)}
 function gaMsg(e){const c=(e&&e.code)||'';
+ if(c==='mux/native')return 'No app, entre com e-mail e senha. O Google funciona no site pelo navegador.';
  if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/user-cancelled')return '';
  if(c==='auth/unauthorized-domain')return 'Este endereço ainda não está liberado para entrar com Google. Por enquanto, jogue sem conta: nada se perde.';
  if(c==='auth/popup-blocked')return 'O navegador bloqueou a janela do Google. Libere pop-ups para este site e toque de novo.';
@@ -8922,4 +8924,5 @@ body.lland .gmbar button{font-size:10.5px!important;letter-spacing:-.01em}
 
 /* atualização do APK */
 (()=>{if(!window.Capacitor||!window.BC_APK_VER)return;fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json()).then(r=>{const v=+((r.body||'').match(/v=(\d+)/)||[])[1];const a=(r.assets||[])[0];if(!v||!a||v<=window.BC_APK_VER)return;const d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#151922;border:1px solid #ff6a3d;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font:600 14px system-ui;color:#fff;box-shadow:0 10px 30px #000a';d.innerHTML='<span style="flex:1">Nova versão disponível</span><button style="background:#ff6a3d;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 13px system-ui">Atualizar</button><button style="background:none;border:0;color:#8b95a6;font-size:18px">×</button>';const[b,x]=d.querySelectorAll('button');b.onclick=()=>{location.href=a.browser_download_url};x.onclick=()=>d.remove();document.body.appendChild(d)}).catch(()=>{})})();
+;try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.documentElement.classList.add('bc-native')}catch(e){}
 </script>
