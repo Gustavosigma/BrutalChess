@@ -256,3 +256,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 2026-12-03 Tripulação refeita: Maestro + acessórios vetoriais.
 - 2026-12-03 Tripulação: gradientes, brilhos, sombra projetada e detalhes nos acessórios.
 - 2026-12-03 Tripulação rebaseada na Merida.
+- 2026-12-03 Tripulação original restaurada e recortada no formato da Merida.
