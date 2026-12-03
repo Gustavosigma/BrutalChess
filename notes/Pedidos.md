@@ -215,3 +215,4 @@ Entrada: removida listra vermelha do mascote e reduzido tamanho (fonte 220px est
 APK: login Google desativado no app (WebView não suporta redirect); usar e-mail
 Tutorial: sem tremor (altura do texto fixa) e não aparece em login de conta existente (e-mail ou Google já criado)
 Tutorial: termina sozinho ao iniciar partida (não manda mais ir a Puzzles)
+Progresso salvo na nuvem (Firestore saves/{uid}) para contas com login; regra em notes/firestore-saves.rules.txt

@@ -1,0 +1,4 @@
+// Adicione dentro de "match /databases/{database}/documents { ... }" no Firebase Console > Firestore > Regras:
+match /saves/{uid} {
+  allow read, write: if request.auth != null && request.auth.uid == uid;
+}

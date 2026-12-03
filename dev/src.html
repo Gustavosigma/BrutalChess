@@ -6409,7 +6409,7 @@ function renderXray(R){setTimeout(()=>xPfCard(R),0);const out=$('#xOut');const G
  out.onclick=e=>{const b=e.target.closest('[data-xg]');if(!b)return;const g=XC[b.dataset.xg];if(g&&!g.pgn){toast('Partida antiga sem cópia salva','Analise de novo pelo Raio-X para abrir','info');return}if(g&&g.pgn){const first=g.best&&g.best.find(x=>x[0]==='brilliant');AN.pending={pgn:g.pgn,you:g.you,ply:first?first[1]:0,noRec:!R.mine,xg:g.gid};setSeg('#anMode','m','game');$('#anProf').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()}}}
 
 /* ======================= CONTA / NUVEM / RANKING ======================= */
-const CLD={db:null,user:null,id:null,me:null,q:Promise.resolve(),tried:false,seenT:0};
+const CLD={pth:id=>CLD.fs?`saves/${id||CLD.id}`:`data/users/${id||CLD.id}/profile2`,db:null,user:null,id:null,me:null,q:Promise.resolve(),tried:false,seenT:0};
 function mergeProg(a,b){a=a||{};b=b||{};const has=x=>(x.xp||0)+(x.ps||0)+((x.games||[]).length)+((x.bot&&((x.bot.w||0)+(x.bot.l||0)+(x.bot.d||0)))||0);
  if((b.rst||0)>(a.t||0))return b;if((a.rst||0)>(b.t||0))return a;
  const bN=!has(a)||(b.t||0)>(a.t||0),N=bN?b:a,O=bN?a:b,M=Object.assign({},O,N);
@@ -6427,13 +6427,18 @@ function mergeProg(a,b){a=a||{};b=b||{};const has=x=>(x.xp||0)+(x.ps||0)+((x.gam
  if(a.wk&&b.wk)M.wk=a.wk.k===b.wk.k?Object.assign({},N.wk,{xp:Math.max(a.wk.xp||0,b.wk.xp||0),done:a.wk.done||b.wk.done}):(a.wk.k>b.wk.k?a.wk:b.wk);
  M.t=Math.max(a.t||0,b.t||0);return M}
 function applyCloud(cs){const M=mergeProg(S,cs);const set=M.set||S.set;for(const k of Object.keys(S))if(!(k in M))delete S[k];Object.assign(S,clone(DEF),M);S.set=Object.assign(clone(DEFSET),set||{});S.cls=Object.assign(clone(DEF.cls),S.cls||{});S.beat=S.beat||{};S.ach=S.ach||{};S.mypz=S.mypz||[];S.pzday=S.pzday||{d:'',n:0};S.bot=Object.assign({w:0,l:0,d:0},S.bot||{});try{localStorage.setItem('brutalchess2',JSON.stringify(S))}catch(e){}}
-async function cloudInit(){CLD.tried=true;setTimeout(()=>{SREADY=true},9000);try{if(!window.claude||!window.claude.use){renderAcct();return}const [u,d]=await Promise.all([window.claude.use('user'),window.claude.use('db')]);if(u){CLD.user=u;CLD.me=await u.me()}
- const id=u?await u.id():null;if(!d||!id){SREADY=true;renderAcct();loadRank();return}CLD.db=d;CLD.id=id;
- const snap=await d.doc(`data/users/${id}/profile2`).get();
+/* nuvem do site/APK: progresso salvo no Firestore em saves/{uid} (só com login) */
+async function cloudFb(){try{if(!(S.acc||S.g))return null;const fb=await (window.AC&&AC.load?AC.load():window.gaLoad());if(!fb||!fb.firestore)return null;const a=fb.auth();
+ const u=await new Promise(ok=>{let n=0;const off=a.onAuthStateChanged(x=>{if(n)return;n=1;try{off()}catch(e){}ok(x)});setTimeout(()=>{if(!n){n=1;ok(a.currentUser)}},6000)});
+ if(!u)return null;CLD.fs=1;return {db:fb.firestore(),id:u.uid}}catch(e){return null}}
+function cloudRe(){setTimeout(()=>{try{CLD.db=null;cloudInit().catch(()=>{})}catch(e){}},400)}
+async function cloudInit(){CLD.tried=true;setTimeout(()=>{SREADY=true},9000);try{let d,id;if(!window.claude||!window.claude.use){const r=await cloudFb();if(!r){SREADY=true;renderAcct();return}d=r.db;id=r.id}else{const [u,d0]=await Promise.all([window.claude.use('user'),window.claude.use('db')]);d=d0;if(u){CLD.user=u;CLD.me=await u.me()}id=u?await u.id():null}
+ if(!d||!id){SREADY=true;renderAcct();loadRank();return}CLD.db=d;CLD.id=id;
+ const snap=await d.doc(CLD.pth(id)).get();
  if(snap.exists){const v=snap.data();if(v&&v.json){const cs=JSON.parse(v.json);cs.t=cs.t||v.t||0;CLD.seenT=v.t||0;const more=(cs.xp||0)>(S.xp||0)||(cs.ps||0)>(S.ps||0)||(cs.t||0)>(S.t||0);applyCloud(cs);SREADY=true;applyBoard();applyPieces();hdr();if(VIEWS[curView]&&VIEWS[curView].enter&&curView!=='jogar')VIEWS[curView].enter();if(more)toast('Progresso carregado','Da sua conta, somado ao deste aparelho','info')}}SREADY=true;cloudSave();
  renderAcct();loadRank()}catch(e){SREADY=true;renderAcct()}}
-function cloudSave(){if(!CLD.db||!CLD.id||!SREADY)return;CLD.q=CLD.q.then(async()=>{try{const sn=await CLD.db.doc(`data/users/${CLD.id}/profile2`).get();const v=sn&&sn.exists&&sn.data();if(v&&v.json&&(v.t||0)>(CLD.seenT||0)&&(v.t||0)!==(S.t||0)){const cs=JSON.parse(v.json);cs.t=cs.t||v.t;applyCloud(cs);hdr()}}catch(e){}CLD.seenT=Math.max(CLD.seenT||0,S.t||0)});const body0=()=>({json:JSON.stringify(S),t:S.t||Date.now()});const rk={nick:String(S.name||'').slice(0,20),xp:S.xp,lvl:lvlOf(S.xp),pr:Math.round(S.pr),ps:S.ps,br:S.cls.brilliant,gr:S.cls.great,t:Date.now()};
- CLD.q=CLD.q.then(()=>{const body=body0();CLD.seenT=Math.max(CLD.seenT||0,body.t);return CLD.db.doc(`data/users/${CLD.id}/profile2`).set(body)}).then(()=>CLD.db.doc(`ranking/${CLD.id}`).set(rk)).catch(()=>{})}
+function cloudSave(){if(!CLD.db||!CLD.id||!SREADY)return;CLD.q=CLD.q.then(async()=>{try{const sn=await CLD.db.doc(CLD.pth()).get();const v=sn&&sn.exists&&sn.data();if(v&&v.json&&(v.t||0)>(CLD.seenT||0)&&(v.t||0)!==(S.t||0)){const cs=JSON.parse(v.json);cs.t=cs.t||v.t;applyCloud(cs);hdr()}}catch(e){}CLD.seenT=Math.max(CLD.seenT||0,S.t||0)});const body0=()=>({json:JSON.stringify(S),t:S.t||Date.now()});const rk={nick:String(S.name||'').slice(0,20),xp:S.xp,lvl:lvlOf(S.xp),pr:Math.round(S.pr),ps:S.ps,br:S.cls.brilliant,gr:S.cls.great,t:Date.now()};
+ CLD.q=CLD.q.then(()=>{const body=body0();CLD.seenT=Math.max(CLD.seenT||0,body.t);return CLD.db.doc(CLD.pth()).set(body)}).then(()=>CLD.fs||CLD.db.doc(`ranking/${CLD.id}`).set(rk)).catch(()=>{})}
 function renderAcct(){const el=$('#acct');if(!el)return;
  if(CLD.id){const nm=CLD.me&&CLD.me.name||'você';el.innerHTML=`<h2>${icon('cloud')}Sua conta</h2><div class="row" style="flex-wrap:nowrap;gap:12px"><img src="${CLD.me?CLD.me.avatarUrl:BLANK}" alt="" style="width:48px;height:48px;border-radius:14px"><div><b>Conectado como ${esc(nm)}</b><div class="small mut">Seu progresso fica salvo na sua conta e aparece em qualquer aparelho em que você abrir o BrutalChess.</div></div></div><span class="tag" style="margin-top:10px;background:#2f4a20;color:#cdeeb0">${icon('check','width:13px;height:13px')}Sincronizado</span>`}
  else el.innerHTML=`<h2>${icon('cloud-off')}Modo visitante</h2><p class="small mut" style="margin:0">Seu progresso está salvo só neste aparelho. Abra o BrutalChess logado na sua conta do Claude para salvar na nuvem e entrar no ranking.</p>`}
@@ -8338,7 +8343,7 @@ async function gaApply(u){if(!u)return;const full=lvTxt(u.displayName||'',40);co
  try{const mt=u.metadata;if(mt&&mt.creationTime&&mt.lastSignInTime&&Math.abs(new Date(mt.lastSignInTime)-new Date(mt.creationTime))>6e4)S.tour=1}catch(e){}
  S.g={uid:u.uid,email:lvTxt(u.email||'',80),name:full,photo:u.photoURL||''};if(first)S.name=first;
  if(u.photoURL){const big=u.photoURL.replace(/=s\d+(-c)?$/,'=s128-c');const d=await gaPic(big);S.avImg=d||big;S.avatar='custom';S.g.photo=d||big}
- S.gaPopup=0;save();try{hdr()}catch(e){}try{renderAcct()}catch(e){}}
+ S.gaPopup=0;save();try{hdr()}catch(e){}try{renderAcct()}catch(e){}cloudRe()}
 function muxBusy(b,on){if(!b)return;if(on){b._h=b._h||b.innerHTML;b.disabled=true;b.innerHTML='<i class="mux-spin"></i>Entrando…'}else if(b._h){b.disabled=false;b.innerHTML=b._h}}
 function muxErr(t){const e=mq('#muxErr');if(e){e.textContent=t||'';e.hidden=!t}else if(t){GA.msg=t;if(S.acct)toast('Login com Google',t,'info')}}
 function onbFinish(how){const bg=mq('#onb');const first=!S.tour;S.acct=Date.now();S.tour=1;save();try{hdr()}catch(e){}if(typeof cloudSave==='function')cloudSave();lvSnd('correct');
@@ -8366,7 +8371,7 @@ try{window.onbOpen=onbOpen}catch(e){}
 (()=>{let p=0;try{p=+localStorage.getItem('bc_gpend')||0}catch(e){}if(!p)return;gaPend(false);if(Date.now()-p>15*60e3)return;GA.busy=true;
  gaLoad().then(fb=>fb.auth().getRedirectResult().then(r=>(r&&r.user)||fb.auth().currentUser)).then(async u=>{GA.busy=false;muxBusy(mq('#muxG'),false);if(u){await gaApply(u);gaDone()}else{S.gaPopup=1;save();muxErr(gaMsg({code:'mux/redirect-empty'}))}})
  .catch(e=>{GA.busy=false;muxBusy(mq('#muxG'),false);S.gaPopup=1;save();const m=gaMsg(e);if(m)muxErr(m)})})();
-function gaOut(){S.g=null;save();try{if(gaReady())firebase.auth().signOut().catch(()=>{});else gaLoad().then(fb=>fb.auth().signOut()).catch(()=>{})}catch(e){}renderAcct();toast('Você saiu da conta Google','Seu progresso continua neste aparelho','info')}
+function gaOut(){S.g=null;CLD.db=null;CLD.fs=0;save();try{if(gaReady())firebase.auth().signOut().catch(()=>{});else gaLoad().then(fb=>fb.auth().signOut()).catch(()=>{})}catch(e){}renderAcct();toast('Você saiu da conta Google','Seu progresso continua neste aparelho','info')}
 renderAcct=function(){const el=mq('#acct');if(!el)return;const g=S.g;
  if(g){el.innerHTML=`<h2>${icon('user-check')}Sua conta</h2><div class="mux-acc"><img alt="" referrerpolicy="no-referrer"><div><b></b><small></small></div><button class="btn sm ghost" id="muxOut">${icon('log-out')}Sair</button></div><p class="small mut" style="margin:12px 0 0">Conectado com Google.${CLD&&CLD.id?' Progresso sincronizado.':''}</p>`;
   el.querySelector('img').src=g.photo||S.avImg||BLANK;el.querySelector('.mux-acc b').textContent=g.name||S.name;el.querySelector('.mux-acc small').textContent=g.email||'';el.querySelector('#muxOut').onclick=gaOut}
@@ -8670,13 +8675,13 @@ var FRIG=(()=>{
   <ul class="acx-ck"><li>Pelo menos 8 caracteres</li><li>Letras maiúsculas e minúsculas</li><li>Um número</li><li>Um símbolo (!@#$…)</li><li>12 caracteres ou mais (mais forte)</li></ul></div>
   <div><label for="acP2">Confirme a senha</label><div class="acx-f"><input id="acP2" type="password" autocomplete="new-password" placeholder="Digite de novo">${eye()}</div><p class="acx-hint" id="acP2H"></p></div>`;
  function busy(b,on,txt){if(on){b._h=b._h||b.innerHTML;b.disabled=true;b.innerHTML='<i class="mux-spin"></i>'+(txt||'Aguarde…')}else if(b._h){b.disabled=false;b.innerHTML=b._h}}
- function setAcc(u,uid,kind,d){const was=S.uname;S.uname=u;S.unameD=(d&&d.toLowerCase()===u)?d:(S.unameD&&S.unameD.toLowerCase()===u?S.unameD:u);S.acc={kind,u,uid};if(!S.unameT)S.unameT=Date.now();if(!S.name||S.name==='Você'||S.name==='Jogador')S.name=S.unameD||u;save();try{hdr()}catch(e){}if(was!==u&&typeof presStart==='function'){try{NET.pres&&NET.pres.destroy();NET.pres=null}catch(e){}presStart()}}
+ function setAcc(u,uid,kind,d){const was=S.uname;S.uname=u;S.unameD=(d&&d.toLowerCase()===u)?d:(S.unameD&&S.unameD.toLowerCase()===u?S.unameD:u);S.acc={kind,u,uid};if(!S.unameT)S.unameT=Date.now();if(!S.name||S.name==='Você'||S.name==='Jogador')S.name=S.unameD||u;save();cloudRe();try{hdr()}catch(e){}if(was!==u&&typeof presStart==='function'){try{NET.pres&&NET.pres.destroy();NET.pres=null}catch(e){}presStart()}}
  async function signup(u,p,d){const fb=await AC.load();const a=await AC.avail(u);if(a===false)throw {code:'acx/taken'};
   const cr=await fb.auth().createUserWithEmailAndPassword(mailOf(u),p);try{await AC.claim(u,cr.user.uid,mailOf(u))}catch(e){if(e.code==='acx/taken'){try{await cr.user.delete()}catch(_){}throw e}}
   try{await cr.user.updateProfile({displayName:u})}catch(e){}S.unameT=Date.now();try{await cr.user.updateProfile({displayName:d||u})}catch(e){}setAcc(u,cr.user.uid,'pw',d)}
  async function login(u,p){const fb=await AC.load();let em=mailOf(u);try{const r=await AC.reg(u);if(r&&r.email)em=r.email}catch(e){}
   const cr=await fb.auth().signInWithEmailAndPassword(em,p);S.tour=1;setAcc(u,cr.user.uid,'pw',cr.user.displayName)}
- window.acSignOut=async()=>{try{(await window.gaLoad()).auth().signOut()}catch(e){}S.acc=null;save();renderAcct();toast('Você saiu da conta','Seu progresso continua neste aparelho.','info')};
+ window.acSignOut=async()=>{try{(await window.gaLoad()).auth().signOut()}catch(e){}S.acc=null;S.g=null;CLD.db=null;CLD.fs=0;save();renderAcct();toast('Você saiu da conta','Seu progresso continua neste aparelho.','info')};
  /* ---------- telas ---------- */
  function view(root,kind,done){root.innerHTML='';const W=document.createElement('div');W.className='acx';root.appendChild(W);
   const err=t=>{const e=W.querySelector('#acErr');e.textContent=t||'';e.hidden=!t};
