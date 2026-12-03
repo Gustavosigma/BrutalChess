@@ -198,3 +198,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 12-03 Dicas do Fenrir na partida: até 5 por jogo, 60 dicas sem repetir entre partidas; eventos limitados a 3 por jogo.
 - 12-03 Acabamento anti-IA e desempenho: botão sólido, 'Erro grave' no lugar de Capivarada na UI, content-visibility, sem blur no mobile.
 - 12-03 Balão do Fenrir: duração proporcional ao texto (6,5–16s), fora do tabuleiro, até 4 linhas.
+- 12-03 Lance brilhante sóbrio: removidos raios/brilho neon/faíscas/tremor; fica anel fino + selo.

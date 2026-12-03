@@ -2960,6 +2960,17 @@ img{decoding:async}
 
 .fxcap{top:auto!important;bottom:calc(100% + 8px)!important;border-radius:16px!important;padding:8px 12px 8px 10px!important;font-size:13px!important;line-height:1.35!important}
 .fxcap .fxt{-webkit-line-clamp:4!important;white-space:normal}
+
+/* brilhante: sóbrio. Um anel fino e o selo; sem raios, brilho neon, faíscas ou tremor */
+.mfx.brrays,.mfx.brst,.mfx.brsp,.mfx.brsw,.brflash,.brseal{display:none!important}
+.brshk{animation:none!important}
+.mfx.braura{background:none!important;mix-blend-mode:normal!important;border:2px solid #4fd1b5;box-shadow:none;animation:brring 1s cubic-bezier(.2,.7,.3,1) forwards!important}
+@keyframes brring{0%{opacity:0;transform:scale(.55)}20%{opacity:.9}100%{opacity:0;transform:scale(1.35)}}
+.mfx.brpc{animation:brpcs .7s var(--ease)!important;filter:none!important}
+@keyframes brpcs{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+.bdg.brb{animation:brbIn2 .4s cubic-bezier(.2,.9,.3,1) both!important;filter:drop-shadow(0 .3cqw .5cqw #0007)!important}
+@keyframes brbIn2{0%{opacity:0;transform:translate(-62%,-38%) scale(.5)}100%{opacity:1;transform:translate(-62%,-38%) scale(1)}}
+.hx.rvk-brilliant{--rk:#2fb89c}
 </style>
 
 <div class="app">
