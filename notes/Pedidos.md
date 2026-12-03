@@ -218,3 +218,4 @@ Tutorial: termina sozinho ao iniciar partida (não manda mais ir a Puzzles)
 Progresso salvo na nuvem (Firestore saves/{uid}) para contas com login; regra em notes/firestore-saves.rules.txt
 Partida mobile: tabuleiro alinhado ao topo (sem vão de ~140px acima)
 APK: login Google nativo (plugin social-login + google-services.json); falta SHA-1 registrado no Firebase
+APK: google-services.json atualizado com cliente Android (SHA-1 registrado)

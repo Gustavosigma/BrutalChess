@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "280262048389-o1j8om3r09qbcmt8ae1n7j6lbsemsl7t.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.brutalchess.game",
+            "certificate_hash": "f7fe9ac5c59b6e51e2a081f52c7f9b8d898a97bf"
+          }
+        },
+        {
           "client_id": "280262048389-e2vj0cb57jak71aal37klva6mpactvll.apps.googleusercontent.com",
           "client_type": 3
         }
