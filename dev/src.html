@@ -8423,6 +8423,8 @@ var FRIG=(()=>{
   w:{L:[[63.5,66.8],[66,66.6],[69,66.4],[72,66.2]],J:[[74.5,66.3],[73.5,68.5],[71,70.5],[66,70.6],[62,69.6],[60.5,67.8]],P:[62,67],D:13,E:[[46.2,46,9,8.3,'#4e434e'],[72.8,46,4.6,5.3,'#463b44']]},
   t:{E:[[49.5,54.7,6,4.2,'#221c22'],[77.8,56.5,2.9,2.9,'#221c22']]}};
  G.h=G.n;
+ /* poses com a boca já desenhada aberta: sem mandíbula animada (ficava duplicada e estranha) */
+ delete G.w.L;delete G.w.J;delete G.a.L;delete G.a.J;
  const KEY=new Map();let keysOk=0;
  function keyOf(img){const s=img.currentSrc||img.src||'';if(/fenrir_idle/.test(s))return 'n';if(!keysOk&&typeof MASCOT!=='undefined'){keysOk=1;['h','w','a','t','r'].forEach(k=>{if(MASCOT[k]&&!KEY.has(MASCOT[k]))KEY.set(MASCOT[k],k)})}
   for(const [u,k] of KEY)if(s===u||img.getAttribute('src')===u)return k;return null}
