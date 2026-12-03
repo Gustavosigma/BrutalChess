@@ -2575,7 +2575,7 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
  body.lock[data-lay=game] .player .nm{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline;align-content:center;column-gap:6px;row-gap:3px;line-height:1.05;white-space:normal!important}
  body.lock[data-lay=game] .player .nm small{font-size:11.5px}
  body.lock[data-lay=game] .player .captured{flex-basis:100%!important;height:14px!important}
- body.lock[data-lay=game] .lockplay{justify-content:flex-start;padding-top:clamp(4px,1.6vh,16px)}
+ body.lock[data-lay=game] .lockplay{justify-content:flex-start;padding-top:clamp(8px,8vh,80px)}
  body.lock[data-lay=game] .lockplay>.side{flex:0 1 auto!important}
  body.lock[data-lay=game] .clock{font-size:19px;min-width:76px;padding:7px 10px;border-radius:8px}
 }
@@ -3011,6 +3011,8 @@ html,body{overflow-x:clip}
 .mux-in-w .acx-pri,.mux-in-w #acUp{box-shadow:0 10px 28px #e8541c55,inset 0 1px 0 #ffffff40;font-size:17px;min-height:54px}
 @media (max-height:860px){.mux-in-art{width:150px;height:150px}.mux-in-wm b{font-size:30px}}
 @media (max-height:680px){.mux-in-art{width:110px;height:110px}}
+.captured .cg i[data-p^=w]{filter:brightness(0) invert(.93)!important}
+.captured .cg i[data-p^=b]{filter:brightness(0) drop-shadow(0 0 .5px #fff) drop-shadow(0 0 .5px #fff) drop-shadow(0 0 .5px #fff)!important}
 </style>
 
 <div class="app">
