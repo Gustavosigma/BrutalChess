@@ -267,3 +267,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 2026-12-03 Otimização: APK só rebuilda com mudanças nativas; JS minificado; Tripulação original restaurada; mensagem do Google mais clara.
 - 2026-12-03 Brilhante: 10 variantes sorteadas por raridade (zoom seguindo a peça, trilha, funk sintetizado, voz grave), com proteção contra enjoo; botões 1-10 na prévia.
 - 2026-12-03 Profa. Lumi com rosto (foto) e voz nativa mais natural (voz de rede, tom normal); confete da barra de aula removido.
+- 2026-12-03 Fenrir na Revisão: texto aparece palavra a palavra junto com a fala, menos atraso, voz um pouco mais fina e ritmo mais natural.

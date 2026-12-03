@@ -2985,6 +2985,7 @@ img{decoding:async}
 @keyframes brSlash{0%{opacity:1;transform:rotate(-38deg) scaleX(0)}40%{opacity:1;transform:rotate(-38deg) scaleX(1)}100%{opacity:0;transform:rotate(-38deg) scaleX(1)}}
 .mfx.brpc{animation:brpcs2 .55s cubic-bezier(.2,1.6,.4,1)!important}
 @keyframes brpcs2{0%{transform:scale(1)}30%{transform:scale(1.28)}100%{transform:scale(1)}}
+.rvw{opacity:0;transition:opacity .14s}.rvw.on{opacity:1}
 .brshk{animation:brthud .28s ease-out!important}
 .mfx.brtr{width:calc(var(--d)*12.5%);height:.9cqw;margin:-.45cqw 0 0;transform-origin:0 50%;background:linear-gradient(90deg,#26c2a300,#26c2a3);border-radius:1cqw;opacity:0;z-index:5;animation:brtr .9s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes brtr{0%{opacity:.9;transform:rotate(var(--a)) scaleX(0)}35%{opacity:.9;transform:rotate(var(--a)) scaleX(1)}100%{opacity:0;transform:rotate(var(--a)) scaleX(1)}}
@@ -5439,7 +5440,7 @@ function rvPickVoice(){if(!('speechSynthesis' in window))return null;const A=spe
  const MALE=/antonio|ant[oô]nio|daniel|felipe|donato|fabio|f[aá]bio|humberto|julio|j[uú]lio|nicolau|valerio|val[eé]rio|ricardo|paulo|jo[aã]o|male|masculin/i;const sc=v=>(MALE.test(v.name)?30:0)+(/natural|neural|online/i.test(v.name)?20:0)+(/google/i.test(v.name)?8:0)-(/compact|espeak/i.test(v.name)?15:0);return P.slice().sort((a,b)=>sc(b)-sc(a))[0]}
 try{if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',()=>{RVVO=null})}catch(e){}
 function rvHush(){RV.vt++;clearTimeout(RV.vT);if(RV.speaking){RV.speaking=0;try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}try{const t=typeof TTS!=='undefined'&&TTS;if(t&&t.stop)t.stop()}catch(e){}}rvTalk(false)}
-function rvVoice(txt,delay=300,force){rvHush();if(!rvVoiceOn()||!txt||!(RV.started||force))return;const my=RV.vt;RV.vT=setTimeout(()=>{if(my!==RV.vt||curView!=='analise'||document.hidden||RV.scrub)return;rvSpeakNow(txt,my)},delay)}
+function rvVoice(txt,delay=120,force){rvHush();if(!rvVoiceOn()||!txt||!(RV.started||force))return;const my=RV.vt;RV.vT=setTimeout(()=>{if(my!==RV.vt||curView!=='analise'||document.hidden||RV.scrub)return;rvSpeakNow(txt,my)},delay)}
 function rvSpeakNow(txt,my){const t=typeof TTS!=='undefined'&&TTS,est=txt.length*62+500;
  if(t&&!RV.ttsOff){RV.speaking=1;rvTalk(true);Promise.resolve(t.speak(txt,{voice:'buttery',language:'pt-BR',rate:.95})).then(()=>{if(my===RV.vt)rvTalk(false)},e=>{if(e&&e.code==='not_granted')RV.ttsOff=1;if(my===RV.vt)rvTalk(false)});return}
  if(!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(txt);const v=RVVO||(RVVO=rvPickVoice());if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-BR';
@@ -8589,8 +8590,8 @@ var VOX=(()=>{
  let rd=null;function ready(){return rd||(rd=new Promise(res=>{if(!HAS)return res();let n=0;const ck=()=>{if(all().length||n++>14){reset();res()}else setTimeout(ck,220)};ck()}))}
  if(HAS){try{speechSynthesis.addEventListener('voiceschanged',()=>{reset()})}catch(e){}ready()}
  const ok=who=>!!pick(who);
- const pitch=(who,v)=>who==='f'?.92:1;
- const rate=(who,v)=>{const g=v&&/google/i.test(v.name);return who==='f'?(g?.83:.87):(g?.9:.94)};
+ const pitch=(who,v)=>who==='f'?.99:1;
+ const rate=(who,v)=>{const g=v&&/google/i.test(v.name);return who==='f'?(g?.93:.95):(g?.9:.94)};
  /* ---------- clipes do Fenrir ---------- */
  const PH={'Acontece com todo mundo. Vamos ver o que tinha.':'p_z6','Presente do adversário. Hora de cobrar.':'p_z5','Erro do adversário. Agora a chance é sua.':'p_x4','Lance de livro. Milhares de mestres já passaram por aqui.':'p_k2','Sacrifício limpo. Tinha que ver muito longe pra jogar isso.':'p_b2','Achou a agulha no palheiro.':'p_g4','Xeque-mate. Fim de papo.':'c_mate'};
  const BUF={},BAD_CLIP={};
@@ -8728,6 +8729,19 @@ var FRIG=(()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden)VOX.stopClip()});
 })();
 
+/* Revisão: o texto aparece junto com a fala, palavra a palavra */
+(()=>{if(typeof rvSayRaw==='undefined')return;
+ let tm=[],ws=[],st=0,fs=0;
+ const all=()=>{tm.forEach(clearTimeout);tm=[];clearTimeout(fs);ws.forEach(w=>w.classList.add('on'));ws=[]};
+ const start=()=>{if(!ws.length||st)return;st=1;clearTimeout(fs);let t=0;ws.forEach(w=>{const s=w.textContent,at=t;tm.push(setTimeout(()=>w.classList.add('on'),at));t+=(s.length*58+70)/.95+(/[.,;:!?]$/.test(s)?160:0)})};
+ function hide(){all();st=0;if(!rvVoiceOn()||!RV.started||RV.scrub||(typeof VS!=='undefined'&&VS.speaking))return;const tx=document.querySelector('#anCoach .tx');if(!tx||!tx.textContent.trim())return;
+  const w=document.createTreeWalker(tx,NodeFilter.SHOW_TEXT),L=[];let n;while(n=w.nextNode())L.push(n);
+  L.forEach(nd=>{const parts=nd.nodeValue.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='rvw';s.textContent=p;ws.push(s);f.appendChild(s)});nd.replaceWith(f)});
+  if(ws.length)fs=setTimeout(start,1100)}
+ const _sr=rvSayRaw;rvSayRaw=function(){const r=_sr.apply(this,arguments);try{hide()}catch(e){}return r};
+ const _rt=rvTalk;rvTalk=function(on){try{if(on)start();else all()}catch(e){}return _rt.apply(this,arguments)};
+ const _hu=rvHush;rvHush=function(){try{all()}catch(e){}return _hu.apply(this,arguments)};
+})();
 /* boca em qualquer lugar onde o Fenrir fala (Home, tutorial, partida) + reação de raiva sem tremor */
 (()=>{if(typeof FENX==='undefined')return;
  const _say=FENX.say;FENX.say=function(box,cb,tx,img){const r=_say.apply(this,arguments);try{if(img&&img.classList&&img.classList.contains('fen')){FRIG.scan();
