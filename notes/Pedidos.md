@@ -255,3 +255,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 2026-12-03 Peças: restauradas todas; Brutal/Jade/Brasa/Neon/Papel/Vitral refeitas sobre o Maestro com detalhes temáticos.
 - 2026-12-03 Tripulação refeita: Maestro + acessórios vetoriais.
 - 2026-12-03 Tripulação: gradientes, brilhos, sombra projetada e detalhes nos acessórios.
+- 2026-12-03 Tripulação rebaseada na Merida.
