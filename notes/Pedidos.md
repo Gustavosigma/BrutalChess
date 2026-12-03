@@ -230,3 +230,4 @@ APK: ícone v9 = v7 com rei e cavalo sombreados em 3D
 APK: ícone v10 com peças do set brutal (rei e cavalo de pedra)
 APK: ícone v11 com peças clássicas (rei e cavalo) sobre chão escuro em perspectiva
 APK: ícone v12 (peças clássicas atrás, maiores e inclinadas 20°)
+APK: ícone v13 (peças do set maestro, marfim)
