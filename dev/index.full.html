@@ -3637,7 +3637,7 @@ function lvSay(h,el){lvStop();const parts=lvSplit(h);LV.el=el;LV.q=parts.map(lvP
  if(lvOn()&&LV.q.length)lvGo();else lvUI()}
 function lvGo(){LV.paused=false;LV.busy=true;const tk=++LV.tok;lvUI();lvNext(tk)}
 function lvMark(i){if(!LV.el)return;LV.el.querySelectorAll('.sn').forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('dn',i<0||j<i)});if(i<0)LV.el.classList.remove('lvon');else LV.el.classList.add('lvon')}
-function lvNext(tk){if(tk!==LV.tok||LV.paused)return;const i=LV.i;if(i>=LV.q.length){LV.busy=false;lvMark(-1);lvUI();return}
+function lvNext(tk){if(tk!==LV.tok||LV.paused)return;if(!lvVis()){lvStop();return}const i=LV.i;if(i>=LV.q.length){LV.busy=false;lvMark(-1);lvUI();return}
  lvMark(i);const t=LV.q[i],r=lvRate(),est=t.length*1000/(15*r)+250,t0=Date.now();let done=0,w=0;LV.t0=t0;
  const fin=()=>{if(done)return;done=1;clearTimeout(w);if(tk!==LV.tok||LV.paused)return;LV.i++;setTimeout(()=>lvNext(tk),/[.!?…]$/.test(t)?300:160)};
  const soft=()=>{const left=est-(Date.now()-t0);if(left>150){clearTimeout(w);w=setTimeout(fin,left)}else fin()};
@@ -3660,6 +3660,11 @@ function lvUI(){const b=document.getElementById('lvBar');if(!b)return;const on=l
  const _wantV=S.set.calmVoice!==false&&S.set.sound!=='mudo';m.innerHTML=on?icon('volume-2')+'Voz':icon('volume-x')+(_wantV?'Voz indisponível':'Sem voz');m.classList.toggle('off',!on);m.title=S.set.sound==='mudo'?'O som está desligado nas configurações':'Ligar ou desligar a voz da professora'}
 function calmSpeak(html){lvSay(html,null)}
 addEventListener('hashchange',()=>{try{if(!/aberturas/.test(location.hash)){speechSynthesis.cancel();lvStop();if(typeof LR!=='undefined'){LR.tok++;lrClock(0);lrBreath(0)}}}catch(e){}});
+/* voz nunca fala fora da aula/revisão: sai da tela, troca de aba ou minimiza = para */
+const lvVis=()=>!document.hidden&&(!LV.el||(LV.el.isConnected&&LV.el.offsetParent!==null));
+setInterval(()=>{try{if(LV.busy&&!lvVis())lvStop()}catch(e){}},600);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){try{lvStop()}catch(e){}try{rvHush()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{const t=lvTTS();t&&t.stop&&t.stop()}catch(e){}}});
+addEventListener('hashchange',()=>{if(!/analise/.test(location.hash)){try{rvHush()}catch(e){}}});
 let BLIPT=0;function blipSpeak(html,who){if(!AC)return;if(VS.typing&&VS.tok===VS.typing)return;stopVoice();const t=String(html).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();const my=++VS.tok;VS.speaking=true;document.body.classList.add('talking');
  const base=who==='p'?150:118,a=AC;let i=0;const step=()=>{if(my!==VS.tok)return;if(i>=t.length){VS.speaking=false;document.body.classList.remove('talking');return}const ch=t[i++];let dl=22;
   if(/[.!?]/.test(ch))dl=160;else if(/[,;:]/.test(ch))dl=80;else if(/[a-zà-ú0-9]/i.test(ch)&&i%3===0){const tt=a.currentTime,o=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;o.type='sine';o.frequency.value=(who==='p'?420:360)*(1+((ch.charCodeAt(0)*7)%4)*.035);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.013*vol(),tt+.008);g.gain.exponentialRampToValueAtTime(.0005,tt+.05);o.connect(lp).connect(g).connect(a.destination);o.start(tt);o.stop(tt+.06)}

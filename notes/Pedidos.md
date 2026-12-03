@@ -270,3 +270,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 2026-12-03 Fenrir na Revisão: texto aparece palavra a palavra junto com a fala, menos atraso, voz um pouco mais fina e ritmo mais natural.
 - 2026-12-03 Fenrir na Revisão: clipe de classe (Imprecisão/Erro) não repete; no máx. 1x a cada 90s e nunca dois em 15s.
 - 2026-12-03 App: botão 'Baixar o app mais recente' (instala por cima, mantém conta), aviso de nova versão e APK leve (sem pastas, só carrega o site).
+- 2026-12-03 Voz da aula e da revisão para ao sair da tela, trocar de aba ou minimizar o app.
