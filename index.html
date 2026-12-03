@@ -3032,6 +3032,23 @@ html,body{overflow-x:clip}
 
 .a2pt{grid-template-columns:repeat(5,1fr)!important;aspect-ratio:1!important}.a2pt b{inset:0!important}.a2pcs.img .a2pt{background:var(--img) 0 0/200% 200%!important}
 .a2pcs{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media (min-width:700px){.a2pcs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}}
+
+/* puzzles: mais leve e harmônico no celular */
+@media (max-width:700px){
+#v-puzzles .side{gap:10px}
+#v-puzzles #pzModes{flex:none;min-height:48px;display:flex;gap:4px;padding:4px;overflow-x:auto;scrollbar-width:none;border-radius:14px}#v-puzzles #pzModes::-webkit-scrollbar{display:none}
+#v-puzzles #pzModes button{flex:1 0 auto;min-height:38px;padding:0 14px;font-size:13.5px;border-radius:10px;white-space:nowrap}
+#v-puzzles .side>.row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
+#v-puzzles #pzTheme{min-width:0!important;height:44px;font-size:14px;border-radius:12px}
+#v-puzzles #pzAuto{height:44px;font-size:13px;gap:10px;padding:0 12px;border-radius:12px}
+#v-puzzles .card{padding:14px 16px;border-radius:16px;background:var(--s1);border:1px solid var(--line,#ffffff12)}
+#v-puzzles .card .num{font-size:28px!important;line-height:1.1}
+#v-puzzles .card .mut.small{font-size:12px}
+#v-puzzles .tools{gap:6px}#v-puzzles .tools .btn{border-radius:12px}
+#v-puzzles .coach{margin:0}
+}
+
+@media (max-width:700px){#v-puzzles #pzModes{display:flex!important;flex-wrap:nowrap!important;min-height:0}#v-puzzles #pzModes button{flex:1 1 auto!important;padding:0 8px!important;font-size:13px!important;min-height:40px}}
 </style>
 
 <div class="app">
