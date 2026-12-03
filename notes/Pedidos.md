@@ -260,3 +260,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 2026-12-03 Tripulação: busto (rei/dama cortados), maiores, cores chapadas 2D.
 - 2026-12-03 Tripulação: originais, só recorte leve.
 - 2026-12-03 Tripulação: originais encurtados (rei/dama/bispo) e ampliados, acessórios intactos.
+- 2026-12-03 Otimização: script principal externo (app.js) com cache de código; index.html 1,8MB -> 365KB.

@@ -40,3 +40,6 @@ Frases novas precisam entrar em `window.vHarvest` (no fim da seção do tutorial
 
 ## Voz (atualizado)
 A voz agora usa Kokoro (kokoro-onnx, voz `pm_alex`). Modelo: huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (onnx/model.onnx → dev/models/kokoro.onnx; voices/pm_alex.bin → dev/models/voices.npz com numpy).
+
+## Fluxo de build (desempenho)
+Fonte única inline: `dev/index.full.html` (e `dev/src.html` para o template). Depois de editar, rode `python3 dev/split.py`: gera `index.html` (leve, 365 KB) + `app.js` (script externo, com cache de código do navegador). Nunca edite `index.html`/`app.js` à mão.
