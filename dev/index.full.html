@@ -3405,7 +3405,7 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='172';
+const AVER='173';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['neon','Neon'],['papel','Papel'],['vitral','Vitral'],['geo','Geométrico'],['linha','Staunton'],['brutal','Brutal'],['jade','Jade kintsugi'],['brasa','Brasa']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
@@ -8453,7 +8453,7 @@ function gaSignIn(){if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.i
   return auth.signInWithPopup(pr).then(r=>r&&r.user).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')&&!gaFramed()){gaPend(true);return auth.signInWithRedirect(pr).then(()=>null)}throw e})};
  return gaReady()?go(firebase):gaLoad().then(go)}
 function gaMsg(e){const c=(e&&e.code)||'';
- if(c==='mux/ndetail')return 'Google no app: '+((e&&e.detail)||'erro');
+ if(c==='mux/ndetail'){const d=(e&&e.detail)||'erro';if(/\[16\]|reauth|\[10\]|developer/i.test(d))return 'O Google não reconheceu este app. Baixe a versão mais recente em Configurações → Conferir atualização, ou entre com e-mail e senha.';if(/\[7\]|network/i.test(d))return 'Sem internet para falar com o Google. Tente de novo.';if(/\[12501\]|cancel/i.test(d))return '';return 'Google no app: '+d}
  if(c==='mux/notoken')return 'O Google não devolveu a credencial. Tente de novo.';
  if(c==='mux/native')return 'No app, entre com e-mail e senha. O Google funciona no site pelo navegador.';
  if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/user-cancelled')return '';
