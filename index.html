@@ -8720,6 +8720,21 @@ var FRIG=(()=>{
  if(/bcdbg/.test(location.search))window.__bc={pm:(m,r)=>playMove(m,r),view:()=>curView,pl:()=>PL,start:o=>netStart(o),ui:()=>netUI(),send:f=>{netSend=f}};
 })();
 /* ===== /m_chat ===== */
+
+/* ===== m_resume: voltar à partida online após atualizar ===== */
+(function(){const K='bc_live';let RES=null;
+ const rd=()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}},wr=v=>{try{v?localStorage.setItem(K,JSON.stringify(v)):localStorage.removeItem(K)}catch(e){}};
+ setInterval(()=>{if(!PL||!PL.net||PL.net.kind!=='p2p'){return}if(PL.over){if(rd())wr(null);return}const c=NET.conn;if(!c||!c.peer)return;wr({peer:c.peer,opp:PL.net.opp,col:PL.you,tc:PL.net.tc||0,inc:PL.net.inc||0,n:PL.c.history().length,ts:Date.now()})},1500);
+ const _ns=netStart;netStart=function(net){if(RES&&net&&net.kind==='p2p'){net.color=RES.col;net.tc=RES.tc;net.inc=RES.inc;RES=null;[700,2000].forEach(t=>setTimeout(()=>{try{NET.conn&&NET.conn.open&&NET.conn.send({t:'need'})}catch(e){}},t))}return _ns.apply(this,arguments)};
+ async function resume(L){RES={col:L.col,tc:L.tc,inc:L.inc};try{await loadPeer()}catch(e){toast('Sem conexão','Não deu para reconectar.','info');RES=null;return}
+  const p=(NET.pres&&!NET.pres.disconnected&&NET.pres.open!==false)?NET.pres:new Peer();const go=()=>{const conn=p.connect(L.peer,{reliable:true});NET.peer=p;NET.remoteId=L.peer;p2pWire(conn,false);
+   const to=setTimeout(()=>{if(!(PL.net&&!PL.over)){RES=null;toast('Não consegui reconectar',(L.opp||'O adversário')+' pode ter saído da partida.','info')}},12000);conn.on('open',()=>{})};
+  if(p.open||p.id)go();else p.on('open',go);toast('Reconectando…','Voltando à partida contra '+(L.opp||'seu adversário'),'info')}
+ setTimeout(()=>{const L=rd();if(!L)return;if(Date.now()-L.ts>10*60e3||PL.net){wr(null);return}
+  const M=modal(`<div class="big" style="font-size:24px">Partida em andamento</div><p class="sub">Você estava jogando contra <b>${esc(L.opp||'um amigo')}</b>. Quer voltar para a partida?</p><div class="row"><button class="btn pri" style="flex:1" id="rsY">Voltar à partida</button><button class="btn" style="flex:1" id="rsN">Abandonar</button></div>`);
+  M.el.querySelector('#rsY').onclick=()=>{M.close();resume(L)};M.el.querySelector('#rsN').onclick=()=>{M.close();wr(null)}},3200);
+})();
+/* ===== /m_resume ===== */
 (function(){const st=document.createElement('style');st.textContent="\n.rxlive{position:fixed;z-index:520;pointer-events:none;width:34px;height:34px;margin:-17px 0 0 -17px;animation:rxUp 2.2s cubic-bezier(.25,.8,.3,1) forwards;will-change:transform,opacity}\n.rxlive img{width:100%;height:100%}\n@keyframes rxUp{0%{transform:translate(0,6px) scale(.4);opacity:0}15%{transform:translate(calc(var(--dx)*.3),-6px) scale(1.05);opacity:1}30%{transform:translate(calc(var(--dx)*.5),-16px) scale(1)}100%{transform:translate(var(--dx),-64px) scale(.9);opacity:0}}\n@media (prefers-reduced-motion:reduce){.rxlive{animation:rxF 1.6s forwards}@keyframes rxF{0%,70%{opacity:1}100%{opacity:0}}}\n.emofly{display:none!important}\n#nChatBtn{position:relative}\n#nChatBtn em{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ef4444;color:#fff;font:800 11px/18px var(--font);font-style:normal;box-shadow:0 0 0 2px #0d1015}\n#nSheet{position:fixed;z-index:600;right:16px;bottom:16px;width:min(360px,calc(100vw - 32px));max-height:min(420px,60vh);display:flex;flex-direction:column;background:#12151b;border:1px solid #ffffff14;border-radius:16px;box-shadow:0 20px 50px #000b;animation:muxUp .2s var(--ez,ease) both}\n#nSheet[hidden]{display:none}\n.nsh-hd{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;border-bottom:1px solid #ffffff0d}\n#nSheet .nchat-log{flex:1;max-height:none;min-height:80px}\n@media (max-width:900px){#nSheet{left:0;right:0;bottom:0;width:auto;max-height:46dvh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}\nbody.kbopen .bar{display:none!important}\n";document.head.appendChild(st);
  /* narração sem voz na partida */
  try{window.fxSayImpl=function(){}}catch(e){}
