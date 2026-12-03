@@ -221,3 +221,4 @@ APK: login Google nativo (plugin social-login + google-services.json); falta SHA
 APK: google-services.json atualizado com cliente Android (SHA-1 registrado)
 APK: ícone novo do Fenrir (fundo brasa, contorno laranja) em apk/icons
 APK: ícone v3 (aura sombria, peças com brilho, lobo maior)
+APK: ícone v4 flat (disco laranja + lobo), sem efeitos
