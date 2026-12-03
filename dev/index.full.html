@@ -5522,15 +5522,6 @@ async function rvShare(){const D=AN.data;if(!D||!D.done)return;snd('click');cons
  cv.toBlob(async b=>{if(!b)return;const url=URL.createObjectURL(b),f=new File([b],'brutalchess-revisao.png',{type:'image/png'});const can=!!(navigator.canShare&&navigator.canShare({files:[f]}));
   const M2=modal(`<button class="iconbtn x" data-close>${icon('x')}</button><h2 style="justify-content:center;margin-top:0">${icon('share-2')}Seu cartão</h2><img src="${url}" alt="Cartão da revisão" class="rvcard"><div class="row" style="margin-top:12px;gap:8px">${can?`<button class="btn pri" style="flex:1" id="rvShGo">${icon('share-2')}Compartilhar</button>`:''}<a class="btn${can?'':' pri'}" style="flex:1" href="${url}" download="brutalchess-revisao.png">${icon('download')}Baixar imagem</a></div>`);
   const sg=M2.el.querySelector('#rvShGo');if(sg)sg.onclick=async()=>{try{await navigator.share({files:[f],title:'Minha revisão no BrutalChess'})}catch(e){}}},'image/png')}
-/* brilhante: um selo só, no canto da casa; casa acende, brilho no selo, faíscas curtas. Sem tremer tabuleiro nem escalar peça. */
-brFx=function(b,el,fxl,sq,x,y,big){const col='#26c2a3',L=x*12.5,T=y*12.5,rm=(e,ms)=>setTimeout(()=>e.remove(),ms);const red=RVRM.matches;
- const mk=(cls,st='')=>{const e=document.createElement('div');e.className='mfx '+cls;e.style.cssText=`left:${L}%;top:${T}%;--c:${col};`+st;fxl.appendChild(e);return e};
- rm(mk('soft'),1400);rm(mk('ringq'),1250);if(!red)rm(mk('shine'),1100);
- const bd=fxl.querySelector('.bdg');if(bd){bd.classList.remove('brb');void bd.offsetWidth;bd.classList.add('brb')}
- if(!red){const cx=`calc(${L+12.5}% - .65cqw)`,cy=`calc(${T}% + .65cqw)`;const st=mk('brst',`left:${cx};top:${cy}`);rm(st,1000);
-  for(let i=0;i<(big?12:7);i++){const a=-Math.PI/2+(i/(big?12:7))*Math.PI*2+Math.random()*.4,d=(big?7:5)+Math.random()*(big?5:3);rm(mk('brsp',`left:${cx};top:${cy};--dx:${(Math.cos(a)*d).toFixed(2)}cqw;--dy:${(Math.sin(a)*d).toFixed(2)}cqw;animation-delay:${200+Math.round(Math.random()*90)}ms`),1100)}}
- if(big&&!red){const sw=document.createElement('div');sw.className='mfx brsw';fxl.appendChild(sw);rm(sw,1300);rm(mk('ringo'),1100);setTimeout(()=>{if(fxl.isConnected)rm(mk('ringo'),1100)},380);
-  if(el.closest('#anRun'))rvAura();if(typeof brutalVO==='function')brutalVO()}};
 /* integrações */
 {const _say=anCoach.say;anCoach.say=function(){if(!RV.keep){const C=$('#anCoach');C.classList.remove('rvon','rvexp');let ch=false;for(const s in bAn.marks)if(/rvk/.test(bAn.marks[s])){delete bAn.marks[s];ch=true}if(ch)bAn.render();$('#bAn').classList.remove('rvc');rvHush();const h=String(arguments[0]||'');if(AN.data&&AN.data.done&&RV.started&&!arguments[3]&&!/varpill/.test(h))rvVoice(rvPl(h).slice(0,160));setTimeout(rvBarSet,0)}return _say.apply(this,arguments)}}
 {const _sa=startAnalysis;startAnalysis=function(){rvReset();const r=_sa.apply(this,arguments);Promise.resolve(r).then(()=>{if(AN.data&&AN.data.done)rvDone()}).catch(()=>{});return r}}
@@ -7846,6 +7837,7 @@ function brFx(b,el,fxl,sq,x,y,big,f,first,ft){const col='#26c2a3',L=x*12.5,T=y*1
  const pc=b.els&&b.els[sq];const pop=(cls,ms)=>{if(!pc||!pc.dataset.p)return;const k=mk('mfx '+cls);k.dataset.p=pc.dataset.p;pc.style.opacity='0';setTimeout(()=>{k.remove();pc.style.opacity=''},ms)};
  const id=ft||(first===false?0:BRV.pick(big)),fx=f?f[0]:x,fy=f?f[1]:y;
  rm(mk('mfx soft'),1300);rm(mk('mfx ringq'),1300);
+ {const bd=fxl.querySelector('.bdg');if(bd){bd.classList.remove('brb');void bd.offsetWidth;bd.classList.add('brb')}}
  if(!id){rm(mk('mfx brpop'),1100);pop('brpcs',850);return}
  if(id<10)rm(mk('mfx brpop'),1100);
  if(id>1&&(fx!==x||fy!==y)&&!RM){const d=Math.hypot(x-fx,y-fy),a=Math.atan2(y-fy,x-fx)*180/Math.PI;rm(mk('mfx brtr',`left:${fx*12.5+6.25}%;top:${fy*12.5+6.25}%;--d:${d};--a:${a}deg`),1000)}
@@ -7856,6 +7848,7 @@ function brFx(b,el,fxl,sq,x,y,big,f,first,ft){const col='#26c2a3',L=x*12.5,T=y*1
  if(id>=7){rm(mk('mfx braura'),800);pop('brpc',1650)}else pop('brpcs',850);
  if(id>=8&&!RM){el.classList.remove('brshk');void el.offsetWidth;el.classList.add('brshk');setTimeout(()=>el.classList.remove('brshk'),700)}
  if(id>=9)$$('#anCoach img.fen,#anCoach img.ava').forEach(i=>{i.classList.remove('braura2');void i.offsetWidth;i.classList.add('braura2');setTimeout(()=>i.classList.remove('braura2'),3000)});
+ if(id>=3&&el.closest('#anRun')){try{rvAura()}catch(e){}}
  const au=BRAU[id];brVO(au[0]);if(au[1])BRS.play(au[1],au[2])}
 
 

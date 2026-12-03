@@ -272,3 +272,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 2026-12-03 App: botão 'Baixar o app mais recente' (instala por cima, mantém conta), aviso de nova versão e APK leve (sem pastas, só carrega o site).
 - 2026-12-03 Voz da aula e da revisão para ao sair da tela, trocar de aba ou minimizar o app.
 - 2026-12-03 Mais: ajustes rápidos (volume, som, vozes, animações, vibração) e botão Atualizar com versão; avatares de bots sem piscada ao trocar expressão; menos motores no celular; animações pausam em segundo plano.
+- 2026-12-03 Corrigido: as 10 variantes de brilhante não apareciam (função antiga sobrescrevia a nova); agora zoom, trilha, partículas, funk e voz funcionam.
