@@ -2955,6 +2955,7 @@ body.arcplay{overscroll-behavior:none}
     </div>
     <div class="side">
      <div id="playSetup">
+      <div class="pmode" id="pMode" role="tablist"><button data-m="bots" class="on">Bots</button><button data-m="on">Online</button><button data-m="fr">Amigos<em id="pmFrN" hidden></em></button></div><div id="onPane" hidden></div>
       <div class="botstage" id="botStage"></div>
       <div class="card">
        <div id="botList"></div>
@@ -4369,12 +4370,12 @@ const unameOk=u=>/^[a-z0-9_]{3,16}$/.test(u)&&nameClean(u)===u;
 async function presStart(){if(!S.uname||NET.pres||!onWeb)return;try{await loadPeer()}catch(e){return}const p=new Peer('brutalchess-u-'+S.uname);NET.pres=p;
  p.on('error',e=>{if(e.type==='unavailable-id'){NET.pres=null;NET.presErr='Esse @usuário já está aberto em outro aparelho.';try{p.destroy()}catch(_){}}});
  p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});
- p.on('connection',conn=>{if(PL.net&&PL.net.kind==='p2p'&&!PL.over)p2pWire(conn,false);conn.on('data',d=>{if(!d)return;if(d.t==='invite'){snd('notify');const M=modal(`<div class="big" style="font-size:24px">Convite para jogar</div><p class="sub"><b>@${esc(d.from)}</b>${d.name&&d.name!==d.from?' ('+esc(d.name)+')':''} te chamou para uma partida.</p><div class="row"><button class="btn pri" style="flex:1" id="ivY">Aceitar</button><button class="btn" style="flex:1" id="ivN">Recusar</button></div>`);
+ p.on('connection',conn=>{if(PL.net&&PL.net.kind==='p2p'&&!PL.over)p2pWire(conn,false);conn.on('data',d=>{if(!d)return;if(d.t==='ping'){try{conn.send({t:'pong'})}catch(e){}return}if(d.t==='freq'){window.frGotReq&&frGotReq(d.from,d.name);return}if(d.t==='invite'){snd('notify');const M=modal(`<div class="big" style="font-size:24px">Convite para jogar</div><p class="sub"><b>@${esc(d.from)}</b>${d.name&&d.name!==d.from?' ('+esc(d.name)+')':''} te chamou para uma partida${d.tc?` de <b>${d.tc}+${d.inc||0}</b>`:''}.</p><div class="row"><button class="btn pri" style="flex:1" id="ivY">Aceitar</button><button class="btn" style="flex:1" id="ivN">Recusar</button></div>`);
    M.el.querySelector('#ivY').onclick=()=>{M.close();if(!(S.friends||[]).includes(d.from)){S.friends=[...(S.friends||[]),d.from];save()}conn.send({t:'accept'});p2pWire(conn,false)};M.el.querySelector('#ivN').onclick=()=>{M.close();conn.send({t:'decline'})}}})})}
 setTimeout(presStart,2500);
 function friendInvite(u,st){NET.qtc=0;if(!NET.pres){st.innerHTML='<p class="small" style="color:var(--red)">Você está offline. Recarregue a página.</p>';return}st.innerHTML=`<p class="small mut"><span class="livedot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>Chamando @${esc(u)}…</p>`;
  NET.remoteId='brutalchess-u-'+u;NET.peer=NET.pres;const conn=NET.pres.connect(NET.remoteId,{reliable:true});let ok=false;const to=setTimeout(()=>{if(!ok)st.innerHTML=`<p class="small mut">@${esc(u)} não está online agora. Ele precisa estar com o BrutalChess aberto.</p>`},8000);
- conn.on('open',()=>{ok=true;conn.send({t:'invite',from:S.uname,name:S.name});st.innerHTML=`<p class="small mut"><span class="livedot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>Convite enviado. Esperando @${esc(u)} aceitar…</p>`});
+ conn.on('open',()=>{ok=true;conn.send({t:'invite',from:S.uname,name:S.name,tc:NET.qtc||0,inc:NET.qinc||0});st.innerHTML=`<p class="small mut"><span class="livedot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>Convite enviado. Esperando @${esc(u)} aceitar…</p>`});
  conn.on('data',d=>{if(!d)return;if(d.t==='accept'){clearTimeout(to);p2pWire(conn,true)}else if(d.t==='decline'){clearTimeout(to);st.innerHTML=`<p class="small mut">@${esc(u)} recusou agora. Tenta mais tarde.</p>`}})}
 function friendsPanel(B){const me=S.uname;
  if(!me){B.innerHTML=`<p class="small mut" style="margin:0 0 10px">Crie seu <b style="color:var(--ink)">@usuário</b> para seus amigos te acharem e te convidarem.</p><div class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="unIn" placeholder="ex: gustavo_chess" maxlength="16" style="flex:1"><button class="btn pri" id="unGo">Criar</button></div><p class="small mut" id="unMsg" style="margin:8px 0 0">3 a 16 caracteres: letras, números e _</p>`;
@@ -8462,6 +8463,61 @@ var FRIG=(()=>{
  addEventListener('hashchange',()=>setTimeout(FRIG.scan,400));
 })();
 /* ===== /m_voz ===== */
+
+/* ===== m_onl: aba Online/Amigos ===== */
+(function(){
+ const st=document.createElement('style');st.textContent="\n.pmode{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin:0 0 12px;background:#ffffff08;border:1px solid #ffffff10;border-radius:12px}\n.pmode button{height:38px;border:0;border-radius:9px;background:none;color:var(--mut);font:700 14px/1 var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}\n.pmode button.on{background:#ffffff14;color:var(--ink)}\n.pmode em{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#22c55e;color:#06140b;font:800 11px/18px var(--font)}\nbody.pm-on #playSetup>:not(#pMode):not(#onPane){display:none!important}\nbody.pm-on #mCta{display:none!important}\n#startOnline{display:none!important}\n.onp{display:grid;gap:12px}\n.onp .cardx{background:var(--s1,#12151b);border:1px solid #ffffff10;border-radius:14px;padding:14px}\n.onp h3{margin:0 0 10px;font:800 15px/1.2 var(--font);display:flex;align-items:center;gap:8px}\n.onp h3 svg{width:18px;height:18px;color:#ff8a52}\n.onp .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}\n.onp .chips button{flex:1;min-width:64px;height:40px;border-radius:10px;border:1px solid #ffffff14;background:#ffffff08;color:var(--ink);font:700 14px/1 var(--font);cursor:pointer}\n.onp .chips button.on{border-color:#ff6a2b;background:#ff6a2b1f;color:#ffb48a}\n.onp .more{display:grid;gap:2px}\n.onp .more button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 4px;border:0;background:none;color:var(--ink);font:600 14px/1.2 var(--font);text-align:left;cursor:pointer;border-radius:8px}\n.onp .more button:hover{background:#ffffff08}\n.onp .more button svg{width:18px;height:18px;color:var(--mut);flex:none}\n.onp .more button small{display:block;color:var(--mut);font-weight:500;font-size:12px;margin-top:2px}\n.onp .more button .cv{margin-left:auto}\n.frme2{display:flex;align-items:center;gap:10px}\n.frme2 b{font-size:16px}\n.frme2 .sp{flex:1}\n.fradd{display:flex;gap:8px;margin-top:10px}\n.fradd input{flex:1;min-width:0;height:42px}\n.frl{display:grid;gap:2px;margin-top:4px}\n.frr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #ffffff0a}\n.frr:first-child{border-top:0}\n.frav{position:relative;width:40px;height:40px;border-radius:10px;background:#2a3346;color:#fff;display:grid;place-items:center;font:800 16px/1 var(--font);flex:none}\n.frav i{position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;border:2px solid var(--s1,#12151b);background:#59606c}\n.frr.on .frav i{background:#22c55e}\n.frr .nm{flex:1;min-width:0}\n.frr .nm b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.frr .nm small{color:var(--mut);font-size:12px}\n.frr.on .nm small{color:#4ade80}\n.frr .btn{height:38px}\n.frempty{color:var(--mut);font-size:14px;margin:6px 0 0;line-height:1.45}\n";document.head.appendChild(st);
+ const TCS=[[1,0,'1+0'],[3,2,'3+2'],[5,0,'5+0'],[10,0,'10+0']];
+ const O={m:'bots',tc:[3,2],on:{}};window.ONLP=O;
+ const pane=()=>document.getElementById('onPane');
+ const setMode=m=>{O.m=m;document.querySelectorAll('#pMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));document.body.classList.toggle('pm-on',m!=='bots');const P=pane();if(!P)return;P.hidden=m==='bots';if(m==='on')renderOn();else if(m==='fr')renderFr()};
+ window.pmSet=setMode;
+ const chips=(id)=>`<div class="chips" id="${id}">${TCS.map(([m,i,n])=>`<button data-tc="${m},${i}" class="${O.tc[0]===m&&O.tc[1]===i?'on':''}">${n}</button>`).join('')}</div>`;
+ const wireChips=(P,id)=>{const c=P.querySelector('#'+id);c&&(c.onclick=e=>{const b=e.target.closest('[data-tc]');if(!b)return;O.tc=b.dataset.tc.split(',').map(Number);c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));snd&&snd('click')})};
+ function renderOn(){const P=pane();
+  P.innerHTML=`<div class="onp">
+  <div class="cardx"><h3>${icon('zap')}Partida rápida</h3>${chips('qtc')}<button class="btn pri lg wide" id="qGo">${icon('play')}Procurar adversário</button><div id="qSt" style="margin-top:10px"></div></div>
+  <div class="cardx"><h3>${icon('users')}Amigos</h3><p class="frempty" style="margin:0 0 10px">Adicione amigos pelo @usuário e desafie quem estiver online.</p><button class="btn wide" id="goFr">${icon('user-plus')}Ver amigos e desafiar</button></div>
+  <div class="cardx"><h3>${icon('grid-3x3')}Mais modos</h3><div class="more">
+   <button data-k="f">${icon('link')}<span>Sala por link ou QR<small>Mande no WhatsApp e jogue</small></span><span class="cv">${icon('chevron-right')}</span></button>
+   <button data-k="c">${icon('mail')}<span>Por correspondência<small>Cada um joga quando puder</small></span><span class="cv">${icon('chevron-right')}</span></button>
+   <button data-k="a">${icon('trophy')}<span>Arena relâmpago<small>Torneio entre amigos</small></span><span class="cv">${icon('chevron-right')}</span></button>
+   <button data-k="l">${icon('badge-check')}<span>Lichess<small>Adversários reais com sua conta</small></span><span class="cv">${icon('chevron-right')}</span></button>
+   <button data-k="p">${icon('crown')}<span>Chess.com<small>Ache um jogador e analise as partidas</small></span><span class="cv">${icon('chevron-right')}</span></button>
+   <button data-k="v">${icon('eye')}<span>Assistir partida<small>Entre com o código da sala</small></span><span class="cv">${icon('chevron-right')}</span></button>
+  </div></div></div>`;
+  wireChips(P,'qtc');
+  P.querySelector('#qGo').onclick=()=>{snd&&snd('click');NET.qtc=O.tc[0];NET.qinc=O.tc[1];quickMatch(P.querySelector('#qSt'),O.tc[0])};
+  P.querySelector('#goFr').onclick=()=>setMode('fr');
+  P.querySelectorAll('.more [data-k]').forEach(b=>b.onclick=()=>{const M=onlineModal();M&&M.go&&M.go(b.dataset.k)});
+  fillIcons&&fillIcons(P)}
+ function ping(u){return new Promise(res=>{if(!NET.pres||NET.pres.disconnected){res(null);return}let done=0;let c;const fin=v=>{if(done)return;done=1;try{c&&c.close()}catch(e){}res(v)};try{c=NET.pres.connect('brutalchess-u-'+u,{reliable:true})}catch(e){fin(false);return}c.on('open',()=>{try{c.send({t:'ping'})}catch(e){}});c.on('data',d=>{if(d&&d.t==='pong')fin(true)});c.on('error',()=>fin(false));setTimeout(()=>fin(false),6000)})}
+ function sendReq(u){if(!NET.pres||!S.uname)return;try{const c=NET.pres.connect('brutalchess-u-'+u,{reliable:true});c.on('open',()=>{c.send({t:'freq',from:S.uname,name:S.name});setTimeout(()=>{try{c.close()}catch(e){}},1500)})}catch(e){}}
+ window.frGotReq=(from,name)=>{if(!unameOk(from))return;if(!(S.friends||[]).includes(from)){S.friends=[...(S.friends||[]),from];save()}snd&&snd('notify');toast('Novo amigo',`@${from} adicionou você. Já está na sua lista.`,'info');if(O.m==='fr')renderFr()};
+ async function refresh(){const F=S.friends||[];let n=0;await Promise.all(F.map(async u=>{const v=await ping(u);O.on[u]=v;if(v)n++;const r=document.querySelector(`.frr[data-u="${u}"]`);if(r){r.classList.toggle('on',!!v);const sm=r.querySelector('.nm small');if(sm)sm.textContent=v?'Online agora':v===null?'Status indisponível':'Offline'}}));const e=document.getElementById('pmFrN');if(e){e.hidden=!n;e.textContent=n}}
+ window.frRefresh=refresh;
+ function renderFr(){const P=pane();const me=S.uname;
+  if(!me){P.innerHTML=`<div class="onp"><div class="cardx"><h3>${icon('at-sign')}Crie seu @usuário</h3><div id="frB"></div></div></div>`;friendsPanel(P.querySelector('#frB'));const g=P.querySelector('#unGo');if(g){const o=g.onclick;g.onclick=()=>{o();setTimeout(()=>{if(S.uname)renderFr()},900)}}fillIcons&&fillIcons(P);return}
+  const F=S.friends||[];const link=location.origin+location.pathname+'?add='+me;
+  P.innerHTML=`<div class="onp">
+  <div class="cardx"><div class="frme2"><div class="frav">${esc(me[0].toUpperCase())}</div><div class="sp"><small class="small mut">Seu usuário</small><br><b>@${esc(me)}</b></div><button class="btn sm" id="frShare">${icon('share-2')}Convidar</button></div>${NET.presErr?`<p class="small" style="color:var(--red);margin:8px 0 0">${NET.presErr}</p>`:''}
+   <div class="fradd"><input type="text" id="frIn" placeholder="@usuário do amigo" maxlength="17" autocomplete="off" autocapitalize="off"><button class="btn pri" id="frAdd">${icon('user-plus')}Adicionar</button></div></div>
+  <div class="cardx"><h3>${icon('users')}Amigos <span class="small mut" style="font-weight:600">${F.length||''}</span></h3>${F.length?`<div class="small mut" style="margin:-4px 0 8px">Ritmo do desafio</div>${chips('ftc')}`:''}
+   <div class="frl">${F.length?F.map(u=>`<div class="frr${O.on[u]?' on':''}" data-u="${esc(u)}"><div class="frav">${esc(u[0].toUpperCase())}<i></i></div><div class="nm"><b>@${esc(u)}</b><small>${O.on[u]?'Online agora':'Verificando…'}</small></div><button class="btn sm pri" data-ch="${esc(u)}">${icon('swords')}Desafiar</button><button class="iconbtn" data-rm="${esc(u)}" aria-label="Remover">${icon('x')}</button></div>`).join(''):`<p class="frempty">Nenhum amigo ainda. Adicione pelo @usuário ou toque em <b>Convidar</b> e mande seu link: quem abrir já entra na sua lista.</p>`}</div>
+   <div id="frSt" style="margin-top:8px"></div></div></div>`;
+  wireChips(P,'ftc');
+  const add=()=>{const u=P.querySelector('#frIn').value.trim().toLowerCase().replace(/^@/,'');if(!unameOk(u)||u===me){toast('Usuário inválido','Confira o @ do seu amigo','info');return}if(!(S.friends||[]).includes(u)){S.friends=[...(S.friends||[]),u];save();snd&&snd('correct');sendReq(u)}renderFr()};
+  P.querySelector('#frAdd').onclick=add;P.querySelector('#frIn').onkeydown=e=>{if(e.key==='Enter')add()};
+  P.querySelector('#frShare').onclick=()=>{const t=`Me desafia no BrutalChess! Meu @ é ${me}: ${link}`;if(navigator.share)navigator.share({title:'BrutalChess',text:t,url:link}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(link);toast('Link copiado','Mande para seus amigos','info')}};
+  P.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{snd&&snd('click');const s=P.querySelector('#frSt');friendInvite(b.dataset.ch,s);NET.qtc=O.tc[0];NET.qinc=O.tc[1];s.scrollIntoView({block:'nearest',behavior:'smooth'})});
+  P.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.friends=(S.friends||[]).filter(x=>x!==b.dataset.rm);save();renderFr()});
+  fillIcons&&fillIcons(P);refresh()}
+ document.addEventListener('click',e=>{const b=e.target.closest('#pMode [data-m]');if(b){snd&&snd('click');setMode(b.dataset.m)}});
+ // ?add=usuario
+ try{const q=new URLSearchParams(location.search),a=(q.get('add')||'').toLowerCase();if(a&&unameOk(a)){history.replaceState(null,'',location.pathname+'#jogar');if(a!==S.uname&&!(S.friends||[]).includes(a)){S.friends=[...(S.friends||[]),a];save()}setTimeout(()=>{location.hash='#jogar';setTimeout(()=>{setMode('fr');toast('Amigo adicionado',`@${a} está na sua lista. Desafie quando ele estiver online.`,'info');setTimeout(()=>sendReq(a),2500)},400)},1200)}}catch(e){}
+ setTimeout(()=>{if((S.friends||[]).length)refresh()},6000);
+})();
+/* ===== /m_onl ===== */
 
 }
 </script>

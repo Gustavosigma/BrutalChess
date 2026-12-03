@@ -175,3 +175,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 03/12: Personalizar: miniaturas das combinações com casas quadradas (3x2) e peças dentro da casa.
 - 03/12: Fenrir animado (mandíbula sincronizada ao áudio, piscar, cabeça, troca sem atraso) + 26 falas gravadas; vozes do sistema filtradas (sem voz feminina com tom grave forçado).
 - 03/12: Recursos opcionais (desligados por padrão): Narrador Fenrir + clipe narrado, DNA do Lobo no Perfil (pôster), Detector de Trapaça na Arena, cartão compartilhável, Análise com exemplo/Colar PGN, Perfil com metas.
+- 03/12: Jogar com abas Bots/Online/Amigos: partida rápida com ritmo, amigos por @ com status online, desafio com ritmo, link de convite (?add=) que adiciona dos dois lados; modos extras em 'Mais modos'.
