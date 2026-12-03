@@ -2903,6 +2903,18 @@ body.arcplay{overscroll-behavior:none}
 .frig>.fm{z-index:0}.frig>i{z-index:1}.frig>.fe{z-index:2}
 @media (prefers-reduced-motion:reduce){.frig>i,.frig>.fm{display:none}}
 /* /m_voz */
+.fx-anq{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}.fx-anq .btn{min-width:0;justify-content:center;gap:8px;white-space:nowrap;overflow:hidden}.fx-anq .btn svg{flex:none}
+
+/* PC: lista de bots com espaço de verdade */
+@media (min-width:901px){
+ html body #playSetup .card{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff22 transparent}
+ html body #botList{flex:0 0 auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+ .mux-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:10px!important}
+ .mux-hero{grid-template-columns:72px minmax(0,1fr)!important}
+ html body #botStage .mux-hero .ava,html body #botStage .ava{width:72px!important;height:72px!important}
+ html body #playSetup #startBot{position:sticky;bottom:0;z-index:3;box-shadow:0 -14px 18px 4px var(--s1,#12151b)}
+ #playSetup .tcseg button{padding-left:4px;padding-right:4px}
+}
 </style>
 
 <div class="app">
@@ -8085,7 +8097,7 @@ function fxPf(){try{const hs=$('#pfHSt');if(hs&&!$('#pfHead [data-fxdna]'))hs.in
 
 /* ---------- início celular, análise vazia, chat ---------- */
 function fxHome(){const h=$('#v-inicio .hx-h1');if(!h||$('.fxm-hero'))return;h.insertAdjacentHTML('afterend',`<div class="fxm-hero"><p>O Fenrir revisa seus lances e mostra onde a partida virou.</p><ul><li>Grátis</li><li>Sem cadastro</li><li>Análise lance a lance</li></ul></div>`)}
-function fxAnq(){const g=$('#anGame');if(!g||g.querySelector('.fx-anq'))return;g.insertAdjacentHTML('afterbegin',`<div class="fx-anq"><button class="btn pri" type="button" data-fxanq="ex">${icon('play')}Ver exemplo (Byrne × Fischer)</button><button class="btn" type="button" data-fxanq="pgn">${icon('clipboard-paste')}Colar PGN</button><small>Sem conta? Veja uma revisão completa em 1 toque.</small></div>`)}
+function fxAnq(){const g=$('#anGame');if(!g||g.querySelector('.fx-anq'))return;g.insertAdjacentHTML('afterbegin',`<div class="fx-anq"><button class="btn pri" type="button" data-fxanq="ex">${icon('play')}<span>Ver exemplo</span></button><button class="btn" type="button" data-fxanq="pgn">${icon('clipboard-paste')}Colar PGN</button><small>Sem conta? Veja uma revisão completa em 1 toque.</small></div>`)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fxanq]');if(!b)return;snd('click');const ad=$('#anAdv'),ta=$('#pgnIn');
  if(b.dataset.fxanq==='ex'){const L=(LEGENDS.find(g=>g.id==='century')||{}).m||'';if(!L||!ta)return;const ms=L.split(' ');let p='[Event "A Partida do Século"]\n[Site "Nova York"]\n[Date "1956.10.17"]\n[White "Donald Byrne"]\n[Black "Bobby Fischer"]\n[Result "0-1"]\n\n';ms.forEach((m,i)=>{p+=(i%2?'':(i/2+1)+'. ')+m+' '});ta.value=p+'0-1';try{setYou('n')}catch(_){}$('#anGo').click()}
  else{if(ad)ad.open=true;if(ta){ta.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>ta.focus({preventScroll:true}),250)}}});
@@ -8180,11 +8192,11 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  const why=howT?howT.charAt(0).toUpperCase()+howT.slice(1):(o.msg||'').replace(/[.!]$/,'');
  const xt=[];if(o.youWin&&!PL.local&&PL.lastStars)xt.push(`<span class="go-stars">${[1,2,3].map(i=>`<i class="${i<=PL.lastStars?'on':''}">${icon('star')}</i>`).join('')}</span>`);
  if(!PL.local&&(S.wst||0)>=2&&o.youWin)xt.push(`<span class="go-fl">${icon('flame')}${S.wst} seguidas</span>`);
- if(PL.net&&typeof serTxt==='function'&&serTxt())xt.push(`<span>${icon('trophy')}${esc(serTxt())}</span>`);
+ if(false&&PL.net&&typeof serTxt==='function'&&serTxt())xt.push(`<span>${icon('trophy')}${esc(serTxt())}</span>`);
  /* números: rating · precisão · lances */
  const st=[];
- if(!loc){let v,sub='Rating';if(PL.net){v=PL.net.oppR?'—':'—';sub='Sem rating'}else if(PL.lastDR){v=`${S.cr}<em class="${PL.lastDR>0?'up':'dn'}">${PL.lastDR>0?'+':'−'}${Math.abs(PL.lastDR)}</em>`}else if(PL.capped){v=S.cr;sub='Máx. neste bot'}else if((PL.helps||0)>0){v=S.cr||'—';sub='Não contou (ajuda)'}else if(PL.start){v=S.cr||'—';sub='Posição livre'}else{v=S.cr||'—'}st.push(`<div><b>${v}</b><small>${sub}</small></div>`)}
- const accOk=n>=6&&!loc;st.push(`<div><b id="goAcc">${accOk?'<i class="mux-sk"></i>':'—'}</b><small>${accOk?'Sua precisão':'Precisão'}</small></div>`);
+ if(!loc){let v,sub='Rating';if(PL.net){const z=NET.ser;v=z&&(z.w+z.l+z.d)?`${serN(z.w+z.d/2)}–${serN(z.l+z.d/2)}`:(o.youWin?'1–0':o.draw?'½–½':'0–1');sub='Placar da série'}else if(PL.lastDR){v=`${S.cr}<em class="${PL.lastDR>0?'up':'dn'}">${PL.lastDR>0?'+':'−'}${Math.abs(PL.lastDR)}</em>`}else if(PL.capped){v=S.cr;sub='Máx. neste bot'}else if((PL.helps||0)>0){v=S.cr||'—';sub='Não contou (ajuda)'}else if(PL.start){v=S.cr||'—';sub='Posição livre'}else{v=S.cr||'—'}st.push(`<div><b>${v}</b><small>${sub}</small></div>`)}
+ const accOk=n>=6&&!loc;if(PL.net&&!accOk)st.push(`<div><b>${PL.tc?fmtT(Math.max(0,(PL.t&&PL.t[you])||0)):'—'}</b><small>${PL.tc?'Seu relógio':'Sem relógio'}</small></div>`);else st.push(`<div><b id="goAcc">${accOk?'<i class="mux-sk"></i>':'—'}</b><small>${accOk?'Sua precisão':'Precisão'}</small></div>`);
  st.push(`<div><b>${nm}</b><small>Lance${nm===1?'':'s'}</small></div>`);
  const kind=o.youWin?' win':o.draw?' draw':res==='*'?'':(loc?'':' loss');
  const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><div class="go-hd"><div class="go-t">${title}</div><div class="go-s"><b>${esc(why)}</b>${loc?'':' · '+muxTc()}</div></div>
