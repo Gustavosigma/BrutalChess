@@ -171,3 +171,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 02/12 Home celular: tabuleiro reto (sem inclinação), moldura fina. ✅
 - 03/12 Retomados agentes após limite. Novos pedidos: tela de bots estilo app (cabeçalho com balão, grade quadrada por categoria, rodapé Opções/cor/Jogar) [m_ux]; tutorial contextual [m_ux]; Fenrir animado de verdade (cabeça/olhos/boca, sem delay) [m_voz]; toque no número do resumo da Análise leva ao lance [m_qa]; amostra de 3 retratos com detalhe nível app (mel, lia, caio) p/ aprovação [m_art].
 - 03/12: Jogar estilo app (cabeçalho bot+balão, grade por categoria, barra Opções/cor/Jogar), login só Google, modal de resultado, dicas de recursos, tutorial contextual.
+- 03/12: QA mobile: tiro só no botão Atirar, novo minigame Rei Saltador, pausa global, número da Análise leva ao lance (pílula ›/×), carga 2x mais rápida, barra Jogar não cobre cards.
