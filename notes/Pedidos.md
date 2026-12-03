@@ -223,3 +223,4 @@ APK: ícone novo do Fenrir (fundo brasa, contorno laranja) em apk/icons
 APK: ícone v3 (aura sombria, peças com brilho, lobo maior)
 APK: ícone v4 flat (disco laranja + lobo), sem efeitos
 APK: ícone v5 (tabuleiro escuro sutil, lobo, BRUTAL, sem laranja grande)
+APK: ícone v6 (tabuleiro em losango, moldura laranja, sem texto)
