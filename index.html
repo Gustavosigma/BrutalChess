@@ -3520,7 +3520,7 @@ function lvNext(tk){if(tk!==LV.tok||LV.paused)return;const i=LV.i;if(i>=LV.q.len
  const soft=()=>{const left=est-(Date.now()-t0);if(left>150){clearTimeout(w);w=setTimeout(fin,left)}else fin()};
  const tts=lvTTS();if(tts&&!LV.ttsOff){w=setTimeout(fin,est*2.5+5000);Promise.resolve(tts.speak(t,{voice:'airy',language:'pt-BR',rate:r})).then(()=>{Date.now()-t0<est*.2?soft():fin()},e=>{if(e&&e.code==='not_granted')LV.ttsOff=1;soft()});return}
  if(LV.fail>2||!('speechSynthesis' in window)){w=setTimeout(fin,est);return}
- try{const u=new SpeechSynthesisUtterance(t);const v=CALMV||(CALMV=calmVoice());if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-BR';u.rate=r*VOX.rate('p',v);u.pitch=VOX.pitch('p',v);u.volume=Math.min(1,.55*vol()+.35);
+ try{const u=new SpeechSynthesisUtterance(t);const v=CALMV||(CALMV=calmVoice());if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-BR';u.rate=r*VOX.rate('p',v);u.pitch=VOX.pitch('p',v);u.volume=Math.min(1,.55*vol()+.35);const im=document.querySelector('#learnRun img.fen,#learnCoach img.fen,#v-aberturas img.fen');let sy=null;u.onstart=()=>{try{if(im&&window.FRIG)sy=FRIG.syl(im,t,u.rate,()=>done||tk!==LV.tok)}catch(e){}};u.onboundary=e=>{try{if(sy&&e.name==='word')sy.word(e.charIndex)}catch(x){}};
   u.onend=()=>{if(Date.now()-t0<est*.25){LV.fail++;soft()}else fin()};
   u.onerror=e=>{const k=e&&e.error||'';if(k==='interrupted'||k==='canceled')return fin();LV.fail++;soft()};
   w=setTimeout(fin,est*1.9+2500);speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){LV.fail++;w=setTimeout(fin,est)}}
@@ -3529,12 +3529,12 @@ function lvStop(){LV.tok++;LV.busy=false;LV.paused=false;lvHush();if(LV.el){LV.e
 function lvToggle(){if(!lvOn())return lvMute();if(LV.busy&&!LV.paused){LV.paused=true;LV.tok++;lvHush();lvUI()}else if(LV.paused)lvGo();else lvRepeat()}
 function lvRepeat(){if(!LV.q.length)return;lvHush();LV.i=0;if(lvOn())lvGo()}
 function lvSpeed(){const k=LVR.findIndex(x=>x[0]===lvRate());S.set.lvRate=LVR[(k+1)%LVR.length][0];save();if(LV.busy&&!LV.paused){LV.tok++;lvHush();lvGo()}lvUI()}
-function lvMute(){if(S.set.sound==='mudo'){lvUI();return}S.set.calmVoice=S.set.calmVoice===false;save();if(S.set.calmVoice&&LV.q.length){LV.i=Math.min(LV.i,LV.q.length-1);if(LV.i>=LV.q.length-1&&!LV.busy)LV.i=0;lvGo()}else lvStop()}
+function lvMute(){if(S.set.sound==='mudo'){toast('Som desligado','Ligue o som em Personalizar para ouvir a voz.','info');lvUI();return}S.set.calmVoice=S.set.calmVoice===false;save();if(S.set.calmVoice&&LV.q.length){LV.i=Math.min(LV.i,LV.q.length-1);if(LV.i>=LV.q.length-1&&!LV.busy)LV.i=0;lvGo()}else lvStop()}
 function lvUI(){const b=document.getElementById('lvBar');if(!b)return;const on=lvOn(),play=LV.busy&&!LV.paused;b.classList.toggle('live',play);
  const p=b.querySelector('#lvP'),m=b.querySelector('#lvM'),sp=b.querySelector('#lvS');if(!p)return;
  p.innerHTML=play?icon('pause')+'Pausar':LV.paused?icon('play')+'Continuar':icon('play')+'Ouvir';p.disabled=!on;p.classList.toggle('off',!on);
  sp.innerHTML=icon('gauge')+(LVR.find(x=>x[0]===lvRate())||LVR[1])[1];
- m.innerHTML=on?icon('volume-2')+'Voz':icon('volume-x')+'Sem voz';m.classList.toggle('off',!on);m.title=S.set.sound==='mudo'?'O som está desligado nas configurações':'Ligar ou desligar a voz da professora'}
+ const _wantV=S.set.calmVoice!==false&&S.set.sound!=='mudo';m.innerHTML=on?icon('volume-2')+'Voz':icon('volume-x')+(_wantV?'Voz indisponível':'Sem voz');m.classList.toggle('off',!on);m.title=S.set.sound==='mudo'?'O som está desligado nas configurações':'Ligar ou desligar a voz da professora'}
 function calmSpeak(html){lvSay(html,null)}
 addEventListener('hashchange',()=>{try{if(!/aberturas/.test(location.hash)){speechSynthesis.cancel();lvStop();if(typeof LR!=='undefined'){LR.tok++;lrClock(0);lrBreath(0)}}}catch(e){}});
 let BLIPT=0;function blipSpeak(html,who){if(!AC)return;if(VS.typing&&VS.tok===VS.typing)return;stopVoice();const t=String(html).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();const my=++VS.tok;VS.speaking=true;document.body.classList.add('talking');

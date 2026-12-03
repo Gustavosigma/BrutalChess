@@ -193,3 +193,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 12-03 Polimento: entrada escalonada das abas, feedback de toque em botões/nav (respeita reduzir movimento).
 - 12-03 APK: projeto Capacitor em apk/ + workflow GitHub Actions (gera Release apk-latest) + aviso de atualização no app.
 - 12-03 Narrador na partida: tom de treinador (sem futebol), só lances importantes, intervalo longo, botão Gravar removido.
+- 12-03 Aula: botão de voz com aviso/estado correto; boca do Fenrir sincronizada com a fala (palavra a palavra). Voz neural pendente.
