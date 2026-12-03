@@ -220,3 +220,4 @@ Partida mobile: tabuleiro alinhado ao topo (sem vão de ~140px acima)
 APK: login Google nativo (plugin social-login + google-services.json); falta SHA-1 registrado no Firebase
 APK: google-services.json atualizado com cliente Android (SHA-1 registrado)
 APK: ícone novo do Fenrir (fundo brasa, contorno laranja) em apk/icons
+APK: ícone v3 (aura sombria, peças com brilho, lobo maior)
