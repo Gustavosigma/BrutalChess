@@ -2984,6 +2984,8 @@ img{decoding:async}
 @keyframes brthud{0%{translate:0 0}25%{translate:0 .5cqw}60%{translate:0 -.2cqw}100%{translate:0 0}}
 .bdg.brb{animation:brbIn3 .5s cubic-bezier(.2,1.5,.4,1) both!important}
 @keyframes brbIn3{0%{opacity:0;transform:translate(-62%,-38%) scale(.2) rotate(-25deg)}100%{opacity:1;transform:translate(-62%,-38%) scale(1) rotate(0)}}
+
+.frig .fi{fill:#1b0d10!important;stroke:#0d0709}.frig .ft{fill:#6e2a33!important}
 </style>
 
 <div class="app">
@@ -8437,7 +8439,7 @@ var FRIG=(()=>{
   t:{E:[[49.5,54.7,6,4.2,'#221c22'],[77.8,56.5,2.9,2.9,'#221c22']]}};
  G.h=G.n;
  /* poses com a boca já desenhada aberta: sem mandíbula animada (ficava duplicada e estranha) */
- delete G.w.L;delete G.w.J;delete G.a.L;delete G.a.J;G.h=Object.assign({},G.n);delete G.h.L;delete G.h.J;
+ delete G.w.L;delete G.w.J;delete G.a.L;delete G.a.J;G.h={L:[[62,63.2],[65,62.5],[69,62.3],[73,62.7],[76,63.5],[78,64.6]],J:[[79,66.5],[77.5,69],[74,70.6],[68,71.2],[63,70.8],[60,68.5],[60.5,65]],P:[61,64],D:7,cl:1.1};delete G.n.L;delete G.n.J;
  const KEY=new Map();let keysOk=0;
  function keyOf(img){const s=img.currentSrc||img.src||'';if(/fenrir_idle/.test(s))return 'n';if(!keysOk&&typeof MASCOT!=='undefined'){keysOk=1;['h','w','a','t','r'].forEach(k=>{if(MASCOT[k]&&!KEY.has(MASCOT[k]))KEY.set(MASCOT[k],k)})}
   for(const [u,k] of KEY)if(s===u||img.getAttribute('src')===u)return k;return null}
@@ -8456,7 +8458,7 @@ var FRIG=(()=>{
   const ov=r.ov;ov.style.width=w+'px';ov.style.height=h+'px';ov.style.borderRadius=cs.borderRadius;
   for(const el of [r.jaw,r.ms,r.es]){el.style.left=cx+'px';el.style.top=cy+'px';el.style.width=cw+'px';el.style.height=ch+'px'}
   r.ms.setAttribute('viewBox',`0 0 ${cw.toFixed(1)} ${ch.toFixed(1)}`);r.es.setAttribute('viewBox',`0 0 ${cw.toFixed(1)} ${ch.toFixed(1)}`);
-  if(g.L){r.jaw.style.display='';r.jaw.style.backgroundImage=`url("${src}")`;const pts=g.L.map(([x,y])=>[x,y-.8]).concat(g.J);r.jaw.style.clipPath=`polygon(${pts.map(([x,y])=>x+'% '+y+'%').join(',')})`;r.jaw.style.transformOrigin=`${g.P[0]}% ${g.P[1]}%`}else r.jaw.style.display='none';
+  if(g.L){r.jaw.style.display='';r.jaw.style.backgroundImage=`url("${src}")`;const pts=g.L.map(([x,y])=>[x,y+(g.cl!=null?g.cl:-.8)]).concat(g.J);r.jaw.style.clipPath=`polygon(${pts.map(([x,y])=>x+'% '+y+'%').join(',')})`;r.jaw.style.transformOrigin=`${g.P[0]}% ${g.P[1]}%`}else r.jaw.style.display='none';
   r.es.innerHTML=(g.E||[]).map((e,i)=>`<clipPath id="fe${r.uid=r.uid||Math.random().toString(36).slice(2,7)}${i}"><ellipse cx="${e[0]*cw/100}" cy="${e[1]*ch/100}" rx="${e[2]*cw/100}" ry="${e[3]*ch/100}"/></clipPath><g clip-path="url(#fe${r.uid}${i})"><rect x="${(e[0]-e[2]-1)*cw/100}" y="${(e[1]-e[3]-1)*ch/100}" width="${(e[2]*2+2)*cw/100}" height="0" fill="${e[4]}"/><line stroke="#0b070a" stroke-width="${Math.max(1,cw/90)}" stroke-linecap="round"/></g>`).join('');
   return true}
  /* acompanha as transformações animadas do img (idle, fala, reações) */
@@ -8480,7 +8482,7 @@ var FRIG=(()=>{
  function kick(r){if(!r.raf)r.raf=requestAnimationFrame(n=>frame(r,n))}
  /* pose sem boca visível (pata no queixo): fala com a cara neutra e volta depois */
  function drive(img,fn){const r=rig(img);if(!r||!r.vis||document.hidden)return;geo(r);const g=G[r.key]||{};
-  if(!g.L&&r.key&&typeof MASCOT!=='undefined'&&!off()){const back=img.getAttribute('src'),to=img.closest('#anCoach,#homeCoach,#playCoach,#pzCoach')?'fenrir_idle_slow.webp':MASCOT.h;r.talkSrc={back,to};img.src=to;r.box=''}
+  if(!g.L&&r.key&&typeof MASCOT!=='undefined'&&!off()){const back=img.getAttribute('src'),to=MASCOT.h;r.talkSrc={back,to};img.src=to;r.box=''}
   r.drv=fn;kick(r)}
  function unpose(r){const t=r.talkSrc;if(!t)return;r.talkSrc=null;if(r.img.getAttribute('src')===t.to){r.img.src=t.back;r.box=''}}
  function stop(img){const r=RG.get(img);if(r){r.drv=null;setTimeout(()=>{if(!r.drv)unpose(r)},380);if(r.raf)kick(r)}}
