@@ -1574,6 +1574,9 @@ body.cbg .rail{background:rgba(10,12,16,.94)!important}
 .msh-l>button{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 2px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font:600 15px var(--font);text-align:left;width:100%}
 .msh-l>button>svg{width:19px;height:19px;color:#8b95a6;flex:none}
 .msh-l>button.toggle{justify-content:space-between;box-shadow:none}
+.msh-l>.msh-v{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line);font:600 15px var(--font);color:var(--ink)}.msh-l>.msh-v svg{width:19px;height:19px;color:#8b95a6;flex:none}.msh-l>.msh-v input{flex:1;min-width:0;accent-color:var(--gold)}
+.msh-l>button small{display:block;font:500 12px var(--font);color:var(--mut,#8b95a6);margin-top:1px}.msh-l>button>.msh-st{display:flex;flex-direction:column}
+
 
 /* --- celular/tablet: topo e barra inferior --- */
 .mmore span{display:none}
@@ -2987,6 +2990,7 @@ img{decoding:async}
 @keyframes brpcs2{0%{transform:scale(1)}30%{transform:scale(1.28)}100%{transform:scale(1)}}
 .rvw{opacity:0;transition:opacity .14s}.rvw.on{opacity:1}
 html:not(.bc-native) #bcApk{display:none}
+html.bc-bg *,html.bc-bg *::before,html.bc-bg *::after{animation-play-state:paused!important}
 .brshk{animation:brthud .28s ease-out!important}
 .mfx.brtr{width:calc(var(--d)*12.5%);height:.9cqw;margin:-.45cqw 0 0;transform-origin:0 50%;background:linear-gradient(90deg,#26c2a300,#26c2a3);border-radius:1cqw;opacity:0;z-index:5;animation:brtr .9s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes brtr{0%{opacity:.9;transform:rotate(var(--a)) scaleX(0)}35%{opacity:.9;transform:rotate(var(--a)) scaleX(1)}100%{opacity:0;transform:rotate(var(--a)) scaleX(1)}}
@@ -3340,4 +3344,4 @@ html,body{overflow-x:clip}
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<script src="app.js?v=4fefc2b5"></script>
+<script src="app.js?v=bcf519e9"></script>
