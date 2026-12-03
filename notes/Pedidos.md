@@ -211,3 +211,4 @@ Formato: data — pedido → status. Ver [[Contexto]].
 - 12-03 Fenrir em SVG (prévia, não integrado): dev/fenrir_svg/preview.html — aguardando aprovação.
 - 12-03 Removido rascunho dev/fenrir_svg (vetor descartado).
 Tela de vitória: fala do bot/lobo não sobrepõe mais, avatar sem animação de pulo, rótulo curto
+Entrada: removida listra vermelha do mascote e reduzido tamanho (fonte 220px estava borrada)
