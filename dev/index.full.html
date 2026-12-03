@@ -3401,14 +3401,14 @@ const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(dkey(d)))d.setD
 const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 
 /* ---------- pieces & board themes ---------- */
-const AVER='170';
+const AVER='171';
 const PSETS=[['cburnett','Clássico'],['merida','Merida'],['alpha','Alfa'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['kosal','Kosal'],['companion','Companion'],['fresca','Fresca'],['governor','Governor'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['riohacha','Riohacha'],['spatial','Spatial'],['icpieces','IC'],['leipzig','Leipzig'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['neon','Neon'],['papel','Papel'],['vitral','Vitral'],['geo','Geométrico'],['linha','Staunton'],['brutal','Brutal'],['jade','Jade kintsugi'],['brasa','Brasa']];
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
 const loadSet=s=>PC[s]?Promise.resolve(PC[s]):fetch('pieces/'+s+'.json?v='+AVER).then(r=>r.json()).then(d=>(PC[s]=d));
 const PSTY=document.createElement('style');document.head.appendChild(PSTY);
 const setPieceCss=d=>{PSTY.textContent=Object.entries(d).map(([k,u])=>`[data-p="${k}"]{background-image:url("${u}")}`).join('')};
-setPieceCss(PC.cburnett);
+setPieceCss(PC.cburnett);{const cs=document.createElement('style');cs.textContent=Object.entries(PC.cburnett).map(([k,u])=>`.captured .cg i[data-p="${k}"]{background-image:url("${u}")}`).join('');document.head.appendChild(cs)}
 const applyPieces=()=>{if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';return loadSet(S.set.pieces).then(setPieceCss).catch(()=>{})};
 const BTH=[['floresta','Floresta','#ebecd3','#7d945d'],['madeira','Madeira','#f0d9b5','#b58863'],['nogueira','Nogueira','#e6c79c','#94633c'],['oceano','Oceano','#dee3e6','#8ca2ad'],['ceu','Céu','#e3eefa','#6f9bd1'],['ametista','Ametista','#ece3f4','#8c71b5'],['coral','Coral','#f6e7dc','#d98b73'],['menta','Menta','#e6f3e9','#6aae8a'],['areia','Areia','#f4ebd3','#c6a466'],['cereja','Cereja','#f6e2e2','#b85b6b'],['ardosia','Ardósia','#dcdcd6','#7e817a'],['noite','Noite','#a3acb9','#4d586a'],['gelo','Gelo','#dfe7ee','#7f97ad'],['carvao','Carvão','#9a9fa8','#3c424d'],['mafia','Máfia','#c9b79c','#5a3d2b'],['brutal','Brutal','#d6cfc4','#5f5a54'],['cobre','Cobre','#f2e3d1','#b9683d']];
 const BIMG=[['t_wood4','Madeira nobre','wood4'],['t_maple','Bordo','maple'],['t_wood2','Carvalho','wood2'],['t_marble','Mármore','marble'],['t_bluemarble','Mármore azul','blue-marble'],['t_grey','Grafite','grey'],['t_metal','Metal','metal'],['t_leather','Couro','leather'],['t_olive','Oliva','olive'],['t_canvas','Tela','canvas2'],['t_green','Plástico','green-plastic'],['t_purple','Roxo','purple-diag'],['t_jade','Jade kintsugi','jade'],['t_obsid','Obsidiana em brasa','obsidiana']];
