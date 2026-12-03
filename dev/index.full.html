@@ -9089,7 +9089,7 @@ body.lland .gmbar button{font-size:10.5px!important;letter-spacing:-.01em}
 window.__bcTagP=fetch(location.pathname,{cache:'no-store'}).then(r=>r.headers.get('etag')||r.headers.get('last-modified')||'').then(t=>window.__bcTag=t).catch(()=>{});
 async function bcUpdate(){const st=document.querySelector('#bcUpdS'),b=document.querySelector('#bcUpd');const say=t=>{if(st)st.textContent=t};if(b&&b.dataset.busy)return;if(b)b.dataset.busy=1;say('Conferindo…');
  try{const nat=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
-  if(nat){try{const AP=Capacitor.Plugins&&Capacitor.Plugins.App;const info=AP&&await AP.getInfo();const cur=info&&+info.build;if(cur){const r=await fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json());const v=+((r.body||'').match(/v=(\d+)/)||[])[1],a=(r.assets||[])[0];if(v&&a&&v>cur){say('Nova versão do app. Baixando…');setTimeout(()=>{location.href=a.browser_download_url},500);return}}}catch(e){}}
+  if(nat){try{const AP=Capacitor.Plugins&&Capacitor.Plugins.App;const info=AP&&await AP.getInfo();const cur=info&&+info.build;if(cur){const r=await fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json());const v=+((r.body||'').match(/v=(\d+)/)||[])[1],a=(r.assets||[])[0];if(v&&a&&v>cur){say('Nova versão do app. Baixando…');bcApkGo(a,say);return}}}catch(e){}}
   await window.__bcTagP;const r=await fetch(location.pathname,{cache:'no-store'}),t=r.headers.get('etag')||r.headers.get('last-modified')||'';
   if(t&&window.__bcTag&&t!==window.__bcTag){say('Atualizando…');try{const rg=await navigator.serviceWorker.getRegistrations();await Promise.all(rg.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}setTimeout(()=>location.reload(),400);return}
   say('Você já está na versão mais recente.')}catch(e){say('Sem conexão. Tente de novo.')}finally{if(b)delete b.dataset.busy}}
@@ -9101,7 +9101,17 @@ async function bcApk(){const st=document.querySelector('#bcApkS'),say=t=>{if(st)
   if(!a){say('APK indisponível agora. Tente em 2 minutos.');return}
   const mb=a.size?Math.round(a.size/1048576)+' MB':'';
   say(v&&cur&&v<=cur?`Você já tem a versão ${cur}. Baixando de novo…`:`Versão ${v||'?'} (${mb}). Baixando…`);
-  setTimeout(()=>{try{window.open(a.browser_download_url,'_blank')}catch(e){location.href=a.browser_download_url}say('Abra o arquivo baixado e toque em Instalar. Sua conta é mantida.')},500)}catch(e){say('Sem conexão. Tente de novo.')}}
+  bcApkGo(a,say)}catch(e){say('Sem conexão. Tente de novo.')}}
+/* instala o APK dentro do app: baixa para o cache e abre o instalador (sem ir ao repositório) */
+async function bcApkGo(a,say){const P=Capacitor.Plugins||{},FS=P.Filesystem,FO=P.FileOpener;
+ if(!FS||!FO){say('Esta versão do app ainda não instala por dentro. Use o link e instale uma vez.');setTimeout(()=>{try{window.open(a.browser_download_url,'_blank')}catch(e){location.href=a.browser_download_url}},700);return}
+ try{const r=await fetch(a.browser_download_url);if(!r.ok||!r.body)throw 0;const tot=+r.headers.get('content-length')||a.size||0,rd=r.body.getReader(),ch=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;say('Baixando… '+(tot?Math.min(99,Math.round(got*100/tot))+'%':Math.round(got/1048576)+' MB'))}
+  say('Preparando…');const u=new Uint8Array(got);let o=0;ch.forEach(c=>{u.set(c,o);o+=c.length});let bin='';for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
+  const w=await FS.writeFile({path:'BrutalChess.apk',data:btoa(bin),directory:'CACHE'});
+  say('Abrindo o instalador…');await FO.open({filePath:w.uri,contentType:'application/vnd.android.package-archive'});say('Toque em Instalar. Sua conta é mantida.')}
+ catch(e){say('Não consegui instalar por aqui. Tente de novo ou permita "Instalar apps desconhecidos" para o BrutalChess.')}}
+
 document.addEventListener('click',e=>{if(e.target.closest('#bcApk'))bcApk()});
 setTimeout(async()=>{try{if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))return;const AP=Capacitor.Plugins&&Capacitor.Plugins.App,info=AP&&await AP.getInfo(),cur=info?+info.build:0;if(!cur)return;const r=await fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json());const v=+((r.body||'').match(/v=(\d+)/)||[])[1];if(v>cur&&typeof toast==='function')toast('Nova versão do app disponível. Veja em Configurações → Baixar o app mais recente.')}catch(e){}},9000);
 ;try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.documentElement.classList.add('bc-native')}catch(e){}

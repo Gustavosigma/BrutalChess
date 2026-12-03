@@ -26,6 +26,7 @@ jobs:
           npm install --no-audit --no-fund
           npx cap add android
           cp google-services.json android/app/google-services.json
+          sed -i 's#<application#<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application#' android/app/src/main/AndroidManifest.xml
           R=android/app/src/main/res; rm -rf $R/mipmap-anydpi-v26 $R/mipmap-*/ic_launcher*; cp -r icons/res/* $R/
           npx cap sync android
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/;s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
