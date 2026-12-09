@@ -3,6 +3,8 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [x] Aulas (PC) trilha estilo Aprender — feito 09/12.
+- [ ] Puzzles (PC) igual chess.com: painel direito do mesmo estilo (coach+balão, trilha/progresso, barra de baixo). Dono acha o atual feio/estranho.
 - [ ] Poluição visual (varredura 09/12): Análise e Torneios com metade direita vazia no PC; Perfil mostra card "Prévia de efeitos TEMPORÁRIO" a todos (regra: não apagar PREVIA_FX — perguntar se pode esconder p/ não-dono); 3 "Meta" repetidas no Perfil.
 - [ ] Arena Arcade: ícones dos minigames confusos → miniaturas animadas simples (tipo thumbnail de vídeo) que mostram o jogo.
 - [ ] Análise igual ao vídeo do chess.com: texto do coach digitando, animação fluida entre lances, mesmo layout. (vídeo da análise: pedir de novo se não estiver em uploads)

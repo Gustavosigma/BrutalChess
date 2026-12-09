@@ -291,3 +291,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 09/12: Bots online refeitos: erros proporcionais ao rating, sem trocar peça maior por peão defendido acima de 600, pensam ~5s no meio-jogo.
 - 09/12: Início enxuto para iniciantes; miniaturas dos minigames limpas + animação do Salto do Cavalo.
 - 09/12: Varredura visual: sequência removida da barra lateral (já está no Início); Detector de Trapaça com miniatura de dois tabuleiros.
+- 09/12: Aulas no PC em trilha estilo Aprender do chess.com (tabuleiro + painel com Lumi, fases em losango, Próxima Aula, botão lista).
