@@ -29,3 +29,8 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - 09/12 Botão Atualizar não fecha mais partida em andamento (atualiza ao fim dela).
 - [x] Aulas PC: redesign painel trilha (cartão minimalista estilo chess.com, cores harmônicas c/ tabuleiro, avatar Lumi melhor, interação fluida)
 - [x] Aulas: ao passar p/ próxima aula a interface não atualiza (trilha/coach/título)
+- [ ] Aulas: alvos viram estrelas de verdade; Lumi reage a lance errado; interação mais fluida/bonita
+- [ ] Aulas trilha: hover rápido pisca; caminho concluído colorido; harmonia geral da tela (chess.com, colorido, minimalista)
+- [ ] Aulas: setas de módulo piscam/misturam aulas; centralizar/simetria; tons do painel seguir tema do tabuleiro (usuário usa marrom)
+- [ ] Varredura geral: bugs, poluição visual, segurança (pedido 09-12)
+- [ ] Ideias diferencial: destaque/canal de análise (chessSigma), rede social do site (aguardar domínio)
