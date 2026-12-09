@@ -789,7 +789,7 @@ html::-webkit-scrollbar-thumb:hover{background:#343d4e}
  #aiBtn{width:48px!important;height:48px!important;right:12px!important;bottom:calc(84px + env(safe-area-inset-bottom))!important}#aiBtn svg{width:22px;height:22px}}
 @media (max-width:700px){.player{min-height:52px;padding:6px 2px}.player .ava,.player .pav{width:40px!important;height:40px!important;border-radius:11px}.player .nm{font-size:15px}.capg i{width:15px!important;height:15px!important}
  #postRow{gap:8px}#postRow .btn{padding:10px 8px;font-size:14px;flex:1;min-width:0}#postRow .btn svg{width:17px;height:17px}}
-#tut .tava.react{animation:tavaReact .75s cubic-bezier(.3,1.5,.5,1)}@keyframes tavaReact{0%{transform:scale(.6) rotate(-12deg);opacity:.3}45%{transform:scale(1.12) translateY(-8px) rotate(6deg);opacity:1}70%{transform:scale(.96) rotate(-3deg)}100%{transform:none}}
+#tut .tava.react{animation:tavaReact .9s ease-out}@keyframes tavaReact{0%{transform:scale(.97);opacity:.6}100%{transform:none;opacity:1}}
 .avp button img{animation:avbreath2 4.5s ease-in-out infinite}.avp button:nth-child(2n) img{animation-delay:-1.5s}.avp button:nth-child(3n) img{animation-delay:-3s}.avp button:hover img{animation:avhop .5s ease}.avp button.on img{animation:avhop .55s cubic-bezier(.3,1.6,.5,1),avbreath2 4.5s ease-in-out .6s infinite}@keyframes avhop{40%{transform:translateY(-6px) scale(1.06)}}
 .frme{display:flex;align-items:center;gap:10px;background:var(--s2);border-radius:12px;padding:10px 12px}.frme b{flex:1;font:800 18px/1 var(--wm);color:var(--br)}.frrow{cursor:default}
 .trust{display:grid;grid-template-columns:1fr 1fr;gap:6px}.trust span{display:flex;align-items:center;gap:6px;font-size:12.5px;background:#7cb3421a;color:#bfe3a0;border-radius:10px;padding:8px}.trust svg{width:15px;height:15px;flex:none}.qmfb{margin-top:12px;background:var(--s2);border-radius:12px;padding:12px}
@@ -817,7 +817,7 @@ html::-webkit-scrollbar-thumb:hover{background:#343d4e}
 @keyframes flick{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(-3deg)}}
 .hn-bar{display:block;height:6px;border-radius:9px;background:#ffffff10;margin-top:6px;overflow:hidden}.hn-bar i{display:block;height:100%;background:linear-gradient(90deg,#f4b73a,#ff8a3a);border-radius:9px}
 #homeCoach img.fen{cursor:pointer;transition:transform .25s var(--ease);transform-origin:50% 90%}#homeCoach img.fen:hover{transform:rotate(-3deg) scale(1.04)}
-#homeCoach img.fen{transition:opacity .12s;transform-origin:50% 95%;animation:wIdle 2.8s ease-in-out infinite}@keyframes wIdle{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-3px) rotate(-1.5deg) scale(1.01)}50%{transform:translateY(0) rotate(0) scale(1,.99)}75%{transform:translateY(-2px) rotate(1.5deg) scale(1.01)}}#homeCoach img.fen:hover{animation-duration:1.2s}#homeCoach img.wfade{opacity:.35}#homeCoach img.wjump{animation:wjump .55s cubic-bezier(.3,1.6,.5,1)}@keyframes wjump{0%{transform:translateY(0) scale(.95,1.05)}40%{transform:translateY(-14px) scale(1.04,.97)}70%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}#homeCoach img.wtilt{animation:wtilt .9s ease-in-out}@keyframes wtilt{30%{transform:rotate(-8deg)}60%{transform:rotate(4deg)}100%{transform:none}}#homeCoach img.wshake{animation:wshake .45s ease-in-out}@keyframes wshake{20%,60%{transform:translateX(-5px) rotate(-2deg)}40%,80%{transform:translateX(5px) rotate(2deg)}}
+#homeCoach img.fen{transition:opacity .12s;transform-origin:50% 95%;animation:wIdle 2.8s ease-in-out infinite}@keyframes wIdle{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-3px) rotate(-1.5deg) scale(1.01)}50%{transform:translateY(0) rotate(0) scale(1,.99)}75%{transform:translateY(-2px) rotate(1.5deg) scale(1.01)}}#homeCoach img.fen:hover{animation-duration:1.2s}#homeCoach img.wfade{opacity:.35}#homeCoach img.wjump{animation:wjump .55s cubic-bezier(.3,1.6,.5,1)}@keyframes wjump{0%{transform:translateY(0) scale(.95,1.05)}40%{transform:translateY(-14px) scale(1.04,.97)}70%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}#homeCoach img.wtilt{animation:wtilt .9s ease-in-out}@keyframes wtilt{30%{transform:rotate(-8deg)}60%{transform:rotate(4deg)}100%{transform:none}}#homeCoach img.wshake{animation:wshake .45s ease-in-out}@keyframes wshake{30%{transform:translateX(-1.5px)}70%{transform:translateX(1.5px)}}
 #homeCoach img.wenter{animation:wenter .9s cubic-bezier(.2,1.4,.4,1) both}@keyframes wenter{0%{opacity:0;transform:translateY(30px) scale(.7)}60%{opacity:1;transform:translateY(-6px) scale(1.05)}100%{transform:none}}
 .btn{transition:transform .12s ease,filter .15s ease,box-shadow .15s ease}.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
 .card{transition:border-color .2s,box-shadow .2s}.card:hover{border-color:#ffffff17}
@@ -2253,7 +2253,7 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
 #anGraph .gbk{fill:#262a32}#anGraph .gwh{fill:#e9e6df}
 #anGraph .gmid{stroke:#7f8794;stroke-dasharray:3 4;opacity:.55;stroke-width:1}
 #anGraph .gph{stroke:#0b0d11;stroke-opacity:.35;stroke-width:1;stroke-dasharray:2 3}
-#anGraph .gpt{font:700 9px var(--font);letter-spacing:.06em;text-transform:uppercase;fill:#8a929e;paint-order:stroke;stroke:#262a32;stroke-width:3px}
+#anGraph .gpt{font:700 9px var(--font);letter-spacing:.06em;text-transform:uppercase;fill:#8a929e;opacity:.85}
 #anGraph .gmk{stroke:#0b0d11;stroke-width:1.5}
 #anGraph .gc{transition:transform .22s cubic-bezier(.2,.8,.3,1)}#anGraph.drag .gc{transition:none}
 #anGraph .gc line{stroke:var(--br);stroke-width:2}#anGraph .gc circle{fill:#fff;stroke:var(--br);stroke-width:2.5;transition:cy .22s}
@@ -2564,7 +2564,7 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
  .gmbar button:active{background:#ffffff12}
  .gmbar button:disabled{opacity:.3}
  .gmbar.post button{font-size:11px}
- .gmbar.post button.gpri{flex:2.2 1 0;flex-direction:row;gap:8px;background:var(--br);color:#fff;font:800 15px/1 var(--font);margin:3px 4px 3px 0;border-radius:12px}
+ .gmbar.post{flex-wrap:wrap;height:auto;row-gap:4px}.gmbar.post button{height:48px}.gmbar.post button.gpri{flex:1 1 100%;height:46px;justify-content:center;flex-direction:row;gap:8px;background:var(--br);color:#fff;font:800 15px/1 var(--font);margin:0 2px;border-radius:10px}
  .gmbar.post button.gpri svg{width:19px;height:19px}
  .gmbar.post button.gold{color:var(--gold)}
  body.lock[data-lay=game] #playLive>#liveRow,body.lock[data-lay=game] #playLive>#plNav,body.lock[data-lay=game] #playLive>#plX,body.lock[data-lay=game] #playLive>#playCoach,body.lock[data-lay=game] #playLive>#postRow,body.lock[data-lay=game] #playLive>#plInfo,body.lock[data-lay=game] #playLive>#playMoves,body.lock[data-lay=game] #plVerdict{display:none!important}
@@ -3344,4 +3344,4 @@ html,body{overflow-x:clip}
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=d6682cc6"></script>
+<script src="app.js?v=c9298568"></script>
