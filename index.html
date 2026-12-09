@@ -3158,6 +3158,56 @@ html,body{overflow-x:clip}
 .lt-b .go{background:#ff6a2b;color:#fff;box-shadow:0 5px 0 #b84a10}.lt-b .go:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a10}
 #v-aberturas.lslist .lt-back{display:inline-flex}.lt-back{display:none;margin-bottom:12px}
 
+/* prévia de efeitos: só o dono vê (painel mantido) */
+html:not(.bcown) #prevFxCard{display:none!important}
+
+/* Trilha própria BrutalChess: caminho luminoso + medalhões */
+.lt-w{background:radial-gradient(60% 45% at 50% 70%,#ff6a2b14,transparent 70%),radial-gradient(120% 80% at 50% 0%,#20232a,#15171b 70%)}
+.lt-w::before{content:"";position:sticky;top:0;display:block;height:0;}
+.ltp{position:relative;margin:0 auto;width:100%}
+.ltp::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff0d 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask:linear-gradient(#0000,#000 20%,#000 80%,#0000);mask:linear-gradient(#0000,#000 20%,#000 80%,#0000)}
+.ltp svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.ltp .rail{fill:none;stroke:#ffffff14;stroke-width:6;stroke-linecap:round}
+.ltp .glow{fill:none;stroke:url(#ltG);stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 6px #ff6a2b99);transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)}
+.ltm{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;padding:0;background:none;cursor:pointer;z-index:1;animation:ltIn .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--k)*55ms)}
+@keyframes ltIn{from{opacity:0;transform:translateY(18px) scale(.6)}to{opacity:1;transform:none}}
+.ltm .md{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#3a3e47,#22252b 62%,#181a1f);box-shadow:inset 0 1px 0 #ffffff1a,inset 0 -4px 10px #0007,0 10px 22px #0008;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.ltm .md::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px solid #ffffff12}
+.ltm i{width:44%;height:44%;background-size:contain;background-repeat:no-repeat;background-position:center;opacity:.38;filter:grayscale(1) drop-shadow(0 2px 2px #0008);transition:opacity .3s,filter .3s}
+.ltm:hover .md{transform:translateY(-4px) scale(1.06);box-shadow:inset 0 1px 0 #ffffff22,inset 0 -4px 10px #0007,0 16px 30px #000a}
+.ltm:hover i{opacity:.7}
+.ltm.done .md{background:radial-gradient(circle at 35% 28%,#ffe2ae,#f0a845 48%,#b8681c 100%);box-shadow:inset 0 1px 0 #fff6,inset 0 -5px 10px #7a3e0b88,0 10px 24px #f0a84533}
+.ltm.done .md::before{border-color:#fff5}
+.ltm.done i{opacity:1;filter:drop-shadow(0 2px 2px #7a3e0b99)}
+.ltm.nx{width:92px;height:92px;margin:-46px 0 0 -46px;z-index:2}
+.ltm.nx .md{background:radial-gradient(circle at 35% 28%,#ffb27a,#ff6a2b 52%,#c2410c);box-shadow:inset 0 1px 0 #fff8,inset 0 -6px 12px #8a2c0688,0 14px 34px #ff6a2b66;animation:ltBob 3.2s ease-in-out infinite}
+.ltm.nx i{opacity:1;filter:drop-shadow(0 3px 3px #7a240599)}
+.ltm.nx::before,.ltm.nx::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ff8a52;opacity:0;animation:ltRing 2.6s cubic-bezier(.22,1,.36,1) infinite}
+.ltm.nx::after{animation-delay:1.3s}
+@keyframes ltRing{0%{opacity:.7;transform:scale(.92)}100%{opacity:0;transform:scale(1.55)}}
+@keyframes ltBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.ltm .lb{position:absolute;top:50%;transform:translateY(-50%);width:120px;font:700 12.5px/1.3 var(--font);color:#8d95a1;text-align:left;pointer-events:none;transition:color .2s}
+.ltm.r .lb{left:calc(100% + 12px)}.ltm.l .lb{right:calc(100% + 12px);text-align:right}
+.ltm.done .lb{color:#d8c3a4}.ltm.nx .lb{color:#fff;font-size:14px}
+.ltm.nx .lb small{display:block;color:#ff8a52;font:800 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.ltm:hover .lb{color:#fff}
+@media (prefers-reduced-motion:reduce){.ltm,.ltm.nx .md,.ltm.nx::before,.ltm.nx::after{animation:none}.ltp .glow{transition:none}}
+
+/* trilha: 2D com relevo (medalhão com espessura, peça chapada) */
+.ltm .md{background:linear-gradient(#3a3e47,#2c3038);box-shadow:inset 0 1.5px 0 #ffffff1f,0 6px 0 #1a1c21,0 12px 16px #0007;transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s}
+.ltm .md::before{inset:6px;border:1.5px solid #00000030;box-shadow:inset 0 1px 0 #ffffff10}
+.ltm i{width:50%;height:50%;opacity:.5;filter:grayscale(.6) drop-shadow(0 1.5px 0 #0006)}
+.ltm:hover .md{transform:translateY(-4px);box-shadow:inset 0 1.5px 0 #ffffff26,0 10px 0 #1a1c21,0 18px 22px #0008}
+.ltm:active .md{transform:translateY(3px);box-shadow:inset 0 1.5px 0 #ffffff1f,0 3px 0 #1a1c21,0 6px 10px #0007}
+.ltm.done .md{background:linear-gradient(#f2b866,#de9440);box-shadow:inset 0 1.5px 0 #fff7,0 6px 0 #9a5a1c,0 12px 16px #0007}
+.ltm.done:hover .md{box-shadow:inset 0 1.5px 0 #fff8,0 10px 0 #9a5a1c,0 18px 22px #0008}
+.ltm.done i{opacity:1;filter:drop-shadow(0 1.5px 0 #8a4f1a)}
+.ltm.nx .md{background:linear-gradient(#ff8a47,#f2661f);box-shadow:inset 0 2px 0 #ffffff70,0 7px 0 #a8400f,0 14px 22px #ff6a2b44}
+.ltm.nx:hover .md{box-shadow:inset 0 2px 0 #ffffff80,0 11px 0 #a8400f,0 20px 26px #ff6a2b55}
+.ltm.nx i{opacity:1;filter:drop-shadow(0 2px 0 #9c3a0c)}
+.ltm.nx::before,.ltm.nx::after{display:none}
+.ltp .glow{filter:none;stroke-width:5}.ltp .rail{stroke-width:5}
+
 </style>
 
 <div class="app">
@@ -3440,4 +3490,4 @@ html,body{overflow-x:clip}
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=8e8c7c8a"></script>
+<script src="app.js?v=64e94b36"></script>
