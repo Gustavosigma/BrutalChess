@@ -667,6 +667,9 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.025
 .ddot{position:absolute;width:30%;height:30%;border-radius:50%;background:#0008}
 /* modo análise dentro da partida */
 #plAnBtn.on{background:#2a1712;border-color:#ff5a3a66;color:#ffb39f}
+@media (min-width:901px) and (hover:hover){#plNav #pvFirst,#plNav #pvPrev,#plNav #pvNext,#plNav #pvLast,#plNav .kbh{display:none!important}}
+#playLive:has(#postRow:not([hidden])) #plAnBtn{display:none!important}
+#playLive:has(#postRow:not([hidden])) #plNav:not(:has(> :not(#plAnBtn):not(#pvFirst):not(#pvPrev):not(#pvNext):not(#pvLast):not(.kbh))){display:none!important}
 #bMg.shooting{cursor:crosshair}.shootcv{position:absolute;inset:0;width:100%;height:100%;z-index:50;border-radius:inherit;touch-action:none}.bhole{position:absolute;width:12.5%;height:12.5%;pointer-events:none;z-index:9;background:radial-gradient(circle,#000 0 9%,#3a1a10 10% 16%,transparent 17%),radial-gradient(circle,#ffcf6b88 0,transparent 45%);animation:bhole .6s ease-out forwards}@keyframes bhole{0%{transform:scale(1.4);opacity:1}100%{transform:scale(1);opacity:0}}
 .xnote{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:#16202c;color:#b9c6d6;font-size:13.5px}.xnote svg{width:18px;height:18px;flex:none;color:var(--blue);margin-top:1px}
 .xlivestats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.xlivestats:empty{display:none}.xlivestats div{background:var(--s2);border-radius:10px;padding:10px;text-align:center}.xlivestats b{display:block;font:800 20px/1 var(--wm)}.xlivestats span{font-size:11.5px;color:var(--mut)}
@@ -2214,6 +2217,7 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
 #anCoach.rvon .rvh{display:flex}#anCoach.rvon .who{display:none}
 #anCoach .rvh>img,#anCoach .rvh>svg{width:24px;height:24px;flex:none}
 #anCoach .rvh .hl{flex:1;min-width:0;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:901px){#anCoach .rvh .hl{white-space:normal;overflow:visible;line-height:1.25}}
 #anCoach .rvh .hl b{font:500 18px/1 var(--disp);letter-spacing:.02em;margin-right:2px}
 #anCoach .evc{flex:none;margin-left:auto;font:600 13px/1 var(--disp);letter-spacing:.02em;padding:5px 7px;border-radius:5px;background:#eceae4;color:#16181d;font-variant-numeric:tabular-nums}
 #anCoach .evc.bk{background:#14171d;color:#eceae4;box-shadow:inset 0 0 0 1px #ffffff26}
@@ -2311,6 +2315,7 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
 .rvmd{font-size:12.5px;color:var(--mut);font-weight:600}.rvmd b{font:600 13px var(--font);color:var(--ink)}
 .rvcta{position:sticky;bottom:0;z-index:2;display:grid;gap:8px;padding:10px 0 4px;background:var(--rvbg,#0d1015);animation:rvin .5s var(--ease) both;animation-delay:.95s}
 .rvcta .btn.lg{min-height:52px;font-size:16px}
+@media (min-width:901px){#anSum .rvsg{display:none}.rvcta{position:static;padding-top:4px}}
 .rvcta2{display:flex;gap:8px}.rvcta2 .btn{flex:1;justify-content:center}
 .rvdp{margin:0;color:var(--dim);text-align:center}
 .rvcard{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:10px;border:1px solid #ffffff14}
@@ -4995,7 +5000,7 @@ function bookMove(B){const h=PL.c.history();const side=PL.c.turn();for(const id 
 async function botMove(){const myTok=PL.cancelBot||0;PL.thinking=true;plPlayers();const B=botById(PL.bot),fen=PL.c.fen(),t0=performance.now();let u=null;const ms=PL.c.moves({verbose:true});
  const bk=bookMove(B);if(bk){const m=new Chess(fen).move(bk);if(m)u=m.from+m.to+(m.promotion||'')}
  if(!u)u=await botPick(B,fen,Eng);if(!u)u=miniBest(fen,B.e>1000?3:2)
- if(B.ghost&&window.ghostErr){try{const e=ghostErr(fen,u);if(e)u=e}catch(x){}}
+ if(B.ghost&&window.ghostErr){try{const e=await ghostErr(fen,u);if(e)u=e}catch(x){}}
  const sp=B.spd||450,think=B.ghost?ghostThink(performance.now()-t0,u):(PL.tc?Math.min(sp,PL.tc<=60?140:260):sp)+Math.random()*(PL.tc?220:sp*.6)-(performance.now()-t0);if(think>0)await sleep(think);
  if(PL.an){PL.thinking=false;const tt=setInterval(()=>{if(!PL.an){clearInterval(tt);if(PL.c&&PL.c.fen()===fen&&!PL.over)botMove()}},400);return}
  if(!PL.c||PL.c.fen()!==fen||PL.over||(PL.cancelBot||0)!==myTok){if((PL.cancelBot||0)===myTok)PL.thinking=false;return}if(PL.vi!=null)plView(null);
@@ -5095,7 +5100,7 @@ function pzSolved(){PS.done=true;act();mascotReact(PS.failed?'h':'w');const clea
 async function pzNext(){if(PS.force!=null){const id=PS.force;PS.force=null;await loadBand(Math.floor(id/10000));const p=pzById(id);if(p)return pzLoad(p,id)}PS.isPotd=false;
  if(PS.mode==='mine'){const L=S.mypz.filter(p=>!p.ok);if(!L.length){PS.c=null;bPz.set(new Chess().fen(),null,{anim:false});pzCoach.say('Você não tem erros para treinar agora. Analise partidas suas e eu transformo seus erros em puzzles!','h','info');return}const q=L[0]===PS.mine&&L.length>1?L[1]:rnd(L);PS.mine=q;return pzLoad([q.fen,q.best,q.r||1200,'',"mine",q.alt||[]],null)}
  const t=PS.mode==='rush'?PS.rush.r:PS.mode==='free'?S.pr+Math.random()*600-300:S.pr;const thm=PS.mode==='mates'?'mate':PS.theme;let id=null;if(PS.pre&&PS.pre.key===PS.mode+thm&&!PS.recent.has(PS.pre.id)&&PS.mode!=='rush'){id=PS.pre.id;PS.pre=null}else{id=await pickPz(t,thm,PS.recent)}if(id==null){pzCoach.say('Não encontrei puzzles com esse filtro.','s','bad');return}pzLoad(pzById(id),id)}
-$('#pzNext').onclick=()=>{clearTimeout(PS.autoT);if(PS.mode==='rush')return;snd('click');if(!PS.done&&!PS.failed&&PS.mode==='rated'&&PS.step>0){pzRate(0);S.pst=0;S.pf++;save()}pzNext()};
+$('#pzNext').onclick=()=>{clearTimeout(PS.autoT);if(PS.mode==='rush')return;snd('click');if(PS.p&&!PS.done&&!PS.failed&&PS.mode==='rated'&&!PS.isPotd){pzRate(0);S.pst=0;S.pf++;save();toast('Puzzle pulado','Pular conta como erro no rating.','info')}pzNext()};
 $('#pzHint').onclick=()=>{if(PS.done||PS.busy||!PS.c)return;PS.hint++;snd('pop');if(PS.hint===1&&!PS.failed&&PS.mode!=='rush'){PS.failed=true;if(PS.mode==='rated'||PS.mode==='mates')pzRate(0);S.pst=0;S.pf++;save();pzStats()}const u=PS.sol[PS.step];
  if(PS.hint===1){bPz.marks={[u.slice(0,2)]:'hint'};bPz.render();pzCoach.say('Dica: mova a peça que está piscando.','t','info')}else{bPz.arrows=[[u.slice(0,2),u.slice(2,4),'#7cb342']];bPz.render();pzCoach.say('Siga a seta!','h','info')}};
 $('#pzSol').onclick=async()=>{if(PS.done||!PS.c||PS.mode==='rush'||PS.busy)return;if(!PS.failed&&PS.mode==='rated'){pzRate(0);S.pst=0;S.pf++;save()}PS.failed=true;PS.busy=true;
@@ -7431,12 +7436,12 @@ function aiToggle(){let x=$('#aiBox');if(x){x.remove();return}snd('click');x=doc
   if(AIS){try{const sys=`Você é o Fenrir, lobo mascote do site de xadrez BrutalChess: frio, direto, confiante, com humor seco. Responda em português do Brasil, em até 150 palavras, sem markdown, com personalidade. Pode responder qualquer assunto (escola, curiosidades, contas, conversa), com foco em xadrez quando fizer sentido. Recuse apenas conteúdo sexual, violento ou indecente. O site tem: Jogar contra bots (200 a 3000), Puzzles (Classificado, Rush, Mates, Meus erros), Análise de partidas e Raio-X de conta do Chess.com/Lichess, Aulas (regras, finais, 13 aberturas), Torneios (copa contra bots, com amigos), Assistir (partidas lendárias, Lichess TV), Minigames, Perfil com conquistas e baú diário. Setas com botão direito no tabuleiro. Jogador: ${S.name}, nível ${lvlOf(S.xp)}, rating de puzzles ${Math.round(S.pr)}.`;
     const msgs=[{role:'user',content:sys+'\n\nPergunta: '+AIH[0].content},...AIH.slice(1)];const r=await AIS(msgs.slice(-12),{cache:false,modelTier:'quick',onText:u=>{m.textContent=u.text}});m.textContent=r.text;AIH.push({role:'assistant',content:r.text});return}catch(err){if(err&&err.code==='not_granted')AIS=null}}
   if(!AIS&&onWeb&&!AIBAD.test(AIN(q))&&!aiMath(q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''))){try{const ctx=`Você é o Fenrir, lobo mascote e treinador do site de xadrez BrutalChess. Personalidade: confiante, marrento na medida, gírias brasileiras leves, mas acolhedor. Responda em português do Brasil, natural, como um amigo de verdade numa conversa, em até 90 palavras, sem markdown. Tenha opinião própria, faça perguntas de volta, lembre o que foi dito antes e reaja ao humor da pessoa (se ela estiver mal ou frustrada, acolha primeiro, pergunte o motivo e só depois sugira algo). Fale de qualquer assunto que a pessoa quiser: vida, escola, jogos, curiosidades, xadrez. Recuse apenas conteúdo sexual ou violento explícito. Nunca diga 'reformula' nem fuja da pergunta: responda direto. Sobre fatos atuais (rankings, campeões, torneios, notícias): se vierem INFORMAÇÕES ATUALIZADAS abaixo, responda com base nelas, direto e com confiança, citando placar/resultado quando houver; se não vierem, dê o último dado que você conhece e a data aproximada, sem inventar e sem mandar a pessoa pesquisar. Referências: Magnus Carlsen é o nº 1 do mundo há mais de uma década; Hikaru Nakamura, Fabiano Caruana, Arjun Erigaisi, Gukesh e Alireza Firouzja estiveram no top 5 em 2025; Gukesh foi campeão mundial clássico em 2024. Jogador: ${S.name}, nível ${lvlOf(S.xp)}, rating de puzzles ${Math.round(S.pr)}${S.cr?', rating contra bots '+S.cr:''}${PL.c&&!PL.over&&curView==='jogar'?`, está jogando agora contra ${PL.net?PL.net.opp:botById(PL.bot).n} (lance ${Math.ceil(PL.c.history().length/2)})`:''}. O site tem: Jogar (bots de 200 a 3000, online com amigos/rápida/Lichess), Puzzles, Análise com Stockfish e Raio-X de conta, Aulas, Torneios, Assistir (TV ao vivo), Minigames, Damas.`;
- const ask=async(tries)=>{for(let k=0;k<tries;k++){const gap=(window._aiLast||0)+(k?2500:0)-Date.now();if(gap>0){aiTyp(m);await new Promise(z=>setTimeout(z,gap))}window._aiLast=Date.now();try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),9000);const body=JSON.stringify({model:'openai',messages:[{role:'system',content:ctx+`\n\nData de hoje: ${new Date().toLocaleDateString('pt-BR')}.`+(window._aiCtx||'')},...AIH.slice(-14)],max_tokens:600,private:true,referrer:'brutalchess'});
+ const ask=async(tries)=>{for(let k=0;k<tries;k++){const gap=(window._aiLast||0)+(k?3500+k*2500:3200)-Date.now();if(gap>0){aiTyp(m);await new Promise(z=>setTimeout(z,gap))}window._aiLast=Date.now();try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),9000);const body=JSON.stringify({model:'openai',messages:[{role:'system',content:ctx+`\n\nData de hoje: ${new Date().toLocaleDateString('pt-BR')}.`+(window._aiCtx||'')},...AIH.slice(-14)],max_tokens:600,private:true,referrer:'brutalchess'});
    const r=await fetch('https://text.pollinations.ai/openai?referrer=brutalchess',{method:'POST',headers:{'Content-Type':'application/json'},body,signal:ctl.signal});clearTimeout(to);
    if(r.ok){const j=await r.json().catch(()=>null);const t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&String(j.choices[0].message.content||'').trim();if(t)return t}
    if(r.status===429||r.status>=500){aiTyp(m);window._aiLast=Date.now();continue}}catch(e){await new Promise(z=>setTimeout(z,1500))}
-   try{const gc=new AbortController();setTimeout(()=>gc.abort(),9000);const g=await fetch('https://text.pollinations.ai/'+encodeURIComponent(ctx+'\n\nConversa:\n'+AIH.slice(-8).map(h=>(h.role==='user'?'Jogador: ':'Fenrir: ')+h.content).join('\n')+'\nFenrir:')+'?model=openai&private=true&referrer=brutalchess',{signal:gc.signal});if(g.ok){const t=(await g.text()).trim();if(t&&!/^\s*[{<]/.test(t))return t}}catch(e){}}return null};
- window._aiCtx=await aiFresh(q).catch(()=>'');const t=await ask(3);window._aiFail=!t;if(t&&t.length<1600&&!AIBAD.test(AIN(t))){m.textContent=t.replace(/\*\*/g,'');AIH.push({role:'assistant',content:t});return}}catch(e){}}
+   if(k<tries-1)continue;try{const gc=new AbortController();setTimeout(()=>gc.abort(),9000);const g=await fetch('https://text.pollinations.ai/'+encodeURIComponent(ctx+'\n\nConversa:\n'+AIH.slice(-8).map(h=>(h.role==='user'?'Jogador: ':'Fenrir: ')+h.content).join('\n')+'\nFenrir:')+'?model=openai&private=true&referrer=brutalchess',{signal:gc.signal});if(g.ok){const t=(await g.text()).trim();if(t&&!/^\s*[{<]/.test(t))return t}}catch(e){}}return null};
+ window._aiCtx=await aiFresh(q).catch(()=>'');const t=await ask(5);window._aiFail=!t;if(t&&t.length<1600&&!AIBAD.test(AIN(t))){m.textContent=t.replace(/\*\*/g,'');AIH.push({role:'assistant',content:t});return}}catch(e){}}
   const qn0=AIN(q);if(AIBAD.test(qn0)){const t='Isso eu não respondo. Pergunta outra coisa que eu ajudo.';m.textContent=t;AIH.push({role:'assistant',content:t});return}const mt=aiMath(q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''))||aiMath(qn0);if(mt){m.textContent=mt;AIH.push({role:'assistant',content:mt});return}
   const qn=aiFix(qn0);let xr=null;for(const it of AIX){if(it[0].test(qn)){const t=it[1](qn);if(t){xr=[t,it[2],it[3]];break}}}if(xr){AIM.last=/triste|mal|cansad/.test(qn)?'mal':/como (voce )?(esta|ta|vai)|tudo bem|suave|beleza|de boa/.test(qn)?'askhow':null;m.textContent=xr[0];if(xr[1]){const bt=document.createElement('button');bt.className='btn sm pri';bt.style.marginTop='8px';bt.textContent=xr[2];bt.onclick=()=>{location.hash=xr[1];$('#aiBox')&&$('#aiBox').remove()};m.appendChild(document.createElement('br'));m.appendChild(bt)}AIH.push({role:'assistant',content:xr[0]});return}
   const f=AIFAQ.find(([re])=>re.test(qn));let wk=null;if(!f&&window._aiFail&&(/^(o que e|oque e|quem (e|foi)|significado|defin)/.test(qn0))&&(/\?/.test(q)||/^(o que|oque|quem|qual|quais|como|onde|quando|por ?que|porque|explica|explique|me (fala|conta|explica)|voce sabe|sabe|significado|defin|historia d|fala sobre)/.test(qn0))&&qn0.split(' ').length>=2){m.textContent='Deixa eu ver…';wk=await aiWiki(qn0)}const off=false;const t=f?f[1]():wk?wk:rnd(['Não peguei direito. É sobre abertura, tática, final, regra, algum jogador ou alguma parte do site?','Reformula pra mim? Posso falar de regras, aberturas, jogadores famosos, seu progresso ou te indicar um bot.','Essa eu não sei responder ainda. Tenta: "qual bot pra mim?", "como anda o cavalo", "quem é Carlsen" ou "meu progresso".']);m.textContent=t;AIH.push({role:'assistant',content:t})}}
@@ -9133,7 +9138,7 @@ var FRIG=(()=>{
   box.querySelector('#pztGo').onclick=()=>{snd('click');show(false)};box.querySelector('#pztList').onclick=()=>{snd('click');show(false);const m=$('#pzModes');m&&m.scrollIntoView({block:'center'})}}
  function show(on){view.classList.toggle('trail',on);if(on)draw();else window.scrollTo(0,0)}
  const tl=view.querySelector('.play .tools:not([id])');if(tl){const b=document.createElement('button');b.className='btn sm';b.id='pzToTrail';b.setAttribute('aria-label','Escalada');b.innerHTML=icon('route')+'<span>Escalada</span>';b.onclick=()=>{snd('click');show(true)};tl.insertBefore(b,tl.firstChild)}
- let last='';const chk=()=>{const h=location.hash.replace('#','');if(h==='puzzles'&&last!=='puzzles')show(true);last=h};addEventListener('hashchange',chk);setTimeout(chk,300);
+ let last='';const chk=()=>{const h=location.hash.replace('#','');if(h==='puzzles'&&last!=='puzzles')show(innerWidth<981);last=h};addEventListener('hashchange',chk);setTimeout(chk,300);
  addEventListener('resize',()=>{if(view.classList.contains('trail')&&!view.hidden)draw()});
 })();
 /* ===== /pz_trail ===== */
@@ -9285,20 +9290,26 @@ function letterAv(n){const c=R(COLS),l=n.replace(/^xX/,'')[0].toUpperCase();retu
 /* fantasma */
 let G=null;
 function ghostOff(){document.body.classList.remove('ghost');const i=BOTS.findIndex(b=>b.id==='ghost');if(i>=0)BOTS.splice(i,1)}
+/* curva própria do fantasma: o motor escolhe entre lances "razoáveis" (tol) e os erros grandes vêm só de ghostErr (sem pb/rand do botCurve, que somavam e entregavam peça à toa) */
+window.ghostCurve=r=>({rand:0,sk:20,pb:0,mm:0,d:Math.max(4,Math.min(13,Math.round(1.5+r/200))),mp:r<1800?5:4,tol:Math.round(30+150*Math.exp(-(r-400)/700))});
+/* tempo humano: abertura 1–3 s (10 min), meio-jogo ~4–7 s, raramente >12 s; rating alto um pouco mais rápido; erro de "pressa" é rápido */
 window.ghostThink=(ms,u)=>{const s=PL.you==='w'?'b':'w',r=(G&&G.e)||1200,c=PL.c;if(!c)return 800;
- const gauss=()=>{let a=0;for(let i=0;i<6;i++)a+=Math.random();return (a-3)/1.0};const ln=k=>Math.exp(gauss()*k);
- const t=PL.tc?(PL.t[s]||PL.tc*1000):600000,ply=c.history().length,tot=PL.tc?PL.tc*1000+40*(PL.inc||0)*1000:600000;
- const rf=Math.max(.65,Math.min(1.45,1.3-(r-900)/2600))*(G&&G.tf||1);
- const h=c.history({verbose:true}),lm=h[h.length-1],nm=c.moves().length;
- const recap=u&&lm&&lm.captured&&u.slice(2,4)===lm.to;const chk=c.in_check();
+ const gauss=()=>{let a=0;for(let i=0;i<6;i++)a+=Math.random();return (a-3)/.707};const ln=k=>Math.exp(gauss()*k);
+ const inc=(PL.inc||0)*1000,tot=PL.tc?PL.tc*1000+40*inc:600000,t=PL.tc?(PL.t[s]||PL.tc*1000):600000;
+ const ply=c.history().length,h=c.history({verbose:true}),lm=h[h.length-1],nm=c.moves().length;
+ const recap=u&&lm&&lm.captured&&u.slice(2,4)===lm.to,chk=c.in_check();
+ const rf=Math.max(.8,Math.min(1.2,1.12-(r-1000)/4000))*(G&&G.tf||1);
+ const med=Math.min(8000,600+tot/(tot<=120000?110:120));
  let base;
- if(ply<10)base=Math.min(tot/90,2400)*(.55+Math.random()*.6);
- else if(chk&&nm<=3)base=Math.min(tot/120,1500)*ln(.35);
- else if(recap&&Math.random()<.8)base=Math.min(tot/110,1700)*ln(.35);
- else{const phase=ply<40?1.2:ply<70?1:.75;base=(t/(38+Math.max(0,24-ply/2)))*phase*ln(.42);if(nm>30)base*=1.1;if(Math.random()<.08)base*=2;if(Math.random()<.12)base*=.4}
- base*=rf;if(t<20000)base=Math.min(base,t/12);
- return Math.max(400,Math.min(base,t*.07,5000+tot/35))-(ms||0)};
-/* falhas humanas: pendurar peça / ignorar ameaça */
+ if(nm===1)base=300+Math.random()*500;
+ else if(G&&G.err)base=med*.4*ln(.35);
+ else if(ply<10)base=Math.min(1,Math.sqrt(tot/600000))*(900+Math.random()*1900)*(ply<4?.7:1);
+ else if(recap&&Math.random()<.85)base=med*.28*ln(.3);
+ else if(chk&&nm<=3)base=med*.35*ln(.3);
+ else{const ph=ply<20?.8:ply<60?1.1:.75;base=med*ph*ln(.45);if(Math.random()<.06)base*=1.8;if(Math.random()<.12)base*=.45}
+ base*=rf;if(t<30000)base=Math.min(base,t/25);
+ return Math.max(350,Math.min(base,med*2.2,t/10))-(ms||0)};
+/* falhas humanas: pendurar peça / ignorar ameaça (lossAfter = troca estática de 2 lances, em peões) */
 const PV={p:1,n:3,b:3,r:5,q:9,k:0};
 function lossAfter(fen,m){const c=new Chess(fen);const mv=c.move(m);if(!mv)return 99;let worst=0;
  for(const r of c.moves({verbose:true})){c.move(r);if(c.in_checkmate()){c.undo();return 99}let g=r.captured?PV[r.captured]:0;
@@ -9306,16 +9317,29 @@ function lossAfter(fen,m){const c=new Chess(fen);const mv=c.move(m);if(!mv)retur
   if(r.promotion)g+=8;
   c.undo();if(g>worst)worst=g}
  const gain=mv.captured?PV[mv.captured]:0;return worst-gain}
-window.ghostErr=(fen,u)=>{if(!G)return null;const c=new Chess(fen),ply=c.history().length||(+fen.split(' ')[5]-1)*2;if(ply<10||c.in_check())return null;
- G.since=(G.since||0)+1;const r=G.e||1200;const p=Math.max(.012,Math.min(.13,.12*Math.exp(-(r-700)/650)))*(G.since>=7?1.4:G.since<4?.3:1);if(Math.random()>p)return null;
- const ms=c.moves({verbose:true}).filter(m=>m.piece!=='k'&&m.from+m.to+(m.promotion||'')!==u);
- const nat=m=>{let s=0;const f=m.to.charCodeAt(0)-97,rk=+m.to[1];if(f>=2&&f<=5)s+=1;if(rk>=3&&rk<=6)s+=1;if(m.piece==='n'||m.piece==='b')s+=1;if(m.captured)s+=1;if(m.piece==='q')s-=1;return s};
- const lo=r>=1800?1:2,hi=r>=1800?3:r>=1300?5:9;const C=[];
- for(const m of ms.sort(()=>Math.random()-.5).slice(0,24)){const l=lossAfter(fen,m);if(l>=lo&&l<=hi)C.push([m,l,nat(m)])}
- if(!C.length)return null;C.sort((a,b)=>b[2]-a[2]||a[1]-b[1]);const pick=C[Math.floor(Math.random()*Math.min(3,C.length))][0];G.since=0;
- return pick.from+pick.to+(pick.promotion||'')};
+/* prob. por lance e perda máxima proporcionais ao rating; a perda real é conferida no motor (cp) antes de aceitar */
+window.ghostErr=async(fen,u)=>{if(!G)return null;G.err=0;const c=new Chess(fen),r=G.e||1200;
+ const ply=(+fen.split(' ')[5]-1)*2+(c.turn()==='b'?1:0);if(c.in_check()||ply<(r<800?8:12)||!u)return null;
+ if(PL.c&&PL.c.fen()===fen){const h=PL.c.history({verbose:true}),lm=h[h.length-1];if(lm&&lm.captured&&u.slice(2,4)===lm.to)return null}
+ G.since=(G.since||0)+1;const sp=G.since<4&&r>=600?.25:1;
+ const pB=Math.max(.0015,Math.min(.09,.085*Math.exp(-(r-400)/430)))*sp,pM=Math.max(.008,Math.min(.12,.11*Math.exp(-(r-400)/650)))*sp;
+ const x=Math.random(),kind=x<pB?'B':x<pB+pM?'M':null;if(!kind)return null;
+ const lo=kind==='B'?230:70,hi=kind==='M'?220:r<600?950:r<1000?650:r<1400?520:380;
+ const l0=lossAfter(fen,uciObj(u));
+ const nat=m=>{let s=Math.random()*1.5;const f=m.to.charCodeAt(0)-97,rk=+m.to[1];if(f>=2&&f<=5)s+=1;if(rk>=3&&rk<=6)s+=1;if(m.piece==='n'||m.piece==='b')s+=1;if(m.piece==='q')s-=1;return s};
+ const C=[];for(const m of c.moves({verbose:true})){if(m.piece==='k'||m.from+m.to+(m.promotion||'')===u)continue;
+  const ex=lossAfter(fen,m)-l0;
+  /* captura "sacrificando" peça maior (ex.: cavalo por peão defendido): só abaixo de 600 */
+  if(m.captured&&PV[m.piece]>PV[m.captured]&&ex>=1&&r>=600)continue;
+  if(kind==='B'?(ex>=2&&ex<=Math.round(hi/100)):(ex>=0&&ex<=2))C.push([m,nat(m)+(kind==='M'&&ex>=1?1:0)])}
+ if(!C.length)return null;C.sort((a,b)=>b[1]-a[1]);
+ const cpv=l=>l.t==='mate'?(l.v>0?3000:-3000):l.v;
+ const val=async mv=>{const d=new Chess(fen);if(!d.move(mv))return null;if(d.in_checkmate())return 3000;const e=await Eng.search(d.fen(),{skill:20,depth:8,multipv:1});return e&&e.lines&&e.lines[0]?-cpv(e.lines[0]):null};
+ const base=await val(uciObj(u));if(base==null||base<-600||base>900)return null;
+ for(const [m] of C.slice(0,4)){const v=await val(m);if(v==null)continue;const loss=base-v;if(loss>=lo&&loss<=hi){G.since=0;G.err=1;return m.from+m.to+(m.promotion||'')}}
+ return null};
 function startGhost(){ghostOff();const nm=nick(),r=Math.max(250,Math.min(2700,Math.round((S.cr||800)+N(-70,70))));
- const sty=['Posicional','Agressivo','Tático','Sólido'];G=mkBot('ghost',nm,r,'_g','',R(sty),'',false,500);G.n=nm;G.ghost=1;G.tf=.75+Math.random()*.55;G.since=0;BOTS.push(G);
+ const sty=['Posicional','Agressivo','Tático','Sólido'];G=mkBot('ghost',nm,r,'_g','',R(sty),'',false,500);Object.assign(G,ghostCurve(r));G.n=nm;G.ghost=1;G.tf=.85+Math.random()*.35;G.since=0;BOTS.push(G);
  try{const u=letterAv(nm);AV.ghost={n:u,h:u,t:u,s:u}}catch(e){}
  if(PL.net)netClose();PL.cup=null;PL.fr=null;PL.bot='ghost';PL.tc=TCV[0];PL.inc=TCV[1];PL.color='r';
  document.body.classList.add('ghost');document.body.classList.remove('phub');startGame(false)}
@@ -9396,7 +9420,7 @@ body.pm-on #playSetup{background:#13161c;border:1px solid #ffffff0c;border-radiu
 /* ===== pz_cc ===== */
 (()=>{const st=document.createElement('style');st.textContent=`
 #pcTop,#pcStats,#pcAct{display:none}
-@media (max-width:820px){
+@media (max-width:980px){
 body.pzcc #v-puzzles:not(.trail) #pcTop{display:flex}
 body.pzcc #v-puzzles:not(.trail) #pcStats{display:block}
 body.pzcc #v-puzzles:not(.trail) #pcAct{display:grid}
@@ -9404,6 +9428,20 @@ body.pzcc:not(.pzrush) #pzHud,body.pzcc #v-puzzles .play>div:first-child>.tools{
 body.pzcc #v-puzzles .side{display:none}
 body.pzcc.pcopt #v-puzzles .side{display:flex!important;flex-direction:column;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:78vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:#14171d;border-radius:20px 20px 0 0;box-shadow:0 -20px 40px #000a;animation:pcUp .32s cubic-bezier(.2,.7,.2,1)}
 body.pzcc.pcopt::after{content:"";position:fixed;inset:0;z-index:59;background:#0008;animation:pcFd .25s}
+}
+@media (min-width:981px){
+body.pzcc #v-puzzles:not(.trail) .play{grid-template-columns:minmax(0,var(--bw)) minmax(340px,420px);justify-content:center;align-items:stretch}
+body.pzcc #v-puzzles:not(.trail) .side{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:16px;background:#15181e;border:1px solid #ffffff0d;box-shadow:0 20px 40px -24px #000;min-height:calc(var(--bw) + 8px)}
+body.pzcc #v-puzzles:not(.trail) #pcTop{display:flex;margin:0;min-height:0}
+body.pzcc #v-puzzles:not(.trail) #pcStats{display:block;margin:0;padding:14px 14px 12px;border-radius:12px;background:#ffffff06;border:1px solid #ffffff0a}
+body.pzcc #v-puzzles:not(.trail) #pcAct{display:grid;margin:auto 0 0;padding-top:12px;border-top:1px solid #ffffff0d}
+body.pzcc #v-puzzles #pzCoach,body.pzcc #v-puzzles .side>.card,body.pzcc #v-puzzles .play>div:first-child>.tools{display:none!important}
+body.pzcc:not(.pzrush) #pzHud{display:none!important}
+body.pzcc #v-puzzles .side>.row{gap:8px;flex-wrap:wrap}body.pzcc #v-puzzles .side>.row select{min-width:0!important;flex:1 1 100%!important}body.pzcc #v-puzzles .side>.row #pzAuto{flex:1 1 100%!important;justify-content:space-between}
+body.pzcc #v-puzzles #pzModes{margin:0}
+#pcAct button:hover{background:#ffffff0a;color:#fff}
+#pcAct .go:hover{filter:brightness(1.06)}
+#pcStats .rt{font-size:26px}
 }
 @keyframes pcUp{from{transform:translateY(100%)}}@keyframes pcFd{from{opacity:0}}
 #pcTop{align-items:flex-end;gap:10px;margin:2px 0 10px;min-height:92px}
@@ -9481,7 +9519,11 @@ function build(){const v=V();if(!v||document.getElementById('pcTop'))return;cons
  col.insertAdjacentHTML('afterbegin',`<div id="pcTop"><div class="av"><img alt="" src="${mimg}"></div><div id="pcBub"><div class="hd"><span class="pcsw" id="pcSw"></span><span class="ck" id="pcCk">${ic('check')}</span><span id="pcHd">Brancas jogam</span></div><div class="ms" id="pcMs"></div></div></div>`);
  const bw=col.querySelector('.boardwrap');bw.insertAdjacentHTML('afterend',`<div id="pcStats"><div class="r1"><span class="rt" id="pcR">${Math.round(S.pr||1200)}</span><span class="dl" id="pcDl"></span><span class="fs">${FL}<b id="pcSt">${S.pst||0}</b></span><span class="tm">${ic('clock')}<b id="pcT">0:00</b></span></div><div class="r2"><div class="pcbar"><i id="pcBf"></i></div><span class="pcLv" id="pcLv">${PIECE}<b>${lvl()}</b></span></div></div><div id="pcAct"></div>`);
  if(!bw.querySelector('.pcFx')){const fx=document.createElement('div');fx.className='pcFx';bw.style.position='relative';bw.appendChild(fx)}
- typeof fillIcons==='function'&&fillIcons(col);act('play')}
+ typeof fillIcons==='function'&&fillIcons(col);place();act('play')}
+const DK=matchMedia('(min-width:981px)');
+function place(){const v=V();if(!v)return;const t=document.getElementById('pcTop'),s=document.getElementById('pcStats'),a=document.getElementById('pcAct');if(!t)return;const col=v.querySelector('.play>div:first-child'),side=v.querySelector('.side'),bw=col.querySelector('.boardwrap');
+ if(DK.matches){const m=side.querySelector('#pzModes');m.after(t);t.after(s);side.appendChild(a)}else{col.prepend(t);bw.after(s);s.after(a)}}
+DK.addEventListener&&DK.addEventListener('change',()=>{place();act(PS.done?'done':'play')});
 function stats(anim){const r=document.getElementById('pcR');if(!r)return;if(!anim)r.textContent=Math.round(S.pr||1200);document.getElementById('pcSt').textContent=S.pst||0;
  document.getElementById('pcBf').style.width=((S.ps||0)%10)*10+'%';const lv=document.getElementById('pcLv');lv.querySelector('b').textContent=lvl()}
 function countTo(to){const r=document.getElementById('pcR');if(!r)return;const from=+r.textContent||to,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);r.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -9493,7 +9535,7 @@ function bub(state,hd,ms){const t=document.getElementById('pcTop');if(!t)return;
  const b=document.getElementById('pcBub');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 function act(mode){const a=document.getElementById('pcAct');if(!a)return;a.classList.toggle('done',mode==='done');
  if(mode==='done')a.innerHTML=`<button data-pc="retry">${ic('rotate-ccw')}<span>Reiniciar</span></button><button data-pc="an">${ic('search')}<span>Análise</span></button><button class="go" data-pc="next">Seguinte</button>`;
- else{const r=PS.rev;a.innerHTML=`<button data-pc="opt">${ic('ellipsis')}<span>Opções</span></button><button data-pc="hint">${ic('lightbulb')}<span>Dica</span></button><button data-pc="back"${r&&r.i>0?'':' disabled'}>${ic('chevron-left')}<span>Voltar</span></button><button data-pc="fwd"${r&&r.i<r.L.length-1?'':' disabled'}>${ic('chevron-right')}<span>Avançar</span></button>`}
+ else{const r=PS.rev;a.innerHTML=(DK.matches?`<button data-pc="trail">${ic('route')}<span>Escalada</span></button>`:`<button data-pc="opt">${ic('ellipsis')}<span>Opções</span></button>`)+`<button data-pc="hint">${ic('lightbulb')}<span>Dica</span></button><button data-pc="back"${r&&r.i>0?'':' disabled'}>${ic('chevron-left')}<span>Voltar</span></button><button data-pc="fwd"${r&&r.i<r.L.length-1?'':' disabled'}>${ic('chevron-right')}<span>Avançar</span></button>`}
  typeof fillIcons==='function'&&fillIcons(a)}
 /* frases */
 const TP={mateIn1:'Tem xeque-mate em um lance. Consegue achar?',mateIn2:'Mate em dois lances. Pense em xeques primeiro.',mateIn3:'Mate em três. Force o rei até não ter saída.',mateIn4:'Mate em quatro. Calma, cada lance precisa ser forçado.',fork:'Procure um lance que ataque duas peças de uma vez.',pin:'Uma peça adversária está presa. Aproveite.',skewer:'Ataque a peça grande e ganhe a que está atrás.',hangingPiece:'Tem peça solta no tabuleiro. Ache-a.',discoveredAttack:'Mova uma peça e revele um ataque escondido.',sacrifice:'Às vezes é preciso entregar material para vencer.',deflection:'Desvie o defensor da casa importante.',promotion:'Esse peão está perto de virar dama.',endgame:'Final de jogo: cada tempo conta.',defensiveMove:'Primeiro, defenda. Qual o lance mais sólido?',trappedPiece:'Uma peça adversária está sem saída.',backRankMate:'A última fileira está fraca.',crushing:'Há um golpe decisivo aqui.',advantage:'Ache o lance que dá vantagem clara.'};
@@ -9536,7 +9578,7 @@ function lvUp(n){const rk=RKN[Math.min(RKN.length-1,Math.floor((n-1)/3))];const 
  }catch(e){}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest('#pcAct [data-pc]');if(b){const k=b.dataset.pc,q=s=>document.getElementById(s);snd&&snd('click');
   if(k==='hint')q('pzHint').click();else if(k==='back'){q('pzRB').click();act('play')}else if(k==='fwd'){q('pzRF').click();act('play')}
-  else if(k==='opt')document.body.classList.add('pcopt');else if(k==='an')q('pzAnalyze').click();else if(k==='next'){const dl=q('pcDl');dl&&(dl.className='dl');q('pzNext').click()}
+  else if(k==='opt')document.body.classList.add('pcopt');else if(k==='trail'){const x=q('pzToTrail');x&&x.click()}else if(k==='an')q('pzAnalyze').click();else if(k==='next'){const dl=q('pcDl');dl&&(dl.className='dl');q('pzNext').click()}
   else if(k==='retry'&&PS.p){PS.hist&&PS.hist.length&&PS.hist[PS.hist.length-1].p===PS.p&&PS.hist.pop();pzLoad(PS.p,PS.id,false)}return}
  if(document.body.classList.contains('pcopt')&&!e.target.closest('#v-puzzles .side')){document.body.classList.remove('pcopt')}},true);
 {const _r=route;route=window.route=function(){const r=_r.apply(this,arguments);const on=location.hash.slice(1)==='puzzles';document.body.classList.toggle('pzcc',on);if(!on)document.body.classList.remove('pcopt');else setTimeout(()=>{build();stats()},0);return r}}

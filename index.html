@@ -667,6 +667,9 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.025
 .ddot{position:absolute;width:30%;height:30%;border-radius:50%;background:#0008}
 /* modo análise dentro da partida */
 #plAnBtn.on{background:#2a1712;border-color:#ff5a3a66;color:#ffb39f}
+@media (min-width:901px) and (hover:hover){#plNav #pvFirst,#plNav #pvPrev,#plNav #pvNext,#plNav #pvLast,#plNav .kbh{display:none!important}}
+#playLive:has(#postRow:not([hidden])) #plAnBtn{display:none!important}
+#playLive:has(#postRow:not([hidden])) #plNav:not(:has(> :not(#plAnBtn):not(#pvFirst):not(#pvPrev):not(#pvNext):not(#pvLast):not(.kbh))){display:none!important}
 #bMg.shooting{cursor:crosshair}.shootcv{position:absolute;inset:0;width:100%;height:100%;z-index:50;border-radius:inherit;touch-action:none}.bhole{position:absolute;width:12.5%;height:12.5%;pointer-events:none;z-index:9;background:radial-gradient(circle,#000 0 9%,#3a1a10 10% 16%,transparent 17%),radial-gradient(circle,#ffcf6b88 0,transparent 45%);animation:bhole .6s ease-out forwards}@keyframes bhole{0%{transform:scale(1.4);opacity:1}100%{transform:scale(1);opacity:0}}
 .xnote{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:#16202c;color:#b9c6d6;font-size:13.5px}.xnote svg{width:18px;height:18px;flex:none;color:var(--blue);margin-top:1px}
 .xlivestats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.xlivestats:empty{display:none}.xlivestats div{background:var(--s2);border-radius:10px;padding:10px;text-align:center}.xlivestats b{display:block;font:800 20px/1 var(--wm)}.xlivestats span{font-size:11.5px;color:var(--mut)}
@@ -2214,6 +2217,7 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
 #anCoach.rvon .rvh{display:flex}#anCoach.rvon .who{display:none}
 #anCoach .rvh>img,#anCoach .rvh>svg{width:24px;height:24px;flex:none}
 #anCoach .rvh .hl{flex:1;min-width:0;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:901px){#anCoach .rvh .hl{white-space:normal;overflow:visible;line-height:1.25}}
 #anCoach .rvh .hl b{font:500 18px/1 var(--disp);letter-spacing:.02em;margin-right:2px}
 #anCoach .evc{flex:none;margin-left:auto;font:600 13px/1 var(--disp);letter-spacing:.02em;padding:5px 7px;border-radius:5px;background:#eceae4;color:#16181d;font-variant-numeric:tabular-nums}
 #anCoach .evc.bk{background:#14171d;color:#eceae4;box-shadow:inset 0 0 0 1px #ffffff26}
@@ -2311,6 +2315,7 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
 .rvmd{font-size:12.5px;color:var(--mut);font-weight:600}.rvmd b{font:600 13px var(--font);color:var(--ink)}
 .rvcta{position:sticky;bottom:0;z-index:2;display:grid;gap:8px;padding:10px 0 4px;background:var(--rvbg,#0d1015);animation:rvin .5s var(--ease) both;animation-delay:.95s}
 .rvcta .btn.lg{min-height:52px;font-size:16px}
+@media (min-width:901px){#anSum .rvsg{display:none}.rvcta{position:static;padding-top:4px}}
 .rvcta2{display:flex;gap:8px}.rvcta2 .btn{flex:1;justify-content:center}
 .rvdp{margin:0;color:var(--dim);text-align:center}
 .rvcard{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:10px;border:1px solid #ffffff14}
@@ -3344,4 +3349,4 @@ html,body{overflow-x:clip}
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=173dc29c"></script>
+<script src="app.js?v=0d910d1b"></script>
