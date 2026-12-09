@@ -1,7 +1,9 @@
 # Pendentes (fonte da verdade — ler SEMPRE antes de trabalhar)
+Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verificação; grep sempre com cut -c1-200; nunca imprimir linhas minificadas inteiras; respostas curtas.
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [ ] Arena Arcade: ícones dos minigames confusos → miniaturas animadas simples (tipo thumbnail de vídeo) que mostram o jogo.
 - [ ] Análise igual ao vídeo do chess.com: texto do coach digitando, animação fluida entre lances, mesmo layout. (vídeo da análise: pedir de novo se não estiver em uploads)
 - [ ] Letras pixeladas no começo (possível Edge + Oswald nos títulos) — localizar.
 - [ ] Unificar TODAS as telas de PC no mesmo estilo de painel (jogo, análise, puzzles, aulas, perfil).
@@ -18,6 +20,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - f4912d1d-lv_0_20261204030240.mp4 (04/12): navegação geral chess.com celular — Início (Suas partidas, Amigos, Histórico, Jogar), Problemas (trilha), Aprender (trilha hexagonal de aulas, "Próxima Aula"), Assistir (agenda), Mais (lista de menus).
 
 ## Entregues recentemente
+- 09/12 Início enxuto (sem faixa ao vivo, destaque do dia, Raio-X, semana, notícias). Minigames sem coordenadas nas miniaturas; Salto do Cavalo ganhou animação.
 - 09/12 Bots online: força por rating (ghostCurve), sem entregar peça por peão acima de 600, tempo mais rápido (meio-jogo ~5s). Em 2000 ainda parece 1500 — aumentar profundidade se o dono pedir.
 - 09/12 Personalizar no PC estilo chess.com (tabuleiro grande à esquerda, abas e ajustes à direita, controles segmentados).
 - 09/12 Botão Atualizar não fecha mais partida em andamento (atualiza ao fim dela).

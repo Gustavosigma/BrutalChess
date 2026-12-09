@@ -3103,6 +3103,13 @@ html,body{overflow-x:clip}
  .a2ft .btn{min-width:120px;height:42px}
 }
 
+/* Início enxuto: o essencial para quem chega; Raio-X fica em Análise, notícias em Assistir */
+#v-inicio #liveHome,#v-inicio #liveStrip,#v-inicio .hx-xr,#v-inicio #hxWeek,#v-inicio #hxHist{display:none!important}
+#v-inicio .hx-pair{grid-template-columns:minmax(0,1fr)!important}
+
+/* miniaturas dos minigames: sem coordenadas, só a cena */
+.mgd em.fl,.mgd em.rk{display:none!important}
+
 </style>
 
 <div class="app">
@@ -3385,4 +3392,4 @@ html,body{overflow-x:clip}
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=7d4707ac"></script>
+<script src="app.js?v=7eb922ca"></script>

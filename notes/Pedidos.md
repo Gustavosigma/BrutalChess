@@ -289,3 +289,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 09/12: PC: puzzles direto no tabuleiro com painel à direita (Fenrir+balão, rating/sequência/tempo, ações embaixo); pular puzzle classificado conta como erro; Resumo da análise no PC sem gráfico duplicado e sem botão sobreposto; título do lance sem corte; partida no PC sem setinhas (usa teclado) e só um botão de análise no fim; chat do Fenrir espera o limite da API e tenta de novo (não cai mais em 'não sei responder').
 - 09/12: Personalizar no PC estilo chess.com (tabuleiro grande + painel de abas); Atualizar não fecha partida em andamento (espera acabar); lista notes/Pendentes.md para não perder pedidos.
 - 09/12: Bots online refeitos: erros proporcionais ao rating, sem trocar peça maior por peão defendido acima de 600, pensam ~5s no meio-jogo.
+- 09/12: Início enxuto para iniciantes; miniaturas dos minigames limpas + animação do Salto do Cavalo.

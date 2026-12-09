@@ -3103,6 +3103,13 @@ html,body{overflow-x:clip}
  .a2ft .btn{min-width:120px;height:42px}
 }
 
+/* Início enxuto: o essencial para quem chega; Raio-X fica em Análise, notícias em Assistir */
+#v-inicio #liveHome,#v-inicio #liveStrip,#v-inicio .hx-xr,#v-inicio #hxWeek,#v-inicio #hxHist{display:none!important}
+#v-inicio .hx-pair{grid-template-columns:minmax(0,1fr)!important}
+
+/* miniaturas dos minigames: sem coordenadas, só a cena */
+.mgd em.fl,.mgd em.rk{display:none!important}
+
 </style>
 
 <div class="app">
@@ -6219,6 +6226,7 @@ function arcViewHook(){const V=VIEWS.minigames;if(!V||V._arc)return;const _lv=V.
 
 /* m_qa: Rei Saltador (plataforma estilo Mario: peças pretas como inimigos, fases geradas) */
 MG.push({id:'jump',n:'Rei Saltador',cat:'arc',d:'Corra, pule e pise nas peças pretas até a bandeira da promoção.',how:['Setas (ou os botões na tela) andam; segure Pular para pular mais alto','Pisar numa peça vale o valor dela: peão 1, cavalo e bispo 3, torre 5, dama 9','Bandeira = próxima fase, mais longa e com peças piores. 3 vidas'],t:0,lives:3,i:'mountain',c:'#e07b2a',md:[25,60,110],lv:0,nw:1});
+MGD.hop={w:'a1',f:[{p:{n:'wN@a1',x:'bR@c2',y:'bB@d4'}},{p:{n:'wN@b3',x:'bR@c2',y:'bB@d4'},m:{b3:'ok'}},{p:{n:'wN@b3',x:'bR@c3',y:'bB@d4'},m:{c5:'hint'}},{p:{n:'wN@c5',x:'bR@c3',y:'bB@d4'},m:{c5:'ok'},t:'Salvo!'},{p:{n:'wN@c5',x:'bR@c4',y:'bB@e5'},m:{e4:'hint'}},{p:{n:'wN@e4',x:'bR@c4',y:'bB@e5'},m:{e4:'ok'},t:'+1'}]};
 MGD.jump={w:'a1',f:[{p:{k:'wK@a1',p:'bP@d1'}},{p:{k:'wK@b2'}},{p:{k:'wK@c3',p:'bP@c1'}},{p:{k:'wK@c2',p:null},m:{c1:'ok'},t:'+1'},{p:{k:'wK@d3'},m:{e1:'tgt'}},{p:{k:'wK@e1'},m:{e1:'ok'},t:'Fase 2'}]};
 MGRUN.jump=()=>jumpGo();
 function jumpGo(){const imgs={};const pc=k=>{if(imgs[k])return imgs[k];const d=PC[(S.set.pieces||'cburnett').split('@')[0]]||PC.cburnett;const im=new Image();im.src=d[k];return imgs[k]=im};
