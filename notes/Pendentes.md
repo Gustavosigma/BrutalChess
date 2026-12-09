@@ -10,7 +10,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] Voz da Lumi mais humana; voz do Fenrir só funciona no site (no APK não).
 - [ ] Aulas no celular: UI pequena demais.
 - [ ] Fenrir repete a mesma frase em lance errado — variar.
-- [ ] Bots do online "burros" (agente em andamento: ghostErr/força por rating). Testar partida online real.
 - [ ] Chat Fenrir: respondeu "não sei" para "tudo bom" — retry feito, confirmar ao vivo; saudações simples devem ter resposta local.
 - [ ] Listas de bugs de QA.
 
@@ -19,5 +18,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - f4912d1d-lv_0_20261204030240.mp4 (04/12): navegação geral chess.com celular — Início (Suas partidas, Amigos, Histórico, Jogar), Problemas (trilha), Aprender (trilha hexagonal de aulas, "Próxima Aula"), Assistir (agenda), Mais (lista de menus).
 
 ## Entregues recentemente
+- 09/12 Bots online: força por rating (ghostCurve), sem entregar peça por peão acima de 600, tempo mais rápido (meio-jogo ~5s). Em 2000 ainda parece 1500 — aumentar profundidade se o dono pedir.
 - 09/12 Personalizar no PC estilo chess.com (tabuleiro grande à esquerda, abas e ajustes à direita, controles segmentados).
 - 09/12 Botão Atualizar não fecha mais partida em andamento (atualiza ao fim dela).
