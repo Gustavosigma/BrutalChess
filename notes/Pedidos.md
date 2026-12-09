@@ -299,3 +299,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 09-12: Aulas: tabuleiro da trilha mostra posição da aula + prévia no hover; dica da Lumi por aula; painel da lição em cartão; transição entre aulas.
 - 09-12: Aulas: estrelas reais + estourinho; Lumi reage a lance fora da estrela; hover sem piscar (debounce) + caminho colorido até a aula sob o mouse; setas de módulo sem misturar aulas (timers limpos, tabuleiro mantido); cores do painel seguem tema do tabuleiro; Revisar em módulo concluído.
 - 09-12: varredura 9 telas PC/celular sem erros; referrer policy; window.open noopener.
+- 09-12: Aulas trilha v4: paleta fixa (sem marrom do tema), caminho concluído verde permanente até a última aula + troféu da unidade, barra de progresso/XP, total de aulas, CTA Próxima unidade, troca de unidade animada (slide+crossfade, cliques rápidos), transição trilha↔aula, foco de teclado, CSS consolidado.
