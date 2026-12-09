@@ -3345,6 +3345,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 .mfx.cn-bd{z-index:11;width:6cqw;height:6cqw;margin:-1.5cqw 0 0 8cqw;border-radius:50%;background:#26c2a3;color:#fff;font:900 3.3cqw/6cqw var(--font);text-align:center;box-shadow:0 0 0 .35cqw #fff,0 .6cqw 1.6cqw #0008;opacity:0;animation:cnBd 1.9s cubic-bezier(.3,1.6,.4,1) .18s forwards}
 @keyframes cnBd{0%{opacity:0;transform:scale(0) rotate(-30deg)}20%{opacity:1;transform:scale(1) rotate(0)}85%{opacity:1}100%{opacity:0;transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){.mfx.cn-dim,.mfx.cn-rg,.mfx.cn-bm,.mfx.cn-pc,.mfx.cn-sp,.mfx.cn-fl{display:none!important}}
+.mfx.cn-fly{z-index:12;background-size:100% 100%;transform-origin:50% 85%;filter:drop-shadow(0 1.4cqw 1cqw #0008) drop-shadow(0 0 .7cqw #26c2a3aa);will-change:transform}.mfx.cn-sh{z-index:8;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000);width:9%;height:4%;margin:8.2% 0 0 1.75%;will-change:transform,opacity}
 </style>
 
 <div class="app">
@@ -4457,7 +4458,7 @@ function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add
    <h4 class="a2h">Coordenadas</h4>${chips('cpos',[['in','Por dentro'],['out','Por fora'],['none','Nenhuma']])}
    <h4 class="a2h">Destaques</h4>${tg('lmhl','Destacar último lance')}${tg('dots','Mostrar lances permitidos','Pontos nas casas livres e anel nas capturas')}
    <h4 class="a2h">Plano de fundo</h4><div class="a2chips" data-k="cbg"><button type="button" data-v="false" class="${D.cbg?'':'on'}">Padrão</button>${bg?`<button type="button" data-v="true" class="${D.cbg?'on':''}">Minha imagem</button>`:''}<label class="a2mini" style="height:38px">${icon('image')}Enviar imagem<input type="file" id="apBg" accept="image/*" hidden></label></div>`}
-  else if(cur==='move'){h=`<h4 class="a2h">Animação das peças</h4>${chips('atype',ATYPES)}<p class="a2hint" id="a2Hint">${A2HINT[D.atype]||''}</p><h4 class="a2h">Lance brilhante</h4>${chips('brStyle',[['cine','Cinemático'],['suave','Suave'],['classico','Clássico']])}<p class="a2hint">Toque para ver no tabuleiro.</p>
+  else if(cur==='move'){h=`<h4 class="a2h">Animação das peças</h4>${chips('atype',ATYPES)}<p class="a2hint" id="a2Hint">${A2HINT[D.atype]||''}</p><h4 class="a2h">Lance brilhante</h4>${chips('brStyle',[['cine','3D Insano'],['voo','Voo'],['classico','Clássico']])}<p class="a2hint">Toque para ver no tabuleiro.</p>
    <h4 class="a2h">Método de movimento</h4>${chips('mmeth',[['both','Arrastar ou clicar'],['drag','Só arrastar'],['click','Só clicar']])}
    <h4 class="a2h">Roque</h4>${chips('castle',[['both','Os dois jeitos'],['two','Rei 2 casas'],['rook','Rei sobre a torre']])}
    <h4 class="a2h">Partida</h4>${tg('autoq','Sempre promover para dama','Sem a escolha de peça na promoção')}${tg('wbot','Brancas sempre embaixo','Na partida e na análise. O botão Virar continua valendo')}${tg('rconf','Confirmar desistência')}`}
@@ -5545,7 +5546,7 @@ async function expShow(){const D=AN.data,el=$('#anExp');if(!D||!el||$('#anPanes'
 function anShow(){const D=AN.data;if(!D)return;varBar(false);setTimeout(expShow,0);AN.var=null;const i=AN.ply,fen=D.fens[i],mv=D.moves[i-1];AN.retry=false;
  bAn.arrows=[];bAn.marks={};bAn.badge=null;const ev=D.evs[i];const k=i>0&&D.done&&D.cls[i-1];
  if(D.done&&i>0)rvArrows(i,k,mv);
- if(k)bAn.badge={sq:mv.to,c:k};bAn.set(fen,mv&&[mv.from,mv.to]);if(mv&&D.done&&!RV.scrub){sndMove(mv,new Chess(fen));if(k)setTimeout(()=>{if(AN.ply===i)bAn.fx(mv.to,k,{big:k==='brilliant'&&brBig(D)===i-1,from:mv.from})},140)}anShowEval();
+ if(k)bAn.badge={sq:mv.to,c:k};bAn.set(fen,mv&&[mv.from,mv.to]);if(mv&&D.done&&!RV.scrub){sndMove(mv,new Chess(fen));if(k)setTimeout(()=>{if(AN.ply===i)bAn.fx(mv.to,k,{big:k==='brilliant'&&brBig(D)===i-1,from:mv.from})},k==='brilliant'&&S.set.brStyle!=='classico'?0:140)}anShowEval();
  $('#anRetryRow').hidden=true;if(!$('#anRetry'))anRetryReset();
  if(D.done){if(!mv){if(D.moves.length)rvVerdict()||anCoach.say(`Partida analisada. Use as setas para ver cada lance. Você também pode mover as peças para testar outras ideias.${D.you!=='n'?' Seus erros viraram puzzles para treinar.':''}`,'h');else{anCoach.say(`Melhor lance: <b>${ev&&ev.best?esc(san(fen,ev.best)):'–'}</b> · avaliação ${ev?evTxt(ev.e):''}${ev&&ev.lines&&ev.lines.length>1?'<br>Alternativas: '+ev.lines.slice(1).map(l=>esc(san(fen,l.pv[0]))+' ('+evTxt(l.e)+')').join(', '):''}`,'n','info');if(ev&&ev.best){bAn.arrows=[[ev.best.slice(0,2),ev.best.slice(2,4),'#7cb342']];bAn.render()}}}
   else{const prev=D.evs[i-1];const bestSan=prev&&prev.best?san(D.fens[i-1],prev.best):'';
@@ -8223,18 +8224,48 @@ const BRAU={1:[0],2:[0],3:[0],4:[1],5:[1,['br']],6:[1,['ph']],7:[2,['hp'],1],8:[
 const BRZ={3:1.05,4:1.08,5:1.08,6:1.1,7:1.1,8:1.14,9:1.16,10:1.2};
 function brCine(b,el,fxl,sq,x,y,f){const col='#26c2a3',L=x*12.5,T=y*12.5,cx=(L+6.25)+'%',cy=(T+6.25)+'%';
  const mk=(cls,st='')=>{const e=document.createElement('div');e.className='mfx '+cls;e.style.cssText=`left:${L}%;top:${T}%;--c:${col};--cx:${cx};--cy:${cy};`+st;fxl.appendChild(e);return e},del=(e,ms)=>setTimeout(()=>e.remove(),ms);
- const lt=S.set.brStyle==='suave';
- del(mk('cn-dim'),2000);del(mk('cn-sq'),2000);del(mk('cn-rg'),1200);setTimeout(()=>del(mk('cn-rg'),1200),260);
- if(!lt)del(mk('cn-fl'),800);
- const bd=mk('cn-bd');bd.textContent='!!';del(bd,2200);
- if(f&&(f[0]!==x||f[1]!==y)){const d=Math.hypot(x-f[0],y-f[1]),a=Math.atan2(y-f[1],x-f[0])*180/Math.PI;del(mk('cn-bm',`left:${f[0]*12.5+6.25}%;top:${f[1]*12.5+6.25}%;--d:${d};--a:${a}deg`),1300)}
- const n=lt?10:22;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r=8+Math.random()*(lt?12:24),up=-(4+Math.random()*10);del(mk('cn-sp',`--dx:${(Math.cos(a)*r).toFixed(1)}cqw;--dy:${(Math.sin(a)*r*.7+up).toFixed(1)}cqw;--t:${(1.1+Math.random()*.9).toFixed(2)}s;animation-delay:${Math.round(80+Math.random()*260)}ms`),2400)}
- const pc=b.els&&b.els[sq];if(pc&&pc.dataset.p){const k=mk('cn-pc');k.dataset.p=pc.dataset.p;pc.style.opacity='0';setTimeout(()=>{k.remove();pc.style.opacity=''},1950)}
- if(el.animate&&!lt){const P=el.parentElement,ov=P&&P.style.overflow;if(P){P.style.overflow='hidden';P.style.borderRadius='inherit'}
-  const o=`${cx} ${cy}`,e='cubic-bezier(.22,.9,.25,1)';
-  const an=el.animate([{transformOrigin:o,transform:'none',easing:e},{offset:.2,transformOrigin:o,transform:'perspective(1100px) rotateX(10deg) rotateZ(-2.5deg) scale(1.32)',easing:'ease-in-out'},{offset:.68,transformOrigin:o,transform:'perspective(1100px) rotateX(8deg) rotateZ(-1.5deg) scale(1.36)',easing:e},{transformOrigin:o,transform:'none'}],{duration:1900});
+ let st=S.set.brStyle||'cine';if(st==='suave')st='voo';const D3=st==='cine',hasF=f&&(f[0]!==x||f[1]!==y);
+ const dist=hasF?Math.hypot(x-f[0],y-f[1]):0,FL=hasF?(D3?Math.round(Math.min(1000,640+70*dist)):Math.round(Math.min(560,330+40*dist))):0,LIFT=D3?260:0;
+ const pc=b.els&&b.els[sq];let fly=null,sh=null;
+ if(pc&&pc.dataset.p){pc.style.transition='none';pc.style.opacity='0';
+  fly=mk('cn-fly');fly.dataset.p=pc.dataset.p;sh=mk('cn-sh');
+  const dx=hasF?(f[0]-x)*100:0,dy=hasF?(f[1]-y)*100:0,up=D3?-(46+dist*5):-(18+dist*4),sc=D3?1.42:1.16,tilt=D3?'rotateX(-22deg)':'',E1='cubic-bezier(.3,.05,.3,1)',E2='cubic-bezier(.55,0,.75,.2)';
+  const T0=`translate(${dx}%,${dy}%)`,tm=k=>`translate(${dx*(1-k)}%,${dy*(1-k)}%)`;
+  const kf=D3?[
+   {transform:`${T0} translateY(0) scale(1)`,easing:'cubic-bezier(.2,.7,.3,1)'},
+   {offset:LIFT/(LIFT+FL),transform:`${T0} translateY(${up*.8}%) ${tilt} scale(${sc})`,easing:E1},
+   {offset:(LIFT+FL*.62)/(LIFT+FL),transform:`${tm(.62)} translateY(${up}%) ${tilt} scale(${sc+.06})`,easing:E2},
+   {offset:.97,transform:`translate(0,0) translateY(0) scale(1.06,.9)`},
+   {transform:'translate(0,0) translateY(0) scale(1)'}]:[
+   {transform:`${T0} scale(1)`,easing:'cubic-bezier(.25,.6,.35,1)'},
+   {offset:.5,transform:`${tm(.55)} translateY(${up}%) scale(${sc})`,easing:'cubic-bezier(.5,0,.8,.4)'},
+   {offset:.94,transform:'translate(0,0) scale(1.04,.94)'},
+   {transform:'translate(0,0) scale(1)'}];
+  if(fly.animate){fly.animate(kf,{duration:LIFT+FL,fill:'forwards'});
+   sh.animate([{transform:`${T0} scale(1)`,opacity:.55},{offset:LIFT/(LIFT+FL)||.3,transform:`${T0} scale(.7)`,opacity:.25},{offset:.9,transform:'translate(0,0) scale(.8)',opacity:.3},{transform:'translate(0,0) scale(1.1)',opacity:0}],{duration:LIFT+FL+120,fill:'forwards',easing:'linear'})}
+  else fly.style.transform='none'}
+ if(D3&&el.animate){const P=el.parentElement,ov=P&&P.style.overflow;if(P){P.style.overflow='hidden';P.style.borderRadius='inherit'}
+  const fo=hasF?`${f[0]*12.5+6.25}% ${f[1]*12.5+6.25}%`:`${cx} ${cy}`,o=`${cx} ${cy}`,TOT=LIFT+FL+1500,k=ms=>Math.min(.99,ms/TOT);
+  const an=el.animate([
+   {transformOrigin:fo,transform:'none',easing:'cubic-bezier(.3,.6,.3,1)'},
+   {offset:k(LIFT+40),transformOrigin:fo,transform:'perspective(900px) rotateX(16deg) scale(1.22)',easing:'cubic-bezier(.45,0,.3,1)'},
+   {offset:k(LIFT+FL),transformOrigin:o,transform:'perspective(900px) rotateX(18deg) rotateZ(-3deg) scale(1.42)',easing:'cubic-bezier(.2,.9,.3,1)'},
+   {offset:k(LIFT+FL+90),transformOrigin:o,transform:'perspective(900px) rotateX(15deg) rotateZ(-2.4deg) scale(1.5)',easing:'ease-in-out'},
+   {offset:k(LIFT+FL+900),transformOrigin:o,transform:'perspective(900px) rotateX(12deg) rotateZ(-1.8deg) scale(1.46)',easing:'cubic-bezier(.5,0,.2,1)'},
+   {transformOrigin:o,transform:'none'}],{duration:TOT});
   an.onfinish=an.oncancel=()=>{if(P){P.style.overflow=ov||'';P.style.borderRadius=''}}}
- try{if(navigator.vibrate&&S.set.hap)navigator.vibrate([18,40,28])}catch(e){}
+ if(hasF&&D3)del(mk('cn-bm',`left:${f[0]*12.5+6.25}%;top:${f[1]*12.5+6.25}%;--d:${dist};--a:${Math.atan2(y-f[1],x-f[0])*180/Math.PI}deg`),LIFT+FL+500);
+ if(D3)del(mk('cn-dim'),LIFT+FL+1600);
+ setTimeout(()=>{
+  if(fly){fly.remove();sh&&sh.remove()}
+  if(pc){pc.style.opacity='';pc.style.transition=''}
+  const k2=mk('cn-pc');if(pc&&pc.dataset.p){k2.dataset.p=pc.dataset.p;pc.style.opacity='0';setTimeout(()=>{k2.remove();pc.style.opacity=''},D3?1500:1100)}else k2.remove();
+  del(mk('cn-sq'),D3?1600:1300);del(mk('cn-rg'),1200);setTimeout(()=>del(mk('cn-rg'),1200),200);
+  if(D3)del(mk('cn-fl'),800);
+  const bd=mk('cn-bd');bd.textContent='!!';del(bd,2000);
+  const n=D3?24:12;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r=8+Math.random()*(D3?24:12),u=-(4+Math.random()*10);del(mk('cn-sp',`--dx:${(Math.cos(a)*r).toFixed(1)}cqw;--dy:${(Math.sin(a)*r*.7+u).toFixed(1)}cqw;--t:${(1+Math.random()*.8).toFixed(2)}s;animation-delay:${Math.round(Math.random()*160)}ms`),2200)}
+  try{if(navigator.vibrate&&S.set.hap)navigator.vibrate(D3?[26,40,30]:[20])}catch(e){}
+ },LIFT+FL);
  brVO(2)}
 function brFx(b,el,fxl,sq,x,y,big,f,first,ft){if((S.set.brStyle||'cine')!=='classico'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&first!==false&&!ft){return brCine(b,el,fxl,sq,x,y,f)}const col='#26c2a3',L=x*12.5,T=y*12.5,mk=(cls,st='')=>{const e=document.createElement('div');e.className=cls;e.style.cssText=`left:${L}%;top:${T}%;--c:${col};`+st;fxl.appendChild(e);return e};
  const rm=(e,ms)=>setTimeout(()=>e.remove(),ms),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
