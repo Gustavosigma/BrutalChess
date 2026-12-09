@@ -1,0 +1,23 @@
+# Pendentes (fonte da verdade — ler SEMPRE antes de trabalhar)
+Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
+
+## Abertos
+- [ ] Análise igual ao vídeo do chess.com: texto do coach digitando, animação fluida entre lances, mesmo layout. (vídeo da análise: pedir de novo se não estiver em uploads)
+- [ ] Letras pixeladas no começo (possível Edge + Oswald nos títulos) — localizar.
+- [ ] Unificar TODAS as telas de PC no mesmo estilo de painel (jogo, análise, puzzles, aulas, perfil).
+- [ ] Modal de fim de partida (Você perdeu/venceu) feio — refazer estilo chess.com.
+- [ ] Tutorial / Início — redesign.
+- [ ] Voz da Lumi mais humana; voz do Fenrir só funciona no site (no APK não).
+- [ ] Aulas no celular: UI pequena demais.
+- [ ] Fenrir repete a mesma frase em lance errado — variar.
+- [ ] Bots do online "burros" (agente em andamento: ghostErr/força por rating). Testar partida online real.
+- [ ] Chat Fenrir: respondeu "não sei" para "tudo bom" — retry feito, confirmar ao vivo; saudações simples devem ter resposta local.
+- [ ] Listas de bugs de QA.
+
+## Referências (vídeos enviados pelo dono)
+- 07adec4e-150084.mp4 (09/12): Problemas do chess.com celular — trilha de casas numeradas com avatar, balão do coach no topo, barra rating + sequência (chama) + barra de progresso do nível, botão "Resolva problemas"; no puzzle: balão "Brancas jogam" + dica, rodapé Dica/Voltar/Avançar; ao acertar: "+55" verde, Reiniciar/Análise/Seguinte; tela "Você completou o Nível N!" com Continuar/Compartilhar; "Solucionador Diário" 1-2-3.
+- f4912d1d-lv_0_20261204030240.mp4 (04/12): navegação geral chess.com celular — Início (Suas partidas, Amigos, Histórico, Jogar), Problemas (trilha), Aprender (trilha hexagonal de aulas, "Próxima Aula"), Assistir (agenda), Mais (lista de menus).
+
+## Entregues recentemente
+- 09/12 Personalizar no PC estilo chess.com (tabuleiro grande à esquerda, abas e ajustes à direita, controles segmentados).
+- 09/12 Botão Atualizar não fecha mais partida em andamento (atualiza ao fim dela).

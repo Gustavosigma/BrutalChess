@@ -3067,6 +3067,42 @@ html,body{overflow-x:clip}
 .hx-arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.hx-arr path{stroke:#ff8a52;stroke-width:1.5;stroke-linecap:round;fill:none;opacity:0;animation:hxArr 1s ease-out forwards}.hx-arr .h{fill:#ff8a52;stroke:none}.hx-arr.cap path{stroke:#ff5a3a}.hx-arr.cap .h{fill:#ff5a3a}
 @keyframes hxArr{0%{opacity:0}18%{opacity:.8}70%{opacity:.7}100%{opacity:0}}
 #hxBoard.hcp::after{content:"";position:absolute;inset:0;z-index:4;background:#0b0e1380 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/18% no-repeat;border-radius:inherit;pointer-events:none}
+/* Personalizar PC: estilo chess.com (tabuleiro grande à esquerda, ajustes à direita) */
+@media (min-width:900px){
+ .modal.apwide{width:min(1060px,calc(100vw - 48px));height:min(700px,calc(100dvh - 48px));padding:0;border-radius:14px;background:#1a1d22;border:1px solid #ffffff12;box-shadow:0 30px 80px #000a}
+ .modal.apwide>h2{margin:0!important;padding:16px 24px;font-size:17px!important;letter-spacing:.06em;border-bottom:1px solid #ffffff0f;background:#16191d}
+ .modal.apwide>.x{top:9px;right:12px}
+ .ap2{grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0}
+ .a2v{flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px 26px;background:#131519;border-right:1px solid #ffffff0d}
+ .a2bd{width:min(440px,calc(100dvh - 250px),46vw)}
+ .a2bd .bd{box-shadow:0 10px 30px #0009;border-radius:4px}
+ .a2cap{flex:none;flex-direction:row;align-items:center;justify-content:space-between;width:100%;gap:12px}
+ .modal.apwide>h2{justify-content:flex-start!important}
+ .a2pcs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important}
+ .a2nm b{font-size:14px}.a2nm span{font-size:12px}
+ .a2r{padding:0 26px}
+ .a2seg{justify-content:flex-start;gap:4px;padding-top:6px}
+ .a2seg button{flex:none;padding:14px 14px 13px;font-size:14px}
+ .a2seg button.on::after{left:10px;right:10px;height:3px}
+ .a2sc{padding:6px 6px 22px 0}
+ .a2h{margin:22px 0 12px;font-size:11px;color:#9aa3af}.a2h::after{display:none}
+ .a2grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 12px}
+ .a2grid button{font-size:12px;color:#aeb6c1}
+ .a2th{border-radius:6px}
+ .a2grid button.on .a2th{box-shadow:0 0 0 3px #ff6a2b}
+ .a2grid button.on .a2th::after{width:18px;height:18px;top:5px;right:5px;background-size:11px}
+ .a2bds{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.a2bds .a2bt{aspect-ratio:1}
+ .a2chips{gap:0;display:inline-flex;background:#0f1114;border:1px solid #ffffff10;border-radius:8px;padding:3px}
+ .a2chips button{height:34px;border:0;border-radius:6px;padding:0 14px;font-size:13px;color:#aeb6c1}
+ .a2chips button:hover{background:#ffffff08}
+ .a2chips button.on{background:#2b2f36;color:#fff;box-shadow:0 1px 0 #ffffff10 inset,0 2px 6px #0006}
+ .a2chips .a2mini{margin-left:6px;height:34px!important;border-radius:6px}
+ .a2tg,.a2lk{min-height:50px;font-size:14px;padding:8px 4px;border-bottom:1px solid #ffffff0a}
+ .a2tg:hover,.a2lk:hover{background:#ffffff05}
+ .a2ft{margin:0 -26px;padding:14px 26px;background:#16191d;border-top:1px solid #ffffff0f}
+ .a2ft .btn{min-width:120px;height:42px}
+}
+
 </style>
 
 <div class="app">
@@ -9255,7 +9291,7 @@ function letterAv(n){const c=R(COLS),l=n.replace(/^xX/,'')[0].toUpperCase();retu
 let G=null;
 function ghostOff(){document.body.classList.remove('ghost');const i=BOTS.findIndex(b=>b.id==='ghost');if(i>=0)BOTS.splice(i,1)}
 /* curva própria do fantasma: o motor escolhe entre lances "razoáveis" (tol) e os erros grandes vêm só de ghostErr (sem pb/rand do botCurve, que somavam e entregavam peça à toa) */
-window.ghostCurve=r=>({rand:0,sk:20,pb:0,mm:0,d:Math.max(4,Math.min(13,Math.round(1.5+r/200))),mp:r<1800?5:4,tol:Math.round(30+150*Math.exp(-(r-400)/700))});
+window.ghostCurve=r=>({rand:0,sk:20,pb:0,mm:0,d:Math.max(4,Math.min(13,Math.round(1.5+r/200))),mp:r<1800?5:4,tol:Math.round(18+160*Math.exp(-(r-400)/600))});
 /* tempo humano: abertura 1–3 s (10 min), meio-jogo ~4–7 s, raramente >12 s; rating alto um pouco mais rápido; erro de "pressa" é rápido */
 window.ghostThink=(ms,u)=>{const s=PL.you==='w'?'b':'w',r=(G&&G.e)||1200,c=PL.c;if(!c)return 800;
  const gauss=()=>{let a=0;for(let i=0;i<6;i++)a+=Math.random();return (a-3)/.707};const ln=k=>Math.exp(gauss()*k);
@@ -9288,14 +9324,14 @@ window.ghostErr=async(fen,u)=>{if(!G)return null;G.err=0;const c=new Chess(fen),
  G.since=(G.since||0)+1;const sp=G.since<4&&r>=600?.25:1;
  const pB=Math.max(.0015,Math.min(.09,.085*Math.exp(-(r-400)/430)))*sp,pM=Math.max(.008,Math.min(.12,.11*Math.exp(-(r-400)/650)))*sp;
  const x=Math.random(),kind=x<pB?'B':x<pB+pM?'M':null;if(!kind)return null;
- const lo=kind==='B'?230:70,hi=kind==='M'?220:r<600?950:r<1000?650:r<1400?520:380;
+ const lo=kind==='B'?230:70,hi=kind==='M'?220:r<600?750:r<1000?600:r<1400?520:380;
  const l0=lossAfter(fen,uciObj(u));
  const nat=m=>{let s=Math.random()*1.5;const f=m.to.charCodeAt(0)-97,rk=+m.to[1];if(f>=2&&f<=5)s+=1;if(rk>=3&&rk<=6)s+=1;if(m.piece==='n'||m.piece==='b')s+=1;if(m.piece==='q')s-=1;return s};
  const C=[];for(const m of c.moves({verbose:true})){if(m.piece==='k'||m.from+m.to+(m.promotion||'')===u)continue;
   const ex=lossAfter(fen,m)-l0;
   /* captura "sacrificando" peça maior (ex.: cavalo por peão defendido): só abaixo de 600 */
   if(m.captured&&PV[m.piece]>PV[m.captured]&&ex>=1&&r>=600)continue;
-  if(kind==='B'?(ex>=2&&ex<=Math.round(hi/100)):(ex>=0&&ex<=2))C.push([m,nat(m)+(kind==='M'&&ex>=1?1:0)])}
+  if(kind==='B'?(ex>=2&&ex<=Math.round(hi/100)):(ex>=0&&ex<=2))C.push([m,nat(m)+(kind==='M'&&ex>=1?1:0)-(ex>3?.8*(ex-3):0)])}
  if(!C.length)return null;C.sort((a,b)=>b[1]-a[1]);
  const cpv=l=>l.t==='mate'?(l.v>0?3000:-3000):l.v;
  const val=async mv=>{const d=new Chess(fen);if(!d.move(mv))return null;if(d.in_checkmate())return 3000;const e=await Eng.search(d.fen(),{skill:20,depth:8,multipv:1});return e&&e.lines&&e.lines[0]?-cpv(e.lines[0]):null};
@@ -9629,18 +9665,22 @@ body.lland .gmbar button{font-size:10.5px!important;letter-spacing:-.01em}
 /* atualização do APK */
 (()=>{try{const h=location.hostname;if('serviceWorker' in navigator&&(/github\.io$/.test(h)||window.Capacitor))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
  /* atualização ao vivo: ao voltar para o app, confere se o site mudou e oferece recarregar */
- if(!/github\.io$/.test(location.hostname)&&!window.Capacitor)return;let tag=null,shown=0;const chk=()=>{if(shown||document.hidden)return;fetch(location.pathname,{cache:'no-store'}).then(r=>{const t=r.headers.get('etag')||r.headers.get('last-modified')||'';if(!t)return;if(tag===null){tag=t;return}if(t!==tag){shown=1;try{if(typeof curView!=='undefined'&&curView!=='jogar'&&!(typeof G!=='undefined'&&G.g&&!G.ended)){location.reload();return}}catch(e){}const d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#151922;border:1px solid #ff6a3d;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font:600 14px system-ui;color:#fff;box-shadow:0 10px 30px #000a';d.innerHTML='<span style="flex:1">Atualização pronta</span><button style="background:#ff6a3d;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 13px system-ui">Atualizar</button><button style="background:none;border:0;color:#8b95a6;font-size:18px">×</button>';const[b,x]=d.querySelectorAll('button');b.onclick=()=>location.reload();x.onclick=()=>{d.remove();shown=0;tag=t};document.body.appendChild(d)}}).catch(()=>{})};chk();document.addEventListener('visibilitychange',chk);setInterval(chk,10*60e3)})();
+ if(!/github\.io$/.test(location.hostname)&&!window.Capacitor)return;let tag=null,shown=0;const chk=()=>{if(shown||document.hidden)return;fetch(location.pathname,{cache:'no-store'}).then(r=>{const t=r.headers.get('etag')||r.headers.get('last-modified')||'';if(!t)return;if(tag===null){tag=t;return}if(t!==tag){shown=1;try{if(typeof curView!=='undefined'&&curView!=='jogar'&&!bcBusy()){location.reload();return}}catch(e){}const d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#151922;border:1px solid #ff6a3d;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font:600 14px system-ui;color:#fff;box-shadow:0 10px 30px #000a';d.innerHTML='<span style="flex:1">Atualização pronta</span><button style="background:#ff6a3d;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 13px system-ui">Atualizar</button><button style="background:none;border:0;color:#8b95a6;font-size:18px">×</button>';const[b,x]=d.querySelectorAll('button');b.onclick=()=>{d.remove();bcReloadSafe()};x.onclick=()=>{d.remove();shown=0;tag=t};document.body.appendChild(d)}}).catch(()=>{})};chk();document.addEventListener('visibilitychange',chk);setInterval(chk,10*60e3)})();
 (()=>{if(!window.Capacitor||!window.BC_APK_VER)return;fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json()).then(r=>{const v=+((r.body||'').match(/v=(\d+)/)||[])[1];const a=(r.assets||[])[0];if(!v||!a||v<=window.BC_APK_VER)return;const d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#151922;border:1px solid #ff6a3d;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font:600 14px system-ui;color:#fff;box-shadow:0 10px 30px #000a';d.innerHTML='<span style="flex:1">Nova versão disponível</span><button style="background:#ff6a3d;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 13px system-ui">Atualizar</button><button style="background:none;border:0;color:#8b95a6;font-size:18px">×</button>';const[b,x]=d.querySelectorAll('button');b.onclick=()=>{location.href=a.browser_download_url};x.onclick=()=>d.remove();document.body.appendChild(d)}).catch(()=>{})})();
 
+/* nunca recarrega no meio de uma partida: espera ela acabar */
+function bcBusy(){try{if(typeof PL!=='undefined'&&PL.c&&!PL.over)return true;if(typeof G!=='undefined'&&G.g&&!G.ended)return true}catch(e){}return false}
+function bcReloadSafe(){if(!bcBusy()){location.reload();return}if(window.__bcPend)return;window.__bcPend=1;try{toast('Atualização na fila','O app atualiza sozinho quando a partida terminar.','info')}catch(e){}const iv=setInterval(()=>{if(!bcBusy()){clearInterval(iv);setTimeout(()=>location.reload(),2500)}},2000)}
 /* conferir atualização (Configurações) */
 window.__bcTagP=fetch(location.pathname,{cache:'no-store'}).then(r=>r.headers.get('etag')||r.headers.get('last-modified')||'').then(t=>window.__bcTag=t).catch(()=>{});
 async function bcHasUpd(){try{const nat=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();if(nat){const AP=Capacitor.Plugins.App,i=await AP.getInfo(),r=await fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json()),v=+((r.body||'').match(/v=(\d+)/)||[])[1];if(v>+i.build)return true}
  await window.__bcTagP;const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'}),t=r.headers.get('etag')||r.headers.get('last-modified')||'';return !!(t&&window.__bcTag&&t!==window.__bcTag)}catch(e){return false}}
 async function bcUpdate(){const st=document.querySelector('#bcUpdS'),b=document.querySelector('#bcUpd');const say=t=>{if(st)st.textContent=t};if(b&&b.dataset.busy)return;if(b)b.dataset.busy=1;say('Conferindo…');
+ if(bcBusy()){say('Termine a partida primeiro. Ela não será fechada.');if(b)delete b.dataset.busy;bcReloadSafe();return}
  try{const nat=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
   if(nat){try{const AP=Capacitor.Plugins&&Capacitor.Plugins.App;const info=AP&&await AP.getInfo();const cur=info&&+info.build;if(cur){const r=await fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json());const v=+((r.body||'').match(/v=(\d+)/)||[])[1],a=(r.assets||[])[0];if(v&&a&&v>cur){say('Nova versão do app. Baixando…');bcApkGo(a,say);return}}}catch(e){}}
   await window.__bcTagP;const r=await fetch(location.pathname,{cache:'no-store'}),t=r.headers.get('etag')||r.headers.get('last-modified')||'';
-  if(t&&window.__bcTag&&t!==window.__bcTag){say('Atualizando…');try{const rg=await navigator.serviceWorker.getRegistrations();await Promise.all(rg.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}setTimeout(()=>location.reload(),400);return}
+  if(t&&window.__bcTag&&t!==window.__bcTag){say('Atualizando…');try{const rg=await navigator.serviceWorker.getRegistrations();await Promise.all(rg.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}if(bcBusy()){say('Atualiza ao fim da partida.');bcReloadSafe();return}setTimeout(()=>location.reload(),400);return}
   say('Você já está na versão mais recente.')}catch(e){say('Sem conexão. Tente de novo.')}finally{if(b)delete b.dataset.busy}}
 
 /* APK: baixa a versão mais recente para instalar por cima (mesma assinatura = mantém dados e conta) */

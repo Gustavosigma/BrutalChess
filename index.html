@@ -3067,6 +3067,42 @@ html,body{overflow-x:clip}
 .hx-arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.hx-arr path{stroke:#ff8a52;stroke-width:1.5;stroke-linecap:round;fill:none;opacity:0;animation:hxArr 1s ease-out forwards}.hx-arr .h{fill:#ff8a52;stroke:none}.hx-arr.cap path{stroke:#ff5a3a}.hx-arr.cap .h{fill:#ff5a3a}
 @keyframes hxArr{0%{opacity:0}18%{opacity:.8}70%{opacity:.7}100%{opacity:0}}
 #hxBoard.hcp::after{content:"";position:absolute;inset:0;z-index:4;background:#0b0e1380 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/18% no-repeat;border-radius:inherit;pointer-events:none}
+/* Personalizar PC: estilo chess.com (tabuleiro grande à esquerda, ajustes à direita) */
+@media (min-width:900px){
+ .modal.apwide{width:min(1060px,calc(100vw - 48px));height:min(700px,calc(100dvh - 48px));padding:0;border-radius:14px;background:#1a1d22;border:1px solid #ffffff12;box-shadow:0 30px 80px #000a}
+ .modal.apwide>h2{margin:0!important;padding:16px 24px;font-size:17px!important;letter-spacing:.06em;border-bottom:1px solid #ffffff0f;background:#16191d}
+ .modal.apwide>.x{top:9px;right:12px}
+ .ap2{grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0}
+ .a2v{flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px 26px;background:#131519;border-right:1px solid #ffffff0d}
+ .a2bd{width:min(440px,calc(100dvh - 250px),46vw)}
+ .a2bd .bd{box-shadow:0 10px 30px #0009;border-radius:4px}
+ .a2cap{flex:none;flex-direction:row;align-items:center;justify-content:space-between;width:100%;gap:12px}
+ .modal.apwide>h2{justify-content:flex-start!important}
+ .a2pcs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important}
+ .a2nm b{font-size:14px}.a2nm span{font-size:12px}
+ .a2r{padding:0 26px}
+ .a2seg{justify-content:flex-start;gap:4px;padding-top:6px}
+ .a2seg button{flex:none;padding:14px 14px 13px;font-size:14px}
+ .a2seg button.on::after{left:10px;right:10px;height:3px}
+ .a2sc{padding:6px 6px 22px 0}
+ .a2h{margin:22px 0 12px;font-size:11px;color:#9aa3af}.a2h::after{display:none}
+ .a2grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 12px}
+ .a2grid button{font-size:12px;color:#aeb6c1}
+ .a2th{border-radius:6px}
+ .a2grid button.on .a2th{box-shadow:0 0 0 3px #ff6a2b}
+ .a2grid button.on .a2th::after{width:18px;height:18px;top:5px;right:5px;background-size:11px}
+ .a2bds{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.a2bds .a2bt{aspect-ratio:1}
+ .a2chips{gap:0;display:inline-flex;background:#0f1114;border:1px solid #ffffff10;border-radius:8px;padding:3px}
+ .a2chips button{height:34px;border:0;border-radius:6px;padding:0 14px;font-size:13px;color:#aeb6c1}
+ .a2chips button:hover{background:#ffffff08}
+ .a2chips button.on{background:#2b2f36;color:#fff;box-shadow:0 1px 0 #ffffff10 inset,0 2px 6px #0006}
+ .a2chips .a2mini{margin-left:6px;height:34px!important;border-radius:6px}
+ .a2tg,.a2lk{min-height:50px;font-size:14px;padding:8px 4px;border-bottom:1px solid #ffffff0a}
+ .a2tg:hover,.a2lk:hover{background:#ffffff05}
+ .a2ft{margin:0 -26px;padding:14px 26px;background:#16191d;border-top:1px solid #ffffff0f}
+ .a2ft .btn{min-width:120px;height:42px}
+}
+
 </style>
 
 <div class="app">
@@ -3349,4 +3385,4 @@ html,body{overflow-x:clip}
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=0d910d1b"></script>
+<script src="app.js?v=7d4707ac"></script>
