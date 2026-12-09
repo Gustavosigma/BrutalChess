@@ -34,3 +34,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] Aulas: setas de módulo piscam/misturam aulas; centralizar/simetria; tons do painel seguir tema do tabuleiro (usuário usa marrom)
 - [ ] Varredura geral: bugs, poluição visual, segurança (pedido 09-12)
 - [ ] Ideias diferencial: destaque/canal de análise (chessSigma), rede social do site (aguardar domínio)
+- [ ] Aulas trilha v4 (agente): tirar marrom do tema; caminho concluído fixo colorido (não só hover); mais conteúdo; harmonia total, sem poluição
