@@ -5174,7 +5174,7 @@ $('#userGo').onclick=async()=>{const u=$('#userIn').value.trim();const msg=$('#u
   msg.innerHTML=`<div class="cb info" style="font-size:14px"><b>A busca automática foi bloqueada aqui.</b> Dentro do app do Claude a página não pode acessar outros sites. Hospedado num site comum, funciona.<br><br>Faça assim: abra <a href="${link}" target="_blank" rel="noopener" style="color:#7fb2ff;text-decoration:underline">suas partidas</a>, toque na partida › <b>Compartilhar</b> › <b>PGN</b> › <b>Copiar</b> e cole no campo ao lado.</div>`}};
 function loadGame(pgn){const c=new Chess();let ok=false;try{ok=c.load_pgn(pgn.trim(),{sloppy:true})}catch(e){}if(!ok){try{c.reset();for(const tok of pgn.replace(/\[[^\]]*\]/g,'').replace(/\{[^}]*\}/g,'').replace(/\d+\.(\.\.)?/g,' ').split(/\s+/).filter(t=>t&&!/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t)))if(!c.move(tok,{sloppy:true}))break;ok=c.history().length>0}catch(e){}}return ok?c:null}
 /* feat_motor: análise determinística (go nodes, hash limpo por posição), 2 passadas, sem nuvem */
-const ATM={9:[15e3,4e4],12:[2e4,5e4],15:[3e4,8e4],16:[3e4,8e4],18:[4e4,1e5],20:[4e4,1e5],24:[15e4,5e5]};
+const ATM={9:[2e4,6e4],12:[4e4,1.2e5],15:[1e5,3e5],16:[1.2e5,4e5],18:[1.5e5,5e5],20:[2e5,6e5],24:[4e5,1.2e6]};
 const ATMC={9:[30e3,120e3],12:[50e3,200e3],15:[70e3,300e3],16:[80e3,350e3],18:[100e3,450e3],20:[120e3,600e3],24:[300e3,15e5]};
 const aTimes=(d,kind)=>{const nn=(kind||(POOL[0]&&POOL[0].kind)||'nnue')==='nnue',t=(nn?ATM:ATMC)[d]||(nn?ATM:ATMC)[20],k=!nn&&IS_MOB?.6:1;return[Math.round(t[0]*k),Math.round(t[1]*k)]};
 const nEng=()=>Math.max(1,Math.min(IS_MOB?3:6,(navigator.hardwareConcurrency||2)-1));
@@ -5225,9 +5225,9 @@ function classifyCore(F,evs,elo,P){P=P||MP;const n=F.length,cls=[],loss=[],acc={
   const ls=Math.max(0,before-after);loss[i]=ls;
   const second=L[1]?pov(epv(L[1].e,k)):null,mt=e=>e&&e.m!=null&&(side==='w'?e.m>0:e.m<0);let c;
   const pc=cls[i-1],pl=loss[i-1]||0;
-  if(f.book)c='book';
+  if(f.book||(i<12&&(i<2||cls[i-2]==='book')&&(pc==='book'||i===0)&&(isBest||ls<=.01)))c='book';
   else if((isBest||ls<=(elo[side]<1200?.04:.02))&&after>=.5&&!f.mate&&((before<(elo[side]<1200?.95:.9)&&(second==null||second<.85))||(mt(E.e)&&!(L[1]&&mt(L[1].e))))&&f.sac>=2)c='brilliant';
-  else if((isBest||ls<=P.tB)&&second!=null&&before-second>=P.gG*(elo[side]<1000?.85:1)&&before>.25&&second<.8&&!f.recap&&!f.mate&&f.n>1&&!f.fc)c='great';
+  else if((isBest||ls<=P.tB)&&second!=null&&before-second>=P.gG*(elo[side]<1000?.85:1)&&before>.25&&second<.8&&!f.recap&&!f.mate&&f.n>1&&(!f.fc||before-second>=.3))c='great';
   else if(isBest||ls<=P.tB)c='best';else if(ls<.02)c='excellent';else if(ls<.05)c='good';else if(ls<.1)c='inaccuracy';
   else c=(pc==='mistake'||pc==='blunder'||pc==='miss')&&pl>=.1&&before>=.55&&after>=.3?'miss':ls<.2?'mistake':'blunder';
   cls[i]=c;const x=Math.min(ls*100,P.cap);acc[side].push([i,c==='book'?(P.bk?100:null):Math.max(0,Math.min(100,P.A*Math.exp(-P.a*x)-(P.A-100)))])}
@@ -5246,7 +5246,7 @@ function sacInfo(fen,mv){const c=new Chess(fen);const m=c.move({from:mv.from,to:
   if(x.to!==mv.to&&(!fb||seeSq(fb,x.to)>=g))continue;worst=g;wsq=x.to}
  if(worst-capV<2)return worst-capV;
  const c3=new Chess(f2);const caps=c3.moves({verbose:true}).filter(x=>x.to===wsq&&x.captured).sort((a,b)=>VAL[a.piece]-VAL[b.piece]);if(!caps.length)return worst-capV;
- c3.move(caps[0]);if(c3.in_checkmate())return 0;const f3=c3.fen();let back=0;const s2=new Set();for(const y of c3.moves({verbose:true})){if(!y.captured||s2.has(y.to))continue;s2.add(y.to);back=Math.max(back,seeSq(f3,y.to))}
+ c3.move(caps[0]);if(c3.in_checkmate())return 0;const f3=c3.fen();let back=0;const s2=new Set();for(const y of c3.moves({verbose:true})){if(!y.captured||s2.has(y.to)||y.to===wsq)continue;s2.add(y.to);back=Math.max(back,seeSq(f3,y.to))}
  return worst-capV-back}
 function isSac(fen,mv){return sacInfo(fen,{from:mv.from,to:mv.to,promotion:mv.promotion})>=2}
 const anElo=D=>{const H=D.H||{},me=+(typeof S!=='undefined'&&S.cr)||0,d=v=>+v||0;let w=d(H.WhiteElo),b=d(H.BlackElo);if(!w&&!b){const x=me||1200;w=b=x}else{if(!w)w=b;if(!b)b=w}return{w,b}};
@@ -9019,62 +9019,81 @@ var FRIG=(()=>{
  /* narração sem voz na partida */
  try{window.fxSayImpl=function(){}}catch(e){}
 })();
-/* ===== pz_trail: tela de Problemas em trilha ===== */
+/* ===== pz_trail: tela de Problemas — Escalada ===== */
 (function(){
  const st=document.createElement('style');st.textContent=`
-#v-puzzles.trail>.play,#v-puzzles.trail .play{display:none!important}
+#v-puzzles.trail .play{display:none!important}
 #pzTrail{display:none}#v-puzzles.trail #pzTrail{display:block}
-#pzTrail{position:relative;margin:-8px -16px 0;min-height:calc(100dvh - 150px);background:radial-gradient(120% 70% at 50% 0%,#2f4a2a 0%,#22361f 45%,#192818 100%);overflow:hidden;border-radius:0 0 18px 18px}
-#pzTrail:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff05 0 28px,transparent 28px 56px),repeating-linear-gradient(-45deg,#00000010 0 28px,transparent 28px 56px);pointer-events:none}
-.pzt-hd{position:relative;z-index:3;display:flex;gap:10px;align-items:flex-start;padding:14px 16px 6px}
-.pzt-hd .fx{width:58px;height:58px;flex:none;border-radius:14px;overflow:hidden;background:#0003}
-.pzt-hd .fx img{width:100%;height:100%;object-fit:cover}
-.pzt-bub{position:relative;background:#f7f5f0;color:#23211e;border-radius:14px;padding:10px 13px;font:500 14.5px/1.35 var(--font);box-shadow:0 6px 18px #0004}
-.pzt-bub:before{content:"";position:absolute;left:-7px;top:18px;border:7px solid transparent;border-left:0;border-right-color:#f7f5f0}
-.pzt-map{position:relative;z-index:2;margin-top:4px}
-.pzt-n{position:absolute;width:86px;height:86px;margin:-43px 0 0 -43px;display:grid;place-items:center;cursor:default}
-.pzt-n .t{position:absolute;inset:8px;border-radius:14px;transform:rotateX(56deg) rotateZ(45deg);background:radial-gradient(circle at 50% 50%,#f1d79a 0 18%,#e5c27a 19% 30%,#f1d79a 31% 44%,#e0b96c 45% 58%,#efd391 59%);box-shadow:0 10px 0 #7a4b25,0 12px 0 #5c381b,0 18px 16px #0006}
-.pzt-n b{position:relative;top:-6px;font:800 26px/1 var(--disp);color:#fff;text-shadow:0 2px 0 #6b4020,0 0 6px #6b402088;-webkit-text-stroke:1px #6b4020}
-.pzt-n.ok .t{background:radial-gradient(circle,#8fd16a 0 20%,#74bd4f 21% 40%,#86cb60 41% 60%,#6db34a 61%);box-shadow:0 10px 0 #3f7a2a,0 12px 0 #2c5a1e,0 18px 16px #0006}
-.pzt-n.ok b{font-size:0}.pzt-n.ok b:after{content:"✓";font-size:30px;-webkit-text-stroke:0;color:#fff;text-shadow:0 2px 0 #2c5a1e}
-.pzt-n.cur .t{background:radial-gradient(circle,#ffb36b 0 20%,#f59a45 21% 40%,#ffaa5c 41% 60%,#ee8a33 61%);box-shadow:0 10px 0 #a4521a,0 12px 0 #7c3c12,0 18px 18px #0007}
-.pzt-n.cur b{font-size:0}
-.pzt-pawn{position:absolute;z-index:4;width:54px;height:70px;margin:-78px 0 0 -27px;filter:drop-shadow(0 8px 6px #0006)}
-.pzt-n.gift b{font-size:0}.pzt-n.gift b:after{content:"🎁";font-size:30px;-webkit-text-stroke:0}
-.pzt-d{position:absolute;z-index:1;font-size:40px;line-height:1;filter:drop-shadow(0 6px 4px #0005);pointer-events:none}
-.pzt-ft{position:relative;z-index:3;padding:6px 16px 16px}
-.pzt-st{display:flex;align-items:baseline;gap:10px;font:800 30px/1 var(--disp);color:#fff}
-.pzt-st span{font-size:20px;color:#ff9a3c}
-.pzt-bar{position:relative;height:14px;border-radius:7px;background:#0005;margin:10px 46px 14px 0}
-.pzt-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(#ffb06a,#f08a35)}
-.pzt-bar em{position:absolute;right:-44px;top:-12px;font-style:normal;font-size:28px}
-.pzt-cta{display:flex;gap:10px}
-.pzt-cta .ls{width:58px;flex:none;border-radius:14px;border:0;background:#ffffff14;color:#fff;display:grid;place-items:center;cursor:pointer}
-.pzt-go{flex:1;height:58px;border:0;border-radius:14px;background:#74b543;box-shadow:0 5px 0 #4b7f27;color:#fff;font:800 21px/1 var(--disp);cursor:pointer;transition:transform .1s}
-.pzt-go:active{transform:translateY(3px);box-shadow:0 2px 0 #4b7f27}
-#pzToTrail{margin-right:auto}
-@media (min-width:900px){#pzTrail{margin:0 auto;max-width:520px;border-radius:18px;min-height:0}}`;document.head.appendChild(st);
- const TIPS=['Errou um problema? Tente de novo e veja a solução: é assim que o padrão fica na cabeça.','Antes de mexer, procure xeques, capturas e ameaças. Nessa ordem.','Fazer problemas todo dia ajuda você a achar lances seguros nas suas partidas.','Calma: o primeiro lance quase sempre força a resposta do adversário.','Se a solução parece fácil demais, confira se o rei adversário tem fuga.'];
- const DEC=['🌲','🌳','🪨','🍄','🌸','🦉','🏕️','⛲','🌻','🐇','🪵','🌿'];
+#pzTrail{position:relative;margin:-8px -16px 0;overflow:hidden;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#0b1424 0%,#14223a 38%,#1d2d45 62%,#24364d 100%);color:#e9eef5}
+.esc-sky{position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 12% 8%,#fff9,transparent 60%),radial-gradient(1px 1px at 28% 18%,#fff8,transparent 60%),radial-gradient(1.5px 1.5px at 72% 6%,#fffa,transparent 60%),radial-gradient(1px 1px at 86% 22%,#fff7,transparent 60%),radial-gradient(1px 1px at 55% 12%,#fff6,transparent 60%),radial-gradient(1px 1px at 40% 4%,#fff8,transparent 60%),radial-gradient(1.2px 1.2px at 93% 12%,#fff8,transparent 60%)}
+.esc-moon{position:absolute;right:22px;top:14px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8e6,#f3dfae 60%,#d9be82);box-shadow:0 0 40px #f3dfae55;opacity:.9}
+.esc-mt{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none}
+.esc-hd{position:relative;z-index:3;padding:16px 80px 4px 16px;display:flex;align-items:center;gap:12px}
+.esc-rank{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.esc-rank .gl{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:400 28px/1 "Noto Sans Symbols 2","Segoe UI Symbol",serif;color:#1b1a17;background:linear-gradient(160deg,#ffe3a6,#e9b04f);box-shadow:inset 0 -3px 0 #b97f25,0 6px 14px #0006}
+.esc-rank small{display:block;font:600 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#9fb0c6}
+.esc-rank b{font:800 20px/1.15 var(--disp);color:#fff}
+.esc-tip{position:relative;z-index:3;margin:6px 16px 0;display:flex;gap:10px;align-items:center;background:#0b1424b3;border:1px solid #ffffff12;border-radius:14px;padding:9px 12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.esc-tip .fx{width:38px;height:38px;flex:none;border-radius:10px;overflow:hidden}.esc-tip .fx img{width:100%;height:100%;object-fit:cover}
+.esc-tip p{margin:0;font:500 13.5px/1.35 var(--font);color:#d5deea}
+.esc-map{position:relative;z-index:2}
+.esc-path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.esc-n{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center;font:800 19px/1 var(--disp);color:#c8d3e2;background:radial-gradient(circle at 50% 35%,#2f4260,#1a2840);box-shadow:inset 0 0 0 2px #3f5677,0 6px 0 #0d1626,0 10px 18px #0007}
+.esc-n.ok{color:#2a1c05;background:radial-gradient(circle at 50% 30%,#ffe2a0,#f0b44c 70%);box-shadow:inset 0 0 0 2px #fff2,0 6px 0 #a8701d,0 10px 18px #0007}
+.esc-n.ok:after{content:"";position:absolute;width:20px;height:11px;border:solid #2a1c05;border-width:0 0 3.5px 3.5px;transform:translate(0,-2px) rotate(-45deg)}
+.esc-n.ok span{display:none}
+.esc-n.ms{width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:20px;transform:rotate(45deg);font-size:0}
+.esc-n.ms i{transform:rotate(-45deg);font:400 32px/1 "Noto Sans Symbols 2","Segoe UI Symbol",serif;font-style:normal;color:#9fb0c6}
+.esc-n.ms.ok i{color:#2a1c05}.esc-n.ms.ok:after{display:none}
+.esc-n.cur{width:74px;height:74px;margin:-37px 0 0 -37px;padding:4px;background:conic-gradient(from 200deg,#ff7a3d,#ffb36b,#ff7a3d);box-shadow:0 0 0 6px #ff7a3d26,0 12px 24px #0009}
+.esc-n.cur .av{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#1a2840;display:grid;place-items:center;font:800 26px/1 var(--disp);color:#fff}
+.esc-n.cur .av img,.esc-n.cur .av>*{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%!important}
+.esc-here{position:absolute;z-index:4;transform:translate(-50%,0);white-space:nowrap;font:700 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:#1b1206;background:#ffb36b;padding:5px 9px;border-radius:999px;box-shadow:0 4px 10px #0006}
+.esc-here:before{content:"";position:absolute;left:50%;top:-5px;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:#ffb36b}
+.esc-here.up:before{top:auto;bottom:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#ffb36b}
+.esc-lbl{position:absolute;z-index:3;transform:translate(-50%,0);font:700 10.5px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:#9fb0c6;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.esc-n.cur{animation:escP 2.6s ease-in-out infinite}@keyframes escP{50%{box-shadow:0 0 0 12px #ff7a3d14,0 12px 24px #0009}}}
+.esc-ft{position:relative;z-index:3;padding:10px 16px 16px;background:linear-gradient(180deg,transparent,#0b1424cc 30%)}
+.esc-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.esc-st div{background:#0b1424b3;border:1px solid #ffffff12;border-radius:12px;padding:9px 10px}
+.esc-st small{display:block;font:600 10.5px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:#8ea0b8;margin-bottom:6px}
+.esc-st b{font:800 22px/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums}
+.esc-pr{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:600 12px/1 var(--font);color:#9fb0c6}
+.esc-pr .escb{display:block;flex:1;height:8px;border-radius:4px;background:#ffffff14;overflow:hidden}.esc-pr .escb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#f0b44c,#ffe2a0)}
+.esc-cta{display:flex;gap:10px}
+.esc-cta .ls{width:54px;flex:none;border-radius:14px;border:1px solid #ffffff1a;background:#ffffff0d;color:#e9eef5;display:grid;place-items:center;cursor:pointer}
+.esc-go{flex:1;height:56px;border:0;border-radius:14px;background:linear-gradient(180deg,#ff8a4c,#f26a2a);box-shadow:0 4px 0 #b44716,0 10px 22px #f26a2a40;color:#fff;font:800 18px/1 var(--disp);letter-spacing:.02em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.esc-go:active{transform:translateY(2px);box-shadow:0 2px 0 #b44716}
+.esc-go svg{width:20px;height:20px}
+@media (min-width:900px){#pzTrail{margin:0 auto;max-width:540px;border-radius:20px}}`;document.head.appendChild(st);
+ const TIPS=['Errou? Veja a solução e tente de novo: é assim que o padrão fica na cabeça.','Antes de mexer: xeques, capturas e ameaças. Nessa ordem.','Problemas todo dia deixam seus lances mais seguros nas partidas.','O primeiro lance quase sempre força a resposta do adversário.','Solução fácil demais? Confira se o rei adversário tem fuga.'];
+ const RK=[['Peão','♟\uFE0E'],['Cavalo','♞\uFE0E'],['Bispo','♝\uFE0E'],['Torre','♜\uFE0E'],['Dama','♛\uFE0E'],['Rei','♚\uFE0E']];
+ const rk=n=>RK[Math.min(RK.length-1,Math.floor(n/10))];
  const view=$('#v-puzzles');if(!view)return;const box=document.createElement('div');box.id='pzTrail';view.insertBefore(box,view.firstChild);
- const pawn=`<svg class="pzt-pawn" viewBox="0 0 54 70"><defs><linearGradient id="pzg" x1="0" x2="1"><stop offset="0" stop-color="#9be06f"/><stop offset="1" stop-color="#4c9a2d"/></linearGradient></defs><circle cx="27" cy="14" r="11" fill="url(#pzg)"/><path d="M17 28h20l-3 6c5 6 8 14 9 24H11c1-10 4-18 9-24z" fill="url(#pzg)"/><ellipse cx="27" cy="62" rx="19" ry="6" fill="#3f7a26"/></svg>`;
- function draw(){const n=S.ps||0,cur=n%40,base=n-cur;/* janela de 9 casas: 2 feitas, atual, 6 à frente */
-  const W=Math.min(box.clientWidth||400,520),H=Math.max(340,Math.min(560,innerHeight-370)),xs=[.5,.68,.78,.66,.5,.34,.24,.36,.5],cnt=9,start=Math.max(0,n-2);
-  let h='';const seed=Math.floor(n/3);
-  for(let k=0;k<cnt;k++){const i=start+k,y=H-50-k*((H-90)/(cnt-1)),x=xs[(i)%xs.length]*W;const cls=i<n?'ok':i===n?'cur':'';const gift=(i+1)%10===0&&i>=n;
-   h+=`<div class="pzt-n ${cls}${gift&&!cls?' gift':''}" style="left:${x}px;top:${y}px"><span class="t"></span><b>${i+1}</b>${i===n?pawn:''}</div>`}
-  const TX=[];for(let k=0;k<cnt;k++)TX.push([H-50-k*((H-90)/(cnt-1)),xs[(start+k)%xs.length]]);for(let k=0;k<6;k++){const r=(seed*7+k*13)%DEC.length,y=30+k*(H-80)/6,nt=TX.reduce((m,t)=>Math.abs(t[0]-y-20)<Math.abs(m[0]-y-20)?t:m),side=nt[1]>.5?.07:.9;h+=`<span class="pzt-d" style="left:${side*W-20}px;top:${y}px;font-size:${34+((seed+k)%3)*8}px">${DEC[r]}</span>`}
-  const rt=$('#pzRating')?$('#pzRating').textContent:'';const prog=(n%10)/10*100;
-  box.innerHTML=`<div class="pzt-hd"><span class="fx">${avImg('pipo','n','')}</span><div class="pzt-bub">${TIPS[(n+new Date().getDate())%TIPS.length]}</div></div>
-  <div class="pzt-map" style="height:${H}px">${h}</div>
-  <div class="pzt-ft"><div class="pzt-st">${esc(rt||'')}<span>🔥 ${S.pst||0}</span></div><div class="pzt-bar"><i style="width:${prog}%"></i><em>🎁</em></div>
-  <div class="pzt-cta"><button class="ls" id="pztList" aria-label="Modos">${icon('list')}</button><button class="pzt-go" id="pztGo">Resolver problemas</button></div></div>`;
+ const mts=`<svg class="esc-mt" viewBox="0 0 400 300" preserveAspectRatio="none" style="height:62%"><path d="M0 150 L60 90 L110 140 L170 60 L240 130 L300 80 L360 120 L400 95 V300 H0Z" fill="#1a2a42" opacity=".55"/><path d="M0 200 L50 160 L120 210 L190 140 L260 200 L330 150 L400 185 V300 H0Z" fill="#16243a" opacity=".8"/><path d="M0 250 L80 215 L160 245 L240 205 L320 240 L400 220 V300 H0Z" fill="#0f1a2c"/></svg>`;
+ function draw(){const n=S.ps||0,W=Math.min(box.clientWidth||400,540),H=Math.max(300,Math.min(520,innerHeight-470)),cnt=5,start=Math.max(0,n-2),gap=(H-90)/(cnt-1);
+  const P=[];for(let k=0;k<cnt;k++){const i=start+k;P.push({i,x:W/2+Math.sin(i*1.15)*W*0.3,y:H-45-k*gap})}
+  let d=`M${P[0].x.toFixed(1)} ${(P[0].y+60).toFixed(1)} L${P[0].x.toFixed(1)} ${P[0].y.toFixed(1)}`;for(let k=1;k<cnt;k++){const a=P[k-1],b=P[k],my=(a.y+b.y)/2;d+=` C${a.x.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`}
+  const ci=P.findIndex(p=>p.i===n);let dd='';if(ci>0){dd=`M${P[0].x.toFixed(1)} ${(P[0].y+60).toFixed(1)} L${P[0].x.toFixed(1)} ${P[0].y.toFixed(1)}`;for(let k=1;k<=ci;k++){const a=P[k-1],b=P[k],my=(a.y+b.y)/2;dd+=` C${a.x.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`}}
+  const me=typeof myAvHtml==='function'?myAvHtml():esc((S.name||'?')[0].toUpperCase());
+  let h=`<svg class="esc-path" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="#3a5070" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>${dd?`<path d="${dd}" fill="none" stroke="#f0b44c" stroke-width="5" stroke-linecap="round" opacity=".9"/>`:''}</svg>`;
+  for(const p of P){const ms=(p.i+1)%10===0,cls=p.i<n?'ok':p.i===n?'cur':'';
+   if(cls==='cur'){h+=`<div class="esc-n cur" style="left:${p.x}px;top:${p.y}px"><span class="av">${me}</span></div><span class="esc-here up" style="left:${p.x}px;top:${p.y-66}px">Você</span>`;continue}
+   if(ms){const r=RK[Math.min(RK.length-1,Math.floor((p.i+1)/10))];h+=`<div class="esc-n ms ${cls}" style="left:${p.x}px;top:${p.y}px"><i>${r[1]}</i></div><span class="esc-lbl" style="left:${p.x}px;top:${p.y+44}px">${r[0]}</span>`;continue}
+   h+=`<div class="esc-n ${cls}" style="left:${p.x}px;top:${p.y}px"><span>${p.i+1}</span></div>`}
+  const rt=$('#pzRating')?$('#pzRating').textContent:'—',r=rk(n),nx=RK[Math.min(RK.length-1,Math.floor(n/10)+1)],to=10-n%10,td=S.pzday&&S.pzday.d===today()?S.pzday.n:0;
+  box.innerHTML=`<div class="esc-sky"></div><span class="esc-moon"></span>${mts}
+  <div class="esc-hd"><div class="esc-rank"><span class="gl">${r[1]}</span><span><small>Escalada · patente</small><b>${r[0]}</b></span></div></div>
+  <div class="esc-tip"><span class="fx">${avImg('pipo','n','')}</span><p>${TIPS[(n+new Date().getDate())%TIPS.length]}</p></div>
+  <div class="esc-map" style="height:${H}px">${h}</div>
+  <div class="esc-ft"><div class="esc-st"><div><small>Rating</small><b>${esc(rt)}</b></div><div><small>Sequência</small><b>${S.pst||0}</b></div><div><small>Hoje</small><b>${td}</b></div></div>
+  <div class="esc-pr"><span>${r[1]}</span><span class="escb"><i style="width:${(n%10)*10}%"></i></span><span>${to} para ${nx[0]}</span></div>
+  <div class="esc-cta"><button class="ls" id="pztList" aria-label="Modos de problemas">${icon('list')}</button><button class="esc-go" id="pztGo">${icon('play')}Continuar escalada</button></div></div>`;
   box.querySelector('#pztGo').onclick=()=>{snd('click');show(false)};box.querySelector('#pztList').onclick=()=>{snd('click');show(false);const m=$('#pzModes');m&&m.scrollIntoView({block:'center'})}}
  function show(on){view.classList.toggle('trail',on);if(on)draw();else window.scrollTo(0,0)}
- /* botão para voltar à trilha dentro da tela do puzzle */
- const tl=view.querySelector('.play .tools:not([id])');if(tl){const b=document.createElement('button');b.className='btn sm';b.id='pzToTrail';b.innerHTML=icon('route')+'<span>Trilha</span>';b.setAttribute('aria-label','Trilha');b.onclick=()=>{snd('click');show(true)};tl.insertBefore(b,tl.firstChild)}
+ const tl=view.querySelector('.play .tools:not([id])');if(tl){const b=document.createElement('button');b.className='btn sm';b.id='pzToTrail';b.setAttribute('aria-label','Escalada');b.innerHTML=icon('route')+'<span>Escalada</span>';b.onclick=()=>{snd('click');show(true)};tl.insertBefore(b,tl.firstChild)}
  let last='';const chk=()=>{const h=location.hash.replace('#','');if(h==='puzzles'&&last!=='puzzles')show(true);last=h};addEventListener('hashchange',chk);setTimeout(chk,300);
- const _s=pzSolved;pzSolved=function(){const r=_s.apply(this,arguments);return r};
+ addEventListener('resize',()=>{if(view.classList.contains('trail')&&!view.hidden)draw()});
 })();
 /* ===== /pz_trail ===== */
 /* ===== PREVIA_FX (temporário: remover quando o dono pedir) ===== */
