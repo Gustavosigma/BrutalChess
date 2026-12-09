@@ -290,3 +290,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 09/12: Personalizar no PC estilo chess.com (tabuleiro grande + painel de abas); Atualizar não fecha partida em andamento (espera acabar); lista notes/Pendentes.md para não perder pedidos.
 - 09/12: Bots online refeitos: erros proporcionais ao rating, sem trocar peça maior por peão defendido acima de 600, pensam ~5s no meio-jogo.
 - 09/12: Início enxuto para iniciantes; miniaturas dos minigames limpas + animação do Salto do Cavalo.
+- 09/12: Varredura visual: sequência removida da barra lateral (já está no Início); Detector de Trapaça com miniatura de dois tabuleiros.

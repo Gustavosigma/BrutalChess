@@ -3110,6 +3110,15 @@ html,body{overflow-x:clip}
 /* miniaturas dos minigames: sem coordenadas, só a cena */
 .mgd em.fl,.mgd em.rk{display:none!important}
 
+/* menos poluição: sequência já aparece no Início; Detector com miniatura de dois tabuleiros */
+#rail .streakbox{display:none!important}
+.fxdt-art{display:flex!important;flex-direction:row!important;gap:18px;align-items:center;justify-content:center;width:100%;height:100%}
+.fxdt-art>svg{display:none}
+.fxdt-art::before,.fxdt-art::after{content:"";width:120px;height:120px;flex:none;background-size:50% 50%!important;border-radius:6px;background:conic-gradient(#ebecd0 25%,#779556 0 50%,#ebecd0 0 75%,#779556 0) 0 0/25% 25%;box-shadow:0 8px 20px #0007}
+.fxdt-art::after{outline:3px solid #ff6a2b;outline-offset:3px;animation:fxdtP 2.4s ease-in-out infinite}
+.fxdt-art::before{animation:fxdtP 2.4s ease-in-out 1.2s infinite}
+@keyframes fxdtP{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
 </style>
 
 <div class="app">
