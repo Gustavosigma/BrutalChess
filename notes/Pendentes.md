@@ -28,3 +28,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - 09/12 Personalizar no PC estilo chess.com (tabuleiro grande à esquerda, abas e ajustes à direita, controles segmentados).
 - 09/12 Botão Atualizar não fecha mais partida em andamento (atualiza ao fim dela).
 - [x] Aulas PC: redesign painel trilha (cartão minimalista estilo chess.com, cores harmônicas c/ tabuleiro, avatar Lumi melhor, interação fluida)
+- [x] Aulas: ao passar p/ próxima aula a interface não atualiza (trilha/coach/título)

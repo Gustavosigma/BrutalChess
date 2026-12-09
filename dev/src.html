@@ -3251,6 +3251,28 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 
 .ltp::after{display:none!important}
 
+@media (min-width:981px){
+#learnRun .side{background:#262522;border-radius:10px;padding:0!important;gap:0!important;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px #0006;align-self:stretch}
+#learnRun .lshead{background:#21201d;padding:14px 16px 10px;color:#a09e9a;font:700 12px/1 var(--font)}
+#learnRun .lsteps{background:#21201d;padding:0 16px 14px;margin:0;border-bottom:1px solid #ffffff0a}
+#learnRun .coach{margin:14px 14px 0;padding:14px;background:#302e2b;border-radius:10px}
+#learnRun .coach .ava{border-radius:50%!important;clip-path:none!important;box-shadow:0 0 0 2px #302e2b,0 0 0 4px #81b64c}
+#learnRun .coach .cb{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:#d6d4d0}
+#learnRun .coach .cb::before,#learnRun .coach .cb::after{display:none!important}
+#learnRun .lvbar{padding:12px 14px 0}
+#learnRun .lvbar button{background:#302e2b;border-color:transparent;color:#c3c1bd}
+#learnRun .lvbar button:hover{background:#3c3a37;color:#fff}
+#learnRun .lq{margin:12px 14px 0}
+#learnRun .xbar{margin-top:auto;padding:14px 16px 6px;background:#21201d;border-top:1px solid #ffffff0a}
+#learnRun .xbar .prog{background:#3c3a37}
+#learnRun .xbar .prog i{background:#81b64c}
+#learnRun #learnBtns{background:#21201d;padding:6px 16px 16px;margin:0}
+#learnRun #learnBtns .btn.pri{flex:1;height:52px;font-size:17px;background:#ff6a2b;box-shadow:0 4px 0 #b84a10;border-radius:10px}
+#learnRun #learnBtns .btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #b84a10}
+}
+
+@media (min-width:981px){#learnRun .xbar .prog i{background:#81b64c!important}#learnRun .lsteps i,#learnRun .lsteps>*{border-radius:3px}#learnRun #lrTop .lrtrack{opacity:0}}
+
 </style>
 
 <div class="app">
@@ -7261,20 +7283,23 @@ function ltGlow(){const p=document.querySelector('.ltp');if(!p)return;const g=p.
  const tgt=ms[ci];const ty=parseFloat(tgt.style.top);let lo=0,hi=T;for(let j=0;j<24;j++){const m=(lo+hi)/2;if(g.getPointAtLength(m).y>ty)lo=m;else hi=m}
  g.style.strokeDasharray=T;g.style.strokeDashoffset=T;requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.strokeDashoffset=T-lo}))}
 let LTM=null,LTB=null;
+function ltFen(l){const S0='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';try{const s=(l.steps||[])[0]||{};const f=s.fen||l.fen;if(f&&f!=='start'){const c=new Chess(f);(s.pre||[]).forEach(u=>c.move(uciObj(u)));return c.fen()}if(f==='start')return S0;const P=s.P||l.P;if(P)return mapFen(P)}catch(e){}return S0}
+function ltShow(i,an){if(!LTB||!LESSONS[i])return;const l=LESSONS[i];try{LTB.arrows=[];LTB.marks={};(l.stars||[]).forEach(q=>LTB.marks[q]='tgt');LTB.set(ltFen(l),null,{anim:false});LTB.render&&LTB.render();if(an&&S.set.anim&&LTB._h)LTB._h.animate([{opacity:.6,transform:'scale(.992)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.7,.2,1)'})}catch(e){console.warn(e)}}
 function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');window.scrollTo(0,0)}}
  S.learn=S.learn||{};const nxI=LESSONS.findIndex(l=>!S.learn[l.id]),nx=nxI<0?0:nxI;const mods=LMODS.filter(([k])=>LESSONS.some(l=>lmod(l)===k));
  if(LTM==null||!mods.some(m=>m[0]===LTM))LTM=lmod(LESSONS[nx]);const mi=mods.findIndex(m=>m[0]===LTM),M=mods[mi];
  const L=LESSONS.map((l,i)=>[l,i]).filter(([l])=>lmod(l)===LTM);const curI=L.some(([,i])=>i===nx)?nx:(L.find(([l])=>!S.learn[l.id])||L[0])[1];
  const X=[0,-70,-100,-60,10,70,95,55];
  T.innerHTML=`<div class="lt-bd" id="ltBd"></div><div class="lt-p"><div class="lt-h">${icon('graduation-cap')}Aulas</div>
- <div class="lt-c"><img src="av/lumi_n.webp" alt=""><p>Próxima aula: <b>${esc(LESSONS[curI].n)}</b>. ${esc(M[2])}</p></div>
+ <div class="lt-c"><img src="av/lumi_n.webp" alt=""><p>${S.learn&&S.learn[LESSONS[curI].id]?'Revisar':'Próxima aula'}: <b>${esc(LESSONS[curI].n)}</b>. ${esc(((LESSONS[curI].t||(LESSONS[curI].steps||[{}])[0].t||M[2])+'').replace(/<[^>]+>/g,'').split(/(?<=[.!?])\s/)[0])}</p></div>
  <div class="lt-w" id="ltW">${ltPath(L,curI)}</div>
  <div class="lt-f"><div class="lt-m"><div><b>${esc(M[1])}</b><small>${L.filter(([l])=>S.learn[l.id]).length}/${L.length} concluídas</small></div><div class="nv"><button type="button" data-ltm="-1" aria-label="Unidade anterior"${mi?'':' disabled'}>${icon('chevron-left')}</button><button type="button" data-ltm="1" aria-label="Próxima unidade"${mi<mods.length-1?'':' disabled'}>${icon('chevron-right')}</button></div></div>
  <div class="lt-b"><button class="ls" type="button" id="ltList" aria-label="Todas as aulas" title="Todas as aulas e aberturas">${icon('list')}</button><button class="go" type="button" id="ltGo">Próxima Aula</button></div></div></div>`;
  try{fillIcons&&fillIcons(T)}catch(e){}
  const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else bd.replaceWith(LTB._h)}catch(e){console.warn(e)}
- try{const l=LESSONS[curI],f=l.fen||(l.st&&l.st[0]&&l.st[0].fen)||'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';LTB&&LTB.set(f,null,{anim:false})}catch(e){try{LTB.set('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',null,{anim:false})}catch(_){}}
+ ltShow(curI);LTB&&(LTB._p=curI);
  const w=$('#ltW'),n=w.querySelector('.nx');if(n)setTimeout(()=>{w.scrollTo({top:parseFloat(n.style.top)-w.clientHeight/2,behavior:'auto'});ltGlow()},30);
+ T.onmouseover=e=>{const b=e.target.closest('[data-lt]');const k=b?+b.dataset.lt:curI;if(LTB&&k!==LTB._p){LTB._p=k;ltShow(k,1)}};T.onmouseleave=()=>{if(LTB&&LTB._p!==curI){LTB._p=curI;ltShow(curI,1)}};
  T.onclick=e=>{const b=e.target.closest('[data-lt]');if(b){snd('click');lrOpen(+b.dataset.lt);return}const m=e.target.closest('[data-ltm]');if(m&&!m.disabled){snd('click');LTM=mods[mi+ +m.dataset.ltm][0];lrTrail();return}
   if(e.target.closest('#ltGo')){snd('click');lrOpen(curI);return}if(e.target.closest('#ltList')){snd('click');V.classList.add('lslist');window.scrollTo(0,0)}}}
 {const _ll=lessonList;lessonList=function(){const r=_ll.apply(this,arguments);try{lrTrail()}catch(e){console.warn(e)}return r}}
@@ -7287,7 +7312,7 @@ function lrSteps(L){if(L.steps)return L.steps;const g=L.goal||'stars';const P=L.
  return [s1,{t:ins,ex:{goal:g,sol:L.sol,hint:L.hint},ok:L.ok||(LX[g]&&LX[g].ok)}]}
 const lrKind=s=>s.k||(s.ex?'Exercício':s.mv||s.ar?'Demonstração':s.br?'Respiração':'Explicação');
 function lrOpen(i){LR.i=i;const L=LESSONS[i];$('#opList').hidden=true;$('#opRun').hidden=true;$('#learnBox').hidden=true;$('#endBox').hidden=true;$('#learnRun').hidden=false;$('#learnTitle').textContent=`Lição ${i+1}: ${L.n}`;
- $('#learnN').textContent=`${i+1} de ${LESSONS.length}`;$('#learnBar').style.width=(i/LESSONS.length*100)+'%';LR.S=lrSteps(L);LR.max=0;lrStep(0);window.scrollTo(0,0)}
+ $('#learnN').textContent=`${i+1} de ${LESSONS.length}`;$('#learnBar').style.width=(i/LESSONS.length*100)+'%';LR.S=lrSteps(L);LR.max=0;lvStop&&lvStop();lrStep(0);window.scrollTo(0,0);if(S.set.anim)try{$('#learnRun .side').animate([{opacity:0,transform:'translateX(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});$('#learnTitle').animate([{opacity:0},{opacity:1}],{duration:320})}catch(e){}}
 function lrShow(f,last){const ch=f!==bLearn.fen;bLearn.set(f,last||null,{anim:false});if(ch&&S.set.anim&&bLearn.fen!==EMPTY)try{$('#bLearn').animate([{opacity:.3,transform:'scale(.985)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}catch(e){}}
 function lrPos(st,L){const fen=st.fen||(!st.P&&L.fen);bLearn.hide=false;$('#bLearn').classList.remove('blind');
  if(fen){LR.c=fen==='start'?new Chess():new Chess(fen);(st.pre||[]).forEach(u=>LR.c.move(uciObj(u)));LR.P=null;const h=LR.c.history({verbose:true}),l=h[h.length-1];lrShow(LR.c.fen(),l&&[l.from,l.to])}
@@ -9224,7 +9249,7 @@ var FRIG=(()=>{
  setInterval(()=>{if(!live()||!PL.net||PL.net.kind!=='p2p'||!PL.net.open)return;if(PL.net.open()){PL.discT=0;if(PL.discM){try{PL.discM.close()}catch(e){}PL.discM=null;toast('Conexão de volta',(PL.net.opp||'O adversário')+' voltou.','info')}return}
   PL.discT=PL.discT||Date.now();if(Date.now()-PL.discT>30000&&!PL.discM){const o=esc(PL.net.opp||'O adversário');const M=modal(`<div class="big" style="font-size:24px">${o} saiu da partida</div><p class="sub">A conexão caiu há mais de 30 segundos. Você pode esperar ele voltar ou encerrar e ficar com a vitória.</p><div class="row"><button class="btn pri" style="flex:1" id="dcWin">Reivindicar vitória</button><button class="btn" style="flex:1" id="dcWait">Esperar</button></div>`);PL.discM=M;
    M.el.querySelector('#dcWin').onclick=()=>{M.close();PL.discM=null;PL.netSt='abandon';if(!PL.over)gameOver('nwin')};M.el.querySelector('#dcWait').onclick=()=>{M.close();PL.discM=null;PL.discT=Date.now()}}},1000);
- if(/bcdbg/.test(location.search))window.__bc={pm:(m,r)=>playMove(m,r),view:()=>curView,pl:()=>PL,start:o=>netStart(o),ui:()=>netUI(),send:f=>{netSend=f}};
+ if(/bcdbg/.test(location.search))window.__bc={pm:(m,r)=>playMove(m,r),lr:()=>LR,lrDone:t=>lrDone(t),view:()=>curView,pl:()=>PL,start:o=>netStart(o),ui:()=>netUI(),send:f=>{netSend=f}};
 })();
 /* ===== /m_chat ===== */
 

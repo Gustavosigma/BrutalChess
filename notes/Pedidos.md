@@ -296,3 +296,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 09-12: Trilha Aulas 2D com relevo; metas Perfil; prevFx só dono; voz Lumi .92 + pausa menor.
 - 09-12: Avatar Lumi circular (cantos escuros); aba Música direta no Personalizar.
 - 09-12: Aulas PC v3 cartão minimalista (paleta tabuleiro, verde concluído, Lumi em card).
+- 09-12: Aulas: tabuleiro da trilha mostra posição da aula + prévia no hover; dica da Lumi por aula; painel da lição em cartão; transição entre aulas.
