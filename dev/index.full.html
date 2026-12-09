@@ -3208,6 +3208,8 @@ html:not(.bcown) #prevFxCard{display:none!important}
 .ltm.nx::before,.ltm.nx::after{display:none}
 .ltp .glow{filter:none;stroke-width:5}.ltp .rail{stroke-width:5}
 
+img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-position:50% 30%;transform:scale(1.0);clip-path:circle(47% at 50% 50%)}
+
 </style>
 
 <div class="app">
@@ -3729,7 +3731,7 @@ document.addEventListener('visibilitychange',ambSet);
 let hovT=0,hovEl=null;if(matchMedia('(hover:hover)').matches)document.addEventListener('mouseover',e=>{const el=e.target.closest('.rail .nav,#bar .nav,#anMoves span,#anMoves .mv,.anmv');if(!el||el===hovEl)return;hovEl=el;const n=performance.now();if(n-hovT<90)return;hovT=n;snd('hover')});
 document.addEventListener('mouseout',e=>{if(hovEl&&!hovEl.contains(e.relatedTarget))hovEl=null});
 function ambBtns(){$$('[data-amb]').forEach(b=>{b.classList.toggle('off',!S.set.amb);b.title=S.set.amb?'Música ambiente ligada':'Música ambiente desligada'})}
-const ambToggle=()=>{S.set.amb=!S.set.amb;save();if(S.set.amb)ambStart();else ambStop();ambBtns();toast(S.set.amb?'Música ligada':'Música desligada','Escolha a faixa em Personalizar › Sons','info')};
+const ambToggle=()=>{S.set.amb=!S.set.amb;save();if(S.set.amb)ambStart();else ambStop();ambBtns();toast(S.set.amb?'Música ligada':'Música desligada','Trocar faixa: Personalizar › Música','info')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-amb]'))ambToggle()});
 document.addEventListener('pointerdown',()=>{actx();preloadPack();setTimeout(ambStart,400);if(VS.pend&&performance.now()-(VS.pendAt||0)<6000){const h=VS.pend;setTimeout(()=>speak(h),150)}VS.pend=null;setTimeout(vPreload,300)},{once:true});
 
@@ -4318,7 +4320,7 @@ function apPanel(body,M){let bg='';try{bg=localStorage.getItem('bc_bg')||''}catc
  reset();refresh()}
 /* ===== fim feat_arte ===== */
 /* ===== feat_arte2: painel Aparência em abas (Peças, Tabuleiro, Movimento, Sons, Mais) ===== */
-const A2TABS=[['pieces','Peças'],['board','Tabuleiro'],['move','Movimento'],['sound','Sons'],['more','Mais']];
+const A2TABS=[['pieces','Peças'],['board','Tabuleiro'],['move','Movimento'],['sound','Sons'],['music','Música'],['more','Mais']];
 const A2HINT={none:'As peças trocam de casa na hora, sem deslizar.',slow:'Deslize calmo, bom para acompanhar cada lance.',med:'O padrão: rápido e suave.',fast:'Seco e ligeiro, para blitz e bullet.',natural:'Acelera e freia como uma mão de verdade. Lances longos demoram um pouco mais.',arcade:'Passa um tiquinho da casa e volta, com estalo laranja na captura.',dyn:'Sai disparada, freia longo e deixa um vulto da peça no caminho.'};
 function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add('apwide');
  if(!M.el._ap2){M.el._ap2=1;const st=M.el.querySelector('#stTabs');if(st)st.addEventListener('click',()=>MD.classList.remove('apwide'),true)}
@@ -4373,6 +4375,7 @@ function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add
  body.addEventListener('mousedown',e=>{if(e.target.closest('.a2grid button,.a2chips button,.a2seg button,.a2tg'))e.preventDefault()});
  body.onclick=e=>{const g=a=>e.target.closest(a);let x;
   if(g('#bcUpd')){bcUpdate();return}
+  if((x=g('[data-tab]'))&&x.dataset.tab==='music'){snd('click');APD=null;tok++;MD.classList.remove('apwide');const b=M.el.querySelector('#stTabs [data-t="music"]');if(b)b.click();return}
   if(x=g('[data-tab]')){cur=apPanel2.tab=x.dataset.tab;body.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b===x));snd('click');draw();return}
   if(x=g('.a2chips [data-v]')){const k=x.parentNode.dataset.k,v=x.dataset.v;D[k]=v==='true'?true:v==='false'?false:v;x.parentNode.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b===x));snd('click');refresh();
    if(k==='atype'){const hh=SC.querySelector('#a2Hint');if(hh)hh.textContent=A2HINT[v]||'';demo()}else if(k==='mmeth'||k==='castle')demo();else if(k==='pnot')smp();

@@ -294,3 +294,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 09/12: Aulas no PC em trilha estilo Aprender do chess.com (tabuleiro + painel com Lumi, fases em losango, Próxima Aula, botão lista).
 
 - 09-12: Trilha Aulas 2D com relevo; metas Perfil; prevFx só dono; voz Lumi .92 + pausa menor.
+- 09-12: Avatar Lumi circular (cantos escuros); aba Música direta no Personalizar.
