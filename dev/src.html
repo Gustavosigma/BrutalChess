@@ -5157,7 +5157,7 @@ async function evalTwo(D,depth,engs,dead,prog,fastN,deepN){const fens=D.fens,n=f
  await run(all,{multipv:2,nodes:fastN,fresh:1},false);if(dead())return;
  for(let i=0;i<n;i++)if(!evs[i])evs[i]={e:{cp:0},lines:[]};
  classify(D);const crit=new Set();
- for(let i=0;i<D.moves.length;i++){const k=D.cls[i];if(k==='great'||k==='brilliant'||k==='miss'||k==='mistake'||k==='blunder'){crit.add(i);crit.add(i+1)}}
+ for(let i=0;i<D.moves.length;i++){const k=D.cls[i];if(k==='great'||k==='brilliant'||k==='miss'||k==='mistake'||k==='blunder'||k==='inaccuracy'){crit.add(i);crit.add(i+1)}}
  const cl=[...crit].filter(i=>i<n&&!evs[i].deep).sort((a,b)=>a-b);tot=n+cl.length;
  await run(cl,{multipv:3,nodes:deepN,fresh:1},true)}
 const OFFQ={};async function offAcc(H){try{if(!onWeb)return;const L=H.Link||'';if(!/chess\.com\/game\//.test(L))return;window.OFFACC=window.OFFACC||{};if(OFFACC[L])return;const d=(H.UTCDate||H.Date||'').split('.');if(d.length<3)return;
@@ -5190,7 +5190,7 @@ function classifyCore(F,evs,elo,P){P=P||MP;const n=F.length,cls=[],loss=[],acc={
   const second=L[1]?pov(epv(L[1].e,k)):null,mt=e=>e&&e.m!=null&&(side==='w'?e.m>0:e.m<0);let c;
   const pc=cls[i-1],pl=loss[i-1]||0;
   if(f.book)c='book';
-  else if((isBest||ls<=.02)&&after>=.5&&!f.mate&&((before<.9&&(second==null||second<.85))||(mt(E.e)&&!(L[1]&&mt(L[1].e))))&&f.sac>=2)c='brilliant';
+  else if((isBest||ls<=(elo[side]<1200?.04:.02))&&after>=.5&&!f.mate&&((before<(elo[side]<1200?.95:.9)&&(second==null||second<.85))||(mt(E.e)&&!(L[1]&&mt(L[1].e))))&&f.sac>=2)c='brilliant';
   else if((isBest||ls<=P.tB)&&second!=null&&before-second>=P.gG*(elo[side]<1000?.85:1)&&before>.25&&second<.8&&!f.recap&&!f.mate&&f.n>1&&!f.fc)c='great';
   else if(isBest||ls<=P.tB)c='best';else if(ls<.02)c='excellent';else if(ls<.05)c='good';else if(ls<.1)c='inaccuracy';
   else c=(pc==='mistake'||pc==='blunder'||pc==='miss')&&pl>=.1&&before>=.55&&after>=.3?'miss':ls<.2?'mistake':'blunder';
@@ -8983,6 +8983,64 @@ var FRIG=(()=>{
  /* narração sem voz na partida */
  try{window.fxSayImpl=function(){}}catch(e){}
 })();
+/* ===== pz_trail: tela de Problemas em trilha ===== */
+(function(){
+ const st=document.createElement('style');st.textContent=`
+#v-puzzles.trail>.play,#v-puzzles.trail .play{display:none!important}
+#pzTrail{display:none}#v-puzzles.trail #pzTrail{display:block}
+#pzTrail{position:relative;margin:-8px -16px 0;min-height:calc(100dvh - 150px);background:radial-gradient(120% 70% at 50% 0%,#2f4a2a 0%,#22361f 45%,#192818 100%);overflow:hidden;border-radius:0 0 18px 18px}
+#pzTrail:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff05 0 28px,transparent 28px 56px),repeating-linear-gradient(-45deg,#00000010 0 28px,transparent 28px 56px);pointer-events:none}
+.pzt-hd{position:relative;z-index:3;display:flex;gap:10px;align-items:flex-start;padding:14px 16px 6px}
+.pzt-hd .fx{width:58px;height:58px;flex:none;border-radius:14px;overflow:hidden;background:#0003}
+.pzt-hd .fx img{width:100%;height:100%;object-fit:cover}
+.pzt-bub{position:relative;background:#f7f5f0;color:#23211e;border-radius:14px;padding:10px 13px;font:500 14.5px/1.35 var(--font);box-shadow:0 6px 18px #0004}
+.pzt-bub:before{content:"";position:absolute;left:-7px;top:18px;border:7px solid transparent;border-left:0;border-right-color:#f7f5f0}
+.pzt-map{position:relative;z-index:2;margin-top:4px}
+.pzt-n{position:absolute;width:86px;height:86px;margin:-43px 0 0 -43px;display:grid;place-items:center;cursor:default}
+.pzt-n .t{position:absolute;inset:8px;border-radius:14px;transform:rotateX(56deg) rotateZ(45deg);background:radial-gradient(circle at 50% 50%,#f1d79a 0 18%,#e5c27a 19% 30%,#f1d79a 31% 44%,#e0b96c 45% 58%,#efd391 59%);box-shadow:0 10px 0 #7a4b25,0 12px 0 #5c381b,0 18px 16px #0006}
+.pzt-n b{position:relative;top:-6px;font:800 26px/1 var(--disp);color:#fff;text-shadow:0 2px 0 #6b4020,0 0 6px #6b402088;-webkit-text-stroke:1px #6b4020}
+.pzt-n.ok .t{background:radial-gradient(circle,#8fd16a 0 20%,#74bd4f 21% 40%,#86cb60 41% 60%,#6db34a 61%);box-shadow:0 10px 0 #3f7a2a,0 12px 0 #2c5a1e,0 18px 16px #0006}
+.pzt-n.ok b{font-size:0}.pzt-n.ok b:after{content:"✓";font-size:30px;-webkit-text-stroke:0;color:#fff;text-shadow:0 2px 0 #2c5a1e}
+.pzt-n.cur .t{background:radial-gradient(circle,#ffb36b 0 20%,#f59a45 21% 40%,#ffaa5c 41% 60%,#ee8a33 61%);box-shadow:0 10px 0 #a4521a,0 12px 0 #7c3c12,0 18px 18px #0007}
+.pzt-n.cur b{font-size:0}
+.pzt-pawn{position:absolute;z-index:4;width:54px;height:70px;margin:-78px 0 0 -27px;filter:drop-shadow(0 8px 6px #0006)}
+.pzt-n.gift b{font-size:0}.pzt-n.gift b:after{content:"🎁";font-size:30px;-webkit-text-stroke:0}
+.pzt-d{position:absolute;z-index:1;font-size:40px;line-height:1;filter:drop-shadow(0 6px 4px #0005);pointer-events:none}
+.pzt-ft{position:relative;z-index:3;padding:6px 16px 16px}
+.pzt-st{display:flex;align-items:baseline;gap:10px;font:800 30px/1 var(--disp);color:#fff}
+.pzt-st span{font-size:20px;color:#ff9a3c}
+.pzt-bar{position:relative;height:14px;border-radius:7px;background:#0005;margin:10px 46px 14px 0}
+.pzt-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(#ffb06a,#f08a35)}
+.pzt-bar em{position:absolute;right:-44px;top:-12px;font-style:normal;font-size:28px}
+.pzt-cta{display:flex;gap:10px}
+.pzt-cta .ls{width:58px;flex:none;border-radius:14px;border:0;background:#ffffff14;color:#fff;display:grid;place-items:center;cursor:pointer}
+.pzt-go{flex:1;height:58px;border:0;border-radius:14px;background:#74b543;box-shadow:0 5px 0 #4b7f27;color:#fff;font:800 21px/1 var(--disp);cursor:pointer;transition:transform .1s}
+.pzt-go:active{transform:translateY(3px);box-shadow:0 2px 0 #4b7f27}
+#pzToTrail{margin-right:auto}
+@media (min-width:900px){#pzTrail{margin:0 auto;max-width:520px;border-radius:18px;min-height:0}}`;document.head.appendChild(st);
+ const TIPS=['Errou um problema? Tente de novo e veja a solução: é assim que o padrão fica na cabeça.','Antes de mexer, procure xeques, capturas e ameaças. Nessa ordem.','Fazer problemas todo dia ajuda você a achar lances seguros nas suas partidas.','Calma: o primeiro lance quase sempre força a resposta do adversário.','Se a solução parece fácil demais, confira se o rei adversário tem fuga.'];
+ const DEC=['🌲','🌳','🪨','🍄','🌸','🦉','🏕️','⛲','🌻','🐇','🪵','🌿'];
+ const view=$('#v-puzzles');if(!view)return;const box=document.createElement('div');box.id='pzTrail';view.insertBefore(box,view.firstChild);
+ const pawn=`<svg class="pzt-pawn" viewBox="0 0 54 70"><defs><linearGradient id="pzg" x1="0" x2="1"><stop offset="0" stop-color="#9be06f"/><stop offset="1" stop-color="#4c9a2d"/></linearGradient></defs><circle cx="27" cy="14" r="11" fill="url(#pzg)"/><path d="M17 28h20l-3 6c5 6 8 14 9 24H11c1-10 4-18 9-24z" fill="url(#pzg)"/><ellipse cx="27" cy="62" rx="19" ry="6" fill="#3f7a26"/></svg>`;
+ function draw(){const n=S.ps||0,cur=n%40,base=n-cur;/* janela de 9 casas: 2 feitas, atual, 6 à frente */
+  const W=Math.min(box.clientWidth||400,520),H=Math.max(340,Math.min(560,innerHeight-370)),xs=[.5,.68,.78,.66,.5,.34,.24,.36,.5],cnt=9,start=Math.max(0,n-2);
+  let h='';const seed=Math.floor(n/3);
+  for(let k=0;k<cnt;k++){const i=start+k,y=H-50-k*((H-90)/(cnt-1)),x=xs[(i)%xs.length]*W;const cls=i<n?'ok':i===n?'cur':'';const gift=(i+1)%10===0&&i>=n;
+   h+=`<div class="pzt-n ${cls}${gift&&!cls?' gift':''}" style="left:${x}px;top:${y}px"><span class="t"></span><b>${i+1}</b>${i===n?pawn:''}</div>`}
+  const TX=[];for(let k=0;k<cnt;k++)TX.push([H-50-k*((H-90)/(cnt-1)),xs[(start+k)%xs.length]]);for(let k=0;k<6;k++){const r=(seed*7+k*13)%DEC.length,y=30+k*(H-80)/6,nt=TX.reduce((m,t)=>Math.abs(t[0]-y-20)<Math.abs(m[0]-y-20)?t:m),side=nt[1]>.5?.07:.9;h+=`<span class="pzt-d" style="left:${side*W-20}px;top:${y}px;font-size:${34+((seed+k)%3)*8}px">${DEC[r]}</span>`}
+  const rt=$('#pzRating')?$('#pzRating').textContent:'';const prog=(n%10)/10*100;
+  box.innerHTML=`<div class="pzt-hd"><span class="fx">${avImg('pipo','n','')}</span><div class="pzt-bub">${TIPS[(n+new Date().getDate())%TIPS.length]}</div></div>
+  <div class="pzt-map" style="height:${H}px">${h}</div>
+  <div class="pzt-ft"><div class="pzt-st">${esc(rt||'')}<span>🔥 ${S.pst||0}</span></div><div class="pzt-bar"><i style="width:${prog}%"></i><em>🎁</em></div>
+  <div class="pzt-cta"><button class="ls" id="pztList" aria-label="Modos">${icon('list')}</button><button class="pzt-go" id="pztGo">Resolver problemas</button></div></div>`;
+  box.querySelector('#pztGo').onclick=()=>{snd('click');show(false)};box.querySelector('#pztList').onclick=()=>{snd('click');show(false);const m=$('#pzModes');m&&m.scrollIntoView({block:'center'})}}
+ function show(on){view.classList.toggle('trail',on);if(on)draw();else window.scrollTo(0,0)}
+ /* botão para voltar à trilha dentro da tela do puzzle */
+ const tl=view.querySelector('.play .tools:not([id])');if(tl){const b=document.createElement('button');b.className='btn sm';b.id='pzToTrail';b.innerHTML=icon('route')+'<span>Trilha</span>';b.setAttribute('aria-label','Trilha');b.onclick=()=>{snd('click');show(true)};tl.insertBefore(b,tl.firstChild)}
+ let last='';const chk=()=>{const h=location.hash.replace('#','');if(h==='puzzles'&&last!=='puzzles')show(true);last=h};addEventListener('hashchange',chk);setTimeout(chk,300);
+ const _s=pzSolved;pzSolved=function(){const r=_s.apply(this,arguments);return r};
+})();
+/* ===== /pz_trail ===== */
 /* ===== PREVIA_FX (temporário: remover quando o dono pedir) ===== */
 (function(){
  const card=document.createElement('div');card.className='card';card.id='prevFxCard';
