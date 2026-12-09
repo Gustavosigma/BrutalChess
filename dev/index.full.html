@@ -9908,6 +9908,76 @@ body.pzcc .hx-pzm{display:none!important}
 .pcLvUp button{width:min(360px,100%);height:54px;border:0;border-radius:14px;color:#fff;font:800 18px/1 var(--font);background:linear-gradient(180deg,#ff7a4a,#e8542f);box-shadow:inset 0 1px 0 #ffffff40,0 4px 0 #a8361b;cursor:pointer;animation:pcIn .5s .55s both}
 .pcLvUp i.cf{position:absolute;width:8px;height:8px;border-radius:2px;background:#e8a25a;opacity:0;animation:pcCf 1.4s ease-out forwards}
 @keyframes pcCf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+/* pz_pc2: Puzzles PC estilo chess.com */
+#pcHead{display:none}
+@media (min-width:981px){
+main:has(#v-puzzles:not([hidden]):not(.trail)){padding-bottom:30px!important}
+body.pzcc #v-puzzles:not(.trail) .play{grid-template-columns:var(--bw) var(--pzP,360px)!important;gap:20px!important;justify-content:center!important;align-items:start!important;align-content:center;min-height:calc(100dvh - 60px)}
+body.pzcc #v-puzzles:not(.trail) .play>div:first-child{width:var(--bw);max-width:none!important;min-width:0}
+body.pzcc #v-puzzles:not(.trail) .side{--ok:#81b64c;--nx:#ff6a2b;--nxd:#c4501c;--bg:#262522;--bg2:#21201d;--bg3:#302e2b;--mu:#9a9792;height:var(--bw);min-height:0!important;box-sizing:border-box;padding:0!important;gap:0!important;background:var(--bg)!important;border:0!important;border-radius:10px!important;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff0a,0 14px 36px #0007!important}
+#pcHead{order:0;display:flex;align-items:center;gap:4px;flex:none;padding:12px 10px 12px 16px;background:var(--bg2);border-bottom:1px solid #ffffff0a}
+#pcHead .ti{flex:1;display:flex;align-items:center;gap:8px;font:800 16px/1 var(--font);color:#fff}
+#pcHead .ti .i{width:19px;height:19px;color:var(--nx)}
+#pcHead button{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--mu);cursor:pointer;transition:background .15s,color .15s}
+#pcHead button:hover,#pcHead button.on{background:#ffffff0d;color:#fff}
+#pcHead button .i{width:18px;height:18px}
+body.pzcc #v-puzzles:not(.trail) #pzModes{order:1;flex:none;flex-wrap:nowrap;gap:0;margin:0!important;padding:0 8px;background:var(--bg2);border-radius:0!important;border-bottom:1px solid #ffffff0a}
+body.pzcc #v-puzzles:not(.trail) #pzModes button{flex:1 1 auto;padding:11px 4px 10px;border-radius:0!important;background:none!important;box-shadow:inset 0 -2px 0 transparent!important;color:var(--mu);font:700 13px/1 var(--font)}
+body.pzcc #v-puzzles:not(.trail) #pzModes button:hover{color:#e9e7e3}
+body.pzcc #v-puzzles:not(.trail) #pzModes button.on{color:#fff;box-shadow:inset 0 -2px 0 var(--nx)!important}
+body.pzcc #v-puzzles:not(.trail) .side>.row{order:2;display:none!important;flex:none;margin:0;padding:12px 14px;background:var(--bg2);border-bottom:1px solid #ffffff0a}
+body.pzcc #v-puzzles:not(.trail) .side.pzo>.row{display:flex!important;animation:pcIn .2s}
+body.pzcc #v-puzzles:not(.trail) .side>.row select,body.pzcc #v-puzzles:not(.trail) .side>.row #pzAuto{background:var(--bg3)!important;border:0!important;border-radius:8px!important;min-height:40px}
+body.pzcc #v-puzzles:not(.trail) #pcTop{order:3;flex:none;align-items:flex-end;gap:8px;margin:16px 16px 0!important;min-height:0}
+#v-puzzles .side #pcTop .av{width:62px;height:70px}
+#v-puzzles .side #pcTop .av img{width:70px;height:70px}
+#v-puzzles .side #pcBub{background:#fff;border-radius:10px;padding:11px 13px 12px;box-shadow:0 6px 16px -8px #000c}
+#v-puzzles .side #pcBub::before{border-right-color:#fff}
+#v-puzzles .side #pcBub .hd{font-size:15px}
+#v-puzzles .side #pcBub .ms{font-size:13.5px}
+#v-puzzles .side #pcBub .ms small{display:block;margin-top:4px;color:#6b6f77;font:500 12.5px/1.4 var(--font)}
+#v-puzzles .side #pcTop.bad #pcBub{background:#fbe9e7}#v-puzzles .side #pcTop.bad #pcBub::before{border-right-color:#fbe9e7}
+#v-puzzles .side #pcTop.ok #pcBub{background:#eef6e6}#v-puzzles .side #pcTop.ok #pcBub::before{border-right-color:#eef6e6}
+body.pzcc #v-puzzles:not(.trail) #pcStats{order:4;flex:none;margin:16px 16px 0!important;padding:14px 0 0!important;background:none!important;border:0!important;border-top:1px solid #ffffff0a!important;border-radius:0!important}
+#v-puzzles .side #pcStats::before,#v-puzzles .side>.card::before{display:block;margin-bottom:10px;font:800 10.5px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+#v-puzzles .side #pcStats::before{content:"Rating de puzzles"}
+#v-puzzles .side #pcStats .rt{font-size:28px;color:#fff}
+#v-puzzles .side #pcStats .pcbar{height:8px;background:#3c3a37;box-shadow:none}
+#v-puzzles .side #pcStats .pcbar i{background:var(--ok)}
+#v-puzzles .side #pcStats .tm{color:var(--mu)}
+body.pzcc #v-puzzles:not(.trail) .side>.card{order:5;display:block!important;flex:none;margin:16px 16px 0!important;padding:14px 0 0!important;background:none!important;border:0!important;border-top:1px solid #ffffff0a!important;border-radius:0!important;box-shadow:none!important}
+#v-puzzles .side>.card::before{content:"Evolução"}
+#v-puzzles .side>.card>.row.between{display:none!important}
+#v-puzzles .side>.card #pzSpark{margin-top:0!important;height:56px}
+#v-puzzles .side>.card #pzInfo{margin-top:8px;color:var(--mu);font-size:12px;line-height:1.45}
+body.pzcc #v-puzzles:not(.trail) #pcAct{order:10;display:flex!important;flex-direction:column;align-items:stretch!important;gap:10px;flex:none;margin:auto 0 0!important;padding:12px 14px 14px!important;min-height:0;background:var(--bg2);border-top:1px solid #ffffff0a!important}
+#pcAct .pcRow{display:grid;grid-template-columns:1fr 1fr 44px 44px;gap:8px;width:100%}
+#v-puzzles .side #pcAct .pcRow button{flex-direction:row;gap:7px;height:44px;border-radius:8px;background:var(--bg3);color:#d6d4d0;font:700 13px/1 var(--font)}
+#v-puzzles .side #pcAct .pcRow button:hover{background:#3c3a37;color:#fff}
+#v-puzzles .side #pcAct .pcRow button .i{width:18px;height:18px}
+#v-puzzles .side #pcAct button[disabled]{opacity:.35}
+#v-puzzles .side #pcAct .go{width:100%;height:50px;flex-direction:row;gap:6px;border-radius:10px;background:var(--nx);color:#fff;font:800 17px/1 var(--font);box-shadow:inset 0 1px 0 #ffffff33,0 4px 0 var(--nxd);animation:none}
+#v-puzzles .side #pcAct .go:hover{background:#ff7a3f;filter:none}
+#v-puzzles .side #pcAct .go:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #ffffff33,0 1px 0 var(--nxd);background:var(--nx)}
+#v-puzzles .side #pcAct .go.sk{background:#3a3936;color:#e9e7e3;box-shadow:inset 0 1px 0 #ffffff12,0 4px 0 #292826}
+#v-puzzles .side #pcAct .go.sk:hover{background:#45433f}
+#v-puzzles .side #pcAct .go .i{width:20px;height:20px}
+body.pzcc.pzrush #v-puzzles:not(.trail) .side>.card{display:none!important}
+.pcLvUp{background:#000000b3;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pcLvUp .lvc{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;width:400px;box-sizing:border-box;padding:30px 28px 24px;border-radius:10px;background:radial-gradient(70% 45% at 50% 0%,#ff6a2b26,#0000 70%),#262522;box-shadow:inset 0 1px 0 #ffffff0a,0 24px 60px #000a;animation:pcIn .35s cubic-bezier(.2,.7,.2,1)}
+.pcLvUp .pc{width:116px;height:116px}
+.pcLvUp .pc b{font-size:44px}
+.pcLvUp h2{margin:6px 0 0;font-size:23px;color:#fff}
+.pcLvUp p{margin:-4px 0 4px;color:#9a9792}
+.pcLvUp .lvs{display:grid!important;grid-template-columns:repeat(3,1fr);width:100%;padding:12px 0;border-top:1px solid #ffffff0a;border-bottom:1px solid #ffffff0a;animation:pcIn .5s .45s both}
+.pcLvUp .lvs span{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pcLvUp .lvs small{font:800 10.5px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:#9a9792}
+.pcLvUp .lvs b{font:800 20px/1 var(--font);color:#fff;font-variant-numeric:tabular-nums}
+.pcLvUp button{width:100%;height:50px;margin-top:6px;border-radius:10px;background:#ff6a2b;font-size:17px;box-shadow:inset 0 1px 0 #ffffff33,0 4px 0 #c4501c}
+.pcLvUp button:hover{background:#ff7a3f}
+}
+.pcLvUp .lvc{display:contents}.pcLvUp .lvs{display:none}
+@media (min-width:981px){.pcLvUp .lvc{display:flex}}
 @media (prefers-reduced-motion:reduce){.pcTag,.pcBadge,.pcLvUp .pc,#pcBub.pop{animation-duration:.01s}}
 `;document.head.appendChild(st);
 const ic=n=>`<svg class="i" data-i="${n}"></svg>`;
@@ -9961,7 +10031,7 @@ function pts(list,done){const R=document.getElementById('pcR');const bd=document
   setTimeout(()=>{e.style.left=(T.left+T.width/2)+'px';e.style.top=(T.top+T.height/2)+'px';e.style.transform='translate(-50%,-50%) scale(.4)';e.style.opacity=0},950+k*260);
   setTimeout(()=>{e.remove();if(++i===list.length)done&&done()},1700+k*260)});if(!list.length)done&&done()}
 function lvUp(n){const rk=RKN[Math.min(RKN.length-1,Math.floor((n-1)/3))];const o=document.createElement('div');o.className='pcLvUp';
- o.innerHTML=`<div class="pc">${PIECE}<b>${n-1}</b></div><h2>Você completou o nível ${n-1}!</h2><p>10 puzzles limpos. Próximo: nível ${n} · ${rk}</p><button>Continuar</button>`;
+ o.innerHTML=`<div class="lvc"><div class="pc">${PIECE}<b>${n-1}</b></div><h2>Você completou o nível ${n-1}!</h2><p>10 puzzles limpos. Próximo: nível ${n} · ${rk}</p><div class="lvs"><span><small>Rating</small><b>${Math.round(S.pr||1200)}</b></span><span><small>Sequência</small><b>${S.pst||0}</b></span><span><small>Resolvidos</small><b>${S.ps||0}</b></span></div><button>Continuar</button></div>`;
  document.body.appendChild(o);const pc=o.querySelector('.pc');for(let k=0;k<26;k++){const c=document.createElement('i');c.className='cf';const a=Math.random()*Math.PI*2,r=90+Math.random()*120;c.style.cssText=`left:50%;top:40%;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--r:${Math.random()*540}deg;animation-delay:${200+Math.random()*200}ms;background:${['#e8a25a','#f4f1ea','#c9783e','#8a5a3a'][k%4]}`;o.appendChild(c)}
  setTimeout(()=>{pc.querySelector('b').textContent=n-1},10);snd&&snd('correct');
  o.querySelector('button').onclick=()=>{snd&&snd('click');o.style.transition='opacity .25s';o.style.opacity=0;setTimeout(()=>o.remove(),250)}}
@@ -9986,6 +10056,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('#pcAct [data-pc]
 {const _r=route;route=window.route=function(){const r=_r.apply(this,arguments);const on=location.hash.slice(1)==='puzzles';document.body.classList.toggle('pzcc',on);if(!on)document.body.classList.remove('pcopt');else setTimeout(()=>{build();stats()},0);return r}}
 setInterval(()=>{if(document.body.classList.contains('pzcc'))document.body.classList.toggle('pzrush',PS.mode==='rush')},600);
 if(location.hash.slice(1)==='puzzles'){document.body.classList.add('pzcc');setTimeout(()=>{build();stats()},0)}
+/* pz_pc2 */
+const pzSz=()=>{const v=V();if(!v)return;const p=v.querySelector('.play');if(!p)return;if(!DK.matches){p.style.removeProperty('--bw');p.style.removeProperty('--pzP');return}const W=v.clientWidth,H=innerHeight;if(!W)return;const P=Math.round(Math.max(300,Math.min(380,W*.32)));let Z=Math.floor(Math.min(H-64,W-P-20,900));if(Z<360)Z=360;p.style.setProperty('--bw',Z+'px');p.style.setProperty('--pzP',P+'px')};
+{const _pl=place;place=function(){_pl.apply(this,arguments);try{pzSz();const v=V(),side=v&&v.querySelector('.side');if(!side||document.getElementById('pcHead'))return;
+ side.insertAdjacentHTML('afterbegin',`<div id="pcHead"><span class="ti">${ic('puzzle')}Puzzles</span><button data-h="trail" aria-label="Escalada" title="Escalada">${ic('route')}</button><button data-h="cfg" aria-label="Opções" title="Tema e próximo automático">${ic('sliders-horizontal')}</button></div>`);
+ const hd=document.getElementById('pcHead');typeof fillIcons==='function'&&fillIcons(hd);
+ hd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;snd&&snd('click');if(b.dataset.h==='trail'){const x=document.getElementById('pzToTrail');x&&x.click()}else{b.classList.toggle('on',side.classList.toggle('pzo'))}})}catch(e){}}}
+{const _a=act;act=function(mode){if(DK.matches&&PS.done)mode='done';_a(mode);if(!DK.matches)return;const a=document.getElementById('pcAct');if(!a)return;const r=PS.rev,dn=mode==='done',ru=PS.mode==='rush'?' disabled':'';
+ const nav=`<button data-pc="back" aria-label="Lance anterior"${r&&r.i>0?'':' disabled'}>${ic('chevron-left')}</button><button data-pc="fwd" aria-label="Próximo lance"${r&&r.i<r.L.length-1?'':' disabled'}>${ic('chevron-right')}</button>`;
+ a.innerHTML=dn?`<div class="pcRow"><button data-pc="retry">${ic('rotate-ccw')}<span>Reiniciar</span></button><button data-pc="an">${ic('search')}<span>Análise</span></button>${nav}</div><button class="go" data-pc="next"${ru}>Próximo${ic('chevron-right')}</button>`
+  :`<div class="pcRow"><button data-pc="hint">${ic('lightbulb')}<span>Dica</span></button><button data-pc="sol"${ru}>${ic('eye')}<span>Solução</span></button>${nav}</div><button class="go sk" data-pc="next"${ru}>Próximo${ic('chevron-right')}</button>`;
+ typeof fillIcons==='function'&&fillIcons(a)}}
+{const _b=bub;bub=function(st,h,m){if(DK.matches&&h===sideTxt()){h='Sua vez';m='Encontre o melhor lance para as '+(PS.side==='b'?'Pretas':'Brancas')+'.'+(m?'<small>'+m+'</small>':'')}return _b(st,h,m)}}
+document.addEventListener('click',e=>{if(e.target.closest('#pcAct [data-pc="sol"]')){const s=document.getElementById('pzSol');s&&s.click()}});
+addEventListener('resize',()=>{clearTimeout(pzSz._t);pzSz._t=setTimeout(pzSz,80)});
+{const _r=route;route=window.route=function(){const r=_r.apply(this,arguments);setTimeout(pzSz,0);return r}}
+setTimeout(pzSz,0);
 })();
 /* ===== /pz_cc ===== */
 /* ===== PREVIA_FX (temporário: remover quando o dono pedir) ===== */
