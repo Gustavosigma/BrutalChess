@@ -275,3 +275,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 2026-12-03 Corrigido: as 10 variantes de brilhante não apareciam (função antiga sobrescrevia a nova); agora zoom, trilha, partículas, funk e voz funcionam.
 - 2026-12-03 Atualização do app dentro do próprio app (baixa e abre o instalador, sem ir ao repositório); permissão de instalação e plugins no APK.
 - 2026-12-03 Mais: volume da música (0 = silêncio) e liga/desliga com estado; análise volta a 3 motores no celular.
+- 2026-12-09 Brilhante: zoom forte estilo edit (punch-in com giro, recortado), voz BRUTAL normalizada e alta, sem funk; botão Atualizar só aparece quando há atualização.
