@@ -302,3 +302,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 09-12: Aulas trilha v4: paleta fixa (sem marrom do tema), caminho concluído verde permanente até a última aula + troféu da unidade, barra de progresso/XP, total de aulas, CTA Próxima unidade, troca de unidade animada (slide+crossfade, cliques rápidos), transição trilha↔aula, foco de teclado, CSS consolidado.
 - 09-12: Aulas PC sem rolagem extra (padding).
 - 09-12: Aulas PC: tabuleiro e painel mesma altura em qualquer tela (ltSize), troféu centralizado, trilha cabe no painel (zoom), módulo completo mostra troféu+aulas.
+- 09-12: Aulas PC: cartão de prévia ao clicar no nó (Começar/Revisar, XP, status), selo ✓ nas concluídas, ícone colorido por unidade.

@@ -36,3 +36,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] Ideias diferencial: destaque/canal de análise (chessSigma), rede social do site (aguardar domínio)
 - [x] Aulas trilha v4 (agente): tirar marrom do tema; caminho concluído fixo colorido (não só hover); mais conteúdo; harmonia total, sem poluição
 - [x] Aulas PC: tabuleiro menor que painel, troféu desalinhado, trilha vazia/2 nós, nada combina (print 1416px, tudo concluído)
+- [x] Aulas PC: ainda simples — elevar (banner da unidade, cartão de prévia no hover, selos ✓, cor por unidade)

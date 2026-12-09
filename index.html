@@ -3257,6 +3257,31 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 @media (min-width:981px){#lrTrail.ltc .lt-c p{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden}}
 .lt-w{overflow-x:hidden}
 
+.lt-pop{position:absolute;z-index:8;width:232px;transform:translate(-50%,-100%);background:#fff;color:#2b2926;border-radius:12px;padding:14px 14px 12px;box-shadow:0 14px 34px #0008,0 2px 0 #d9d6d0;text-align:left;font-family:var(--font)}
+.lt-pop.dn{transform:translate(-50%,0)}
+.lt-pop::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.lt-pop.up::after{bottom:-6px;box-shadow:3px 3px 0 #d9d6d0}
+.lt-pop.dn::after{top:-6px}
+.lt-pc{display:inline-flex;align-items:center;gap:4px;font:800 10.5px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:#8b8782;background:#efedea;border-radius:99px;padding:5px 8px}
+.lt-pc svg{width:12px;height:12px;stroke-width:3}
+.lt-pc.ok{color:#4f7f24;background:#e6f2d8}.lt-pc.nx{color:#c2410c;background:#ffe9dd}
+.lt-pop b{display:block;font:800 17px/1.2 var(--font);margin:9px 0 4px;color:#1f1d1a}
+.lt-pop p{margin:0;font:500 13px/1.4 var(--font);color:#5f5b55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.lt-pf{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.lt-pf span{font:800 12.5px/1 var(--font);color:#c98a12}
+.lt-pg{border:0;cursor:pointer;background:#ff6a2b;color:#fff;font:800 14px/1 var(--font);padding:10px 18px;border-radius:9px;box-shadow:0 3px 0 #b84a10;transition:transform .1s,box-shadow .1s,background .15s}
+.lt-pg:hover{background:#ff7a40}.lt-pg:active{transform:translateY(2px);box-shadow:0 1px 0 #b84a10}
+
+.ltm.done .md::after{content:"";position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f9133' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 2px 0 #0003}
+.lt-ut{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--uc);color:#fff;box-shadow:inset 0 1.5px 0 #ffffff40,0 3px 0 color-mix(in srgb,var(--uc) 62%,#000);margin-right:10px}
+.lt-ut svg{width:21px;height:21px;stroke-width:2.3}
+.lt-m{align-items:center}
+.lt-m .lt-mi{flex:1;min-width:0}
+
+.ltm.sel .md{outline:0!important}
+
+.ltm.done .md::after{inset:auto -3px -3px auto!important;transform:none!important;animation:none!important;opacity:1!important;border:0!important}
+
 </style>
 
 <div class="app">
@@ -3539,4 +3564,4 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=fe96001d"></script>
+<script src="app.js?v=7ee4fbe7"></script>

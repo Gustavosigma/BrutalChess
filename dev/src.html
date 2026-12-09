@@ -3257,6 +3257,31 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 @media (min-width:981px){#lrTrail.ltc .lt-c p{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden}}
 .lt-w{overflow-x:hidden}
 
+.lt-pop{position:absolute;z-index:8;width:232px;transform:translate(-50%,-100%);background:#fff;color:#2b2926;border-radius:12px;padding:14px 14px 12px;box-shadow:0 14px 34px #0008,0 2px 0 #d9d6d0;text-align:left;font-family:var(--font)}
+.lt-pop.dn{transform:translate(-50%,0)}
+.lt-pop::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.lt-pop.up::after{bottom:-6px;box-shadow:3px 3px 0 #d9d6d0}
+.lt-pop.dn::after{top:-6px}
+.lt-pc{display:inline-flex;align-items:center;gap:4px;font:800 10.5px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:#8b8782;background:#efedea;border-radius:99px;padding:5px 8px}
+.lt-pc svg{width:12px;height:12px;stroke-width:3}
+.lt-pc.ok{color:#4f7f24;background:#e6f2d8}.lt-pc.nx{color:#c2410c;background:#ffe9dd}
+.lt-pop b{display:block;font:800 17px/1.2 var(--font);margin:9px 0 4px;color:#1f1d1a}
+.lt-pop p{margin:0;font:500 13px/1.4 var(--font);color:#5f5b55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.lt-pf{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.lt-pf span{font:800 12.5px/1 var(--font);color:#c98a12}
+.lt-pg{border:0;cursor:pointer;background:#ff6a2b;color:#fff;font:800 14px/1 var(--font);padding:10px 18px;border-radius:9px;box-shadow:0 3px 0 #b84a10;transition:transform .1s,box-shadow .1s,background .15s}
+.lt-pg:hover{background:#ff7a40}.lt-pg:active{transform:translateY(2px);box-shadow:0 1px 0 #b84a10}
+
+.ltm.done .md::after{content:"";position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f9133' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 2px 0 #0003}
+.lt-ut{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--uc);color:#fff;box-shadow:inset 0 1.5px 0 #ffffff40,0 3px 0 color-mix(in srgb,var(--uc) 62%,#000);margin-right:10px}
+.lt-ut svg{width:21px;height:21px;stroke-width:2.3}
+.lt-m{align-items:center}
+.lt-m .lt-mi{flex:1;min-width:0}
+
+.ltm.sel .md{outline:0!important}
+
+.ltm.done .md::after{inset:auto -3px -3px auto!important;transform:none!important;animation:none!important;opacity:1!important;border:0!important}
+
 </style>
 
 <div class="app">
@@ -7257,6 +7282,15 @@ $('#lessonList').onclick=e=>{const b=e.target.closest('[data-ls]');if(b){snd('cl
 /* Aulas no PC: trilha */
 
 function ltXP(l){return l.m==='foco'?15:10}
+const LMC={base:'#81b64c',mates:'#e5735a',tat:'#5d9cec',fin:'#e8b13a',peoes:'#3fb7a4',foco:'#a77bd9'};const LUI={base:'crown',mates:'swords',tat:'zap',fin:'flag',peoes:'target',foco:'brain'};
+function ltPopX(){document.querySelectorAll('.lt-pop').forEach(x=>x.remove());document.querySelectorAll('.ltm.sel').forEach(x=>x.classList.remove('sel'))}
+function ltPop(b){const p=b.closest('.ltp');if(!p)return;const i=+b.dataset.lt,l=LESSONS[i];if(!l)return;const was=b.classList.contains('sel');ltPopX();if(was)return;b.classList.add('sel');
+ const dn=!!(S.learn&&S.learn[l.id]),nx=b.classList.contains('nx');const tx=((l.t||(l.steps||[{}])[0].t||'')+'').replace(/<[^>]+>/g,'').replace(new RegExp('^\\s*'+l.n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*[:.\\-–]\\s*','i'),'').replace(/^\p{Ll}/u,c=>c.toUpperCase()).split(/(?<=[.!?])\s/)[0];
+ const x=parseFloat(b.style.left),y=parseFloat(b.style.top),W=parseFloat(p.style.width)||340,cx=Math.max(124,Math.min(W-124,x)),up=y>230;
+ const d=document.createElement('div');d.className='lt-pop'+(up?' up':' dn');d.style.left=cx+'px';d.style.top=(up?y-50:y+50)+'px';d.style.setProperty('--ax',(x-cx)+'px');
+ d.innerHTML=`<span class="lt-pc ${dn?'ok':nx?'nx':''}">${dn?icon('check')+'Concluída':nx?'Próxima aula':'Disponível'}</span><b>${esc(l.n)}</b><p>${esc(tx)}</p><div class="lt-pf"><span>+${ltXP(l)} XP</span><button type="button" class="lt-pg" data-lgo="${i}">${dn?'Revisar':'Começar'}</button></div>`;
+ p.appendChild(d);try{fillIcons&&fillIcons(d)}catch(e){}if(S.set.anim)try{d.animate([{opacity:0,transform:`translate(-50%,${up?'-100%':'0'}) translateY(${up?8:-8}px) scale(.96)`},{opacity:1,transform:`translate(-50%,${up?'-100%':'0'})`}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}}
+addEventListener('keydown',e=>{if(e.key==='Escape')ltPopX()});
 function ltPath(L,curI){const n=L.length,H=112,W=340,top=60,h=top*2+n*H,cx=W/2;
  const P=L.map((x,k)=>[cx+Math.sin(k*1.05+.4)*88,h-top-k*H]);P.push([cx+Math.sin(n*1.05+.4)*60,h-top-n*H+20]);
  const d=P.map((p,k)=>{if(!k)return`M${p[0]} ${p[1]}`;const q=P[k-1],my=(q[1]+p[1])/2;return`C${q[0]} ${my} ${p[0]} ${my} ${p[0]} ${p[1]}`}).join(' ');
@@ -7296,7 +7330,7 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if
  const _H=`<div class="lt-p"><div class="lt-h"><span class="lt-ti">${icon('graduation-cap')}Aulas</span><span class="lt-tot" title="Aulas concluídas no total"><i style="--v:${Math.round(tD*100/LESSONS.length)}"></i><span><b>${tD}</b>/${LESSONS.length} aulas</span></span></div>
  <div class="lt-c"><img src="av/lumi_n.webp" alt="Profa. Lumi"><p>${msg}</p></div>
  <div class="lt-w" id="ltW">${ltPath(L,curI)}</div>
- <div class="lt-f"><div class="lt-m"><div class="lt-mi"><small>Unidade ${mi+1} de ${mods.length}</small><b>${esc(M[1])}</b></div><div class="nv"><button type="button" data-ltm="-1" aria-label="Unidade anterior" title="Unidade anterior"${mi?'':' disabled'}>${icon('chevron-left')}</button><button type="button" data-ltm="1" aria-label="Próxima unidade" title="Próxima unidade"${nm?'':' disabled'}>${icon('chevron-right')}</button></div></div>
+ <div class="lt-f"><div class="lt-m"><span class="lt-ut" style="--uc:${LMC[LTM]||'#81b64c'}">${icon(LUI[LTM]||'graduation-cap')}</span><div class="lt-mi"><small>Unidade ${mi+1} de ${mods.length}</small><b>${esc(M[1])}</b></div><div class="nv"><button type="button" data-ltm="-1" aria-label="Unidade anterior" title="Unidade anterior"${mi?'':' disabled'}>${icon('chevron-left')}</button><button type="button" data-ltm="1" aria-label="Próxima unidade" title="Próxima unidade"${nm?'':' disabled'}>${icon('chevron-right')}</button></div></div>
  <div class="lt-pb"><span class="lt-br" role="progressbar" aria-label="Progresso da unidade" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${dn}"><i style="width:${dn*100/L.length}%"></i></span><span class="ct">${dn}/${L.length} · <b>${xpD}</b>/${xpT} XP</span></div>
  <div class="lt-b"><button class="ls" type="button" id="ltList" aria-label="Todas as aulas" title="Todas as aulas e aberturas">${icon('list')}</button><button class="go" type="button" id="ltGo">${goT}</button></div></div></div>`;
  const _op=T.querySelector('.lt-p');T._sw=!!(_op&&LTB&&LTB._h&&T.contains(LTB._h));const dir=T._dir||0;T._dir=0;clearTimeout(T._sx);T._sx=0;(T._an||[]).forEach(a=>{try{a.cancel()}catch(e){}});T._an=[];
@@ -7315,7 +7349,7 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if
  T.onmouseover=hv;T.onfocusin=hv;T.onmouseleave=()=>{if(T.contains(document.activeElement)&&document.activeElement.matches('[data-lt]'))return;T._k=curI;ltHov(null);clearTimeout(T._t);T._t=setTimeout(()=>{if(LTB&&LTB._p!==curI){LTB._p=curI;ltShow(curI,1)}},130)};T.onfocusout=e=>{if(!T.contains(e.relatedTarget))T.onmouseleave()};
  const sw=d=>{const c=mods.findIndex(m=>m[0]===LTM),t=mods[c+d];if(!t)return;LTM=t[0];ltSwitch(d)};
  T.onkeydown=e=>{if(e.target.closest('input,textarea'))return;if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target.closest('.nv')){e.preventDefault();sw(e.key==='ArrowLeft'?-1:1)}};
- T.onclick=e=>{const b=e.target.closest('[data-lt]');if(b){snd('click');lrOpen(+b.dataset.lt);return}const m=e.target.closest('[data-ltm]');if(m&&!m.disabled){snd('click');sw(+m.dataset.ltm);return}
+ T.onclick=e=>{const g=e.target.closest('[data-lgo]');if(g){snd('click');const k=+g.dataset.lgo;ltPopX();lrOpen(k);return}const b=e.target.closest('[data-lt]');if(b){snd('click');ltPop(b);return}if(!e.target.closest('.lt-pop'))ltPopX();const m=e.target.closest('[data-ltm]');if(m&&!m.disabled){snd('click');sw(+m.dataset.ltm);return}
   if(e.target.closest('#ltGo')){snd('click');if(all&&nm)sw(1);else lrOpen(all?L[0][1]:curI);return}if(e.target.closest('#ltList')){snd('click');V.classList.add('lslist');window.scrollTo(0,0)}}}
 {const _ll=lessonList;lessonList=function(){const r=_ll.apply(this,arguments);try{lrTrail()}catch(e){console.warn(e)}return r}}
 {const _o=lrOpen;lrOpen=function(i){const T=$('#lrTrail'),fr=!!(T&&T.offsetParent);const r=_o.apply(this,arguments);if(fr){T._away=1;clearTimeout(T._t);clearTimeout(LTH);if(ltAnim()){const R=$('#learnRun');try{R&&R.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'})}catch(e){}}}return r}}
