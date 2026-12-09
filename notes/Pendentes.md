@@ -35,3 +35,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] Varredura geral: bugs, poluição visual, segurança (pedido 09-12)
 - [ ] Ideias diferencial: destaque/canal de análise (chessSigma), rede social do site (aguardar domínio)
 - [x] Aulas trilha v4 (agente): tirar marrom do tema; caminho concluído fixo colorido (não só hover); mais conteúdo; harmonia total, sem poluição
+- [x] Aulas PC: tabuleiro menor que painel, troféu desalinhado, trilha vazia/2 nós, nada combina (print 1416px, tudo concluído)

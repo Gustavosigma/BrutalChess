@@ -3244,6 +3244,19 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 
 @media (min-width:981px){main:has(#v-aberturas:not([hidden]):not(.lslist) #lrTrail){padding-bottom:30px!important}#v-aberturas:not(.lslist):has(#lrTrail){padding-bottom:0!important}}
 
+@media (min-width:981px){
+#v-aberturas:not(.lslist) #lrTrail{grid-template-columns:var(--ltS) var(--ltP,380px)!important;gap:20px!important;align-items:start!important}
+#lrTrail .lt-bd{width:var(--ltS)!important;height:var(--ltS)!important;align-self:start}
+#lrTrail .lt-p{width:var(--ltP,380px)!important;height:var(--ltS)!important;min-height:0!important;max-height:none!important;box-sizing:border-box}
+#lrTrail.ltc .lt-c p{-webkit-line-clamp:2!important;line-clamp:2}
+#lrTrail.ltc .lt-c{padding:10px!important;margin:10px 10px 0!important}
+#lrTrail.ltc .lt-c img{width:38px!important;height:38px!important}
+}
+.lt-tr svg{position:static!important;inset:auto!important;width:22px!important;height:22px!important;margin:0!important}
+
+@media (min-width:981px){#lrTrail.ltc .lt-c p{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden}}
+.lt-w{overflow-x:hidden}
+
 </style>
 
 <div class="app">
@@ -3526,4 +3539,4 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=1e757292"></script>
+<script src="app.js?v=fe96001d"></script>

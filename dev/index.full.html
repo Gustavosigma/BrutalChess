@@ -3244,6 +3244,19 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 
 @media (min-width:981px){main:has(#v-aberturas:not([hidden]):not(.lslist) #lrTrail){padding-bottom:30px!important}#v-aberturas:not(.lslist):has(#lrTrail){padding-bottom:0!important}}
 
+@media (min-width:981px){
+#v-aberturas:not(.lslist) #lrTrail{grid-template-columns:var(--ltS) var(--ltP,380px)!important;gap:20px!important;align-items:start!important}
+#lrTrail .lt-bd{width:var(--ltS)!important;height:var(--ltS)!important;align-self:start}
+#lrTrail .lt-p{width:var(--ltP,380px)!important;height:var(--ltS)!important;min-height:0!important;max-height:none!important;box-sizing:border-box}
+#lrTrail.ltc .lt-c p{-webkit-line-clamp:2!important;line-clamp:2}
+#lrTrail.ltc .lt-c{padding:10px!important;margin:10px 10px 0!important}
+#lrTrail.ltc .lt-c img{width:38px!important;height:38px!important}
+}
+.lt-tr svg{position:static!important;inset:auto!important;width:22px!important;height:22px!important;margin:0!important}
+
+@media (min-width:981px){#lrTrail.ltc .lt-c p{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden}}
+.lt-w{overflow-x:hidden}
+
 </style>
 
 <div class="app">
@@ -7306,6 +7319,8 @@ function ltSwitch(d){const T=$('#lrTrail');if(!T)return;T._dir=d;if(T._sx)return
  const o={duration:150,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'};
  T._an=[p.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-d*44}px)`}],o),...[...tx].map(x=>x.animate([{opacity:1},{opacity:0}],o))];
  T._sx=setTimeout(()=>{T._sx=0;lrTrail()},140)}
+function ltSize(){const T=$('#lrTrail'),V=$('#v-aberturas');if(!T||!V||innerWidth<981)return;const W=V.clientWidth,H=innerHeight;let P=Math.round(Math.max(300,Math.min(380,W*.32)));let Sz=Math.floor(Math.min(H-64,W-P-20,900));if(Sz<360)Sz=360;T.style.setProperty('--ltS',Sz+'px');T.style.setProperty('--ltP',P+'px');T.classList.toggle('ltc',Sz<580);const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(1,(lw.clientWidth-8)/(parseFloat(lp.style.width)||340));lp.style.zoom=z<.999?z.toFixed(3):''}}
+addEventListener('resize',()=>{clearTimeout(ltSize._t);ltSize._t=setTimeout(ltSize,80)});
 function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');window.scrollTo(0,0)}}
  S.learn=S.learn||{};const nxI=LESSONS.findIndex(l=>!S.learn[l.id]),nx=nxI<0?0:nxI;const mods=LMODS.filter(([k])=>LESSONS.some(l=>lmod(l)===k));
  if(LTM==null||!mods.some(m=>m[0]===LTM))LTM=lmod(LESSONS[nx]);const mi=mods.findIndex(m=>m[0]===LTM),M=mods[mi];
@@ -7323,10 +7338,10 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if
  const _op=T.querySelector('.lt-p');T._sw=!!(_op&&LTB&&LTB._h&&T.contains(LTB._h));const dir=T._dir||0;T._dir=0;clearTimeout(T._sx);T._sx=0;(T._an||[]).forEach(a=>{try{a.cancel()}catch(e){}});T._an=[];
  if(T._sw)_op.outerHTML=_H;else T.innerHTML='<div class="lt-bd" id="ltBd"></div>'+_H;
  try{fillIcons&&fillIcons(T)}catch(e){}
- const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else if(bd!==LTB._h)bd.replaceWith(LTB._h)}catch(e){console.warn(e)}clearTimeout(T._t);clearTimeout(LTH);T._k=curI;
+ const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else if(bd!==LTB._h)bd.replaceWith(LTB._h)}catch(e){console.warn(e)}clearTimeout(T._t);clearTimeout(LTH);T._k=curI;ltSize();
  const an=ltAnim();ltShow(curI,dir&&an?2:0);LTB&&(LTB._p=curI);
  const w=$('#ltW'),p=w.querySelector('.ltp'),tg=[...p.querySelectorAll('.ltm,.lt-tr')][+p.dataset.gi]||w.querySelector('.nx');
- const pl=()=>{if(tg)w.scrollTop=parseFloat(tg.style.top)-w.clientHeight/2};pl();requestAnimationFrame(pl);
+ const pl=()=>{if(tg)w.scrollTop=parseFloat(tg.style.top)*(+p.style.zoom||1)-(tg.classList.contains('lt-tr')?56:w.clientHeight/2)};pl();requestAnimationFrame(pl);
  if(dir&&an){const o={duration:300,easing:'cubic-bezier(.16,1,.3,1)'};
   T._an=[p.animate([{opacity:0,transform:`translateX(${dir*44}px)`},{opacity:1,transform:'none'}],o),...[...T.querySelectorAll('.lt-c p,.lt-mi,.lt-pb')].map(x=>x.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],o))];
   [...p.querySelectorAll('.ltm .md')].forEach((m,k)=>T._an.push(m.animate([{transform:'scale(.82)'},{transform:'none'}],{duration:340,delay:40+k*28,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'})))}
