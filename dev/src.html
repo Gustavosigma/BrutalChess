@@ -4959,7 +4959,8 @@ function bookMove(B){const h=PL.c.history();const side=PL.c.turn();for(const id 
 async function botMove(){const myTok=PL.cancelBot||0;PL.thinking=true;plPlayers();const B=botById(PL.bot),fen=PL.c.fen(),t0=performance.now();let u=null;const ms=PL.c.moves({verbose:true});
  const bk=bookMove(B);if(bk){const m=new Chess(fen).move(bk);if(m)u=m.from+m.to+(m.promotion||'')}
  if(!u)u=await botPick(B,fen,Eng);if(!u)u=miniBest(fen,B.e>1000?3:2)
- const sp=B.spd||450,think=B.ghost?ghostThink(performance.now()-t0):(PL.tc?Math.min(sp,PL.tc<=60?140:260):sp)+Math.random()*(PL.tc?220:sp*.6)-(performance.now()-t0);if(think>0)await sleep(think);
+ if(B.ghost&&window.ghostErr){try{const e=ghostErr(fen,u);if(e)u=e}catch(x){}}
+ const sp=B.spd||450,think=B.ghost?ghostThink(performance.now()-t0,u):(PL.tc?Math.min(sp,PL.tc<=60?140:260):sp)+Math.random()*(PL.tc?220:sp*.6)-(performance.now()-t0);if(think>0)await sleep(think);
  if(PL.an){PL.thinking=false;const tt=setInterval(()=>{if(!PL.an){clearInterval(tt);if(PL.c&&PL.c.fen()===fen&&!PL.over)botMove()}},400);return}
  if(!PL.c||PL.c.fen()!==fen||PL.over||(PL.cancelBot||0)!==myTok){if((PL.cancelBot||0)===myTok)PL.thinking=false;return}if(PL.vi!=null)plView(null);
  PL.thinking=false;const mv=PL.c.move(uciObj(u));PL.last=performance.now();if(mv&&PL.c.history().length>1)addInc();if(mv){sndMove(mv,PL.c);bPlay.set(PL.c.fen(),[mv.from,mv.to])}plPlayers();plUpdate();
@@ -9129,7 +9130,7 @@ function build(){const S0=document.getElementById('playSetup');if(!S0)return;let
  ${card('arena','#f0605a',`<span class="ic">${ic('gamepad-2')}</span>`,'Damas e jogos','Para variar','⛀')}
  </div>`;
  typeof fillIcons==='function'&&fillIcons(h)}
-function show(on){if(on&&live())on=false;document.body.classList.toggle('phub',!!on);if(on){build();window.scrollTo(0,0)}}
+function show(on){if(on&&live())on=false;if(on&&window.innerWidth>=900){document.body.classList.remove('phub');window.pmSet&&pmSet('on');return}document.body.classList.toggle('phub',!!on);if(on){build();window.scrollTo(0,0)}}
 window.playHub=show;
 function leave(){document.body.classList.remove('phub')}
 document.addEventListener('click',e=>{
@@ -9207,11 +9208,37 @@ function letterAv(n){const c=R(COLS),l=n.replace(/^xX/,'')[0].toUpperCase();retu
 /* fantasma */
 let G=null;
 function ghostOff(){document.body.classList.remove('ghost');const i=BOTS.findIndex(b=>b.id==='ghost');if(i>=0)BOTS.splice(i,1)}
-window.ghostThink=(ms)=>{if(!PL.tc)return N(900,3800);const s=PL.you==='w'?'b':'w',t=PL.t[s]||PL.tc*1000,ply=PL.c?PL.c.history().length:0;
- let base=t/(28+Math.max(0,22-ply/2));if(ply<10)base*=.3;base*=.35+Math.random()*1.5;if(Math.random()<.12)base*=.25;
- return Math.max(220,Math.min(base,t*.12,25000))-(ms||0)};
+window.ghostThink=(ms,u)=>{const s=PL.you==='w'?'b':'w',r=(G&&G.e)||1200,c=PL.c;if(!c)return 800;
+ const gauss=()=>{let a=0;for(let i=0;i<6;i++)a+=Math.random();return (a-3)/1.0};const ln=k=>Math.exp(gauss()*k);
+ const t=PL.tc?(PL.t[s]||PL.tc*1000):600000,ply=c.history().length,tot=PL.tc?PL.tc*1000+40*(PL.inc||0)*1000:600000;
+ const rf=Math.max(.65,Math.min(1.45,1.3-(r-900)/2600))*(G&&G.tf||1);
+ const h=c.history({verbose:true}),lm=h[h.length-1],nm=c.moves().length;
+ const recap=u&&lm&&lm.captured&&u.slice(2,4)===lm.to;const chk=c.in_check();
+ let base;
+ if(ply<10)base=Math.min(tot/90,2400)*(.55+Math.random()*.6);
+ else if(chk&&nm<=3)base=Math.min(tot/120,1500)*ln(.35);
+ else if(recap&&Math.random()<.8)base=Math.min(tot/110,1700)*ln(.35);
+ else{const phase=ply<40?1.2:ply<70?1:.75;base=(t/(38+Math.max(0,24-ply/2)))*phase*ln(.42);if(nm>30)base*=1.1;if(Math.random()<.08)base*=2;if(Math.random()<.12)base*=.4}
+ base*=rf;if(t<20000)base=Math.min(base,t/12);
+ return Math.max(400,Math.min(base,t*.07,5000+tot/35))-(ms||0)};
+/* falhas humanas: pendurar peça / ignorar ameaça */
+const PV={p:1,n:3,b:3,r:5,q:9,k:0};
+function lossAfter(fen,m){const c=new Chess(fen);const mv=c.move(m);if(!mv)return 99;let worst=0;
+ for(const r of c.moves({verbose:true})){c.move(r);if(c.in_checkmate()){c.undo();return 99}let g=r.captured?PV[r.captured]:0;
+  if(g){const back=c.moves({verbose:true}).some(x=>x.to===r.to);if(back)g-=PV[r.piece]}
+  if(r.promotion)g+=8;
+  c.undo();if(g>worst)worst=g}
+ const gain=mv.captured?PV[mv.captured]:0;return worst-gain}
+window.ghostErr=(fen,u)=>{if(!G)return null;const c=new Chess(fen),ply=c.history().length||(+fen.split(' ')[5]-1)*2;if(ply<10||c.in_check())return null;
+ G.since=(G.since||0)+1;const r=G.e||1200;const p=Math.max(.012,Math.min(.13,.12*Math.exp(-(r-700)/650)))*(G.since>=7?1.4:G.since<4?.3:1);if(Math.random()>p)return null;
+ const ms=c.moves({verbose:true}).filter(m=>m.piece!=='k'&&m.from+m.to+(m.promotion||'')!==u);
+ const nat=m=>{let s=0;const f=m.to.charCodeAt(0)-97,rk=+m.to[1];if(f>=2&&f<=5)s+=1;if(rk>=3&&rk<=6)s+=1;if(m.piece==='n'||m.piece==='b')s+=1;if(m.captured)s+=1;if(m.piece==='q')s-=1;return s};
+ const lo=r>=1800?1:2,hi=r>=1800?3:r>=1300?5:9;const C=[];
+ for(const m of ms.sort(()=>Math.random()-.5).slice(0,24)){const l=lossAfter(fen,m);if(l>=lo&&l<=hi)C.push([m,l,nat(m)])}
+ if(!C.length)return null;C.sort((a,b)=>b[2]-a[2]||a[1]-b[1]);const pick=C[Math.floor(Math.random()*Math.min(3,C.length))][0];G.since=0;
+ return pick.from+pick.to+(pick.promotion||'')};
 function startGhost(){ghostOff();const nm=nick(),r=Math.max(250,Math.min(2700,Math.round((S.cr||800)+N(-70,70))));
- const sty=['Posicional','Agressivo','Tático','Sólido'];G=mkBot('ghost',nm,r,'_g','',R(sty),'',false,500);G.n=nm;G.ghost=1;BOTS.push(G);
+ const sty=['Posicional','Agressivo','Tático','Sólido'];G=mkBot('ghost',nm,r,'_g','',R(sty),'',false,500);G.n=nm;G.ghost=1;G.tf=.75+Math.random()*.55;G.since=0;BOTS.push(G);
  try{const u=letterAv(nm);AV.ghost={n:u,h:u,t:u,s:u}}catch(e){}
  if(PL.net)netClose();PL.cup=null;PL.fr=null;PL.bot='ghost';PL.tc=TCV[0];PL.inc=TCV[1];PL.color='r';
  document.body.classList.add('ghost');document.body.classList.remove('phub');startGame(false)}
@@ -9252,9 +9279,9 @@ function tcSheet(){let cu=TCV.slice();const M=modal(`<button class="iconbtn x" d
  const root=M&&(M.el||M.root||M)||document.querySelector('.modalbg:last-child');const q=s=>(root.querySelector?root:document).querySelector(s);
  typeof fillIcons==='function'&&fillIcons(root.querySelector?root:document);
  const close=()=>{const x=(root.querySelector?root:document).querySelector('[data-close]');x&&x.click()};
- (root.querySelector?root:document).querySelectorAll('.tcm .gr [data-v]').forEach(b=>b.onclick=()=>{TCV=b.dataset.v.split(',').map(Number);saveTc();snd&&snd('click');close();renderOn2()});
+ (root.querySelector?root:document).querySelectorAll('.tcm .gr [data-v]').forEach(b=>b.onclick=()=>{TCV=b.dataset.v.split(',').map(Number);saveTc();snd&&snd('click');close();renderOn2();window.phWait&&phWait()});
  const A=q('#cuAi'),B=q('#cuBi');A.oninput=()=>q('#cuA').textContent=A.value+' min';B.oninput=()=>q('#cuB').textContent=B.value+' seg';
- q('#cuGo').onclick=()=>{TCV=[+A.value*60,+B.value];saveTc();close();renderOn2()}}
+ q('#cuGo').onclick=()=>{TCV=[+A.value*60,+B.value];saveTc();close();renderOn2();window.phWait&&phWait()}}
 document.addEventListener('click',e=>{
  const m=e.target.closest('#pMode [data-m]');if(m){if(m.dataset.m!=='on')stopSearch();else setTimeout(renderOn2,0);return}
  if(e.target.closest('#on2Tc')){snd&&snd('click');tcSheet();return}
@@ -9268,6 +9295,25 @@ document.addEventListener('click',e=>{
 {const _ps=window.pmSet;window.pmSet=function(m){if(m!=='on')stopSearch();const r=_ps.apply(this,arguments);if(m==='on')renderOn2();return r}}
 {const ps=document.getElementById('playSetup');ps&&new MutationObserver(()=>{if(!ps.hidden&&PL.bot==='ghost'){ghostOff();PL.bot='lia';try{botCards()}catch(e){}window.pmSet&&pmSet('on')}}).observe(ps,{attributes:true,attributeFilter:['hidden']})}
 {const _sg=startGame;startGame=function(l,f,bid){if((bid||PL.bot)!=='ghost'){ghostOff()}return _sg.apply(this,arguments)}}
+
+/* PC: tabs com ícone e adversário em espera */
+{const st2=document.createElement('style');st2.textContent=`
+@media (min-width:900px){#pMode.hb{grid-template-columns:repeat(3,1fr)!important}#pMode .pmb{display:none!important}
+#pMode button{height:60px!important;flex-direction:column;gap:5px!important;font-size:12.5px!important}#pMode button .i{width:22px;height:22px}
+body.pm-on #playSetup{background:#13161c;border:1px solid #ffffff0c;border-radius:16px;padding:12px;min-height:calc(100vh - 140px);box-sizing:border-box}}
+@media (max-width:899px){#pMode button .i.pmi{display:none}}
+.phAv{display:grid;place-items:center;background:#3a3f49!important;color:#8a919c}.phAv svg{width:70%;height:70%}
+.phClk{margin-left:auto;padding:6px 12px;border-radius:8px;background:#1d2128;color:#9097a3;font:700 20px/1 ui-monospace,Menlo,monospace}`;document.head.appendChild(st2);
+ const pm=document.getElementById('pMode');if(pm)[['bots','bot'],['on','globe'],['fr','users']].forEach(([m,i])=>{const b=pm.querySelector(`[data-m="${m}"]`);if(b&&!b.querySelector('.pmi'))b.insertAdjacentHTML('afterbegin',`<svg class="i pmi" data-i="${i}"></svg>`)});
+ typeof fillIcons==='function'&&pm&&fillIcons(pm);
+ const ft=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+ window.phWait=()=>{const ps=document.getElementById('playSetup');if(!ps||ps.hidden||!document.body.classList.contains('pm-on'))return;const T=document.getElementById('plTop'),B=document.getElementById('plBot');if(!T||!B)return;
+  T._who=null;B._who=null;T.innerHTML=`<span class="pav phAv"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg></span><span class="nm">Adversário</span><span class="phClk">${ft(TCV[0]*1000)}</span>`;
+  if(!B.querySelector('.phClk')){B.querySelectorAll('.clock').forEach(x=>x.remove());const sm=B.querySelector('.nm small');if(sm)sm.textContent='('+(S.cr||800)+')';B.insertAdjacentHTML('beforeend',`<span class="phClk">${ft(TCV[0]*1000)}</span>`)}else B.querySelector('.phClk').textContent=ft(TCV[0]*1000)};
+ {const _pp2=plPlayers;plPlayers=function(){const r=_pp2.apply(this,arguments);try{phWait()}catch(e){}return r}}
+ {const _ps=window.pmSet;window.pmSet=function(m){const r=_ps.apply(this,arguments);try{if(m!=='on'&&m!=='fr'&&!PL.c)plPlayers();else phWait()}catch(e){}return r}}
+ document.addEventListener('click',e=>{if(e.target.closest('#pMode [data-m]'))setTimeout(()=>{try{plPlayers()}catch(x){}},20)});
+}
 })();
 /* ===== /online_v2 ===== */
 /* ===== pz_cc ===== */
