@@ -118,7 +118,7 @@ label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px;font-wei
 .hx.hint{background:#4f8fd677;animation:pulse .8s infinite alternate}
 .hx.tgt{background:radial-gradient(circle,var(--gold) 0 25%,#f4b73a55 28%,transparent 62%);animation:pulse .8s infinite alternate}
 @keyframes pulse{from{opacity:.6}}
-.pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;will-change:transform;z-index:2}
+.pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;will-change:transform;z-index:2;backface-visibility:hidden;transform-style:flat}
 .pc.drag{z-index:40;will-change:transform;cursor:grabbing}
 .pc.pin{animation:pin .2s}.pc.pout{animation:pout .14s ease-out forwards;z-index:1}
 @keyframes pin{from{opacity:0}}@keyframes pout{to{opacity:0}}
@@ -3129,6 +3129,52 @@ html,body{overflow-x:clip}
  #v-aberturas:has(#learnRun:not([hidden])) #lrTrail,#v-aberturas:has(#opRun:not([hidden])) #lrTrail{display:none!important}
 }
 .lt-bd{width:var(--ltS);align-self:start}
+@media (max-width:980px){
+ html body.lock #learnRun .lockplay{gap:0!important}
+ html body.lock #learnRun .hud{display:flex!important;align-items:center;gap:10px;margin:0 0 6px!important;min-height:36px;flex-wrap:nowrap}
+ html body.lock #learnRun #learnBack{width:36px;height:36px;min-height:36px;padding:0!important;font-size:0!important;gap:0;justify-content:center;flex:none;border-radius:10px}
+ html body.lock #learnRun #learnBack .i{margin:0!important}
+ html body.lock #learnRun #learnTitle{font-size:16px!important;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+ html body.lock #learnRun .lrtop{margin:0 0 8px!important}
+ html body.lock #learnRun .lockplay>.side{overflow:hidden!important;display:flex!important;flex-direction:column;gap:8px!important;padding:8px 0 8px!important}
+ html body.lock #learnRun .lshead{display:none!important}
+ html body.lock #learnRun .lsteps{flex:none;margin:0!important}
+ html body.lock #learnRun #learnCoach{flex:1 1 auto;min-height:56px;overflow-y:auto;scrollbar-width:none;margin:0!important;padding:10px 12px!important;border-radius:12px!important;background:#262522!important;border:0!important;box-shadow:none!important}
+ html body.lock #learnRun #learnCoach::-webkit-scrollbar{display:none}
+ html body.lock #learnRun #learnCoach img{width:36px!important;height:36px!important}
+ html body.lock #learnRun #learnCoach .tx{font-size:13.5px!important;line-height:1.4!important}
+ html body.lock #learnRun .lvbar{flex:none;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;overflow-x:auto;scrollbar-width:none}
+ html body.lock #learnRun .lvbar button{height:30px;min-height:30px;padding:0 10px!important;font-size:12px!important;border-radius:8px!important;flex:none}
+ html body.lock #learnRun .lvbar .lveq{display:none!important}
+ html body.lock #learnRun #learnCoach{box-sizing:border-box;width:100%!important;max-width:100%!important}
+ html body.lock #learnRun #learnCoach .tx,html body.lock #learnRun #learnCoach .bub{min-width:0;overflow-wrap:anywhere}
+ html body.lock #learnRun .lvbar{overflow:hidden!important}
+ html body.lock #learnRun .lvbar button{flex:1 1 auto!important;min-width:0;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body.lock #learnRun .lvbar #lvM{flex:0 0 auto!important;font-size:0!important;width:36px;padding:0!important}
+ html body.lock #learnRun .lvbar #lvM .i{margin:0!important}
+ html body.lock #learnRun .xbar{display:none!important}
+ html body.lock #learnRun #learnBtns{position:static!important;flex:none;flex-wrap:nowrap!important;gap:8px!important;padding:0!important;margin:0!important;background:none!important}
+ html body.lock #learnRun #learnBtns .btn{height:44px;min-height:44px;flex:1 1 0;min-width:0;padding:0 8px!important;font-size:14px!important;white-space:nowrap}
+ html body.lock #learnRun #learnBtns .btn.pri{flex:2 1 0;height:46px;font-size:16px!important}
+ body.lock[data-lay=lesson] #aiBtn{display:none!important}
+}
+@media (max-width:980px){
+ #v-aberturas:not(.lslist) #lrTrail{display:block}
+ #v-aberturas.lslist .lt-back{display:inline-flex}
+ #v-aberturas:not(.lslist)>#learnBox,#v-aberturas:not(.lslist)>#endBox,#v-aberturas:not(.lslist)>#opList{display:none!important}
+ #v-aberturas:has(#learnRun:not([hidden])) #lrTrail,#v-aberturas:has(#opRun:not([hidden])) #lrTrail,#v-aberturas:has(#learnRun:not([hidden])) .lt-back,#v-aberturas:has(#opRun:not([hidden])) .lt-back{display:none!important}
+ html #lrTrail .lt-bd{display:none!important}
+ html #lrTrail .lt-p{width:100%!important;height:calc(100dvh - 150px - env(safe-area-inset-bottom,0px))!important;min-height:440px!important;border-radius:16px}
+ html body[data-view=aberturas]:not(.lock) main:has(#v-aberturas:not(.lslist) #lrTrail){padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))!important;padding-top:8px!important}
+ #lrTrail .lt-h{padding:12px 14px 0}
+ #lrTrail .lt-c{margin:10px 10px 0!important;padding:10px!important}
+ #lrTrail .lt-c img{width:40px!important;height:40px!important}
+ #lrTrail .lt-c p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px!important}
+ #lrTrail .lt-f{padding:10px 12px 12px}
+ .lt-pop{max-width:calc(100vw - 48px)}
+ html #v-aberturas:not(.lslist):has(#lrTrail){padding-bottom:0!important}
+ body:has(#v-aberturas:not([hidden]):not(.lslist) #lrTrail) #aiBtn{display:none!important}
+}
 .lt-p{--ok:#81b64c;--okd:#5f9133;--nx:#ff6a2b;--nxd:#c4501c;--lk:#3a3936;--lkd:#292826;--bg:#262522;--bg2:#21201d;--bg3:#302e2b;--mu:#9a9792;--gd:#f6c544;
  position:relative;display:flex;flex-direction:column;height:var(--ltS);min-height:560px;background:var(--bg);border-radius:14px;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff0a,0 14px 36px #0007}
 .lt-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--bg2);border-bottom:1px solid #ffffff0a}
@@ -3282,6 +3328,23 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 
 .ltm.done .md::after{inset:auto -3px -3px auto!important;transform:none!important;animation:none!important;opacity:1!important;border:0!important}
 
+.mfx.cn-dim{left:0!important;top:0!important;width:100%;height:100%;z-index:5;background:radial-gradient(circle at var(--cx) var(--cy),transparent 0,transparent 7%,#02060acc 46%,#000d 80%);opacity:0;animation:cnDim 1.9s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes cnDim{0%{opacity:0}18%{opacity:1}70%{opacity:.9}100%{opacity:0}}
+.mfx.cn-sq{z-index:6;border-radius:6%;background:color-mix(in srgb,var(--c) 42%,transparent);box-shadow:0 0 0 .35cqw #b9fff0 inset,0 0 2.4cqw var(--c),0 0 6cqw color-mix(in srgb,var(--c) 60%,transparent);opacity:0;animation:cnSq 1.9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes cnSq{0%{opacity:0;transform:scale(.6)}14%{opacity:1;transform:scale(1.08)}24%{transform:scale(1)}72%{opacity:1}100%{opacity:0}}
+.mfx.cn-rg{z-index:6;border:.4cqw solid #9ff7e4;border-radius:8%;box-shadow:0 0 1.6cqw var(--c),inset 0 0 1.2cqw var(--c);opacity:0;animation:cnRg 1.1s cubic-bezier(.15,.8,.25,1) forwards}
+@keyframes cnRg{0%{opacity:0;transform:scale(.7) rotate(0)}12%{opacity:1}100%{opacity:0;transform:scale(2.6) rotate(45deg)}}
+.mfx.cn-bm{z-index:5;width:12.5%;height:12.5%;transform-origin:0 50%;margin:-6.25% 0 0 0;opacity:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 55%,transparent) 30%,#c8fff3 92%,#fff);border-radius:2cqw;filter:blur(.15cqw) drop-shadow(0 0 1.4cqw var(--c));animation:cnBm 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes cnBm{0%{opacity:0;transform:rotate(var(--a)) scaleX(0) scaleY(.35)}20%{opacity:.9;transform:rotate(var(--a)) scaleX(var(--d)) scaleY(.35)}55%{opacity:.6;transform:rotate(var(--a)) scaleX(var(--d)) scaleY(.12)}100%{opacity:0;transform:rotate(var(--a)) scaleX(var(--d)) scaleY(0)}}
+.mfx.cn-pc{z-index:9;animation:cnPc 1.9s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 0 .8cqw var(--c)) drop-shadow(0 0 .2cqw #fff)}
+@keyframes cnPc{0%{transform:none}16%{transform:translateY(-14%) scale(1.22)}30%{transform:translateY(-10%) scale(1.16)}75%{transform:translateY(-8%) scale(1.14)}100%{transform:none;filter:none}}
+.mfx.cn-sp{width:1cqw;height:1cqw;margin:5.75cqw;border-radius:50%;background:#dffff8;box-shadow:0 0 1cqw var(--c),0 0 .4cqw #fff;opacity:0;z-index:8;animation:cnSp var(--t,1.4s) cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cnSp{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.9)}}
+.mfx.cn-fl{left:0!important;top:0!important;width:100%;height:100%;z-index:10;background:radial-gradient(circle at var(--cx) var(--cy),#ffffffd0,#e6fffa55 30%,transparent 65%);mix-blend-mode:screen;opacity:0;animation:cnFl .55s ease-out .12s forwards}
+@keyframes cnFl{0%{opacity:0}25%{opacity:.75}100%{opacity:0}}
+.mfx.cn-bd{z-index:11;width:6cqw;height:6cqw;margin:-1.5cqw 0 0 8cqw;border-radius:50%;background:#26c2a3;color:#fff;font:900 3.3cqw/6cqw var(--font);text-align:center;box-shadow:0 0 0 .35cqw #fff,0 .6cqw 1.6cqw #0008;opacity:0;animation:cnBd 1.9s cubic-bezier(.3,1.6,.4,1) .18s forwards}
+@keyframes cnBd{0%{opacity:0;transform:scale(0) rotate(-30deg)}20%{opacity:1;transform:scale(1) rotate(0)}85%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.mfx.cn-dim,.mfx.cn-rg,.mfx.cn-bm,.mfx.cn-pc,.mfx.cn-sp,.mfx.cn-fl{display:none!important}}
 </style>
 
 <div class="app">
@@ -3564,4 +3627,4 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=7ee4fbe7"></script>
+<script src="app.js?v=fde8be14"></script>

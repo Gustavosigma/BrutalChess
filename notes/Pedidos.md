@@ -303,3 +303,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 09-12: Aulas PC sem rolagem extra (padding).
 - 09-12: Aulas PC: tabuleiro e painel mesma altura em qualquer tela (ltSize), troféu centralizado, trilha cabe no painel (zoom), módulo completo mostra troféu+aulas.
 - 09-12: Aulas PC: cartão de prévia ao clicar no nó (Começar/Revisar, XP, status), selo ✓ nas concluídas, ícone colorido por unidade.
+
+- 09/12 Vídeos 8d95ca20/615082ad/5b1f0381: voz Lumi neural, Fenrir sem voz feminina no APK, brilhante cinemático (3 estilos), peças mais fluidas, Jogar/Aulas celular, APK sem scrollbar — entregue.

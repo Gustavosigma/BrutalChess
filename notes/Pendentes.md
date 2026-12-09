@@ -3,6 +3,8 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [x] (vídeos 615082ad/5b1f0381 chessfxs, 09/12) Voz: "tudo horrível", melhor voz possível; na Análise o lobo fala com voz de mulher robótica no celular. Lance brilhante: efeitos fluidos tipo chessfxs (câmera inclina/zoom, casa neon, feixe de ataque, partículas, aura, flash) menos exagerado, como opção. Animações de peças ainda não fluidas como chess.com.
+- [x] (vídeo 8d95ca20, 09/12) Celular: remover barra de rolagem lateral; Jogar cabe numa tela sem rolar, compacto e bonito estilo chess.com; Aprender/aulas no celular redesenhar (está horrível); voz da Lumi no celular muito ruim. "Corrija tudo que falta".
 - [x] Aulas (PC) trilha estilo Aprender — feito 09/12.
 - [ ] Puzzles (PC) igual chess.com: painel direito do mesmo estilo (coach+balão, trilha/progresso, barra de baixo). Dono acha o atual feio/estranho.
 - [ ] Poluição visual (varredura 09/12): Análise e Torneios com metade direita vazia no PC; Perfil mostra card "Prévia de efeitos TEMPORÁRIO" a todos (regra: não apagar PREVIA_FX — perguntar se pode esconder p/ não-dono); 3 "Meta" repetidas no Perfil.
@@ -23,6 +25,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - f4912d1d-lv_0_20261204030240.mp4 (04/12): navegação geral chess.com celular — Início (Suas partidas, Amigos, Histórico, Jogar), Problemas (trilha), Aprender (trilha hexagonal de aulas, "Próxima Aula"), Assistir (agenda), Mais (lista de menus).
 
 ## Entregues recentemente
+- 09/12 Lumi com 746 falas neurais pré-gravadas (Kokoro pf_dora, voice/lumi + index.json; TTS só p/ falas fora do índice). Fenrir no APK: sem voz masculina → boca anima em silêncio (nunca voz feminina). Lance brilhante: Cinemático (câmera inclina/zoom, casa neon, anel, feixe, vinheta, faíscas, flash, !!) / Suave / Clássico em Personalizar › Movimento com prévia. Movimento das peças: início imediato + duração pela distância. Celular: Jogar sem rolar, aulas trilha+lição redesenhadas, APK sem barra de rolagem (precisa APK novo).
 - 09/12 Início enxuto (sem faixa ao vivo, destaque do dia, Raio-X, semana, notícias). Minigames sem coordenadas nas miniaturas; Salto do Cavalo ganhou animação.
 - 09/12 Bots online: força por rating (ghostCurve), sem entregar peça por peão acima de 600, tempo mais rápido (meio-jogo ~5s). Em 2000 ainda parece 1500 — aumentar profundidade se o dono pedir.
 - 09/12 Personalizar no PC estilo chess.com (tabuleiro grande à esquerda, abas e ajustes à direita, controles segmentados).
