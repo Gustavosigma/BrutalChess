@@ -69,3 +69,9 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] Trilha infinita até o total de puzzles (não parar na casa 14); avatar só avança ao ACERTAR puzzle (pular não conta)
 - [ ] Aulas: tela pequena demais → mais profissional, harmoniosa, nível chess.com
 - [ ] Análise: analisar partida colando o LINK (chess.com/lichess)
+- [ ] 10/12 vídeo 8d797a60: análise de PGN abriu OUTRA partida (bug crítico); tirar modos rápida/normal/profunda → análise única real igual chess.com; telas tortas; visual igual ref (efeitos/animações)
+- [ ] Diagnóstico lance a lance vs chess.com (karol2150 x Felix2447: precisão 69,6/87,7 vs nossa 75,4/94,6; Ótimo/Excelente/Bom/Livro/Erro/Chance perdida divergem) → corrigir mecanismo, regressão, relatório antes/depois
+- [ ] Bots do online fortes demais; priorizar jogadores reais; funcionar em todas plataformas
+- [ ] Análise no celular bugada/feia → simplificar, harmônico
+- [ ] Aulas insanas: animações fodas no tabuleiro inicial; tudo harmônico sem poluição
+- [ ] Dono pediu 50 agentes investigando tudo (agentes bloqueados pelo limite até 17h UTC)
