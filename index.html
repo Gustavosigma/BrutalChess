@@ -3831,6 +3831,21 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 .mfx.cn-bd{z-index:11;width:6cqw;height:6cqw;margin:-1.5cqw 0 0 8cqw;border-radius:50%;background:#26c2a3;color:#fff;font:900 3.3cqw/6cqw var(--font);text-align:center;box-shadow:0 0 0 .35cqw #fff,0 .6cqw 1.6cqw #0008;opacity:0;animation:cnBd 1.9s cubic-bezier(.3,1.6,.4,1) .18s forwards}
 @keyframes cnBd{0%{opacity:0;transform:scale(0) rotate(-30deg)}20%{opacity:1;transform:scale(1) rotate(0)}85%{opacity:1}100%{opacity:0;transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){.mfx.cn-dim,.mfx.cn-rg,.mfx.cn-bm,.mfx.cn-pc,.mfx.cn-sp,.mfx.cn-fl{display:none!important}}
+.brhide{opacity:0!important;transition:none!important}
+.fxl.brland .bdg{opacity:1!important;z-index:14;animation:brBdgIn .6s cubic-bezier(.25,1.5,.45,1) both!important;filter:drop-shadow(0 .3cqw .5cqw #0008)!important}
+@keyframes brBdgIn{0%{opacity:0;scale:.2;rotate:-25deg}55%{opacity:1;scale:1.2;rotate:5deg}100%{opacity:1;scale:1;rotate:0deg}}
+.mfx.brtrl{width:1.3cqw;height:1.3cqw;margin:5.6cqw;border-radius:50%;background:#bdfff0;box-shadow:0 0 1.2cqw #26c2a3,0 0 .4cqw #fff;z-index:11;opacity:0;animation:brTrl .55s ease-out forwards}
+@keyframes brTrl{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(.2)}}
+@property --brr{syntax:'<percentage>';inherits:false;initial-value:0%}
+.mfx.brwv{left:0!important;top:0!important;width:100%;height:100%;z-index:6;background:radial-gradient(circle at var(--cx) var(--cy),transparent calc(var(--brr) - 6%),#7ff5dc80 var(--brr),transparent calc(var(--brr) + 3%));animation:brWv 1.05s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes brWv{0%{--brr:0%;opacity:1}100%{--brr:120%;opacity:0}}
+.mfx.brry{width:62.5%;height:62.5%;margin:-25% 0 0 -25%;border-radius:50%;z-index:6;background:repeating-conic-gradient(from 0deg,#26c2a300 0 10deg,#9ff7e4aa 12deg,#26c2a300 15deg 24deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent);opacity:0;animation:brRy 1.1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes brRy{0%{opacity:0;transform:scale(.3) rotate(0)}20%{opacity:1}100%{opacity:0;transform:scale(1.25) rotate(40deg)}}
+.mfx.brat{z-index:6;opacity:0;animation:brAt .9s cubic-bezier(.2,.8,.3,1) forwards}
+.mfx.brat::after{content:'';position:absolute;inset:34%;border-radius:50%;background:#7ff5dc;box-shadow:0 0 1.4cqw #26c2a3}
+@keyframes brAt{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1)}}
+.mfx.brdm{z-index:10;border:.45cqw solid #bdfff0;opacity:0;box-shadow:0 0 1.5cqw #26c2a3;animation:brDm 1s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes brDm{0%{opacity:0;transform:rotate(45deg) scale(.4)}25%{opacity:1;transform:rotate(90deg) scale(.95)}100%{opacity:0;transform:rotate(180deg) scale(1.6)}}
 .mfx.cn-fly{z-index:12;background-size:100% 100%;transform-origin:50% 85%;filter:drop-shadow(0 1.4cqw 1cqw #0008) drop-shadow(0 0 .7cqw #26c2a3aa);will-change:transform}.mfx.cn-sh{z-index:8;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000);width:9%;height:4%;margin:8.2% 0 0 1.75%;will-change:transform,opacity}
 
 /* Análise PC: painel ocupa a altura toda */@media(min-width:981px){body.cockpit #anRun .lockplay{min-height:calc(100vh - 36px);align-items:stretch}body.cockpit #anRun .lockplay>.side{height:calc(100vh - 36px);max-height:none}body.cockpit #anRun .side>#anPanes{flex:1 1 0!important;min-height:140px}body.cockpit #anRun .lockplay>div:first-child>.tools{flex-wrap:nowrap!important;gap:6px!important}body.cockpit #anRun .lockplay>div:first-child>.tools .btn{flex:1 1 0;min-width:0;padding:0!important;justify-content:center}}@media(min-width:981px){body.cockpit #anRun .lockplay{grid-template-columns:minmax(0,var(--bw)) minmax(330px,380px)!important}}
@@ -4151,4 +4166,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=918ff2e0"></script>
+<script src="app.js?v=6137d250"></script>
