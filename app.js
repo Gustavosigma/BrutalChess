@@ -3824,7 +3824,7 @@ function puxAbort(who){if(!PL.c||PL.over)return;const net=PL.net,B=botById(PL.bo
  PL.lastGO={title:'Partida abortada',msg:line,youWin:false,draw:false,res:'*',why:'aborted',abort:true};
  try{setTyping(false)}catch(e){}try{plPlayers()}catch(e){}try{gmKings(null)}catch(e){}
  puxAbortRow();puxResignLbl();snd('click');
- if(!PL.local)try{playCoach.say('Partida abortada. Nada muda no seu rating.','n')}catch(e){}
+ try{playCoach.say(net?'Partida abortada. Não conta como derrota.':'Partida abortada. Nada muda no seu rating.','n')}catch(e){}
  setTimeout(()=>{if(curView==='jogar'&&PL.lastGO&&PL.lastGO.abort&&PL.over)puxAbortModal()},280)}
 function puxAbortRow(){const pr=$('#postRow'),lr=$('#liveRow');if(!pr)return;if(lr)lr.hidden=true;pr.hidden=false;
  pr.innerHTML=`<button class="btn pri" id="poAbAg">${icon('rotate-ccw')}Jogar de novo</button><button class="btn" id="poAbBk">${icon('arrow-left')}Voltar</button>`;
@@ -3844,13 +3844,24 @@ function puxNetEl(){let b=$('#puxNet');if(b)return b;const bw=$('#v-jogar .board
 function puxNetShow(txt,ok){const b=puxNetEl();if(!b)return;const s=b.querySelector('span');if(s.textContent!==txt)s.textContent=txt;b.classList.toggle('ok',!!ok);if(!b.classList.contains('on')){void b.offsetWidth;b.classList.add('on')}PUX.shown=true}
 function puxNetHide(){const b=$('#puxNet');if(b)b.classList.remove('on','ok');PUX.shown=false}
 function puxNet(){const pl=$('#playLive');const live=!!(PL.c&&!PL.over&&PL.net&&pl&&!pl.hidden);
+ try{puxBarNet()}catch(e){}
  if(!live){if(PUX.shown)puxNetHide();PUX.dT=0;return}
- const off=navigator.onLine===false,p2p=PL.net.kind==='p2p'&&typeof PL.net.open==='function',down=off||(p2p&&!PL.net.open());
+ const off=navigator.onLine===false,p2p=PL.net.kind==='p2p'&&typeof PL.net.open==='function';
+ /* o PeerJS demora (ou nunca) a marcar a conexão como fechada quando o outro some; o estado do WebRTC avisa em ~5 s */
+ const C=p2p&&NET.conn,pc=C&&C.peerConnection,ice=pc?(pc.connectionState||pc.iceConnectionState||''):'',stale=/^(disconnected|failed|closed)$/.test(ice);
+ if(ice==='failed'&&C&&!C._puxF){C._puxF=1;try{C.close()}catch(e){}}
+ const chDown=p2p&&(!PL.net.open()||stale),down=off||chDown;PUX.cT=chDown?(PUX.cT||Date.now()):0;
  if(down){PUX.okT=0;PUX.dT=PUX.dT||Date.now();const s=Date.now()-PUX.dT;
-  if(s>1500)puxNetShow(off?'Sem internet. A partida continua quando voltar.':`Reconectando com ${PL.net.opp||'o adversário'}…`);
-  if(s>=25000&&p2p&&puxAbortable()){puxNetHide();puxAbort('gone')}return}
+  if(s>1500)puxNetShow(off?'Sem internet. Tentando reconectar…':`Reconectando com ${PL.net.opp||'o adversário'}…`);
+  if(PUX.cT&&Date.now()-PUX.cT>=25000&&puxAbortable()){puxNetHide();puxAbort('gone')}return}
  if(PUX.dT&&PUX.shown){PUX.okT=Date.now();puxNetShow('Conectado de novo',true)}PUX.dT=0;
  if(PUX.okT&&Date.now()-PUX.okT>1600){PUX.okT=0;puxNetHide()}}
+
+/* ---------- celular online: Chat e Empate na barra de baixo (como no Chess.com); a linha de emojis cabe numa faixa só ---------- */
+function puxBarNet(){const el=$('#gmBar');const on=!!(el&&!el.classList.contains('post')&&PL.net&&PL.net.kind==='p2p'&&PL.c&&!PL.over&&gmMob());
+ if(on&&!el.querySelector('[data-pux]')){const mk=(id,ic,t)=>$('#'+id)?`<button type="button" data-gm="mir" data-pux="${id}" data-id="${id}" aria-label="${t}">${icon(ic)}<span>${t}</span><em hidden></em></button>`:'';const h=mk('nChatBtn','message-circle','Chat')+mk('nDraw','handshake','Empate');const m=el.querySelector('[data-gm=menu]');if(h&&m)m.insertAdjacentHTML('afterend',h)}
+ const has=on&&!!el.querySelector('[data-pux]');document.body.classList.toggle('pux-nb',has);if(!has)return;
+ const src=$('#nChatBtn em'),dst=el.querySelector('[data-pux=nChatBtn] em');if(src&&dst){if(dst.hidden!==src.hidden)dst.hidden=src.hidden;if(dst.textContent!==src.textContent)dst.textContent=src.textContent}}
 
 /* ---------- PC: controles da partida sem corte (secundários num menu) ---------- */
 function puxMoreSetup(){const lr=$('#liveRow'),pl=$('#playLive');if(!lr||!pl||$('#puxMoreBtn'))return;
@@ -3914,6 +3925,7 @@ function puxInit(){
  /* reconexão: o aviso no tabuleiro substitui toasts repetidos */
  {const _t=toast;toast=function(t){try{if(PL.net&&PL.c&&!PL.over&&/^(Reconectando…|Sem conexão|Conexão de volta)$/.test(t))return}catch(e){}return _t.apply(this,arguments)}}
  setInterval(puxNet,1000);addEventListener('online',puxNet);addEventListener('offline',puxNet);
+ {const _gb=gmBarPaint;gmBarPaint=function(){const r=_gb.apply(this,arguments);try{puxBarNet()}catch(e){}return r}}
  {const _lf=layFit;layFit=function(){const r=_lf.apply(this,arguments);try{puxLay()}catch(e){}return r}}
  /* celular: o botão Opções mostra o ritmo escolhido */
  {const _mf=muxFoot;muxFoot=function(){const r=_mf.apply(this,arguments);try{const b=$('#muxOpt span'),cur=$('#tcTabs button.on');if(b&&cur){b.textContent=cur.textContent.trim();$('#muxOpt').setAttribute('aria-label','Opções · ritmo '+b.textContent)}}catch(e){}return r}}
@@ -5493,7 +5505,7 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  const kind=o.youWin?' win':o.draw?' draw':res==='*'?'':(loc?'':' loss');
  const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><div class="go-hd"><div class="go-t">${title}</div><div class="go-s"><b>${esc(why)}</b>${loc?'':' · '+muxTc()}${st.length>1?'':` · ${nm} lance${nm===1?'':'s'}`}</div></div>
   <div class="go-vs">${card(L)}<div class="go-sc"><b>${sc(L)}</b><i>–</i><b>${sc(R)}</b></div>${card(R)}</div>
-  ${st.length>1?`${st.length>1?`${st.length>1?`<div class="mux-stats">${st.join('')}</div>`:''}`:''}`:''}
+  ${st.length>1?`<div class="mux-stats">${st.join('')}</div>`:''}
   <div class="go-vd" id="goVd" hidden></div>
   <button class="btn pri wide lg" id="goAn">${icon('search')}Revisão da partida</button>
   <div class="go-b">${PL.trBack?`<button class="btn" id="goTr">${icon('trophy')}Torneio</button>`:`<button class="btn" id="goAgain">${icon('rotate-ccw')}Revanche</button>`}<button class="btn" id="goNew">${icon(loc?'swords':'users')}${loc?'Novo jogo':'Novo bot'}</button></div>`,'gom mux-go pgo'+kind);

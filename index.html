@@ -2078,6 +2078,22 @@ html body.cockpit #playLive #plNav #pvFirst,html body.cockpit #playLive #plNav #
 .pux-net.on .pux-sp{animation:puxSp .9s linear infinite}
 .pux-net.ok .pux-sp{animation:none;border-color:var(--g);background:var(--g);transform:scale(.7)}
 @keyframes puxSp{to{transform:rotate(360deg)}}
+@media (max-width:700px){
+ body.pux-nb #netRow #nChatBtn,body.pux-nb #netRow #nDraw{display:none!important}
+ body.pux-nb #netRow{flex-wrap:nowrap!important;align-items:center}
+ #gmBar [data-pux]{position:relative}
+ #gmBar [data-pux] em{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--br);color:#fff;font:700 10px/16px var(--font);font-style:normal}
+ #gmBar [data-pux] em[hidden]{display:none}
+}
+/* menu da partida (celular): ícones neutros, laranja só no que está ligado */
+.gmsheet .gms-i .msh-ic{color:#c9d1dc}
+.gmsheet .gms-i.on .msh-ic{color:var(--br)}
+/* fala do bot cabe inteira no celular */
+@media (max-width:700px){#v-jogar .player .bubble{font-size:12px;padding:6px 10px;max-width:56vw}}
+/* pux-postrow: botões do pós-jogo no PC não se sobrepõem quando a coluna é estreita */
+html body.cockpit #playLive>#postRow{flex-wrap:wrap!important;row-gap:6px!important}
+html body.cockpit #playLive>#postRow>.btn:not(#poCopy):not(#poShare){flex:1 1 0;min-width:max-content;order:2}
+html body.cockpit #playLive>#postRow>button.btn:first-of-type{flex:1 1 calc(100% - 46px)!important;order:0!important}
 /* fim de jogo: faixa discreta pela cor do resultado, entrada suave */
 .modal.gom.mux-go.pgo{position:relative;animation:pgoIn .32s var(--ez) both!important}
 .mux-go.pgo::before{content:'';position:absolute;left:0;right:0;top:0;height:132px;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,var(--pgo-c,#ffffff06),transparent);box-shadow:inset 0 2px 0 var(--pgo-l,transparent)}
@@ -3812,4 +3828,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=a7341f72"></script>
+<script src="app.js?v=e3b0c7ff"></script>

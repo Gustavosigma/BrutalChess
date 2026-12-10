@@ -9063,7 +9063,7 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  const kind=o.youWin?' win':o.draw?' draw':res==='*'?'':(loc?'':' loss');
  const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><div class="go-hd"><div class="go-t">${title}</div><div class="go-s"><b>${esc(why)}</b>${loc?'':' · '+muxTc()}${st.length>1?'':` · ${nm} lance${nm===1?'':'s'}`}</div></div>
   <div class="go-vs">${card(L)}<div class="go-sc"><b>${sc(L)}</b><i>–</i><b>${sc(R)}</b></div>${card(R)}</div>
-  ${st.length>1?`${st.length>1?`${st.length>1?`<div class="mux-stats">${st.join('')}</div>`:''}`:''}`:''}
+  ${st.length>1?`<div class="mux-stats">${st.join('')}</div>`:''}
   <div class="go-vd" id="goVd" hidden></div>
   <button class="btn pri wide lg" id="goAn">${icon('search')}Revisão da partida</button>
   <div class="go-b">${PL.trBack?`<button class="btn" id="goTr">${icon('trophy')}Torneio</button>`:`<button class="btn" id="goAgain">${icon('rotate-ccw')}Revanche</button>`}<button class="btn" id="goNew">${icon(loc?'swords':'users')}${loc?'Novo jogo':'Novo bot'}</button></div>`,'gom mux-go pgo'+kind);
