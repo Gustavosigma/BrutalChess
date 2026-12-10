@@ -315,3 +315,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 10/12 APK atualizar: download nativo (Filesystem.downloadFile), erro com motivo + passo a passo da permissão (Apps › ⋮ › Acesso especial › Instalar apps desconhecidos) + link "Baixar APK" pelo navegador. App carrega o site ao vivo → vale sem reinstalar. Menu Mais: "Personalizar" (Aparência/Efeitos/Movimento) separado de "Configurações" (Sons/Música/Dados).
 
 - 10/12 Análise: texto do coach não some mais; !! único (badge some durante fx); zoom 3D menor e ancorado na borda (não corta peça).
+- 10/12 Análise PC: painel ocupa a altura toda, lista de lances rola até o lance atual, barra de botões numa linha; Home/End; setas não navegam no Resumo mobile.

@@ -3412,6 +3412,8 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 @keyframes cnBd{0%{opacity:0;transform:scale(0) rotate(-30deg)}20%{opacity:1;transform:scale(1) rotate(0)}85%{opacity:1}100%{opacity:0;transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){.mfx.cn-dim,.mfx.cn-rg,.mfx.cn-bm,.mfx.cn-pc,.mfx.cn-sp,.mfx.cn-fl{display:none!important}}
 .mfx.cn-fly{z-index:12;background-size:100% 100%;transform-origin:50% 85%;filter:drop-shadow(0 1.4cqw 1cqw #0008) drop-shadow(0 0 .7cqw #26c2a3aa);will-change:transform}.mfx.cn-sh{z-index:8;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000);width:9%;height:4%;margin:8.2% 0 0 1.75%;will-change:transform,opacity}
+
+/* Análise PC: painel ocupa a altura toda */@media(min-width:981px){body.cockpit #anRun .lockplay{min-height:calc(100vh - 36px);align-items:stretch}body.cockpit #anRun .lockplay>.side{height:calc(100vh - 36px);max-height:none}body.cockpit #anRun .side>#anPanes{flex:1 1 0!important;min-height:140px}body.cockpit #anRun .lockplay>div:first-child>.tools{flex-wrap:nowrap!important;gap:6px!important}body.cockpit #anRun .lockplay>div:first-child>.tools .btn{flex:1 1 0;min-width:0;padding:0!important;justify-content:center}}@media(min-width:981px){body.cockpit #anRun .lockplay{grid-template-columns:minmax(0,var(--bw)) minmax(330px,380px)!important}}
 </style>
 
 <div class="app">
@@ -3695,4 +3697,4 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=86b425d6"></script>
+<script src="app.js?v=cbfff12c"></script>

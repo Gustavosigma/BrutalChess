@@ -1982,7 +1982,7 @@ function anShow(){const D=AN.data;if(!D)return;varBar(false);setTimeout(expShow,
   else{const prev=D.evs[i-1];const bestSan=prev&&prev.best?san(D.fens[i-1],prev.best):'';
    rvSay(i-1)}}
  let s='';for(let j=0;j<D.moves.length;j+=2){s+=`<span class="n">${j/2+1}.</span>`;for(const q of [j,j+1]){const m=D.moves[q];s+=m?`<span data-p="${q+1}" class="${AN.ply===q+1?'on':''}">${D.done&&D.cls[q]&&!['best','excellent','good','book'].includes(D.cls[q])?ic(D.cls[q]):''}${esc(m.san)}</span>`:'<span></span>'}}
- const ml=$('#anMoves');ml.innerHTML=s;const on=ml.querySelector('.on');if(on){const top=on.offsetTop-ml.offsetTop;if(top<ml.scrollTop||top>ml.scrollTop+ml.clientHeight-30)ml.scrollTop=top-60}drawGraph();rvPost()}
+ const ml=$('#anMoves');ml.innerHTML=s;anMvScroll();drawGraph();rvPost()}
 function varDraw(){const V=AN.var;const h=V.c.history({verbose:true}),l=h[h.length-1];bAn.arrows=[];bAn.badge=V.cls?{sq:l.to,c:V.cls}:null;bAn.set(V.c.fen(),l&&[l.from,l.to]);$('#anRetryRow').hidden=false;$('#anRetryRow').innerHTML=`<button class="btn sm pri" id="varBack">${icon('arrow-left')}Voltar à partida</button>`;$('#varBack').onclick=()=>{snd('click');anShow();anRetryReset()}}
 function anRetryReset(){$('#anRetryRow').innerHTML=`<button class="btn sm pri" id="anRetry">${icon('rotate-ccw')}Tentar de novo</button><button class="btn sm" id="anShow">${icon('eye')}Mostrar melhor</button>`;$('#anRetry').onclick=anRetryFn;$('#anShow').onclick=anShowFn;anShowEval()}
 function varBar(on){let b=$('#varBar');if(!on){if(b)b.remove();return}if(b)return;b=document.createElement('div');b.id='varBar';b.innerHTML=`<span>${icon('flask-conical')}Testando lances</span><button class="btn sm">${icon('x')}Sair do teste</button>`;$('#bAn').parentElement.insertBefore(b,$('#bAn'));b.querySelector('button').onclick=()=>{AN.var=null;varBar(false);snd('click');anShow()}}
@@ -1997,12 +1997,15 @@ async function anVarMove(f,t,p){setTimeout(()=>varBar(true),0);const D=AN.data;c
  const W=ne.m!=null?(ne.m>0?100:0):Math.max(4,Math.min(96,50+50*(2/(1+Math.exp(-0.004*(ne.cp||0)))-1)));$('#evb i').style.height=(bAn.flip?100-W:W)+'%';
  const bs=pe.best&&u!==pe.best?san(baseFen,pe.best):'';
  anCoach.say(`<span class="varpill">${icon('flask-conical','width:12px;height:12px')}Variante</span>`+mvHead(k,m.san,evTxt(ne))+`<div>${rnd(COACH2[k])}${bs&&k!=='best'?` Melhor seria <b>${esc(bs)}</b>.`:''}${V.reply?` Resposta provável: <b>${esc(san(V.c.fen(),V.reply))}</b>.`:''}</div>`,MOOD[k],TONE[k])}
+
+function anMvScroll(){const ml=document.getElementById('anMoves'),on=ml&&ml.querySelector('.on');if(!on||!ml.offsetParent)return;let sc=ml;while(sc&&sc!==document.body&&!(sc.scrollHeight>sc.clientHeight+2&&/auto|scroll/.test(getComputedStyle(sc).overflowY)))sc=sc.parentElement;if(!sc||sc===document.body)return;const r=on.getBoundingClientRect(),c=sc.getBoundingClientRect();if(r.top<c.top+8||r.bottom>c.bottom-8)sc.scrollTop+=r.top-c.top-c.height/2+r.height/2}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#anTabs'))setTimeout(anMvScroll,60)});
 $('#anMoves').onclick=e=>{const p=e.target.closest('[data-p]');if(p){AN.ply=+p.dataset.p;anShow()}};
 function anAuto(on){clearInterval(AN.autoT);AN.autoT=null;$('#anPlay').innerHTML=icon(on?'pause':'play');if(!on)return;AN.autoT=setInterval(()=>{const D=AN.data;if(!D||curView!=='analise'||AN.ply>=D.fens.length-1){anAuto(false);return}anNav('next')},3400)}
 $('#anPlay').onclick=()=>{snd('click');anAuto(!AN.autoT)};
 const anNav=k=>{const D=AN.data;if(!D)return;if(AN.var&&k==='prev'){AN.var.c.undo();AN.var.line.pop();if(!AN.var.line.length){anShow();return}varDraw();return}const n=D.fens.length-1;AN.ply=k==='first'?0:k==='last'?n:k==='prev'?Math.max(0,AN.ply-1):Math.min(n,AN.ply+1);anShow()};
 $$('[data-nav]').forEach(b=>b.onclick=()=>anNav(b.dataset.nav));
-document.addEventListener('keydown',e=>{if(curView!=='analise'||$('#anRun').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft'){e.preventDefault();anNav('prev')}if(e.key==='ArrowRight'){e.preventDefault();anNav('next')}});
+document.addEventListener('keydown',e=>{if(curView!=='analise'||$('#anRun').hidden||$('#anRun').classList.contains('rvsum')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='Home'||e.key==='End'){e.preventDefault();anNav(e.key==='Home'?'first':'last')}if(e.key==='ArrowLeft'){e.preventDefault();anNav('prev')}if(e.key==='ArrowRight'){e.preventDefault();anNav('next')}});
 $('#anFlip').onclick=()=>{bAn.setFlip(!bAn.flip);anNames();anShowEval()};
 const anRetryFn=()=>{const D=AN.data;if(!D||AN.ply<1)return;AN.ply--;anShow();AN.retry=true;bAn.arrows=[];bAn.badge=null;bAn.render();anCoach.say(`${AN.drill?`<b>Erro ${AN.drillI+1} de ${AN.drill.length}.</b> `:''}Sua vez: encontre um lance melhor para ${D.moves[AN.ply].color==='w'?'as brancas':'as pretas'}.`,'t','info');rvBarSet()};
 $('#anRetry').onclick=anRetryFn;
