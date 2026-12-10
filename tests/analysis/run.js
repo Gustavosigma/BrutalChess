@@ -1,0 +1,152 @@
+/* Bateria de testes da Revisão V2 (Stockfish 18 NNUE + Pontos Esperados).
+   Uso: servidor local na raiz do projeto (python3 -m http.server 8080) e depois
+   node tests/analysis/run.js            → gera tests/analysis/REPORT.md e results.json
+   BASE=http://localhost:8080 DEPTH=20 podem ser trocados por variável de ambiente. */
+const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
+const BASE=process.env.BASE||'http://localhost:8080/',DEPTH=+process.env.DEPTH||20;
+
+const G={
+ opera:`[Event "Paris"][White "Paul Morphy"][Black "Duke Karl / Count Isouard"][WhiteElo "2400"][BlackElo "1500"]
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0`,
+ fool:`[White "A"][Black "B"][WhiteElo "1200"][BlackElo "1200"]
+1. f3 e5 2. g4 Qh4# 0-1`,
+ scholar:`[White "A"][Black "B"][WhiteElo "1200"][BlackElo "1200"]
+1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0`,
+ legal:`[White "Legal"][Black "Saint Brie"][WhiteElo "1500"][BlackElo "1500"]
+1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5# 1-0`,
+ fischer:`[Event "Rosenwald Memorial"][White "Donald Byrne"][Black "Robert James Fischer"][WhiteElo "2400"][BlackElo "2000"]
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Bg7 4. d4 O-O 5. Bf4 d5 6. Qb3 dxc4 7. Qxc4 c6 8. e4 Nbd7 9. Rd1 Nb6 10. Qc5 Bg4 11. Bg5 Na4 12. Qa3 Nxc3 13. bxc3 Nxe4 14. Bxe7 Qb6 15. Bc4 Nxc3 16. Bc5 Rfe8+ 17. Kf1 Be6 18. Bxb6 Bxc4+ 19. Kg1 Ne2+ 20. Kf1 Nxd4+ 21. Kg1 Ne2+ 22. Kf1 Nc3+ 23. Kg1 axb6 24. Qb4 Ra4 25. Qxb6 Nxd1 26. h3 Rxa2 27. Kh2 Nxf2 28. Re1 Rxe1 29. Qd8+ Bf8 30. Nxe1 Bd5 31. Nf3 Ne4 32. Qb8 b5 33. h4 h5 34. Ne5 Kg7 35. Kg1 Bc5+ 36. Kf1 Ng3+ 37. Ke1 Bb4+ 38. Kd1 Bb3+ 39. Kc1 Ne2+ 40. Kb1 Nc3+ 41. Kc1 Rc2# 0-1`,
+ unsound:`[White "A"][Black "B"][WhiteElo "1500"][BlackElo "1500"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Bxf7+ Kxf7 *`,
+ unsound800:`[White "A"][Black "B"][WhiteElo "800"][BlackElo "800"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Bxf7+ Kxf7 *`,
+ unsound2400:`[White "A"][Black "B"][WhiteElo "2400"][BlackElo "2400"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Bxf7+ Kxf7 *`,
+ ruy:`[White "A"][Black "B"]
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 *`,
+ transp:`[White "A"][Black "B"]
+1. Nf3 d5 2. d4 Nf6 3. c4 e6 *`,
+ ruyOut:`[White "A"][Black "B"]
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. h4 *`,
+ great:`[FEN "5r2/8/p2k4/3n1B1R/5P2/3K3P/PP6/8 w - - 7 40"][SetUp "1"][WhiteElo "1500"][BlackElo "1500"]
+40. Ke4 Nf6+ *`,
+ miss:`[FEN "5r2/8/p2k4/3n1B1R/5P2/3K3P/PP6/8 w - - 7 40"][SetUp "1"][WhiteElo "1500"][BlackElo "1500"]
+40. Ke4 a5 *`,
+ stale:`[FEN "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1"][SetUp "1"][WhiteElo "1500"][BlackElo "1500"]
+1. Qf7 1/2-1/2`,
+ kpkBad:`[FEN "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1"][SetUp "1"][WhiteElo "1500"][BlackElo "1500"]
+1. Kd5 *`,
+ kpkGood:`[FEN "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1"][SetUp "1"][WhiteElo "1500"][BlackElo "1500"]
+1. Kd6 *`,
+ twoMates:`[FEN "k7/8/1K6/8/8/8/8/6RR w - - 0 1"][SetUp "1"][WhiteElo "1500"][BlackElo "1500"]
+1. Rg8# 1-0`,
+ shilling:`[White "A"][Black "B"][WhiteElo "1200"][BlackElo "1200"]
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# 0-1`};
+
+const SEV={book:0,brilliant:0,great:0,best:0,excellent:1,good:2,inaccuracy:3,miss:4,mistake:4,blunder:5};
+const R=[];const add=(id,name,expected,obtained,pass,extra={})=>{R.push({id,name,expected,obtained,pass:!!pass,...extra});console.log((pass?'PASS':'FAIL')+' '+id+' '+name+' → '+obtained)};
+const ev=e=>!e?'–':e.m!=null?'#'+e.m:(e.cp>0?'+':'')+(e.cp/100).toFixed(2);
+const mv=(r,i)=>r.san[i]+' = '+r.cls[i]+(r.det[i]?` (perda PE ${r.det[i].l.toFixed(3)}, antes ${r.det[i].b.toFixed(3)} → depois ${r.det[i].a.toFixed(3)}${r.det[i].cf!=null?', confiança '+r.det[i].cf:''})`:'');
+const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
+
+(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.addInitScript(()=>localStorage.setItem('brutalchess2',JSON.stringify({acct:Date.now(),tour:1,name:'Teste'})));
+ await p.goto(BASE,{waitUntil:'load'});await p.waitForTimeout(1500);
+
+ /* ---------- unidade: Pontos Esperados ---------- */
+ const U=await p.evaluate(()=>{const EP=__ev('calculateExpectedPoints'),epS=__ev('epS'),clsLoss=__ev('clsLoss'),gm=__ev('gameMode'),WPL=__ev('WPL');const out={};
+  let mono=true,bound=true;for(const r of [400,800,1200,1500,2000,2400,2800,3200])for(const m of ['bullet','blitz','rapid','classical','daily',undefined]){let prev=-1;for(let cp=-3000;cp<=3000;cp+=5){const v=EP({cp},r,m);if(!(v>=0&&v<=1))bound=false;if(v<prev-1e-12)mono=false;prev=v}}
+  out.mono=mono;out.bound=bound;out.mid=EP({cp:0},1500,'rapid');
+  out.mate=[EP({m:3},1500),EP({m:-2},1500),EP({cp:10000},800),EP({cp:-10000},800),EP({m:1},400,'bullet')];
+  out.persp=[[-350,1500],[0,800],[120,2400],[999,1200]].map(([c,r])=>epS({cp:c},'w',r)+epS({cp:c},'b',r));out.perspM=epS({m:2},'w')+epS({m:2},'b');
+  const B=[[0,1,'best'],[0.0001,0,'excellent'],[0.02,0,'excellent'],[0.02000001,0,'good'],[0.05,0,'good'],[0.05000001,0,'inaccuracy'],[0.10,0,'inaccuracy'],[0.10000001,0,'mistake'],[0.20,0,'mistake'],[0.20000001,0,'blunder'],[1,0,'blunder']];
+  out.bounds=B.map(([l,bst,e])=>[l,e,clsLoss(l,!!bst)]);let ov=0;for(let k=0;k<20000;k++){const l=Math.random();const c=[l<=.02,l>.02&&l<=.05,l>.05&&l<=.10,l>.10&&l<=.20,l>.20].filter(Boolean).length;if(c!==1)ov++}out.overlap=ov;
+  out.rating=[EP({cp:200},800),EP({cp:200},1500),EP({cp:200},2400),EP({cp:0},800)-EP({cp:-300},800),EP({cp:0},2400)-EP({cp:-300},2400)];
+  out.modes=['60+0','180+2','600','1800+30','1/86400','',undefined,'300+3','900+10'].map(t=>[t,gm({TimeControl:t})]);
+  out.mode5=[EP({cp:200},1500,'bullet'),EP({cp:200},1500,'blitz'),EP({cp:200},1500,'rapid'),EP({cp:200},1500,'classical'),EP({cp:200},1500,'daily')];
+  out.neutral=[-800,-200,0,150,600].map(c=>Math.abs(EP({cp:c},2400,'rapid')*100-WPL({cp:c})));
+  out.junk=[EP(null,NaN),EP({cp:'x'},-5),EP({},1e9)];
+  return out});
+ add('U1','PE monotônico e limitado a [0,1] (8 ratings × 6 ritmos, −3000..+3000 cp)','monotônico e 0≤PE≤1',`monotônico=${U.mono}, limitado=${U.bound}, PE(0)=${U.mid}`,U.mono&&U.bound&&U.mid===.5,{cls:'–',ev:'−30,00..+30,00',persp:'quem joga'});
+ add('U2','Mate e mate convertido','mate a favor=1, contra=0',U.mate.join(' / '),U.mate.join()==='1,0,1,0,1',{ev:'#3, #−2, ±100,00',persp:'quem joga'});
+ add('U3','Perspectiva: PE(brancas)+PE(pretas)=1','1 para toda avaliação',U.persp.map(x=>x.toFixed(12)).join(' / ')+' / mate '+U.perspM,U.persp.every(x=>Math.abs(x-1)<1e-12)&&U.perspM===1,{persp:'brancas e pretas'});
+ add('U4','Faixas da Classificação V2 nos limites e sem sobreposição','limite superior incluso; 1 faixa por perda',U.bounds.map(x=>x[0]+'→'+x[2]).join(', ')+`; sobreposições=${U.overlap}`,U.bounds.every(x=>x[1]===x[2])&&U.overlap===0,{cls:'todas'});
+ add('U5','Rating: curva mais plana para rating menor','PE(+2)800<1500<2400 e perda 0→−3 menor no 800',U.rating.map(x=>x.toFixed(4)).join(' / '),U.rating[0]<U.rating[1]&&U.rating[1]<U.rating[2]&&U.rating[3]<U.rating[4]);
+ add('U6','Ritmo pela tag TimeControl','60+0 bullet, 180+2 blitz, 600 rápida, 1800+30 clássica, 1/86400 diária, vazio rápida',U.modes.map(x=>`${x[0]}→${x[1]}`).join(', '),JSON.stringify(U.modes.map(x=>x[1]))===JSON.stringify(['bullet','blitz','rapid','classical','daily','rapid','rapid','blitz','rapid']));
+ add('U7','Ritmo muda a inclinação e a curva neutra é a do Lichess','bullet<blitz<rápida<clássica<diária; diferença p/ win% Lichess <1e-9',U.mode5.map(x=>x.toFixed(4)).join(' / ')+' · dif. máx '+Math.max(...U.neutral).toExponential(1),U.mode5.every((x,i,a)=>!i||x>a[i-1])&&Math.max(...U.neutral)<1e-9);
+ add('U8','Entradas inválidas não quebram','número entre 0 e 1',U.junk.join(' / '),U.junk.every(x=>x>=0&&x<=1));
+
+ /* ---------- unidade: detectores (avaliações sintéticas, regras exatas) ---------- */
+ const S=await p.evaluate(()=>{const CC=__ev('classifyCore');
+  const f=(o)=>({u:'a1a2',c:'w',book:0,recap:0,mate:0,sac:0,fc:0,n:20,...o});
+  const one=(F,evs,elo)=>CC(F,evs,elo||{w:1500,b:1500},'rapid');
+  const out={};
+  out.winSac=one([f({sac:5})],[{e:{cp:1500},best:'a1a2',lines:[{e:{cp:1500},pv:['a1a2']},{e:{cp:1400},pv:['b1b2']}]},{e:{cp:1500},lines:[]}]).cls[0];
+  out.mateSac=one([f({sac:9})],[{e:{m:3},best:'a1a2',lines:[{e:{m:3},pv:['a1a2']},{e:{cp:900},pv:['b1b2']}]},{e:{m:2},lines:[]}]);
+  out.pawnSac=one([f({sac:1})],[{e:{cp:30},best:'a1a2',lines:[{e:{cp:30},pv:['a1a2']},{e:{cp:-20},pv:['b1b2']}]},{e:{cp:30},lines:[]}]).cls[0];
+  const rs=elo=>one([f({sac:3,u:'b1b2'})],[{e:{cp:200},best:'a1a2',lines:[{e:{cp:200},pv:['a1a2']},{e:{cp:160},pv:['b1b2']}]},{e:{cp:160},lines:[]}],{w:elo,b:elo});
+  out.r800=rs(800);out.r2400=rs(2400);
+  const missEv=[{e:{cp:0},best:'a7a6',lines:[{e:{cp:0},pv:['a7a6']}]},{e:{cp:500},best:'c1c2',lines:[{e:{cp:500},pv:['c1c2']},{e:{cp:20},pv:['d1d2']}]},{e:{cp:20},lines:[]}];
+  out.miss=one([f({c:'b',u:'h7h6'}),f({u:'d1d2'})],missEv).cls;
+  const missEv2=[missEv[0],{e:{cp:500},best:'c1c2',lines:[{e:{cp:500},pv:['c1c2']},{e:{cp:20},pv:['d1d2']}]},{e:{cp:-300},lines:[]}];
+  out.noMiss=one([f({c:'b',u:'h7h6'}),f({u:'e1e2'})],missEv2).cls;
+  out.great=one([f({})],[{e:{cp:100},best:'a1a2',lines:[{e:{cp:100},pv:['a1a2']},{e:{cp:-200},pv:['b1b2']}]},{e:{cp:100},lines:[]}]).cls[0];
+  out.notGreat=one([f({})],[{e:{cp:100},best:'a1a2',lines:[{e:{cp:100},pv:['a1a2']},{e:{cp:60},pv:['b1b2']}]},{e:{cp:100},lines:[]}]).cls[0];
+  out.equiv=one([f({u:'b1b2'})],[{e:{cp:40},best:'a1a2',lines:[{e:{cp:40},pv:['a1a2']},{e:{cp:40},pv:['b1b2']}]},{e:{cp:40},lines:[]}]).cls[0];
+  out.bookBad=one([f({book:1,u:'b1b2'})],[{e:{cp:0},best:'a1a2',lines:[{e:{cp:0},pv:['a1a2']}]},{e:{cp:-600},lines:[]}]).cls[0];
+  out.bookOk=one([f({book:1})],[{e:{cp:20},best:'a1a2',lines:[{e:{cp:20},pv:['a1a2']}]},{e:{cp:20},lines:[]}]).cls[0];
+  out.recap=one([f({sac:5,recap:1})],[{e:{cp:50},best:'a1a2',lines:[{e:{cp:50},pv:['a1a2']},{e:{cp:-300},pv:['b1b2']}]},{e:{cp:50},lines:[]}]).cls[0];
+  return out});
+ add('S1','Sacrifício já ganhando totalmente não é brilhante','não brilhante (melhor)',S.winSac,S.winSac==='best',{fpfn:'evita FP de brilhante',ev:'+15,00',persp:'brancas'});
+ add('S2','Sacrifício que é o único caminho de mate forçado é brilhante','brilhante',S.mateSac.cls[0]+' (confiança '+S.mateSac.det[0].cf+')',S.mateSac.cls[0]==='brilliant',{ev:'#3',persp:'brancas'});
+ add('S3','Sacrifício de peão não é brilhante','não brilhante',S.pawnSac,S.pawnSac!=='brilliant',{fpfn:'evita FP',ev:'+0,30'});
+ add('S4','Brilhante mais generoso para rating menor','800: brilhante; 2400: não',`800 ${S.r800.cls[0]} (perda ${S.r800.det[0].l.toFixed(4)}), 2400 ${S.r2400.cls[0]} (perda ${S.r2400.det[0].l.toFixed(4)})`,S.r800.cls[0]==='brilliant'&&S.r2400.cls[0]!=='brilliant',{ev:'+2,00 → +1,60'});
+ add('S5','Chance perdida: rival erra e você volta ao nível anterior','pretas: capivarada; brancas: chance perdida',S.miss.join(', '),S.miss[0]==='blunder'&&S.miss[1]==='miss',{ev:'0,00 → +5,00 → +0,20',persp:'pretas erram, brancas perdem a chance'});
+ add('S6','Não é chance perdida se você fica abaixo do nível anterior','brancas: erro/capivarada (não chance perdida)',S.noMiss.join(', '),S.noMiss[1]!=='miss'&&SEVX(S.noMiss[1])>=4,{fpfn:'evita FP de chance perdida',ev:'+5,00 → −3,00'});
+ add('S7','Ótimo: lance único (2º melhor perde ≥0,15 PE)','ótimo',S.great,S.great==='great',{ev:'+1,00 vs 2º −2,00'});
+ add('S8','Não é ótimo quando a alternativa é quase igual','melhor',S.notGreat,S.notGreat==='best',{fpfn:'evita FP de ótimo',ev:'+1,00 vs 2º +0,60'});
+ add('S9','Lances equivalentes (mesma avaliação, mesma busca)','melhor',S.equiv,S.equiv==='best',{ev:'+0,40 = +0,40'});
+ add('S10','Teoria com erro grave não vira "teoria"','capivarada',S.bookBad,S.bookBad==='blunder',{fpfn:'evita FP de teoria'});
+ add('S11','Teoria correta','teoria',S.bookOk,S.bookOk==='book');
+ add('S12','Recaptura não é brilhante','não brilhante',S.recap,S.recap!=='brilliant',{fpfn:'evita FP'});
+ function SEVX(k){return SEV[k]??-1}
+
+ /* ---------- motor real ---------- */
+ const id=await p.evaluate(async()=>{await __ev('SF18.load()');return await new Promise(res=>{const w=new Worker(__ev('SF18.url'));const L=[];w.onmessage=e=>{const s=String(e.data);L.push(s);if(s.startsWith('bestmove')){w.terminate();res(L.filter(x=>/^id name|NNUE evaluation|^bestmove/.test(x)))}};w.postMessage({js:__ev('SF18.js'),mod:__ev('SF18.mod')});w.postMessage('uci');w.postMessage('isready');w.postMessage('position startpos');w.postMessage('go depth 12')})});
+ add('E1','Motor da revisão é o Stockfish 18 com a rede NNUE completa','id name Stockfish 18 + nn-c288c895ea92 (rede grande)',id.join(' | '),id.some(x=>/^id name Stockfish 18/.test(x))&&id.some(x=>/nn-c288c895ea92/.test(x)));
+ const A={};const run=async(k,o={})=>{const t=Date.now();const r=await p.evaluate(([pg,d,o])=>__ev('anHeadless')(pg,{depth:d,...o}),[G[k],DEPTH,o]);if(!r||r.err)throw new Error(k+' '+JSON.stringify(r));console.log(`  ${k}: ${r.kind} ${r.secs}s (${((Date.now()-t)/1000).toFixed(1)}s)`);return r};
+ for(const k of Object.keys(G))A[k]=await run(k);
+ const ix=(r,i)=>mv(r,i),C=(r,i)=>r.cls[i];
+ let r=A.opera;add('E2','Ópera (Morphy 1858): 13.Txd7 e 16.Db8+ brilhantes','13.Rxd7 e 16.Qb8+ = brilhante',ix(r,24)+' · '+ix(r,30),C(r,24)==='brilliant'&&C(r,30)==='brilliant',{ev:ev(r.ev[24])+' / '+ev(r.ev[30]),persp:'brancas',secs:r.secs});
+ add('E3','Ópera: precisão (brancas ≥85 e acima das pretas) e erro só das pretas','brancas ≥85 > pretas; brancas sem erro/capivarada; pretas com ≥1',`brancas ${r.acc.w} · pretas ${r.acc.b} · erros brancas ${r.cls.filter((c,i)=>i%2===0&&SEV[c]>=4).length} · erros pretas ${r.cls.filter((c,i)=>i%2===1&&SEV[c]>=4).length}`,r.acc.w>=85&&r.acc.w>r.acc.b&&!r.cls.some((c,i)=>i%2===0&&SEV[c]>=4)&&r.cls.some((c,i)=>i%2===1&&SEV[c]>=4));
+ add('E4','Ópera: mate e resposta forçada','16...Cxb8 (único lance) e 17.Td8# = melhor',ix(r,31)+' · '+ix(r,32),C(r,31)==='best'&&C(r,32)==='best',{persp:'pretas / brancas'});
+ r=A.fool;add('E5','Mate do Louco: 2.g4?? capivarada mesmo estando na base de aberturas','2.g4 = capivarada; 2...Dh4# = melhor',ix(r,2)+' · '+ix(r,3),C(r,2)==='blunder'&&C(r,3)==='best',{ev:ev(r.ev[2])+' → '+ev(r.ev[3]),persp:'brancas erram'});
+ r=A.scholar;add('E6','Mate do Pastor: 3...Cf6?? capivarada; 4.Dxf7# não é brilhante','3...Nf6 = capivarada; 4.Qxf7# = melhor',ix(r,5)+' · '+ix(r,6),C(r,5)==='blunder'&&C(r,6)==='best',{ev:ev(r.ev[5])+' → '+ev(r.ev[6]),persp:'pretas erram',fpfn:'mate com captura de peão não é brilhante'});
+ r=A.legal;add('E7','Mate de Légal: 5.Cxe5!! brilhante, 5...Bxd1?? capivarada, 7.Cd5# melhor','brilhante / capivarada / melhor',ix(r,8)+' · '+ix(r,9)+' · '+ix(r,12),C(r,8)==='brilliant'&&C(r,9)==='blunder'&&C(r,12)==='best',{ev:ev(r.ev[8])+' / '+ev(r.ev[9])});
+ r=A.fischer;add('E8','Byrne × Fischer 1956: 17...Be6!! brilhante','17...Be6 = brilhante',ix(r,33),C(r,33)==='brilliant',{ev:ev(r.ev[33]),persp:'pretas',secs:r.secs});
+ add('E9','Byrne × Fischer: Fischer (pretas) mais preciso','precisão pretas > brancas',`brancas ${r.acc.w} · pretas ${r.acc.b}`,r.acc.b>r.acc.w);
+ r=A.unsound;add('E10','Sacrifício incorreto 4.Bxf7+? não é brilhante','imprecisão/erro/capivarada',ix(r,6),SEV[C(r,6)]>=3&&C(r,6)!=='brilliant',{ev:ev(r.ev[6])+' → '+ev(r.ev[7]),fpfn:'evita FP de brilhante'});
+ const l8=A.unsound800.det[6].l,l24=A.unsound2400.det[6].l;
+ add('E11','Mesmo lance, rating 800 × 2400','perda menor e classificação igual ou mais branda no 800',`800: ${C(A.unsound800,6)} (${l8.toFixed(3)}) · 2400: ${C(A.unsound2400,6)} (${l24.toFixed(3)})`,l8<l24&&SEV[C(A.unsound800,6)]<=SEV[C(A.unsound2400,6)]);
+ r=A.ruy;add('E12','Ruy Lopez (14 lances de teoria) = teoria','todos "teoria"',r.cls.join(' '),r.cls.every(c=>c==='book'));
+ r=A.transp;add('E13','Transposição 1.Cf3 d5 2.d4 Cf6 3.c4 e6 (posição de Gambito da Dama) = teoria','todos "teoria"',r.cls.join(' '),r.cls.every(c=>c==='book'));
+ r=A.ruyOut;add('E14','Saída da teoria: 6.h4 não é teoria','10 primeiros = teoria; 6.h4 ≠ teoria',r.cls.join(' '),r.cls.slice(0,10).every(c=>c==='book')&&r.cls[10]!=='book',{fpfn:'evita "qualquer lance inicial é teoria"'});
+ r=A.great;add('E15','Ótimo: 40...Cf6+ (lance único após 40.Re4??) — puzzle Lichess','40.Ke4 = erro/capivarada; 40...Nf6+ = ótimo',ix(r,0)+' · '+ix(r,1),SEV[C(r,0)]>=4&&C(r,1)==='great',{ev:ev(r.ev[1])+' → '+ev(r.ev[2]),persp:'brancas erram, pretas punem'});
+ r=A.miss;const pre=A.miss.det[1];add('E16','Chance perdida: 40...a5 depois de 40.Re4??','40...a5 = chance perdida',ix(r,1),C(r,1)==='miss',{ev:ev(r.ev[0])+' → '+ev(r.ev[1])+' → '+ev(r.ev[2]),persp:'pretas'});
+ r=A.stale;add('E17','Afogamento: 1.Df7?? (mate em 1 disponível)','capivarada',ix(r,0),C(r,0)==='blunder',{ev:ev(r.ev[0])+' → empate'});
+ add('E18','Final de rei e peão (confirmado no tablebase): 1.Rd5?? empata; 1.Rd6 ganha','Kd5 = capivarada; Kd6 = melhor',ix(A.kpkBad,0)+' · '+ix(A.kpkGood,0),C(A.kpkBad,0)==='blunder'&&C(A.kpkGood,0)==='best',{ev:ev(A.kpkBad.ev[0])+' → '+ev(A.kpkBad.ev[1])});
+ r=A.twoMates;add('E19','Dois mates em 1 equivalentes: 1.Tg8# = melhor','melhor',ix(r,0),C(r,0)==='best');
+ r=A.shilling;add('E20','Armadilha Blackburne-Shilling: erros dos dois lados','3...Cd4 imprecisão+, 4.Cxe5 imprecisão+, 5.Cxf7 capivarada, 7...Cf3# melhor',[5,6,8,13].map(i=>ix(r,i)).join(' · '),SEV[C(r,5)]>=3&&SEV[C(r,6)]>=3&&C(r,8)==='blunder'&&C(r,13)==='best',{persp:'pretas e brancas'});
+ /* determinismo e cache */
+ const det=await p.evaluate(async([pg,d])=>{__ev('EVC.clear()');const db=await __ev('EVDB.open()');if(db)await new Promise(r=>{const t=db.transaction('e','readwrite');t.objectStore('e').clear();t.oncomplete=r;t.onerror=r});const a=await __ev('anHeadless')(pg,{depth:d});__ev('EVC.clear()');if(db)await new Promise(r=>{const t=db.transaction('e','readwrite');t.objectStore('e').clear();t.oncomplete=r;t.onerror=r});const b=await __ev('anHeadless')(pg,{depth:d});const c=await __ev('anHeadless')(pg,{depth:d});return{same:JSON.stringify([a.cls,a.ev])===JSON.stringify([b.cls,b.ev]),cached:JSON.stringify([a.cls,a.ev])===JSON.stringify([c.cls,c.ev]),t:[a.secs,b.secs,c.secs]}},[G.legal,DEPTH]);
+ add('E21','Determinismo: mesma partida 2× com cache limpo','classificações e avaliações idênticas',`idênticas=${det.same} (${det.t[0]}s / ${det.t[1]}s)`,det.same);
+ add('E22','Cache persistente: 3ª rodada usa o cache','idêntica e ≥5× mais rápida',`idêntica=${det.cached}, ${det.t[1]}s → ${det.t[2]}s`,det.cached&&det.t[2]*5<=det.t[1]);
+
+ const pass=R.filter(x=>x.pass).length;
+ const md=[`# Bateria de testes — Revisão V2`,``,`Gerado por \`tests/analysis/run.js\` em ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC · motor ${A.opera.kind==='sf18'?'Stockfish 18 NNUE completo':'LITE (falha)'} · profundidade ${DEPTH} · ${pass}/${R.length} passaram.`,``,
+  `Tempo por partida (3 workers, este contêiner): Ópera ${A.opera.secs}s · Byrne×Fischer ${A.fischer.secs}s.`,``,
+  `| # | Teste | Esperado | Obtido | Aval. | Perspectiva | FP/FN | Resultado |`,`|---|---|---|---|---|---|---|---|`,
+  ...R.map(x=>`| ${x.id} | ${x.name} | ${x.expected} | ${String(x.obtained).replace(/\|/g,'/')} | ${x.ev||'–'} | ${x.persp||'–'} | ${x.fpfn||'–'} | ${x.pass?'✅ passou':'❌ falhou'} |`),``,
+  errs.length?`Erros de JS na página: ${errs.slice(0,5).join(' / ')}`:'Nenhum erro de JS na página.'];
+ fs.writeFileSync(path.join(__dirname,'REPORT.md'),md.join('\n')+'\n');fs.writeFileSync(path.join(__dirname,'results.json'),JSON.stringify({R,A},null,1));
+ console.log(`\n${pass}/${R.length} passaram`);await b.close();process.exit(pass===R.length?0:1)})().catch(e=>{console.error(e);process.exit(2)});

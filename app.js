@@ -595,21 +595,42 @@ SFW.load=()=>SFW.p||(SFW.p=(async()=>{try{const[js,bin]=await Promise.all([fetch
  const boot="self.onmessage=function(e){self.onmessage=null;var d=e.data,M;Object.defineProperty(self,'Module',{configurable:true,get:function(){return M},set:function(v){M=v;if(v&&typeof v==='object'){if(d.mod)v.instantiateWasm=function(imp,ok){WebAssembly.instantiate(d.mod,imp).then(function(i){ok(i)});return {}};else v.wasmBinary=d.bin}}});importScripts(d.js)};";
  SFW.js=URL.createObjectURL(new Blob([js],{type:'application/javascript'}));SFW.url=URL.createObjectURL(new Blob([boot],{type:'application/javascript'}));return true}catch(e){return false}})());
 /* NNUE: baixa js+wasm uma vez, compila uma vez e entrega o módulo compilado a cada worker */
+const SFBOOT="self.onmessage=function(e){self.onmessage=null;var d=e.data,W=WebAssembly,F=self.fetch;var mk=function(imp){return d.mod?W.instantiate(d.mod,imp).then(function(i){return{instance:i,module:d.mod}}):W.instantiate(d.bin,imp)};W.instantiateStreaming=function(r,imp){return mk(imp)};self.fetch=function(u){self.fetch=F;return Promise.resolve(new Response(new Uint8Array(0)))};importScripts(d.js)};";
 const SFN={p:null,bad:false};
 SFN.load=()=>SFN.p||(SFN.p=(async()=>{try{if(typeof WebAssembly!=='object')throw 0;
  const wf=()=>fetch('stockfish19.wasm').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
  const[js,bin]=await Promise.all([fetch('stockfish19.js').then(r=>{if(!r.ok)throw 0;return r.text()}),wf()]);
  SFN.bin=bin;SFN.mod=await WebAssembly.compile(bin);
- const boot="self.onmessage=function(e){self.onmessage=null;var d=e.data,W=WebAssembly,F=self.fetch;var mk=function(imp){return d.mod?W.instantiate(d.mod,imp).then(function(i){return{instance:i,module:d.mod}}):W.instantiate(d.bin,imp)};W.instantiateStreaming=function(r,imp){return mk(imp)};self.fetch=function(u){self.fetch=F;return Promise.resolve(new Response(new Uint8Array(0)))};importScripts(d.js)};";
+ const boot=SFBOOT;
  SFN.js=URL.createObjectURL(new Blob([js],{type:'application/javascript'}));SFN.url=URL.createObjectURL(new Blob([boot],{type:'application/javascript'}));return true}catch(e){SFN.bad=true;return false}})());
-const makers={nnue:()=>{const w=new Worker(SFN.url);try{w.postMessage({js:SFN.js,mod:SFN.mod})}catch(e){w.postMessage({js:SFN.js,bin:SFN.bin.slice(0)})}return w},
+/* Stockfish 18 NNUE completo (rede grande nn-c288c895ea92, 125 MiB, + rede pequena nn-37f18f62d772): motor da Revisão de Partida.
+   wasm oficial do pacote npm stockfish@18.0.8 (single-thread, não precisa de SharedArrayBuffer), dividido em 3 partes por causa do limite de 100 MB por arquivo do GitHub.
+   Aqui as partes são baixadas (com progresso), remontadas, conferidas pelo tamanho, compiladas uma vez e guardadas no Cache Storage: só baixa na primeira vez. */
+const SF18={p:null,bad:false,size:112992459,ch:38e6,n:3,pct:0,cb:new Set(),C:'bc-eng-sf18-1',name:'Stockfish 18',net:'NNUE completo'};
+SF18.tick=g=>{SF18.pct=g?g.reduce((a,b)=>a+b,0)/SF18.size:1;SF18.cb.forEach(f=>{try{f(SF18.pct)}catch(e){}})};
+SF18.cached=async()=>{try{const c=await caches.open(SF18.C);for(let i=0;i<SF18.n;i++)if(!await c.match('engine/sf18/sf18.wasm.'+i))return false;return true}catch(e){return false}};
+SF18.load=()=>SF18.p||(SF18.p=(async()=>{for(let t=0;t<2;t++){let hit=false,net=false;try{if(typeof WebAssembly!=='object')throw 'nowasm';
+  const ck=self.caches?await caches.open(SF18.C).catch(()=>null):null,all=new Uint8Array(SF18.size),got=new Array(SF18.n).fill(0);
+  await Promise.all([...Array(SF18.n).keys()].map(async i=>{const u='engine/sf18/sf18.wasm.'+i,off=i*SF18.ch,len=Math.min(SF18.ch,SF18.size-off);
+   let r=ck?await ck.match(u).catch(()=>null):null;const fromC=!!r;if(fromC)hit=true;else{net=true;r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 'http'}
+   let o=0;const rd=r.body&&r.body.getReader?r.body.getReader():null;
+   if(rd)for(;;){const{done,value}=await rd.read();if(done)break;if(o+value.length>len)throw 'size';all.set(value,off+o);o+=value.length;got[i]=o;SF18.tick(got)}
+   else{const b=new Uint8Array(await r.arrayBuffer());if(b.length>len)throw 'size';all.set(b,off);o=b.length;got[i]=o;SF18.tick(got)}
+   if(o!==len)throw 'size';if(!fromC&&ck)await ck.put(u,new Response(all.subarray(off,off+len))).catch(()=>{})}));
+  SF18.mod=await WebAssembly.compile(all);
+  const js=await fetch('engine/sf18/sf18.js').then(r=>{if(!r.ok)throw 'http';return r.text()});
+  SF18.js=URL.createObjectURL(new Blob([js],{type:'application/javascript'}));SF18.url=URL.createObjectURL(new Blob([SFBOOT],{type:'application/javascript'}));
+  if(net&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});SF18.tick(null);return true}
+ catch(e){SF18.err=String(e&&e.message||e);if(e==='http'||(e instanceof TypeError&&!hit)){SF18.p=null;return false}if(t===0&&hit&&self.caches){await caches.delete(SF18.C).catch(()=>{});continue}SF18.bad=true;return false}}SF18.bad=true;return false})());
+const makers={sf18:()=>{const w=new Worker(SF18.url);w.postMessage({js:SF18.js,mod:SF18.mod});return w},nnue:()=>{const w=new Worker(SFN.url);try{w.postMessage({js:SFN.js,mod:SFN.mod})}catch(e){w.postMessage({js:SFN.js,bin:SFN.bin.slice(0)})}return w},
  wasm:()=>{if(SFW.url){const w=new Worker(SFW.url);w.postMessage(SFW.mod?{js:SFW.js,mod:SFW.mod}:{js:SFW.js,bin:SFW.bin.slice(0)});return w}return new Worker('stockfish.wasm.js')},asm:()=>new Worker('stockfish.js'),cdn:()=>new Worker(URL.createObjectURL(new Blob([`importScripts('${SF_CDN}')`],{type:'application/javascript'})))};
 function bootWorker(kind,ms){return new Promise(res=>{let w;try{w=makers[kind]()}catch(e){return res(null)}let ok=false;const to=setTimeout(()=>{if(!ok){try{w.terminate()}catch(e){}res(null)}},ms);
  w.onmessage=e=>{if(!ok&&String(e.data).startsWith('uciok')){ok=true;clearTimeout(to);res(w)}};w.onerror=ev=>{if(ev&&ev.preventDefault)ev.preventDefault();if(!ok){clearTimeout(to);try{w.terminate()}catch(e){}res(null)}};w.postMessage('uci')})}
-async function newWorker(nn){if(nn&&!SFN.bad&&typeof WebAssembly==='object'){if(await SFN.load()){const w=await bootWorker('nnue',15000);if(w)return[w,'nnue'];SFN.bad=true}}
+async function newWorker(nn){if(nn==='sf18'){if(!SF18.bad&&await SF18.load()){const w=await bootWorker('sf18',90000);if(w)return[w,'sf18']}return[null,null]}
+ if(nn&&!SFN.bad&&typeof WebAssembly==='object'){if(await SFN.load()){const w=await bootWorker('nnue',15000);if(w)return[w,'nnue'];SFN.bad=true}}
  if(typeof WebAssembly==='object'&&ENG_KIND!=='asm')await SFW.load();if(ENG_KIND)return[await bootWorker(ENG_KIND,30000),ENG_KIND];const order=typeof WebAssembly==='object'?[['wasm',12000],['asm',30000],['cdn',30000]]:[['asm',30000],['cdn',30000]];for(const[k,ms]of order){const w=await bootWorker(k,ms);if(w){ENG_KIND=k;return[w,k]}}return[null,null]}
 function Engine(nn=true){const E={w:null,st:'off',q:[],cur:null,ready:null,kind:null};
- E.start=()=>{if(E.ready)return E.ready;E.ready=newWorker(nn).then(([w,k])=>{if(!w){E.st='dead';return false}E.w=w;E.kind=k;w.onmessage=ev=>E.line(String(ev.data));E.send('setoption name Hash value '+(k==='nnue'?16:IS_MOB?16:32));E.st='on';E.pump();return true});return E.ready};
+ E.start=()=>{if(E.ready)return E.ready;E.ready=newWorker(nn).then(([w,k])=>{if(!w){E.st='dead';return false}E.w=w;E.kind=k;w.onmessage=ev=>E.line(String(ev.data));E.send('setoption name Hash value '+(k==='sf18'?(IS_MOB?32:64):k==='nnue'?16:IS_MOB?16:32));E.st='on';E.pump();return true});return E.ready};
  E.send=s=>E.w.postMessage(s);E.search=(fen,o={})=>new Promise(res=>{E.q.push({fen,o,res});E.pump()});
  E.pump=()=>{if(E.cur||!E.q.length||E.st!=='on')return;const j=E.cur=E.q.shift();j.lines=[];const o=j.o;E.send('setoption name Skill Level value '+(o.skill??20));E.send('setoption name MultiPV value '+(o.multipv||1));if(o.fresh)E.send('ucinewgame');E.send('position fen '+j.fen);E.send(o.nodes?'go nodes '+o.nodes:o.movetime&&!o.depth?'go movetime '+o.movetime:'go depth '+(o.depth||12)+(o.movetime?' movetime '+o.movetime:''))};
  E.line=l=>{const j=E.cur;if(!j)return;if(l.startsWith('info')&&l.includes(' pv ')){const mp=+((l.match(/ multipv (\d+)/)||[0,1])[1]),sc=l.match(/ score (cp|mate) (-?\d+)/);if(sc&&!l.includes('bound'))j.lines[mp-1]={t:sc[1],v:+sc[2],pv:l.split(' pv ')[1].trim().split(' ')}}
@@ -620,6 +641,11 @@ const IS_MOB=/Mobi|Android|iPhone/i.test(navigator.userAgent)||(navigator.device
 const POOL=[Engine(true)];const BOTE=Engine(false);
 const Eng={start:()=>POOL[0].start(),search:(fen,o={})=>o.skill!=null?BOTE.start().then(ok=>ok?BOTE.search(fen,o):POOL[0].search(fen,o)):POOL[0].search(fen,o),cancel:()=>{POOL[0].cancel();BOTE.cancel()},get kind(){return POOL[0].kind}};
 async function pool(n){while(POOL.length<n)POOL.push(Engine(true));const ok=await Promise.all(POOL.slice(0,n).map(e=>e.start()));return POOL.slice(0,n).filter((e,i)=>ok[i])}
+/* APOOL = motores Stockfish 18 completos, só para a Revisão (cada um ocupa ~250 MB: 1 no celular fraco, até 4 no PC) */
+const APOOL=[];
+const nEngA=()=>{const c=navigator.hardwareConcurrency||2,m=navigator.deviceMemory||(IS_MOB?4:8);return Math.max(1,Math.min(c-1,m<=4?1:m<8||IS_MOB?2:4))};
+async function apool(n){if(SF18.bad||!await SF18.load())return null;while(APOOL.length<n)APOOL.push(Engine('sf18'));const ok=await Promise.all(APOOL.slice(0,n).map(e=>e.start()));const r=APOOL.slice(0,n).filter((e,i)=>ok[i]);return r.length?r:null}
+function apoolTrim(k){while(APOOL.length>k){const E=APOOL.pop();try{E.q=[];E.cur=null;E.st='off';E.w&&E.w.terminate()}catch(e){}}}
 const CLOUD={off:0,c:{}};
 async function cloudEv(fen,minD){if(!onWeb||CLOUD.off>Date.now())return null;const k=fen.split(' ').slice(0,4).join(' ');if(k in CLOUD.c)return CLOUD.c[k];
  try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),2500);const r=await fetch('https://lichess.org/api/cloud-eval?multiPv=3&fen='+encodeURIComponent(fen),{signal:ctl.signal});clearTimeout(to);
@@ -1846,11 +1872,13 @@ $('#userGo').onclick=async()=>{const u=$('#userIn').value.trim();const msg=$('#u
   L.onclick=e=>{const b=e.target.closest('[data-ug]');if(!b)return;const g=AN.ug[+b.dataset.ug];const you=g.w.toLowerCase()===u.toLowerCase()?'w':g.b.toLowerCase()===u.toLowerCase()?'b':'n';const site=AN.site,acc=S.myAcc&&S.myAcc[site],mine=isVer(site,u)||(acc?String(acc).toLowerCase()===u.toLowerCase():true);if(mine&&!acc&&you!=='n'){S.myAcc=S.myAcc||{};S.myAcc[site]=u;save()}AN.noRec=!mine;AN.gdd=null;if(!mine&&you!=='n')toast('Partida de outra conta',`Análise completa, mas não soma no seu perfil (sua conta: ${acc})`,'info');setYou(you);startAnalysis(g.pgn,you)}}
  catch(e){const link=AN.site==='chesscom'?`https://www.chess.com/games/archive/${encodeURIComponent(u)}`:`https://lichess.org/@/${encodeURIComponent(u)}/all`;
   msg.innerHTML=`<div class="cb info" style="font-size:14px"><b>A busca automática foi bloqueada aqui.</b> Dentro do app do Claude a página não pode acessar outros sites. Hospedado num site comum, funciona.<br><br>Faça assim: abra <a href="${link}" target="_blank" rel="noopener" style="color:#7fb2ff;text-decoration:underline">suas partidas</a>, toque na partida › <b>Compartilhar</b> › <b>PGN</b> › <b>Copiar</b> e cole no campo ao lado.</div>`}};
-function loadGame(pgn){const c=new Chess();let ok=false;try{ok=c.load_pgn(pgn.trim(),{sloppy:true})}catch(e){}if(!ok){try{c.reset();for(const tok of pgn.replace(/\[[^\]]*\]/g,'').replace(/\{[^}]*\}/g,'').replace(/\d+\.(\.\.)?/g,' ').split(/\s+/).filter(t=>t&&!/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t)))if(!c.move(tok,{sloppy:true}))break;ok=c.history().length>0}catch(e){}}return ok?c:null}
+function loadGame(pgn){const c=new Chess();let ok=false;pgn=String(pgn||'').trim().replace(/\]\s*\[/g,']\n[').replace(/^((?:\[[^\]\n]*\]\s*)+)/,h=>h.trim()+'\n\n');try{ok=c.load_pgn(pgn,{sloppy:true})}catch(e){}if(!ok){try{const fm=pgn.match(/\[FEN "([^"]+)"\]/);c.reset();if(fm&&!c.load(fm[1]))c.reset();for(const[,k,v]of pgn.matchAll(/\[(\w+) "([^"]*)"\]/g))c.header(k,v);for(const tok of pgn.replace(/\[[^\]]*\]/g,'').replace(/\{[^}]*\}/g,'').replace(/\d+\.(\.\.)?/g,' ').split(/\s+/).filter(t=>t&&!/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t)))if(!c.move(tok,{sloppy:true}))break;ok=c.history().length>0}catch(e){}}return ok?c:null}
 /* feat_motor: análise determinística (go nodes, hash limpo por posição), 2 passadas, sem nuvem */
 const ATM={9:[3e4,1e5],12:[8e4,2.5e5],15:[2e5,6e5],16:[2.5e5,8e5],18:[3.5e5,1e6],20:[5e5,1.5e6],24:[1e6,3e6]};
 const ATMC={9:[30e3,120e3],12:[50e3,200e3],15:[70e3,300e3],16:[80e3,350e3],18:[100e3,450e3],20:[120e3,600e3],24:[300e3,15e5]};
-const aTimes=(d,kind)=>{const nn=(kind||(POOL[0]&&POOL[0].kind)||'nnue')==='nnue',t=(nn?ATM:ATMC)[d]||(nn?ATM:ATMC)[20],k=!nn&&IS_MOB?.6:1;return[Math.round(t[0]*k),Math.round(t[1]*k)]};
+/* SF18: rede maior, menos nós por segundo e mais força por nó → orçamento próprio (nós por posição: [passada rápida, passada profunda]) */
+const ATM18={9:[2e4,6e4],12:[5e4,1.5e5],15:[1e5,3e5],16:[1.3e5,4e5],18:[2.2e5,6.5e5],20:[3.5e5,1e6],24:[8e5,2.4e6]};
+const aTimes=(d,kind)=>{if(kind==='sf18'){const t=ATM18[d]||ATM18[20];return[t[0],t[1]]}const nn=(kind||(POOL[0]&&POOL[0].kind)||'nnue')==='nnue',t=(nn?ATM:ATMC)[d]||(nn?ATM:ATMC)[20],k=!nn&&IS_MOB?.6:1;return[Math.round(t[0]*k),Math.round(t[1]*k)]};
 const nEng=()=>Math.max(1,Math.min(IS_MOB?3:6,(navigator.hardwareConcurrency||2)-1));
 const EVC=new Map();
 /* cache persistente de avaliações por FEN (IndexedDB) */
@@ -1883,38 +1911,70 @@ async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';
  AN.data={fens,moves,H,you,evs:[],cls:[],pgn,done:false,acc:{}};AN.ply=0;
  $('#anInput').hidden=true;$('#anRun').hidden=false;$('#anRetryRow').hidden=true;$('#anSum').innerHTML='';$('#anKey').innerHTML='<p class="mut small" style="margin:0">Os momentos-chave aparecem quando a análise terminar.</p>';$('#anTabs').hidden=!moves.length;anTab('moves');$('#anProg').hidden=false;$('#anProgN').textContent='0%';$('#anProgB').style.width='0';bAn.setFlip(you==='b');
  AN._cm=0;anNames();anShow();window.scrollTo(0,0);anCoach.say('Analisando a partida. Leva só alguns segundos.','t');
- const engs=await pool(moves.length?nEng():1);
+ let engs=null,ek='sf18';
+ if(moves.length){if(!SF18.mod&&!SF18.bad&&!await SF18.cached()){let lt=0;const cb=p=>{if(tok!==AN.token||p>=1)return;const t=Date.now();if(t-lt<300)return;lt=t;anCoach.say(`Baixando o Stockfish 18 completo (113 MB, só na primeira vez)… <b>${Math.round(p*100)}%</b>`,'t')};SF18.cb.add(cb);try{await SF18.load()}finally{SF18.cb.delete(cb)}if(tok!==AN.token)return;if(SF18.mod)anCoach.say('Motor pronto. Analisando a partida…','t')}engs=await apool(nEngA())}
+ if(tok!==AN.token)return;
+ if(!engs){ek='lite';engs=await pool(moves.length?nEng():1);if(moves.length&&engs.length)anCoach.say('O Stockfish 18 completo não carregou neste aparelho. Usando o motor reduzido (Stockfish 19 Lite).','s')}
  if(!engs.length){anCoach.say('O motor Stockfish não carregou neste navegador. Atualize a página.','s','bad');return}
- const t0=performance.now();const dead=()=>tok!==AN.token;const offP=null;const[fm,dm]=aTimes(AN.depth);
+ AN.data.engK=ek;AN.data.eng=ek==='sf18'?'Stockfish 18 · NNUE completo':'Stockfish 19 Lite (motor reduzido)';
+ const t0=performance.now();const dead=()=>tok!==AN.token;const offP=null;const[fm,dm]=aTimes(AN.depth,engs[0].kind);
  await evalTwo(AN.data,AN.depth,engs,dead,(pct,i)=>{$('#anProgN').textContent=Math.round(pct)+'%';$('#anProgB').style.width=pct+'%';if(i===AN.ply)anShowEval();drawGraph()},fm,dm,true);if(dead())return;
- if(offP)await offP;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(AN.jump){const jk=AN.jump;AN.jump=null;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.xg&&XC[AN.xg]){const X=XC[AN.xg];if(X.cls&&X.cls.length===moves.length)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly)AN.ply=Math.min(goPly,fens.length-1);else anTab('sum');anShow();drawGraph();snd('notify');
+ if(offP)await offP;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(AN.jump){const jk=AN.jump;AN.jump=null;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.xg&&XC[AN.xg]){const X=XC[AN.xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.eng=AN.data.engK;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;if(IS_MOB)apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly)AN.ply=Math.min(goPly,fens.length-1);else anTab('sum');anShow();drawGraph();snd('notify');
  if(AN.gdd&&AN.gdd===pgn&&S.gdd!==today()){S.gdd=today();AN.gdd=null;save();setTimeout(()=>{gainXP(25,'Partida do dia');toast('Partida do dia estudada','+25 XP','xp')},900)}if(moves.length&&you!=='n'){if(!AN.noRec)recordGame(AN.data);else{const gid='g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+H.White+H.Black);if(S.games.some(g=>g.id===gid))recordGame(AN.data)}}}
+/* revisão sem interface: mesma busca e classificação da tela, usada pela bateria de testes (tests/analysis) */
+async function anHeadless(pgn,o={}){const c=loadGame(pgn);if(!c)return{err:'pgn'};const H=c.header(),hist=c.history({verbose:true}),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}
+ const D={fens,moves,H,you:'n',evs:[],cls:[],acc:{},pgn};let engs=o.lite?null:await apool(o.n||nEngA());const kind=engs?'sf18':'lite';if(!engs)engs=await pool(o.n||nEng());const[fm,dm]=aTimes(o.depth||20,kind);const t0=performance.now();
+ await evalTwo(D,o.depth||20,engs,()=>false,null,fm,dm);classify(D);return{kind,san:moves.map(m=>m.san),cls:D.cls,acc:D.acc,det:D.det,mode:D.mode,elo:anElo(D),secs:+((performance.now()-t0)/1000).toFixed(1),ev:D.evs.map(x=>x&&x.e)}}
 function anNames(){$('#anTop').innerHTML=pName(bAn.flip?'w':'b');$('#anBot').innerHTML=pName(bAn.flip?'b':'w')}
 const pName=c=>{const D=AN.data,n=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Brancas':'Pretas');const isYou=D.you===c;const bot=!isYou&&BOTS.find(b=>b.n===n);return `${bot?avImg(bot.id):`<span class="pav" style="background:${isYou?'var(--g)':c==='w'?'#f3f0ea':'#46433e'};color:${isYou||c==='b'?'#fff':'#222'}">${esc((n[0]||'?').toUpperCase())}</span>`}<span class="nm">${esc(n)}<small>${c==='w'?'Brancas':'Pretas'}${isYou?' · você':''}</small></span>${D.acc&&D.acc[c]!=null?`<span class="tag" style="margin-left:auto;font-size:15px;padding:6px 12px;${c==='w'?'background:#ece8df;color:#1f1e1c':''}">${D.acc[c]}%</span>`:''}`};
-/* feat_motor: classificação por Pontos Esperados (curva depende do rating de quem joga) + precisão própria calibrada */
-/* motor core (shared by app and calibration) */
-const MP={k0:0.003512,kr:-0.07985,tB:0.006,gG:0.18,a:0.07623,A:110.2,cap:20.2,mix:0.5551,vw:0.2451,bk:1};
-const epK=(elo,P)=>P.k0*Math.exp(P.kr*(Math.max(400,Math.min(2800,elo||1500))-1500)/1000);
-const epv=(e,k)=>e.m!=null?(e.m>0?1:e.m<0?0:.5):1/(1+Math.exp(-k*e.cp));
-/* classificação estilo chess.com por perda de win% (fórmula Lichess) + precisão Lichess */
-const WPLr=(e,r)=>{if(!e)return 50;const c=e.m!=null?(e.m>0?1000:e.m<0?-1000:0):Math.max(-1000,Math.min(1000,e.cp||0));const k=0.00368208*(r?0.55+0.45*Math.max(0,Math.min(1,(r-500)/2000)):1);return 50+50*(2/(1+Math.exp(-k*c))-1)};
+/* ===== Revisão V2: Pontos Esperados (PE) =====
+ calculateExpectedPoints(avaliação, rating, ritmo) → 0..1: quantos pontos quem joga espera fazer naquela posição.
+ A avaliação vem na perspectiva de quem joga ({cp} ou {m}); mate a favor = 1, mate contra = 0.
+ Curva logística, monotônica e limitada a [0,1]: PE = 1/(1+e^(−k·cp)), k = 0,00368208 × fator de rating × fator de ritmo.
+ 0,00368208 é a curva de win% do Lichess (+100 cp ≈ 59%). Fator de rating: 0,60 (≤600) → 1,00 (2400) → 1,10 (teto):
+ quem tem rating menor converte vantagem com menos regularidade, então a curva fica mais plana. Ritmo: bullet 0,85 · blitz 0,93 · rápida 1 · clássica 1,05 · diária 1,08.
+ É uma aproximação própria e documentada; a fórmula do Chess.com não é pública. */
+const EPK0=0.00368208,EPMODE={bullet:.85,blitz:.93,rapid:1,classical:1.05,daily:1.08};
+const epRF=r=>{r=+r;if(!isFinite(r)||r<=0)r=1500;return Math.max(.6,Math.min(1.1,.6+.4*(r-600)/1800))};
+function calculateExpectedPoints(evaluation,playerRating,gameMode){const e=evaluation||{};
+ if(e.m!=null&&isFinite(e.m)&&e.m!==0)return e.m>0?1:0;
+ let cp=+e.cp;if(!isFinite(cp))cp=0;if(Math.abs(cp)>=10000)return cp>0?1:0;cp=Math.max(-4000,Math.min(4000,cp));
+ return 1/(1+Math.exp(-EPK0*epRF(playerRating)*(EPMODE[gameMode]||1)*cp))}
+const povE=(e,side)=>!e?{cp:0}:side==='w'?e:{cp:e.cp!=null?-e.cp:undefined,m:e.m!=null?-e.m:undefined};
+const epS=(e,side,r,mode)=>calculateExpectedPoints(povE(e,side),r,mode);
+/* ritmo pela tag TimeControl do PGN (base + 40×incremento, como Lichess/Chess.com). Sem tag: rápida */
+function gameMode(H){const t=String((H&&H.TimeControl)||'').trim(),ev=String((H&&H.Event)||'');if(/^\d+\/\d+$/.test(t)||/daily|correspond/i.test(ev))return 'daily';const m=t.match(/^(\d+)(?:\+(\d+))?$/);if(!m)return 'rapid';const x=+m[1]+40*(+m[2]||0);return x<180?'bullet':x<600?'blitz':x<1800?'rapid':'classical'}
+/* Classificação V2 por perda de PE (limite superior incluso, faixas sem sobreposição):
+ Melhor = lance do motor, ou lance da mesma busca com perda ≤ bestTol · Excelente ≤0,02 · Bom ≤0,05 · Imprecisão ≤0,10 · Erro ≤0,20 · Capivarada >0,20.
+ Precedência: Teoria → Brilhante → Ótimo → Chance perdida → faixas acima. Lance que entrega mate forçado (antes não havia) é capivarada (erro se já estava perdido, PE<0,05).
+ Teoria: posição da base de aberturas do Lichess, perda ≤0,05, não é mate e não vem logo após erro do rival. */
+const CLV2={bestTol:0,exc:.02,good:.05,inacc:.10,mist:.20,greatGap:.15,brConf:.35,missOpp:.10,bookMax:.05};
+const clsLoss=(l,best,C=CLV2)=>best?'best':l<=C.exc?'excellent':l<=C.good?'good':l<=C.inacc?'inaccuracy':l<=C.mist?'mistake':'blunder';
+/* confiança do brilhante (0..1): tamanho do sacrifício, proximidade do melhor lance, se era lance único, e como fica a posição depois */
+const brConf=(sac,best,l,tol,gap,after)=>.3*Math.min(1,sac/5)+.3*(best?1:Math.max(0,1-l/tol))+.2*(gap==null?.5:Math.max(0,Math.min(1,gap/.15)))+.2*Math.max(0,Math.min(1,(after-.5)/.3));
 const WPL=e=>{if(!e)return 50;const c=e.m!=null?(e.m>0?1000:e.m<0?-1000:0):Math.max(-1000,Math.min(1000,e.cp||0));return 50+50*(2/(1+Math.exp(-0.00368208*c))-1)};
+/* precisão por lance (fórmula do Lichess sobre a perda em %), agregada como no CAPS2 (média ponderada pela volatilidade + média harmônica).
+ Usa a curva neutra (sem rating/ritmo): a precisão não depende de quem joga, como no Chess.com. */
 const accMv=d=>Math.max(0,Math.min(100,103.1668100711649*Math.exp(-0.04354415386753951*d)-3.166924740191411+1));
-function classifyCore(F,evs,elo,P){const n=F.length,cls=[],loss=[],acc={w:[],b:[]};
- for(let i=0;i<n;i++){const f=F[i],side=f.c,pov=x=>side==='w'?x:100-x,E=evs[i],N=evs[i+1];
-  const L=E.lines||[],isBest=!!E.best&&E.best===f.u,LL=L.find(l=>l.pv&&l.pv[0]===f.u);
-  const rt=elo&&elo[side],before=pov(WPLr(E.e,rt)),aN=pov(WPLr(N.e,rt)),after=isBest?Math.max(aN,before):LL?Math.max(pov(WPLr(LL.e,rt)),aN):aN;
-  const ls=Math.max(0,before-after);loss[i]=ls;
-  const mt=e=>!!(e&&e.m!=null&&(side==='w'?e.m>0:e.m<0)),second=L[1]?pov(WPLr(L[1].e,rt)):null;
-  const won=mt(E.e)||(E.e&&E.e.m==null&&(side==='w'?E.e.cp:-E.e.cp)>=800);
-  const pc=cls[i-1],pl=loss[i-1]||0;let c;
-  if(f.book||(i<12&&(i<2||cls[i-2]==='book')&&(pc==='book'||i===0)&&(isBest||ls<1)))c='book';
-  else if((isBest||ls<2)&&after>=50&&!f.recap&&!f.mate&&f.sac>=1&&(!won||(mt(E.e)&&!(L[1]&&mt(L[1].e)))))c='brilliant';
-  else if(isBest&&second!=null&&before-second>=20&&second<90&&!won&&!f.recap&&!f.mate&&f.n>1&&(!f.fc||before-second>=30))c='great';
-  else if(isBest||ls<=0)c='best';else if(ls<2)c='excellent';else if(ls<5)c='good';else if(ls<10)c='inaccuracy';
-  else c=(pc==='mistake'||pc==='blunder'||pc==='miss')&&pl>=10&&before>=55&&after>=30?'miss':ls<20?'mistake':'blunder';
-  cls[i]=c;acc[side].push([i,accMv(ls)])}
- const out={cls,loss,acc:{}};
+function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc={w:[],b:[]},det=[];
+ for(let i=0;i<n;i++){const f=F[i],side=f.c,E=evs[i],N=evs[i+1],L=E.lines||[],rt=elo&&elo[side];
+  const P=e=>epS(e,side,rt,mode),isBest=!!E.best&&E.best===f.u,LL=L.find(l=>l.pv&&l.pv[0]===f.u);
+  const before=P(E.e),aN=P(N.e),after=isBest?Math.max(aN,before):LL?Math.max(P(LL.e),aN):aN;
+  const l=Math.max(0,before-after);loss[i]=l;const bestC=isBest||(!!LL&&l<=C.bestTol);
+  const mt=e=>!!(e&&e.m!=null&&(side==='w'?e.m>0:e.m<0)),second=L[1]?P(L[1].e):null,gap=second!=null?before-second:null;
+  const won=before>=.95,tolB=C.exc+.02*Math.max(0,Math.min(1,(2400-(+rt||1500))/1800));
+  const pl=loss[i-1]||0;let c,cf=0;
+  const mA=e=>!!(e&&(e.m!=null?(side==='w'?e.m<0:e.m>0):(side==='w'?e.cp<=-10000:e.cp>=10000))),allowM=!isBest&&!mA(E.e)&&mA(LL?LL.e:N.e);
+  if(f.book&&!f.mate&&l<=C.bookMax&&!['mistake','blunder','miss'].includes(cls[i-1]))c='book';
+  else if(!f.recap&&!f.mate&&(isBest||l<=tolB)&&after>=.48&&(!won||(mt(E.e)&&!(L[1]&&mt(L[1].e))))&&f.sac>=2&&(cf=brConf(f.sac,isBest,l,tolB,gap,after))>=C.brConf)c='brilliant';
+  else if(bestC&&gap!=null&&gap>=C.greatGap&&!won&&second<.9&&after>=.3&&!f.recap&&!f.mate&&f.n>1&&(!f.fc||gap>=.25))c='great';
+  else{c=clsLoss(l,bestC,C);
+   if((c==='inaccuracy'||c==='mistake'||c==='blunder')&&i>0&&pl>C.inacc){const pB=P(evs[i-1].e);if(before-pB>=C.missOpp&&after>=pB-.05&&l>=.5*(before-pB))c='miss'}
+   if(allowM&&c!=='blunder')c=before>=.05?'blunder':'mistake'}
+  cls[i]=c;
+  const nb=epS(E.e,side),nN=epS(N.e,side),na=isBest?Math.max(nN,nb):LL?Math.max(epS(LL.e,side),nN):nN;acc[side].push([i,accMv(Math.max(0,nb-na)*100)]);
+  det[i]={b:before,a:after,l,best:E.best||null,cf:c==='brilliant'?Math.round(cf*100)/100:null,gap}}
+ const out={cls,loss,acc:{},det};
  const W=evs.slice(0,n+1).map(x=>WPL(x&&x.e)),ws=Math.max(2,Math.min(8,Math.floor(W.length/10))),wins=[];
  for(let k=0;k<ws-2;k++)wins.push(W.slice(0,ws));for(let k=0;k+ws<=W.length;k++)wins.push(W.slice(k,k+ws));
  const wt=wins.map(a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.max(.5,Math.min(12,Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)))});
@@ -1939,10 +1999,10 @@ function pvSac(fen,mv,pv){if(!pv||!pv.length)return 0;const side=fen.split(' ')[
  let best=0;for(let k=1;k<Math.min(bal.length,2);k+=2){const d=base-bal[k];if(d>=2&&(k+1>=bal.length||base-bal[k+1]>=2))best=Math.max(best,base-Math.max(bal[k],bal[k+1]??-99))}return best}
 function isSac(fen,mv){return sacInfo(fen,{from:mv.from,to:mv.to,promotion:mv.promotion})>=2}
 const anElo=D=>{const H=D.H||{},me=+(typeof S!=='undefined'&&S.cr)||0,d=v=>+v||0;let w=d(H.WhiteElo),b=d(H.BlackElo);if(!w&&!b){const x=me||1200;w=b=x}else{if(!w)w=b;if(!b)b=w}return{w,b}};
-function anFeats(D){const {fens,moves}=D;return moves.map((mv,i)=>{const f={u:mv.from+mv.to+(mv.promotion||''),c:mv.color,p:mv.piece,book:i<24&&isBook(fens[i+1])?1:0,recap:i>0&&moves[i-1].captured&&moves[i-1].to===mv.to?1:0,mate:/#/.test(mv.san||'')?1:0};
+function anFeats(D){const {fens,moves}=D;return moves.map((mv,i)=>{const f={u:mv.from+mv.to+(mv.promotion||''),c:mv.color,p:mv.piece,book:i<40&&isBook(fens[i+1])?1:0,recap:i>0&&moves[i-1].captured&&moves[i-1].to===mv.to?1:0,mate:/#/.test(mv.san||'')?1:0};
  let s,nl,fc;Object.defineProperty(f,'sac',{get:()=>s??(s=Math.max(sacInfo(fens[i],mv),pvSac(fens[i],mv,D.evs&&D.evs[i+1]&&D.evs[i+1].lines&&D.evs[i+1].lines[0]&&D.evs[i+1].lines[0].pv),pvSac(fens[i],mv,moves.slice(i+1,i+7).map(x=>x.from+x.to+(x.promotion||'')))))});Object.defineProperty(f,'fc',{get:()=>fc??(fc=mv.captured&&seeSq(fens[i],mv.to)>=2?1:0)});Object.defineProperty(f,'n',{get:()=>nl??(nl=new Chess(fens[i]).moves().length)});return f})}
 function classify(D){const {moves,evs}=D;if(!D._F||D._F.length!==moves.length)D._F=anFeats(D);const ev=evs.slice(0,moves.length+1).map(x=>x||{e:{cp:0},lines:[]});
- const r=classifyCore(D._F,ev,anElo(D),MP);D.cls=r.cls;D.loss=r.loss;D.acc=r.acc}
+ D.mode=gameMode(D.H);const r=classifyCore(D._F,ev,anElo(D),D.mode);D.cls=r.cls;D.loss=r.loss;D.acc=r.acc;D.det=r.det}
 
 function recordGame(D,quiet){const id=D.moves.map(m=>m.san).join('').slice(0,400)+D.H.White+D.H.Black;const gid='g'+hashStr(id);
  const old=S.games.find(g=>g.id===gid)||(S.gArc||[]).find(g=>g.id===gid);if(old){const nc={};D.moves.forEach((m,i)=>{if(m.color===D.you)nc[D.cls[i]]=(nc[D.cls[i]]||0)+1});if(old.you&&old.you!==D.you)return false;const oc=old.cnt||{};let ch=false;CL.forEach(k=>{const d=(nc[k]||0)-(oc[k]||0);if(d){S.cls[k]=Math.max(0,(S.cls[k]||0)+d);ch=true}});{const _b=brL(D);if(_b.length&&JSON.stringify(_b)!==JSON.stringify(old.br||[])){old.br=_b;ch=true}}if(ch){old.cnt=nc;if(D.acc&&D.acc[D.you]!=null)old.acc=D.acc[D.you];save()}return false}const cnt={};let newPz=0;
@@ -2033,7 +2093,7 @@ function anHist(){const L=$('#anHist');if(!L)return;const all=[...(S.games||[])]
  X.onclick=e=>{e.preventDefault();I.value='';X.hidden=true;HS.q='';anHist();I.focus()};
  $('#anSrchF').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;snd('click');$('#anSrchF').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));HS.f=b.dataset.f;anHist()};
  $('#anHist').onclick=e=>{const b=e.target.closest('[data-hg]');if(!b)return;const G=(S.games||[]).find(x=>x.id===b.dataset.hg)||(S.gArc||[]).find(x=>x.id===b.dataset.hg);if(!G||!G.pgn)return toast('Partida sem PGN','Não dá para reabrir esta partida.','info');snd('click');AN.noRec=true;AN.gdd=null;AN.jump=null;AN.xg=null;setYou(G.you||'n');startAnalysis(G.pgn,G.you||'n');window.scrollTo({top:0,behavior:'smooth'})}})();
-VIEWS.analise={enter(){try{anHist()}catch(e){}pool(nEng());if(AN.pending){const p=AN.pending;AN.pending=null;AN.noRec=!!p.noRec;AN.gdd=p.gdd?p.pgn:null;AN.jump=p.jump||null;AN.xg=p.xg||null;if(p.fen){setYou('n');startAnalysis('','n',p.fen)}else{setYou(p.you);startAnalysis(p.pgn,p.you,null,p.ply).then(()=>{if(p.auto&&AN.data&&AN.data.done){AN.ply=0;anShow();anAuto(true)}})}}}};
+VIEWS.analise={enter(){try{anHist()}catch(e){}pool(nEng());SF18.cached().then(c=>{if(c)SF18.load()});if(AN.pending){const p=AN.pending;AN.pending=null;AN.noRec=!!p.noRec;AN.gdd=p.gdd?p.pgn:null;AN.jump=p.jump||null;AN.xg=p.xg||null;if(p.fen){setYou('n');startAnalysis('','n',p.fen)}else{setYou(p.you);startAnalysis(p.pgn,p.you,null,p.ply).then(()=>{if(p.auto&&AN.data&&AN.data.done){AN.ply=0;anShow();anAuto(true)}})}}}};
 
 /* ===== feat_rev: revisão guiada com o Fenrir ===== */
 const RV={started:false,ph:{},last:[],scrub:false,alt:false,exp:false,resume:0,keep:0,vt:0,g:{key:''},sumTalk:false,cur:null};
@@ -2041,7 +2101,7 @@ const RVRM=matchMedia('(prefers-reduced-motion: reduce)'),RVMOB=matchMedia('(max
 const PCN={p:['peão','o'],n:['cavalo','o'],b:['bispo','o'],r:['torre','a'],q:['dama','a'],k:['rei','o']};
 const RVERR=['inaccuracy','mistake','miss','blunder'],RVTOP=['best','brilliant','great','book'],RVKEY=['brilliant','great','miss','mistake','blunder'];
 const rvB=s=>'<b>'+esc(s)+'</b>',rvPl=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').replace(/\s+([.,!?])/g,'$1').trim();
-const rvTail=k=>{const c=(CN[k]||'').toLowerCase();return({brilliant:`é ${c}`,great:`é um lance ${c}`,best:`é o ${c} lance`,excellent:`é um lance ${c}`,good:`é um ${c} lance`,book:`é lance de ${c}`,inaccuracy:`é uma ${c}`,mistake:`é um ${c}`,miss:`é uma ${c}`,blunder:`é um ${c}`})[k]||''};
+const rvTail=k=>{const c=(CN[k]||'').toLowerCase();return({brilliant:`é ${c}`,great:`é um lance ${c}`,best:`é o ${c} lance`,excellent:`é um lance ${c}`,good:`é um ${c} lance`,book:`é lance de ${c}`,inaccuracy:`é uma ${c}`,mistake:`é um ${c}`,miss:`é uma ${c}`,blunder:`é uma ${c}`})[k]||''};
 /* lance falado: "Qxe6+" -> "Dama toma e6 xeque" */
 const rvSpk=s=>{s=String(s).replace(/[!?]+$/,'');let t='';if(/[+#]$/.test(s)){t=s.endsWith('#')?' mate':' xeque';s=s.slice(0,-1)}if(/^O-O-O/.test(s))return 'Roque grande'+t;if(/^O-O/.test(s))return 'Roque pequeno'+t;const P={K:'Rei',Q:'Dama',R:'Torre',B:'Bispo',N:'Cavalo'};
  return (s.replace(/=([QRBN])/,(m,p)=>' promove a '+P[p].toLowerCase()).replace(/^([KQRBN])/,(m,p)=>P[p]+' ').replace(/x/,' toma ')+t).replace(/\s+/g,' ').trim()};
@@ -2086,7 +2146,8 @@ function rvHead(ico,hl,ev,wAhead,k){const C=$('#anCoach'),cb=C.querySelector('.c
 function rvSayRaw(html,mood,tone){RV.keep=1;try{anCoach.say(html,mood,tone)}finally{RV.keep=0}}
 function rvSay(i){const D=AN.data,x=rvCtx(i),k=x.k;RV.cur=x;RV.exp=false;$('#anCoach').classList.remove('rvexp');let ph=RV.ph[i];if(!ph)ph=RV.ph[i]=rvPhrase(x);
  const ev=x.post.e?evTxt(x.post.e):'';rvHead(`<img src="${CLSICONS[k]}" alt="">`,`${rvB(x.san)} ${rvTail(k)}`,ev,x.post.e?wp(x.post.e)>=.5:true,k);
- rvSayRaw(`<span class="rvph">${ph}</span>`,rvMood(x),TONE[k]);
+ const dt=D.det&&D.det[i],tech=dt&&k!=='book'?`<span class="rvtech">${k==='best'||k==='brilliant'||k==='great'?'':`−${dt.l.toFixed(2).replace('.',',')} pontos esperados · melhor <b>${esc(x.bestSan||'–')}</b> · `}${evTxt(x.pre.e||{cp:0})} → ${evTxt(x.post.e||{cp:0})}</span>`:'';
+ rvSayRaw(`<span class="rvph">${ph}</span>${tech}`,rvMood(x),TONE[k]);
  if(k==='brilliant'&&!RV.scrub)rvAura();
  if(!RV.scrub)rvVoice(`${rvSpk(x.san)} ${rvTail(k)}. ${rvPl(ph)}`)}
 function rvAura(){const C=$('#anCoach');C.classList.remove('rvaura');void C.offsetWidth;C.classList.add('rvaura');clearTimeout(RV.auT);RV.auT=setTimeout(()=>C.classList.remove('rvaura'),2600)}
@@ -2198,7 +2259,7 @@ function rvSumBuild(D){const el=$('#anSum');if(!el||!D||!D.done)return;RV.sb=per
  <div class="rvs-ph"><span></span><span>Abertura</span><span>Meio-jogo</span><span>Final</span><span class="rvphn"><i class="pip w"></i></span>${[0,1,2].map(p=>phIc('w',p)).join('')}<span class="rvphn"><i class="pip b"></i></span>${[0,1,2].map(p=>phIc('b',p)).join('')}</div>
  ${momH}
  <div class="rvcta"><button class="btn pri lg wide" id="rvGo">${icon('play')}${RV.started?'Continuar revisão':'Começar revisão'}</button><div class="rvcta2"><button class="btn sm ghost" id="rvShare">${icon('share-2')}Compartilhar</button>${mine.length&&you!=='n'?`<button class="btn sm ghost" id="rvDrill">${icon('brain')}Treinar ${mine.length} erro${mine.length>1?'s':''}</button>`:''}</div></div>
- <p class="small rvdp">Stockfish · profundidade ${AN.depth} · ${D.secs}s${D.accSrc?' · precisão do '+D.accSrc:''}</p></div>`;
+ <p class="small rvdp">${esc(D.eng||'Stockfish')} · profundidade ${AN.depth} · ${D.secs}s${D.accSrc?' · precisão do '+D.accSrc:''}</p></div>`;
  el.querySelectorAll('[data-cu]').forEach(e=>countUp(e,+e.dataset.cu,'%'));
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.rvring .v').forEach(c=>c.style.strokeDashoffset=c.dataset.to)));
  if(mom){const box=$('#rvMB');if(box){const d=document.createElement('div');box.appendChild(d);try{const b=Board(d,{nocoord:true,nocheck:true,static:true});b.setFlip(you==='b');const m=D.moves[mom.i];b.badge={sq:m.to,c:D.cls[mom.i]};b.set(D.fens[mom.i+1],[m.from,m.to],{anim:false});b.render()}catch(e){}}}
