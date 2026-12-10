@@ -4,7 +4,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 
 ## Abertos
 - [ ] 10/12 Revisor da Análise: [x P0, x !! dup, x zoom, x painel PC altura/lances auto-scroll/ícones, x teclas no Resumo mobile, x Home/End] P0 texto do coach some (FENX type() x wrapper hide() .rvw); P1 !! duplicado (bAn.fx .mfx + bAn.badge); P1 zoom do brilhante corta peças (Qb8+); P1 painel PC sem altura (Precisão/Bom cortados, Lances 3 linhas sem ícones/sem rolar); P1 celular setas navegam no Resumo; P2 controles duplicados, Home/End; abas cortadas celular; !! na borda cortado; toasts sobre o tabuleiro; avatar 'G' em partida de outro; P3 precisão varia entre execuções; apkver.js 404.
-- [ ] 10/12 [x reconexão p2p refresh/fechar, x premove online] Caça de bugs geral; online (rápida/amigos/link/Lichess) funcionando e entre plataformas (site↔APK); não desconectar ao fechar app/atualizar página (retomar); manter pré-lances.
+- [ ] 10/12 [x reconexão p2p refresh/fechar, x premove online, x XSS foto do adversário, x varredura erros/overflow ok] Caça de bugs geral; online (rápida/amigos/link/Lichess) funcionando e entre plataformas (site↔APK); não desconectar ao fechar app/atualizar página (retomar); manter pré-lances.
 - [x] 10/12 APK: atualizar app falha ("permita Instalar apps desconhecidos" mas a permissão não aparece em Permissões) → corrigir manifest/intent e texto de ajuda. Menu Mais (celular): separar Configurações de Personalização (painel confuso).
 - [x] 10/12 Toasts (conquista/XP) com cara de IA (ícone amarelo em quadrado, caixa pesada) → estilo discreto chess.com.
 - [x] 10/12 Bots: agrupar estilo chess.com com nomes fortes por grupo (ex.: criaturas — vampiro, ogro, lobisomem juntos); bot personalizável com barra deslizante de nível (sem digitar).

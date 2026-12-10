@@ -318,3 +318,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 10/12 Análise PC: painel ocupa a altura toda, lista de lances rola até o lance atual, barra de botões numa linha; Home/End; setas não navegam no Resumo mobile.
 - 10/12 Online: reconexão após refresh/fechar app corrigida (convidado não escutava conexões; retry sobrescrevia conexão aberta); volta automática à partida (<5 min); lance perdido pede estado; premove online testado ok; site e APK usam o mesmo PeerJS.
 - 10/12 Partida rápida: refresh dos 2 lados reconecta (id certo salvo; convidado escuta conexões).
+- 10/12 Segurança: foto do adversário só aceita data:image base64 válido (fechava XSS por atributo). Varredura de telas PC/mobile sem erros JS nem overflow.

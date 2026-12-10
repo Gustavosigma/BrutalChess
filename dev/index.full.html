@@ -4892,7 +4892,7 @@ function p2pWire(conn,host){if(conn&&conn.metadata&&conn.metadata.spec)return sp
  const hello=()=>conn.send({t:'hi',name:S.name,col:myCol,pic:myPic(),tc:host?(NET.qtc||0)*60:0,inc:host?(NET.qinc||0):0,code:NETX.code||''});if(conn.open)hello();else conn.on('open',hello);
  conn.on('data',d=>{if(!d||!d.t)return;
   if(d.t==='hi'&&PL.net&&PL.net.kind==='p2p'&&!PL.over&&d.name===PL.net.opp){NET.conn=conn;conn.send({t:'need'});conn.send({t:'state',ms:PL.c.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||''))});NET.pend=[];return}
-  if(d.t==='hi'||d.t==='hi2'){if(d.pic&&/^data:image\//.test(d.pic)&&d.pic.length<200000)NET.oppPic=d.pic}
+  if(d.t==='hi'||d.t==='hi2'){if(typeof d.pic==='string'&&/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(d.pic)&&d.pic.length<200000)NET.oppPic=d.pic}
   if(d.t==='hi'){if(started)return;started=true;$$('.modalbg').forEach(m=>m.remove());const col=host?myCol:(d.col==='w'?'b':'w');if(!host){conn.send({t:'hi2',name:S.name,pic:myPic()});if(d.code&&/^[A-Z0-9]{4,8}$/.test(d.code))NETX.code=d.code}else NET.oppName=d.name;
    const tc=host?(NET.qtc||0)*60:Math.max(0,Math.min(5400,+d.tc||0)),inc=host?(NET.qinc||0):Math.max(0,Math.min(60,+d.inc||0));conn._tc=[tc,inc];
    {const on=lvTxt(d.name,20)||'Amigo';if(!NET.ser||NET.ser.o!==on)NET.ser={o:on,w:0,l:0,d:0}}netStart(mk(col,lvTxt(d.name,20)||'Amigo',tc,inc))}
