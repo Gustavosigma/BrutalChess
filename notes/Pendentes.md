@@ -58,3 +58,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] Aulas trilha v4 (agente): tirar marrom do tema; caminho concluído fixo colorido (não só hover); mais conteúdo; harmonia total, sem poluição
 - [x] Aulas PC: tabuleiro menor que painel, troféu desalinhado, trilha vazia/2 nós, nada combina (print 1416px, tudo concluído)
 - [x] Aulas PC: ainda simples — elevar (banner da unidade, cartão de prévia no hover, selos ✓, cor por unidade)
+- [ ] 10/12 'Faça tudo que falta': fechar todas as pendências abertas + polir tudo (bonito, impecável)
+- [ ] 10/12 Conferir TODAS as interfaces (celular/PC): nada bugado, nenhuma palavra cortada/fora do encaixe, otimizado e bonito.
+- [ ] 10/12 (vídeo 9c4a3774-150084) Testar todo aparelho/zoom; online funcionar de TODAS as formas (PC↔celular, app em 2º plano sem cair); notificação/análise rodando com app aberto em 2º plano; Puzzles refeito do zero no nível da referência (próprio, sem copiar, sem cara de IA) — dono NÃO gostou do atual; Aulas melhor; animações 3D mais da hora.
+- [ ] 10/12 Animações 1000x mais fluidas/insanas nível chess.com; corrigir bugs de animação (imagens cortadas, textos fora das caixas). Publicar cada parte assim que pronta (dono quer ir vendo).
