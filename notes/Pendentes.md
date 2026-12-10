@@ -62,3 +62,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 10/12 Conferir TODAS as interfaces (celular/PC): nada bugado, nenhuma palavra cortada/fora do encaixe, otimizado e bonito.
 - [ ] 10/12 (vídeo 9c4a3774-150084) Testar todo aparelho/zoom; online funcionar de TODAS as formas (PC↔celular, app em 2º plano sem cair); notificação/análise rodando com app aberto em 2º plano; Puzzles refeito do zero no nível da referência (próprio, sem copiar, sem cara de IA) — dono NÃO gostou do atual; Aulas melhor; animações 3D mais da hora.
 - [ ] 10/12 Animações 1000x mais fluidas/insanas nível chess.com; corrigir bugs de animação (imagens cortadas, textos fora das caixas). Publicar cada parte assim que pronta (dono quer ir vendo).
+- [ ] Trilha de puzzles ainda fraca: árvores flutuando, cenário feio → refazer 1000x melhor, maduro, sem cara de IA, sem erros
+- [ ] Animação do brilhante: peça some às vezes; mais fluida/da hora; balão do brilhante fica atrás da peça e feio; áudio da fala deve tocar no fim, depois da animação; +3 variantes
+- [ ] Zero erros: textos fora de botões, espaçamentos, Personalizar (textos/botões/configurações mais variadas, fluidas, inteligentes) → agente de design/harmonia
