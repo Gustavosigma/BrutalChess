@@ -3426,6 +3426,18 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 .mux-tk.hid{opacity:0}
 .mux-tk:hover{transform:scale(1.6)}
 img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255 / calc(var(--cau,0)/20)))}
+
+.bkapp-c{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--s2,#171b24);border:1px solid var(--line,#ffffff14);border-radius:12px;padding:12px 14px}.bkapp-c span{display:flex;flex-direction:column;gap:3px;min-width:0}.bkapp-c small{color:var(--mut);font-size:12.5px;line-height:1.35}.bkapp-c .btn{flex:none}
+
+#anPill{position:fixed;z-index:430;right:18px;bottom:18px;display:flex;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 24px));padding:11px 14px;border-radius:14px;background:#171b24f2;border:1px solid #ffffff1a;box-shadow:0 10px 30px #0009;color:var(--ink,#fff);font:inherit;text-align:left;cursor:pointer;backdrop-filter:blur(8px);animation:pop .3s var(--ease,ease)}
+#anPill[hidden]{display:none}
+#anPill .apt{display:flex;flex-direction:column;gap:2px;min-width:0}#anPill b{font-size:13.5px;font-weight:700}#anPill small{font-size:12px;color:var(--mut)}
+#anPill .apr{width:34px;height:34px;flex:none;border-radius:50%;background:conic-gradient(var(--g,#7cb342) 0,#ffffff14 0);display:grid;place-items:center;position:relative;overflow:hidden}
+#anPill .apr i{position:absolute;left:0;bottom:0;height:100%;background:#7cb34255;transition:width .5s}
+#anPill .apr::after{content:'';width:12px;height:12px;border-radius:50%;border:2px solid #fff;border-top-color:transparent;animation:spin 1s linear infinite;position:relative}
+#anPill.ok{border-color:#7cb34280}#anPill .apg{margin-left:auto;background:var(--g,#7cb342);color:#0b1005;font-weight:800;font-size:12.5px;padding:7px 12px;border-radius:9px}
+@media(max-width:700px){#anPill{left:12px;right:12px;max-width:none;bottom:auto;top:calc(66px + env(safe-area-inset-top,0px))}}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 
 <div class="app">
@@ -3709,4 +3721,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=ed89074e"></script>
+<script src="app.js?v=357e9199"></script>

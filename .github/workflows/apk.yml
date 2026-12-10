@@ -26,7 +26,7 @@ jobs:
           npm install --no-audit --no-fund
           npx cap add android
           cp google-services.json android/app/google-services.json
-          sed -i 's#<application#<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application#' android/app/src/main/AndroidManifest.xml
           R=android/app/src/main/res; rm -rf $R/mipmap-anydpi-v26 $R/mipmap-*/ic_launcher*; cp -r icons/res/* $R/
           npx cap sync android
           MA=$(find android/app/src/main/java -name MainActivity.java | head -1)
