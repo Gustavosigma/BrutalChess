@@ -305,3 +305,7 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 09-12: Aulas PC: cartão de prévia ao clicar no nó (Começar/Revisar, XP, status), selo ✓ nas concluídas, ícone colorido por unidade.
 
 - 09/12 Vídeos 8d95ca20/615082ad/5b1f0381: voz Lumi neural, Fenrir sem voz feminina no APK, brilhante cinemático (3 estilos), peças mais fluidas, Jogar/Aulas celular, APK sem scrollbar — entregue.
+
+## 10/12
+- Pedido (7 itens, em ordem): 1 Análise fiel chess.com · 2 Aulas paleta :root · 3 Puzzles PC · 4 Início/tabuleiro sem cara de IA · 5 Bots · 6 Personagens grupo1/2 · 7 Segurança/bugs.
+- 10/12 Item 1 ENTREGUE: classificação por perda de win% (fórmula Lichess 0.00368208; melhor 0, excelente <2, bom <5, imprecisão <10, erro <20, capivarada ≥20); brilhante = melhor/quase melhor + sacrifício (SEE ou captura imediata na PV/partida), fora de posição já ganha (exceto mate forçado único) e sem recaptura; ótimo = único lance (2º melhor ≥20% pior); chance perdida = não punir erro do rival; precisão Lichess (média ponderada por volatilidade + harmônica). Nomes chess.com: great=Ótimo, excellent=Excelente, blunder=Capivarada. Mais nós (prof. 20 = 5e5/1,5e6), reanálise de saltos de avaliação, cache IndexedDB por FEN (reanálise ~1 s). Validado: Ópera → Nxb5, Rxd7, Qb8+ brilhantes; Jogo do Século → Na4, Be6 brilhantes. Fenrir: sem voz em partidas que não são do usuário (revisão, narrador, Assistir), frases sem repetir (rotação por categoria + frases novas).

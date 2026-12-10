@@ -3,6 +3,8 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [x] 10/12 Item 1 Análise fiel chess.com (win% Lichess, brilhante por sacrifício, precisão Lichess, cache FEN, Fenrir mudo em partidas alheias) — ver Pedidos.
+- [ ] 10/12 Itens 2–7: Aulas paleta :root · Puzzles PC · Início/tabuleiro · Bots · Personagens · Segurança/bugs (apkver.js 404 no site).
 - [ ] HANDOFF 09/12: 6 agentes caíram por limite de uso SEM entregar. Refazer (um por vez, poupar uso): Puzzles PC (WIP não revisado na branch ag-pz), Aulas cores BrutalChess, caça de bugs, Início/tabuleiro sem cara de IA, Análise fiel chess.com (classificação win% + brilhante por sacrifício, Fenrir sem repetir e mudo em partidas alheias), Bots personalidade + segurança. Brilhante 3D Insano/Voo JÁ entregue (439e622).
 - [ ] Novos personagens enviados (2 grades 4x2 de expressões: homem loiro camisa laranja, mulher franja blusa verde, homem dreads camiseta preta, mulher loira pixie brincos) em dev/art/personagens/grupo1.png e grupo2.jpg — recortar em avatares/bots com expressões (neutro, aceno, susto, pensando, joinha, bravo, apontando, rindo, facepalm, entediado, ideia).
 - [ ] (09/12, msg longa) Tirar toda 'cara de IA' e poluição visual do site; Início 1 milhão de vezes melhor; tabuleiro mais profissional/maduro; Análise fiel ao chess.com e PRECISA (brilhantes batendo com chess.com, motor forte); lobo não falar repetido nem durante partidas dos outros; bots mais inteligentes com personalidade; melhorar todas interfaces/interações; segurança nível app profissional; site e app.
@@ -20,7 +22,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] Tutorial / Início — redesign.
 - [ ] Voz da Lumi mais humana; voz do Fenrir só funciona no site (no APK não).
 - [ ] Aulas no celular: UI pequena demais.
-- [ ] Fenrir repete a mesma frase em lance errado — variar.
+- [x] Fenrir repete a mesma frase em lance errado — variar. (10/12)
 - [ ] Chat Fenrir: respondeu "não sei" para "tudo bom" — retry feito, confirmar ao vivo; saudações simples devem ter resposta local.
 - [ ] Listas de bugs de QA.
 

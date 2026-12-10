@@ -3678,7 +3678,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const icon=(n,st='')=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${st}">${ICONS[n]||''}</svg>`;
 const fillIcons=(root=document)=>root.querySelectorAll('svg[data-i]').forEach(s=>{s.outerHTML=icon(s.dataset.i,s.getAttribute('style')||'')});
 const CL=['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder'];const CLORD=['brilliant','great','book','best','excellent','good','inaccuracy','mistake','miss','blunder'];
-const CN={brilliant:'Brilhante',great:'Excelente',best:'Melhor',excellent:'Ótimo',good:'Bom',book:'Livro',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Chance Perdida',blunder:'Erro grave'};
+const CN={brilliant:'Brilhante',great:'Ótimo',best:'Melhor',excellent:'Excelente',good:'Bom',book:'Livro',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Chance Perdida',blunder:'Capivarada'};
 const CCOL={brilliant:'#26c2a3',great:'#5c8bd6',best:'#81b64c',excellent:'#81b64c',good:'#95af8a',book:'#a88b5e',inaccuracy:'#f2c13b',mistake:'#f09836',miss:'#f06b5b',blunder:'#d9362b'};
 const ic=(k,sz)=>`<img class="ic" src="${CLSICONS[k]}" alt="${CN[k]}"${sz?` style="width:${sz}px;height:${sz}px"`:''}>`;
 const pcI=p=>`<i data-p="${p}"></i>`;
@@ -5467,11 +5467,15 @@ $('#userGo').onclick=async()=>{const u=$('#userIn').value.trim();const msg=$('#u
   msg.innerHTML=`<div class="cb info" style="font-size:14px"><b>A busca automática foi bloqueada aqui.</b> Dentro do app do Claude a página não pode acessar outros sites. Hospedado num site comum, funciona.<br><br>Faça assim: abra <a href="${link}" target="_blank" rel="noopener" style="color:#7fb2ff;text-decoration:underline">suas partidas</a>, toque na partida › <b>Compartilhar</b> › <b>PGN</b> › <b>Copiar</b> e cole no campo ao lado.</div>`}};
 function loadGame(pgn){const c=new Chess();let ok=false;try{ok=c.load_pgn(pgn.trim(),{sloppy:true})}catch(e){}if(!ok){try{c.reset();for(const tok of pgn.replace(/\[[^\]]*\]/g,'').replace(/\{[^}]*\}/g,'').replace(/\d+\.(\.\.)?/g,' ').split(/\s+/).filter(t=>t&&!/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t)))if(!c.move(tok,{sloppy:true}))break;ok=c.history().length>0}catch(e){}}return ok?c:null}
 /* feat_motor: análise determinística (go nodes, hash limpo por posição), 2 passadas, sem nuvem */
-const ATM={9:[2e4,6e4],12:[4e4,1.2e5],15:[1e5,3e5],16:[1.2e5,4e5],18:[1.5e5,5e5],20:[2e5,6e5],24:[4e5,1.2e6]};
+const ATM={9:[3e4,1e5],12:[8e4,2.5e5],15:[2e5,6e5],16:[2.5e5,8e5],18:[3.5e5,1e6],20:[5e5,1.5e6],24:[1e6,3e6]};
 const ATMC={9:[30e3,120e3],12:[50e3,200e3],15:[70e3,300e3],16:[80e3,350e3],18:[100e3,450e3],20:[120e3,600e3],24:[300e3,15e5]};
 const aTimes=(d,kind)=>{const nn=(kind||(POOL[0]&&POOL[0].kind)||'nnue')==='nnue',t=(nn?ATM:ATMC)[d]||(nn?ATM:ATMC)[20],k=!nn&&IS_MOB?.6:1;return[Math.round(t[0]*k),Math.round(t[1]*k)]};
 const nEng=()=>Math.max(1,Math.min(IS_MOB?3:6,(navigator.hardwareConcurrency||2)-1));
 const EVC=new Map();
+/* cache persistente de avaliações por FEN (IndexedDB) */
+const EVDB={db:null,p:null,open(){if(this.p)return this.p;this.p=new Promise(r=>{try{const q=indexedDB.open('bc-evc',1);q.onupgradeneeded=()=>q.result.createObjectStore('e');q.onsuccess=()=>{this.db=q.result;r(this.db)};q.onerror=()=>r(null)}catch(e){r(null)}});return this.p},
+ async get(k){const db=await this.open();if(!db)return null;return new Promise(r=>{try{const q=db.transaction('e').objectStore('e').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}})},
+ async put(k,v){const db=await this.open();if(!db)return;try{const t=db.transaction('e','readwrite');t.objectStore('e').put(v,k);this.n=(this.n||0)+1;if(this.n%200===0){const st=t.objectStore('e');const c=st.count();c.onsuccess=()=>{if(c.result>20000)st.clear()}}}catch(e){}}};
 async function evOne(E,fen,o){const cc=new Chess(fen);if(cc.in_checkmate())return{e:{cp:cc.turn()==='w'?-10000:10000},lines:[],deep:1};if(cc.in_stalemate()||cc.insufficient_material())return{e:{cp:0},lines:[],deep:1};
  if(cc.moves().length===1)o={...o,nodes:Math.min(o.nodes||8000,8000),multipv:1};
  const r=await E.search(fen,o);if(!r)return null;const t=cc.turn();const ev={lines:r.lines.map(l=>({e:toW(l,t),pv:l.pv})),best:r.best};ev.e=ev.lines[0]?ev.lines[0].e:{cp:0};return ev}
@@ -5479,16 +5483,16 @@ async function evOne(E,fen,o){const cc=new Chess(fen);if(cc.in_checkmate())retur
 async function evalTwo(D,depth,engs,dead,prog,fastN,deepN){const fens=D.fens,n=fens.length,evs=D.evs;let done=0,tot=n;const kind=engs[0]&&engs[0].kind||'nnue';
  const tick=i=>{done++;prog&&prog(Math.min(100,done/tot*100),i)};
  const ck=(i,deep)=>kind+'|'+(deep?deepN+'d':fastN+'f')+'|'+fens[i];
- const run=async(list,o,deep)=>{const q=list.slice();await Promise.all(engs.map(async E=>{while(q.length){if(dead())return;const i=q.shift();const key=ck(i,deep);const hit=EVC.get(key);
-  let ev=hit;if(!ev){const bk=!deep&&i<24&&isBook(fens[i])&&(i+1>=n||isBook(fens[i+1]));ev=await evOne(E,fens[i],bk?{...o,nodes:Math.min(o.nodes,2e4)}:o);if(!ev||dead())return;if(deep)ev.deep=1;EVC.set(key,ev);if(EVC.size>8000)EVC.delete(EVC.keys().next().value)}
+ const run=async(list,o,deep)=>{const q=list.slice();await Promise.all(engs.map(async E=>{while(q.length){if(dead())return;const i=q.shift();const key=ck(i,deep);const hit=EVC.get(key)||await EVDB.get(key);
+  let ev=hit;if(!ev){const bk=!deep&&i<24&&isBook(fens[i])&&(i+1>=n||isBook(fens[i+1]));ev=await evOne(E,fens[i],bk?{...o,nodes:Math.min(o.nodes,2e4)}:o);if(!ev||dead())return;if(deep)ev.deep=1;EVC.set(key,ev);EVDB.put(key,ev);if(EVC.size>8000)EVC.delete(EVC.keys().next().value)}
   evs[i]=ev;tick(i)}}))};
  const all=[];for(let i=n-1;i>=0;i--)all.push(i);
  await run(all,{multipv:2,nodes:fastN,fresh:1},false);if(dead())return;
  for(let i=0;i<n;i++)if(!evs[i])evs[i]={e:{cp:0},lines:[]};
  classify(D);const crit=new Set();
- for(let i=0;i<D.moves.length;i++){const k=D.cls[i];if(k==='great'||k==='brilliant'||k==='miss'||k==='mistake'||k==='blunder'||k==='inaccuracy'){crit.add(i);crit.add(i+1)}}
+ for(let i=0;i<D.moves.length;i++){const k=D.cls[i];if(evs[i+1]&&Math.abs(WPL(evs[i].e)-WPL(evs[i+1].e))>=8){crit.add(i);crit.add(i+1)}if(k==='great'||k==='brilliant'||k==='miss'||k==='mistake'||k==='blunder'||k==='inaccuracy'){crit.add(i);crit.add(i+1)}}
  const cl=[...crit].filter(i=>i<n&&!evs[i].deep).sort((a,b)=>a-b);tot=n+cl.length;
- await run(cl,{multipv:3,nodes:deepN,fresh:1},true)}
+ await run(cl,{multipv:3,nodes:deepN,fresh:1},true);D._F=null}
 const OFFQ={};async function offAcc(H){try{if(!onWeb)return;const L=H.Link||'';if(!/chess\.com\/game\//.test(L))return;window.OFFACC=window.OFFACC||{};if(OFFACC[L])return;const d=(H.UTCDate||H.Date||'').split('.');if(d.length<3)return;
  for(const u of [H.White,H.Black].filter(Boolean)){const url=`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/${d[0]}/${d[1]}`;const g=await(OFFQ[url]||(OFFQ[url]=fetch(url).then(r=>r.ok?r.json():null).catch(()=>null)));if(!g||!g.games)continue;g.games.forEach(x=>{if(x.accuracies)OFFACC[x.url]=x.accuracies});if(OFFACC[L])return}}catch(e){}}
 async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';let c,fens=[],moves=[],H={};
@@ -5511,24 +5515,29 @@ const pName=c=>{const D=AN.data,n=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Branc
 const MP={k0:0.003512,kr:-0.07985,tB:0.006,gG:0.18,a:0.07623,A:110.2,cap:20.2,mix:0.5551,vw:0.2451,bk:1};
 const epK=(elo,P)=>P.k0*Math.exp(P.kr*(Math.max(400,Math.min(2800,elo||1500))-1500)/1000);
 const epv=(e,k)=>e.m!=null?(e.m>0?1:e.m<0?0:.5):1/(1+Math.exp(-k*e.cp));
-function classifyCore(F,evs,elo,P){P=P||MP;const n=F.length,cls=[],loss=[],acc={w:[],b:[]},epw=[];
- for(let i=0;i<n;i++){const f=F[i],side=f.c,k=epK(elo[side],P),pov=x=>side==='w'?x:1-x,E=evs[i],N=evs[i+1];
-  const L=E.lines||[],isBest=E.best===f.u,LL=L.find(l=>l.pv&&l.pv[0]===f.u);
-  const before=pov(epv(E.e,k)),aN=pov(epv(N.e,k)),after=isBest?Math.max(aN,before):LL?Math.max(pov(epv(LL.e,k)),aN):aN;
+/* classificação estilo chess.com por perda de win% (fórmula Lichess) + precisão Lichess */
+const WPL=e=>{if(!e)return 50;const c=e.m!=null?(e.m>0?1000:e.m<0?-1000:0):Math.max(-1000,Math.min(1000,e.cp||0));return 50+50*(2/(1+Math.exp(-0.00368208*c))-1)};
+const accMv=d=>Math.max(0,Math.min(100,103.1668100711649*Math.exp(-0.04354415386753951*d)-3.166924740191411+1));
+function classifyCore(F,evs,elo,P){const n=F.length,cls=[],loss=[],acc={w:[],b:[]};
+ for(let i=0;i<n;i++){const f=F[i],side=f.c,pov=x=>side==='w'?x:100-x,E=evs[i],N=evs[i+1];
+  const L=E.lines||[],isBest=!!E.best&&E.best===f.u,LL=L.find(l=>l.pv&&l.pv[0]===f.u);
+  const before=pov(WPL(E.e)),aN=pov(WPL(N.e)),after=isBest?Math.max(aN,before):LL?Math.max(pov(WPL(LL.e)),aN):aN;
   const ls=Math.max(0,before-after);loss[i]=ls;
-  const second=L[1]?pov(epv(L[1].e,k)):null,mt=e=>e&&e.m!=null&&(side==='w'?e.m>0:e.m<0);let c;
-  const pc=cls[i-1],pl=loss[i-1]||0;
-  if(f.book||(i<12&&(i<2||cls[i-2]==='book')&&(pc==='book'||i===0)&&(isBest||ls<=.01)))c='book';
-  else if((isBest||ls<=(elo[side]<1200?.04:.02))&&after>=.5&&!f.mate&&((before<(elo[side]<1200?.95:.9)&&(second==null||second<.85))||(mt(E.e)&&!(L[1]&&mt(L[1].e))))&&f.sac>=2)c='brilliant';
-  else if((isBest||ls<=P.tB)&&second!=null&&before-second>=P.gG*(elo[side]<1000?.85:1)&&before>.25&&second<.8&&!f.recap&&!f.mate&&f.n>1&&(!f.fc||before-second>=.3))c='great';
-  else if(isBest||ls<=P.tB)c='best';else if(ls<.02)c='excellent';else if(ls<.05)c='good';else if(ls<.1)c='inaccuracy';
-  else c=(pc==='mistake'||pc==='blunder'||pc==='miss')&&pl>=.1&&before>=.55&&after>=.3?'miss':ls<.2?'mistake':'blunder';
-  cls[i]=c;const x=Math.min(ls*100,P.cap);acc[side].push([i,c==='book'?(P.bk?100:null):Math.max(0,Math.min(100,P.A*Math.exp(-P.a*x)-(P.A-100)))])}
- const out={cls,loss,acc:{}};let wt=null;
- if(P.vw){const W=evs.slice(0,n+1).map(x=>epv(x.e,P.k0)*100),ws=Math.max(2,Math.min(8,Math.floor(n/10)));wt=[];
-  for(let i=0;i<n;i++){const a=W.slice(Math.max(0,i-ws+1),Math.max(i+1,ws)+0);const m=a.reduce((x,y)=>x+y,0)/a.length;wt[i]=Math.pow(Math.max(.5,Math.min(12,Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length))),P.vw)}}
- for(const s of ['w','b']){const A=acc[s].filter(x=>x[1]!=null);if(!A.length){out.acc[s]=null;continue}let sa=0,sw=0,hi=0;for(const[i,a]of A){const w=wt?wt[i]:1;sa+=a*w;sw+=w;hi+=1/Math.max(a,1)}
-  out.acc[s]=Math.round((P.mix*(sa/sw)+(1-P.mix)*(A.length/hi))*10)/10}
+  const mt=e=>!!(e&&e.m!=null&&(side==='w'?e.m>0:e.m<0)),second=L[1]?pov(WPL(L[1].e)):null;
+  const won=mt(E.e)||(E.e&&E.e.m==null&&(side==='w'?E.e.cp:-E.e.cp)>=800);
+  const pc=cls[i-1],pl=loss[i-1]||0;let c;
+  if(f.book||(i<12&&(i<2||cls[i-2]==='book')&&(pc==='book'||i===0)&&(isBest||ls<1)))c='book';
+  else if((isBest||ls<2)&&after>=50&&!f.recap&&!f.mate&&f.sac>=1&&(!won||(mt(E.e)&&!(L[1]&&mt(L[1].e)))))c='brilliant';
+  else if(isBest&&second!=null&&before-second>=20&&second<90&&!won&&!f.recap&&!f.mate&&f.n>1&&(!f.fc||before-second>=30))c='great';
+  else if(isBest||ls<=0)c='best';else if(ls<2)c='excellent';else if(ls<5)c='good';else if(ls<10)c='inaccuracy';
+  else c=(pc==='mistake'||pc==='blunder'||pc==='miss')&&pl>=10&&before>=55&&after>=30?'miss':ls<20?'mistake':'blunder';
+  cls[i]=c;acc[side].push([i,accMv(ls)])}
+ const out={cls,loss,acc:{}};
+ const W=evs.slice(0,n+1).map(x=>WPL(x&&x.e)),ws=Math.max(2,Math.min(8,Math.floor(W.length/10))),wins=[];
+ for(let k=0;k<ws-2;k++)wins.push(W.slice(0,ws));for(let k=0;k+ws<=W.length;k++)wins.push(W.slice(k,k+ws));
+ const wt=wins.map(a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.max(.5,Math.min(12,Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)))});
+ for(const s of ['w','b']){const A=acc[s];if(!A.length){out.acc[s]=null;continue}let sa=0,sw=0,hi=0;for(const[i,a]of A){const w=wt[i]??1;sa+=a*w;sw+=w;hi+=1/Math.max(a,1)}
+  out.acc[s]=Math.round(((sa/sw)+(A.length/hi))/2*10)/10}
  return out}
 function seeSq(fen,sq){const c=new Chess(fen);const caps=c.moves({verbose:true}).filter(m=>m.to===sq&&m.captured);if(!caps.length)return 0;
  caps.sort((a,b)=>VAL[a.piece]-VAL[b.piece]);const m=caps[0];const g=VAL[m.captured]||0;c.move(m);if(c.in_checkmate())return 99;return Math.max(0,g-seeSq(c.fen(),sq))}
@@ -5541,10 +5550,15 @@ function sacInfo(fen,mv){const c=new Chess(fen);const m=c.move({from:mv.from,to:
  const c3=new Chess(f2);const caps=c3.moves({verbose:true}).filter(x=>x.to===wsq&&x.captured).sort((a,b)=>VAL[a.piece]-VAL[b.piece]);if(!caps.length)return worst-capV;
  c3.move(caps[0]);if(c3.in_checkmate())return 0;const f3=c3.fen();let back=0;const s2=new Set();for(const y of c3.moves({verbose:true})){if(!y.captured||s2.has(y.to)||y.to===wsq)continue;s2.add(y.to);back=Math.max(back,seeSq(f3,y.to))}
  return worst-capV-back}
+const matB=fen=>{let w=0,b=0;for(const ch of fen.split(' ')[0]){const v=VAL[ch.toLowerCase()];if(v==null)continue;if(ch>='a')b+=v;else w+=v}return w-b};
+/* sacrifício pela PV do motor após o lance: o lado que jogou fica >=2 abaixo do material de antes e não recupera no lance seguinte */
+function pvSac(fen,mv,pv){if(!pv||!pv.length)return 0;const side=fen.split(' ')[1],sg=side==='w'?1:-1,base=matB(fen)*sg;const c=new Chess(fen);if(!c.move({from:mv.from,to:mv.to,promotion:mv.promotion}))return 0;const bal=[matB(c.fen())*sg];
+ for(const u of pv.slice(0,6)){if(!c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]}))break;bal.push(matB(c.fen())*sg)}
+ let best=0;for(let k=1;k<Math.min(bal.length,2);k+=2){const d=base-bal[k];if(d>=2&&(k+1>=bal.length||base-bal[k+1]>=2))best=Math.max(best,base-Math.max(bal[k],bal[k+1]??-99))}return best}
 function isSac(fen,mv){return sacInfo(fen,{from:mv.from,to:mv.to,promotion:mv.promotion})>=2}
 const anElo=D=>{const H=D.H||{},me=+(typeof S!=='undefined'&&S.cr)||0,d=v=>+v||0;let w=d(H.WhiteElo),b=d(H.BlackElo);if(!w&&!b){const x=me||1200;w=b=x}else{if(!w)w=b;if(!b)b=w}return{w,b}};
 function anFeats(D){const {fens,moves}=D;return moves.map((mv,i)=>{const f={u:mv.from+mv.to+(mv.promotion||''),c:mv.color,p:mv.piece,book:i<24&&isBook(fens[i+1])?1:0,recap:i>0&&moves[i-1].captured&&moves[i-1].to===mv.to?1:0,mate:/#/.test(mv.san||'')?1:0};
- let s,nl,fc;Object.defineProperty(f,'sac',{get:()=>s??(s=sacInfo(fens[i],mv))});Object.defineProperty(f,'fc',{get:()=>fc??(fc=mv.captured&&seeSq(fens[i],mv.to)>=2?1:0)});Object.defineProperty(f,'n',{get:()=>nl??(nl=new Chess(fens[i]).moves().length)});return f})}
+ let s,nl,fc;Object.defineProperty(f,'sac',{get:()=>s??(s=Math.max(sacInfo(fens[i],mv),pvSac(fens[i],mv,D.evs&&D.evs[i+1]&&D.evs[i+1].lines&&D.evs[i+1].lines[0]&&D.evs[i+1].lines[0].pv),pvSac(fens[i],mv,moves.slice(i+1,i+7).map(x=>x.from+x.to+(x.promotion||'')))))});Object.defineProperty(f,'fc',{get:()=>fc??(fc=mv.captured&&seeSq(fens[i],mv.to)>=2?1:0)});Object.defineProperty(f,'n',{get:()=>nl??(nl=new Chess(fens[i]).moves().length)});return f})}
 function classify(D){const {moves,evs}=D;if(!D._F||D._F.length!==moves.length)D._F=anFeats(D);const ev=evs.slice(0,moves.length+1).map(x=>x||{e:{cp:0},lines:[]});
  const r=classifyCore(D._F,ev,anElo(D),MP);D.cls=r.cls;D.loss=r.loss;D.acc=r.acc}
 
@@ -5672,12 +5686,12 @@ const RVP={
  excellent:[['e1',0,x=>'Quase o melhor. Diferença mínima.'],['e2',0,x=>'Lance forte, mantém tudo sob controle.'],['e3',x=>x.bestSan,x=>`Nada a reclamar. ${rvB(x.bestSan)} era só um fio melhor.`],['e4',x=>x.castle,x=>'Roque no momento certo. Segurança primeiro.']],
  good:[['o1',x=>x.bestSan,x=>`Jogável, mas tinha algo mais afiado: ${rvB(x.bestSan)}.`],['o2',x=>x.bestSan,x=>`Sólido. Só que ${rvB(x.bestSan)} pedia mais.`],['o3',0,x=>'Lance honesto. Não estraga, mas não resolve.']],
  book:[['k1',x=>x.open&&x.i<10,x=>`Ainda na teoria: ${esc(x.open)}.`],['k2',0,x=>'Lance de livro. Milhares de mestres já passaram por aqui.'],['k3',0,x=>'Abertura no piloto automático, do jeito certo.'],['k4',0,x=>'Teoria pura. Nada pra ver aqui, segue o jogo.']],
- inaccuracy:[['i1',x=>x.bestSan,x=>`Dava pra fazer melhor. ${rvB(x.bestSan)} era mais preciso.`],['i2',0,x=>'Pequeno deslize: a vantagem escorregou um pouco.'],['i3',x=>x.bestSan,x=>`Não é grave, mas ${rvB(x.bestSan)} mantinha mais pressão.`],['i4',x=>x.ph===0,x=>'Ainda na abertura, e já saiu do trilho. Nada grave.']],
- mistake:[['x1',x=>x.hang,x=>`Isso deixa ${pcAN(x.hang.pc)} de ${x.hang.sq} na mira: ${rvB(x.reply)}.`],['x2',x=>x.bestSan,x=>`A posição piorou de verdade. O certo era ${rvB(x.bestSan)}.`],['x3',x=>x.bestSan,x=>`Esse custou caro. Olha a seta: ${rvB(x.bestSan)}.`],['x4',x=>x.mine===false,x=>'Erro do adversário. Agora a chance é sua.'],['x5',x=>x.reply,x=>`Depois disso, ${rvB(x.reply)} complica tudo.`]],
- miss:[['c1',x=>x.mateIn,x=>`Tinha mate em ${x.mateIn} aqui. Começava com ${rvB(x.bestSan)}.`],['c2',x=>x.bestSan,x=>`O adversário tinha errado e a chance passou. Era ${rvB(x.bestSan)}.`],['c3',x=>x.bestSan,x=>`Tinha presente embrulhado: ${rvB(x.bestSan)}. Passou batido.`],['c4',x=>x.bi&&x.bi.cap&&x.bi.cap!=='p',x=>`${rvB(x.bestSan)} ganhava ${pcAN(x.bi.cap)}. Ficou na mesa.`]],
- blunder:[['z1',x=>x.hang,x=>`Deixou ${pcAN(x.hang.pc)} pendurad${pcA(x.hang.pc)} em ${x.hang.sq}. ${rvB(x.reply)} leva de graça.`],['z2',x=>x.mateVs,x=>`Isso abre mate em ${x.mateVs} pro outro lado.`],['z3',x=>x.bestSan,x=>`Aqui a partida virou. ${rvB(x.bestSan)} segurava tudo.`],['z4',x=>x.bestSan,x=>`Capivarada clássica. Respira e olha a seta: ${rvB(x.bestSan)}.`],['z5',x=>x.mine===false,x=>'Presente do adversário. Hora de cobrar.'],['z6',x=>x.mine,x=>'Acontece com todo mundo. Vamos ver o que tinha.']]};
-function rvPhrase(x){const L=x.mate?RVP.mate:RVP[x.k]||RVP.good;const ok=L.filter(p=>!p[1]||p[1](x));const fresh=ok.filter(p=>!RV.last.includes(p[0]));const pool=fresh.length?fresh:ok;const spec=pool.filter(p=>p[1]);
- const p=spec.length&&Math.random()<.7?rnd(spec):rnd(pool);RV.last.push(p[0]);if(RV.last.length>8)RV.last.shift();return p[2](x)}
+ inaccuracy:[['i1',x=>x.bestSan,x=>`Dava pra fazer melhor. ${rvB(x.bestSan)} era mais preciso.`],['i2',0,x=>'Pequeno deslize: a vantagem escorregou um pouco.'],['i3',x=>x.bestSan,x=>`Não é grave, mas ${rvB(x.bestSan)} mantinha mais pressão.`],['i4',x=>x.ph===0,x=>'Ainda na abertura, e já saiu do trilho. Nada grave.'],['i5',0,x=>'Lance jogável, mas a posição pedia mais precisão.'],['i6',x=>x.bestSan,x=>`Com ${rvB(x.bestSan)} a vantagem ficava intacta.`],['i7',0,x=>'Imprecisão. A avaliação caiu um pouco aqui.']],
+ mistake:[['x1',x=>x.hang,x=>`Isso deixa ${pcAN(x.hang.pc)} de ${x.hang.sq} na mira: ${rvB(x.reply)}.`],['x2',x=>x.bestSan,x=>`A posição piorou de verdade. O certo era ${rvB(x.bestSan)}.`],['x3',x=>x.bestSan,x=>`Esse custou caro. Olha a seta: ${rvB(x.bestSan)}.`],['x4',x=>x.mine===false,x=>'Erro do adversário. Agora a chance é sua.'],['x5',x=>x.reply,x=>`Depois disso, ${rvB(x.reply)} complica tudo.`],['x6',0,x=>'Erro. A balança mudou de lado nesse lance.'],['x7',x=>x.bestSan,x=>`Faltou calcular: ${rvB(x.bestSan)} era o caminho.`],['x8',0,x=>'Aqui a posição ficou bem mais difícil de segurar.']],
+ miss:[['c1',x=>x.mateIn,x=>`Tinha mate em ${x.mateIn} aqui. Começava com ${rvB(x.bestSan)}.`],['c2',x=>x.bestSan,x=>`O adversário tinha errado e a chance passou. Era ${rvB(x.bestSan)}.`],['c3',x=>x.bestSan,x=>`Tinha presente embrulhado: ${rvB(x.bestSan)}. Passou batido.`],['c4',x=>x.bi&&x.bi.cap&&x.bi.cap!=='p',x=>`${rvB(x.bestSan)} ganhava ${pcAN(x.bi.cap)}. Ficou na mesa.`],['c5',0,x=>'O erro anterior não foi punido. A chance passou.'],['c6',x=>x.bestSan,x=>`A punição era ${rvB(x.bestSan)}.`]],
+ blunder:[['z1',x=>x.hang,x=>`Deixou ${pcAN(x.hang.pc)} pendurad${pcA(x.hang.pc)} em ${x.hang.sq}. ${rvB(x.reply)} leva de graça.`],['z2',x=>x.mateVs,x=>`Isso abre mate em ${x.mateVs} pro outro lado.`],['z3',x=>x.bestSan,x=>`Aqui a partida virou. ${rvB(x.bestSan)} segurava tudo.`],['z4',x=>x.bestSan,x=>`Capivarada clássica. Respira e olha a seta: ${rvB(x.bestSan)}.`],['z5',x=>x.mine===false,x=>'Presente do adversário. Hora de cobrar.'],['z6',x=>x.mine,x=>'Acontece com todo mundo. Vamos ver o que tinha.'],['z7',0,x=>'Capivarada. A avaliação despencou de uma vez.'],['z8',x=>x.bestSan,x=>`Lance decisivo, no sentido ruim. Era ${rvB(x.bestSan)}.`],['z9',0,x=>'Esse foi o lance que decidiu a partida.']]};
+function rvPhrase(x){const L=x.mate?RVP.mate:RVP[x.k]||RVP.good;const ok=L.filter(p=>!p[1]||p[1](x));const U=RV.used||(RV.used={});const fresh=ok.filter(p=>!U[p[0]]);if(!fresh.length)ok.forEach(p=>{if(p[0]!==RV.last[RV.last.length-1])delete U[p[0]]});const f2=ok.filter(p=>!U[p[0]]);const pool=f2.length?f2:ok;const spec=pool.filter(p=>p[1]);
+ const p=spec.length&&Math.random()<.7?rnd(spec):rnd(pool);U[p[0]]=1;RV.last.push(p[0]);if(RV.last.length>8)RV.last.shift();return p[2](x)}
 function rvMood(x){const k=x.k,m=x.mine;if(x.mate)return m===false?'w':'h';if(k==='brilliant')return 'r';if(k==='great')return m===false?'t':'h';if(k==='best'||k==='excellent')return m===false?'n':'h';if(k==='book'||k==='good')return 'n';
  if(k==='inaccuracy')return 't';if(m===false)return 'h';if(k==='blunder')return 'w';return m===null?'t':'a'}
 /* cabeçalho do balão: ícone + "Qe6 é um erro" + selo de avaliação */
@@ -5743,7 +5757,7 @@ function rvSideMin(){const r=$('#anRun');if(!r||!r.classList.contains('rvready')
 function rvPost(){const D=AN.data;if(!D)return;$('#bAn').classList.toggle('rvc',!!(D.done&&AN.ply>0));if(!AN.retry)RV.alt=false;rvBarSet()}
 /* voz do Fenrir: TTS do app ou speechSynthesis pt-BR, frases curtas, mudo persistente */
 let RVVO=null;
-function rvVoiceOn(){return S.set.rvVoice!==false&&S.set.sound!=='mudo'}
+function rvVoiceOn(){return S.set.rvVoice!==false&&S.set.sound!=='mudo'&&!(AN.data&&AN.data.you==='n')}
 function rvPickVoice(){if(!('speechSynthesis' in window))return null;const A=speechSynthesis.getVoices();let P=A.filter(v=>/^pt(-|_)BR/i.test(v.lang));if(!P.length)P=A.filter(v=>/^pt/i.test(v.lang));if(!P.length)return null;
  const MALE=/antonio|ant[oô]nio|daniel|felipe|donato|fabio|f[aá]bio|humberto|julio|j[uú]lio|nicolau|valerio|val[eé]rio|ricardo|paulo|jo[aã]o|male|masculin/i;const sc=v=>(MALE.test(v.name)?30:0)+(/natural|neural|online/i.test(v.name)?20:0)+(/google/i.test(v.name)?8:0)-(/compact|espeak/i.test(v.name)?15:0);return P.slice().sort((a,b)=>sc(b)-sc(a))[0]}
 try{if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',()=>{RVVO=null})}catch(e){}
@@ -5850,7 +5864,7 @@ async function rvShare(){const D=AN.data;if(!D||!D.done)return;snd('click');cons
 /* integrações */
 {const _say=anCoach.say;anCoach.say=function(){if(!RV.keep){const C=$('#anCoach');C.classList.remove('rvon','rvexp');let ch=false;for(const s in bAn.marks)if(/rvk/.test(bAn.marks[s])){delete bAn.marks[s];ch=true}if(ch)bAn.render();$('#bAn').classList.remove('rvc');rvHush();const h=String(arguments[0]||'');if(AN.data&&AN.data.done&&RV.started&&!arguments[3]&&!/varpill/.test(h))rvVoice(rvPl(h).slice(0,160));setTimeout(rvBarSet,0)}return _say.apply(this,arguments)}}
 {const _sa=startAnalysis;startAnalysis=function(){rvReset();const r=_sa.apply(this,arguments);Promise.resolve(r).then(()=>{if(AN.data&&AN.data.done)rvDone()}).catch(()=>{});return r}}
-function rvReset(){RV.started=false;RV.ph={};RV.last=[];RV.alt=false;RV.exp=false;RV.resume=0;RV.g.key='';RV.sumTalk=false;RV.cur=null;rvHush();const r=$('#anRun');if(r)r.classList.remove('rvsum','rvready');const C=$('#anCoach');if(C)C.classList.remove('rvon','rvexp','rvaura');$('#bAn').classList.remove('rvc');rvBarSet()}
+function rvReset(){RV.started=false;RV.ph={};RV.last=[];RV.used={};RV.alt=false;RV.exp=false;RV.resume=0;RV.g.key='';RV.sumTalk=false;RV.cur=null;rvHush();const r=$('#anRun');if(r)r.classList.remove('rvsum','rvready');const C=$('#anCoach');if(C)C.classList.remove('rvon','rvexp','rvaura');$('#bAn').classList.remove('rvc');rvBarSet()}
 function rvDone(){const g=$('#anGraph');if(g&&!RVRM.matches){g.classList.remove('rvgin');void g.offsetWidth;g.classList.add('rvgin')}rvBarSet();rvLay()}
 $('#anCoach').insertAdjacentHTML('afterend','<div class="rvbar" id="rvBar" hidden></div>');
 $('#anPanes').insertAdjacentHTML('afterend',`<div class="rvmore" id="rvMore"><button type="button" data-m="flip">${icon('arrow-up-down')}Virar</button><button type="button" data-m="auto">${icon('play')}Automático</button><button type="button" data-m="set">${icon('palette')}Aparência</button><button type="button" data-m="sum">${icon('sparkles')}Resumo</button></div>`);
@@ -6017,7 +6031,7 @@ const NAR={busy:0,next:0,last:''};
 function tvSpeed(){const P=TV.P||[];const s0=TV.s0||0;return s0&&s0<180?'bullet':s0&&s0<600?'blitz':s0&&s0<1800?'rapid':s0?'classical':(TV.ch==='best'?'blitz':TV.ch)}
 function tvNarrate(txt,prio){const now=Date.now();const sp=tvSpeed();const gap={bullet:22000,blitz:14000,rapid:9000,classical:6000}[sp]||12000;
  if(NAR.busy>now)return;if(now<NAR.next&&prio<3)return;if(txt===NAR.last)return;NAR.last=txt;const el=$('#tvSay');if(!el)return;el.innerHTML=txt;el.classList.remove('old');NAR.ply=TV.mv.length;NAR.mate=/MATE|mate em/.test(txt);
- const dur=Math.min(9000,1200+txt.replace(/<[^>]+>/g,'').length*45);NAR.busy=now+dur;NAR.next=now+dur+gap;if(S.set.voice&&(S.set.vmode||'arcade')==='arcade')typeOut(el,'f');const im=document.querySelector('.tvnarimg');if(im){im.classList.remove('nar');void im.offsetWidth;im.classList.add('nar')}}
+ const dur=Math.min(9000,1200+txt.replace(/<[^>]+>/g,'').length*45);NAR.busy=now+dur;NAR.next=now+dur+gap;const im=document.querySelector('.tvnarimg');if(im){im.classList.remove('nar');void im.offsetWidth;im.classList.add('nar')}}
 function tvComment(e,p,bm){const sp=tvSpeed(),fast=sp==='bullet'||sp==='blitz';const w=TV.P&&TV.P.find(x=>x.color==='white'),b=TV.P&&TV.P.find(x=>x.color==='black');const nm=c=>{const x=c==='w'?w:b;return esc((x&&x.user&&x.user.name)||(c==='w'?'Brancas':'Pretas'))};
  const lead=p>.5?'w':'b',adv=Math.abs(p-.5);const sw=TV.prevP==null?0:p-TV.prevP;const mover=TV.turn==='w'?'b':'w';const nmv=TV.mv.length;
  if(e.m!=null&&Math.abs(e.m)<=5){return tvNarrate(fast?`<b>MATE À VISTA!</b> ${nm(e.m>0?'w':'b')} tem mate em ${Math.abs(e.m)}!`:`${nm(e.m>0?'w':'b')} tem <b>mate em ${Math.abs(e.m)}</b>. Agora é só achar a sequência.`,3)}
@@ -8671,7 +8685,7 @@ function fxLive(){if(!PL.c)return;const h=PL.c.history({verbose:true}),n=h.lengt
    const d=mover==='w'?p-prev:prev-p;if(d<=-.28)fxNarrate('capi',3,mv,ctx);else if(d<=-.14)fxNarrate('erro',2,mv,ctx);else if((prev-.5)*(p-.5)<0&&Math.abs(p-prev)>.3)fxNarrate('virada',3,mv,ctx);else if(cat)fxNarrate(cat,Math.min(3,it+(Math.abs(d)>.12?1:0)),mv,ctx)},700);return}
  if(cat)fxNarrate(cat,it,mv,ctx)}
 /* revisão: usa a classificação e a avaliação que a análise já calculou */
-function fxReview(){const D=AN.data;if(!D||!D.done)return;const i=AN.ply;const step=i===FX.anPly+1;FX.anPly=i;if(!fxMode()||!step||i<1)return;
+function fxReview(){const D=AN.data;if(!D||!D.done||D.you==='n')return;const i=AN.ply;const step=i===FX.anPly+1;FX.anPly=i;if(!fxMode()||!step||i<1)return;
  const mv=D.moves[i-1],k=D.cls[i-1],e0=D.evs[i-1]&&D.evs[i-1].e,e1=D.evs[i]&&D.evs[i].e;let d=0;if(e0&&e1){d=mv.color==='w'?wp(e1)-wp(e0):wp(e0)-wp(e1)}
  const lo=Math.max(0,i-4),ctx={fens:D.fens.slice(lo,i+1),lasts:[null,...D.moves.slice(lo,i).map(m=>[m.from,m.to])],flip:bAn.flip};
  const c=new Chess(D.fens[i]);let cat,it;
@@ -10024,7 +10038,7 @@ if(location.hash.slice(1)==='puzzles'){document.body.classList.add('pzcc');setTi
  const card=document.createElement('div');card.className='card';card.id='prevFxCard';
  card.innerHTML='<h2>Prévia de efeitos <span class="tag">temporário</span></h2><p class="mut small" style="margin-top:0">Veja animações e expressões sem jogar uma partida.</p><button class="btn" id="prevFxBtn" type="button">Abrir prévia</button>';
  const host=document.querySelector('#v-perfil .side');if(host)host.insertBefore(card,host.firstChild);
- const CLS=[['brilliant','Brilhante'],['great','Excelente'],['best','Melhor'],['good','Bom'],['inaccuracy','Imprecisão'],['mistake','Erro'],['miss','Chance perdida'],['blunder','Erro grave']];
+ const CLS=[['brilliant','Brilhante'],['great','Ótimo'],['best','Melhor'],['good','Bom'],['inaccuracy','Imprecisão'],['mistake','Erro'],['miss','Chance perdida'],['blunder','Capivarada']];
  const FX=[['confetti','Confete'],['shake','Tremer'],['howl','Uivo'],['rain','Chuva de peças']];
  const POSES=[['n','Neutro'],['h','Óculos'],['p','Surpreso'],['w','Surpreso 2'],['a','Bravo'],['t','Pensando'],['r','Coroa'],['s','Sério'],['c','Calmo']];
  const TXT='Confira as peças do adversário antes de jogar. Isso evita muita dor de cabeça.';
