@@ -1896,14 +1896,15 @@ const MP={k0:0.003512,kr:-0.07985,tB:0.006,gG:0.18,a:0.07623,A:110.2,cap:20.2,mi
 const epK=(elo,P)=>P.k0*Math.exp(P.kr*(Math.max(400,Math.min(2800,elo||1500))-1500)/1000);
 const epv=(e,k)=>e.m!=null?(e.m>0?1:e.m<0?0:.5):1/(1+Math.exp(-k*e.cp));
 /* classificação estilo chess.com por perda de win% (fórmula Lichess) + precisão Lichess */
+const WPLr=(e,r)=>{if(!e)return 50;const c=e.m!=null?(e.m>0?1000:e.m<0?-1000:0):Math.max(-1000,Math.min(1000,e.cp||0));const k=0.00368208*(r?0.55+0.45*Math.max(0,Math.min(1,(r-500)/2000)):1);return 50+50*(2/(1+Math.exp(-k*c))-1)};
 const WPL=e=>{if(!e)return 50;const c=e.m!=null?(e.m>0?1000:e.m<0?-1000:0):Math.max(-1000,Math.min(1000,e.cp||0));return 50+50*(2/(1+Math.exp(-0.00368208*c))-1)};
 const accMv=d=>Math.max(0,Math.min(100,103.1668100711649*Math.exp(-0.04354415386753951*d)-3.166924740191411+1));
 function classifyCore(F,evs,elo,P){const n=F.length,cls=[],loss=[],acc={w:[],b:[]};
  for(let i=0;i<n;i++){const f=F[i],side=f.c,pov=x=>side==='w'?x:100-x,E=evs[i],N=evs[i+1];
   const L=E.lines||[],isBest=!!E.best&&E.best===f.u,LL=L.find(l=>l.pv&&l.pv[0]===f.u);
-  const before=pov(WPL(E.e)),aN=pov(WPL(N.e)),after=isBest?Math.max(aN,before):LL?Math.max(pov(WPL(LL.e)),aN):aN;
+  const rt=elo&&elo[side],before=pov(WPLr(E.e,rt)),aN=pov(WPLr(N.e,rt)),after=isBest?Math.max(aN,before):LL?Math.max(pov(WPLr(LL.e,rt)),aN):aN;
   const ls=Math.max(0,before-after);loss[i]=ls;
-  const mt=e=>!!(e&&e.m!=null&&(side==='w'?e.m>0:e.m<0)),second=L[1]?pov(WPL(L[1].e)):null;
+  const mt=e=>!!(e&&e.m!=null&&(side==='w'?e.m>0:e.m<0)),second=L[1]?pov(WPLr(L[1].e,rt)):null;
   const won=mt(E.e)||(E.e&&E.e.m==null&&(side==='w'?E.e.cp:-E.e.cp)>=800);
   const pc=cls[i-1],pl=loss[i-1]||0;let c;
   if(f.book||(i<12&&(i<2||cls[i-2]==='book')&&(pc==='book'||i===0)&&(isBest||ls<1)))c='book';
@@ -3055,6 +3056,7 @@ window.DMLES=DMLES;window.__ev=c=>eval(c);
  setInterval(()=>{if(typeof AN==='undefined'||typeof curView==='undefined')return;const D=AN.data,p=mk();
   if(!D){p.hidden=true;return}
   if(!D.done&&!D._pm){D._pm=1;perm()}
+  try{if(!D.done&&!document.hidden&&navigator.wakeLock&&!window._anWL){navigator.wakeLock.request('screen').then(w=>{window._anWL=w;w.addEventListener('release',()=>{window._anWL=null})}).catch(()=>{})}else if(D.done&&window._anWL){window._anWL.release();window._anWL=null}}catch(e){}
   if(curView==='analise'){p.hidden=true;if(D.done)D._seen=1;return}
   if(!D.done){const pg=$('#anProg');if(pg&&!pg.hidden){const n=parseInt($('#anProgN').textContent)||0;p.className='run';p.innerHTML=`<span class="apr"><i style="width:${n}%"></i></span><span class="apt"><b>Analisando a partida</b><small>Continua em segundo plano · ${n}%</small></span>`;p.hidden=false}else p.hidden=true;return}
   if(D._seen){p.hidden=true;return}
