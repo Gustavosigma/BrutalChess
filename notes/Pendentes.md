@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [ ] 10/12 Caça de bugs geral; online (rápida/amigos/link/Lichess) funcionando e entre plataformas (site↔APK); não desconectar ao fechar app/atualizar página (retomar); manter pré-lances.
 - [x] 10/12 APK: atualizar app falha ("permita Instalar apps desconhecidos" mas a permissão não aparece em Permissões) → corrigir manifest/intent e texto de ajuda. Menu Mais (celular): separar Configurações de Personalização (painel confuso).
 - [x] 10/12 Toasts (conquista/XP) com cara de IA (ícone amarelo em quadrado, caixa pesada) → estilo discreto chess.com.
 - [x] 10/12 Bots: agrupar estilo chess.com com nomes fortes por grupo (ex.: criaturas — vampiro, ogro, lobisomem juntos); bot personalizável com barra deslizante de nível (sem digitar).

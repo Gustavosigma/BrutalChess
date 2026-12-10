@@ -3373,7 +3373,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 #botList .mux-sht{flex:1;min-width:0}#botList .mux-sht b{display:block;font-size:16px;font-weight:800;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#botList .mux-sht small{display:block;color:var(--mut);font-size:12px;font-weight:600}
 #botList .mux-cnt{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap}#botList .mux-cnt svg{width:16px;height:16px;transition:transform .2s}#botList .mux-sec.open .mux-cnt svg:last-child{transform:rotate(180deg)}
 #botList .mux-cnt em{display:flex;align-items:center;gap:3px;font-style:normal;color:var(--gold)}#botList .mux-cnt em svg{width:14px;height:14px}
-#botList .mux-sec .mux-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;padding:2px 12px 14px!important;animation:muxIn .22s var(--ease)}
+#botList .mux-sec .mux-grid{min-height:0!important;height:auto!important;max-height:none!important;align-content:start;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;padding:2px 12px 14px!important;animation:muxIn .22s var(--ease)}
 @keyframes muxIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 #botList .mux-cb{padding:4px 16px 16px;animation:muxIn .22s var(--ease)}
 #botList .mux-cr{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}#botList .mux-cr b{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}#botList .mux-cr span{color:var(--mut);font-weight:700;font-size:14px}
@@ -8999,7 +8999,8 @@ const cusLvl=r=>r<600?'Novato':r<1000?'Iniciante':r<1400?'Intermediário':r<1800
 function cusBot(){let C=BOTS.find(b=>b.id==='custom');const r=Math.max(100,Math.min(3000,+S.cbr||1200));if(!C){C=mkBot('custom','Personalizado',r,'_c','Força ajustável: você escolhe o nível na barra.','Ajustável',[],'Escolha minha força na barra e vamos jogar.');BOTS.push(C)}
  if(typeof AV!=='undefined'&&!AV.custom)AV.custom=AV.r2||AV.m_byte;return C}
 function muxList(){const el=mq('#botList');if(!el)return;const C=cusBot();const cats=CATORD.filter(c=>BOTS.some(b=>b.cat===c));const cur=botById(PL.bot);
- if(!PL.cat||!(cats.includes(PL.cat)||PL.cat==='_c'))PL.cat=cur&&(cats.includes(cur.cat)||cur.cat==='_c')?cur.cat:cats[0];const oc=PL.cat;
+ if(!PL.cat||!(cats.includes(PL.cat)||PL.cat==='_c'))PL.cat=cur&&(cats.includes(cur.cat)||cur.cat==='_c')?cur.cat:cats[0];const oc=MUXP.closed?null:PL.cat;
+ if(!el._mxc){el._mxc=1;el.addEventListener('click',e=>{const h=e.target.closest('.mux-sh');if(!h)return;if(h.closest('.mux-sec.open')){e.stopPropagation();e.preventDefault();MUXP.closed=true;snd('click');muxList()}else MUXP.closed=false},true)}
  const r=C.e,pc=(r-100)/29;
  const cus=`<section class="mux-sec mux-cus${oc==='_c'?' open':''}"><button type="button" class="mux-sh" data-cat="_c" aria-expanded="${oc==='_c'}">${avImg('custom','n','mux-sha')}<span class="mux-sht"><b>Bot Personalizado</b><small>Você escolhe a força</small></span><span class="mux-cnt">${oc==='_c'?'':`${r}`}${icon('chevron-down')}</span></button>${oc==='_c'?`<div class="mux-cb"><div class="mux-cr"><b id="muxCv">${r}</b><span id="muxCl">${cusLvl(r)}</span></div><input type="range" id="muxCr" min="100" max="3000" step="50" value="${r}" aria-label="Força do bot" style="--p:${pc}%"><div class="mux-ct"><span>100</span><span>Iniciante</span><span>Clube</span><span>Mestre</span><span>3000</span></div></div>`:''}</section>`;
  el.innerHTML=cus+cats.map(c=>{const Lc=BOTS.filter(b=>b.cat===c),d=Lc.filter(b=>S.beat&&S.beat[b.id]).length,open=c===oc,rep=Lc.find(b=>b.id===PL.bot)||Lc[0],es=Lc.map(b=>b.e).filter(Boolean);
