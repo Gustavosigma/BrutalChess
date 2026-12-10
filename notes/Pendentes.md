@@ -3,7 +3,11 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
-- [ ] 10/12 (print Perfil) Perfil com poluição visual → limpar estilo chess.com; card 'Brilhantes' clicável abrindo lista dos brilhantes do usuário (partida, lance, abrir na análise), harmonioso/profissional.
+- [x] 10/12 Toasts (conquista/XP) com cara de IA (ícone amarelo em quadrado, caixa pesada) → estilo discreto chess.com.
+- [ ] 10/12 Bots: agrupar estilo chess.com com nomes fortes por grupo (ex.: criaturas — vampiro, ogro, lobisomem juntos); bot personalizável com barra deslizante de nível (sem digitar).
+- [ ] 10/12 Análise URGENTE: [x] fala 1x por lance; brilhante na análise do PC sem os efeitos 3D da prévia e com 2 símbolos !! duplicados (feio). Agente revisor (pedido explícito) com olhar de usuário novo.
+- [ ] 10/12 (prints chess.com Jogar com Bots) Tela Jogar vs bots: painel direito estilo chess.com (coach+balão do bot, nome+rating, categorias em acordeão Novo/Iniciante/Intermediário/Avançado/Mestre com grade de avatares, coroas de vitórias, cadeado; rodapé Opções + cor + botão Jogar grande), menos poluição, relevo/acabamento premium. Também: Início muito mais atrativo/persuasivo nível empresa; Tutorial muito melhor e interativo.
+- [x] 10/12 (print Perfil) Perfil com poluição visual → limpar estilo chess.com; card 'Brilhantes' clicável abrindo lista dos brilhantes do usuário (partida, lance, abrir na análise), harmonioso/profissional.
 - [x] 10/12 Item 1 Análise fiel chess.com (win% Lichess, brilhante por sacrifício, precisão Lichess, cache FEN, Fenrir mudo em partidas alheias) — ver Pedidos.
 - [x] 10/12 Item 2 Aulas paleta :root + lista da unidade na lição.
 - [ ] 10/12 Itens 3–7: Puzzles PC · Início/tabuleiro · Bots · Personagens · Segurança/bugs (apkver.js 404 no site).
