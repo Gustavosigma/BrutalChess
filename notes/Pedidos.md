@@ -320,3 +320,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 10/12 Partida rápida: refresh dos 2 lados reconecta (id certo salvo; convidado escuta conexões).
 - 10/12 Segurança: foto do adversário só aceita data:image base64 válido (fechava XSS por atributo). Varredura de telas PC/mobile sem erros JS nem overflow.
 - 10/12 Robô novo (4 grades em dev/art/robo): R2-Xeque (azul), TurboFish (âmbar), Neuron-X (vermelho, aura) e Glitch (verde, peças) trocados pelos SVGs bugados com 4 reações cada; Bot Personalizado agora muda a aura (4 níveis) conforme o rating da barra. Gerador: dev/mkbot.py.
+- 10/12 Personalizado: aura cresce contínua com o rating (+4 imagens por faixa), barra com cor por faixa, pontinhos prontos (400…2800) com ímã/clique animado e vibração; antes o app do celular mostrava o robô antigo por cache (atualiza ao reabrir).

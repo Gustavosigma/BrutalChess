@@ -3414,6 +3414,18 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 .mfx.cn-fly{z-index:12;background-size:100% 100%;transform-origin:50% 85%;filter:drop-shadow(0 1.4cqw 1cqw #0008) drop-shadow(0 0 .7cqw #26c2a3aa);will-change:transform}.mfx.cn-sh{z-index:8;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000);width:9%;height:4%;margin:8.2% 0 0 1.75%;will-change:transform,opacity}
 
 /* Análise PC: painel ocupa a altura toda */@media(min-width:981px){body.cockpit #anRun .lockplay{min-height:calc(100vh - 36px);align-items:stretch}body.cockpit #anRun .lockplay>.side{height:calc(100vh - 36px);max-height:none}body.cockpit #anRun .side>#anPanes{flex:1 1 0!important;min-height:140px}body.cockpit #anRun .lockplay>div:first-child>.tools{flex-wrap:nowrap!important;gap:6px!important}body.cockpit #anRun .lockplay>div:first-child>.tools .btn{flex:1 1 0;min-width:0;padding:0!important;justify-content:center}}@media(min-width:981px){body.cockpit #anRun .lockplay{grid-template-columns:minmax(0,var(--bw)) minmax(330px,380px)!important}}
+
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+.mux-rg{position:relative}
+#muxCr{background:linear-gradient(90deg,var(--tc,var(--g)) 0,var(--tc,var(--g)) var(--p),var(--s4) var(--p))!important;height:10px!important;border-radius:10px!important;transition:--p .08s linear}
+#muxCr::-webkit-slider-thumb{width:26px!important;height:26px!important;box-shadow:0 2px 8px #0009,0 0 0 4px color-mix(in srgb,var(--tc,#7cb342) 35%,transparent),0 0 calc(var(--cau,0)*1px) var(--tc,#7cb342)!important;transition:transform .15s,box-shadow .25s!important}
+#muxCr::-webkit-slider-thumb:active{transform:scale(1.18)!important}
+.mux-tk{position:absolute;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#ffffff45;pointer-events:auto;cursor:pointer;z-index:2;transition:opacity .15s,background .2s,transform .15s}
+.mux-tk::after{content:'';position:absolute;inset:-9px}
+.mux-tk.on{background:#0a0c1069}
+.mux-tk.hid{opacity:0}
+.mux-tk:hover{transform:scale(1.6)}
+img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255 / calc(var(--cau,0)/20)))}
 </style>
 
 <div class="app">
@@ -3697,4 +3709,4 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=df8047b8"></script>
+<script src="app.js?v=ed89074e"></script>
