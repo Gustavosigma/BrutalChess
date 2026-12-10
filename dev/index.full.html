@@ -874,6 +874,235 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
 @keyframes wExpr{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-3deg) translateY(-2px)}65%{transform:rotate(2.5deg) translateY(0)}}
 @keyframes wAngry{0%,100%{transform:translateX(0) rotate(0)}8%{transform:translateX(-2px) rotate(-1.5deg)}16%{transform:translateX(2px) rotate(1.5deg)}24%{transform:translateX(0) rotate(0)}60%{transform:translateY(-1px) scale(1.01)}}
 /* @css-home: inserir código novo desta área logo abaixo */
+/* hm-v2:css:start */
+/* ===== Início v2: hierarquia limpa, um CTA principal, atalhos, 3D sutil ===== */
+#v-inicio.hv2{--hm-ln:rgba(255,255,255,.08);--hm-ln2:rgba(255,255,255,.15);--hm-tx:#eceff3;--hm-mu:#98a2b0;--hm-fa:#6c7583;--hm-or:#ff8a52;--hm-pn:rgba(255,255,255,.025);--hm-ez:cubic-bezier(.2,.8,.2,1)}
+#v-inicio.hv2 .hm-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,4.5vw,72px);align-items:center;padding:clamp(4px,1.2vw,16px) 0 clamp(24px,2.8vw,36px)}
+#v-inicio.hv2 .hm-copy{min-width:0}
+#v-inicio.hv2 .hm-hi{font:600 15px/1.3 var(--font);color:var(--hm-mu);margin:0 0 14px}
+#v-inicio.hv2 .hm-hi b{color:var(--hm-tx);font-weight:700}
+#v-inicio.hv2 .hm-h1{font:800 clamp(38px,3.9vw,58px)/1.04 var(--wm)!important;letter-spacing:-.035em!important;color:var(--hm-tx)!important;margin:0 0 18px!important;text-transform:none!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+#v-inicio.hv2 .hm-h1 em{font-style:normal;color:var(--hm-or)}
+#v-inicio.hv2 .hm-sub{font:500 16.5px/1.55 var(--font);color:#a9b2bf;margin:0 0 28px;max-width:32em;text-wrap:pretty}
+#v-inicio.hv2 .hm-cta{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;width:fit-content;max-width:100%}
+#v-inicio.hv2 .hm-play{min-height:58px;padding:0 30px;font-size:17px;font-weight:800;border-radius:12px;min-width:220px;justify-content:center;gap:10px;letter-spacing:.005em}
+#v-inicio.hv2 .hm-play svg{width:20px;height:20px}
+#v-inicio.hv2 .hm-quick{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 20px 0 9px;border-radius:12px;border:1px solid var(--hm-ln2);background:rgba(255,255,255,.03);color:var(--hm-tx);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s,transform .15s var(--hm-ez)}
+#v-inicio.hv2 .hm-quick[hidden]{display:none}
+#v-inicio.hv2 .hm-quick img{width:40px;height:40px;border-radius:10px;object-fit:cover;background:#1b2029;flex:none}
+#v-inicio.hv2 .hm-quick span{min-width:0}
+#v-inicio.hv2 .hm-quick small{display:block;font:700 10.5px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--hm-or);margin-bottom:5px;white-space:nowrap}
+#v-inicio.hv2 .hm-quick b{display:block;font:700 15px/1.15 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-inicio.hv2 .hm-quick b i{font-style:normal;color:var(--hm-mu);font-weight:600;margin-left:2px}
+@media(hover:hover){#v-inicio.hv2 .hm-quick:hover{border-color:rgba(255,138,82,.5);background:rgba(255,138,82,.06)}}
+#v-inicio.hv2 .hm-quick:active{transform:scale(.98)}
+#v-inicio.hv2 .hm-proof{display:flex;align-items:center;gap:12px;margin-top:24px;color:var(--hm-mu);font:600 13.5px/1.35 var(--font)}
+#v-inicio.hv2 .hm-proof:empty{display:none}
+#v-inicio.hv2 .hm-faces{display:flex;flex:none}
+#v-inicio.hv2 .hm-faces img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#1b2029;box-shadow:0 0 0 2px #0d1015}
+#v-inicio.hv2 .hm-faces img+img{margin-left:-9px}
+#v-inicio.hv2 .hm-proof b{color:#d5dae1;font-weight:700}
+/* tabuleiro: 3D leve que segue o mouse (só transform) */
+#v-inicio.hv2 .hm-stage{justify-self:end;width:min(100%,420px);perspective:1300px;margin:0}
+#v-inicio.hv2 .hx-board{transform:rotateX(calc(6deg + var(--rx,0deg))) rotateY(calc(-8deg + var(--ry,0deg)))!important;transition:transform .7s var(--hm-ez),opacity .35s ease!important}
+#v-inicio.hv2 .hx-cap{margin:24px 4px 0}
+/* atalhos */
+#v-inicio.hv2 .hm-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px}
+#v-inicio.hv2 .hm-paths:empty{display:none}
+#v-inicio.hv2 .hm-path{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;border:1px solid var(--hm-ln);background:var(--hm-pn);color:var(--hm-tx);text-decoration:none;min-width:0;transition:border-color .2s,background-color .2s,transform .25s var(--hm-ez)}
+#v-inicio.hv2 .hm-pi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+#v-inicio.hv2 .hm-pi svg{width:22px;height:22px}
+#v-inicio.hv2 .hm-path.pz .hm-pi{background:rgba(255,138,82,.12);color:#ff9a66}
+#v-inicio.hv2 .hm-path.au .hm-pi{background:rgba(124,179,66,.14);color:#9bcf5f}
+#v-inicio.hv2 .hm-path.an .hm-pi{background:rgba(38,194,163,.12);color:#4fd1b5}
+#v-inicio.hv2 .hm-pt{flex:1;min-width:0}
+#v-inicio.hv2 .hm-pt b{display:block;font:700 16px/1.2 var(--wm);letter-spacing:-.01em}
+#v-inicio.hv2 .hm-pt small{display:block;margin-top:4px;font:600 12.5px/1.3 var(--font);color:var(--hm-mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-inicio.hv2 .hm-path>svg{width:18px;height:18px;color:var(--hm-fa);flex:none;transition:transform .25s var(--hm-ez),color .2s}
+@media(hover:hover){#v-inicio.hv2 .hm-path:hover{border-color:var(--hm-ln2);background:rgba(255,255,255,.045);transform:translateY(-2px)}#v-inicio.hv2 .hm-path:hover>svg{transform:translateX(3px);color:var(--hm-tx)}}
+#v-inicio.hv2 .hm-path:active{transform:scale(.985)}
+/* Fenrir: dica sem caixa */
+#v-inicio.hv2 .hm-coach:empty{display:none}
+#v-inicio.hv2 .hm-coach #homeCoach{display:flex!important;align-items:center!important;gap:14px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#v-inicio.hv2 .hm-coach #homeCoach .ava.fen{width:64px!important;height:64px!important;flex:none}
+#v-inicio.hv2 .hm-coach #homeCoach .cb{flex:1;min-width:0;background:none!important;border:0!important;border-left:2px solid rgba(255,138,82,.55)!important;border-radius:0!important;box-shadow:none!important;padding:2px 0 2px 14px!important;font:500 14.5px/1.5 var(--font)!important;color:#cfd5dc!important;display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+#v-inicio.hv2 .hm-coach #homeCoach .cb::before,#v-inicio.hv2 .hm-coach #homeCoach .cb::after{display:none!important}
+#v-inicio.hv2 .hm-coach #homeCoach .who{display:block;font:800 10.5px/1 var(--font)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--hm-or)!important;margin:0 0 6px!important}
+#v-inicio.hv2 .hm-coach #homeCoach .tx b{color:#fff}
+#v-inicio.hv2 .hm-coachm{margin:0 0 26px}
+/* Hoje: menos ruído */
+#v-inicio.hv2 .hx-today{background:var(--hm-pn);border:1px solid var(--hm-ln);border-radius:16px;padding:20px 22px;gap:16px 36px;margin:0 0 34px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+#v-inicio.hv2 .hx-th h2{font:800 18px/1 var(--wm)!important;letter-spacing:-.015em!important}
+#v-inicio.hv2 .hx-th span{font-weight:600;color:var(--hm-fa)}
+#v-inicio.hv2 .hx-st3{border:0;border-radius:0;overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#v-inicio.hv2 .hx-st3>:nth-child(3),#v-inicio.hv2 .hx-shd{display:none!important}
+#v-inicio.hv2 .hx-st{border:1px solid var(--hm-ln)!important;border-radius:12px;padding:12px 14px;gap:5px}
+#v-inicio.hv2 .hx-st small{font-weight:600}
+#v-inicio.hv2 .hx-wk b{width:20px;height:20px;border-width:1.5px}
+#v-inicio.hv2 .hx-now{border:1px solid var(--hm-ln);background:none;padding:10px 10px 10px 12px}
+#v-inicio.hv2 .hx-now:hover{border-color:rgba(255,138,82,.4)}
+#v-inicio.hv2 .hx-now .hx-ni{background:rgba(255,138,82,.1)}
+#v-inicio.hv2 .hx-now.ready .hx-ni svg{animation:none}
+#v-inicio.hv2 .hx-now small{letter-spacing:.1em}
+#v-inicio.hv2 .hx-now .hx-nb{background:none;border:1px solid rgba(255,138,82,.55);color:#ffb08a;height:32px;line-height:30px;font-weight:700}
+#v-inicio.hv2 .hx-ml .hx-mh span+span{display:none}
+#v-inicio.hv2 .hx-m{padding:11px 2px}
+#v-inicio.hv2 .hx-m .hx-mi{border:0;background:rgba(255,255,255,.05);color:#b9c1cc}
+#v-inicio.hv2 .hx-m b{font-weight:600}
+#v-inicio.hv2 .hx-m .hx-xp{font-weight:700;color:#d9b45a}
+#v-inicio.hv2 .hx-bar{height:3px}
+/* puzzle do dia + rival + partidas */
+#v-inicio.hv2 .hm-row{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:36px;align-items:start;margin:0 0 10px}
+#v-inicio.hv2 .hm-sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+#v-inicio.hv2 .hm-sh h2{margin:0;font:800 18px/1.1 var(--wm)!important;letter-spacing:-.015em!important;color:var(--hm-tx)!important;text-transform:none!important;display:block}
+#v-inicio.hv2 .hm-tag{font:700 12px/1 var(--font);color:#d9b45a}
+#v-inicio.hv2 .hm-sh a{font:700 13px/1 var(--font);color:var(--hm-mu);text-decoration:none}
+#v-inicio.hv2 .hm-sh a:hover{color:var(--hm-tx)}
+#v-inicio.hv2 .hm-potd .potd{display:flex;gap:20px;align-items:flex-start}
+#v-inicio.hv2 .hm-potd .mini{width:min(250px,50%);flex:none;aspect-ratio:1;border-radius:8px;overflow:hidden}
+#v-inicio.hv2 .hm-potd .potdi{flex:1;min-width:0}
+#v-inicio.hv2 .hm-potd .potdi .row{flex-wrap:wrap}
+#v-inicio.hv2 .hm-side{display:flex;flex-direction:column;gap:26px;min-width:0}
+#v-inicio.hv2 .hx-duo{display:block;margin:0;padding:0;border:0}
+#v-inicio.hv2 .hx-duo:empty{display:none}
+#v-inicio.hv2 #hxCont{display:none!important}
+#v-inicio.hv2 .hx-duo .hx-card{width:100%;padding:16px!important;border:1px solid var(--hm-ln)!important;border-radius:14px;background:var(--hm-pn)}
+#v-inicio.hv2 .hx-duo .hx-card:hover{background:rgba(255,255,255,.045)}
+#v-inicio.hv2 .hx-card .hx-av{width:52px;height:52px;border-radius:12px}
+#v-inicio.hv2 .hx-h2h i{background:rgba(255,255,255,.06);color:#c9ced6}
+#v-inicio.hv2 .hx-h2h i.me,#v-inicio.hv2 .hx-h2h i.him{background:rgba(255,255,255,.06)}
+#v-inicio.hv2 .hx-h2h i.me{color:#a5d46a}#v-inicio.hv2 .hx-h2h i.him{color:#ff9a7a}
+#v-inicio.hv2 .hm-recent[hidden]{display:none}
+#v-inicio.hv2 .hm-g{display:flex;align-items:center;gap:12px;width:100%;padding:10px 2px;border:0;border-top:1px solid var(--hm-ln);background:none;color:var(--hm-tx);font:inherit;text-align:left;cursor:pointer;transition:background-color .2s}
+#v-inicio.hv2 .hm-g:first-of-type{border-top:0}
+#v-inicio.hv2 .hm-g:hover{background:rgba(255,255,255,.025)}
+#v-inicio.hv2 .hm-gav{width:36px;height:36px;border-radius:10px;object-fit:cover;flex:none;background:#1b2029}
+#v-inicio.hv2 .hm-gt{flex:1;min-width:0}
+#v-inicio.hv2 .hm-gt b{display:block;font:700 14px/1.2 var(--font)}
+#v-inicio.hv2 .hm-gt b i{font-style:normal;color:var(--hm-mu);font-weight:600;margin-left:4px}
+#v-inicio.hv2 .hm-gt small{display:block;font:600 12px/1.2 var(--font);color:var(--hm-fa);margin-top:3px}
+#v-inicio.hv2 .hm-gr{font:700 12.5px/1 var(--font);flex:none}
+#v-inicio.hv2 .hm-gr.w{color:#8fc95a}#v-inicio.hv2 .hm-gr.l{color:#ff8a7a}#v-inicio.hv2 .hm-gr.d{color:var(--hm-mu)}
+#v-inicio.hv2~.hquote,#v-inicio.hv2 .hquote{border-top:1px solid var(--hm-ln)}
+@media(max-width:1180px) and (min-width:901px){#v-inicio.hv2 .hm-play{min-width:0;padding:0 22px}#v-inicio.hv2 .hm-quick{padding-right:14px}#v-inicio.hv2 .hm-h1{font-size:clamp(34px,3.7vw,44px)!important}}
+@media(max-width:900px){
+ #v-inicio.hv2 .hm-hero{grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 22px}
+ #v-inicio.hv2 .hm-copy{display:contents}
+ #v-inicio.hv2 .hm-hi{order:1;font-size:14px;margin:0 0 6px}
+ #v-inicio.hv2 .hm-h1{order:2;font-size:clamp(27px,7.8vw,40px)!important;margin:0!important}
+ #v-inicio.hv2 .hm-sub,#v-inicio.hv2 .hm-proof{display:none}
+ #v-inicio.hv2 .hm-stage{order:3;justify-self:center;width:min(78vw,36svh,400px);margin:16px auto 0!important;perspective:none}
+ #v-inicio.hv2 .hx-board{transform:none!important}
+ #v-inicio.hv2 .hx-cap{margin:8px 2px 0;min-height:30px;gap:10px}
+ #v-inicio.hv2 .hx-cap-t{flex-direction:row;align-items:baseline;gap:8px}
+ #v-inicio.hv2 .hx-cap-t b{flex:0 1 auto;min-width:0;font-size:13.5px}
+ #v-inicio.hv2 .hx-cap-t span{flex:1 1 0;min-width:0;font-size:12px}
+ #v-inicio.hv2 .hx-cap-t:has(span.ev) b{display:none}
+ #v-inicio.hv2 .hx-cap-go{height:30px}
+ #v-inicio.hv2 .hm-cta{order:4;margin-top:12px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:8px}
+ #v-inicio.hv2 .hm-play{min-width:0;min-height:56px;padding:0 12px;font-size:16px}
+ #v-inicio.hv2 .hm-quick{min-height:56px;padding:0 10px 0 7px;gap:9px;min-width:0}
+ #v-inicio.hv2 .hm-quick img{width:38px;height:38px}
+ #v-inicio.hv2 .hm-quick b{font-size:14px}
+ #v-inicio.hv2 .hm-paths{gap:8px;margin:0 0 24px}
+ #v-inicio.hv2 .hm-path{flex-direction:column;align-items:flex-start;gap:8px;padding:11px 11px 10px}
+ #v-inicio.hv2 .hm-path>svg{display:none}
+ #v-inicio.hv2 .hm-pi{width:34px;height:34px;border-radius:10px}
+ #v-inicio.hv2 .hm-pi svg{width:19px;height:19px}
+ #v-inicio.hv2 .hm-pt b{font-size:14.5px}
+ #v-inicio.hv2 .hm-pt small{font-size:11.5px;margin-top:3px}
+ #v-inicio.hv2 .hm-coach #homeCoach .ava.fen{width:52px!important;height:52px!important}
+ #v-inicio.hv2 .hm-coach #homeCoach .cb{font-size:14px!important}
+ #v-inicio.hv2 .hx-today{grid-template-columns:minmax(0,1fr);padding:16px 14px;gap:14px;margin:0 0 28px}
+ #v-inicio.hv2 .hm-row{grid-template-columns:minmax(0,1fr);gap:28px}
+ #v-inicio.hv2 .hm-potd .potd{flex-direction:column;gap:14px}
+ #v-inicio.hv2 .hm-potd .mini{width:100%}
+}
+@media(max-width:900px) and (max-height:680px){#v-inicio.hv2 .hm-stage{width:min(70vw,32svh)}#v-inicio.hv2 .hx-cap{display:none}}
+@media(max-width:370px){#v-inicio.hv2 .hm-quick small{font-size:9.5px;letter-spacing:.06em}#v-inicio.hv2 .hm-play{font-size:15px;gap:7px}}
+@media(prefers-reduced-motion:reduce){#v-inicio.hv2 .hx-board,#v-inicio.hv2 .hm-path,#v-inicio.hv2 .hm-quick{transition:none!important}}
+/* ===== Tutorial v2 ===== */
+.ht{position:fixed;inset:0;z-index:9500;pointer-events:none;font-family:var(--font)}
+.ht-dim{position:absolute;inset:0;background:rgba(6,8,11,.68);opacity:0;transition:opacity .28s ease;pointer-events:auto}
+.ht.in .ht-dim{opacity:1}
+.ht.spotting .ht-dim{opacity:0;pointer-events:none}
+.ht-spot{position:absolute;left:0;top:0;width:0;height:0;border-radius:16px;box-shadow:0 0 0 2px rgba(255,138,82,.9),0 0 0 200vmax rgba(6,8,11,.64);opacity:0;transition:opacity .28s ease;pointer-events:none;will-change:transform}
+.ht.in.spotting .ht-spot{opacity:1}
+.ht-card{position:absolute;left:0;top:0;width:min(420px,calc(100vw - 20px));max-height:calc(100svh - 20px);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;background:#15181d;border:1px solid rgba(255,255,255,.1);border-radius:16px;box-shadow:0 28px 70px -14px rgba(0,0,0,.75);padding:16px 18px 14px;pointer-events:auto;opacity:0}
+.ht-card::-webkit-scrollbar{display:none}
+.ht.pos .ht-card{transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+.ht.in .ht-card{opacity:1}
+.ht.out .ht-card,.ht.out .ht-dim,.ht.out .ht-spot{opacity:0;transition:opacity .22s ease}
+.ht-hd{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.ht-av{width:38px;height:38px;border-radius:11px;object-fit:contain;object-position:50% 100%;background:#1e232a;flex:none}
+.ht-who{font:800 11px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#ff8a52}
+.ht-x{margin-left:auto;width:32px;height:32px;border-radius:9px;border:0;background:none;color:#8d97a5;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,color .2s}
+.ht-x svg{width:17px;height:17px}.ht-x:hover{background:rgba(255,255,255,.06);color:#fff}
+.ht-tx{font:500 15px/1.5 var(--font);color:#d9dee5;margin:0;text-wrap:pretty}
+.ht-tx b{color:#fff;font-weight:700}
+.ht-card.anim .ht-tx,.ht-card.anim .ht-body{animation:htIn .34s cubic-bezier(.2,.8,.2,1) both}
+.ht-card.anim .ht-body{animation-delay:.04s}
+@keyframes htIn{from{opacity:0;transform:translateY(6px)}}
+.ht-body:empty{display:none}
+.ht-lv{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.ht-opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#eceff3;font:inherit;text-align:left;cursor:pointer;transition:border-color .18s,background-color .18s,transform .15s cubic-bezier(.2,.8,.2,1)}
+.ht-opt span{flex:1;min-width:0}
+.ht-opt b{display:block;font:700 15px/1.2 var(--font)}
+.ht-opt small{display:block;font:500 12.5px/1.35 var(--font);color:#97a1b0;margin-top:3px}
+.ht-opt em{font:700 12px/1 var(--font);font-style:normal;color:#a3acb8;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.05);white-space:nowrap}
+@media(hover:hover){.ht-opt:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.05)}}
+.ht-opt:active{transform:scale(.985)}
+.ht-opt.on{border-color:#ff8a52;background:rgba(255,138,82,.08)}
+.ht-opt.on em{color:#ffb08a;background:rgba(255,138,82,.14)}
+.ht-board{margin:14px auto 0;width:min(100%,340px);border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.ht-mini{width:100%;aspect-ratio:1}
+.ht-msg{min-height:19px;margin:10px 0 0;font:600 13px/1.4 var(--font);color:#c9a96a;text-align:center}
+.ht-msg:empty{visibility:hidden}
+.ht-end{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.ht-end .btn{width:100%;justify-content:center;min-height:48px}
+.ht-ft{display:flex;align-items:center;gap:8px;margin-top:16px}
+.ht-dots{display:flex;gap:6px;flex:1;min-width:0}
+.ht-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.16);transition:background-color .25s,transform .25s}
+.ht-dots i.done{background:rgba(255,138,82,.45)}
+.ht-dots i.on{background:#ff8a52;transform:scale(1.3)}
+.ht-skip{background:none;border:0;color:#8f99a7;font:600 13px/1 var(--font);padding:10px 8px;cursor:pointer;border-radius:8px;white-space:nowrap}
+.ht-skip:hover{color:#fff}
+.ht-next{min-height:38px;padding:0 16px;white-space:nowrap}
+.ht .btn.pri{box-shadow:none!important}
+.ht-next[hidden]{display:none}
+.ht :focus-visible{outline:2px solid #ff8a52;outline-offset:2px}
+@media(max-width:699px){.ht-card{width:calc(100vw - 20px);border-radius:18px;padding:14px 14px 12px}.ht-tx{font-size:14.5px}.ht-opt{padding:11px 12px}.ht-board{width:min(100%,300px)}}
+@media(max-width:699px) and (max-height:700px){.ht-board{width:min(100%,250px)}.ht-lv{gap:6px}.ht-opt{padding:9px 12px}}
+@media(prefers-reduced-motion:reduce){.ht-dim,.ht-spot,.ht.pos .ht-card{transition:none}.ht-card.anim .ht-tx,.ht-card.anim .ht-body{animation:none}}
+/* ===== Porta de entrada (primeira visita): sem brilho laranja, convidado visível, tabuleiro no PC ===== */
+html body #onb.mux-in{background:radial-gradient(1000px 520px at 50% -12%,rgba(255,255,255,.045),transparent 70%),#0c0e12!important}
+html body #onb .mux-in-fen{box-shadow:0 18px 40px -12px #000,0 0 0 1px #ffffff12!important}
+html body #onb .acx-pri,html body #onb #acUp{background:#e5482a!important;box-shadow:none!important;min-height:54px;font-size:16.5px;transition:background-color .2s,transform .15s}
+html body #onb .acx-pri:hover:not(:disabled){background:#ee5532!important}
+html body #onb .acx-pri:active:not(:disabled),html body #onb .acx-sec:active,html body #onb .mux-g:active{transform:scale(.985)}
+html body #onb .acx-sec{transition:background-color .2s,border-color .2s,transform .15s}
+html body #onb .acx-sec:hover{background:#ffffff10;border-color:#ffffff30}
+html body #onb .mux-g{box-shadow:none!important}
+html body #onb .mux-skip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 18px;border-radius:10px;text-decoration:none;color:#e3e7ec;font:700 15px/1 var(--font);transition:background-color .2s}
+html body #onb .mux-skip::after{content:'';width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:2px}
+html body #onb .mux-skip:hover{background:#ffffff0d;color:#fff}
+html body #onb .mux-in-fine{color:#7d8794}
+#onb .ob-art{display:none;flex:none;width:min(400px,34vw);perspective:1300px;pointer-events:none;user-select:none}
+#onb .ob-b{padding:12px;border-radius:14px;background:linear-gradient(180deg,#24272d,#16181c);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -2px 0 rgba(0,0,0,.5),0 44px 70px -34px #000,0 18px 30px -18px rgba(0,0,0,.9);transform:rotateX(7deg) rotateY(-11deg);transform-origin:50% 60%;animation:obIn 1s cubic-bezier(.2,.8,.2,1) .15s both}
+#onb .ob-board{border-radius:4px;overflow:hidden;aspect-ratio:1}
+#onb .ob-cap{display:flex;align-items:center;gap:12px;margin:26px 4px 0;animation:obCap .6s ease-out .7s both}
+#onb .ob-k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1fa88d;color:#fff;font:800 14px/1 var(--wm);letter-spacing:-.04em}
+#onb .ob-cap b{display:block;font:700 15px/1.25 var(--wm);color:#eceff3}
+#onb .ob-cap small{display:block;margin-top:3px;font:600 12.5px/1.4 var(--font);color:#8f99a7}
+@keyframes obIn{from{opacity:0;transform:rotateX(14deg) rotateY(-20deg) translateY(18px)}}
+@keyframes obCap{from{opacity:0;transform:translateY(6px)}}
+@media(min-width:960px) and (min-height:600px){
+ html body #onb.mux-in{flex-direction:row;gap:clamp(56px,7vw,112px);justify-content:center;align-items:flex-start}
+ html body #onb .mux-in-w{margin:auto 0;flex:none}
+ #onb .ob-art{display:block;margin:auto 0}
+}
+@media(prefers-reduced-motion:reduce){#onb .ob-b,#onb .ob-cap{animation:none}}
+/* hm-v2:css:end */
 @keyframes wSurp{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-5px) scale(1.03)}40%{transform:translateY(0) scale(.99)}}
 @media (prefers-reduced-motion:reduce){img.fen[data-m]{animation:none!important}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:380;width:100%;height:100%}
@@ -3449,36 +3678,34 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
  <header class="mtop" id="mtop"></header>
  <main>
   <!-- HOME -->
-  <section class="view" id="v-inicio">
-   <div class="hx-hero" id="hxHero">
-    <div class="hx-copy">
-     <div class="hx-date" id="hiDate"></div>
-     <div class="hx-hi" id="hxHi">Bom treino.</div>
-     <h1 class="hx-h1">Jogue. Erre. <em>Entenda por quê.</em></h1>
-     <p class="hx-sub">O Fenrir analisa cada partida sua com Stockfish, de graça, direto no navegador.<span class="hx-dk"> Seus erros viram puzzles para você não repetir.</span></p>
-     <div class="hx-cta"><a class="btn pri lg hx-play" href="#jogar" id="hvPlay"><svg class="i" data-i="swords"></svg>Jogar agora</a><a class="btn lg hx-an" href="#analise" id="hvAn"><svg class="i" data-i="scan-search"></svg>Analisar grátis</a></div>
-     <div class="hx-proof"><span><svg class="i" data-i="check"></svg>Grátis</span><span><svg class="i" data-i="check"></svg>Sem cadastro</span><span><svg class="i" data-i="check"></svg>Análise lance a lance</span></div>
-     <div class="hx-coachd" id="hxCoachD"><div class="coach" id="homeCoach"></div></div>
+  <section class="view hv2" id="v-inicio">
+   <div class="hm-hero" id="hxHero">
+    <div class="hm-copy">
+     <p class="hm-hi" id="hxHi">Bom treino.</p>
+     <h1 class="hm-h1">Jogue. Erre.<br><em>Entenda por quê.</em></h1>
+     <p class="hm-sub">Bots do seu nível, puzzles e análise com Stockfish, lance a lance. Grátis, direto no navegador.</p>
+     <div class="hm-cta" id="hmCta"><a class="btn pri lg hm-play" href="#jogar" id="hvPlay"><svg class="i" data-i="swords"></svg>Jogar agora</a><button class="hm-quick" type="button" id="hmQuick" hidden></button></div>
+     <div class="hm-proof" id="hmProof"></div>
     </div>
-    <div class="hx-stage">
+    <div class="hx-stage hm-stage">
      <div class="hx-board" id="hxBoard"><div id="demoBoard"></div><div class="hx-ovl" id="hxOvl"></div></div>
      <div class="hx-cap" id="hxCap"><span class="hx-cap-t"><b id="hxCapN">Partidas históricas</b><span id="hxCapP">ao vivo no tabuleiro</span></span><button class="hx-cap-go" id="hxCapGo" type="button" hidden><svg class="i" data-i="play"></svg><span>Ver partida</span></button><i class="hx-cap-bar"><i id="hxCapBar"></i></i></div>
     </div>
    </div>
+   <nav class="hm-paths" id="hmPaths" aria-label="Treinar"></nav>
+   <div class="hm-coach hm-coachm" id="hxCoachM"></div>
    <div class="hx-today" id="hxToday"></div>
-   <div class="hx-coachm" id="hxCoachM"></div>
-   <div class="stats" id="homeStats" hidden></div>
-   <div class="hx-sec hx-duo" id="hxDuo"></div>
-   <div class="hx-pair">
-    <div class="hx-sec hx-potd" id="hxPotd"><div class="hx-sh"><h2><svg class="i" data-i="calendar-days"></svg>Puzzle do dia</h2><span class="hx-tag">+30 XP</span></div><div class="potd"><div class="mini" id="potdBoard"></div><div class="potdi"><p class="mut" id="potdTxt" style="margin-top:0"><span class="hx-skl"></span><span class="hx-skl" style="width:60%"></span></p><div class="row" style="gap:8px"><button class="btn sm" id="potdHint" hidden><svg class="i" data-i="lightbulb"></svg>Dica</button><button class="btn sm" id="potdRe" hidden><svg class="i" data-i="rotate-ccw"></svg>De novo</button><button class="btn sm ghost" id="potdGo"><svg class="i" data-i="maximize"></svg>Abrir grande</button></div></div></div></div>
-    <div class="hx-sec hx-xr"><div class="card hxr" id="homeXr"></div></div>
+   <div class="hm-row">
+    <div class="hm-potd" id="hxPotd"><div class="hm-sh"><h2>Puzzle do dia</h2><span class="hm-tag">+30 XP</span></div><div class="potd"><div class="mini" id="potdBoard"></div><div class="potdi"><p class="mut" id="potdTxt" style="margin-top:0"><span class="hx-skl"></span><span class="hx-skl" style="width:60%"></span></p><div class="row" style="gap:8px"><button class="btn sm" id="potdHint" hidden><svg class="i" data-i="lightbulb"></svg>Dica</button><button class="btn sm" id="potdRe" hidden><svg class="i" data-i="rotate-ccw"></svg>De novo</button><button class="btn sm ghost" id="potdGo"><svg class="i" data-i="maximize"></svg>Abrir grande</button></div></div></div></div>
+    <div class="hm-side"><div class="hx-duo" id="hxDuo"></div><div class="hm-recent" id="hmRecent" hidden></div><div class="hm-coach hm-coachd" id="hxCoachD"><div class="coach" id="homeCoach"></div></div></div>
    </div>
-   <div class="hx-sec hx-week" id="hxWeek"></div>
-   <div class="hx-sec hx-hist" id="hxHist">
-    <div class="hx-hcol"><div class="hx-sh"><h2><svg class="i" data-i="chart-line"></svg>Últimas análises</h2></div><div class="list" id="homeGames"></div><div class="trophy" id="homeTrophy"></div></div>
-    <div class="hx-hcol hx-news"><div class="hx-sh"><h2><svg class="i" data-i="newspaper"></svg>Novidades do xadrez</h2><span class="hx-tag" id="newsUpd">ao vivo</span></div><div class="list" id="homeNews"><span class="hx-skl"></span><span class="hx-skl"></span><span class="hx-skl" style="width:70%"></span></div></div>
+   <div class="hm-legacy" style="display:none!important" aria-hidden="true">
+    <div id="hiDate"></div><div class="stats" id="homeStats" hidden></div>
+    <div class="hx-xr"><div class="card hxr" id="homeXr"></div></div>
+    <div class="hx-week" id="hxWeek"></div>
+    <div class="hx-hist" id="hxHist"><div class="hx-hcol"><div class="list" id="homeGames"></div><div class="trophy" id="homeTrophy"></div></div><div class="hx-hcol hx-news"><span id="newsUpd"></span><div class="list" id="homeNews"></div></div></div>
+    <div id="homeMissions" hidden></div><span id="missReset" hidden></span><div id="homeTiles" hidden></div>
    </div>
-   <div id="homeMissions" hidden></div><span id="missReset" hidden></span><div id="homeTiles" hidden></div>
    <div class="hnext" id="homeNext" hidden></div>
   </section>
 
@@ -4765,6 +4992,111 @@ let NEWS=null;function loadNews(){const draw=d=>{const el=$('#homeNews');if(!el)
  if(NEWS)return draw(NEWS);fetch('news.json?d='+today()).then(r=>r.json()).then(d=>{NEWS=d;draw(d)}).catch(()=>draw(null))}
 const TIPS2={"o": ["Papo reto:", "Anota aí:", "Sem enrolação:", "Escuta o lobo:", "Regra da casa:", "Ouve quem sabe:", "Visão de jogo:", "Treino de verdade:", "Direto ao ponto:", "Fica a lição:", "Quer subir? Então:", "Coisa de quem joga sério:", "Grava isso:", "Sem frescura:", "Lei do tabuleiro:", "Isso aqui separa os fracos:", "Na moral:", "Firmeza:", "Mentalidade de campeão:", "Truque de mestre:", "Segredo que ninguém te conta:", "Bora evoluir:", "Atenção, guerreiro:", "Fala sério:", "Dica brutal:"], "t": [{"t": "Iniciante: controle o centro com e4 ou d4 no primeiro lance. Quem manda no centro manda na partida.", "l": "b"}, {"t": "Iniciante: desenvolva cavalos antes dos bispos. Cavalo em f3 e c3 é posição de respeito.", "l": "b"}, {"t": "Iniciante: faça o roque nos 10 primeiros lances. Rei no meio é convite pra levar mate.", "l": "b"}, {"t": "Iniciante: não saia com a dama cedo. Ela vira alvo e você perde tempo fugindo.", "l": "b"}, {"t": "Iniciante: não mexa a mesma peça duas vezes na abertura sem motivo. Cada lance tem que trazer peça nova pro jogo.", "l": "b"}, {"t": "Iniciante: antes de jogar, olhe se sua peça fica atacada e sem defesa. Peça solta é presente.", "l": "b"}, {"t": "Iniciante: conte atacantes e defensores antes de trocar. Se você tem mais, a troca é sua.", "l": "b"}, {"t": "Iniciante: peão vale 1, cavalo e bispo 3, torre 5, dama 9. Não troque torre por cavalo à toa.", "l": "b"}, {"t": "Iniciante: cuidado com o mate do pastor (Bc4 e Dh5 mirando f7). Defenda com Cf6 ou g6 na hora certa.", "l": "b"}, {"t": "Iniciante: f7 e f2 são os pontos fracos no começo, só o rei defende. Mire neles e proteja os seus.", "l": "b"}, {"t": "Iniciante: aprenda o mate de dama e rei contra rei. Sem isso você empata partida ganha.", "l": "b"}, {"t": "Iniciante: aprenda o mate de torre e rei. Empurra o rei inimigo pra borda, uma fileira por vez.", "l": "b"}, {"t": "Iniciante: cuidado com o afogamento. Com muita vantagem, sempre deixe uma casa livre pro rei dele.", "l": "b"}, {"t": "Iniciante: jogue partidas de 10 minutos ou mais. Bullet agora só ensina a errar rápido.", "l": "b"}, {"t": "Iniciante: faça 10 puzzles por dia. Tática é 80% do xadrez nesse nível.", "l": "b"}, {"t": "Iniciante: abertura recomendada de brancas: Italiana (1.e4 e5 2.Cf3 Cc6 3.Bc4). Simples e ensina tudo.", "l": "b"}, {"t": "Iniciante: de pretas contra 1.e4, responda 1...e5 e desenvolva. Nada de inventar.", "l": "b"}, {"t": "Iniciante: de pretas contra 1.d4, jogue 1...d5 e segure o centro.", "l": "b"}, {"t": "Iniciante: torres gostam de colunas abertas. Coloque a torre onde não tem peão.", "l": "b"}, {"t": "Iniciante: em dúvida, melhore a pior peça. Aquele bispo trancado precisa de saída.", "l": "b"}, {"t": "Iniciante: quando estiver ganhando material, troque peças. Menos peças, menos chance de virar.", "l": "b"}, {"t": "Iniciante: quando estiver perdendo, evite trocas e complique. Bagunça dá chance.", "l": "b"}, {"t": "Iniciante: o cavalo na borda é triste. Cavalo bom fica no centro.", "l": "b"}, {"t": "Iniciante: peão passado precisa andar. Empurre e escolte com o rei no final.", "l": "b"}, {"t": "Iniciante: antes de capturar, veja se ele recaptura. Captura que perde peça não é captura.", "l": "b"}, {"t": "Iniciante: xeque nem sempre é bom. Só dê xeque se melhora sua posição.", "l": "b"}, {"t": "Iniciante: use o modo Aulas pra aprender as regras jogando. Leva 10 minutos.", "l": "b"}, {"t": "Iniciante: perdeu? Abra a Análise. O Fenrir mostra o lance exato onde virou.", "l": "b"}, {"t": "Iniciante: o en passant existe. Se o peão dele avança duas casas e para do seu lado, você pode comer.", "l": "b"}, {"t": "Iniciante: promova sempre pra dama, a não ser que o cavalo dê mate ou a dama afogue.", "l": "b"}, {"t": "Iniciante: não ataque com uma peça só. Ataque de verdade usa três ou mais peças.", "l": "b"}, {"t": "Iniciante: rei e peões na frente dele: não mexa nos peões do roque sem motivo.", "l": "b"}, {"t": "Iniciante: estude o garfo de cavalo. É o golpe que mais ganha partida nesse nível.", "l": "b"}, {"t": "Iniciante: cravada: peça que não pode mexer sem expor o rei. Bispo em b5 ou g5 faz isso direto.", "l": "b"}, {"t": "Iniciante: jogue contra bots um pouco acima de você e ganhe com 3 estrelas antes de subir.", "l": "b"}, {"t": "Iniciante: aprenda a notação (e4, Cf3, O-O). Fica muito mais fácil estudar partidas.", "l": "b"}, {"t": "Iniciante: tempo é recurso. Não gaste 2 minutos num lance óbvio.", "l": "b"}, {"t": "Iniciante: o bispo fica sempre na mesma cor. Peões na cor do seu bispo atrapalham ele.", "l": "b"}, {"t": "Iniciante: dama e rei na mesma diagonal ou coluna? Cuidado com cravada e espeto.", "l": "b"}, {"t": "Iniciante: no começo, cada peão do centro vale mais que um peão da borda.", "l": "b"}, {"t": "Intermediário: escolha um repertório pequeno e treine fundo. Uma abertura de brancas e duas defesas de pretas bastam até 1600.", "l": "i"}, {"t": "Intermediário: contra 1.e4, a Caro-Kann é sólida e tem planos claros. Ótima pra quem odeia ser atacado.", "l": "i"}, {"t": "Intermediário: a Siciliana dá chance de ganhar de pretas, mas exige teoria. Estude a Najdorf ou a Dragão aos poucos.", "l": "i"}, {"t": "Intermediário: o Sistema Londres funciona contra quase tudo. Bom pra economizar tempo de estudo.", "l": "i"}, {"t": "Intermediário: a Espanhola ensina estratégia de verdade: pressão longa, manobras e paciência.", "l": "i"}, {"t": "Intermediário: aprenda a oposição nos finais de peão. Decide mais partidas do que você imagina.", "l": "i"}, {"t": "Intermediário: regra do quadrado: se o rei entra no quadrado do peão passado, ele alcança.", "l": "i"}, {"t": "Intermediário: final de torre: torre atrás do peão passado, seja seu ou do adversário.", "l": "i"}, {"t": "Intermediário: estude a posição de Lucena e a de Philidor. São a base de todo final de torre.", "l": "i"}, {"t": "Intermediário: troque peças quando estiver com espaço a menos. Quem tem pouco espaço sofre com muita peça.", "l": "i"}, {"t": "Intermediário: casa fraca é casa que nenhum peão pode defender. Coloque um cavalo lá e sente.", "l": "i"}, {"t": "Intermediário: peão isolado é fraco no final, mas forte no meio-jogo pra ataque. Saiba qual fase você quer.", "l": "i"}, {"t": "Intermediário: par de bispos em posição aberta vale meio peão. Abra o jogo se você tiver.", "l": "i"}, {"t": "Intermediário: cavalo é melhor em posição fechada, bispo em posição aberta. Escolha as trocas com isso na cabeça.", "l": "i"}, {"t": "Intermediário: antes de atacar o rei, feche o centro. Ataque com centro aberto vira contra-ataque.", "l": "i"}, {"t": "Intermediário: roque em lados opostos? Ataque com peões rápido. É corrida, quem chega primeiro ganha.", "l": "i"}, {"t": "Intermediário: faça 'lance profilático': pergunte o que ele quer e tire isso dele antes.", "l": "i"}, {"t": "Intermediário: calcule linhas forçadas primeiro: xeques, capturas, ameaças. Só depois os lances calmos.", "l": "i"}, {"t": "Intermediário: visualize 3 lances sem mexer as peças. Treine com puzzles sem tocar até ter certeza.", "l": "i"}, {"t": "Intermediário: revise suas derrotas no Raio-X. Se a mesma abertura aparece sempre perdendo, troque ou estude.", "l": "i"}, {"t": "Intermediário: use 'Meus erros' em Puzzles. Seus próprios erros viram treino personalizado.", "l": "i"}, {"t": "Intermediário: maioria de peões na ala da dama no final costuma virar peão passado. Use.", "l": "i"}, {"t": "Intermediário: bispo ruim é o que tem peões próprios na mesma cor. Troque ou mude os peões de cor.", "l": "i"}, {"t": "Intermediário: coluna semiaberta é ataque grátis. Dobre torres nela.", "l": "i"}, {"t": "Intermediário: sétima fileira com torre é devastadora. Torre na 7ª come peões e prende o rei.", "l": "i"}, {"t": "Intermediário: em posição ganha, simplifique. Não procure brilhante, procure o caminho seguro.", "l": "i"}, {"t": "Intermediário: em posição perdida, crie problemas. Ameaças concretas fazem o adversário errar.", "l": "i"}, {"t": "Intermediário: gerencie o relógio: gaste tempo nos momentos críticos, jogue rápido nos lances óbvios.", "l": "i"}, {"t": "Intermediário: o sacrifício de qualidade (torre por cavalo/bispo) muitas vezes vale pela atividade.", "l": "i"}, {"t": "Intermediário: estude partidas de mestres na seção Assistir. Ver lance a lance ensina planos.", "l": "i"}, {"t": "Intermediário: o Gambito da Dama é a abertura mais sólida da história. Estude a estrutura de peões dele.", "l": "i"}, {"t": "Intermediário: a Defesa Francesa troca espaço por solidez. Aprenda a quebra c5 e f6.", "l": "i"}, {"t": "Intermediário: a Índia do Rei é pra quem gosta de atacar de pretas. Plano clássico: f5 e ataque no roque.", "l": "i"}, {"t": "Intermediário: peões dobrados abrem colunas. Nem sempre são fraqueza.", "l": "i"}, {"t": "Intermediário: centralize o rei no final. Ele vira peça de ataque.", "l": "i"}, {"t": "Intermediário: conte os tempos em corrida de peões. Um lance de diferença decide tudo.", "l": "i"}, {"t": "Intermediário: se ele tem um plano claro e você não, você já está perdendo. Ache um plano.", "l": "i"}, {"t": "Intermediário: o descoberto: mova uma peça e a de trás ataca. Xeque descoberto ganha qualquer coisa.", "l": "i"}, {"t": "Intermediário: sobrecarga: uma peça defendendo duas coisas. Ataque uma, a outra cai.", "l": "i"}, {"t": "Intermediário: desvio: force a peça defensora a sair do lugar com uma ameaça maior.", "l": "i"}, {"t": "Avançado: prepare aberturas pensando nas estruturas, não só nos lances. Entenda os planos típicos de cada uma.", "l": "a"}, {"t": "Avançado: estude finais teóricos de torre e peão com o motor ligado. Precisão no final vale pontos de rating.", "l": "a"}, {"t": "Avançado: faça análise sem motor antes de ligar o Stockfish. Seu cálculo só melhora assim.", "l": "a"}, {"t": "Avançado: candidate moves: liste 3 lances candidatos antes de calcular qualquer um.", "l": "a"}, {"t": "Avançado: em posições críticas, pense na pior resposta dele, não na que você quer.", "l": "a"}, {"t": "Avançado: profilaxia de Petrosian: impedir o plano dele vale mais que executar o seu.", "l": "a"}, {"t": "Avançado: a quebra de peões certa no momento certo decide a estrutura. Planeje quebras.", "l": "a"}, {"t": "Avançado: trocas certas: troque o defensor, não o atacante.", "l": "a"}, {"t": "Avançado: estude partidas comentadas de Capablanca para finais e de Tal para ataques.", "l": "a"}, {"t": "Avançado: blitz é pra treinar intuição. Clássica é pra treinar cálculo. Faça as duas.", "l": "a"}, {"t": "Avançado: mantenha um caderno de aberturas com as linhas que você perdeu. Revise toda semana.", "l": "a"}, {"t": "Avançado: use a análise Máxima (profundidade 24) nas suas melhores partidas. Ache o que o olho humano perde.", "l": "a"}, {"t": "Avançado: conheça os finais de bispos de cores opostas: com peões de um lado só, quase sempre empata.", "l": "a"}, {"t": "Avançado: no final de cavalo, os peões passados afastados são ouro. Cavalo odeia peão longe.", "l": "a"}, {"t": "Avançado: domine o conceito de zugzwang: às vezes o melhor lance é passar a vez pro adversário.", "l": "a"}, {"t": "Avançado: jogue torneios com tempo longo. É onde o cálculo vira hábito.", "l": "a"}, {"t": "Avançado: avalie a posição por três fatores: segurança do rei, atividade das peças e estrutura.", "l": "a"}, {"t": "Avançado: antes do lance, pergunte 'o que mudou?'. Todo lance cria e destrói possibilidades.", "l": "a"}, {"t": "Avançado: estude o meio-jogo das suas aberturas lendo partidas de GMs com elas.", "l": "a"}, {"t": "Avançado: o sacrifício posicional é investimento. Aprenda a avaliar compensação a longo prazo.", "l": "a"}, {"t": "Mentalidade: perdeu três seguidas? Para. Tilt destrói rating mais rápido que qualquer abertura.", "l": "m"}, {"t": "Treino: 15 puzzles por dia por um mês valem mais que 100 partidas de bullet.", "l": "m"}, {"t": "Mentalidade: jogue cada lance como se fosse o último da partida. Concentração total.", "l": "m"}, {"t": "Treino: analise toda derrota. Vitória ensina pouco, derrota ensina tudo.", "l": "m"}, {"t": "Mentalidade: não tenha medo de rating alto. O adversário também erra.", "l": "m"}, {"t": "Treino: estude finais uma vez por semana. É a parte que quase ninguém treina e todo mundo perde.", "l": "m"}, {"t": "Mentalidade: frieza. Posição ruim pede calma, não desespero.", "l": "m"}, {"t": "Treino: alterne: segunda tática, quarta abertura, sexta final, fim de semana partidas.", "l": "m"}, {"t": "Mentalidade: não jogue cansado ou com raiva. Seu rating agradece.", "l": "m"}, {"t": "Treino: o Rush de puzzles treina velocidade. Faça um por dia pra afiar.", "l": "m"}, {"t": "Mentalidade: respeite todo adversário, tema nenhum.", "l": "m"}, {"t": "Treino: ganhe dos bots com 3 estrelas. Sem desfazer, sem dica, igual partida de verdade.", "l": "m"}, {"t": "Mentalidade: o objetivo não é jogar bonito. É ganhar. O bonito vem junto.", "l": "m"}, {"t": "Treino: assista partidas ao vivo e tente adivinhar o próximo lance antes de aparecer.", "l": "m"}, {"t": "Mentalidade: errou um lance? Esquece e acha o melhor agora. Lamentar custa tempo.", "l": "m"}, {"t": "Treino: escreva no papel o plano da partida a cada fase. Clareza ganha jogo.", "l": "m"}, {"t": "Mentalidade: brilhante é consequência de jogar bem, não objetivo. Não force sacrifício.", "l": "m"}, {"t": "Treino: reveja partidas antigas a cada mês e veja quanto você evoluiu.", "l": "m"}, {"t": "Mentalidade: o relógio é seu adversário também. Treine decisões rápidas em posições simples.", "l": "m"}, {"t": "Treino: treine damas também. Cálculo de captura obrigatória afia a visão no xadrez.", "l": "m"}]};
 /* @js-home: inserir código novo desta área logo abaixo */
+/* hm-v2:js:start */
+/* ===== Início v2: desafio rápido, atalhos, partidas recentes e 3D do tabuleiro ===== */
+function hmNext(){const H=(S.botHist||[])[0];const B0=botById(H?H.b:(S.sugBot||'lia'));
+ if(H&&H.r==='w'){const nx=BOTS.filter(b=>b.e>B0.e&&b.cat===B0.cat).sort((a,b)=>a.e-b.e)[0];if(nx)return{B:nx,k:'Próximo nível'}}
+ return{B:B0,k:!H?'Primeira partida':H.r==='l'?'Revanche':H.r==='d'?'Desempate':'Jogar de novo'}}
+function hmQuickGo(id){try{snd('click')}catch(e){}const lv=$('#playLive');if(PL.c&&!PL.over&&lv&&!lv.hidden){location.hash='jogar';return}
+ PL.cup=null;PL.fr=null;PL.bot=id;const was=curView==='jogar';location.hash='jogar';setTimeout(()=>{try{startGame(false)}catch(e){console.warn(e)}},was?0:160)}
+const hmAgo=d=>{if(!d)return'';if(d===today())return'hoje';const y=new Date();y.setDate(y.getDate()-1);if(d===dkey(y))return'ontem';const p=String(d).split('-');return p.length===3?`${+p[2]}/${+p[1]}`:String(d)};
+function hmPaths(){const el=$('#hmPaths');if(!el)return;const lt=LESSONS.length,ld=LESSONS.filter(l=>S.learn&&S.learn[l.id]).length,an=(S.games||[]).length;
+ const P=[['puzzles','puzzle','Puzzles',`Rating ${Math.round(S.pr||1200)}`,'pz'],['aberturas','graduation-cap','Aulas',ld?`${ld} de ${lt} feitas`:'Do zero ao mate','au'],['analise','scan-search','Análise',an?`${an} analisada${an>1?'s':''}`:'Com Stockfish','an']];
+ el.innerHTML=P.map(([h,i,t,m,c])=>`<a class="hm-path ${c}" href="#${h}"><span class="hm-pi">${icon(i)}</span><span class="hm-pt"><b>${t}</b><small>${esc(m)}</small></span>${icon('chevron-right')}</a>`).join('')}
+function hmRecent(){const el=$('#hmRecent');if(!el)return;const H=(S.botHist||[]).slice(0,3);if(!H.length){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+ const R={w:['Vitória','w'],l:['Derrota','l'],d:['Empate','d']};
+ el.innerHTML=`<div class="hm-sh"><h2>Últimas partidas</h2><a href="#perfil">Ver todas</a></div>`+H.map((h,i)=>{const B=botById(h.b),r=R[h.r]||R.d;return `<button class="hm-g" type="button" data-hg="${i}">${avImg(B.id,'n','hm-gav')}<span class="hm-gt"><b>${esc(B.n)}<i>${B.e}</i></b><small>${h.n?h.n+' lances · ':''}${hmAgo(h.d)}</small></span><span class="hm-gr ${r[1]}">${r[0]}</span></button>`}).join('');
+ el.onclick=e=>{const b=e.target.closest('[data-hg]');if(!b)return;const h=(S.botHist||[])[+b.dataset.hg];if(!h||!h.pgn)return;snd('click');AN.pending={pgn:h.pgn,you:h.c};location.hash='analise'}}
+function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd||st._t)return;st._t=1;if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let raf=0,x=0,y=0;
+ st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();x=(e.clientX-r.left)/r.width-.5;y=(e.clientY-r.top)/r.height-.5;if(!raf)raf=requestAnimationFrame(()=>{raf=0;bd.style.setProperty('--ry',(x*9).toFixed(2)+'deg');bd.style.setProperty('--rx',(-y*7).toFixed(2)+'deg')})});
+ st.addEventListener('pointerleave',()=>{bd.style.setProperty('--ry','0deg');bd.style.setProperty('--rx','0deg')})}
+function hmRender(){const qb=$('#hmQuick');
+ if(qb){const N=hmNext(),B=N.B;qb.hidden=false;qb.innerHTML=`${avImg(B.id,'n','')}<span><small>${esc(N.k)}</small><b>${esc(B.n)}<i>${B.e}</i></b></span>`;qb.onclick=()=>hmQuickGo(B.id);qb.setAttribute('aria-label',`${N.k}: jogar contra ${B.n}, rating ${B.e}`)}
+ const pf=$('#hmProof');if(pf&&!pf.dataset.ok){pf.dataset.ok=1;const F=['lia','carla','duda','fernanda'].filter(id=>BOTS.some(b=>b.id===id));pf.innerHTML=`<span class="hm-faces">${F.map(id=>avImg(id,'n','')).join('')}</span><span><b>${BOTS.length} bots</b>, do iniciante ao mestre</span>`}
+ hmPaths();hmRecent();hmTilt()}
+setTimeout(()=>{try{const V=VIEWS.inicio;if(V&&!V._hm){V._hm=1;const _e=V.enter;V.enter=function(){const r=_e.apply(this,arguments);try{hmRender()}catch(e){console.warn(e)}return r}}if(curView==='inicio')hmRender()}catch(e){console.warn(e)}},0);
+
+/* ===== Tutorial: curto, interativo, sempre pulável, só na Início (não depende de outras telas) ===== */
+const HT={on:false,i:0,st:[],el:null,raf:0,tg:null,fol:0};
+const HTMV={
+ nunca:{fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',ok:m=>m.piece==='p',ar:['e2','e4'],t:'<b>Seu primeiro lance.</b> O peão anda para a frente. Toque num peão branco e depois na casa à frente dele.',good:'<b>Isso.</b> O peão anda reto: uma casa, ou duas no primeiro lance. O resto você aprende nas Aulas.'},
+ ini:{fen:'6k1/5ppp/8/8/8/8/8/3Q2K1 w - - 0 1',ar:['d1','d8'],t:'<b>Ache o xeque-mate.</b> Brancas jogam. O rei preto está preso pelos próprios peões.',good:'<b>Xeque-mate.</b> Mate de corredor: o rei não tinha para onde fugir.'},
+ med:{fen:'3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',ar:['d1','d8'],t:'<b>Mate em 1.</b> Brancas jogam. Olhe a última fileira.',good:'<b>Xeque-mate.</b> A troca abriu a fileira e o rei ficou sem saída.'},
+ adv:{fen:'6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1',ar:['g5','f7'],t:'<b>Mate em 1.</b> Brancas jogam. O rei preto está cercado pelas próprias peças.',good:'<b>Mate sufocado.</b> O cavalo resolve sozinho.'}};
+const htLv=()=>S.lvlPick||'ini';
+const htSteps=()=>[{k:'level'},{k:'move'},
+ {k:'spot',sel:'#hmCta',t:()=>{const B=hmNext().B;return `<b>Jogar</b> abre os bots, as partidas online e os desafios com amigos. Com pressa? Toque em <b>${esc(B.n)}</b> e a partida começa na hora.`}},
+ {k:'spot',sel:'#hmPaths',t:'<b>Puzzles</b> afiam a tática, as <b>Aulas</b> ensinam do zero e a <b>Análise</b> mostra, lance a lance, onde a partida virou.'},
+ {k:'spot',sel:'#hxToday',t:'Todo dia tem missões curtas e uma sequência para manter. É o hábito que faz o rating subir.'},
+ {k:'end'}];
+function htTarget(sel){const e=sel&&document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width>0&&r.height>0?e:null}
+function htBottom(){const b=$('#bar');if(b){const r=b.getBoundingClientRect();if(r.height&&r.top<innerHeight&&getComputedStyle(b).display!=='none')return innerHeight-r.top+10}return 12}
+function htStart(){if(HT.on)return;const go=()=>{if(HT.on)return;HT.on=true;HT.st=htSteps();try{stopVoice()}catch(e){}try{VS.homeNext=Date.now()+12e4}catch(e){}
+  const el=document.createElement('div');el.id='htour';el.className='ht';
+  el.innerHTML=`<div class="ht-dim"></div><div class="ht-spot"></div><div class="ht-card" role="dialog" aria-modal="false" aria-labelledby="htTx"><div class="ht-hd"><img class="ht-av" alt="" src="${MASCOT.n}"><span class="ht-who">Fenrir</span><button class="ht-x" type="button" aria-label="Fechar tutorial">${icon('x')}</button></div><div class="ht-tx" id="htTx" aria-live="polite"></div><div class="ht-body"></div><div class="ht-ft"><span class="ht-dots" aria-hidden="true"></span><button class="ht-skip" type="button">Pular tutorial</button><button class="btn pri sm ht-next" type="button">Próximo</button></div></div>`;
+  document.body.appendChild(el);HT.el=el;
+  el.querySelector('.ht-x').onclick=()=>htEnd();el.querySelector('.ht-skip').onclick=()=>htEnd();el.querySelector('.ht-next').onclick=()=>{try{snd('click')}catch(e){}htGo(HT.i+1)};
+  addEventListener('resize',htPosQ);document.addEventListener('scroll',htPosQ,{passive:true,capture:true});document.addEventListener('keydown',htKey,true);addEventListener('hashchange',htHash);
+  htGo(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(HT.el===el)el.classList.add('in','pos')}))};
+ if(curView!=='inicio'){location.hash='inicio';setTimeout(go,420)}else go()}
+function htHash(){if(HT.on&&(location.hash.slice(1)||'inicio')!=='inicio')htEnd()}
+function htKey(e){if(!HT.on||!HT.el)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();htEnd();return}
+ const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;const nb=HT.el.querySelector('.ht-next');
+ if(e.key==='ArrowRight'&&!nb.hidden){e.preventDefault();nb.click()}else if(e.key==='ArrowLeft'&&HT.i>0){e.preventDefault();htGo(HT.i-1)}}
+function htEnd(){if(!HT.on)return;HT.on=false;const el=HT.el;HT.el=null;HT.tg=null;cancelAnimationFrame(HT.raf);HT.raf=0;cancelAnimationFrame(HT.fol);
+ removeEventListener('resize',htPosQ);document.removeEventListener('scroll',htPosQ,{capture:true});document.removeEventListener('keydown',htKey,true);removeEventListener('hashchange',htHash);
+ if(el){el.classList.remove('in');el.classList.add('out');setTimeout(()=>el.remove(),280)}S.tour=1;save()}
+function htSay(html,m){const el=HT.el;if(!el)return;const tx=el.querySelector('.ht-tx');tx.innerHTML=html;const av=el.querySelector('.ht-av');const src=(m&&MASCOT[m])||MASCOT.n;if(av.getAttribute('src')!==src)av.src=src}
+function htGo(i){const el=HT.el;if(!el)return;const L=HT.st;
+ while(i<L.length&&L[i].k==='spot'&&!htTarget(L[i].sel))i++;if(i<0)i=0;if(i>=L.length)return htEnd();
+ HT.i=i;const st=L[i],card=el.querySelector('.ht-card'),body=el.querySelector('.ht-body'),nb=el.querySelector('.ht-next'),sk=el.querySelector('.ht-skip');
+ el.querySelector('.ht-dots').innerHTML=L.map((_,j)=>`<i class="${j===i?'on':j<i?'done':''}"></i>`).join('');
+ nb.hidden=false;nb.textContent='Próximo';nb.className='btn pri sm ht-next';sk.textContent='Pular tutorial';body.innerHTML='';body.onclick=null;card.dataset.k=st.k;HT.tg=null;
+ if(st.k==='level'){const nm=S.name&&S.name!=='Você'?', '+esc(S.name):'';
+  htSay(`<b>Bem-vindo ao BrutalChess${nm}.</b> Qual é o seu nível? Eu ajusto os bots e os puzzles para você.`);
+  body.innerHTML=`<div class="ht-lv" role="radiogroup" aria-label="Seu nível">${LVL.map(([k,n,d,r])=>`<button type="button" role="radio" aria-checked="${S.lvlPick===k}" class="ht-opt${S.lvlPick===k?' on':''}" data-lv="${k}"><span><b>${n}</b><small>${d}</small></span><em>${k==='nunca'?'Regras':k==='adv'?'1700+':'≈ '+r}</em></button>`).join('')}</div>`;
+  nb.hidden=!S.lvlPick;
+  body.onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const Lv=LVL.find(x=>x[0]===b.dataset.lv);if(!Lv)return;if(!S.ps&&!S.pf){S.pr=Lv[3];S.prh=[Lv[3]]}S.sugBot=Lv[4];S.lvlPick=Lv[0];save();try{snd('click')}catch(e){}
+   body.querySelectorAll('.ht-opt').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});try{hmRender()}catch(e){}const k=HT.i;setTimeout(()=>{if(HT.on&&HT.i===k)htGo(k+1)},320)}}
+ else if(st.k==='move')htMove(body,nb);
+ else if(st.k==='spot'){htSay(typeof st.t==='function'?st.t():st.t);HT.tg=htTarget(st.sel);if(i===L.length-2)nb.textContent='Concluir'}
+ else if(st.k==='end'){const lv=htLv(),B=hmNext().B,nm=S.name&&S.name!=='Você'?', '+esc(S.name):'';
+  htSay(`<b>Tudo pronto${nm}.</b> `+(lv==='nunca'?`Meu conselho: as regras nas Aulas primeiro, leva uns dez minutos. Depois, uma partida contra a ${esc(B.n)}.`:`Seu adversário ideal agora é <b>${esc(B.n)}</b> (${B.e}). Depois da partida, a análise mostra onde ela virou.`),'h');
+  const A=lv==='nunca'?[['graduation-cap','Aprender as regras','learn'],['swords','Jogar contra '+B.n,'play']]:[['swords','Jogar contra '+B.n,'play'],['puzzle','Fazer puzzles','pz']];
+  body.innerHTML=`<div class="ht-end">${A.map(([ic,t,a],j)=>`<button type="button" class="btn ${j?'':'pri lg'}" data-a="${a}">${icon(ic)}${esc(t)}</button>`).join('')}</div>`;
+  nb.hidden=true;sk.textContent='Explorar sozinho';
+  body.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;htEnd();if(a==='play')hmQuickGo(B.id);else if(a==='pz')location.hash='puzzles';else{location.hash='aberturas';setTimeout(()=>{const g=$('#learnGo');if(g&&g.offsetParent)g.click()},320)}}}
+ card.classList.remove('anim');void card.offsetWidth;card.classList.add('anim');
+ if(HT.tg){const mob=innerWidth<700,r=HT.tg.getBoundingClientRect();const top=mob?76:96;const need=mob?(r.top<top-8||r.bottom>innerHeight-htBottom()-card.offsetHeight-12):(r.top<70||r.bottom>innerHeight-card.offsetHeight-48);
+  if(need){HT.tg.style.scrollMarginTop=top+'px';HT.tg.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+ htPos();htFollow(700);
+ setTimeout(()=>{if(!HT.el)return;const f=HT.el.querySelector(st.k==='end'?'.ht-end .btn':'.ht-next:not([hidden])');if(f&&document.activeElement!==f)try{f.focus({preventScroll:true})}catch(e){}},60)}
+function htMove(body,nb){const lv=htLv(),M=HTMV[lv]||HTMV.ini;htSay(M.t);nb.textContent='Agora não';nb.className='btn sm ht-next';
+ body.innerHTML=`<div class="ht-board"><div class="ht-mini"></div></div><p class="ht-msg" aria-live="polite"></p>`;
+ const msg=body.querySelector('.ht-msg'),c=new Chess(M.fen),k=HT.i;let done=false,tries=0;
+ const bd=mkBoard(body.querySelector('.ht-mini'),{can:()=>!done&&HT.on&&HT.i===k,onMove:(f,to,p)=>{if(done)return;let m=null;try{m=c.move({from:f,to,promotion:p||'q'})}catch(e){}
+  if(!m){bd.set(c.fen(),null,{anim:false});return}
+  const ok=M.ok?M.ok(m,c):c.in_checkmate();
+  if(ok){done=true;bd.arrows=[];bd.marks={};bd.set(c.fen(),[m.from,m.to]);bd.badge={sq:m.to,c:'best'};bd.render&&bd.render();try{snd(c.in_checkmate()?'win':'correct')}catch(e){}htSay(M.good,'h');msg.textContent='';nb.textContent='Continuar';nb.className='btn pri sm ht-next';setTimeout(()=>{if(HT.el&&HT.i===k)try{nb.focus({preventScroll:true})}catch(e){}},50);htPosQ();return}
+  tries++;try{snd('wrong')}catch(e){}c.undo();bd.set(c.fen(),null,{anim:false});
+  if(tries>=2){bd.arrows=[[M.ar[0],M.ar[1],'#f2a33a']];bd.render&&bd.render();msg.textContent='Siga a seta.'}else msg.textContent=lv==='nunca'?'Esse não é um peão. Tente de novo.':'Ainda não é mate. Procure um xeque que o rei não consiga escapar.'}});
+ bd.set(c.fen(),null,{anim:false});if(lv==='nunca'){bd.arrows=[[M.ar[0],M.ar[1],'#f2a33a']];bd.render&&bd.render()}}
+function htPosQ(){if(!HT.raf&&HT.el)HT.raf=requestAnimationFrame(()=>{HT.raf=0;htPos()})}
+function htFollow(ms){const t0=performance.now();const f=()=>{if(!HT.el)return;htPos();if(performance.now()-t0<ms)HT.fol=requestAnimationFrame(f)};cancelAnimationFrame(HT.fol);HT.fol=requestAnimationFrame(f)}
+function htPos(){const el=HT.el;if(!el)return;const card=el.querySelector('.ht-card'),spot=el.querySelector('.ht-spot'),W=innerWidth,H=innerHeight,mob=W<700,cw=card.offsetWidth,ch=card.offsetHeight;let x,y;const tg=HT.tg&&HT.tg.isConnected?HT.tg:null;
+ el.classList.toggle('spotting',!!tg);
+ if(!tg){x=(W-cw)/2;y=mob?H-ch-htBottom():Math.max(12,(H-ch)/2)}
+ else{const r=tg.getBoundingClientRect(),p=8,sx=Math.max(4,r.left-p),sy=r.top-p,sw=Math.min(W-4,r.right+p)-sx,sh=r.height+p*2;spot.style.width=Math.round(sw)+'px';spot.style.height=Math.round(sh)+'px';spot.style.transform=`translate3d(${Math.round(sx)}px,${Math.round(sy)}px,0)`;
+  if(mob){x=(W-cw)/2;y=H-ch-htBottom();if(r.top>H*.5&&r.bottom>y)y=Math.max(70,Math.min(r.top-ch-16,H-ch-htBottom()))}
+  else{x=Math.min(Math.max(16,r.left),W-cw-16);y=r.bottom+16;if(y+ch>H-12){y=r.top-ch-16;if(y<12){x=r.right+18+cw<=W-12?r.right+18:Math.max(12,r.left-cw-18);y=Math.min(Math.max(12,r.top),H-ch-12)}}}}
+ card.style.transform=`translate3d(${Math.round(x)}px,${Math.round(Math.max(8,y))}px,0)`}
+startTour=function(){htStart()};
+/* porta de entrada: tabuleiro com um lance brilhante (só PC; decorativo) */
+function hmObArt(){const bg=document.getElementById('onb');if(!bg||bg.querySelector('.ob-art'))return;const a=document.createElement('div');a.className='ob-art';a.setAttribute('aria-hidden','true');
+ a.innerHTML=`<div class="ob-b"><div class="ob-board"></div></div><div class="ob-cap"><span class="ob-k">!!</span><span><b>Qb8+ · lance brilhante</b><small>Morphy, 1858. A análise marca lances assim nas suas partidas.</small></span></div>`;bg.appendChild(a);
+ if(innerWidth<960||innerHeight<600)return;try{const b=mkBoard(a.querySelector('.ob-board'),{static:true,nocoord:true,nofx:true});b.set('1Q2kb1r/p2n1ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 b k - 1 16',['b3','b8'],{anim:false});b.badge={sq:'b8',c:'brilliant'};b.render&&b.render()}catch(e){console.warn(e)}}
+setTimeout(()=>{try{if(typeof onbOpen==='function'&&!onbOpen._hm){const _o=onbOpen;onbOpen=function(){const r=_o.apply(this,arguments);try{hmObArt()}catch(e){}return r};onbOpen._hm=1;try{window.onbOpen=onbOpen}catch(e){}}if(document.getElementById('onb'))hmObArt()}catch(e){console.warn(e)}},0);
+/* hm-v2:js:end */
 function nextTip(){const r=S.cr||(S.pr?S.pr-200:800);const lv=r<1100?'b':r<1700?'i':'a';const L=TIPS2.t;let seen=S.tip2Seen||[];if(seen.length>=L.length-5)seen=[];let pool=L.map((x,i)=>[x,i]).filter(([x,i])=>!seen.includes(i));const mine=pool.filter(([x])=>x.l===lv||x.l==='m');if(mine.length&&Math.random()<.75)pool=mine;const [x,k]=pool[Math.floor(Math.random()*pool.length)];seen.push(k);S.tip2Seen=seen;save();return `<b>${rnd(TIPS2.o)}</b> ${x.t.replace(/^(Iniciante|Intermediário|Avançado|Mentalidade|Treino): /,(m,a)=>a==='Mentalidade'||a==='Treino'?'':'')}`}
 const SESS={start:Date.now(),homeN:0,lastTip:null,from:null};
 function homeSay(){const c=VIEWS.inicio.c;if(!c)return;SESS.homeN++;if(SESS.homeN===1&&S.homeMsg&&Date.now()-(S.homeAt||0)<30*6e4){SESS.lastMsg=S.homeMsg;SESS.lastAt=S.homeAt;VS.homeNext=Date.now()+30000+Math.random()*60000;c.say(S.homeMsg,'n','',true);return}const away=S.lastSeen?Date.now()-S.lastSeen:Infinity;const h=new Date().getHours();let msg,speakIt=false;
