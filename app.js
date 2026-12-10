@@ -294,7 +294,7 @@ function lvSay(h,el){lvStop();const parts=lvSplit(h);LV.el=el;LV.q=parts.map(lvP
  if(el){el.innerHTML=parts.map((p,i)=>`<span class="sn" data-n="${i}">${p}</span>`).join(' ');el.classList.toggle('lvon',lvOn())}
  if(lvOn()&&LV.q.length)lvGo();else lvUI()}
 function lvGo(){LV.paused=false;LV.busy=true;const tk=++LV.tok;lvUI();lvNext(tk)}
-function lvMark(i){if(!LV.el)return;LV.el.querySelectorAll('.sn').forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('dn',i<0||j<i)});if(i<0)LV.el.classList.remove('lvon');else LV.el.classList.add('lvon')}
+function lvMark(i){if(!LV.el)return;LV.el.querySelectorAll('.sn').forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('dn',i<0||j<i)});if(i<0)LV.el.classList.remove('lvon');else LV.el.classList.add('lvon');try{const on=LV.el.querySelector('.sn.on'),sc=on&&on.closest('#learnCoach');if(sc&&sc.scrollHeight>sc.clientHeight+2){const d=on.getBoundingClientRect().top-sc.getBoundingClientRect().top-8;sc.scrollBy({top:d,behavior:'smooth'})}}catch(e){}}
 function lvNext(tk){if(tk!==LV.tok||LV.paused)return;if(!lvVis()){lvStop();return}const i=LV.i;if(i>=LV.q.length){LV.busy=false;lvMark(-1);lvUI();return}
  lvMark(i);const t=LV.q[i],r=lvRate(),est=t.length*1000/(17*r)+120,t0=Date.now();let done=0,w=0;LV.t0=t0;
  const fin=()=>{if(done)return;done=1;clearTimeout(w);if(tk!==LV.tok||LV.paused)return;LV.i++;setTimeout(()=>lvNext(tk),/[.!?…]$/.test(t)?170:80)};
@@ -3862,7 +3862,11 @@ function lrMarks(){bLearn.marks={...LR.hl};if(!LR.c)LR.stars.forEach(s=>bLearn.m
 function lrArrow(a){const c=LCOL[a[2]]||a[2]||'#4f8fd6';bLearn.arrows.forEach(x=>x[4]=0);bLearn.arrows.push([a[0],a[1],c,0,S.set.anim?1:0]);bLearn.render()}
 function lrIn(){if(!S.set.anim)return;['#learnCoach .cb','#lrQ'].forEach(q=>{const e=$(q);if(e&&!e.hidden)try{e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'})}catch(x){}})}
 function lrProg(){const N=LR.S.length;$('#lrSteps').innerHTML=LR.S.map((s,i)=>`<i class="${LR.fin||i<LR.si?'dn':i===LR.si?'on':''}${i<=LR.max&&i!==LR.si?' go':''}" data-st="${i}" title="${esc(lrKind(s))}"></i>`).join('');
- $('#lrStepT').innerHTML=LR.fin?`<b>Aula concluída</b>`:`Passo ${LR.si+1} de ${N} · <b>${lrKind(LR.S[LR.si])}</b>`}
+ $('#lrStepT').innerHTML=LR.fin?`<b>Aula concluída</b>`:`Passo ${LR.si+1} de ${N} · <b>${lrKind(LR.S[LR.si])}</b>`;lrList()}
+function lrList(){const el=$('#lrList');if(!el)return;const cur=LESSONS[LR.i];if(!cur){el.innerHTML='';return}const k=lmod(cur),M=LMODS.find(m=>m[0]===k),L=LESSONS.map((l,i)=>[l,i]).filter(([l])=>lmod(l)===k),sl=S.learn||{},dn=L.filter(([l])=>sl[l.id]).length;
+ el.innerHTML=`<div class="lrl-h"><span>${esc(M?M[1]:'Unidade')}</span><b>${dn}/${L.length}</b></div><div class="lrl-b">${L.map(([l,i])=>{const d=sl[l.id],on=i===LR.i;return `<button type="button" class="lrl-i${on?' on':''}${d?' dn':''}" data-lri="${i}"><span class="ic"><i data-p="${l.p}"></i></span><span class="nm">${esc(l.n)}</span><span class="st">${d&&!on?icon('check'):on?'Agora':''}</span></button>`}).join('')}</div>`;
+ el.onclick=e=>{const b=e.target.closest('[data-lri]');if(!b)return;const i=+b.dataset.lri;if(i===LR.i)return;snd('click');lrOpen(i)};
+ const B=el.querySelector('.lrl-b'),on=el.querySelector('.on');if(B&&on)B.scrollTop=Math.max(0,on.offsetTop-B.offsetTop-B.clientHeight/2+on.offsetHeight/2)}
 /* frase j>=from que cita a casa sq (Dd8, Dxf7, e5...) */
 function lvSq(sq,from){const q=LV.q||[],re=new RegExp('(?<![a-h])'+sq+'(?!\\d)');for(let j=from;j<q.length;j++)if(re.test(q[j]))return j;return -1}
 /* âncora (índice de frase) para cada seta/lance: fixa (arAt/mvAt) ou a 1a frase que cita a casa de destino/origem; lances começam no 'Veja' */
