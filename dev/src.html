@@ -3446,36 +3446,34 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
  <header class="mtop" id="mtop"></header>
  <main>
   <!-- HOME -->
-  <section class="view" id="v-inicio">
-   <div class="hx-hero" id="hxHero">
-    <div class="hx-copy">
-     <div class="hx-date" id="hiDate"></div>
-     <div class="hx-hi" id="hxHi">Bom treino.</div>
-     <h1 class="hx-h1">Jogue. Erre. <em>Entenda por quê.</em></h1>
-     <p class="hx-sub">O Fenrir analisa cada partida sua com Stockfish, de graça, direto no navegador.<span class="hx-dk"> Seus erros viram puzzles para você não repetir.</span></p>
-     <div class="hx-cta"><a class="btn pri lg hx-play" href="#jogar" id="hvPlay"><svg class="i" data-i="swords"></svg>Jogar agora</a><a class="btn lg hx-an" href="#analise" id="hvAn"><svg class="i" data-i="scan-search"></svg>Analisar grátis</a></div>
-     <div class="hx-proof"><span><svg class="i" data-i="check"></svg>Grátis</span><span><svg class="i" data-i="check"></svg>Sem cadastro</span><span><svg class="i" data-i="check"></svg>Análise lance a lance</span></div>
-     <div class="hx-coachd" id="hxCoachD"><div class="coach" id="homeCoach"></div></div>
+  <section class="view hv2" id="v-inicio">
+   <div class="hm-hero" id="hxHero">
+    <div class="hm-copy">
+     <p class="hm-hi" id="hxHi">Bom treino.</p>
+     <h1 class="hm-h1">Jogue. Erre.<br><em>Entenda por quê.</em></h1>
+     <p class="hm-sub">Bots do seu nível, puzzles e análise com Stockfish, lance a lance. Grátis, direto no navegador.</p>
+     <div class="hm-cta" id="hmCta"><a class="btn pri lg hm-play" href="#jogar" id="hvPlay"><svg class="i" data-i="swords"></svg>Jogar agora</a><button class="hm-quick" type="button" id="hmQuick" hidden></button></div>
+     <div class="hm-proof" id="hmProof"></div>
     </div>
-    <div class="hx-stage">
+    <div class="hx-stage hm-stage">
      <div class="hx-board" id="hxBoard"><div id="demoBoard"></div><div class="hx-ovl" id="hxOvl"></div></div>
      <div class="hx-cap" id="hxCap"><span class="hx-cap-t"><b id="hxCapN">Partidas históricas</b><span id="hxCapP">ao vivo no tabuleiro</span></span><button class="hx-cap-go" id="hxCapGo" type="button" hidden><svg class="i" data-i="play"></svg><span>Ver partida</span></button><i class="hx-cap-bar"><i id="hxCapBar"></i></i></div>
     </div>
    </div>
+   <nav class="hm-paths" id="hmPaths" aria-label="Treinar"></nav>
+   <div class="hm-coach hm-coachm" id="hxCoachM"></div>
    <div class="hx-today" id="hxToday"></div>
-   <div class="hx-coachm" id="hxCoachM"></div>
-   <div class="stats" id="homeStats" hidden></div>
-   <div class="hx-sec hx-duo" id="hxDuo"></div>
-   <div class="hx-pair">
-    <div class="hx-sec hx-potd" id="hxPotd"><div class="hx-sh"><h2><svg class="i" data-i="calendar-days"></svg>Puzzle do dia</h2><span class="hx-tag">+30 XP</span></div><div class="potd"><div class="mini" id="potdBoard"></div><div class="potdi"><p class="mut" id="potdTxt" style="margin-top:0"><span class="hx-skl"></span><span class="hx-skl" style="width:60%"></span></p><div class="row" style="gap:8px"><button class="btn sm" id="potdHint" hidden><svg class="i" data-i="lightbulb"></svg>Dica</button><button class="btn sm" id="potdRe" hidden><svg class="i" data-i="rotate-ccw"></svg>De novo</button><button class="btn sm ghost" id="potdGo"><svg class="i" data-i="maximize"></svg>Abrir grande</button></div></div></div></div>
-    <div class="hx-sec hx-xr"><div class="card hxr" id="homeXr"></div></div>
+   <div class="hm-row">
+    <div class="hm-potd" id="hxPotd"><div class="hm-sh"><h2>Puzzle do dia</h2><span class="hm-tag">+30 XP</span></div><div class="potd"><div class="mini" id="potdBoard"></div><div class="potdi"><p class="mut" id="potdTxt" style="margin-top:0"><span class="hx-skl"></span><span class="hx-skl" style="width:60%"></span></p><div class="row" style="gap:8px"><button class="btn sm" id="potdHint" hidden><svg class="i" data-i="lightbulb"></svg>Dica</button><button class="btn sm" id="potdRe" hidden><svg class="i" data-i="rotate-ccw"></svg>De novo</button><button class="btn sm ghost" id="potdGo"><svg class="i" data-i="maximize"></svg>Abrir grande</button></div></div></div></div>
+    <div class="hm-side"><div class="hx-duo" id="hxDuo"></div><div class="hm-recent" id="hmRecent" hidden></div><div class="hm-coach hm-coachd" id="hxCoachD"><div class="coach" id="homeCoach"></div></div></div>
    </div>
-   <div class="hx-sec hx-week" id="hxWeek"></div>
-   <div class="hx-sec hx-hist" id="hxHist">
-    <div class="hx-hcol"><div class="hx-sh"><h2><svg class="i" data-i="chart-line"></svg>Últimas análises</h2></div><div class="list" id="homeGames"></div><div class="trophy" id="homeTrophy"></div></div>
-    <div class="hx-hcol hx-news"><div class="hx-sh"><h2><svg class="i" data-i="newspaper"></svg>Novidades do xadrez</h2><span class="hx-tag" id="newsUpd">ao vivo</span></div><div class="list" id="homeNews"><span class="hx-skl"></span><span class="hx-skl"></span><span class="hx-skl" style="width:70%"></span></div></div>
+   <div class="hm-legacy" style="display:none!important" aria-hidden="true">
+    <div id="hiDate"></div><div class="stats" id="homeStats" hidden></div>
+    <div class="hx-xr"><div class="card hxr" id="homeXr"></div></div>
+    <div class="hx-week" id="hxWeek"></div>
+    <div class="hx-hist" id="hxHist"><div class="hx-hcol"><div class="list" id="homeGames"></div><div class="trophy" id="homeTrophy"></div></div><div class="hx-hcol hx-news"><span id="newsUpd"></span><div class="list" id="homeNews"></div></div></div>
+    <div id="homeMissions" hidden></div><span id="missReset" hidden></span><div id="homeTiles" hidden></div>
    </div>
-   <div id="homeMissions" hidden></div><span id="missReset" hidden></span><div id="homeTiles" hidden></div>
    <div class="hnext" id="homeNext" hidden></div>
   </section>
 
