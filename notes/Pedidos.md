@@ -319,3 +319,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 10/12 Online: reconexão após refresh/fechar app corrigida (convidado não escutava conexões; retry sobrescrevia conexão aberta); volta automática à partida (<5 min); lance perdido pede estado; premove online testado ok; site e APK usam o mesmo PeerJS.
 - 10/12 Partida rápida: refresh dos 2 lados reconecta (id certo salvo; convidado escuta conexões).
 - 10/12 Segurança: foto do adversário só aceita data:image base64 válido (fechava XSS por atributo). Varredura de telas PC/mobile sem erros JS nem overflow.
+- 10/12 Robô novo (4 grades em dev/art/robo): R2-Xeque (azul), TurboFish (âmbar), Neuron-X (vermelho, aura) e Glitch (verde, peças) trocados pelos SVGs bugados com 4 reações cada; Bot Personalizado agora muda a aura (4 níveis) conforme o rating da barra. Gerador: dev/mkbot.py.
