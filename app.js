@@ -1878,7 +1878,7 @@ const OFFQ={};async function offAcc(H){try{if(!onWeb)return;const L=H.Link||'';i
 async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';let c,fens=[],moves=[],H={};
  if(startFen){fens=[startFen];H={White:'Posição',Black:'',Result:''}}
  else{c=loadGame(pgn||'');if(!c){$('#anErr').textContent='Não consegui ler esse PGN. Confira se copiou a partida inteira.';snd('illegal');return}H=c.header();const hist=c.history({verbose:true});const s=new Chess(H.FEN||undefined);fens.push(s.fen());for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}}
- const tok=++AN.token;POOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;
+ const tok=++AN.token;window._bseen=new Set();POOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;
  AN.data={fens,moves,H,you,evs:[],cls:[],pgn,done:false,acc:{}};AN.ply=0;
  $('#anInput').hidden=true;$('#anRun').hidden=false;$('#anRetryRow').hidden=true;$('#anSum').innerHTML='';$('#anKey').innerHTML='<p class="mut small" style="margin:0">Os momentos-chave aparecem quando a análise terminar.</p>';$('#anTabs').hidden=!moves.length;anTab('moves');$('#anProg').hidden=false;$('#anProgN').textContent='0%';$('#anProgB').style.width='0';bAn.setFlip(you==='b');
  AN._cm=0;anNames();anShow();window.scrollTo(0,0);anCoach.say('Analisando a partida. Leva só alguns segundos.','t');
@@ -4701,7 +4701,7 @@ function brCine(b,el,fxl,sq,x,y,f){const col='#26c2a3',L=x*12.5,T=y*12.5,cx=(L+6
   try{if(navigator.vibrate&&S.set.hap)navigator.vibrate(D3?[26,40,30]:[20])}catch(e){}
  },LIFT+FL);
  brVO(2)}
-function brFx(b,el,fxl,sq,x,y,big,f,first,ft){if((S.set.brStyle||'cine')!=='classico'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&first!==false&&!ft){return brCine(b,el,fxl,sq,x,y,f)}const col='#26c2a3',L=x*12.5,T=y*12.5,mk=(cls,st='')=>{const e=document.createElement('div');e.className=cls;e.style.cssText=`left:${L}%;top:${T}%;--c:${col};`+st;fxl.appendChild(e);return e};
+function brFx(b,el,fxl,sq,x,y,big,f,first,ft){if((S.set.brStyle||'cine')!=='classico'&&S.set.anim!==false&&first!==false&&!ft){return brCine(b,el,fxl,sq,x,y,f)}const col='#26c2a3',L=x*12.5,T=y*12.5,mk=(cls,st='')=>{const e=document.createElement('div');e.className=cls;e.style.cssText=`left:${L}%;top:${T}%;--c:${col};`+st;fxl.appendChild(e);return e};
  const rm=(e,ms)=>setTimeout(()=>e.remove(),ms),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const pc=b.els&&b.els[sq];const pop=(cls,ms)=>{if(!pc||!pc.dataset.p)return;const k=mk('mfx '+cls);k.dataset.p=pc.dataset.p;pc.style.opacity='0';setTimeout(()=>{k.remove();pc.style.opacity=''},ms)};
  const id=ft||(first===false?0:BRV.pick(big)),fx=f?f[0]:x,fy=f?f[1]:y;
