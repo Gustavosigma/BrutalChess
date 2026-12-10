@@ -6065,6 +6065,12 @@ const live=()=>{const l=document.getElementById('playLive');return l&&!l.hidden}
 const ic=n=>`<svg class="i" data-i="${n}"></svg>`;
 function stack(){try{const ids=[];const p=PL&&PL.bot&&PL.bot.id;if(p)ids.push(p);for(const b of BOTS){if(ids.length>=3)break;if(!ids.includes(b.id))ids.push(b.id)}const h=ids.map(id=>avImg(id,'n','')).join('');if(h.indexOf('<img')>=0)return`<span class="ph-st">${h}</span>`}catch(e){}return`<span class="ic">${ic('bot')}</span>`}
 /* @js-rest: inserir código novo desta área logo abaixo (escopo global do app) */
+/* ===== rest_ui (js) ===== */
+(function(){
+ try{new MutationObserver(ms=>{if(!document.querySelector('.modal.sheet'))return;for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&n.classList.contains('mux-tip'))n.remove()}).observe(document.body,{childList:true})}catch(e){}
+ try{const a=document.getElementById('pfAch');if(a&&!document.getElementById('pfAchMore')){const b=document.createElement('button');b.type='button';b.id='pfAchMore';b.className='pfmore';b.textContent='Ver todas as conquistas';a.after(b);b.onclick=()=>{const on=a.classList.toggle('all');b.textContent=on?'Mostrar menos':'Ver todas as conquistas'}}}catch(e){}
+})();
+/* ===== /rest_ui (js) ===== */
 function build(){const S0=document.getElementById('playSetup');if(!S0)return;let h=document.getElementById('playHub');if(!h){h=document.createElement('div');h.id='playHub';S0.prepend(h)}
  const nb=(typeof BOTS!=='undefined'&&BOTS.length)||0;let n=1;
  const card=(k,a,top,t,s,g)=>`<button class="ph-c" data-k="${k}" style="--a:${a};--n:${n++}">${top}<span class="tx"><b>${t}</b><small>${s}</small></span><span class="gl">${g}</span></button>`;

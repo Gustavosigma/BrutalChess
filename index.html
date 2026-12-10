@@ -3120,6 +3120,87 @@ html,body{overflow-x:clip}
 .fxdt-art::after{outline:3px solid #ff6a2b;outline-offset:3px;animation:fxdtP 2.4s ease-in-out infinite}
 .fxdt-art::before{animation:fxdtP 2.4s ease-in-out 1.2s infinite}
 /* @css-rest: inserir código novo desta área logo abaixo */
+/* ===== rest_ui: Torneios, Assistir, Arena, Perfil, Mais, modais e toasts ===== */
+.modal:not(.apwide)>.x+h2{text-transform:none!important;letter-spacing:-.005em!important;font:800 20px/1.2 var(--wm)!important;padding:0 40px;text-wrap:balance;justify-content:center}
+.modal.apwide>h2{text-transform:none;letter-spacing:0}
+@media (max-width:420px){.modal:not(.apwide)>.x+h2{font-size:18px!important}}
+.msh-l>.msh-v input{accent-color:var(--g)}
+@media (min-width:981px){
+ #toasts{top:auto;bottom:16px;left:16px;right:auto;transform:none;align-items:flex-start;width:auto;max-width:380px}
+ #toasts .toast{animation:bcTup .32s var(--ease),bcTdn .3s 2.6s forwards!important}
+}
+@keyframes bcTup{from{opacity:0;transform:translateY(12px)}}
+@keyframes bcTdn{to{opacity:0;transform:translateY(8px)}}
+@media (max-width:600px){
+ #trTabs{flex-wrap:nowrap}
+ #trTabs button{flex:1 1 auto;padding:8px;font-size:13px}
+ #cupTier{display:grid!important;grid-template-columns:1fr 1fr}
+}
+.tvcard{background:var(--s1);border:1px solid var(--ln);border-radius:14px;box-shadow:none}
+.tvtabs button.on{background:var(--s4);color:var(--ink);box-shadow:inset 0 -2px 0 var(--br)}
+.livedot{position:relative;box-shadow:none;animation:none}
+.livedot::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:bcLive 1.6s ease-out infinite}
+@keyframes bcLive{from{transform:scale(1);opacity:.55}to{transform:scale(2.6);opacity:0}}
+#legGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+#legGrid .legend{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:6px;align-items:start;padding:14px}
+#legGrid .legend>.mini{grid-row:1/5;width:100%;max-width:none;margin:0}
+#legGrid .legend>:not(.mini){grid-column:2;min-width:0}
+#legGrid .legend h3{font-size:15px}
+#legGrid .legend:hover{transform:translateY(-2px)}
+#legGrid .legend>p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.4}
+@media (max-width:600px){#legGrid .legend{grid-template-columns:88px minmax(0,1fr);column-gap:12px;padding:12px}#legGrid .legend>p{-webkit-line-clamp:2}}
+#legGrid .legend>.btn{justify-self:start;align-self:end;font-size:13px!important;margin-top:auto;background:none!important;box-shadow:none!important;border:0!important;color:var(--br)!important;padding:2px 0!important;min-height:0!important;text-shadow:none!important;transform:none!important}
+#legGrid .legend:hover>.btn{color:#ff7a5c!important}
+#v-assistir>.grid.g2>.card:first-child{grid-column:1/-1}
+#bcList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
+@media (max-width:600px){
+ .tvcard{padding:12px}
+ .tvtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+ .tvtabs::-webkit-scrollbar{display:none}
+ .tvtabs button{flex:none;padding:7px 11px}
+ .tvpl{padding:8px 10px}
+ .tvpl-top{gap:10px}
+ .tvav{width:36px;height:36px}.tvini{font-size:13px}
+ .tvnm>div{flex-wrap:nowrap;min-width:0}
+ .tvnm b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .tvnm>.small{display:none}
+ .tvclk{font-size:19px;padding:6px 9px;min-width:64px}
+}
+@media (min-width:901px){
+ #arGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #arGrid .arc{border-right:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+ #arGrid .arc:nth-child(2n){border-right:0}
+}
+@media (min-width:1280px){
+ #arGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #arGrid .arc:nth-child(2n){border-right:1px solid rgba(255,255,255,.08)}
+ #arGrid .arc:nth-child(4n){border-right:0}
+ #arGrid .arc{padding:20px 18px 22px}
+ #arGrid .art b{font-size:20px}
+ #arGrid .art span{font-size:13.5px}
+ #arGrid .art small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.fxdt-art::before,.fxdt-art::after{width:min(120px,40%);height:auto;aspect-ratio:1}
+#pfAch{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+#pfAch .pa{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;text-align:left;gap:4px 10px;padding:8px 10px;border-radius:10px}
+#pfAch .pa:hover{transform:none}
+#pfAch .pa-m{grid-row:1/3;width:30px;height:30px}
+#pfAch .pa-m svg{width:15px;height:15px}
+#pfAch .pa b{grid-column:2/4;grid-row:1;font-size:12.5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#pfAch .pa small{grid-column:3;grid-row:2;font-size:10.5px;font-variant-numeric:tabular-nums}
+#pfAch .pa .pr{grid-column:2;grid-row:2;width:100%}
+#pfAch .pa.done small{grid-column:2/4;grid-row:2}
+#pfAch:not(.all) .pa:nth-child(n+9){display:none}
+.pfmore{display:block;width:100%;margin-top:10px;padding:9px;border:1px solid var(--ln);border-radius:10px;background:none;color:var(--mut);font:700 13px var(--font);cursor:pointer;transition:background .15s,color .15s}
+.pfmore:hover{color:var(--ink);background:var(--s2)}
+#pfAch:not(:has(.pa:nth-child(9)))+.pfmore{display:none}
+@media (max-width:600px){
+ #pfRec{grid-template-columns:1fr 1fr;column-gap:12px}
+ #pfRec .rec{grid-template-columns:18px minmax(0,1fr);column-gap:8px}
+ #pfRec .rec .small{font-size:12px;line-height:1.25}
+ #pfAch{grid-template-columns:1fr 1fr}
+}
+/* ===== /rest_ui ===== */
 @keyframes fxdtP{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 
 /* ===== Aulas PC: trilha v4 — bloco único; paleta FIXA (não depende do tema do tabuleiro) ===== */
@@ -3724,4 +3805,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=6c4e5cca"></script>
+<script src="app.js?v=6a213253"></script>
