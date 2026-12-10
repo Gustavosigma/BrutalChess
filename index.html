@@ -873,6 +873,7 @@ img.fen[data-m="a"]{animation:wAngry 1.6s ease-in-out infinite!important}
 img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinite!important}
 @keyframes wExpr{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-3deg) translateY(-2px)}65%{transform:rotate(2.5deg) translateY(0)}}
 @keyframes wAngry{0%,100%{transform:translateX(0) rotate(0)}8%{transform:translateX(-2px) rotate(-1.5deg)}16%{transform:translateX(2px) rotate(1.5deg)}24%{transform:translateX(0) rotate(0)}60%{transform:translateY(-1px) scale(1.01)}}
+/* @css-home: inserir código novo desta área logo abaixo */
 @keyframes wSurp{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-5px) scale(1.03)}40%{transform:translateY(0) scale(.99)}}
 @media (prefers-reduced-motion:reduce){img.fen[data-m]{animation:none!important}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:380;width:100%;height:100%}
@@ -2016,6 +2017,7 @@ body.dkb .hx-board #demoBoard .pc[data-p^="b"]{filter:drop-shadow(0 0 .15cqw #ff
 @keyframes hxFall{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translateY(var(--fy,420px)) rotate(var(--r,180deg))}}
 .hx-peek{position:absolute;left:-8px;bottom:-14px;width:78px;height:78px;z-index:9;animation:hxPeek 3.6s var(--hx-sp) forwards;transform:translateZ(30px)}
 .hx-peek img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px #000a)}
+/* @css-play: inserir código novo desta área logo abaixo */
 @keyframes hxPeek{0%{opacity:0;transform:translate3d(-10px,30px,30px) rotate(-12deg)}15%{opacity:1;transform:translate3d(0,0,30px) rotate(-4deg)}85%{opacity:1;transform:translate3d(0,0,30px) rotate(-4deg)}100%{opacity:0;transform:translate3d(-10px,30px,30px) rotate(-12deg)}}
 .hx-cap{position:relative;display:flex;align-items:center;gap:12px;margin:26px 6px 0;padding:0 0 10px;min-height:44px}
 .hx-cap-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
@@ -3117,6 +3119,7 @@ html,body{overflow-x:clip}
 .fxdt-art::before,.fxdt-art::after{content:"";width:120px;height:120px;flex:none;background-size:50% 50%!important;border-radius:6px;background:conic-gradient(#ebecd0 25%,#779556 0 50%,#ebecd0 0 75%,#779556 0) 0 0/25% 25%;box-shadow:0 8px 20px #0007}
 .fxdt-art::after{outline:3px solid #ff6a2b;outline-offset:3px;animation:fxdtP 2.4s ease-in-out infinite}
 .fxdt-art::before{animation:fxdtP 2.4s ease-in-out 1.2s infinite}
+/* @css-rest: inserir código novo desta área logo abaixo */
 @keyframes fxdtP{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 
 /* ===== Aulas PC: trilha v4 — bloco único; paleta FIXA (não depende do tema do tabuleiro) ===== */
@@ -3721,4 +3724,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script src="apkver.js" onerror="this.remove()"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=58b50e31"></script>
+<script src="app.js?v=0b1f633e"></script>
