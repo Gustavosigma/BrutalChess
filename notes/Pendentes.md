@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [x] 10/12 APK: atualizar app falha ("permita Instalar apps desconhecidos" mas a permissão não aparece em Permissões) → corrigir manifest/intent e texto de ajuda. Menu Mais (celular): separar Configurações de Personalização (painel confuso).
 - [x] 10/12 Toasts (conquista/XP) com cara de IA (ícone amarelo em quadrado, caixa pesada) → estilo discreto chess.com.
 - [x] 10/12 Bots: agrupar estilo chess.com com nomes fortes por grupo (ex.: criaturas — vampiro, ogro, lobisomem juntos); bot personalizável com barra deslizante de nível (sem digitar).
 - [ ] 10/12 Análise URGENTE: [x] fala 1x por lance; brilhante na análise do PC sem os efeitos 3D da prévia e com 2 símbolos !! duplicados (feio). Agente revisor (pedido explícito) com olhar de usuário novo.
