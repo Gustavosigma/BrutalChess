@@ -4002,7 +4002,7 @@ function puxAbAgain(){snd('click');document.querySelectorAll('.modalbg').forEach
  startGame(false,PL.start,PL.bot,PL.start?PL.you:null)}
 function puxAbBack(){snd('click');document.querySelectorAll('.modalbg').forEach(m=>{if(m.querySelector('#abAg'))m.remove()});if(PL.net)netClose();goNew()}
 function puxAbortModal(){document.querySelectorAll('.modalbg').forEach(m=>{if(m.querySelector('#goAn,#lpAn,#abAg'))m.remove()});const o=PL.lastGO||{},net=PL.net;
- const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><div class="pab-ic">${icon('circle-stop')}</div><div class="go-t">Partida abortada</div><p class="pab-l">${esc(o.msg||'')}</p><div class="pab-n">${icon('check')}Não conta como derrota</div><button class="btn pri wide lg" id="abAg">${icon('rotate-ccw')}Jogar de novo</button><button class="btn wide" id="abBk">${icon('arrow-left')}Voltar</button>`,'gom pab');
+ const M=modal(`<div class="gx-hd"><button class="iconbtn gx-ib gx-x" data-close aria-label="Fechar">${icon('x')}</button><div class="gx-t">Partida abortada</div>${o.msg?`<div class="gx-r">${esc(o.msg)}</div>`:''}<div class="gx-m"><span class="gx-ok">${icon('check')}Não conta como derrota</span></div></div><button class="btn pri wide lg" id="abAg">Jogar de novo</button><div class="gx-b one"><button class="btn" id="abBk">Voltar</button></div>`,'gom gx');
  M.el.querySelector('#abAg').onclick=()=>{M.close();puxAbAgain()};M.el.querySelector('#abBk').onclick=()=>{M.close();puxAbBack()};return M}
 /* botão Desistir vira Abortar enquanto ninguém completou o 1º lance */
 function puxResignLbl(){const b=$('#pResign');if(!b)return;const ab=puxAbortable();if(b._ab===ab&&b.firstChild)return;b._ab=ab;b.innerHTML=icon(ab?'circle-stop':'flag')+'<span>'+(ab?'Abortar':'Desistir')+'</span>';b.title=ab?'Abortar: não conta como derrota':'Desistir';b.setAttribute('aria-label',ab?'Abortar partida':'Desistir');b.classList.toggle('pux-ab',ab)}
@@ -4876,8 +4876,8 @@ verdictRun=async function(){const t=++VD.tok;const C=PL.c;if(!C)return;const hv=
  const win=(res==='1-0'&&you==='w')||(res==='0-1'&&you==='b'),draw=res==='1/2-1/2';
  const worst=bl.slice().sort((a,b)=>b.loss-a.loss)[0]||er.slice().sort((a,b)=>b.loss-a.loss)[0]||null;
  let head;const wd=worst?why(worst):null;
- if(res==='*')head='Partida interrompida. Mesmo assim dá para tirar lições dela.';
- else if(win)head=!bl.length?(er.length?`Vitória sem erros graves. ${er.length===1?'Só um deslize':'Alguns deslizes'} no meio, nada que o adversário aproveitou.`:'Vitória limpa: nenhum erro grave do começo ao fim.'):`Vitória, mas com sustos: ${bl.length===1?'um erro grave':bl.length+' erros graves'} que o adversário não puniu.`;
+ if(res==='*')head='Partida interrompida, mas ainda dá para aprender com ela.';
+ else if(win)head=!bl.length?(er.length?`Vitória sem erros graves, só ${er.length===1?'um deslize':'alguns deslizes'} que o adversário não aproveitou.`:'Vitória limpa, sem nenhum erro grave.'):`Vitória com sustos: ${bl.length===1?'um erro grave':bl.length+' erros graves'} que o adversário não puniu.`;
  else if(draw)head=worst&&worst.b>=.6?`Empate que podia ser vitória: a vantagem escapou no ${tag(worst)}.`:'Empate justo, sem erro grave decisivo.';
  else head=worst?`A partida virou no ${tag(worst)}${wd?`: ${wd}`:worst.a<.2?': depois dele a posição ficou perdida':''}.`:'Derrota sem erro grosseiro: o adversário foi mais preciso nos detalhes.';
  const pts=[];
@@ -4886,13 +4886,14 @@ verdictRun=async function(){const t=++VD.tok;const C=PL.c;if(!C)return;const hv=
  if(miss)pts.push({k:'miss',h:`No ${gmOrd(gmNum(miss.prev.i))} lance o adversário errou (${gmFig(miss.prev.m.san,miss.prev.m.color)}) e você deixou passar.${bestTxt(miss.x)}`});
  if(top&&pts.length<2)pts.push({k:top.mate||top.punish>=.2?'great':'best',h:topTxt(top),ply:top.x.i+1});
  const errs=mine.filter(x=>x.loss>=.1&&LN[x.i]&&LN[x.i].best&&LN[x.i].best!==x.m.from+x.m.to+(x.m.promotion||'')).map(x=>({fen:fens[x.i],best:LN[x.i].best}));
- VD.st={head,pts:pts.slice(0,2),accY,accO,nBl:bl.length,nEr:er.length,pgn:PL.pgn,you:PL.local?'n':you,errs,best:top?{ply:top.x.i+1}:null,ms:Math.round(performance.now()-T0)};vdPaint()};
+ let cnt=null;try{cnt=gxCount(fens,hv,LN,N,you,C)}catch(e){}
+ VD.st={head,cnt,pts:pts.slice(0,2),accY,accO,nBl:bl.length,nEr:er.length,pgn:PL.pgn,you:PL.local?'n':you,errs,best:top?{ply:top.x.i+1}:null,ms:Math.round(performance.now()-T0)};vdPaint()};
 vdHtml2=function(){const v=VD.st;if(!v)return'';const fen=`<img class="vd2-f" src="${MASCOT.full||MASCOT.h}" alt="">`;
  if(v.wait)return `<div class="vd2">${fen}<div class="vd2-t"><div class="vd2-k">Veredito do Fenrir</div><p class="vd2-h vd2-w">Revendo sua partida<span class="vdw"></span></p><i class="vd2-sk"></i></div></div>`;
  const B=botById(PL.bot)||{},on=PL.net?(PL.net.opp||'adversário'):B.n||'adversário';const E=v.errs||[];
  return `<div class="vd2">${fen}<div class="vd2-t"><div class="vd2-k">Veredito do Fenrir${v.accY!=null?`<span class="vd2-acc">Precisão: você <b>${v.accY}%</b>${v.accO!=null?` · ${esc(on.split(' ')[0])} ${v.accO}%`:''}</span>`:''}</div><p class="vd2-h">${v.head}</p>${v.pts.map(p=>`<div class="vd2-p">${ic(p.k,16)}<span>${p.h}</span></div>`).join('')}${E.length?`<button class="vd2-lk" data-vdpz="game">${icon(v.pzDone?'puzzle':'wand-sparkles')}${v.pzDone?'Treinar meus erros':`Treinar ${E.length===1?'esse erro':'esses '+E.length+' erros'} como puzzle`}</button>`:''}</div></div>`};
 vdHtml=vdHtml2;
-vdPaint=function(){const old=$('#plVerdict');if(old)old.remove();const el=$('#goVd');if(!el)return;if(!VD.st){el.hidden=true;return}el.hidden=false;el.innerHTML=vdHtml2();fillIcons&&fillIcons(el)};
+vdPaint=function(){const old=$('#plVerdict');if(old)old.remove();if(gxPaint())return;const el=$('#goVd');if(!el)return;if(!VD.st){el.hidden=true;return}el.hidden=false;el.innerHTML=vdHtml2();fillIcons&&fillIcons(el)};
 
 /* ---------- desempenho ---------- */
 /* relógio: só toca o DOM quando o texto muda (antes: 10 escritas/s) */
@@ -5652,36 +5653,37 @@ muxSetup();try{if(PL.bot){muxList();muxHero()}}catch(e){}
 /* ---------- 2. Resultado da partida ---------- */
 const muxTc=()=>!PL.tc?'Livre':`${Math.round(PL.tc/60)}+${PL.inc||0}`;
 function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('.bubble,.fxcap').forEach(x=>x.remove());document.querySelectorAll('.modalbg').forEach(m=>{if(m.querySelector('#goAn,#lpAn'))m.remove()});
- const B=botById(PL.bot)||{},loc=PL.local&&!PL.net,you=PL.you,res=o.res,hw=gmHow(o),howT=hw[1],n=PL.c.history().length,nm=Math.ceil(n/2);
- const pl=s=>{if(loc)return {nm:PL.fr?(s==='w'?PL.fr.w:PL.fr.b):(s==='w'?'Brancas':'Pretas'),av:`<span class="go-pc">${pcI(s+'K')}</span>`,sub:s==='w'?'brancas':'pretas'};
-  if(s===you)return {nm:S.name||'Você',av:myAvHtml(),sub:PL.net?'você':(!PL.local&&S.cr?S.cr+'':'Nível '+lvlOf(S.xp))};
-  if(PL.net)return {nm:PL.net.opp||'Adversário',av:NET.oppPic&&PL.net.kind==='p2p'?`<img src="${esc(NET.oppPic)}" alt="">`:`<span class="go-l">${esc((PL.net.opp||'?')[0].toUpperCase())}</span>`,sub:PL.net.oppR?PL.net.oppR+'':'online'};
-  return {nm:B.n,av:`<img src="${avSrc(B.id,o.draw?'n':o.youWin?'s':'h')}" alt="">`,sub:B.e?B.e+'':''}};
- const L=loc?'w':you,R=L==='w'?'b':'w',won=s=>(res==='1-0'&&s==='w')||(res==='0-1'&&s==='b');
- const sc=s=>res==='1/2-1/2'?'½':res==='*'?'–':won(s)?'1':'0';
- const card=s=>{const p=pl(s);return `<div class="go-p${won(s)?' won':''}"><div class="go-av">${p.av}</div><div class="go-nm">${esc(p.nm)}</div><div class="go-sub">${esc(p.sub)}</div></div>`};
- const title=loc?(res==='1-0'?'Brancas vencem':res==='0-1'?'Pretas vencem':'Empate'):res==='*'?'Partida encerrada':o.draw?'Empate':o.youWin?'Você venceu!':'Você perdeu';
- const why=howT?howT.charAt(0).toUpperCase()+howT.slice(1):(o.msg||'').replace(/[.!]$/,'');
- const xt=[];if(o.youWin&&!PL.local&&PL.lastStars)xt.push(`<span class="go-stars">${[1,2,3].map(i=>`<i class="${i<=PL.lastStars?'on':''}">${icon('star')}</i>`).join('')}</span>`);
- if(!PL.local&&(S.wst||0)>=2&&o.youWin)xt.push(`<span class="go-fl">${icon('flame')}${S.wst} seguidas</span>`);
- if(false&&PL.net&&typeof serTxt==='function'&&serTxt())xt.push(`<span>${icon('trophy')}${esc(serTxt())}</span>`);
- /* números: rating · precisão · lances */
- const st=[];
- if(!loc){let v,sub='Rating';if(PL.net){const z=NET.ser;v=z&&(z.w+z.l+z.d)?`${serN(z.w+z.d/2)}–${serN(z.l+z.d/2)}`:(o.youWin?'1–0':o.draw?'½–½':'0–1');sub='Placar da série'}else if(PL.lastDR){v=`${S.cr}<em class="${PL.lastDR>0?'up':'dn'}">${PL.lastDR>0?'+':'−'}${Math.abs(PL.lastDR)}</em>`}else if(PL.capped){v=S.cr;sub='Máx. neste bot'}else if((PL.helps||0)>0){v=S.cr||null;sub='Sem pontos (ajuda)'}else if(PL.start){v=null}else{v=S.cr||null}if(v!=null)st.push(`<div><b>${v}</b><small>${sub}</small></div>`)}
- const accOk=n>=6&&!loc;if(PL.net&&!accOk){if(PL.tc)st.push(`<div><b>${fmtT(Math.max(0,(PL.t&&PL.t[you])||0))}</b><small>Seu relógio</small></div>`)}else if(accOk)st.push(`<div><b id="goAcc"><i class="mux-sk"></i></b><small>Sua precisão</small></div>`);
- st.push(`<div><b>${nm}</b><small>Lance${nm===1?'':'s'}</small></div>`);
- const kind=o.youWin?' win':o.draw?' draw':res==='*'?'':(loc?'':' loss');
- const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><div class="go-hd"><div class="go-t">${title}</div><div class="go-s"><b>${esc(why)}</b>${loc?'':' · '+muxTc()}${st.length>1?'':` · ${nm} lance${nm===1?'':'s'}`}</div></div>
-  <div class="go-vs">${card(L)}<div class="go-sc"><b>${sc(L)}</b><i>–</i><b>${sc(R)}</b></div>${card(R)}</div>
-  ${st.length>1?`<div class="mux-stats">${st.join('')}</div>`:''}
-  <div class="go-vd" id="goVd" hidden></div>
-  <button class="btn pri wide lg" id="goAn">${icon('search')}Revisão da partida</button>
-  <div class="go-b">${PL.trBack?`<button class="btn" id="goTr">${icon('trophy')}Torneio</button>`:`<button class="btn" id="goAgain">${icon('rotate-ccw')}Revanche</button>`}<button class="btn" id="goNew">${icon(loc?'swords':'users')}${loc?'Novo jogo':'Novo bot'}</button></div>`,'gom mux-go pgo'+kind);
+ const B=botById(PL.bot)||{},loc=PL.local&&!PL.net,res=o.res,n=PL.c.history().length;
+ const opp=PL.net?(PL.net.opp||'Adversário'):(B.n||'Adversário');
+ const title=res==='*'?'Partida encerrada':o.draw||res==='1/2-1/2'?'Empate':loc?(res==='1-0'?'Brancas venceram':'Pretas venceram'):o.youWin?'Você venceu':`${opp} venceu`;
+ let why=(gmHow(o)[1]||'').trim();if(o.why==='abort')why='pelo servidor';else if(why&&!/^(por|no|pela|pelo)\b/.test(why))why=why==='empate'?'':'por '+why;if(!why)why=(o.msg||'').replace(/[.!]$/,'');
+ /* uma informação-chave: rating (bots) ou placar da série (online) */
+ const mt=[];
+ if(PL.net){const z=NET.ser;if(z&&(z.w+z.l+z.d))mt.push(`Série <b>${serN(z.w+z.d/2)}–${serN(z.l+z.d/2)}</b>`)}
+ else if(!loc){if(o.youWin&&PL.lastStars)mt.push(`<span class="gx-st" aria-label="${PL.lastStars} de 3 estrelas">${[1,2,3].map(i=>`<i class="${i<=PL.lastStars?'on':''}">${icon('star')}</i>`).join('')}</span>`);
+  if(PL.lastDR)mt.push(`Rating <b>${S.cr}</b> <span class="${PL.lastDR>0?'up':'dn'}">${PL.lastDR>0?'+':'−'}${Math.abs(PL.lastDR)}</span>`);else if(o.youWin&&PL.capped)mt.push(`Rating <b>${S.cr}</b> · máximo neste bot`);else if((PL.helps||0)>0&&!PL.start)mt.push('Sem rating: você usou ajuda')}
+ const meta=mt.map(x=>`<span>${x}</span>`).join('');
+ const vd=!loc&&n>=6,chip=k=>`<div data-k="${k}"><span class="n">${ic(k,18)}<b><i class="gx-sk"></i></b></span><small>${CN[k]}</small></div>`;
+ const share=n>=4?`<button class="iconbtn gx-ib gx-sh" type="button" data-fxcard="go" aria-label="Compartilhar" title="Compartilhar">${icon('share-2')}</button>`:'';
+ const sec=PL.trBack?`<button class="btn" id="goTr">Torneio</button>`:`<button class="btn" id="goAgain">Revanche</button>`;
+ const kind=o.youWin?' win':o.draw?' draw':res==='*'||loc?'':' loss';
+ const M=modal(`<div class="gx-hd">${share}<button class="iconbtn gx-ib gx-x" data-close aria-label="Fechar">${icon('x')}</button><div class="gx-t">${esc(title)}</div>${why?`<div class="gx-r">${esc(why)}</div>`:''}${meta?`<div class="gx-m">${meta}</div>`:''}</div>
+  <div class="gx-co"><img src="${MASCOT.full||MASCOT.h}" alt=""><p class="gx-bb" id="gxSay">${vd?'<span class="gx-w">Revendo sua partida<i></i><i></i><i></i></span>':n<6&&!loc?'Partida curta. Na revisão você vê cada lance.':'Na revisão eu mostro onde a partida virou.'}</p></div>
+  ${vd?`<div class="gx-ch" id="gxChips">${['book','inaccuracy','miss'].map(chip).join('')}</div>`:''}
+  <button class="btn pri wide lg" id="goAn">Revisão da partida</button>
+  <div class="gx-b"><button class="btn" id="goNew">${loc?'Novo jogo':PL.net?'Nova online':'Novo bot'}</button>${sec}</div>`,'gom gx'+kind);
  const q=s=>M.el.querySelector(s);q('#goAn').onclick=()=>{M.close();goAn()};const ga=q('#goAgain');if(ga)ga.onclick=()=>{M.close();goAgain()};const gt=q('#goTr');if(gt)gt.onclick=()=>{M.close();location.hash='torneios'};
  q('#goNew').onclick=()=>{M.close();if(PL.net){netClose();onlineModal()}else{goNew();if(!loc)setTimeout(()=>{const g=mq('#botList');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},120)}};
- if(PL.net){const gn=q('#goNew');gn.innerHTML=icon('globe')+'Nova online';if(ga&&!(PL.net.kind==='p2p'&&PL.net.open&&PL.net.open()))ga.remove();else if(ga)ga.onclick=()=>{M.close();PL.net.rematch()}}
- try{vdPaint()}catch(e){}muxAcc();
- {const bg=M.el.closest('.modalbg');if(bg&&!(S.tips&&S.tips.rev)){const mo=new MutationObserver(()=>{if(bg.isConnected)return;mo.disconnect();setTimeout(()=>{if(curView!=='jogar')return;const t=[...document.querySelectorAll('#v-jogar button')].find(b=>/Revis/.test(b.textContent)&&b.getBoundingClientRect().width>4);if(t)muxTip('rev',t,'<b>Revisão</b>: veja lance a lance onde a partida virou.',{force:1})},450)});mo.observe(document.body,{childList:true})}}return M}
+ if(PL.net&&ga){if(!(PL.net.kind==='p2p'&&PL.net.open&&PL.net.open())){ga.remove();q('.gx-b').classList.add('one')}else ga.onclick=()=>{M.close();PL.net.rematch()}}
+ try{vdPaint()}catch(e){}
+ {const bg=M.el.closest('.modalbg')||M.el;if(bg&&!(S.tips&&S.tips.rev)){const mo=new MutationObserver(()=>{if(bg.isConnected)return;mo.disconnect();setTimeout(()=>{if(curView!=='jogar')return;const t=[...document.querySelectorAll('#v-jogar button')].find(b=>/Revis/.test(b.textContent)&&b.getBoundingClientRect().width>4);if(t)muxTip('rev',t,'<b>Revisão</b>: veja lance a lance onde a partida virou.',{force:1})},450)});mo.observe(document.body,{childList:true})}}return M}
+/* fim de partida: o Fenrir fala uma frase e os 3 números chegam juntos */
+function gxPaint(){const el=document.getElementById('gxSay');if(!el)return false;const v=VD.st;if(!v||v.wait)return true;
+ if(v.head&&el.dataset.h!==v.head){el.dataset.h=v.head;el.innerHTML=v.head;el.classList.remove('gx-in');void el.offsetWidth;el.classList.add('gx-in');fillIcons&&fillIcons(el)}
+ const ch=document.getElementById('gxChips');if(ch&&!ch.dataset.ok){if(!v.cnt){ch.remove()}else{ch.dataset.ok=1;ch.querySelectorAll('[data-k]').forEach(d=>{const b=d.querySelector('b');b.textContent=v.cnt[d.dataset.k]||0;b.classList.add('gx-in')})}}return true}
+/* contagem rápida (Livro, Imprecisão, Chance perdida) com a mesma classificação da revisão, sobre a análise rápida do veredito */
+function gxCount(fens,hv,LN,N,you,C){const ev=[];for(let i=0;i<N;i++){const L=LN[i];if(L){const e=toW(L,L.tn);ev[i]={e,lines:[{e,pv:L.pv||[]}],best:L.best}}else{const c=new Chess(fens[i]);ev[i]=c.in_checkmate()?{e:{cp:c.turn()==='w'?-10000:10000},lines:[]}:c.game_over()?{e:{cp:0},lines:[]}:{e:ev[i-1]?ev[i-1].e:{cp:0},lines:[]}}}
+ const moves=hv.slice(0,N-1),D={fens:fens.slice(0,N),moves,evs:ev,H:C.header()};classify(D);const k={book:0,inaccuracy:0,miss:0};moves.forEach((m,i)=>{if(m.color===you&&k[D.cls[i]]!=null)k[D.cls[i]]++});return k}
 function muxAcc(){const el=mq('#goAcc');if(!el||el.textContent==='—'&&!el.querySelector('.mux-sk'))return;const v=VD.st;if(!v||v.wait)return;el.textContent=v.accY!=null?v.accY+'%':'—'}
 {const _vp=vdPaint;vdPaint=function(){const r=_vp.apply(this,arguments);try{muxAcc()}catch(e){}return r}}
 goModal=muxGo;window.goModal=muxGo;
