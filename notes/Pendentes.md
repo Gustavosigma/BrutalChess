@@ -65,3 +65,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] Trilha de puzzles ainda fraca: árvores flutuando, cenário feio → refazer 1000x melhor, maduro, sem cara de IA, sem erros
 - [ ] Animação do brilhante: peça some às vezes; mais fluida/da hora; balão do brilhante fica atrás da peça e feio; áudio da fala deve tocar no fim, depois da animação; +3 variantes
 - [ ] Zero erros: textos fora de botões, espaçamentos, Personalizar (textos/botões/configurações mais variadas, fluidas, inteligentes) → agente de design/harmonia
+- [ ] Telas finais/conquista (fim de partida 'Você perdeu', nível concluído etc.) feias, cara de IA, poluídas → agente olhar como pessoa nova e simplificar (print: botão Revanche estourando)
+- [ ] Trilha infinita até o total de puzzles (não parar na casa 14); avatar só avança ao ACERTAR puzzle (pular não conta)
+- [ ] Aulas: tela pequena demais → mais profissional, harmoniosa, nível chess.com
+- [ ] Análise: analisar partida colando o LINK (chess.com/lichess)

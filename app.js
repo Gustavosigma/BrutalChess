@@ -6207,173 +6207,204 @@ var FRIG=(()=>{
  /* narração sem voz na partida */
  try{window.fxSayImpl=function(){}}catch(e){}
 })();
-/* ===== pz_trail: tela de Problemas — Trilha do Lobo (cena 3D própria, SVG isométrico) ===== */
+/* ===== pz_trail: tela de Problemas — Trilha (diorama próprio: terreno, estrada, rio, floresta) ===== */
 (function(){
  const st=document.createElement('style');st.textContent=`
 #v-puzzles.trail .play{display:none!important}
-#pzTrail{display:none}#v-puzzles.trail #pzTrail{display:block}
-#pzTrail{position:relative;margin:-8px -16px 0;overflow:hidden;background:#09111a;isolation:isolate;color:#e9eef5;contain:layout paint;-webkit-user-select:none;user-select:none}
-#pzTrail .tr-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(120% 60% at 70% 0%,#24405a 0%,#122133 38%,#0a141f 70%,#070d14 100%)}
-#pzTrail .tr-bg:before{content:"";position:absolute;inset:0;background:radial-gradient(1.2px 1.2px at 8% 12%,#fff8,transparent 60%),radial-gradient(1px 1px at 22% 5%,#fff6,transparent 60%),radial-gradient(1.4px 1.4px at 37% 15%,#fff9,transparent 60%),radial-gradient(1px 1px at 55% 7%,#fff5,transparent 60%),radial-gradient(1.2px 1.2px at 68% 18%,#fff7,transparent 60%),radial-gradient(1px 1px at 83% 9%,#fff6,transparent 60%),radial-gradient(1.3px 1.3px at 93% 22%,#fff8,transparent 60%),radial-gradient(1px 1px at 14% 27%,#fff4,transparent 60%),radial-gradient(1px 1px at 47% 29%,#fff4,transparent 60%)}
-#pzTrail .tr-moon{position:absolute;z-index:0;right:14%;top:7%;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff7e0,#f2d9a6 55%,#d9b679);box-shadow:0 0 40px 12px #f7d79a33,0 0 120px 40px #f7d79a14}
-#pzTrail .tr-mt{position:absolute;left:0;right:0;bottom:0;z-index:0;height:70%;will-change:transform}
-#pzTrail .tr-mt svg{position:absolute;inset:0;width:100%;height:100%}
-#pzTrail .tr-sc{position:absolute;inset:0;z-index:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#pzTrail{display:none}#v-puzzles.trail #pzTrail{display:flex}
+#pzTrail{position:relative;flex-direction:column;margin:-8px -16px 0;overflow:hidden;background:#0f151c;isolation:isolate;color:#e9eef5;-webkit-user-select:none;user-select:none}
+#pzTrail .tr-top{position:relative;z-index:3;flex:none;display:flex;flex-direction:column;gap:10px;padding:12px 14px;background:#10161e;box-shadow:0 1px 0 #ffffff0d,0 10px 24px #0007}
+#pzTrail .tr-rk{display:flex;align-items:center;gap:11px;min-width:0}
+#pzTrail .tr-rk .g{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;background:#1b2430;box-shadow:inset 0 0 0 1px #ffffff14}
+#pzTrail .tr-rk .g img{width:30px;height:30px}
+#pzTrail .tr-rk .t{min-width:0}
+#pzTrail .tr-rk small{display:block;font:700 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#8592a3;margin-bottom:5px;white-space:nowrap}
+#pzTrail .tr-rk b{display:block;font:800 19px/1.1 var(--font);color:#fff;white-space:nowrap}
+#pzTrail .tr-rk .lv{margin-left:auto;flex:none;font:800 12px/1 var(--font);color:#ffb37a;background:#ff7a3d14;border:1px solid #ff7a3d33;padding:7px 10px;border-radius:999px;white-space:nowrap}
+#pzTrail .tr-tip{display:flex;align-items:flex-start;gap:10px}
+#pzTrail .tr-tip .fx{width:40px;height:40px;flex:none;border-radius:50%;overflow:hidden;background:#1b2430}
+#pzTrail .tr-tip .fx img{width:100%;height:100%;object-fit:cover}
+#pzTrail .tr-tip p{position:relative;margin:0;flex:1;min-width:0;background:#f4f1ea;color:#1f242b;font:600 13.5px/1.38 var(--font);padding:9px 12px;border-radius:12px}
+#pzTrail .tr-tip p:before{content:"";position:absolute;left:-6px;top:13px;border:7px solid transparent;border-left:0;border-right-color:#f4f1ea}
+#pzTrail.short .tr-tip{display:none}
+#pzTrail .tr-sc{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#2c4733}
 #pzTrail .tr-sc::-webkit-scrollbar{display:none}
 #pzTrail .tr-w{position:relative;width:100%}
-#pzTrail .tr-w>svg{position:absolute;left:0;top:0;overflow:visible}
-#pzTrail .tr-num{font:800 19px/1 var(--disp);fill:#8fa1b6;letter-spacing:.02em}
-#pzTrail .tr-pl{transform-box:fill-box;transform-origin:50% 70%}
-#pzTrail .tr-gold{transition:opacity .35s ease}
-#pzTrail .tr-lab{position:absolute;transform:translate(-50%,0);font:700 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#f6c27a;background:#0b1520d9;border:1px solid #f6c27a40;padding:5px 9px;border-radius:999px;white-space:nowrap;pointer-events:none}
-#pzTrail .tr-lab.off{color:#8fa1b6;border-color:#ffffff1a}
-#pzTrail .tr-me{position:absolute;left:0;top:0;z-index:3;width:0;height:0;will-change:transform;cursor:pointer}
-#pzTrail .tr-me .b{position:absolute;left:-31px;top:-82px;width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#ffb36b,#ff5a3a,#ffb36b);box-shadow:0 0 0 4px #ff5a3a2e,0 14px 26px #000b}
-#pzTrail .tr-me .b>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#16222f;font:800 24px/1 var(--disp);color:#fff}
+#pzTrail .tr-ck{position:absolute;left:50%;display:block;overflow:visible}
+#pzTrail .tr-lt{font:800 10.5px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;fill:#fff}
+#pzTrail .tr-vig{position:absolute;z-index:2;pointer-events:none;left:0;right:0;box-shadow:inset 0 0 70px 10px #0b120d80,inset 0 18px 22px -14px #000c,inset 0 -18px 22px -14px #000c}
+#pzTrail .tr-num{font:800 18px/1 var(--font);letter-spacing:.01em}
+#pzTrail .tr-lab{position:absolute;transform:translate(-50%,0);font:800 10.5px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#1a2129e6;padding:5px 9px;border-radius:6px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 8px #0006}
+#pzTrail .tr-lab.off{color:#c3cbd5;background:#1a2129b3}
+#pzTrail .tr-me{position:absolute;left:50%;top:0;z-index:99990;width:0;height:0;will-change:transform;cursor:pointer}
+#pzTrail .tr-me .b{position:absolute;left:-29px;top:-84px;width:58px;height:58px;border-radius:50%;padding:3px;background:#fff;box-shadow:0 0 0 3px #ff6a3d,0 12px 20px #0009}
+#pzTrail .tr-me .b:after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top:9px solid #ff6a3d}
+#pzTrail .tr-me .b>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#1b2430;font:800 22px/1 var(--font);color:#fff}
 #pzTrail .tr-me .b>span img,#pzTrail .tr-me .b>span>*{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%!important}
-#pzTrail .tr-me .y{position:absolute;left:50%;top:-108px;transform:translateX(-50%);font:800 10.5px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#ff5a3a;padding:5px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px #ff5a3a55}
-#pzTrail .tr-me .y:after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:#ff5a3a}
-#pzTrail .tr-me .s{position:absolute;left:-24px;top:-9px;width:48px;height:14px;border-radius:50%;background:radial-gradient(#000a,transparent 70%)}
-#pzTrail .tr-ff{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffd38a;box-shadow:0 0 8px 3px #ffb35c88;pointer-events:none;opacity:0}
-#pzTrail .tr-fog{position:absolute;left:0;right:0;z-index:2;pointer-events:none}
-#pzTrail .tr-fog.t{top:0;height:190px;background:linear-gradient(180deg,#09111a 0%,#09111ae6 42%,#09111a00)}
-#pzTrail .tr-fog.b{bottom:0;height:230px;background:linear-gradient(0deg,#070d14 0%,#070d14e6 46%,#070d1400)}
-#pzTrail .tr-top{position:absolute;left:12px;right:12px;top:12px;z-index:4;display:flex;flex-direction:column;gap:10px}
-#pzTrail .tr-rk{display:flex;align-items:center;gap:10px}
-#pzTrail .tr-rk .g{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#2a3646,#1a2330);box-shadow:inset 0 0 0 1.5px #f6c27a66,0 6px 14px #0008}
-#pzTrail .tr-rk .g img{width:30px;height:30px;filter:drop-shadow(0 2px 2px #0008)}
-#pzTrail .tr-rk small{display:block;font:700 10px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#8fa1b6;margin-bottom:5px}
-#pzTrail .tr-rk b{font:800 20px/1 var(--disp);color:#fff}
-#pzTrail .tr-rk .lv{margin-left:auto;font:800 12px/1 var(--font);color:#f6c27a;background:#f6c27a14;border:1px solid #f6c27a33;padding:7px 10px;border-radius:999px;white-space:nowrap}
-#pzTrail .tr-tip{display:flex;align-items:flex-start;gap:10px}
-#pzTrail .tr-tip .fx{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;background:#16222f;box-shadow:0 0 0 2px #ffffff14}
-#pzTrail .tr-tip .fx img{width:100%;height:100%;object-fit:cover}
-#pzTrail .tr-tip p{position:relative;margin:0;flex:1;min-width:0;background:#f4f1ea;color:#1d2229;font:600 13.5px/1.4 var(--font);padding:10px 12px;border-radius:14px;box-shadow:0 8px 22px #0007}
-#pzTrail .tr-tip p:before{content:"";position:absolute;left:-6px;top:15px;border:7px solid transparent;border-left:0;border-right-color:#f4f1ea}
-#pzTrail .tr-ft{position:absolute;left:12px;right:12px;bottom:12px;z-index:4}
-#pzTrail .tr-st{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-#pzTrail .tr-st .r{font:800 30px/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-#pzTrail .tr-st .r small{display:block;font:700 10px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#8fa1b6;margin-bottom:6px}
-#pzTrail .tr-st .k{display:flex;align-items:center;gap:5px;font:800 16px/1 var(--disp);color:#ffb35c;align-self:flex-end;padding-bottom:3px}
+#pzTrail .tr-me .s{position:absolute;left:-17px;top:-6px;width:34px;height:11px;border-radius:50%;background:#0006;filter:blur(2px)}
+#pzTrail .tr-ft{position:relative;z-index:3;flex:none;padding:12px 14px 14px;background:#10161e;box-shadow:0 -1px 0 #ffffff0d,0 -10px 24px #0007}
+#pzTrail .tr-st{display:flex;align-items:flex-end;gap:14px;margin-bottom:10px}
+#pzTrail .tr-st .r{font:800 28px/1 var(--font);color:#fff;font-variant-numeric:tabular-nums}
+#pzTrail .tr-st .r small{display:block;font:700 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#8592a3;margin-bottom:6px}
+#pzTrail .tr-st .k{display:flex;align-items:center;gap:5px;font:800 16px/1 var(--font);color:#ff9a52;padding-bottom:3px}
 #pzTrail .tr-st .k svg{width:16px;height:16px}
-#pzTrail .tr-st .d{margin-left:auto;text-align:right;font:700 12px/1.3 var(--font);color:#8fa1b6;align-self:flex-end}
-#pzTrail .tr-st .d b{display:block;font:800 16px/1 var(--disp);color:#e9eef5}
-#pzTrail .tr-pr{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-#pzTrail .tr-pr img{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px #0009)}
-#pzTrail .tr-pr .tr-bar{position:relative;flex:1;height:10px;border-radius:6px;background:#ffffff12;overflow:hidden;box-shadow:inset 0 1px 2px #0008}
-#pzTrail .tr-pr .tr-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#ff7a3d,#ffc46b);box-shadow:0 0 12px #ff8a4c80;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-#pzTrail .tr-pr .tr-bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff6,transparent);transform:translateX(-100%);animation:trShine 2.8s ease-in-out infinite 1s}
-#pzTrail .tr-pr span{font:700 12px/1 var(--font);color:#8fa1b6;white-space:nowrap}
+#pzTrail .tr-st .d{margin-left:auto;text-align:right;font:700 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#8592a3}
+#pzTrail .tr-st .d b{display:block;margin-top:6px;font:800 18px/1 var(--font);letter-spacing:0;color:#e9eef5}
+#pzTrail .tr-pr{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+#pzTrail .tr-pr img{width:22px;height:22px;flex:none}
+#pzTrail .tr-bar{position:relative;flex:1;height:8px;border-radius:5px;background:#ffffff12;overflow:hidden}
+#pzTrail .tr-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#ff6a3d;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+#pzTrail .tr-pr span{font:700 12px/1 var(--font);color:#8592a3;white-space:nowrap}
 #pzTrail .tr-cta{display:flex;gap:10px}
-#pzTrail .tr-cta .ls{width:56px;flex:none;border-radius:16px;border:1px solid #ffffff1c;background:#ffffff0d;color:#e9eef5;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-#pzTrail .tr-go{position:relative;flex:1;height:58px;border:0;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#ff8250,#f0582c);box-shadow:0 5px 0 #a8341a,0 14px 30px #f0582c55;color:#fff;font:800 18px/1 var(--font);letter-spacing:.01em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s,box-shadow .12s}
-#pzTrail .tr-go:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-120%);animation:trShine 3.4s ease-in-out infinite 1.6s}
-#pzTrail .tr-go:active{transform:translateY(3px);box-shadow:0 2px 0 #a8341a,0 6px 14px #f0582c40}
-#pzTrail .tr-go svg{width:20px;height:20px}
-@keyframes trShine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+#pzTrail .tr-cta .ls{width:54px;flex:none;border-radius:12px;border:0;background:#1b2430;box-shadow:inset 0 0 0 1px #ffffff14;color:#e9eef5;display:grid;place-items:center;cursor:pointer}
+#pzTrail .tr-go{flex:1;height:54px;border:0;border-radius:12px;background:#ff6a3d;box-shadow:0 4px 0 #b8401f;color:#fff;font:800 17px/1 var(--font);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .1s,box-shadow .1s,background .15s}
+#pzTrail .tr-go:hover{background:#ff7a50}
+#pzTrail .tr-go:active{transform:translateY(3px);box-shadow:0 1px 0 #b8401f}
+#pzTrail .tr-go svg{width:19px;height:19px}
+#pzTrail .tr-wv{stroke-dasharray:14 22}
+#pzTrail .tr-pl,#pzTrail .tr-tr,#pzTrail .tr-sw,#pzTrail .tr-cur,#pzTrail .tr-sm{transform-box:fill-box}
+#pzTrail .tr-pl{transform-origin:50% 60%}#pzTrail .tr-tr,#pzTrail .tr-sw{transform-origin:50% 100%}#pzTrail .tr-cur,#pzTrail .tr-sm{transform-origin:50% 50%}
 @media (prefers-reduced-motion:no-preference){
- #pzTrail.in .tr-pl{animation:trIn .7s cubic-bezier(.2,.9,.25,1.15) both}
- #pzTrail.in .tr-tr{animation:trTree .9s cubic-bezier(.2,.9,.3,1.1) both}
- #pzTrail .tr-lamp{animation:trLamp 3.2s ease-in-out infinite}
- #pzTrail .tr-cur{animation:trCur 2.4s ease-in-out infinite}
- #pzTrail .tr-me .b{animation:trBob 2.6s ease-in-out infinite}
- #pzTrail .tr-ff{animation:trFF var(--d,7s) ease-in-out infinite var(--dl,0s)}
- #pzTrail.in .tr-top,#pzTrail.in .tr-ft{animation:trUp .6s cubic-bezier(.2,.9,.3,1) both}#pzTrail.in .tr-ft{animation-delay:.08s}
+ #pzTrail.in .tr-pl{animation:trIn .6s cubic-bezier(.2,.9,.3,1.12) both}
+ #pzTrail.in .tr-tr{animation:trGrow .7s cubic-bezier(.2,.9,.3,1.1) both}
+ #pzTrail .tr-sw{animation:trSway var(--sd,6s) ease-in-out infinite var(--sl,0s)}
+ #pzTrail .tr-cur{animation:trCur 2.2s ease-in-out infinite}
+ #pzTrail .tr-me .b{animation:trBob 2.4s ease-in-out infinite}
+ #pzTrail .tr-wv{animation:trWave 3.5s linear infinite}
+ #pzTrail .tr-sm{animation:trSmoke 4s ease-out infinite}
 }
-@keyframes trIn{from{opacity:0;transform:translateY(26px) scale(.8)}}
-@keyframes trTree{from{opacity:0;transform:scale(.55,.2)}}
-@keyframes trLamp{0%,100%{opacity:.55}45%{opacity:.85}60%{opacity:.62}}
-@keyframes trCur{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.75;transform:scale(1.12)}}
-@keyframes trBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes trFF{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}50%{opacity:.35;transform:translate(14px,-22px)}80%{opacity:.85}100%{opacity:0;transform:translate(-6px,-40px)}}
-@keyframes trUp{from{opacity:0;transform:translateY(14px)}}
-#pzTrail .tr-burst{position:absolute;z-index:3;width:0;height:0;pointer-events:none}
-#pzTrail .tr-burst i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#ffd38a;box-shadow:0 0 10px #ffb35c}
-@media (min-width:981px){#pzTrail{margin:0 auto;max-width:560px;border-radius:22px;border:1px solid #ffffff12;box-shadow:0 30px 60px #0008}}`;document.head.appendChild(st);
- const TIPS=['Errou? Veja a solução e tente de novo: é assim que o padrão fica na cabeça.','Antes de mexer: xeques, capturas e ameaças. Nessa ordem.','Problemas todo dia deixam seus lances mais seguros nas partidas.','O primeiro lance quase sempre força a resposta do adversário.','Solução fácil demais? Confira se o rei adversário tem fuga.'];
+@keyframes trIn{from{opacity:0;transform:translateY(-18px) scale(.9)}}
+@keyframes trGrow{from{transform:scale(.2,0)}}
+@keyframes trSway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+@keyframes trCur{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.35;transform:scale(1.12)}}
+@keyframes trBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes trWave{to{stroke-dashoffset:-36}}
+@keyframes trSmoke{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:.5}100%{opacity:0;transform:translate(10px,-34px) scale(1.6)}}
+#pzTrail .tr-burst{position:absolute;z-index:99991;width:0;height:0;pointer-events:none}
+#pzTrail .tr-burst i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:1px}
+@media (min-width:981px){#pzTrail{margin:0 auto;max-width:560px;border-radius:16px;box-shadow:0 0 0 1px #ffffff12,0 30px 60px #0008}}`;document.head.appendChild(st);
+ const TIPS=['Errou? Veja a solução e tente de novo: é assim que o padrão fica na cabeça.','Antes de mexer: xeques, capturas e ameaças. Nessa ordem.','Puzzles todo dia deixam seus lances mais seguros nas partidas.','O primeiro lance quase sempre força a resposta do adversário.','Solução fácil demais? Confira se o rei adversário tem fuga.'];
  const RK=[['Peão','P'],['Cavalo','N'],['Bispo','B'],['Torre','R'],['Dama','Q'],['Rei','K']];
  const rk=n=>RK[Math.min(RK.length-1,Math.floor(n/10))];
  const pcI=(c,p)=>{try{return PC.cburnett[c+p]}catch(e){return ''}};
  const view=$('#v-puzzles');if(!view)return;const box=document.createElement('div');box.id='pzTrail';view.insertBefore(box,view.firstChild);
- const R=(i,k)=>{const x=Math.sin(i*12.9898+k*78.233)*43758.5453;return x-Math.floor(x)};
- const RM=matchMedia('(prefers-reduced-motion: reduce)');
+ const R=(a,b)=>{const x=Math.sin(a*12.9898+b*78.233+.5)*43758.5453;return x-Math.floor(x)};
+ const RM=matchMedia('(prefers-reduced-motion: reduce)');const f=v=>(+v).toFixed(1);
  let last=null;
- /* laje isométrica: face de cima + duas laterais, cantos arredondados pelo traço */
- function plate(x,y,s,kind,i){const hw=36*s,hh=20*s,th=12*s,f=v=>v.toFixed(1);
+ /* plataforma de pedra elevada (isométrica); kind: fut | done | pend | cur */
+ const PAL={fut:['url(#tsTop)','#a3977f','#bcb098'],gold:['url(#tsGold)','#b4501f','#d2652b']};
+ function plate(x,y,s,kind,i){const hw=34*s,hh=19*s,th=11*s;
   const top=`M${f(x-hw)} ${f(y)} L${f(x)} ${f(y-hh)} L${f(x+hw)} ${f(y)} L${f(x)} ${f(y+hh)}Z`,
    L=`M${f(x-hw)} ${f(y)} L${f(x)} ${f(y+hh)} L${f(x)} ${f(y+hh+th)} L${f(x-hw)} ${f(y+th)}Z`,
    Rr=`M${f(x)} ${f(y+hh)} L${f(x+hw)} ${f(y)} L${f(x+hw)} ${f(y+th)} L${f(x)} ${f(y+hh+th)}Z`,
-   edge=`M${f(x-hw)} ${f(y)} L${f(x)} ${f(y+hh)} L${f(x+hw)} ${f(y)}`;
-  const base=`<ellipse cx="${f(x)}" cy="${f(y+th+6*s)}" rx="${f(hw*1.15)}" ry="${f(hh*.75)}" fill="#000" opacity=".38" filter="url(#trBl)"/>
-<path d="${L}" fill="#121922" stroke="#121922" stroke-width="9" stroke-linejoin="round"/><path d="${Rr}" fill="#18212c" stroke="#18212c" stroke-width="9" stroke-linejoin="round"/>
-<path d="${top}" fill="url(#trStone)" stroke="#273342" stroke-width="9" stroke-linejoin="round"/><path d="${edge}" fill="none" stroke="#3b4b5f" stroke-width="1.5" stroke-linejoin="round" opacity=".9"/>`;
-  const gold=`<g class="tr-gold" data-g="${i}"${kind==='pend'?' style="opacity:0"':''}>${kind!=='cur'?'':''}<path d="${L}" fill="#9a3f18" stroke="#9a3f18" stroke-width="9" stroke-linejoin="round"/><path d="${Rr}" fill="#c2561f" stroke="#c2561f" stroke-width="9" stroke-linejoin="round"/>
-<path d="${top}" fill="url(#trGold)" stroke="url(#trGold)" stroke-width="9" stroke-linejoin="round"/><path d="${edge}" fill="none" stroke="#ffe0a8" stroke-width="1.5" stroke-linejoin="round" opacity=".8"/></g>`;
-  const cur=`<path d="${L}" fill="#7a1e0e" stroke="#7a1e0e" stroke-width="9" stroke-linejoin="round"/><path d="${Rr}" fill="#a52b14" stroke="#a52b14" stroke-width="9" stroke-linejoin="round"/>
-<path d="${top}" fill="url(#trCurG)" stroke="url(#trCurG)" stroke-width="9" stroke-linejoin="round"/><path d="${edge}" fill="none" stroke="#ffb08a" stroke-width="1.5" opacity=".9"/>`;
-  return kind==='cur'?base+cur:(kind==='done'||kind==='pend')?base+gold:base}
- /* pinheiro low-poly em dois tons + tronco */
- function pine(x,y,s,t){const f=v=>v.toFixed(1),c=[['#0f2a2c','#1a3d3c'],['#0d2427','#173634'],['#102e2a','#1d4440']][((t%3)+3)%3];let o=`<g class="tr-tr" style="transform-origin:${f(x)}px ${f(y)}px;animation-delay:${(.15+R(x,y)*.5).toFixed(2)}s"><ellipse cx="${f(x+4*s)}" cy="${f(y+2)}" rx="${f(18*s)}" ry="${f(5*s)}" fill="#000" opacity=".35"/><rect x="${f(x-2.5*s)}" y="${f(y-10*s)}" width="${f(5*s)}" height="${f(11*s)}" rx="1.5" fill="#2a1c14"/>`;
-  for(let k=0;k<3;k++){const w=(22-k*5)*s,h=(26-k*3)*s,by=y-8*s-k*15*s;o+=`<path d="M${f(x-w)} ${f(by)} L${f(x)} ${f(by-h)} L${f(x)} ${f(by)}Z" fill="${c[0]}"/><path d="M${f(x)} ${f(by-h)} L${f(x+w)} ${f(by)} L${f(x)} ${f(by)}Z" fill="${c[1]}"/>`}
+   lip=`M${f(x-hw)} ${f(y)} L${f(x)} ${f(y+hh)} L${f(x+hw)} ${f(y)}`;
+  const one=(p,cls,sty)=>`<g${cls?` class="${cls}" data-g="${i}"`:''}${sty?` style="${sty}"`:''}><path d="${L}" fill="${p[1]}" stroke="${p[1]}" stroke-width="7" stroke-linejoin="round"/><path d="${Rr}" fill="${p[2]}" stroke="${p[2]}" stroke-width="7" stroke-linejoin="round"/><path d="${top}" fill="${p[0]}" stroke="${p[0]}" stroke-width="7" stroke-linejoin="round"/><path d="${lip}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linejoin="round"/></g>`;
+  const sh=`<ellipse cx="${f(x+5)}" cy="${f(y+th+4)}" rx="${f(hw*1.08)}" ry="${f(hh*.8)}" fill="#13221a" opacity=".45"/>`;
+  if(kind==='fut')return sh+one(PAL.fut);
+  if(kind==='pend')return sh+one(PAL.fut)+one(PAL.gold,'tr-gold','opacity:0;transition:opacity .3s');
+  return sh+one(PAL.gold)}
+ /* árvores: pinheiro, copa redonda e arbusto — sempre com sombra no chão */
+ function tree(x,y,s,t,k){const sh=`<ellipse cx="${f(x+9*s)}" cy="${f(y+1)}" rx="${f(15*s)}" ry="${f(4.5*s)}" fill="#13221a" opacity=".42"/>`,sw=`style="--sd:${(5+R(x,y)*3).toFixed(1)}s;--sl:${(-R(y,x)*5).toFixed(1)}s"`;
+  let o=`<g class="tr-tr" style="animation-delay:${(.1+R(k,3)*.45).toFixed(2)}s">`+sh;
+  if(t===0){o+=`<rect x="${f(x-2*s)}" y="${f(y-9*s)}" width="${f(4*s)}" height="${f(10*s)}" rx="1" fill="#4a3526"/><g class="tr-sw" ${sw}>`;const c=R(k,9)<.5?['#1f4130','#2c5a40']:['#24483a','#33664b'];
+   for(let q=0;q<3;q++){const w=(17-q*4)*s,h=(21-q*2.5)*s,by=y-6*s-q*12*s;o+=`<path d="M${f(x-w)} ${f(by)} L${f(x)} ${f(by-h)} L${f(x)} ${f(by)}Z" fill="${c[1]}"/><path d="M${f(x)} ${f(by-h)} L${f(x+w)} ${f(by)} L${f(x)} ${f(by)}Z" fill="${c[0]}"/>`}o+='</g>'}
+  else if(t===1){const r=13*s,cy=y-14*s;o+=`<rect x="${f(x-2.2*s)}" y="${f(cy)}" width="${f(4.4*s)}" height="${f(15*s)}" rx="1.5" fill="#523b29"/><g class="tr-sw" ${sw}><circle cx="${f(x)}" cy="${f(cy-r*.8)}" r="${f(r)}" fill="#3a6a3c"/><circle cx="${f(x-r*.55)}" cy="${f(cy-r*.45)}" r="${f(r*.72)}" fill="#457a44"/><circle cx="${f(x+r*.5)}" cy="${f(cy-r*.55)}" r="${f(r*.7)}" fill="#2f5a34"/><circle cx="${f(x-r*.3)}" cy="${f(cy-r*1.2)}" r="${f(r*.45)}" fill="#5b8f4f"/></g>`}
+  else{const r=7*s;o+=`<circle cx="${f(x-r*.6)}" cy="${f(y-r*.7)}" r="${f(r)}" fill="#3e7040"/><circle cx="${f(x+r*.5)}" cy="${f(y-r*.6)}" r="${f(r*.85)}" fill="#2f5a34"/><circle cx="${f(x-r*.2)}" cy="${f(y-r*1.25)}" r="${f(r*.55)}" fill="#5b8f4f"/>`}
   return o+'</g>'}
- function rock(x,y,s){const f=v=>v.toFixed(1);return `<g class="tr-tr" style="transform-origin:${f(x)}px ${f(y)}px"><path d="M${f(x-12*s)} ${f(y)} L${f(x-7*s)} ${f(y-9*s)} L${f(x+3*s)} ${f(y-12*s)} L${f(x+12*s)} ${f(y-4*s)} L${f(x+10*s)} ${f(y+2)}Z" fill="#2a3440"/><path d="M${f(x+3*s)} ${f(y-12*s)} L${f(x+12*s)} ${f(y-4*s)} L${f(x+10*s)} ${f(y+2)} L${f(x+2*s)} ${f(y-3*s)}Z" fill="#1d252f"/></g>`}
- function lamp(x,y){const f=v=>v.toFixed(1);return `<g><circle class="tr-lamp" cx="${f(x)}" cy="${f(y-34)}" r="34" fill="url(#trGlow)"/><rect x="${f(x-1.6)}" y="${f(y-30)}" width="3.2" height="30" rx="1.2" fill="#2b2f36"/><path d="M${f(x-6)} ${f(y-31)} h12 l-2 -10 h-8z" fill="#3a3f47"/><rect x="${f(x-4.5)}" y="${f(y-40)}" width="9" height="9" rx="2" fill="#ffc46b"/><circle cx="${f(x)}" cy="${f(y-35.5)}" r="9" fill="#ffb35c" opacity=".35"/></g>`}
- function draw(anim){const n=S.ps||0;
-  const top=box.getBoundingClientRect().top+(scrollY||0)-(scrollY||0),bar=$('#bar'),bh=bar&&getComputedStyle(bar).display!=='none'&&innerWidth<981?bar.offsetHeight:0;
-  if(innerWidth<981){const vl=view.getBoundingClientRect().left;box.style.width=document.documentElement.clientWidth+'px';box.style.marginLeft=(-vl)+'px';box.style.marginRight='0'}else{box.style.width='';box.style.marginLeft='';box.style.marginRight=''}
-  const H=innerWidth<981?Math.max(520,innerHeight-Math.max(0,box.getBoundingClientRect().top)-bh):Math.min(860,Math.max(620,innerHeight-120));box.style.height=H+'px';const W=Math.min(box.clientWidth||400,560);
-  const prev=last==null?(+S.trLast>=0?+S.trLast:n):last,from=n>prev&&n-prev<=3&&!RM.matches?prev:n;
-  const GAP=98,A=Math.max(0,n-4),B=n+11,BOT=250,TOP=230,Hs=BOT+TOP+(B-A)*GAP,amp=Math.min(W*.27,128);
-  const X=i=>W/2+Math.sin(i*.95+.4)*amp,Y=i=>Hs-BOT-(i-A)*GAP;
-  const items=[];const f=v=>v.toFixed(1);
-  /* trilha de pedrinhas entre as lajes */
-  let path='';for(let i=A;i<B;i++){const x0=X(i),y0=Y(i),x1=X(i+1),y1=Y(i+1),cx=(x0+x1)/2+(R(i,3)-.5)*30,cy=(y0+y1)/2;const dn=i<n;for(let k=1;k<=3;k++){const t=k/4,px=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,py=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1+6;path+=`<ellipse cx="${f(px)}" cy="${f(py)}" rx="6.5" ry="3.6" fill="${dn?'#f2a252':'#223040'}"${dn?' filter="url(#trSoft)"':''} opacity="${dn?.95:.9}"/>`}}
-  items.push([-1e9,`<g>${path}</g>`]);
-  /* cenário: árvores, pedras e lanternas longe da trilha */
-  for(let i=A-1;i<=B+1;i++){const x=X(i),y=Y(i);for(let k=0;k<3;k++){const side=(x>W/2)?-1:1,edge=side<0?R(i,k)*Math.max(30,x-110):x+90+R(i,k)*Math.max(20,W-x-110);const tx=Math.max(14,Math.min(W-14,edge)),ty=y+(R(i,k+7)-.5)*GAP*.9;if(Math.abs(tx-X(Math.round((Hs-BOT-ty)/GAP)+A))<62)continue;
-    if(R(i,k+11)<.78)items.push([ty,pine(tx,ty,.75+R(i,k+5)*.55,i+k)]);else items.push([ty,rock(tx,ty,.8+R(i,k+2)*.5)])}
-   if(i>=A&&i%3===1){const lx=X(i)+(X(i)>W/2?-62:62);items.push([y+4,lamp(lx,y+6)])}}
-  /* lajes */
-  for(let i=A;i<=B;i++){const ms=(i+1)%10===0,s=ms?1.32:1,kind=i<from?'done':i<n?'pend':i===n?'cur':'fut',x=X(i),y=Y(i),dl=Math.abs(i-n)*.05;
-   let lab='';if(ms&&kind!=='cur'){const r=RK[Math.min(RK.length-1,Math.floor((i+1)/10))];lab=`<image href="${pcI(kind==='fut'?'b':'w',r[1])}" x="${f(x-17)}" y="${f(y-30)}" width="34" height="34"/>`}
-   else if(kind==='fut')lab=`<text class="tr-num" x="${f(x)}" y="${f(y+7)}" text-anchor="middle">${i+1}</text>`;
-   else if(kind!=='cur')lab=`<path d="M${f(x-8)} ${f(y)} l5.5 5.5 l11 -11" fill="none" stroke="#5a2309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="tr-gold" data-g="${i}"${kind==='pend'?' style="opacity:0"':''}/><text class="tr-num" x="${f(x)}" y="${f(y+7)}" text-anchor="middle" data-n="${i}" style="${kind==='pend'?'':'display:none'}">${i+1}</text>`;
-   const ring=kind==='cur'?`<ellipse class="tr-cur" cx="${f(x)}" cy="${f(y)}" rx="${f(52*s)}" ry="${f(30*s)}" fill="none" stroke="#ff7a45" stroke-width="2.5" style="transform-box:fill-box;transform-origin:center"/>`:'';
-   items.push([y,`<g class="tr-pl" style="animation-delay:${dl.toFixed(2)}s">${ring}${plate(x,y,s,kind,i)}${lab}</g>`])}
+ function rock(x,y,s){return `<g><ellipse cx="${f(x+4*s)}" cy="${f(y+1)}" rx="${f(11*s)}" ry="${f(3.5*s)}" fill="#13221a" opacity=".4"/><path d="M${f(x-10*s)} ${f(y)} L${f(x-6*s)} ${f(y-7*s)} L${f(x+2*s)} ${f(y-10*s)} L${f(x+10*s)} ${f(y-3*s)} L${f(x+9*s)} ${f(y+1)}Z" fill="#8d8b82"/><path d="M${f(x+2*s)} ${f(y-10*s)} L${f(x+10*s)} ${f(y-3*s)} L${f(x+9*s)} ${f(y+1)} L${f(x+1*s)} ${f(y-2*s)}Z" fill="#6c6a63"/></g>`}
+ const tuft=(x,y,c)=>`<path d="M${f(x)} ${f(y)} l-3 -6 M${f(x)} ${f(y)} l0 -8 M${f(x)} ${f(y)} l3.2 -6" stroke="${c}" stroke-width="1.5" stroke-linecap="round" fill="none"/>`;
+ /* cabana com chaminé (marco no meio de cada nível) */
+ function hut(x,y){return `<g><ellipse cx="${f(x+8)}" cy="${f(y+2)}" rx="30" ry="7" fill="#13221a" opacity=".42"/><path d="M${f(x-22)} ${f(y)} V${f(y-18)} H${f(x+22)} V${f(y)}Z" fill="#8a6a4a"/><path d="M${f(x+4)} ${f(y-18)} H${f(x+22)} V${f(y)} H${f(x+4)}Z" fill="#755a3e"/><rect x="${f(x+8)}" y="${f(y-13)}" width="9" height="13" fill="#4a3526"/><rect x="${f(x-15)}" y="${f(y-14)}" width="9" height="7" fill="#ffd38a"/><path d="M${f(x-27)} ${f(y-17)} L${f(x)} ${f(y-36)} L${f(x+27)} ${f(y-17)}Z" fill="#7a3b26"/><path d="M${f(x)} ${f(y-36)} L${f(x+27)} ${f(y-17)} L${f(x+14)} ${f(y-17)}Z" fill="#5e2c1c"/><rect x="${f(x+11)}" y="${f(y-36)}" width="6" height="12" fill="#5a4636"/><circle class="tr-sm" cx="${f(x+14)}" cy="${f(y-41)}" r="4" fill="#d9dde0" opacity="0"/><circle class="tr-sm" cx="${f(x+14)}" cy="${f(y-41)}" r="4" fill="#d9dde0" opacity="0" style="animation-delay:2s"/></g>`}
+
+ /* total de puzzles do banco: a trilha vai até o último */
+ let TOT=+S.pzTot||60000;fetch('pz/index.json').then(r=>r.json()).then(d=>{const t=Object.values(d).reduce((a,b)=>a+(+b||0),0);if(t>100&&t!==TOT){TOT=t;S.pzTot=t;if(view.classList.contains('trail')&&!view.hidden)draw(false)}}).catch(()=>{});
+ const CH=8,GAP=104,BOT=130,TOP=330,HZ=150;
+ let G=null;
+ function geo(W){const T=Math.max(TOT,(S.ps||0)+20),amp=Math.min(W*.25,118),Hs=BOT+TOP+(T-1)*GAP;
+  return {W,T,Hs,amp,NC:Math.ceil(T/CH),X:i=>W/2+Math.sin(i*.9+.35)*amp,Y:u=>Hs-BOT-u*GAP}}
+ /* estrada (spline Catmull-Rom) entre i0 e i1, com amostras para medir distância */
+ function spline(i0,i1){const g=G,P=[];for(let i=i0;i<=i1;i++){if(i>g.T-1){P.push([g.W/2+(g.X(g.T)-g.W/2)*.4,HZ+4]);break}P.push([g.X(i),g.Y(i)])}
+  let d=`M${f(P[0][0])} ${f(P[0][1])}`;const smp=[];
+  for(let k=0;k<P.length-1;k++){const p0=P[Math.max(0,k-1)],p1=P[k],p2=P[k+1],p3=P[Math.min(P.length-1,k+2)];const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+   d+=` C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(p2[0])} ${f(p2[1])}`;
+   for(let t=0;t<1;t+=1/14){const u=1-t;smp.push([u*u*u*p1[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*p2[0],u*u*u*p1[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*p2[1]])}}
+  return {d,smp}}
+ /* um bloco de CH plataformas: fundo recortado na faixa + objetos ordenados por profundidade */
+ function chunk(c,n,from){const g=G,W=g.W,i0=c*CH,i1=Math.min(g.T-1,i0+CH-1),last=c===g.NC-1;
+  const yBot=c===0?g.Hs:g.Y(i0-.5),yTop=last?0:g.Y(i1+.5),hh=yBot-yTop;
+  const {d:road,smp}=spline(i0-3,i1+3);
+  const rd=(x,y)=>{let m=1e9;for(const q of smp){if(Math.abs(q[1]-y)>90)continue;const d=Math.hypot(q[0]-x,q[1]-y);if(d<m)m=d}return m};
+  const roadX=y=>{let b=smp[0];for(const q of smp)if(Math.abs(q[1]-y)<Math.abs(b[1]-y))b=q;return b[0]};
+  const depth=y=>Math.max(.5,Math.min(1,.5+(y-HZ)/520));
+  const rivers=[];for(let i=i0-2;i<=i1+1;i++)if(i>=0&&i<g.T-1&&i%7===4)rivers.push(g.Y(i+.5));
+  const back=[],items=[];
+  for(let k=Math.floor(i0*1.7)-2;k<=Math.ceil((i1+1)*1.7)+2;k++){const y=g.Y(k/1.7)+R(k,1)*30;if(y<HZ+20)continue;back.push(`<ellipse cx="${f(R(k,2)*W)}" cy="${f(y)}" rx="${f((70+R(k,5)*90)*depth(y))}" ry="${f((20+R(k,6)*18)*depth(y))}" fill="${R(k,7)<.5?'#2a4531':'#46684a'}" opacity=".5"/>`)}
+  if(last)back.unshift(`<rect x="-40" y="${HZ}" width="${W+80}" height="${f(Math.min(hh,460))}" fill="url(#tsGround)"/>`),back.push(`<rect x="-40" y="0" width="${W+80}" height="${HZ+2}" fill="url(#tsSky)"/><circle cx="${f(W*.7)}" cy="${HZ-30}" r="60" fill="url(#tsSun)"/><circle cx="${f(W*.7)}" cy="${HZ-30}" r="20" fill="#ffe7bd"/>
+<path d="M0 ${HZ-30} L${f(W*.12)} ${HZ-58} L${f(W*.26)} ${HZ-36} L${f(W*.42)} ${HZ-74} L${f(W*.58)} ${HZ-42} L${f(W*.74)} ${HZ-64} L${f(W*.9)} ${HZ-40} L${W} ${HZ-52} V${HZ+4} H0Z" fill="#76808c"/>
+<path d="M0 ${HZ-10} L${f(W*.18)} ${HZ-30} L${f(W*.36)} ${HZ-12} L${f(W*.55)} ${HZ-34} L${f(W*.78)} ${HZ-14} L${W} ${HZ-28} V${HZ+6} H0Z" fill="#5d736b"/>
+<rect x="-40" y="${HZ}" width="${W+80}" height="260" fill="url(#tsHaze)"/>`);
+  for(const y of rivers){const pts=[];for(let x=-20;x<=W+20;x+=20)pts.push([x,y+Math.sin(x*.025+y)*7]);const top='M'+pts.map(p=>f(p[0])+' '+f(p[1]-15)).join(' L'),bot=pts.slice().reverse().map(p=>f(p[0])+' '+f(p[1]+15)).join(' L');
+   back.push(`<path d="${top} L${bot}Z" fill="#22392c" transform="translate(0,5)"/><path d="${top} L${bot}Z" fill="#3f7286"/><path d="M${pts.map(p=>f(p[0])+' '+f(p[1]-4)).join(' L')}" class="tr-wv" stroke="#a6d3de" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${pts.map(p=>f(p[0]+9)+' '+f(p[1]+6)).join(' L')}" class="tr-wv" stroke="#a6d3de" stroke-opacity=".3" stroke-width="1.5" fill="none" stroke-linecap="round" style="animation-duration:5s"/>`)}
+  back.push(`<path d="${road}" fill="none" stroke="#1d3021" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" opacity=".35" transform="translate(4,5)"/><path d="${road}" fill="none" stroke="#7d6247" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#9f815b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#b39670" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".8" transform="translate(-7,0)"/><path d="${road}" fill="none" stroke="#7c6247" stroke-width="2" stroke-dasharray="3 11" stroke-linecap="round" opacity=".55" transform="translate(8,1)"/>`);
+  for(const y of rivers){let bi=0,bd=1e9;smp.forEach((q,k)=>{const d=Math.abs(q[1]-y);if(d<bd){bd=d;bi=k}});const a=smp[Math.max(0,bi-2)],b=smp[Math.min(smp.length-1,bi+2)],q=smp[bi],ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;let pl='';for(let x=-30,j=0;x<=30;x+=7.5,j++)pl+=`<rect x="${f(x-3.2)}" y="-23" width="6.4" height="46" rx="1" fill="${j%2?'#9a7650':'#8a6844'}"/>`;
+   back.push(`<g transform="translate(${f(q[0])},${f(q[1])}) rotate(${f(ang)})"><rect x="-36" y="-26" width="72" height="52" rx="3" fill="#13221a" opacity=".35" transform="translate(3,5)"/>${pl}<rect x="-36" y="-27" width="72" height="5" rx="2" fill="#5a4029"/><rect x="-36" y="22" width="72" height="5" rx="2" fill="#5a4029"/></g>`)}
+  const uLo=i0-.5,uHi=last?i1+(g.Y(i1)-HZ)/GAP:i1+.5;
+  for(let k=Math.ceil(uLo/.15);k*.15<uHi;k++){const yy=g.Y(k*.15);if(yy<HZ+14)continue;if(rivers.some(r=>Math.abs(r-yy)<24))continue;
+   const side=R(k,1)<.5?-1:1,x=roadX(yy)+side*(24+R(k,2)*30),y2=yy+R(k,3)*8;back.push(tuft(x,y2,R(k,4)<.5?'#58794a':'#2a4431'));if(R(k,5)<.12)back.push(`<circle cx="${f(x+3)}" cy="${f(y2-5)}" r="1.8" fill="${R(k,6)<.5?'#f1e7c9':'#e9b949'}"/>`)}
+  for(let k=Math.ceil(uLo/.16);k*.16<uHi;k++){const yy0=g.Y(k*.16);for(let q=0;q<3;q++){const id=k*3+q,x=6+R(id,11)*(W-12),y=yy0+(R(id,12)-.5)*16;if(y<HZ+8||y>yBot||y<yTop)continue;const s=(.8+R(id,13)*.55)*depth(y);if(rd(x,y)<44+20*s)continue;if(rivers.some(r=>Math.abs(r-y)<26))continue;
+    const far=Math.min(1,(rd(x,y)-40)/90);if(R(id,14)>.35+far*.6)continue;const t=R(id,15);items.push([y,t<.12?rock(x,y,s*.9):tree(x,y,s,t<.62?0:t<.9?1:2,id)])}}
+  for(let i=i0;i<=i1;i++)if((i+1)%10===5){const side=g.X(i)>W/2?-1:1,x=g.X(i)+side*Math.min(W*.3,120),y=g.Y(i)+8;if(x>30&&x<W-30)items.push([y,hut(x,y)])}
+  for(let i=i0;i<=i1;i++){const ms=(i+1)%10===0,s=ms?1.3:1,kind=i<from?'done':i<n?'pend':i===n?'cur':'fut',x=g.X(i),y=g.Y(i),dl=Math.min(.6,Math.abs(i-n)*.045);let lab='';
+   if(ms&&kind!=='cur'){const r=RK[Math.min(RK.length-1,Math.floor((i+1)/10))];lab=`<image href="${pcI(kind==='fut'?'b':'w',r[1])}" x="${f(x-19)}" y="${f(y-36)}" width="38" height="38"/>`;const tw=r[0].length*7.4+18;items.push([y+40,`<g><rect x="${f(x-tw/2)}" y="${f(y+36)}" width="${f(tw)}" height="20" rx="6" fill="#1a2129" opacity="${kind==='fut'?.75:.92}"/><text x="${f(x)}" y="${f(y+50)}" text-anchor="middle" class="tr-lt"${kind==='fut'?' opacity=".8"':''}>${r[0]}</text></g>`])}
+   else if(kind==='fut')lab=`<text class="tr-num" x="${f(x)}" y="${f(y+6)}" text-anchor="middle" fill="#6b604f"${i>=9999?' style="font-size:13px"':i>=999?' style="font-size:15px"':''}>${i+1}</text>`;
+   else if(kind!=='cur')lab=`${kind==='pend'?`<text class="tr-num" x="${f(x)}" y="${f(y+6)}" text-anchor="middle" fill="#6b604f" data-n="${i}"${i>=9999?' style="font-size:13px"':i>=999?' style="font-size:15px"':''}>${i+1}</text>`:''}<path d="M${f(x-8)} ${f(y)} l5.5 5.5 l11 -11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" class="tr-gold" data-g="${i}"${kind==='pend'?' style="opacity:0;transition:opacity .3s"':''}/>`;
+   const ring=kind==='cur'?`<ellipse class="tr-cur" cx="${f(x)}" cy="${f(y+2)}" rx="${f(48*s)}" ry="${f(27*s)}" fill="none" stroke="#fff" stroke-width="2.5"/>`:'';
+   items.push([y+1,`<g class="tr-pl" style="animation-delay:${dl.toFixed(2)}s">${ring}${plate(x,y,s,kind,i)}${lab}</g>`])}
   items.sort((a,b)=>a[0]-b[0]);
-  const defs=`<defs><linearGradient id="trStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34465a"/><stop offset="1" stop-color="#202b38"/></linearGradient>
-<linearGradient id="trGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd890"/><stop offset=".55" stop-color="#ffa64d"/><stop offset="1" stop-color="#f07a32"/></linearGradient>
-<linearGradient id="trCurG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset="1" stop-color="#e2431f"/></linearGradient>
-<radialGradient id="trGlow"><stop offset="0" stop-color="#ffb35c" stop-opacity=".55"/><stop offset=".45" stop-color="#ff8a3d" stop-opacity=".16"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
-<filter id="trBl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter><filter id="trSoft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation=".6"/><feDropShadow dx="0" dy="0" stdDeviation="2.4" flood-color="#ffa64d" flood-opacity=".7"/></filter></defs>`;
-  let ff='';if(!RM.matches)for(let k=0;k<14;k++)ff+=`<span class="tr-ff" style="left:${(R(k,1)*94+3).toFixed(1)}%;top:${(R(k,2)*Hs).toFixed(0)}px;--d:${(5+R(k,3)*6).toFixed(1)}s;--dl:${(R(k,4)*6).toFixed(1)}s"></span>`;
-  let labs='';for(let i=A;i<=B;i++)if((i+1)%10===0){const r=RK[Math.min(RK.length-1,Math.floor((i+1)/10))];labs+=`<span class="tr-lab${i<n?'':' off'}" style="left:${f(X(i))}px;top:${f(Y(i)+44)}px">${r[0]}</span>`}
+  const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('class','tr-ck');el.dataset.c=c;el.setAttribute('width',W);el.setAttribute('height',f(hh));el.setAttribute('viewBox',`0 ${f(yTop)} ${W} ${f(hh)}`);el.style.top=f(yTop)+'px';el.style.zIndex=String(g.NC-c);
+  el.innerHTML=`<clipPath id="tc${c}"><rect x="-40" y="${f(yTop)}" width="${W+80}" height="${f(hh)}"/></clipPath><g clip-path="url(#tc${c})">${back.join('')}</g>${items.map(x=>x[1]).join('')}`;
+  return el}
+ let CK=new Map(),st0=null;
+ function sync(n,from){const sc=box.querySelector('.tr-sc'),w=box.querySelector('.tr-w');if(!sc||!G)return;const top=sc.scrollTop,vh=sc.clientHeight,g=G;
+  const uLo=(g.Hs-BOT-(top+vh+500))/GAP,uHi=(g.Hs-BOT-(top-500))/GAP,c0=Math.max(0,Math.floor((uLo+.5)/CH)),c1=Math.min(g.NC-1,Math.floor((uHi+.5)/CH));
+  for(const [c,el] of CK)if(c<c0-1||c>c1+1){el.remove();CK.delete(c)}
+  for(let c=c0;c<=c1;c++)if(!CK.has(c)){const el=chunk(c,n,from);el.style.marginLeft=f(-g.W/2)+'px';w.appendChild(el);CK.set(c,el)}}
+ function draw(anim){const n=S.ps||0;
+  if(innerWidth<981){const vl=view.getBoundingClientRect().left;box.style.width=document.documentElement.clientWidth+'px';box.style.marginLeft=(-vl)+'px';box.style.marginRight='0'}else{box.style.width='';box.style.marginLeft='';box.style.marginRight=''}
+  const bar=$('#bar'),bh=bar&&getComputedStyle(bar).display!=='none'&&innerWidth<981?bar.offsetHeight:0;
+  const H=innerWidth<981?Math.max(480,Math.floor(innerHeight-Math.max(0,box.getBoundingClientRect().top)-bh)):Math.min(880,Math.max(620,innerHeight-110));box.style.height=H+'px';box.classList.toggle('short',H<640);
+  const W=Math.min(box.clientWidth||400,560);G=geo(W);CK=new Map();
+  const prev=last==null?(+S.trLast>=0?+S.trLast:n):last,from=n>prev&&n-prev<=3&&!RM.matches?prev:n;
+  const defs=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tsGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66764f"/><stop offset=".7" stop-color="#3b5b40"/><stop offset="1" stop-color="#2c4733" stop-opacity="0"/></linearGradient>
+<linearGradient id="tsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3d57"/><stop offset=".62" stop-color="#b9876a"/><stop offset="1" stop-color="#f0bb83"/></linearGradient>
+<radialGradient id="tsSun"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+<linearGradient id="tsHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c9a0" stop-opacity=".5"/><stop offset="1" stop-color="#e9c9a0" stop-opacity="0"/></linearGradient>
+<linearGradient id="tsTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e9da"/><stop offset="1" stop-color="#d4c8b1"/></linearGradient>
+<linearGradient id="tsGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffab6b"/><stop offset="1" stop-color="#f26b35"/></linearGradient></defs></svg>`;
   const me=typeof myAvHtml==='function'?myAvHtml():esc((S.name||'?')[0].toUpperCase());
   const rt=$('#pzRating')?$('#pzRating').textContent:'—',r=rk(n),nx=RK[Math.min(RK.length-1,Math.floor(n/10)+1)],to=10-n%10,td=S.pzday&&S.pzday.d===today()?S.pzday.n:0;
-  box.innerHTML=`<div class="tr-bg"></div><span class="tr-moon"></span>
-<div class="tr-mt"><svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 120 L50 70 L95 110 L150 40 L215 105 L265 60 L320 100 L360 70 L400 92 V300 H0Z" fill="#14263a" opacity=".85"/><path d="M0 175 L60 130 L120 175 L185 115 L250 170 L320 125 L400 160 V300 H0Z" fill="#102033"/><path d="M0 225 L70 190 L150 220 L230 180 L310 215 L400 195 V300 H0Z" fill="#0c1826"/></svg></div>
-<div class="tr-sc"><div class="tr-w" style="height:${Hs}px"><svg width="${W}" height="${Hs}" viewBox="0 0 ${W} ${Hs}" style="left:50%;margin-left:${-W/2}px">${defs}${items.map(x=>x[1]).join('')}</svg>${ff}${labs}
-<div class="tr-me" role="button" tabindex="0" aria-label="Resolver o próximo puzzle"><span class="s"></span><div class="b"><span>${me}</span></div><span class="y">Você</span></div></div></div>
-<div class="tr-fog t"></div><div class="tr-fog b"></div>
-<div class="tr-top"><div class="tr-rk"><span class="g"><img src="${pcI('w',r[1])}" alt=""></span><span><small>Trilha · patente</small><b>${r[0]}</b></span><span class="lv">Nível ${Math.floor(n/10)+1}</span></div>
-<div class="tr-tip"><span class="fx">${avImg('pipo','n','')}</span><p>${n===0?'Cada puzzle certo é um passo na trilha. Bora começar?':TIPS[(n+new Date().getDate())%TIPS.length]}</p></div></div>
+  box.innerHTML=`<div class="tr-top"><div class="tr-rk"><span class="g"><img src="${pcI('w',r[1])}" alt=""></span><span class="t"><small>Trilha · patente</small><b>${r[0]}</b></span><span class="lv">Nível ${Math.floor(n/10)+1}</span></div>
+<div class="tr-tip"><span class="fx">${avImg('pipo','n','')}</span><p>${n===0?'Cada puzzle que você acerta é um passo na trilha. Bora começar?':TIPS[(n+new Date().getDate())%TIPS.length]}</p></div></div>
+<div class="tr-sc"><div class="tr-w" style="height:${G.Hs}px">${defs}
+<div class="tr-me" role="button" tabindex="0" aria-label="Resolver o próximo puzzle"><span class="s"></span><div class="b"><span>${me}</span></div></div></div></div>
 <div class="tr-ft"><div class="tr-st"><div class="r"><small>Rating</small>${esc(rt)}</div><span class="k">${icon('flame')}${S.pst||0}</span><div class="d">Hoje<b>${td}</b></div></div>
-<div class="tr-pr"><img src="${pcI('w',r[1])}" alt=""><span class="tr-bar"><i style="width:${(from<n&&Math.floor(from/10)===Math.floor(n/10)?from%10:n%10)*10}%"></i></span><img src="${pcI('w',nx[1])}" alt="" style="opacity:.55"><span>${to} p/ ${nx[0]}</span></div>
-<div class="tr-cta"><button class="ls" id="pztList" aria-label="Modos de problemas">${icon('list')}</button><button class="tr-go" id="pztGo">${icon('play')}${n===0?'Começar a trilha':'Resolver puzzles'}</button></div></div>`;
-  const sc=box.querySelector('.tr-sc'),mt=box.querySelector('.tr-mt'),meEl=box.querySelector('.tr-me'),svg=box.querySelector('.tr-w>svg'),off=(W<(box.clientWidth||W))?((box.clientWidth-W)/2):0;
-  const at=i=>[X(i)+off,Y(i)];const put=i=>{const[x,y]=at(i);meEl.style.transform=`translate3d(${x}px,${y}px,0)`};put(from);
-  const vh=sc.clientHeight,goTo=(i,sm)=>{const t=Math.max(0,Y(i)-vh*.6);sm?sc.scrollTo({top:t,behavior:'smooth'}):(sc.scrollTop=t)};goTo(from,false);
-  const s0=sc.scrollTop;sc.addEventListener('scroll',()=>{mt.style.transform=`translate3d(0,${((sc.scrollTop-s0)*-.18).toFixed(1)}px,0)`},{passive:true});
-  if(anim){box.classList.remove('in');void box.offsetWidth;box.classList.add('in')}
+<div class="tr-pr"><img src="${pcI('w',r[1])}" alt=""><span class="tr-bar"><i style="width:${(from<n&&Math.floor(from/10)===Math.floor(n/10)?from%10:n%10)*10}%"></i></span><img src="${pcI('w',nx[1])}" alt="" style="opacity:.5"><span>${to} p/ ${nx[0]}</span></div>
+<div class="tr-cta"><button class="ls" id="pztList" aria-label="Modos de puzzles">${icon('list')}</button><button class="tr-go" id="pztGo">${icon('play')}${n===0?'Começar a trilha':'Resolver puzzles'}</button></div></div>`;
+  const sc=box.querySelector('.tr-sc'),meEl=box.querySelector('.tr-me'),off=0;
+  const vg=document.createElement('div');vg.className='tr-vig';box.appendChild(vg);vg.style.top=sc.offsetTop+'px';vg.style.height=sc.offsetHeight+'px';
+  const at=i=>[G.X(i)-G.W/2,G.Y(i)];const put=i=>{const[x,y]=at(i);meEl.style.transform=`translate3d(${f(x)}px,${f(y)}px,0)`};put(from);
+  const vh=sc.clientHeight,goTo=(i,sm)=>{const t=Math.max(0,G.Y(i)-vh*.62);sm?sc.scrollTo({top:t,behavior:'smooth'}):(sc.scrollTop=t)};goTo(from,false);
+  sync(n,from);let raf=0;sc.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;sync(n,from)})},{passive:true});
+  if(anim){box.classList.remove('in');void box.offsetWidth;box.classList.add('in');setTimeout(()=>box.classList.remove('in'),1600)}
   const go=()=>{snd('click');show(false)};box.querySelector('#pztGo').onclick=go;meEl.onclick=go;meEl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
   box.querySelector('#pztList').onclick=()=>{snd('click');show(false);const m=$('#pzModes');m&&m.scrollIntoView({block:'center'})};
   last=n;S.trLast=n;try{save()}catch(e){}
-  /* animação: o avatar pula de laje em laje até o puzzle atual, e cada laje vira ouro ao pousar */
-  if(from<n){let i=from;const hop=()=>{if(i>=n||!meEl.isConnected)return;const[x0,y0]=at(i),[x1,y1]=at(i+1),mx=(x0+x1)/2,my=Math.min(y0,y1)-70;goTo(i+1,true);
-    const a=meEl.animate([{transform:`translate3d(${x0}px,${y0}px,0) scale(1.08,.9)`},{transform:`translate3d(${x0}px,${y0-6}px,0) scale(.95,1.06)`,offset:.12},{transform:`translate3d(${mx}px,${my}px,0) scale(1,1)`,offset:.5},{transform:`translate3d(${x1}px,${y1-4}px,0) scale(.96,1.05)`,offset:.86},{transform:`translate3d(${x1}px,${y1}px,0) scale(1.1,.88)`,offset:.94},{transform:`translate3d(${x1}px,${y1}px,0) scale(1,1)`}],{duration:720,easing:'cubic-bezier(.35,.1,.3,1)',fill:'forwards'});
-    a.onfinish=()=>{const k=i;svg.querySelectorAll(`[data-g="${k}"]`).forEach(g=>g.style.opacity='1');const nn=svg.querySelector(`[data-n="${k}"]`);nn&&(nn.style.display='none');burst(x0,y0);try{hap&&hap('tap')}catch(e){}try{snd('move')}catch(e){}
-     const bi=box.querySelector('.tr-pr .tr-bar i');if(bi&&Math.floor(k/10)===Math.floor(n/10))bi.style.width=((k+1)%10*10)+'%';i++;put(i);a.cancel();setTimeout(hop,140)}};setTimeout(hop,650)}
-  function burst(x,y){const b=document.createElement('div');b.className='tr-burst';b.style.left=x+'px';b.style.top=y+'px';for(let k=0;k<12;k++){const e=document.createElement('i'),ang=k/12*Math.PI*2,d=34+R(k,x)*22;b.appendChild(e);e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(Math.cos(ang)*d).toFixed(1)}px,${(Math.sin(ang)*d*.55-18).toFixed(1)}px) scale(.2)`,opacity:0}],{duration:620+R(k,y)*240,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})}box.querySelector('.tr-w').appendChild(b);setTimeout(()=>b.remove(),1000)}
+  /* o avatar só anda quando um puzzle é ACERTADO (S.ps): pula de plataforma em plataforma e cada uma acende ao pousar */
+  if(from<n){let i=from;const hop=()=>{if(i>=n||!meEl.isConnected)return;const[x0,y0]=at(i),[x1,y1]=at(i+1),mx=(x0+x1)/2,my=Math.min(y0,y1)-64;goTo(i+1,true);
+    const a=meEl.animate([{transform:`translate3d(${f(x0)}px,${f(y0)}px,0) scale(1.06,.92)`},{transform:`translate3d(${f(x0)}px,${f(y0-4)}px,0) scale(.96,1.05)`,offset:.12},{transform:`translate3d(${f(mx)}px,${f(my)}px,0)`,offset:.5},{transform:`translate3d(${f(x1)}px,${f(y1-3)}px,0) scale(.97,1.04)`,offset:.86},{transform:`translate3d(${f(x1)}px,${f(y1)}px,0) scale(1.07,.9)`,offset:.94},{transform:`translate3d(${f(x1)}px,${f(y1)}px,0)`}],{duration:700,easing:'cubic-bezier(.35,.1,.3,1)',fill:'forwards'});
+    a.onfinish=()=>{const k=i;box.querySelectorAll(`[data-g="${k}"]`).forEach(g=>g.style.opacity='1');const nn=box.querySelector(`[data-n="${k}"]`);nn&&(nn.style.display='none');burst(x0,y0);try{hap&&hap('tap')}catch(e){}try{snd('move')}catch(e){}
+     const bi=box.querySelector('.tr-bar i');if(bi&&Math.floor(k/10)===Math.floor(n/10))bi.style.width=((k+1)%10*10)+'%';i++;put(i);a.cancel();setTimeout(hop,130)}};setTimeout(hop,700)}
+  function burst(x,y){const b=document.createElement('div');b.className='tr-burst';b.style.left=`calc(50% + ${f(x)}px)`;b.style.top=f(y)+'px';for(let k=0;k<10;k++){const e=document.createElement('i'),ang=k/10*Math.PI*2,d=30+R(k,x)*20;e.style.background=k%2?'#ffd38a':'#ff7a45';b.appendChild(e);e.animate([{transform:'translate(0,0) rotate(0) scale(1)',opacity:1},{transform:`translate(${f(Math.cos(ang)*d)}px,${f(Math.sin(ang)*d*.55-16)}px) rotate(${Math.round(R(k,y)*360)}deg) scale(.3)`,opacity:0}],{duration:560+R(k,y)*220,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})}box.querySelector('.tr-w').appendChild(b);setTimeout(()=>b.remove(),900)}
  }
  function show(on){view.classList.toggle('trail',on);if(on)draw(true);else window.scrollTo(0,0)}
  const tl=view.querySelector('.play .tools:not([id])');if(tl){const b=document.createElement('button');b.className='btn sm';b.id='pzToTrail';b.setAttribute('aria-label','Trilha');b.innerHTML=icon('route')+'<span>Trilha</span>';b.onclick=()=>{snd('click');show(true)};tl.insertBefore(b,tl.firstChild)}
