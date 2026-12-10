@@ -3,11 +3,12 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [ ] 10/12 Revisor da Análise: [x P0, x !! dup, x zoom] P0 texto do coach some (FENX type() x wrapper hide() .rvw); P1 !! duplicado (bAn.fx .mfx + bAn.badge); P1 zoom do brilhante corta peças (Qb8+); P1 painel PC sem altura (Precisão/Bom cortados, Lances 3 linhas sem ícones/sem rolar); P1 celular setas navegam no Resumo; P2 controles duplicados, Home/End; abas cortadas celular; !! na borda cortado; toasts sobre o tabuleiro; avatar 'G' em partida de outro; P3 precisão varia entre execuções; apkver.js 404.
 - [ ] 10/12 Caça de bugs geral; online (rápida/amigos/link/Lichess) funcionando e entre plataformas (site↔APK); não desconectar ao fechar app/atualizar página (retomar); manter pré-lances.
 - [x] 10/12 APK: atualizar app falha ("permita Instalar apps desconhecidos" mas a permissão não aparece em Permissões) → corrigir manifest/intent e texto de ajuda. Menu Mais (celular): separar Configurações de Personalização (painel confuso).
 - [x] 10/12 Toasts (conquista/XP) com cara de IA (ícone amarelo em quadrado, caixa pesada) → estilo discreto chess.com.
 - [x] 10/12 Bots: agrupar estilo chess.com com nomes fortes por grupo (ex.: criaturas — vampiro, ogro, lobisomem juntos); bot personalizável com barra deslizante de nível (sem digitar).
-- [ ] 10/12 Análise URGENTE: [x] fala 1x por lance; brilhante na análise do PC sem os efeitos 3D da prévia e com 2 símbolos !! duplicados (feio). Agente revisor (pedido explícito) com olhar de usuário novo.
+- [x] 10/12 Análise URGENTE: [x] fala 1x por lance; brilhante na análise do PC sem os efeitos 3D da prévia e com 2 símbolos !! duplicados (feio). Agente revisor (pedido explícito) com olhar de usuário novo.
 - [ ] 10/12 (prints chess.com Jogar com Bots) Tela Jogar vs bots: painel direito estilo chess.com (coach+balão do bot, nome+rating, categorias em acordeão Novo/Iniciante/Intermediário/Avançado/Mestre com grade de avatares, coroas de vitórias, cadeado; rodapé Opções + cor + botão Jogar grande), menos poluição, relevo/acabamento premium. Também: Início muito mais atrativo/persuasivo nível empresa; Tutorial muito melhor e interativo.
 - [x] 10/12 (print Perfil) Perfil com poluição visual → limpar estilo chess.com; card 'Brilhantes' clicável abrindo lista dos brilhantes do usuário (partida, lance, abrir na análise), harmonioso/profissional.
 - [x] 10/12 Item 1 Análise fiel chess.com (win% Lichess, brilhante por sacrifício, precisão Lichess, cache FEN, Fenrir mudo em partidas alheias) — ver Pedidos.

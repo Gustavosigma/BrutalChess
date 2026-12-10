@@ -4679,13 +4679,13 @@ function brCine(b,el,fxl,sq,x,y,f){const col='#26c2a3',L=x*12.5,T=y*12.5,cx=(L+6
    sh.animate([{transform:`${T0} scale(1)`,opacity:.55},{offset:LIFT/(LIFT+FL)||.3,transform:`${T0} scale(.7)`,opacity:.25},{offset:.9,transform:'translate(0,0) scale(.8)',opacity:.3},{transform:'translate(0,0) scale(1.1)',opacity:0}],{duration:LIFT+FL+120,fill:'forwards',easing:'linear'})}
   else fly.style.transform='none'}
  if(D3&&el.animate){const P=el.parentElement,ov=P&&P.style.overflow;if(P){P.style.overflow='hidden';P.style.borderRadius='inherit'}
-  const fo=hasF?`${f[0]*12.5+6.25}% ${f[1]*12.5+6.25}%`:`${cx} ${cy}`,o=`${cx} ${cy}`,TOT=LIFT+FL+1500,k=ms=>Math.min(.99,ms/TOT);
+  const fo=hasF?`${f[0]/7*100}% ${f[1]/7*100}%`:`${x/7*100}% ${y/7*100}%`,o=`${x/7*100}% ${y/7*100}%`,TOT=LIFT+FL+1500,k=ms=>Math.min(.99,ms/TOT);
   const an=el.animate([
    {transformOrigin:fo,transform:'none',easing:'cubic-bezier(.3,.6,.3,1)'},
-   {offset:k(LIFT+40),transformOrigin:fo,transform:'perspective(900px) rotateX(16deg) scale(1.22)',easing:'cubic-bezier(.45,0,.3,1)'},
-   {offset:k(LIFT+FL),transformOrigin:o,transform:'perspective(900px) rotateX(18deg) rotateZ(-3deg) scale(1.42)',easing:'cubic-bezier(.2,.9,.3,1)'},
-   {offset:k(LIFT+FL+90),transformOrigin:o,transform:'perspective(900px) rotateX(15deg) rotateZ(-2.4deg) scale(1.5)',easing:'ease-in-out'},
-   {offset:k(LIFT+FL+900),transformOrigin:o,transform:'perspective(900px) rotateX(12deg) rotateZ(-1.8deg) scale(1.46)',easing:'cubic-bezier(.5,0,.2,1)'},
+   {offset:k(LIFT+40),transformOrigin:fo,transform:'perspective(900px) rotateX(6deg) scale(1.08)',easing:'cubic-bezier(.45,0,.3,1)'},
+   {offset:k(LIFT+FL),transformOrigin:o,transform:'perspective(900px) rotateX(7deg) rotateZ(-2deg) scale(1.22)',easing:'cubic-bezier(.2,.9,.3,1)'},
+   {offset:k(LIFT+FL+90),transformOrigin:o,transform:'perspective(900px) rotateX(6deg) rotateZ(-1.6deg) scale(1.27)',easing:'ease-in-out'},
+   {offset:k(LIFT+FL+900),transformOrigin:o,transform:'perspective(900px) rotateX(5deg) rotateZ(-1.2deg) scale(1.24)',easing:'cubic-bezier(.5,0,.2,1)'},
    {transformOrigin:o,transform:'none'}],{duration:TOT});
   an.onfinish=an.oncancel=()=>{if(P){P.style.overflow=ov||'';P.style.borderRadius=''}}}
  if(hasF&&D3)del(mk('cn-bm',`left:${f[0]*12.5+6.25}%;top:${f[1]*12.5+6.25}%;--d:${dist};--a:${Math.atan2(y-f[1],x-f[0])*180/Math.PI}deg`),LIFT+FL+500);
@@ -5630,7 +5630,7 @@ var FRIG=(()=>{
  let tm=[],ws=[],st=0,fs=0;
  const all=()=>{tm.forEach(clearTimeout);tm=[];clearTimeout(fs);ws.forEach(w=>w.classList.add('on'));ws=[]};
  const start=()=>{if(!ws.length||st)return;st=1;clearTimeout(fs);let t=0;ws.forEach(w=>{const s=w.textContent,at=t;tm.push(setTimeout(()=>w.classList.add('on'),at));t+=(s.length*58+70)/.95+(/[.,;:!?]$/.test(s)?160:0)})};
- function hide(){all();st=0;if(!rvVoiceOn()||!RV.started||RV.scrub||(typeof VS!=='undefined'&&VS.speaking))return;const tx=document.querySelector('#anCoach .tx');if(!tx||!tx.textContent.trim())return;
+ function hide(){all();st=0;if(!rvVoiceOn()||!RV.started||RV.scrub||(typeof VS!=='undefined'&&VS.speaking))return;const tx=document.querySelector('#anCoach .tx');try{FENX.skip(tx)}catch(e){}if(!tx||!tx.textContent.trim())return;
   const w=document.createTreeWalker(tx,NodeFilter.SHOW_TEXT),L=[];let n;while(n=w.nextNode())L.push(n);
   L.forEach(nd=>{const parts=nd.nodeValue.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='rvw';s.textContent=p;ws.push(s);f.appendChild(s)});nd.replaceWith(f)});
   if(ws.length)fs=setTimeout(start,1100)}
