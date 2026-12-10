@@ -2250,6 +2250,110 @@ body.dkb .hx-board #demoBoard .pc[data-p^="b"]{filter:drop-shadow(0 0 .15cqw #ff
 .hx-peek{position:absolute;left:-8px;bottom:-14px;width:78px;height:78px;z-index:9;animation:hxPeek 3.6s var(--hx-sp) forwards;transform:translateZ(30px)}
 .hx-peek img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px #000a)}
 /* @css-play: inserir código novo desta área logo abaixo */
+/* ===== play_ux css ===== */
+/* chat flutuante não cobre o botão Jogar no PC (no celular já some nesta tela) */
+body[data-view=jogar] #aiBtn{display:none!important}
+/* seleção de bots (PC): rodapé fixo com cor, ritmo e mais opções */
+#puxFoot{display:none}
+@media (min-width:701px){
+ html body #playSetup #puxFoot{display:block;position:sticky;bottom:0;z-index:4;margin:0 -18px;padding:12px 18px 14px;background:#12151b;border-top:1px solid var(--line)}
+ html body #playSetup #puxFoot #startBot{position:static!important;box-shadow:none!important;margin:0!important;width:100%}
+ html body #playSetup .card>.mux-pan:not(.sheet){display:none!important}
+ #puxFoot .pf-r{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+ #puxFoot .pf-col{display:flex;gap:3px;padding:3px;border-radius:10px;background:#ffffff06;box-shadow:inset 0 0 0 1px var(--line);flex:none}
+ #puxFoot .mux-k{width:32px;height:32px;transition:background .15s,box-shadow .15s}
+ #puxFoot .mux-k:not(.on){box-shadow:none;background:transparent}
+ #puxFoot .mux-k:not(.on):hover{background:#ffffff0d}
+ #puxFoot .pf-tw{position:static;flex:1;min-width:0}
+ #puxFoot .pf-tc,#puxFoot .pf-mo{height:38px;display:flex;align-items:center;gap:7px;padding:0 10px;border:0;border-radius:10px;background:#ffffff06;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:600 13px/1 var(--font);cursor:pointer;transition:background .15s}
+ #puxFoot .pf-tc{width:100%}
+ #puxFoot .pf-tc:hover,#puxFoot .pf-mo:hover,#puxFoot .pf-tc[aria-expanded=true]{background:#ffffff0e}
+ #puxFoot .pf-tc b{flex:1;min-width:0;text-align:left;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #puxFoot .pf-tc svg,#puxFoot .pf-mo svg{width:16px;height:16px;color:var(--mut);flex:none;transition:transform .2s var(--ez)}
+ #puxFoot .pf-tc[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+ #puxFoot .pf-mo{flex:none}
+ #puxFoot .pf-pop{position:absolute;left:0;right:0;bottom:calc(100% + 8px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px;border-radius:12px;background:#1b1f27;box-shadow:0 0 0 1px #ffffff17,0 16px 40px #000c;animation:pfPop .16s var(--ez) both;z-index:5}
+ #puxFoot .pf-pop[hidden]{display:none}
+ #puxFoot .pf-pop button{height:36px;border:0;border-radius:8px;background:transparent;color:var(--mut);font:600 13px/1 var(--font);cursor:pointer;white-space:nowrap}
+ #puxFoot .pf-pop button:hover{background:#ffffff0d;color:#fff}
+ #puxFoot .pf-pop button.on{background:#ffffff17;color:#fff}
+ /* "Mais opções" no PC: diálogo central em vez de folha de largura total */
+ html body .mux-pan.sheet{left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;width:min(440px,calc(100vw - 40px))!important;max-height:min(660px,calc(100dvh - 60px))!important;border-radius:16px!important;border:1px solid #ffffff14!important;padding-bottom:12px!important;transform:translate(-50%,-50%);animation:pfDlg .22s var(--ez) both!important}
+}
+@media (min-width:981px) and (max-width:1240px){body[data-view=jogar] #v-jogar .play:has(>.side>#playSetup:not([hidden])){grid-template-columns:minmax(0,var(--bw)) minmax(330px,1fr)}#puxFoot .pf-mo span{display:none}#puxFoot .pf-mo{width:38px;padding:0;justify-content:center}html body #botList .mux-sht small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@keyframes pfPop{from{opacity:0;transform:translateY(6px)}}
+@keyframes pfDlg{from{opacity:0;transform:translate(-50%,-47%) scale(.98)}}
+/* partida no PC: controles sem corte, setas de navegação, menu de extras */
+html body.cockpit #playLive{position:relative}
+html body.cockpit #playLive #liveRow{gap:4px!important}
+html body.cockpit #playLive #liveRow #pResign{width:auto!important;padding:0 12px!important;font-size:13px!important;font-weight:600!important;gap:6px!important;margin-left:8px!important;flex:none!important}
+html body.cockpit #playLive #liveRow #pResign svg{width:16px!important;height:16px!important}
+html body.cockpit #playLive #liveRow #pResign.pux-ab{color:var(--ink)!important;border-color:#ffffff1f!important}
+html body.cockpit #playLive #liveRow #puxMoreBtn.on{background:#ffffff12!important;color:#fff!important}
+.pux-menu{display:none}
+html body.cockpit #playLive>.pux-menu:not([hidden]){display:flex;flex-direction:column;gap:1px;position:absolute;left:14px;bottom:60px;z-index:30;min-width:224px;padding:5px;border-radius:12px;background:#1b1f27;box-shadow:0 0 0 1px #ffffff17,0 18px 44px #000d;animation:pfPop .16s var(--ez) both}
+html body #playLive .pux-menu .btn{display:flex!important;align-items:center;gap:10px!important;width:100%!important;height:38px!important;min-height:38px!important;padding:0 10px!important;margin:0!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--ink)!important;font:600 13.5px/1 var(--font)!important;justify-content:flex-start!important;box-shadow:none!important}
+html body #playLive .pux-menu .btn:hover{background:#ffffff0d!important}
+html body #playLive .pux-menu .btn svg{width:17px!important;height:17px!important;color:var(--mut);flex:none;margin:0!important}
+html body #playLive .pux-menu .btn.on,html body #playLive .pux-menu .btn.on svg{color:var(--br)!important}
+html body #playLive .pux-menu .btn.on::after{content:'';margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--br)}
+html body #playLive .pux-menu .fxnl{font-size:13.5px!important}
+@media (min-width:901px) and (hover:hover){html body #playLive #plNav #pvFirst,html body #playLive #plNav #pvPrev,html body #playLive #plNav #pvNext,html body #playLive #plNav #pvLast{display:inline-flex!important}}
+html body.cockpit #playLive #plNav{gap:4px!important}
+html body.cockpit #playLive #plNav .btn{min-height:36px!important;padding:0!important}
+html body.cockpit #playLive #plNav #plAnBtn{flex:0 0 auto!important;padding:0 12px!important}
+html body.cockpit #playLive #plNav #pvFirst,html body.cockpit #playLive #plNav #pvPrev,html body.cockpit #playLive #plNav #pvNext,html body.cockpit #playLive #plNav #pvLast{flex:1 1 0!important;min-width:0}
+/* reconexão: aviso discreto no topo do tabuleiro */
+.pux-net{position:absolute;left:50%;top:10px;z-index:40;display:flex;align-items:center;gap:8px;padding:7px 13px 7px 10px;border-radius:999px;background:#12151bf2;box-shadow:0 0 0 1px #ffffff17,0 8px 24px #0009;color:#dfe4ea;font:600 12.5px/1.2 var(--font);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-6px);transition:opacity .25s,transform .25s var(--ez)}
+.pux-net.on{opacity:1;transform:translate(-50%,0)}
+.pux-net .pux-sp{width:12px;height:12px;border-radius:50%;border:2px solid #ffffff26;border-top-color:var(--gold);flex:none}
+.pux-net.on .pux-sp{animation:puxSp .9s linear infinite}
+.pux-net.ok .pux-sp{animation:none;border-color:var(--g);background:var(--g);transform:scale(.7)}
+@keyframes puxSp{to{transform:rotate(360deg)}}
+@media (max-width:700px){
+ body.pux-nb #netRow #nChatBtn,body.pux-nb #netRow #nDraw{display:none!important}
+ body.pux-nb #netRow{flex-wrap:nowrap!important;align-items:center}
+ #gmBar [data-pux]{position:relative}
+ #gmBar [data-pux] em{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--br);color:#fff;font:700 10px/16px var(--font);font-style:normal}
+ #gmBar [data-pux] em[hidden]{display:none}
+}
+/* menu da partida (celular): ícones neutros, laranja só no que está ligado */
+.gmsheet .gms-i .msh-ic{color:#c9d1dc}
+.gmsheet .gms-i.on .msh-ic{color:var(--br)}
+/* fala do bot cabe inteira no celular */
+@media (max-width:700px){#v-jogar .player .bubble{font-size:12px;padding:6px 10px;max-width:56vw}}
+/* pux-postrow: botões do pós-jogo no PC não se sobrepõem quando a coluna é estreita */
+html body.cockpit #playLive>#postRow{flex-wrap:wrap!important;row-gap:6px!important}
+html body.cockpit #playLive>#postRow>.btn:not(#poCopy):not(#poShare){flex:1 1 0;min-width:max-content;order:2}
+html body.cockpit #playLive>#postRow>button.btn:first-of-type{flex:1 1 calc(100% - 46px)!important;order:0!important}
+/* fim de jogo: faixa discreta pela cor do resultado, entrada suave */
+.modal.gom.mux-go.pgo{position:relative;animation:pgoIn .32s var(--ez) both!important}
+.mux-go.pgo::before{content:'';position:absolute;left:0;right:0;top:0;height:132px;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,var(--pgo-c,#ffffff06),transparent);box-shadow:inset 0 2px 0 var(--pgo-l,transparent)}
+.mux-go.pgo.win{--pgo-c:#ff7a3d1c;--pgo-l:#ff7a3dcc}
+.mux-go.pgo.loss{--pgo-c:#ffffff07;--pgo-l:#ffffff24}
+.mux-go.pgo.draw{--pgo-c:#8ea2bb12;--pgo-l:#8ea2bb88}
+.mux-go.pgo>*{position:relative}
+.mux-go.pgo>.x{position:absolute}
+.mux-go.pgo .go-p{animation:pgoUp .42s var(--ez) both!important}
+.mux-go.pgo .go-p:last-child{animation-delay:.06s!important}
+.mux-go.pgo .go-sc{animation:pgoUp .42s .1s var(--ez) both}
+.mux-go.pgo .mux-stats>div{animation:pgoUp .42s .16s var(--ez) both}
+.mux-go.pgo .mux-stats>div+div{animation-delay:.21s}
+.mux-go.pgo .mux-stats>div+div+div{animation-delay:.26s}
+@keyframes pgoIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
+@keyframes pgoUp{from{opacity:0;transform:translateY(8px)}}
+/* partida abortada */
+.modal.gom.pab{width:min(100%,360px);text-align:center;padding:28px 22px 18px;animation:pgoIn .3s var(--ez) both!important}
+.pab .pab-ic{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff17;color:#c9d1dc}
+.pab .pab-ic svg{width:26px;height:26px}
+.pab .go-t{font:800 26px/1.1 var(--wm);letter-spacing:-.02em;color:#fff}
+.pab .pab-l{margin:8px 0 10px;color:#c9d1dc;font-size:14.5px;line-height:1.45}
+.pab .pab-n{display:inline-flex;align-items:center;gap:6px;margin:0 0 20px;color:var(--mut);font-size:12.5px}
+.pab .pab-n svg{width:14px;height:14px;color:var(--g)}
+.pab #abAg{margin-bottom:8px}
+.pab #abBk{min-height:44px}
+@media (prefers-reduced-motion:reduce){.modal.gom.mux-go.pgo,.mux-go.pgo .go-p,.mux-go.pgo .go-sc,.mux-go.pgo .mux-stats>div,.modal.gom.pab,#puxFoot .pf-pop,.pux-menu,html body .mux-pan.sheet{animation:none!important}.pux-net{transition:none}.pux-net.on .pux-sp{animation-duration:2.4s}}
+/* ===== /play_ux css ===== */
 @keyframes hxPeek{0%{opacity:0;transform:translate3d(-10px,30px,30px) rotate(-12deg)}15%{opacity:1;transform:translate3d(0,0,30px) rotate(-4deg)}85%{opacity:1;transform:translate3d(0,0,30px) rotate(-4deg)}100%{opacity:0;transform:translate3d(-10px,30px,30px) rotate(-12deg)}}
 .hx-cap{position:relative;display:flex;align-items:center;gap:12px;margin:26px 6px 0;padding:0 0 10px;min-height:44px}
 .hx-cap-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
@@ -4035,4 +4139,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=d9ae7e0f"></script>
+<script src="app.js?v=a063d842"></script>
