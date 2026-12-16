@@ -3956,7 +3956,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 .aush{background:radial-gradient(46% 15% at 50% 86%,#000b,#0000);opacity:0}
 .auring{border-radius:50%;box-shadow:inset 0 0 0 .5cqw #ffd25c;opacity:0}
 .aufx.ok{background:#5f9e3552;animation:auTint .9s ease-out forwards}
-.aufx.bad{background:rgba(217,83,74,.35);animation:auShake .3s ease-in-out,auTint 1s ease-out forwards}
+.aufx.bad{background:rgba(217,83,74,.35);animation:auTint 1s ease-out forwards}
 .aufx u{position:absolute;inset:6%;border-radius:50%;box-shadow:0 0 0 .5cqw currentColor;opacity:0}
 .aufx.ok u{color:#8fd35a;animation:auRing .6s cubic-bezier(.2,.7,.2,1) forwards}
 .aufx.gold u{color:#ffd25c;animation:auRing .6s cubic-bezier(.2,.7,.2,1) forwards}
@@ -9196,7 +9196,6 @@ function auWhy(f,t){const P=bLearn.P,p=P[f]||'',k=p[1],F=FILES.indexOf(f[0]),Rk=
  if(k==='P')return dy*fw<=0?'O peão nunca anda para trás.':dx?'O peão só anda na diagonal quando captura uma peça.':'O peão anda uma casa para frente (duas na primeira jogada) e não passa por cima de peças.';
  return'Esse lance não vale. Toque na peça e veja os pontos: são as casas possíveis.'}
 function auIllegal(f,t){if(!LR.ex||LR.solved||!LR.can||VS.speaking)return;const e=bLearn.els[f];
- if(e&&auOn())try{e.animate([{translate:'0 0'},{translate:'-4px 0',offset:.2},{translate:'4px 0',offset:.45},{translate:'-3px 0',offset:.7},{translate:'0 0'}],{duration:250,easing:'ease-in-out',delay:120})}catch(x){}
  auSqFx(bLearn,t,'bad');auLumi('no');try{snd('illegal')}catch(x){}learnCoach.say(auWhy(f,t),'s','bad',true)}
 /* lança o efeito no tabuleiro da lição */
 auStars(bLearn,$('#bLearn'));

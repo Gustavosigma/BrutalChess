@@ -4493,7 +4493,6 @@ function auWhy(f,t){const P=bLearn.P,p=P[f]||'',k=p[1],F=FILES.indexOf(f[0]),Rk=
  if(k==='P')return dy*fw<=0?'O peão nunca anda para trás.':dx?'O peão só anda na diagonal quando captura uma peça.':'O peão anda uma casa para frente (duas na primeira jogada) e não passa por cima de peças.';
  return'Esse lance não vale. Toque na peça e veja os pontos: são as casas possíveis.'}
 function auIllegal(f,t){if(!LR.ex||LR.solved||!LR.can||VS.speaking)return;const e=bLearn.els[f];
- if(e&&auOn())try{e.animate([{translate:'0 0'},{translate:'-4px 0',offset:.2},{translate:'4px 0',offset:.45},{translate:'-3px 0',offset:.7},{translate:'0 0'}],{duration:250,easing:'ease-in-out',delay:120})}catch(x){}
  auSqFx(bLearn,t,'bad');auLumi('no');try{snd('illegal')}catch(x){}learnCoach.say(auWhy(f,t),'s','bad',true)}
 /* lança o efeito no tabuleiro da lição */
 auStars(bLearn,$('#bLearn'));
