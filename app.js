@@ -6739,6 +6739,32 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   if(king){o+=cyl(x,by-26*s,10*s,4*s,lt(g,p,.1),dk(g,p,.35),lt(g,p,.35))+P(`M${f(x-8*s)} ${f(by-30*s)}A${f(8*s)} ${f(9*s)} 0 0 1 ${f(x+8*s)} ${f(by-30*s)}Z`,c[0])+P(`M${f(x-1.6*s)} ${f(by-38*s)}h${f(3.2*s)}v${f(-4*s)}h${f(3.4*s)}v${f(-3*s)}h${f(-3.4*s)}v${f(-3.6*s)}h${f(-3.2*s)}v${f(3.6*s)}h${f(-3.4*s)}v${f(3*s)}h${f(3.4*s)}Z`,g)}
   else{o+=cyl(x,by-26*s,11*s,8*s,c[1],c[2],c[0]);const mt=by-34*s;let m='';for(const a of [-8.5,-2.2,4.1])m+=`M${f(x+a*s)} ${f(mt+Math.abs(a)*.18*s)}v${f(-4.5*s)}h${f(4.4*s)}v${f(4.5*s)}Z`;o+=P(m,c[1])+P(E(x,mt,8*s,4*s),dk(st,p,.5))}
   return `<g>${o}</g>`}
+ /* marco a cada 10 etapas: peça de xadrez esculpida no material do bioma (pedra, madeira, arenito, gelo, mármore, pedra estelar)
+    perfil de torno (raio, altura): metade esquerda iluminada, faixa de brilho, metade direita na sombra — luz sempre do alto à esquerda */
+ const PF={P:[[7,0],[5.2,9],[7.6,11],[7.6,13],[4.6,14]],R:[[8.4,0],[7,18],[9.6,20],[10.4,21],[10.4,31]],B:[[7,0],[4.8,15],[8,17],[8,19],[4.6,20]],
+  Q:[[7.6,0],[4.8,18],[8.6,21],[8.6,23],[5.4,24],[10,34]],K:[[7.8,0],[5,19],[8.8,22],[8.8,24],[5.6,25],[9.2,34]]};
+ function pieceMon(x,y,s,p,pc,b,id){const q=isoP(x,y,s,1),ice=b===3,wd=b===1,m=ice?'#d3e8f4':wd?p.wood:mix(p.stone,p.pl,p.w[5]*.5),mL=lt(m,p,ice?.1:.16),mH=lt(m,p,ice?.45:.32),mD=dk(m,p,ice?.3:.4),st=p.stone,c=[b===3?p.gn2:lt(st,p,.3),st,dk(st,p,.36)];
+  let o=under(x,y,26*s,13*s,36*s,p,1-p.g);shd(x+15*s,y+5*s,30*s,10*s);o+=ibox(q,0,0,13,13,0,3.5,c,1)+ibox(q,0,0,10.5,10.5,3.5,9,c,1);
+  const gy=y-9*s-1*s,base=[[12,0],[12,3],[10,4],[10,6],[8.6,7]],up=v=>[x,gy-v*s],acc=p.acc;
+  const lathe=pr=>{const pts=base.concat(pr.map(v=>[v[0],v[1]+7]));let L='',Rr='',H='';const top=pts[pts.length-1][1];
+   L=poly([...pts.map(v=>[x-v[0]*s,gy-v[1]*s]),...pts.slice().reverse().map(v=>[x+v[0]*s,gy-v[1]*s])]);
+   Rr=poly([...pts.map(v=>[x+v[0]*.22*s,gy-v[1]*s]),...pts.slice().reverse().map(v=>[x+v[0]*s,gy-v[1]*s])]);
+   H=poly([...pts.map(v=>[x-v[0]*.6*s,gy-v[1]*s]),...pts.slice().reverse().map(v=>[x-v[0]*.4*s,gy-v[1]*s])]);
+   let rims='';for(let k=1;k<pts.length;k++)if(pts[k][0]<pts[k-1][0]-.8&&pts[k][1]-pts[k-1][1]<2.2)rims+=E(x,gy-pts[k-1][1]*s,pts[k-1][0]*s,pts[k-1][0]*.3*s);
+   return {o:(rims?P(rims,lt(m,p,ice?.35:.3)):'')+P(L,mL)+P(Rr,mD)+P(H,mH),top,r:pts[pts.length-1][0]}};
+  const ball=(cy,r,col)=>P(E(x,cy,r,r),col||mL)+P(cres(x,cy,r,.5*r,.42*r,r*1.06),mD)+P(cres(x,cy,r,-.46*r,-.44*r,r*1.04),mH);
+  if(pc==='N'){const pts=[[-8.6,7],[-9,13],[-6.4,22],[-11.4,28],[-13,33],[-11,36.6],[-3.6,41],[-.4,47],[2.4,42.4],[7.6,38.6],[10,30],[9.2,20],[8.6,7]].map(v=>[x+v[0]*s,gy-v[1]*s]);
+   const bk=[[2.4,42.4],[7.6,38.6],[10,30],[9.2,20],[8.6,7],[2.6,7],[3.6,21],[3.2,33]].map(v=>[x+v[0]*s,gy-v[1]*s]);
+   const bl=lathe([]);o+=bl.o+P(poly(pts),mL)+P(poly(bk),mD)+P(poly([[-6.4,22],[-11.4,28],[-9.6,29],[-4.6,23.6]].map(v=>[x+v[0]*s,gy-v[1]*s])),mH)
+    +P(E(x-5.2*s,gy-35.4*s,1.3*s,1.3*s),dk(m,p,.7))+`<path d="M${f(x-.4*s)} ${f(gy-45*s)}Q${f(x+5.6*s)} ${f(gy-38*s)} ${f(x+6*s)} ${f(gy-24*s)}" stroke="${dk(m,p,.6)}" stroke-width="${f(1.4*s)}" fill="none" stroke-linecap="round"/>`}
+  else{const L=lathe(PF[pc]),t=gy-L.top*s;o+=L.o;
+   if(pc==='P')o+=ball(t-6.4*s,7*s);
+   else if(pc==='R'){let mr='',md='';for(const a of [-10.4,-3.4,3.6]){const x0=x+a*s,w=6.8*s;mr+=poly([[x0,t],[x0+w*.62,t],[x0+w*.62,t-5*s],[x0,t-5*s]]);md+=poly([[x0+w*.62,t],[x0+w,t],[x0+w,t-5*s],[x0+w*.62,t-5*s]])}o+=P(E(x,t,L.r*s,L.r*.3*s),dk(m,p,.55))+P(mr,mL)+P(md,mD)}
+   else if(pc==='B'){const h=17*s,w=7.4*s,mt=[[x,t-h],[x-w,t-h*.42],[x-w*.66,t],[x+w*.66,t],[x+w,t-h*.42]];o+=P(poly(mt),mL)+P(poly([[x,t-h],[x+w*.2,t-h*.4],[x+w*.2,t],[x+w*.66,t],[x+w,t-h*.42]]),mD)+P(poly([[x-w*.62,t-h*.4],[x-w*.38,t-h*.62],[x-w*.38,t-h*.2],[x-w*.5,t-h*.05]]),mH)+`<path d="M${f(x+w*.5)} ${f(t-h*.66)}L${f(x-w*.1)} ${f(t-h*.3)}" stroke="${dk(m,p,.62)}" stroke-width="${f(1.5*s)}" stroke-linecap="round"/>`+ball(t-h-2.4*s,2.6*s)}
+   else if(pc==='Q'){let pk='';for(let k=0;k<5;k++){const a=-L.r+k*L.r/2;pk+=poly([[x+(a-1.8)*s,t+1*s],[x+a*s,t-5.6*s],[x+(a+1.8)*s,t+1*s]])}o+=P(E(x,t,L.r*s,L.r*.3*s),dk(m,p,.5))+P(pk,mL)+ball(t-5*s,3.6*s,acc)}
+   else{o+=P(E(x,t,L.r*s,L.r*.3*s),dk(m,p,.5))+P(`M${f(x-L.r*s)} ${f(t)}Q${f(x)} ${f(t-9*s)} ${f(x+L.r*s)} ${f(t)}Z`,mL)+P(`M${f(x+L.r*.2*s)} ${f(t-6.6*s)}Q${f(x+L.r*.7*s)} ${f(t-5*s)} ${f(x+L.r*s)} ${f(t)}L${f(x+L.r*.2*s)} ${f(t)}Z`,mD)
+    +P(`M${f(x-1.6*s)} ${f(t-6*s)}h${f(3.2*s)}v${f(-4*s)}h${f(3.4*s)}v${f(-3*s)}h${f(-3.4*s)}v${f(-3.6*s)}h${f(-3.2*s)}v${f(3.6*s)}h${f(-3.4*s)}v${f(3*s)}h${f(3.4*s)}Z`,acc)}}
+  return `<g>${o}</g>`}
  /* pilares com flâmulas (marco a cada 100) */
  function pylons(x,y,s,p){const st=p.stone,c=tones(st,p);let o='';
   for(const d of [-1,1]){const px=x+d*52*s,py=y-6*s,q=isoP(px,py,s,1);shd(px+5*s,py+2*s,9*s,3.5*s);o+=under(px,py,11*s,5.5*s,20*s,p,1-p.g)+ibox(q,0,0,5.5,5.5,0,3,c,1)+ibox(q,0,0,4,4,3,38,c,1)+ibox(q,0,0,5,5,38,41,c,1);
@@ -6825,6 +6851,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
     if(b===0){items.push([y,house(x,y,1,p,id,fx,'cot')]);if(k%10===5){const x2=x-sd*20,y2=y-30;if(x2>26&&x2<W-26){EX.push([x2,y2,26]);items.push([y2,house(x2,y2,.82,p,id+1,-fx,'nochim')])}const x3=x+sd*30,y3=y+14;if(x3>14&&x3<W-14)items.push([y3,hay(x3,y3,1,p,id)])}}
     else if(b===1)items.push([y,house(x,y,1,p,id,fx,'log')]);else if(b===2)items.push([y,adobe(x,y,1,p,id,fx)]);else if(b===3)items.push([y,house(x,y,1,p,id,fx,'snow')]);else if(b===4)items.push([y,shrine(x,y,1,p,id,fx)]);else items.push([y,pod(x,y,1,p,id)])}}}
    if(k%500===0){const x=X+sd*Math.min(W*.34,134),y=Y-58;EX.push([x,y,50]);if(inB(y))items.push([y,statue(x,y,1.2,p,k%1000===0)])}
+   else if(k%10===0){const x=Math.max(34,Math.min(W-34,X+sd*Math.min(W*.3,122))),y=Y-34;EX.push([x,y,38]);if(inB(y))items.push([y,pieceMon(x,y,1.12,p,RK[(k/10)%6][1],b,i)])}
    if(k%100===0){EX.push([X,Y,62]);if(inB(Y-6))items.push([Y-6,pylons(X,Y,1.1,p)])}
    if(k%10===0||BIO.some(B=>B.u===i)){const lx=X+sd*44*(k%10===0?1.28:1);EX.push([lx+sd*36,Y,34])}PLT.push([X,Y,k%10===0?1.28:1])}
   /* 2. travessias (rios, gargantas) */
