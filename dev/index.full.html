@@ -4079,6 +4079,10 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 #v-perfil .pfh-act .btn{height:36px;min-height:36px;border-radius:8px!important;font:600 14px/1 var(--font)!important;box-shadow:none!important;background:transparent!important;border:1px solid rgba(255,255,255,.12)!important;color:var(--ink)!important}
 #v-perfil .pfh-act .btn:hover{background:rgba(255,255,255,.05)!important}
 @media (min-width:700px){#v-perfil .pfh-act{flex-direction:row!important;width:auto!important}}
+/* rail do PC em telas baixas (zoom 125-150%): nada some nem espreme */
+.rail>*{flex-shrink:0}
+@media (max-height:760px){.rail{padding-top:14px!important;padding-bottom:8px!important}.rail .ngrp{padding:8px 14px 2px!important}.rail .nav{padding:5px 14px!important}.rail .me{margin-top:8px!important}}
+@media (max-height:640px){.rail .ngrp{padding:0!important;height:10px;font-size:0!important;overflow:hidden}.rail .nav{padding:4px 14px!important}.rail .brand{padding-bottom:26px!important}.rail .me{position:sticky;bottom:0;z-index:2;background:#0e1218!important}}
 </style>
 
 <div class="app">
