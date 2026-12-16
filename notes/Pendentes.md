@@ -75,3 +75,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] Análise no celular bugada/feia → simplificar, harmônico
 - [ ] Aulas insanas: animações fodas no tabuleiro inicial; tudo harmônico sem poluição
 - [ ] Dono pediu 50 agentes investigando tudo (agentes bloqueados pelo limite até 17h UTC)
+- 16/12: retomar tudo após limite semanal (agentes param no meio).
