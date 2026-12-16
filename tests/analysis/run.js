@@ -131,7 +131,15 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
   const FB2=b=>[f({book:b}),f({c:'b',u:'h7h6'}),f({u:'e1e2'})];
   const evB2=evB.slice(0,2).concat([{e:{cp:20},best:'d1d2',lines:[{e:{cp:20},pv:['d1d2']}]},{e:{cp:-200},lines:[]}]);
   const a0=one(FB2(0),evB2),a1=one(FB2(1),evB2);out.bookAcc={com:a0.acc.w,sem:a1.acc.w,cls:a1.cls[0],nW:a1.acc.w!=null};
+  /* S16: lance de rei nunca é brilhante, mesmo com "sacrifício" e posição boa (o mesmo cenário dá brilhante com outra peça, ver S4) */
+  const rk=p=>one([f({sac:3,u:'b1b2',p})],[{e:{cp:200},best:'a1a2',lines:[{e:{cp:200},pv:['a1a2']},{e:{cp:160},pv:['b1b2']}]},{e:{cp:160},lines:[]}],{w:800,b:800}).cls[0];
+  out.king={k:rk('k'),n:rk('n')};
   return out});
+ /* S17: em xeque, material que cai depois (garfo/espeto que já existia) não é sacrifício — posições reais */
+ const SK=await p.evaluate(([pk])=>{const Chess=__ev('Chess'),AF=__ev('anFeats');const feat=(fen,sans)=>{const c=new Chess(fen),fens=[c.fen()],moves=[];for(const x of sans){const m=c.move(x);moves.push(m);fens.push(c.fen())}return AF({fens,moves,evs:[]})[0].sac};
+  const g=__ev('loadGame')(pk),h=g.history({verbose:true}),c=new Chess(),fens=[c.fen()],moves=[];for(const m of h){c.move(m);moves.push(m);fens.push(c.fen())}const F=AF({fens,moves,evs:[]});
+  return{kd1:F[20].sac,kd1san:moves[20].san,kg3:feat('8/pp3k2/8/5P2/1P3Rp1/7p/PB1r1K1P/8 w - - 2 36',['Kg3','Rxb2','Kxg4','Rxa2']),
+   be6:feat('rn3r2/ppp2kp1/5q2/2bQpbp1/8/8/PPP2PPP/R3R1K1 b - - 0 14',['Be6','Qxc5','Na6','Qe3'])}},[G.karol]);
  add('S1','Sacrifício já ganhando totalmente não é brilhante','não brilhante (melhor)',S.winSac,S.winSac==='best',{fpfn:'evita FP de brilhante',ev:'+15,00',persp:'brancas'});
  add('S2','Sacrifício que é o único caminho de mate forçado é brilhante','brilhante',S.mateSac.cls[0]+' (confiança '+S.mateSac.det[0].cf+')',S.mateSac.cls[0]==='brilliant',{ev:'#3',persp:'brancas'});
  add('S3','Sacrifício de peão não é brilhante','não brilhante',S.pawnSac,S.pawnSac!=='brilliant',{fpfn:'evita FP',ev:'+0,30'});
@@ -146,6 +154,8 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
  add('S12','Recaptura não é brilhante','não brilhante',S.recap,S.recap!=='brilliant',{fpfn:'evita FP'});
  add('S13','Perda medida depois da melhor resposta (sem viés a favor de quem jogou)','perda = PE(+0,30) − PE(−0,50) ≈ 0,06 (antes: ≈ 0,015 pela linha +0,10 do MultiPV); empate na busca = melhor',`perda ${S.noBias.l.toFixed(4)} (${S.noBias.cls}); empatado: ${S.noBias.tie}`,S.noBias.l>0.04&&S.noBias.cls!=='best'&&S.noBias.tie==='best',{ev:'+0,30 → −0,50'});
  add('S14','Perda zero conta como melhor (0,00 PE)','melhor',S.zero,S.zero==='best',{ev:'+0,40 → +0,40'});
+ add('S16','Lance de rei nunca é brilhante','rei: não brilhante; cavalo no mesmo cenário: brilhante',`rei ${S.king.k} · cavalo ${S.king.n}`,S.king.k!=='brilliant'&&S.king.n==='brilliant',{fpfn:'evita FP de brilhante'});
+ add('S17','Em xeque, peça que cai por garfo/espeto não conta como sacrifício','11.Kd1 (karol), 36.Kg3 e 14…Be6: sacrifício <2',`${SK.kd1san} ${SK.kd1} · Kg3 ${SK.kg3} · Be6 ${SK.be6}`,SK.kd1san==='Kd1'&&SK.kd1<2&&SK.kg3<2&&SK.be6<2,{fpfn:'evita FP de brilhante'});
  add('S15','Lance de teoria fica fora da precisão','precisão das brancas muda quando o 1º lance é teoria',`com o lance: ${S.bookAcc.com} · sem (teoria): ${S.bookAcc.sem} · classe ${S.bookAcc.cls}`,S.bookAcc.cls==='book'&&S.bookAcc.sem<S.bookAcc.com,{ev:'1º lance 0 perda, 2º perde muito'});
  function SEVX(k){return SEV[k]??-1}
 
