@@ -686,8 +686,8 @@ const h32=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=
 const isBook=f=>{const k=fkey(f);return BOOK.has(k)||BOOKH.has(h32(k))};
 
 /* ---------- layout ---------- */
-const NAV=[['inicio','Início','house','#e3a72b'],['jogar','Jogar','swords','#d9534a'],['puzzles','Puzzles','puzzle','#e07b2a'],['analise','Análise','chart-line','#4a8bd1'],['torneios','Torneios','trophy','#d4a017'],['aberturas','Aulas','graduation-cap','#9b6b3d'],['assistir','Assistir','tv','#2f9e8f'],['arena','Arena Arcade','gamepad-2','#8e62c9'],['minigames','Minigames','gamepad-2','#8e62c9'],['damas','Damas','circle-dot','#c9a24a'],['perfil','Perfil','user','#5f9e35']];
-const NSHORT={minigames:'Jogos',assistir:'TV',arena:'Arena'};const NGRP={jogar:'Jogar e treinar',aberturas:'Aprender',assistir:'Explorar',arena:'Arcade',perfil:'Você'};const NAVHIDE=['minigames','damas'];const navHtml=NAV.filter(n=>!NAVHIDE.includes(n[0])).map(([k,n,i,c])=>`${NGRP[k]?`<div class="navlbl ngrp">${NGRP[k]}</div>`:''}<a class="nav" href="#${k}" data-v="${k}"><span class="ni" style="color:${c}">${icon(i)}</span><span class="nl">${n}</span><span class="ns">${NSHORT[k]||n}</span></a>`).join('');
+const NAV=[['inicio','Início','house','#e3a72b'],['jogar','Jogar','swords','#d9534a'],['puzzles','Puzzles','puzzle','#e07b2a'],['analise','Análise','chart-line','#4a8bd1'],['torneios','Torneios','trophy','#d4a017'],['aberturas','Aulas','graduation-cap','#9b6b3d'],['assistir','Assistir','tv','#2f9e8f'],['arena','Arena Arcade','gamepad-2','#8e62c9'],['minigames','Minigames','gamepad-2','#8e62c9'],['damas','Damas','circle-dot','#c9a24a'],['amigos','Amigos','users','#3aa0c8'],['perfil','Perfil','user','#5f9e35']];
+const NSHORT={minigames:'Jogos',assistir:'TV',arena:'Arena'};const NGRP={jogar:'Jogar e treinar',aberturas:'Aprender',assistir:'Explorar',arena:'Arcade',amigos:'Você'};const NAVHIDE=['minigames','damas'];const navHtml=NAV.filter(n=>!NAVHIDE.includes(n[0])).map(([k,n,i,c])=>`${NGRP[k]?`<div class="navlbl ngrp">${NGRP[k]}</div>`:''}<a class="nav" href="#${k}" data-v="${k}"><span class="ni" style="color:${c}">${icon(i)}</span><span class="nl">${n}</span><span class="ns">${NSHORT[k]||n}</span></a>`).join('');
 const LOGO=`<span class="logo"><img src="${MASCOT.logo}" alt=""></span>`;
 {const l=document.createElement('link');l.rel='icon';l.href=MASCOT.logo;document.head.appendChild(l)}
 $('#rail').innerHTML=`<div class="brand">${LOGO}<span class="wm"><b>Brutal</b><i>Chess</i></span><span class="fzchip rfz" id="rFz" title="Sequência">${fzSvg()}<b id="rFzN">0</b></span></div>${navHtml}<a class="me" href="#perfil" style="order:99"><span class="pav" id="rAv" style="background:var(--g);color:#fff;width:40px;height:40px">V</span><div style="flex:1"><b id="rName" style="display:block;line-height:1.2">Você</b><div class="lvl"><span id="rLvl"></span><span id="rXp"></span></div><div class="xpbar"><i id="rBar"></i></div></div></a><div class="foot"><div class="streakbox"><div class="row between"><span class="row" style="gap:6px;color:var(--gold)">${icon('flame')}<b class="num" id="stkN" style="font-size:22px">0</b></span><span class="mut small">dias seguidos</span></div><div class="week" id="wk"></div></div><button class="nav" data-ai type="button" title="Pergunte ao Fenrir" style="border:0;background:none;width:100%"><span class="ni" style="background:#4b4843">${icon('message-circle')}</span>Pergunte ao Fenrir</button><button class="nav" data-tour title="Tutorial" style="border:0;background:none;width:100%"><span class="ni" style="background:#4b4843">${icon('circle-help')}</span>Tutorial</button><button class="nav" data-amb style="border:0;background:none;width:100%"><span class="ni" style="background:#4b4843">${icon('music')}</span>Música ambiente</button><button class="nav" data-settings title="Personalizar" style="border:0;background:none;width:100%"><span class="ni" style="background:#4b4843">${icon('palette')}</span>Personalizar</button></div>`;
@@ -5640,7 +5640,7 @@ function moreSheet(){snd('click');const tg=(id,ic,n,on)=>`<button class="toggle$
  const it=(at,ic,n,d)=>`<a ${at} class="msh-i"><span class="msh-ic">${icon(ic)}</span><span class="msh-t"><b>${n}</b>${d?`<small>${d}</small>`:''}</span></a>`;
  const M=modal(`<div class="msh-grip"></div><div class="msh-hd"><b>Mais</b><button class="iconbtn" data-close aria-label="Fechar">${icon('x')}</button></div>
  <div class="msh-sec">Jogar</div><div class="msh-g">${it('href="#torneios" data-close','trophy','Torneios','Copas e amigos')}${it('href="#assistir" data-close','tv','Assistir','Lendas e ao vivo')}${it('href="#arena" data-close','gamepad-2','Arena Arcade','Minigames')}${it('href="#damas" data-close','circle-dot','Damas','Variantes e aulas')}${it('href="#jogar" data-close data-mgo="960"','shuffle','Xadrez 960','Posição sorteada')}${it('href="#jogar" data-close data-mgo="edit"','sliders-horizontal','Montar posição','Monte e jogue')}</div>
- <div class="msh-sec">Você e ferramentas</div><div class="msh-g">${it('role="button" tabindex="0" data-close data-settings','palette','Personalizar','Peças e tabuleiro')}${it('role="button" tabindex="0" data-close data-settings="cfg"','settings','Configurações','Música e backup')}${it('href="#perfil" data-close','user','Perfil','Conquistas e card')}${it('href="#analise" data-close data-mgo="pgn"','clipboard-paste','PGN manual','Colar e analisar')}</div>
+ <div class="msh-sec">Você e ferramentas</div><div class="msh-g">${it('role="button" tabindex="0" data-close data-settings','palette','Personalizar','Peças e tabuleiro')}${it('role="button" tabindex="0" data-close data-settings="cfg"','settings','Configurações','Música e backup')}${it('href="#amigos" data-close','users','Amigos','Pedidos e mensagens')}${it('href="#perfil" data-close','user','Perfil','Conquistas e card')}${it('href="#analise" data-close data-mgo="pgn"','clipboard-paste','PGN manual','Colar e analisar')}</div>
  <div class="msh-sec">Ajustes e ajuda</div><div class="msh-l"><button data-close data-qs>${icon('volume-2')}<span class="msh-st"><b>Som e animações</b><small>Volume, música, vozes e vibração</small></span>${icon('chevron-right')}</button><button data-close data-tour>${icon('circle-help')}Tutorial</button><button data-close data-legal="priv">${icon('shield-check')}<span class="msh-st"><b>Privacidade e termos</b><small>Licenças, exportar ou apagar seus dados</small></span>${icon('chevron-right')}</button><button id="bcUpd" data-upd hidden>${icon('refresh-cw')}<span class="msh-st"><b>Atualizar o app</b><small id="bcUpdS">Versão ${bcVerTxt()}</small></span></button>${LIVE.owner?`<button data-close data-adm>${icon('shield')}Painel ADM</button>`:''}</div>`,'sheet mshx');
  M.el.querySelectorAll('.msh-i[role="button"]').forEach(a=>a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.click()}}));
  const qs=M.el.querySelector('[data-qs]');if(qs)qs.addEventListener('click',()=>setTimeout(qsSheet,200));
@@ -6860,6 +6860,18 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
 #pzTrail .tr-me .b>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#1b2430;font:800 22px/1 var(--font);color:#fff}
 #pzTrail .tr-me .b>span img,#pzTrail .tr-me .b>span>*{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%!important}
 #pzTrail .tr-me .s{position:absolute;left:-15px;top:-5px;width:30px;height:9px;border-radius:50%;background:#00000047}
+#pzTrail .tr-me .h{position:absolute;left:-46px;top:-24px;width:92px;height:46px;border-radius:50%;pointer-events:none}
+#pzTrail .tr-me .h:before,#pzTrail .tr-me .h:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #ffd38a;box-shadow:0 0 14px #ffb45a88;opacity:0}
+#pzTrail .tr-me .b>em{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font:800 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#ff6a3d;padding:5px 8px;border-radius:999px;box-shadow:0 2px 0 #b8401f;white-space:nowrap;font-style:normal}
+#pzTrail .tr-me:focus-visible{outline:none}#pzTrail .tr-me:focus-visible .b{box-shadow:0 0 0 3px #ff6a3d,0 0 0 6px #fff}
+#pzTrail .tr-fr{position:absolute;left:50%;top:0;z-index:99980;width:0;height:0}
+#pzTrail .tr-fr button{position:absolute;top:-58px;display:flex;align-items:center;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#pzTrail .tr-fr button>span{width:30px;height:30px;border-radius:50%;margin-left:-10px;display:grid;place-items:center;overflow:hidden;background:#3a8fd8;color:#fff;font:800 13px/1 var(--font);box-shadow:0 0 0 2.5px #fff,0 3px 0 #0003}
+#pzTrail .tr-fr button>span:first-child{margin-left:0}
+#pzTrail .tr-fr button>span img{width:100%;height:100%;object-fit:cover}
+#pzTrail .tr-fr button>span.m{background:#1b2430;font-size:11px}
+#pzTrail .tr-fr button:hover>span,#pzTrail .tr-fr button:focus-visible>span{box-shadow:0 0 0 2.5px #ffd38a,0 3px 0 #0003}
+#pzTrail .tr-fr button:focus-visible{outline:none}
 #pzTrail .tr-ft{position:relative;z-index:3;flex:none;padding:12px 14px 14px;background:#10161e;box-shadow:0 -1px 0 #ffffff0d,0 -10px 24px #0007}
 #pzTrail .tr-st{display:flex;align-items:center;gap:12px;margin-bottom:12px;min-height:28px}
 #pzTrail .tr-st .r{font:800 24px/1 var(--font);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -6888,7 +6900,13 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  #pzTrail.in .tr-tr{animation:trGrow .7s cubic-bezier(.2,.9,.3,1.1) both}
  #pzTrail .tr-spin{animation:trSpin 16s linear infinite}
  #pzTrail .tr-me .b{animation:trBob 2.4s ease-in-out infinite}
+ #pzTrail .tr-me .h:before{animation:trHalo 2.2s cubic-bezier(.2,.6,.3,1) infinite}
+ #pzTrail .tr-me .h:after{animation:trHalo 2.2s cubic-bezier(.2,.6,.3,1) 1.1s infinite}
+ #pzTrail .tr-fr button{animation:trFb 3.2s ease-in-out infinite}
 }
+@media (prefers-reduced-motion:reduce){#pzTrail .tr-me .h:before{opacity:.8;transform:scale(.9)}}
+@keyframes trHalo{0%{transform:scale(.55);opacity:0}15%{opacity:.95}100%{transform:scale(1.2);opacity:0}}
+@keyframes trFb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes trIn{from{opacity:0;transform:translateY(-18px) scale(.9)}}
 @keyframes trGrow{from{transform:scale(.2,0)}}
 @keyframes trSpin{to{transform:rotate(360deg)}}
@@ -7339,7 +7357,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   box.innerHTML=`<div class="tr-top"><div class="tr-rk"><span class="g"><img src="${pcI('w',r[1])}" alt=""></span><span class="t"><small>${regionOf(n)}</small><b>${r[0]}</b></span><span class="lv">Etapa ${et}</span></div>
 <div class="tr-tip"><span class="fx">${avImg('pipo','n','')}</span><p><span>${n===0?'Cada acerto é um passo.':TIPS[(n+new Date().getDate())%TIPS.length]}</span></p></div></div>
 <div class="tr-sc"><div class="tr-w" style="height:${G.Hs}px">
-<div class="tr-me" role="button" tabindex="0" aria-label="Resolver o próximo puzzle"><span class="s"></span><div class="b"><span>${me}</span></div></div></div></div>
+<div class="tr-fr" aria-label="Amigos na trilha"></div><div class="tr-me" role="button" tabindex="0" aria-label="Resolver o próximo puzzle"><span class="h"></span><span class="s"></span><div class="b"><em>${n===0?'Começar':'Você'}</em><span>${me}</span></div></div></div></div>
 <div class="tr-ft"><div class="tr-st"><div class="r">${esc(rt)}<small>rating</small></div>${S.pst>0?`<span class="k" title="Sequência de acertos">${icon('flame')}${S.pst}</span>`:''}<div class="d${td>0?'':' z'}"><b>${td}</b> ${td===1?'resolvido':'resolvidos'} hoje</div></div>
 <div class="tr-pr"><div class="hd"><img src="${pcI('w',nx[1])}" alt="" title="Próximo marco: ${nx[0]}"><span>${prT(10-p0%10)}</span><em>${p0%10}/10</em></div><span class="tr-bar"><i style="width:${p0%10*10}%"></i></span></div>
 <div class="tr-cta"><button class="ls" id="pztList" aria-label="Modos de puzzles">${icon('list')}<span>Modos</span></button><button class="tr-go" id="pztGo">${icon('play')}${n===0?'Começar a trilha':'Resolver puzzles'}</button></div></div>`;
@@ -7348,7 +7366,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   /* avatar: top = posição absoluta (layout), transform só com deslocamentos pequenos (sem perda de precisão na GPU) */
   const at=i=>[G.X(i)-G.W/2,G.Y(i)];const put=i=>{const[x,y]=at(i);meEl.style.top=f(y)+'px';meEl.style.transform=`translate3d(${f(x)}px,0,0)`};put(from);
   const vh=sc.clientHeight,goTo=(i,sm)=>{const t=Math.max(0,G.Y(i)-vh*.62);sm?sc.scrollTo({top:t,behavior:'smooth'}):(sc.scrollTop=t)};goTo(from,false);
-  sync(n,from);let raf=0;sc.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;sync(n,from)})},{passive:true});fxStart();
+  frDots();sync(n,from);let raf=0;sc.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;sync(n,from)})},{passive:true});fxStart();
   if(anim){box.classList.remove('in');void box.offsetWidth;box.classList.add('in');setTimeout(()=>box.classList.remove('in'),1600)}
   const go=()=>{snd('click');show(false)};box.querySelector('#pztGo').onclick=go;meEl.onclick=go;meEl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
   box.querySelector('#pztList').onclick=()=>{snd('click');show(false);const m=$('#pzModes');m&&m.scrollIntoView({block:'center'})};
@@ -7362,6 +7380,14 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
      const bi=box.querySelector('.tr-bar i');if(bi&&Math.floor((i-1)/10)===Math.floor(n/10)){bi.style.width=(i%10*10)+'%';const em=box.querySelector('.tr-pr em'),sp=box.querySelector('.tr-pr .hd span');em&&(em.textContent=i%10+'/10');sp&&(sp.textContent=prT(10-i%10))}setTimeout(hop,110)}};setTimeout(hop,260)}
   function burst(x,y){const b=document.createElement('div');b.className='tr-burst';b.style.left=`calc(50% + ${f(x)}px)`;b.style.top=f(y)+'px';for(let k=0;k<10;k++){const e=document.createElement('i'),ang=k/10*Math.PI*2,d=30+R(k,x)*20;e.style.background=k%2?'#ffd38a':'#ff7a45';b.appendChild(e);e.animate([{transform:'translate(0,0) rotate(0) scale(1)',opacity:1},{transform:`translate(${f(Math.cos(ang)*d)}px,${f(Math.sin(ang)*d*.55-16)}px) rotate(${Math.round(R(k,y)*360)}deg) scale(.3)`,opacity:0}],{duration:560+R(k,y)*220,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})}box.querySelector('.tr-w').appendChild(b);setTimeout(()=>b.remove(),900)}
  }
+ /* amigos na trilha: avatares empilhados na plataforma onde cada um parou (dados de window.FRT, módulo Amigos) */
+ function frDots(){const L=box.querySelector('.tr-fr');if(!L||!G)return;let F=[];try{F=window.FRT?window.FRT():[]}catch(e){}const me=S.ps||0,by=new Map();
+  F.forEach(x=>{const i=Math.max(0,Math.min(G.T-1,+x.ps||0));if(!by.has(i))by.set(i,[]);by.get(i).push(x)});
+  L.innerHTML=[...by].map(([i,a])=>{const x=G.X(i)-G.W/2,y=G.Y(i),sd=G.X(i)>G.W/2?-1:1,ox=sd*(i===me?62:44)+(sd<0?-(Math.min(a.length,3)*20+10):0);
+   const av=a.slice(0,3).map(q=>`<span>${q.av&&typeof avImg==='function'?avImg(q.av,'n',''):esc(((q.n||q.u||'?')+'')[0].toUpperCase())}</span>`).join('')+(a.length>3?`<span class="m">+${a.length-3}</span>`:'');
+   return `<button type="button" data-fu="${esc(a[0].id||'')}" style="left:${f(x+ox)}px;top:${f(y-58)}px" aria-label="${esc(a.map(q=>q.n||q.u).join(', '))} na plataforma ${i+1}" title="${esc(a.map(q=>q.n||q.u).join(', '))}">${av}</button>`}).join('');
+  L.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();try{snd('click')}catch(_){}window.frOpen&&window.frOpen(b.dataset.fu)})}
+ window.trFr=()=>{if(view.classList.contains('trail')&&!view.hidden)frDots()};
  function show(on){view.classList.toggle('trail',on);if(on)draw(true);else{if(FX)FX.on=false;window.scrollTo(0,0);pcBtn()}}
  const tl=view.querySelector('.play .tools:not([id])');if(tl){const b=document.createElement('button');b.className='btn sm';b.id='pzToTrail';b.setAttribute('aria-label','Trilha');b.innerHTML=icon('route')+'<span>Trilha</span>';b.onclick=()=>{snd('click');show(true)};tl.insertBefore(b,tl.firstChild)}
  /* acesso no PC: cartão no topo do painel lateral (a barra .tools fica oculta no desktop) */
@@ -7372,6 +7398,121 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FX&&view.classList.contains('trail')&&!view.hidden)fxStart()});
 })();
 /* ===== /pz_trail ===== */
+/* ===== m_amg: aba Amigos (estilo chess.com) — Firestore com login; sem login, lista local por @usuário =====
+ Coleções: profiles/{uid} (perfil público mínimo) · freq/{para}_{de} (pedidos) · fr/{a}_{b} (amizade, a<b) · chats/{a}_{b}/m/{id} (mensagens). Regras em dev/firestore.rules */
+(function(){
+ const st=document.createElement('style');st.textContent=`
+#v-amigos{max-width:760px;margin:0 auto}
+.am-hd{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.am-hd h1{margin:0;font:800 24px/1.1 var(--font);flex:1}
+.am-me{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--s1,#1b2430);box-shadow:inset 0 0 0 1px #ffffff12;font:700 13px/1 var(--font);color:#c9d1dc;border:0;cursor:pointer;max-width:50%}
+.am-me span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--s1,#1b2430);margin-bottom:14px}
+.am-tabs button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:#9aa4b1;font:700 14px/1 var(--font);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.am-tabs button svg{width:17px;height:17px;flex:none}@media(max-width:400px){.am-tabs button svg{display:none}}
+.am-tabs button.on{background:#2a3442;color:#fff}.am-tabs b{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff6a3d;color:#fff;font:800 11px/18px var(--font)}
+.am-card{background:var(--s1,#1b2430);border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff0d;padding:6px;margin-bottom:14px}
+.am-note{padding:14px 16px;color:#aab3bf;font:500 14px/1.45 var(--font)}.am-note b{color:#fff}
+.am-note .btn{margin-top:10px}
+.am-row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;min-width:0}
+.am-row+.am-row{box-shadow:0 -1px 0 #ffffff0a}
+.am-row.click{cursor:pointer}.am-row.click:hover{background:#ffffff08}
+.am-av{position:relative;width:44px;height:44px;flex:none;border-radius:10px;display:grid;place-items:center;background:#3a8fd8;color:#fff;font:800 18px/1 var(--font)}
+.am-av>img,.am-av>span{width:100%;height:100%;border-radius:inherit;object-fit:cover;overflow:hidden;display:grid;place-items:center}
+.am-av i{position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;background:#5b6573;box-shadow:0 0 0 3px var(--s1,#1b2430)}
+.am-av i.on{background:#5fcf4a}
+.am-nm{flex:1;min-width:0}.am-nm b{display:block;font:700 15px/1.25 var(--font);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-nm small{display:block;font:500 12.5px/1.3 var(--font);color:#8d97a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-act{display:flex;gap:6px;flex:none}
+.am-ib{width:38px;height:38px;border-radius:10px;border:0;background:#2a3442;color:#dfe6ee;display:grid;place-items:center;cursor:pointer}.am-ib:hover{background:#33404f}
+.am-ib.pri{background:#ff6a3d;color:#fff}.am-ib.pri:hover{background:#ff7a50}.am-ib svg{width:18px;height:18px}
+.am-add{display:flex;gap:8px;padding:10px}.am-add input{flex:1;min-width:0;min-height:44px}
+.am-sec{font:700 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:#8d97a5;margin:4px 4px 8px}
+.am-pf{text-align:center}.am-pf .am-av{width:84px;height:84px;margin:6px auto 10px;border-radius:20px;font-size:34px}.am-pf .am-av i{width:18px;height:18px}
+.am-pf h2{margin:0;font:800 22px/1.2 var(--font);justify-content:center}.am-pf .u{color:#8d97a5;font:600 14px/1.4 var(--font)}
+.am-st{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}.am-st div{background:#ffffff08;border-radius:12px;padding:12px 8px}
+.am-st b{display:block;font:800 20px/1.1 var(--font);color:#fff;font-variant-numeric:tabular-nums}.am-st small{font:600 12px/1.2 var(--font);color:#8d97a5}
+.am-pfa{display:flex;gap:8px}.am-pfa .btn{flex:1;justify-content:center}
+.am-chat{display:flex;flex-direction:column;height:min(70vh,560px)}
+.am-chat .hd{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #ffffff10}
+.am-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:12px 2px;overscroll-behavior:contain}
+.am-msgs p{margin:0;max-width:80%;padding:8px 12px;border-radius:14px;font:500 14.5px/1.35 var(--font);background:#2a3442;color:#e9eef5;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
+.am-msgs p.me{align-self:flex-end;background:#ff6a3d;color:#fff}.am-msgs .em{margin:auto;color:#8d97a5;font:500 13px/1.4 var(--font);text-align:center}
+.am-send{display:flex;gap:8px;padding-top:10px;border-top:1px solid #ffffff10}.am-send input{flex:1;min-width:0;min-height:44px}
+`;document.head.appendChild(st);
+ const V=$('#v-amigos');if(!V)return;
+ const A={tab:'list',req:[],out:[],un:{},chatOff:null};
+ S.frP=S.frP||{};
+ const cl=()=>(window.CLD&&CLD.fs&&CLD.db&&CLD.id)?{db:CLD.db,id:CLD.id}:null;
+ const pair=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+ const clip=(t,n)=>String(t==null?'':t).replace(/[\u0000-\u001f\u007f<>]/g,'').slice(0,n);
+ const ON=3*60e3,isOn=p=>p&&p.t&&Date.now()-p.t<ON;
+ const ago=t=>{if(!t||t<1e12)return'Offline';const m=Math.round((Date.now()-t)/60e3);return m<3?'Online agora':m<60?`Visto há ${m} min`:m<1440?`Visto há ${Math.round(m/60)} h`:`Visto há ${Math.round(m/1440)} d`};
+ const av=(p,on)=>`<span class="am-av">${p&&p.av&&typeof avImg==='function'?avImg(clip(p.av,40),'n',''):`<span>${esc(((p&&(p.n||p.u))||'?')[0].toUpperCase())}</span>`}${on!==undefined?`<i class="${on?'on':''}"></i>`:''}</span>`;
+ const stage=p=>`Etapa ${Math.floor((+p.ps||0)/10)+1}`;
+ /* perfil público mínimo: só o que aparece para amigos */
+ let lastPub=0;
+ async function pub(force){const c=cl();if(!c||(!force&&Date.now()-lastPub<55e3))return;lastPub=Date.now();
+  try{await c.db.collection('profiles').doc(c.id).set({u:clip(S.uname||'',16),n:clip(S.name||'',24),av:clip(S.avatar&&S.avatar!=='custom'?S.avatar:'',40),pr:Math.round(+S.pr||0),lv:typeof lvlOf==='function'?lvlOf(S.xp||0):1,ps:+S.ps||0,pz:(+S.ps||0)+(+S.pf||0),t:Date.now()})}catch(e){}}
+ window.frPub=pub;
+ setInterval(()=>{if(!document.hidden)pub()},60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pub()});
+ /* lista para a trilha */
+ window.FRT=()=>Object.entries(S.frP||{}).filter(([k,p])=>p&&p.ps!=null&&k.indexOf('u:')!==0).map(([id,p])=>({id,n:p.n||p.u,u:p.u,av:p.av,ps:p.ps}));
+ async function prof(c,uid){try{const d=await c.db.collection('profiles').doc(uid).get();return d.exists?d.data():null}catch(e){return null}}
+ async function load(){const c=cl();if(!c){render();return}
+  try{const [fr,inq,outq]=await Promise.all([c.db.collection('fr').where('m','array-contains',c.id).get(),c.db.collection('freq').where('to','==',c.id).get(),c.db.collection('freq').where('f','==',c.id).get()]);
+   const ids=fr.docs.map(d=>(d.data().m||[]).find(x=>x!==c.id)).filter(Boolean);const P={};
+   await Promise.all(ids.map(async id=>{const p=await prof(c,id);P[id]=p?{u:clip(p.u,16),n:clip(p.n,24),av:clip(p.av,40),pr:+p.pr||0,lv:+p.lv||1,ps:+p.ps||0,pz:+p.pz||0,t:+p.t||0}:{u:'',n:'Jogador',ps:0}}));
+   Object.keys(S.frP).forEach(k=>{if(k.indexOf('u:')!==0)delete S.frP[k]});Object.assign(S.frP,P);
+   A.req=inq.docs.map(d=>Object.assign({id:d.id},d.data()));A.out=outq.docs.map(d=>Object.assign({id:d.id},d.data()));save();window.trFr&&trFr()}catch(e){A.err=1}
+  render()}
+ async function addBy(raw){const u=String(raw||'').trim().toLowerCase().replace(/^@/,'');if(!unameOk(u)||u===S.uname){toast('Usuário inválido','Confira o @ do seu amigo','info');return}
+  const c=cl();if(!c){if(!(S.friends||[]).includes(u)){S.friends=[...(S.friends||[]),u];S.frP['u:'+u]={u};save()}toast('Amigo salvo neste aparelho','Entre na conta para mandar o pedido de verdade','info');render();return}
+  try{const r=await c.db.collection('usernames').doc(u).get();const to=r.exists&&r.data().uid;if(!to){toast('Não achamos @'+u,'Confira se ele já criou a conta','info');return}
+   if(S.frP[to]){toast('Vocês já são amigos','','info');return}
+   const back=A.req.find(q=>q.f===to);if(back){await accept(back);return}
+   await c.db.collection('freq').doc(to+'_'+c.id).set({f:c.id,to,fu:clip(S.uname||'',16),fn:clip(S.name||'',24),t:Date.now()});snd('correct');toast('Pedido enviado','@'+u+' precisa aceitar','info');load()}catch(e){toast('Não deu para enviar','Tente de novo em instantes','info')}}
+ async function accept(q){const c=cl();if(!c)return;try{await c.db.collection('fr').doc(pair(q.f,c.id)).set({m:[q.f,c.id].sort(),t:Date.now()});await c.db.collection('freq').doc(q.id).delete();snd('correct');toast('Agora vocês são amigos','','info');if(q.fu&&!(S.friends||[]).includes(q.fu))S.friends=[...(S.friends||[]),q.fu];load()}catch(e){toast('Não deu para aceitar','Tente de novo','info')}}
+ async function decline(q){const c=cl();if(!c)return;try{await c.db.collection('freq').doc(q.id).delete()}catch(e){}load()}
+ async function unfriend(id){const c=cl();if(id.indexOf('u:')===0){const u=id.slice(2);S.friends=(S.friends||[]).filter(x=>x!==u);delete S.frP[id];save();render();return}
+  if(!c)return;try{await c.db.collection('fr').doc(pair(id,c.id)).delete();delete S.frP[id];save();window.trFr&&trFr()}catch(e){}load()}
+ /* lista: amigos da conta + os salvos só neste aparelho */
+ function list(){(S.friends||[]).forEach(u=>{if(unameOk(u)&&!Object.values(S.frP).some(p=>p&&p.u===u))S.frP['u:'+u]={u}});
+  return Object.entries(S.frP).sort((a,b)=>(isOn(b[1])-isOn(a[1]))||((b[1].t||0)-(a[1].t||0)))}
+ function render(){const c=cl(),L=list(),me=S.uname,nr=A.req.length;
+  const head=`<div class="am-hd"><h1>Amigos</h1>${me?`<button class="am-me" id="amCopy" title="Copiar seu @">${icon('at-sign')}<span>${esc(me)}</span></button>`:''}</div>
+  <div class="am-tabs" role="tablist"><button role="tab" data-t="list" class="${A.tab==='list'?'on':''}">${icon('users')}Amigos</button><button role="tab" data-t="req" class="${A.tab==='req'?'on':''}">Pedidos${nr?`<b>${nr}</b>`:''}</button><button role="tab" data-t="add" class="${A.tab==='add'?'on':''}">${icon('user-plus')}Adicionar</button></div>`;
+  const gate=c?'':`<div class="am-card"><div class="am-note"><b>Entre na sua conta</b> para mandar pedidos, ver o perfil dos amigos, conversar e ver onde cada um está na trilha.<br><a class="btn pri" href="#perfil">Entrar</a></div></div>`;
+  let body='';
+  if(A.tab==='list')body=(L.length?`<div class="am-card">${L.map(([id,p])=>{const loc=id.indexOf('u:')===0,on=!loc&&isOn(p);return `<div class="am-row click" data-pf="${esc(id)}">${av(p,loc?undefined:on)}<div class="am-nm"><b>${esc(p.n||('@'+p.u))}</b><small>${loc?`@${esc(p.u)} · salvo neste aparelho`:`${p.u?'@'+esc(p.u)+' · ':''}${stage(p)} · ${on?'Online agora':esc(ago(p.t))}`}</small></div><div class="am-act">${loc?'':`<button class="am-ib" data-ms="${esc(id)}" aria-label="Mensagem">${icon('message-circle')}</button>`}</div></div>`}).join('')}</div>`:`<div class="am-card"><div class="am-note">Nenhum amigo ainda. Toque em <b>Adicionar</b> e busque pelo @usuário.</div></div>`)+gate;
+  else if(A.tab==='req')body=c?`<div class="am-sec">Recebidos</div><div class="am-card">${A.req.length?A.req.map((q,k)=>`<div class="am-row">${av({n:q.fn||q.fu})}<div class="am-nm"><b>${esc(clip(q.fn||q.fu,24))}</b><small>@${esc(clip(q.fu,16))}</small></div><div class="am-act"><button class="am-ib pri" data-ac="${k}" aria-label="Aceitar">${icon('check')}</button><button class="am-ib" data-dc="${k}" aria-label="Recusar">${icon('x')}</button></div></div>`).join(''):`<div class="am-note">Nenhum pedido agora.</div>`}</div>
+   <div class="am-sec">Enviados</div><div class="am-card">${A.out.length?A.out.map((q,k)=>`<div class="am-row">${av({n:'?'})}<div class="am-nm"><b>Aguardando resposta</b><small>${icon('clock','width:12px;height:12px;vertical-align:-2px')} enviado</small></div><div class="am-act"><button class="am-ib" data-cx="${k}" aria-label="Cancelar">${icon('x')}</button></div></div>`).join(''):`<div class="am-note">Nada pendente.</div>`}</div>`:gate;
+  else body=`<div class="am-card"><div class="am-add"><input type="text" id="amIn" placeholder="@usuário do amigo" maxlength="17" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Usuário do amigo"><button class="btn pri" id="amGo">${icon('search')}Enviar</button></div>${me?`<div class="am-note" style="padding-top:2px">Seu código é <b>@${esc(me)}</b>. Mande para quem quiser te adicionar.</div>`:`<div class="am-note" style="padding-top:2px">Crie seu @usuário em Perfil para ser encontrado.</div>`}</div>`+gate;
+  V.innerHTML=head+body;fillIcons&&fillIcons(V);
+  V.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{snd('click');A.tab=b.dataset.t;render();if(A.tab==='add'){const i=V.querySelector('#amIn');i&&i.focus()}});
+  const cp=V.querySelector('#amCopy');cp&&(cp.onclick=()=>{try{navigator.clipboard.writeText('@'+me)}catch(e){}toast('Copiado','Mande seu @'+me+' para os amigos','info')});
+  V.querySelectorAll('[data-pf]').forEach(r=>r.onclick=e=>{if(e.target.closest('[data-ms]'))return;snd('click');openPf(r.dataset.pf)});
+  V.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{snd('click');openChat(b.dataset.ms)});
+  V.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>accept(A.req[+b.dataset.ac]));V.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>decline(A.req[+b.dataset.dc]));
+  V.querySelectorAll('[data-cx]').forEach(b=>b.onclick=async()=>{const q=A.out[+b.dataset.cx],c2=cl();if(q&&c2){try{await c2.db.collection('freq').doc(q.id).delete()}catch(e){}load()}});
+  const go=V.querySelector('#amGo');if(go){const i=V.querySelector('#amIn');go.onclick=()=>addBy(i.value);i.onkeydown=e=>{if(e.key==='Enter')addBy(i.value)}}}
+ function openPf(id){const p=S.frP[id];if(!p)return;const loc=id.indexOf('u:')===0,on=!loc&&isOn(p);
+  const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><div class="am-pf">${av(p,loc?undefined:on)}<h2>${esc(p.n||('@'+p.u))}</h2><div class="u">${p.u?'@'+esc(p.u):''}${loc?'':' · '+esc(on?'Online agora':ago(p.t))}</div>
+  ${loc?`<p class="small mut">Este amigo está salvo só neste aparelho. Com login, o perfil completo aparece aqui.</p>`:`<div class="am-st"><div><b>${Math.round(p.pr||0)}</b><small>Rating de puzzles</small></div><div><b>${p.lv||1}</b><small>Nível</small></div><div><b>${stage(p).replace('Etapa ','')}</b><small>Etapa da trilha</small></div><div><b>${p.ps||0}</b><small>Puzzles acertados</small></div></div>`}
+  <div class="am-pfa">${loc?'':`<button class="btn pri" data-m>${icon('message-circle')}Mensagem</button>`}<button class="btn" data-rm>${icon('user-x')||''}Remover</button></div></div>`);
+  const m=M.el.querySelector('[data-m]');m&&(m.onclick=()=>{M.close();openChat(id)});
+  M.el.querySelector('[data-rm]').onclick=()=>{M.close();unfriend(id)}}
+ window.frOpen=id=>{if(id&&S.frP[id])openPf(id)};
+ function openChat(id){const c=cl(),p=S.frP[id];if(!c||!p){toast('Entre na conta para conversar','','info');return}const cid=pair(id,c.id),ref=c.db.collection('chats').doc(cid).collection('m');
+  const M=modal(`<div class="am-chat"><div class="hd">${av(p,isOn(p))}<div class="am-nm"><b>${esc(p.n||p.u)}</b><small>${esc(isOn(p)?'Online agora':ago(p.t))}</small></div><button class="iconbtn" data-close aria-label="Fechar">${icon('x')}</button></div><div class="am-msgs" aria-live="polite"><div class="em">Carregando…</div></div><form class="am-send"><input type="text" maxlength="500" placeholder="Mensagem" aria-label="Mensagem" autocomplete="off"><button class="am-ib pri" aria-label="Enviar">${icon('send')}</button></form></div>`);
+  const box=M.el.querySelector('.am-msgs'),f=M.el.querySelector('form'),inp=f.querySelector('input');
+  let off=null;try{off=ref.orderBy('t','desc').limit(60).onSnapshot(sn=>{const a=sn.docs.map(d=>d.data()).reverse();box.innerHTML=a.length?a.map(m=>`<p class="${m.f===c.id?'me':''}">${esc(clip(m.x,500))}</p>`).join(''):'<div class="em">Diga oi para começar a conversa.</div>';box.scrollTop=box.scrollHeight},()=>{box.innerHTML='<div class="em">Mensagens indisponíveis agora.</div>'})}catch(e){}
+  const iv=setInterval(()=>{if(!M.el.isConnected){clearInterval(iv);try{off&&off()}catch(e){}}},1000);
+  f.onsubmit=async e=>{e.preventDefault();const x=clip(inp.value,500).trim();if(!x)return;inp.value='';try{await ref.add({f:c.id,x,t:Date.now()});snd('click')}catch(er){toast('Não enviou','Tente de novo','info')}};setTimeout(()=>inp.focus(),80)}
+ VIEWS.amigos={enter(){render();pub(true);load()}};
+ if(typeof curView!=='undefined'&&curView==='amigos')VIEWS.amigos.enter();
+ setTimeout(()=>{pub(true);if(cl())load()},9000);
+})();
+/* ===== /m_amg ===== */
 /* transições entre abas sem piscar: só um fade curto, sem cartões surgindo do zero */
 (()=>{const st=document.createElement('style');st.textContent=`.view,.view .card,.view .stat,.view .tile,.view.venter :is(.bcard,.mission,.li){animation:none!important}
 .view.venter{animation:bcVf .18s ease-out!important}@keyframes bcVf{from{opacity:.72}}
