@@ -4042,6 +4042,42 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 .mshx .msh-hd .iconbtn{width:40px;height:40px;border-radius:8px}
 @media (max-width:360px){.mshx .msh-g .msh-i{gap:8px}.mshx .msh-ic{width:32px;height:32px}.mshx .msh-g .msh-i:nth-child(even){padding-left:8px}.mshx .msh-g .msh-i:nth-child(odd){padding-right:8px}}
 @media (max-width:330px){.mshx .msh-t b{font-size:13px!important}}
+/* Perfil: títulos em caixa normal, estatísticas no mesmo formato, conta nova sem cartões vazios */
+#v-perfil{--tx2:#9aa6b8}
+#v-perfil .card h2,#v-perfil details.pfd>summary h2{font:800 14px/1.3 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important}
+#v-perfil .pfh-kick{font:700 12px/1.3 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--br)!important}
+#pfHSt>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+#pfHSt>div>b{font:800 18px/1.1 var(--font)!important;color:var(--ink)!important}
+#pfHSt>div>span{font:600 12px/1.3 var(--font)!important;color:var(--tx2)!important;white-space:normal!important}
+#pfHSt>div>small{font:400 12px/1.3 var(--font);color:var(--tx2);opacity:.85}
+#pfHSt>.fxgoal>b{color:var(--tx2)!important}
+#pfHSt>div[data-k="2"] span::after{color:var(--br)}
+#v-perfil .pfach small{font-size:12px!important}
+#v-perfil .fx-trempty{background:none!important;padding:0!important;border:0!important;font:400 14px/1.45 var(--font)!important;color:var(--tx2)!important}
+#v-perfil.pfnew .pfcol>.pfsec:not(.pfstart),#v-perfil.pfnew .pfcol>details.pfd:has(#pfBots,#pfTl,#pfNums){display:none!important}
+#v-perfil.pfnew .pfcol:nth-child(2)>.pfsec{display:block!important}
+.pfstart[hidden]{display:none!important}
+.pfst-p{margin:0 0 8px;font:400 14px/1.45 var(--font);color:var(--tx2)}
+.pfst-l{display:flex;flex-direction:column}
+.pfst-i{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);color:var(--ink);text-decoration:none;transition:color .15s}
+.pfst-i:last-child{border-bottom:0}
+.pfst-i>svg:first-child{width:20px;height:20px;color:var(--br);flex:none}
+.pfst-i>svg:last-child{width:16px;height:16px;color:var(--tx2);margin-left:auto;flex:none;transition:transform .15s}
+.pfst-i:hover>svg:last-child{transform:translateX(2px);color:var(--ink)}
+.pfst-i span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pfst-i b{font:700 14px/1.3 var(--font)}.pfst-i small{font:400 12px/1.3 var(--font);color:var(--tx2)}
+.pfabout{margin-top:24px;color:var(--tx2)}
+.pfabout>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;font:600 12px/1 var(--font);color:var(--tx2)}
+.pfabout>summary::-webkit-details-marker{display:none}
+.pfabout>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.pfabout[open]>summary::after{transform:rotate(225deg)}
+.pfabout>summary:hover{color:var(--ink)}
+.pfabout .foot-note{margin:4px 0 0!important;font:400 12px/1.5 var(--font)!important}
+#pfName{font:800 32px/1.15 var(--font)!important;letter-spacing:-.02em!important}
+@media (max-width:420px){#pfName{font-size:28px!important}}
+#v-perfil .pfh-act .btn{height:36px;min-height:36px;border-radius:8px!important;font:600 14px/1 var(--font)!important;box-shadow:none!important;background:transparent!important;border:1px solid rgba(255,255,255,.12)!important;color:var(--ink)!important}
+#v-perfil .pfh-act .btn:hover{background:rgba(255,255,255,.05)!important}
+@media (min-width:700px){#v-perfil .pfh-act{flex-direction:row!important;width:auto!important}}
 </style>
 
 <div class="app">
@@ -4313,7 +4349,7 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
      <details class="card pfd"><summary><h2><svg class="i" data-i="settings"></svg>Ajustes e dados</h2></summary><label class="f" for="setName">Seu nome</label><input type="text" id="setName" maxlength="20"><div class="row" style="margin:12px 0 16px"><button class="btn" style="flex:1" data-settings>Personalizar</button><button class="btn" style="flex:1" data-tour>Ver tutorial</button></div><p class="mut small" style="margin-top:0">O progresso fica salvo neste navegador. Faça um backup para não perder nada.</p><div class="row bk-b" style="margin-bottom:10px"><button class="btn sm" data-bkx>Exportar backup (.json)</button><button class="btn sm" data-bki>Importar backup</button></div><div class="row"><button class="btn sm red" id="pfReset">Apagar progresso</button><span id="pfConfirm" hidden class="row"><span class="small">Tem certeza?</span><button class="btn sm red" id="pfYes">Sim, apagar</button><button class="btn sm" id="pfNo">Cancelar</button></span></div></details>
     </div>
    </div>
-   <p class="foot-note">Motor: Stockfish (GPL). Puzzles: banco aberto do Lichess (CC0). Peças e sons: coleção do Lichess (cburnett, merida, california, cardinal, maestro, staunty, pixel, horsey, alpha, companion, kosal; sons de Enigmahack e outros; licenças GPL/AGPL/CC BY-NC-SA). Personagens: Avataaars (Pablo Stanley) e Bottts via DiceBear. Ícones: Lucide.</p>
+   <details class="pfabout"><summary>Sobre e créditos</summary><p class="foot-note">Motor: Stockfish (GPL). Puzzles: banco aberto do Lichess (CC0). Peças e sons: coleção do Lichess (cburnett, merida, california, cardinal, maestro, staunty, pixel, horsey, alpha, companion, kosal; sons de Enigmahack e outros; licenças GPL/AGPL/CC BY-NC-SA). Personagens: Avataaars (Pablo Stanley) e Bottts via DiceBear. Ícones: Lucide.</p></details>
   </section>
  </main>
  </div>
@@ -4323,4 +4359,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=0d5f998c"></script>
+<script src="app.js?v=fb387ce3"></script>
