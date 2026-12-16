@@ -3968,11 +3968,13 @@ const lmod=l=>l.m||(/^m_/.test(l.id)?'mates':/^t_/.test(l.id)?'tat':'base');
 const LCOL={g:'#7cb342',r:'#e5533f',b:'#4f8fd6',o:'#f0a02a',y:'#f4b73a'};
 function lessonList(){endList();S.learn=S.learn||{};const el=$('#lessonList');el.className='lmods';
  el.innerHTML=LMODS.map(([k,n,d])=>{const L=LESSONS.map((l,i)=>[l,i]).filter(([l])=>lmod(l)===k);if(!L.length)return'';const dn=L.filter(([l])=>S.learn[l.id]).length;
-  return `<div class="lmod" data-mod="${k}"><div class="lmh"><div><b>${n}</b>${k==='foco'?'<span class="lnew">novo</span>':''}<div class="small mut">${d}</div></div><span class="small mut">${dn}/${L.length}</span></div><div class="lessons">${L.map(([l,i])=>`<button class="lesson" data-ls="${i}"><i data-p="${l.p}"></i><span>${i+1}. ${l.n}</span>${S.learn[l.id]?`<span class="ok">${icon('check')}</span>`:''}</button>`).join('')}</div></div>`}).join('')}
+  let uc='#81b64c',ui='graduation-cap';try{uc=LMC[k]||uc;ui=LUI[k]||ui}catch(e){}const nxi=LESSONS.findIndex(l=>!S.learn[l.id]);
+  return `<div class="lmod au${dn===L.length?' all':''}" data-mod="${k}" style="--uc:${uc}"><div class="lmh"><span class="lmi">${icon(ui)}</span><div class="lmt"><b>${n}</b>${k==='foco'?'<span class="lnew">novo</span>':''}<div class="small mut">${d}</div></div><span class="lmc"><b>${dn}</b>/${L.length}</span></div><div class="lmp" aria-hidden="true"><i style="width:${dn*100/L.length}%"></i></div><div class="lessons">${L.map(([l,i])=>`<button class="lesson${S.learn[l.id]?' dn':''}${i===nxi?' nx':''}" data-ls="${i}"><i data-p="${l.p}"></i><span><small>${i+1}</small>${l.n}</span>${S.learn[l.id]?`<span class="ok">${icon('check')}</span>`:i===nxi?'<span class="go">Próxima</span>':''}</button>`).join('')}</div></div>`}).join('')}
 $('#lessonList').onclick=e=>{const b=e.target.closest('[data-ls]');if(b){snd('click');lrOpen(+b.dataset.ls)}};
 /* Aulas no PC: trilha */
 
 function ltXP(l){return l.m==='foco'?15:10}
+const LSHORT={base:'Como jogar',mates:'Mates',tat:'Táticas',fin:'Finais',peoes:'Peões',foco:'Foco'};
 const LMC={base:'#81b64c',mates:'#e5735a',tat:'#5d9cec',fin:'#e8b13a',peoes:'#3fb7a4',foco:'#a77bd9'};const LUI={base:'crown',mates:'swords',tat:'zap',fin:'flag',peoes:'target',foco:'brain'};
 function ltPopX(){document.querySelectorAll('.lt-pop').forEach(x=>x.remove());document.querySelectorAll('.ltm.sel').forEach(x=>x.classList.remove('sel'))}
 /* @js-play: inserir código novo desta área logo abaixo (escopo global do app) */
@@ -4136,7 +4138,7 @@ function ltSwitch(d){const T=$('#lrTrail');if(!T)return;T._dir=d;if(T._sx)return
  const o={duration:150,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'};
  T._an=[p.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-d*44}px)`}],o),...[...tx].map(x=>x.animate([{opacity:1},{opacity:0}],o))];
  T._sx=setTimeout(()=>{T._sx=0;lrTrail()},140)}
-function ltSize(){const T=$('#lrTrail'),V=$('#v-aberturas');if(!T||!V)return;if(innerWidth<981){const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(.74,(lw.clientWidth-8)/(parseFloat(lp.style.width)||340));lp.style.zoom=Math.abs(z-1)>.002?z.toFixed(3):''}return}const W=V.clientWidth,H=innerHeight;let P=Math.round(Math.max(300,Math.min(380,W*.32)));let Sz=Math.floor(Math.min(H-64,W-P-20,900));if(Sz<360)Sz=360;T.style.setProperty('--ltS',Sz+'px');T.style.setProperty('--ltP',P+'px');T.classList.toggle('ltc',Sz<580);const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(1,(lw.clientWidth-8)/(parseFloat(lp.style.width)||340));lp.style.zoom=z<.999?z.toFixed(3):''}}
+function ltSize(){const T=$('#lrTrail'),V=$('#v-aberturas');if(!T||!V)return;if(innerWidth<981){const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(1.1,(lw.clientWidth-4)/(parseFloat(lp.style.width)||340));lp.style.zoom=Math.abs(z-1)>.002?z.toFixed(3):''}return}const W=V.clientWidth,H=innerHeight;let P=Math.round(Math.max(300,Math.min(380,W*.32)));let Sz=Math.floor(Math.min(H-64,W-P-20,900));if(Sz<360)Sz=360;T.style.setProperty('--ltS',Sz+'px');T.style.setProperty('--ltP',P+'px');V.style.setProperty('--ltS',Sz+'px');V.style.setProperty('--ltP',P+'px');T.classList.toggle('ltc',Sz<580);const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(1,(lw.clientWidth-8)/(parseFloat(lp.style.width)||340));lp.style.zoom=z<.999?z.toFixed(3):''}}
 addEventListener('resize',()=>{clearTimeout(ltSize._t);ltSize._t=setTimeout(ltSize,80)});
 function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');window.scrollTo(0,0)}}
  S.learn=S.learn||{};const nxI=LESSONS.findIndex(l=>!S.learn[l.id]),nx=nxI<0?0:nxI;const mods=LMODS.filter(([k])=>LESSONS.some(l=>lmod(l)===k));
@@ -4147,13 +4149,14 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if
  const msg=all?`<small>Profa. Lumi</small><span>Unidade concluída! Você dominou <b>${esc(M[1])}</b>. ${nm?`Agora siga para <b>${esc(nm[1])}</b>.`:'Toque numa aula para revisar.'}</span>`:`<small>Profa. Lumi</small><span>Próxima aula: <b>${esc(cur.n)}</b>. ${esc(ltTip(cur,M))}</span>`;
  const goT=all?(nm?'Próxima unidade':'Revisar unidade'):'Começar aula';
  const _H=`<div class="lt-p"><div class="lt-h"><span class="lt-ti">${icon('graduation-cap')}Aulas</span><span class="lt-tot" title="Aulas concluídas no total"><i style="--v:${Math.round(tD*100/LESSONS.length)}"></i><span><b>${tD}</b>/${LESSONS.length} aulas</span></span></div>
+ <div class="lt-u" role="tablist" aria-label="Unidades">${mods.map(([k,n])=>{const Lk=LESSONS.filter(l=>lmod(l)===k),ok=Lk.length&&Lk.every(l=>S.learn[l.id]);return `<button type="button" role="tab" data-ltu="${k}" aria-selected="${k===LTM}" class="${k===LTM?'on':''}${ok?' ok':''}" style="--uc:${LMC[k]||'#81b64c'}">${ok?icon('check'):'<i></i>'}${esc(LSHORT[k]||n)}</button>`}).join('')}</div>
  <div class="lt-c"><img src="av/lumi_n.webp" alt="Profa. Lumi"><p>${msg}</p></div>
  <div class="lt-w" id="ltW">${ltPath(L,curI)}</div>
  <div class="lt-f"><div class="lt-m"><span class="lt-ut" style="--uc:${LMC[LTM]||'#81b64c'}">${icon(LUI[LTM]||'graduation-cap')}</span><div class="lt-mi"><small>Unidade ${mi+1} de ${mods.length}</small><b>${esc(M[1])}</b></div><div class="nv"><button type="button" data-ltm="-1" aria-label="Unidade anterior" title="Unidade anterior"${mi?'':' disabled'}>${icon('chevron-left')}</button><button type="button" data-ltm="1" aria-label="Próxima unidade" title="Próxima unidade"${nm?'':' disabled'}>${icon('chevron-right')}</button></div></div>
  <div class="lt-pb"><span class="lt-br" role="progressbar" aria-label="Progresso da unidade" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${dn}"><i style="width:${dn*100/L.length}%"></i></span><span class="ct">${dn}/${L.length} · <b>${xpD}</b>/${xpT} XP</span></div>
  <div class="lt-b"><button class="ls" type="button" id="ltList" aria-label="Todas as aulas" title="Todas as aulas e aberturas">${icon('list')}</button><button class="go" type="button" id="ltGo">${goT}</button></div></div></div>`;
  const _op=T.querySelector('.lt-p');T._sw=!!(_op&&LTB&&LTB._h&&T.contains(LTB._h));const dir=T._dir||0;T._dir=0;clearTimeout(T._sx);T._sx=0;(T._an||[]).forEach(a=>{try{a.cancel()}catch(e){}});T._an=[];
- if(T._sw)_op.outerHTML=_H;else T.innerHTML='<div class="lt-bd" id="ltBd"></div>'+_H;
+ if(T._sw)ltPatch(_op,_H);else T.innerHTML='<div class="lt-bd" id="ltBd"></div>'+_H;
  try{fillIcons&&fillIcons(T)}catch(e){}
  const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else if(bd!==LTB._h)bd.replaceWith(LTB._h)}catch(e){console.warn(e)}clearTimeout(T._t);clearTimeout(LTH);T._k=curI;ltSize();
  const an=ltAnim();ltShow(curI,dir&&an?2:0);LTB&&(LTB._p=curI);
@@ -4164,11 +4167,11 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if
   [...p.querySelectorAll('.ltm .md')].forEach((m,k)=>T._an.push(m.animate([{transform:'scale(.82)'},{transform:'none'}],{duration:340,delay:40+k*28,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'})))}
  if(T._away&&an&&T.offsetParent){try{T._an.push(T.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'}))}catch(e){}}T._away=0;
  requestAnimationFrame(()=>ltGlow(an&&(dir||!_op)));
- const hv=e=>{const b=e.target.closest('[data-lt]');const k=b?+b.dataset.lt:curI;if(k===T._k)return;T._k=k;ltHov(b?k:null);clearTimeout(T._t);T._t=setTimeout(()=>{if(LTB&&T._k!==LTB._p){LTB._p=T._k;ltShow(T._k,1)}},130)};
- T.onmouseover=hv;T.onfocusin=hv;T.onmouseleave=()=>{if(T.contains(document.activeElement)&&document.activeElement.matches('[data-lt]'))return;T._k=curI;ltHov(null);clearTimeout(T._t);T._t=setTimeout(()=>{if(LTB&&LTB._p!==curI){LTB._p=curI;ltShow(curI,1)}},130)};T.onfocusout=e=>{if(!T.contains(e.relatedTarget))T.onmouseleave()};
+ const hv=e=>{const b=e.target.closest('[data-lt]');if(!b&&e.type==='mouseover'&&e.target.closest('.lt-w'))return;const k=b?+b.dataset.lt:curI;if(k===T._k)return;T._k=k;ltHov(b?k:null);clearTimeout(T._t);T._t=setTimeout(()=>{if(LTB&&T._k!==LTB._p){LTB._p=T._k;ltShow(T._k,1)}},b?140:240)};
+ T.onmouseover=hv;T.onfocusin=hv;T.onmouseleave=()=>{if(T.contains(document.activeElement)&&document.activeElement.matches('[data-lt]'))return;T._k=curI;ltHov(null);clearTimeout(T._t);T._t=setTimeout(()=>{if(LTB&&LTB._p!==curI){LTB._p=curI;ltShow(curI,1)}},240)};T.onfocusout=e=>{if(!T.contains(e.relatedTarget))T.onmouseleave()};
  const sw=d=>{const c=mods.findIndex(m=>m[0]===LTM),t=mods[c+d];if(!t)return;LTM=t[0];ltSwitch(d)};
  T.onkeydown=e=>{if(e.target.closest('input,textarea'))return;if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target.closest('.nv')){e.preventDefault();sw(e.key==='ArrowLeft'?-1:1)}};
- T.onclick=e=>{const g=e.target.closest('[data-lgo]');if(g){snd('click');const k=+g.dataset.lgo;ltPopX();lrOpen(k);return}const b=e.target.closest('[data-lt]');if(b){snd('click');ltPop(b);return}if(!e.target.closest('.lt-pop'))ltPopX();const m=e.target.closest('[data-ltm]');if(m&&!m.disabled){snd('click');sw(+m.dataset.ltm);return}
+ T.onclick=e=>{const u=e.target.closest('[data-ltu]');if(u){const c=mods.findIndex(m=>m[0]===LTM),j=mods.findIndex(m=>m[0]===u.dataset.ltu);if(j>=0&&j!==c){snd('click');ltPopX();LTM=mods[j][0];ltSwitch(j>c?1:-1)}return}const g=e.target.closest('[data-lgo]');if(g){snd('click');const k=+g.dataset.lgo;ltPopX();lrOpen(k);return}const b=e.target.closest('[data-lt]');if(b){snd('click');ltPop(b);return}if(!e.target.closest('.lt-pop'))ltPopX();const m=e.target.closest('[data-ltm]');if(m&&!m.disabled){snd('click');sw(+m.dataset.ltm);return}
   if(e.target.closest('#ltGo')){snd('click');if(all&&nm)sw(1);else lrOpen(all?L[0][1]:curI);return}if(e.target.closest('#ltList')){snd('click');V.classList.add('lslist');window.scrollTo(0,0)}}}
 {const _ll=lessonList;lessonList=function(){const r=_ll.apply(this,arguments);try{lrTrail()}catch(e){console.warn(e)}return r}}
 {const _o=lrOpen;lrOpen=function(i){const T=$('#lrTrail'),fr=!!(T&&T.offsetParent);const r=_o.apply(this,arguments);if(fr){T._away=1;clearTimeout(T._t);clearTimeout(LTH);if(ltAnim()){const R=$('#learnRun');try{R&&R.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'})}catch(e){}}}return r}}
@@ -4291,6 +4294,110 @@ function lrDests(sq){if(LR.c){try{return LR.c.moves({square:sq,verbose:true}).ma
  if(p[1]==='R')return slide(sq,O,8);if(p[1]==='B')return slide(sq,D,8);if(p[1]==='Q')return slide(sq,[...O,...D],8);if(p[1]==='K')return slide(sq,[...O,...D],1);
  if(p[1]==='N')return slide(sq,[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],1);
  if(p[1]==='P'){const f=sq[0],r=+sq[1],o=[];const a=f+(r+1);if(r<8&&!LR.P[a]){o.push(a);const b=f+(r+2);if(r===2&&!LR.P[b])o.push(b)}return o}return[]}
+
+/* ===== aulas_fx: entrada do tabuleiro, estrelas de verdade, acerto/erro, lance ilegal explicado, Lumi reage ===== */
+const AU={fps:[],last:null,tN:0,tG:0,hv:0,op:0,enter:0};
+const auOn=()=>ltAnim()&&!document.hidden&&!document.documentElement.classList.contains('noanim');
+const AUSV='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/><path class="h" d="M12 5.4l1.8 3.7 3.1.5"/></svg>';
+function auXY(b,sq){const f=FILES.indexOf(sq[0]),r=+sq[1]-1;return b.flip?[7-f,r]:[f,7-r]}
+function auSqAt(el,b,e){const r=el.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*8),y=Math.floor((e.clientY-r.top)/r.height*8);if(x<0||x>7||y<0||y>7)return null;return FILES[b.flip?7-x:x]+((b.flip?y:7-y)+1)}
+/* FPS simples: rAF só enquanto a animação roda (nada de laço permanente) */
+function auFps(ms,tag){const t0=performance.now();let n=0,lt=t0,w=0;const f=t=>{n++;w=Math.max(w,t-lt);lt=t;if(t-t0<ms)requestAnimationFrame(f);else{const d=t-t0,r={tag,ms:Math.round(d),frames:n,fps:Math.round(n*1e3/d),worst:Math.round(w)};AU.last=r;AU.fps.push(r);if(AU.fps.length>30)AU.fps.shift();window.__auFps=AU.fps}};requestAnimationFrame(f)}
+/* estrelas: camada própria e estável (não é recriada a cada render: não pisca nem reinicia o balanço) */
+function auLayer(el){let L=el.querySelector(':scope>.austars');if(!L){L=document.createElement('div');L.className='austars';el.appendChild(L)}return L}
+function auStars(b,el){if(!b||!el||b._au)return;b._au={el,m:{}};const r0=b.render;b.render=function(){r0.apply(this,arguments);try{auStarSync(b)}catch(e){}};auStarSync(b)}
+function auStarSync(b){const A=b._au,L=auLayer(A.el),an=auOn(),want=b.hide?[]:Object.keys(b.marks||{}).filter(s=>b.marks[s]==='tgt');
+ for(const s in A.m)if(!want.includes(s)){const n=A.m[s];delete A.m[s];if(an){n.classList.add('out');setTimeout(()=>n.remove(),240)}else n.remove()}
+ for(const s of want){let n=A.m[s];const[x,y]=auXY(b,s);if(!n||!n.isConnected){n=document.createElement('i');n.className='aust';n.innerHTML='<b>'+AUSV+'</b>';n.style.setProperty('--d',(-((x*5+y*3)%8)*.33).toFixed(2)+'s');L.appendChild(n);A.m[s]=n;if(an)n.classList.add('in')}n.style.left=x*12.5+'%';n.style.top=y*12.5+'%'}}
+/* efeito numa casa: ok (pulso verde), bad (vermelho suave que treme), gold (anel da estrela) */
+function auSqFx(b,sq,k){if(!b||!b._au||!sq)return;const[x,y]=auXY(b,sq),e=document.createElement('i');e.className='aufx '+k;e.style.left=x*12.5+'%';e.style.top=y*12.5+'%';e.innerHTML='<u></u>';auLayer(b._au.el).appendChild(e);setTimeout(()=>e.remove(),1000)}
+/* Lumi reage: balança a cabeça no erro, acena no acerto; anel do avatar muda de cor */
+function auLumi(k){const c=$('#learnCoach');if(!c||$('#learnRun').hidden)return;const im=c.querySelector('img');c.classList.remove('au-ok','au-no');void c.offsetWidth;c.classList.add(k==='no'?'au-no':'au-ok');clearTimeout(AU.lt);AU.lt=setTimeout(()=>c.classList.remove('au-ok','au-no'),1200);
+ if(!im||!auOn())return;try{AU.la&&AU.la.cancel();AU.la=im.animate(k==='no'?[{rotate:'0deg'},{rotate:'-9deg',offset:.2},{rotate:'7deg',offset:.45},{rotate:'-4deg',offset:.7},{rotate:'0deg'}]:[{translate:'0 0'},{translate:'0 -5px',offset:.3},{translate:'0 0',offset:.55},{translate:'0 -2px',offset:.75},{translate:'0 0'}],{duration:k==='no'?480:440,easing:'ease-out'})}catch(e){}}
+/* placar de estrelas no topo da lição */
+function auTally(){const hud=$('#learnRun .hud');if(!hud)return;let t=$('#auTally');const n=!LR.c&&LR.stars?LR.stars.length:0;AU.tN=n;AU.tG=0;
+ if(!n){if(t)t.hidden=true;return}
+ if(!t){t=document.createElement('span');t.id='auTally';t.className='autally';t.setAttribute('role','status');hud.insertBefore(t,$('#lrClock'))}
+ t.hidden=false;t.setAttribute('aria-label',`Estrelas: 0 de ${n}`);t.innerHTML=Array.from({length:n},()=>'<i>'+AUSV+'</i>').join('')}
+/* estrela capturada: pulo + voo em arco até o placar */
+function auFly(b,sq){const A=b&&b._au;if(!A)return false;const n=A.m[sq];if(!n)return false;delete A.m[sq];auSqFx(b,sq,'gold');auLumi('ok');
+ const t=$('#auTally'),slot=t&&!t.hidden?t.children[AU.tG]:null;AU.tG++;const got=AU.tG;
+ const done=()=>{if(slot&&!slot.classList.contains('on')){slot.classList.add('on');t.setAttribute('aria-label',`Estrelas: ${got} de ${AU.tN}`)}};
+ if(!auOn()){n.remove();done();return true}
+ const s=n.querySelector('b').getBoundingClientRect(),f=document.createElement('i');f.className='aufly';f.innerHTML=AUSV;f.style.cssText=`left:${s.left}px;top:${s.top}px;width:${s.width}px;height:${s.height}px`;document.body.appendChild(f);n.remove();
+ let dx=0,dy=-s.height*1.8,sc=.6;if(slot){const q=slot.getBoundingClientRect();if(q.width){dx=q.left+q.width/2-(s.left+s.width/2);dy=q.top+q.height/2-(s.top+s.height/2);sc=q.width/s.width}}
+ const P0=[0,-10],P1=[dx*.3,Math.min(0,dy)-Math.max(56,s.height*1.2)],K=[{transform:'translate(0px,0px) scale(1) rotate(0deg)',offset:0}];
+ for(let i=0;i<=10;i++){const u=i/10,v=1-u,x=v*v*P0[0]+2*v*u*P1[0]+u*u*dx,y=v*v*P0[1]+2*v*u*P1[1]+u*u*dy;K.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(1.35+(sc-1.35)*u).toFixed(3)}) rotate(${Math.round(-14+230*u)}deg)`,offset:+(.16+.84*u).toFixed(3)})}
+ if(!slot)K[K.length-1].opacity=0;
+ const a=f.animate(K,{duration:780,easing:'cubic-bezier(.33,0,.2,1)',fill:'forwards'});const end=()=>{if(f.isConnected){f.remove();done()}};a.onfinish=end;setTimeout(end,1300);auFps(820,'estrela');return true}
+/* entrada do tabuleiro: inclinação 3D que assenta, casas em onda, peças caindo em cascata com sombra, estrelas surgindo com brilho.
+   Só transform/opacity, ≤1,2 s; mini = troca de posição (só as peças). */
+function auIntro(el,o){o=o||{};if(!el||!auOn()||!el.offsetParent)return 0;const mini=!!o.mini;
+ el.getAnimations().forEach(a=>a.cancel());(el._auA||[]).forEach(a=>{try{a.cancel()}catch(e){}});const R=el._auA=[];
+ const L=auLayer(el);L.querySelectorAll('.aush,.auring').forEach(x=>x.remove());
+ const A=(e,k,t)=>{try{R.push(e.animate(k,Object.assign({fill:'backwards'},t)))}catch(x){}};
+ const E='cubic-bezier(.16,1,.3,1)',w=(x,y)=>x+(7-y);
+ const pos=e=>{const m=/translate\(\s*(-?[\d.]+)%\s*,\s*(-?[\d.]+)%/.exec(e.style.transform||'');return m?[Math.round(m[1]/100),Math.round(m[2]/100)]:[0,0]};
+ let T=0;
+ if(!mini){const tf=getComputedStyle(el).transform;
+  A(el,!tf||tf==='none'?[{transform:'perspective(1100px) rotateX(16deg) scale(.94)',opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}]:[{opacity:0},{opacity:1}],{duration:720,easing:E});
+  if(el.closest('.bimg')){const s=el.querySelector('.sqs');s&&A(s,[{opacity:0,scale:'.96'},{opacity:1,scale:'1'}],{duration:520,easing:E})}
+  else[...el.querySelectorAll('.sqs>.sq')].forEach((s,i)=>A(s,[{opacity:0,scale:'.3'},{opacity:1,scale:'1'}],{duration:380,delay:30+w(i%8,i>>3)*22,easing:E}))}
+ const pcs=[...el.querySelectorAll('.pcs>.pc:not(.pout)')];
+ pcs.forEach(p=>{const[x,y]=pos(p),d=(mini?0:240)+w(x,y)*(mini?12:28),du=mini?300:440;
+  A(p,mini?[{translate:'0 -22%',opacity:0},{translate:'0 0',opacity:1}]:[{translate:'0 -78%',scale:'1.12',opacity:0},{opacity:1,offset:.3},{translate:'0 0',scale:'1',opacity:1}],{duration:du,delay:d,easing:E});
+  if(!mini){const h=document.createElement('i');h.className='aush';h.style.left=x*12.5+'%';h.style.top=y*12.5+'%';L.prepend(h);A(h,[{opacity:0,transform:'scale(1.7)'},{opacity:.5,transform:'scale(1)',offset:.8},{opacity:0,transform:'scale(1)'}],{duration:540,delay:d,easing:'ease-out',fill:'both'});setTimeout(()=>h.remove(),d+600)}
+  T=Math.max(T,d+du)});
+ const sd=mini?Math.min(T,200):Math.max(560,Math.min(T-280,700));
+ [...L.querySelectorAll('.aust')].forEach((s,i)=>{s.classList.remove('in');const d=sd+i*60;A(s,[{scale:'0',rotate:'-70deg',opacity:0},{scale:'1.24',rotate:'6deg',opacity:1,offset:.62},{scale:'1',rotate:'0deg',opacity:1}],{duration:mini?320:420,delay:d,easing:'cubic-bezier(.3,.7,.4,1)'});
+  if(!mini){const g=document.createElement('i');g.className='auring';g.style.left=s.style.left;g.style.top=s.style.top;L.appendChild(g);A(g,[{opacity:.9,transform:'scale(.3)'},{opacity:0,transform:'scale(1.9)'}],{duration:560,delay:d+160,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'});setTimeout(()=>g.remove(),d+760)}
+  T=Math.max(T,d+(mini?320:420))});
+ [el.querySelector('.hls'),el.querySelector('svg.arw')].forEach(x=>x&&A(x,[{opacity:0},{opacity:1}],{duration:260,delay:mini?100:Math.max(520,T-400),easing:'ease-out'}));
+ auFps(Math.min(1400,T+100),o.tag||(mini?'troca':'entrada'));return T}
+/* por que o lance não vale (lance ilegal) */
+function auWhy(f,t){const P=bLearn.P,p=P[f]||'',k=p[1],F=FILES.indexOf(f[0]),Rk=+f[1],dx=FILES.indexOf(t[0])-F,dy=+t[1]-Rk,ax=Math.abs(dx),ay=Math.abs(dy),fw=p[0]==='b'?-1:1;
+ if(P[t]&&P[t][0]===p[0])return'Nessa casa já tem uma peça sua. Ninguém captura a própria peça.';
+ if(LR.c){try{const c=new Chess(LR.c.fen());if(c.moves({square:f,verbose:true,legal:false}).some(m=>m.to===t))return c.in_check()?'Seu rei está em xeque. Primeiro tire o rei do perigo.':'Esse lance deixaria o seu rei em xeque, então não vale.'}catch(e){}}
+ const line=!dx||!dy,diag=ax===ay,blk=()=>{const sx=Math.sign(dx),sy=Math.sign(dy);for(let i=1;i<Math.max(ax,ay);i++)if(P[FILES[F+sx*i]+(Rk+sy*i)])return true;return false};
+ if(k==='R')return diag?'A torre não anda na diagonal. Tente em linha reta.':line&&blk()?'Tem uma peça no caminho. A torre não pula peças.':'A torre anda só em linha reta: para frente, para trás ou para os lados.';
+ if(k==='B')return line?'O bispo não anda em linha reta. Ele só anda na diagonal.':diag&&blk()?'Tem uma peça no caminho. O bispo não pula peças.':'O bispo só anda na diagonal.';
+ if(k==='Q')return(line||diag)&&blk()?'Tem uma peça no caminho. A dama não pula peças.':'A dama anda em linha reta ou na diagonal, mas nunca em L.';
+ if(k==='K')return Math.max(ax,ay)>1?'O rei anda só uma casa por vez, em qualquer direção.':'O rei não pode ir para uma casa atacada.';
+ if(k==='N')return'O cavalo anda em L: duas casas para um lado e uma para o outro.';
+ if(k==='P')return dy*fw<=0?'O peão nunca anda para trás.':dx?'O peão só anda na diagonal quando captura uma peça.':'O peão anda uma casa para frente (duas na primeira jogada) e não passa por cima de peças.';
+ return'Esse lance não vale. Toque na peça e veja os pontos: são as casas possíveis.'}
+function auIllegal(f,t){if(!LR.ex||LR.solved||!LR.can||VS.speaking)return;const e=bLearn.els[f];
+ if(e&&auOn())try{e.animate([{translate:'0 0'},{translate:'-4px 0',offset:.2},{translate:'4px 0',offset:.45},{translate:'-3px 0',offset:.7},{translate:'0 0'}],{duration:250,easing:'ease-in-out',delay:120})}catch(x){}
+ auSqFx(bLearn,t,'bad');auLumi('no');try{snd('illegal')}catch(x){}learnCoach.say(auWhy(f,t),'s','bad',true)}
+/* lança o efeito no tabuleiro da lição */
+auStars(bLearn,$('#bLearn'));
+{const el=$('#bLearn');let st=null;const mine=sq=>{const p=bLearn.P[sq];return p&&(LR.c?p[0]===LR.c.turn():p[0]==='w')};
+ el.addEventListener('pointerdown',e=>{st=e.button>0?null:{sq:auSqAt(el,bLearn,e),sel:bLearn.sel,x:e.clientX,y:e.clientY}},true);
+ el.addEventListener('pointerdown',e=>{const s=st;if(!s||!s.sq||!s.sel||s.sel===s.sq||bLearn.sel)return;if(!mine(s.sel)||bLearn.dests(s.sel).includes(s.sq))return;auIllegal(s.sel,s.sq)});
+ el.addEventListener('pointerup',e=>{const s=st;st=null;if(!s||!s.sq||e.button>0)return;const t=auSqAt(el,bLearn,e);if(!t||t===s.sq||Math.hypot(e.clientX-s.x,e.clientY-s.y)<10)return;if(!mine(s.sq)||!bLearn.dests(s.sq).length||bLearn.dests(s.sq).includes(t))return;auIllegal(s.sq,t)})}
+lrStarPop=(o=>function(sq){if(!auFly(bLearn,sq))o(sq)})(lrStarPop);
+{const _mv=lrMove;lrMove=function(f,t){const ex=LR.ex,tr=LR.tries,k=LR.k,sv=LR.solved,nb=LR.c?0:Object.values(LR.P||{}).filter(x=>x[0]==='b').length;const r=_mv.apply(this,arguments);
+ try{if(ex){if(LR.tries>tr){auSqFx(bLearn,t,'bad');const e=bLearn.els[t];if(e&&auOn())e.animate([{translate:'0 0'},{translate:'-4px 0',offset:.2},{translate:'4px 0',offset:.45},{translate:'-3px 0',offset:.7},{translate:'0 0'}],{duration:250,easing:'ease-in-out',delay:140})}
+  else if(LR.k>k||(LR.solved&&!sv)||(!LR.c&&Object.values(LR.P||{}).filter(x=>x[0]==='b').length<nb))auSqFx(bLearn,t,'ok')}}catch(e){}return r}}
+{const _s=snd;snd=function(k){try{if(curView==='aberturas'&&!$('#learnRun').hidden){if(k==='wrong')auLumi('no');else if(k==='correct')auLumi('ok')}}catch(e){}return _s.apply(this,arguments)}}
+{const _st=lrStep;lrStep=function(){const r=_st.apply(this,arguments);try{auTally()}catch(e){}return r}}
+{const _sh=lrShow;lrShow=function(f){const ch=f!==bLearn.fen,r=_sh.apply(this,arguments);if(ch&&!AU.op&&bLearn.fen!==EMPTY)try{auIntro($('#bLearn'),{mini:true})}catch(e){}return r}}
+{const _o=lrOpen;lrOpen=function(){AU.op=1;let r;try{r=_o.apply(this,arguments)}finally{AU.op=0}try{auIntro($('#bLearn'),{tag:'lição'})}catch(e){}return r}}
+/* trilha (PC): entrada ao abrir Aulas ou voltar da lição; troca de unidade em cascata; prévia no hover sem piscar */
+{const _lt=lrTrail;lrTrail=function(){const T0=$('#lrTrail'),first=!T0||!T0.querySelector('.lt-p'),away=!!(T0&&T0._away),en=AU.enter;AU.enter=0;const r=_lt.apply(this,arguments);
+ try{if(LTB&&LTB._h){auStars(LTB,LTB._h);if((first||away||en)&&LTB._h.offsetParent)auIntro(LTB._h,{tag:'trilha'})}}catch(e){}return r}}
+{const _ls=ltShow;ltShow=function(i,an){const r=_ls.apply(this,arguments);try{if(an&&LTB&&LTB._h){LTB._fa&&LTB._fa.cancel();if(auOn()){if(an>1)auIntro(LTB._h,{mini:true});else{const now=performance.now(),q=now-AU.hv>260;AU.hv=now;(LTB._fb||[]).forEach(a=>a.cancel());LTB._fb=q?[...LTB._h.querySelectorAll('.pcs,.austars,.hls')].map(x=>x.animate([{opacity:.3},{opacity:1}],{duration:180,easing:'ease-out'})):[]}}}}catch(e){}return r}}
+if(VIEWS.aberturas){const _en=VIEWS.aberturas.enter;VIEWS.aberturas.enter=function(){AU.enter=1;return _en.apply(this,arguments)}}
+/* troca de unidade sem recriar o painel: só o que muda é trocado (setas, Lumi e botão ficam parados) */
+function ltPatch(op,H){const t=document.createElement('template');t.innerHTML=H;const np=t.content.firstElementChild;if(!np)return;
+ ['.lt-h','.lt-u','.lt-c p','#ltW','.lt-ut','.lt-mi','.lt-pb'].forEach(s=>{const a=op.querySelector(s),b=np.querySelector(s);if(a&&b)a.replaceWith(b)});
+ const nb=np.querySelectorAll('.nv [data-ltm]'),ob=op.querySelectorAll('.nv [data-ltm]');nb.forEach((b,i)=>{if(ob[i])ob[i].disabled=b.disabled});
+ const g0=op.querySelector('#ltGo'),g1=np.querySelector('#ltGo');if(g0&&g1)g0.textContent=g1.textContent}
+/* celular: se o painel não cabe (pergunta com opções), o tabuleiro encolhe para o botão Continuar ficar visível */
+function auLay(){const B=document.body,R=$('#learnRun');if(!R||R.hidden||!B.classList.contains('lock')||B.dataset.lay!=='lesson')return;const side=R.querySelector('.lockplay>.side'),col=side&&side.previousElementSibling;if(!col)return;
+ const over=side.scrollHeight-side.clientHeight;if(over>2){const w=col.getBoundingClientRect().width;col.style.setProperty('width',Math.max(200,Math.floor(w-over-2))+'px','important')}}
+{const _lf=layFit;layFit=function(){const r=_lf.apply(this,arguments);try{auLay()}catch(e){}return r}}
+/* ===== /aulas_fx ===== */
 
 /* ======================= TUTORIAL INTERATIVO ======================= */
 const TUT={on:false,i:0,wait:null,int:null,coach:null};
