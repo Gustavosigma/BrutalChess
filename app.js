@@ -1321,12 +1321,13 @@ function netDrawAsk(){snd('notify');const M=modal(`<div class="res-ic" style="ba
 function netUI(){const el=$('#netRow');if(!el)return;el.hidden=!netP2P();if(el.hidden){el.innerHTML='';return}el.innerHTML=NCHAT.map((t,i)=>`<button class="btn sm" data-nc="${i}">${esc(t)}</button>`).join('')+(PL.over?'':`<button class="btn sm" id="nDraw">${icon('handshake')}Empate</button>`);el.querySelectorAll('[data-nc]').forEach(b=>b.onclick=()=>netChat(+b.dataset.nc));const d=el.querySelector('#nDraw');if(d)d.onclick=netDraw}
 /* quem tenta retomar uma partida que já terminou recebe 'over' em vez de cair numa partida nova */
 function p2pOver(c){const f=()=>{try{c.send({t:'over'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},500)};if(c.open)f();else c.on('open',f)}
-function p2pWire(conn,host){if(conn&&conn.metadata&&conn.metadata.spec)return specAdd(conn);if(conn&&conn.metadata&&conn.metadata.ping)return;if(!(NET.conn&&NET.conn.open&&NET.conn!==conn))NET.conn=conn;conn.on('open',()=>{if(!(NET.conn&&NET.conn.open))NET.conn=conn});let started=false;const myCol=host?(Math.random()<.5?'w':'b'):null;
+function p2pWire(conn,host){if(conn&&conn.metadata&&conn.metadata.spec)return specAdd(conn);if(conn&&conn.metadata&&conn.metadata.ping)return;if(conn&&conn.metadata&&conn.metadata.resume&&!conn._rsOut&&!p2pRsOk(conn.metadata))return p2pOver(conn);if(!(NET.conn&&NET.conn.open&&NET.conn!==conn))NET.conn=conn;conn.on('open',()=>{if(!(NET.conn&&NET.conn.open))NET.conn=conn});let started=false;const myCol=host?(Math.random()<.5?'w':'b'):null;
  const mk=(color,opp,tc,inc)=>({kind:'p2p',tc:tc||0,inc:inc||0,color,opp,arena:NETX.curG||null,send:mv=>{const m={t:'mv',f:mv.from,to:mv.to,p:mv.promotion||'',n:PL.c.history().length-1};const C=NET.conn;if(C&&C.open)C.send(m);else NET.pend=(NET.pend||[]).concat([m])},resign:()=>{const C=NET.conn;if(C&&C.open)C.send({t:'resign'})},flag:()=>{const C=NET.conn;if(C&&C.open)C.send({t:'flag'})},open:()=>!!(NET.conn&&NET.conn.open),rematch:()=>{const C=NET.conn;if(C&&C.open)C.send({t:'rematch'});toast('Revanche pedida','Esperando o amigo aceitar…','info')}});
  const myPic=()=>{if(conn.lite)return '';try{if(S.avatar==='custom'&&S.avImg)return S.avImg;if(S.avatar)return avSrc(S.avatar,'n')}catch(e){}return ''};
  const hello=()=>conn.send({t:'hi',name:S.name,col:myCol,pic:myPic(),tc:host?(NET.qtc||0)*60:0,inc:host?(NET.qinc||0):0,code:NETX.code||''});if(conn.open)hello();else conn.on('open',hello);
  conn.on('data',d=>{if(!d||!d.t)return;
-  if(d.t==='hi'&&PL.net&&PL.net.kind==='p2p'&&!PL.over&&d.name===PL.net.opp){NET.conn=conn;conn.send({t:'need'});conn.send({t:'state',ms:PL.c.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||''))});NET.pend=[];return}
+  if(d.t==='hi'&&PL.net&&PL.net.kind==='p2p'&&!PL.over&&(lvTxt(d.name,20)||'Amigo')===PL.net.opp){NET.conn=conn;conn.send({t:'need'});conn.send({t:'state',ms:PL.c.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||''))});NET.pend=[];return}
+  if(d.t==='hi'&&conn.metadata&&conn.metadata.resume&&!conn._rsOut){p2pOver(conn);return}
   if(d.t==='hi'||d.t==='hi2'){if(typeof d.pic==='string'&&/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(d.pic)&&d.pic.length<200000)NET.oppPic=d.pic}
   if(d.t==='hi'){if(started)return;started=true;$$('.modalbg').forEach(m=>m.remove());const col=host?myCol:(d.col==='w'?'b':'w');if(!host){conn.send({t:'hi2',name:S.name,pic:myPic()});if(d.code&&/^[A-Z0-9]{4,8}$/.test(d.code))NETX.code=d.code}else NET.oppName=d.name;
    const tc=host?(NET.qtc||0)*60:Math.max(0,Math.min(5400,+d.tc||0)),inc=host?(NET.qinc||0):Math.max(0,Math.min(60,+d.inc||0));conn._tc=[tc,inc];
@@ -1369,7 +1370,7 @@ async function liAI(el,level){if(!liTok())return;netClose();const ctl=new AbortC
 function liPlay(gid,ctl){let applied=0,started=false;const post=p=>fetch('https://lichess.org/api/board/game/'+gid+p,{method:'POST',headers:{Authorization:'Bearer '+liTok()}}).catch(()=>{});
  const sync=st=>{const ms=String(st.moves||'').split(' ').filter(Boolean);while(applied<PL.c.history().length&&false){}for(let k=PL.c.history().length;k<ms.length;k++){const u=ms[k];playMove({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||undefined},true)}applied=ms.length;
   if(st.wtime!=null){PL.t={w:st.wtime,b:st.btime};PL.last=performance.now()}
-  if(st.status&&!['created','started'].includes(st.status)&&!PL.over){if(st.winner){const w=st.winner[0]===PL.you;PL.netSt=st.status;if(!PL.c.game_over())gameOver(w?'nwin':'nlose')}else if(st.status==='aborted'||st.status==='noStart')gameOver('abort');else if(!PL.c.game_over()){PL.netSt=st.status;gameOver(st.status==='draw'?'agreed':['outoftime','timeout','stalemate','insufficientMaterialClaim'].includes(st.status)?'ndraw':'abort')}}};
+  if(st.status&&!['created','started'].includes(st.status)&&!PL.over){if(st.winner){const w=st.winner[0]===PL.you;PL.netSt=st.status;if(!PL.c.game_over())gameOver(w?'nwin':'nlose')}else if(st.status==='aborted'||st.status==='noStart'){PL.netSt=st.status;gameOver('abort')}else if(!PL.c.game_over()){PL.netSt=st.status;gameOver(st.status==='draw'?'agreed':['outoftime','timeout','stalemate','insufficientMaterialClaim'].includes(st.status)?'ndraw':'abort')}}};
  const open=()=>{const c2=new AbortController();NET.gctl=c2;liStream('https://lichess.org/api/board/game/stream/'+gid,onEv,c2).then(()=>{if(PL.net&&!PL.over&&NET.gctl===c2)setTimeout(open,1500)}).catch(()=>{if(PL.net&&!PL.over&&NET.gctl===c2&&!c2.signal.aborted)setTimeout(open,2000)})};
  NET.resume=()=>{try{NET.gctl&&NET.gctl.abort()}catch(e){}NET.gctl=null;open()};
  const onEv=ev=>{
@@ -1382,7 +1383,7 @@ const unameOk=u=>/^[a-z0-9_]{3,16}$/.test(u)&&nameClean(u)===u;
 async function presStart(){if(!S.uname||NET.pres||!onWeb)return;try{await loadPeer()}catch(e){return}const p=new Peer('brutalchess-u-'+S.uname);NET.pres=p;
  p.on('error',e=>{if(e.type==='unavailable-id'){NET.pres=null;NET.presErr='Esse @usuário já está aberto em outro aparelho.';try{p.destroy()}catch(_){}}});
  p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});
- p.on('connection',conn=>{if(PL.net&&PL.net.kind==='p2p'&&!PL.over&&!(conn.metadata&&conn.metadata.ping))p2pWire(conn,false);conn.on('data',d=>{if(!d)return;if(d.t==='ping'){try{conn.send({t:'pong'})}catch(e){}return}if(d.t==='freq'){window.frGotReq&&frGotReq(d.from,d.name);return}if(d.t==='invite'){snd('notify');const M=modal(`<div class="big" style="font-size:24px">Convite para jogar</div><p class="sub"><b>@${esc(d.from)}</b>${d.name&&d.name!==d.from?' ('+esc(d.name)+')':''} te chamou para uma partida${d.tc?` de <b>${d.tc}+${d.inc||0}</b>`:''}.</p><div class="row"><button class="btn pri" style="flex:1" id="ivY">Aceitar</button><button class="btn" style="flex:1" id="ivN">Recusar</button></div>`);
+ p.on('connection',conn=>{if(conn.metadata&&conn.metadata.resume)return p2pWire(conn,false);if(PL.net&&PL.net.kind==='p2p'&&!PL.over&&!(conn.metadata&&conn.metadata.ping))p2pWire(conn,false);conn.on('data',d=>{if(!d)return;if(d.t==='ping'){try{conn.send({t:'pong'})}catch(e){}return}if(d.t==='freq'){window.frGotReq&&frGotReq(d.from,d.name);return}if(d.t==='invite'){snd('notify');const M=modal(`<div class="big" style="font-size:24px">Convite para jogar</div><p class="sub"><b>@${esc(d.from)}</b>${d.name&&d.name!==d.from?' ('+esc(d.name)+')':''} te chamou para uma partida${d.tc?` de <b>${d.tc}+${d.inc||0}</b>`:''}.</p><div class="row"><button class="btn pri" style="flex:1" id="ivY">Aceitar</button><button class="btn" style="flex:1" id="ivN">Recusar</button></div>`);
    M.el.querySelector('#ivY').onclick=()=>{M.close();if(!(S.friends||[]).includes(d.from)){S.friends=[...(S.friends||[]),d.from];save()}conn.send({t:'accept'});p2pWire(conn,false)};M.el.querySelector('#ivN').onclick=()=>{M.close();conn.send({t:'decline'})}}})})}
 setTimeout(presStart,2500);
 function friendInvite(u,st){NET.qtc=0;if(!NET.pres){st.innerHTML='<p class="small" style="color:var(--red)">Você está offline. Recarregue a página.</p>';return}st.innerHTML=`<p class="small mut"><span class="livedot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>Chamando @${esc(u)}…</p>`;
@@ -1402,7 +1403,7 @@ function friendsPanel(B){const me=S.uname;
 async function quickMatch(el,tc){el.innerHTML=`<p class="small mut" style="text-align:center"><span class="livedot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>Procurando jogador do BrutalChess…</p><button class="btn ghost wide" id="qmX">Cancelar</button>`;let stop=false;el.querySelector('#qmX').onclick=()=>{stop=true;netClose();el.innerHTML='<p class="small mut">Busca cancelada.</p>'};
  try{await loadPeer()}catch(e){el.innerHTML='<p class="small" style="color:var(--red)">Sem conexão.</p>';return}
  setTimeout(()=>{if(stop||PL.net||!el.isConnected)return;el.insertAdjacentHTML('beforeend',`<div class="qmfb"><p class="small" style="margin:0 0 8px">Ninguém do BrutalChess procurando agora. Quer jogar contra alguém do <b>Lichess</b> (milhares online)?</p><button class="btn pri wide" id="qmLi">Buscar no Lichess</button></div>`);el.querySelector('#qmLi').onclick=()=>{stop=true;netClose();if(liTok()&&+tc>=10)liSeek(el,tc,0);else liOpen(el,+tc,0)}},20000);
- const id='brutalchess-q-'+tc;const tryOnce=()=>{if(stop||PL.net)return;netClose();const p=mkPeer(id);NET.peer=p;
+ const id='brutalchess-q-'+Math.round((+tc||0)*60)+'-'+(+NET.qinc||0);const tryOnce=()=>{if(stop||PL.net)return;netClose();const p=mkPeer(id);NET.peer=p;
   p.on('open',()=>{p.on('connection',c=>{if(PL.net){c.close();return}p2pWire(c,true);const rid='brutalchess-g-'+Math.random().toString(36).slice(2,10);const P2=mkPeer(rid);P2.on('open',()=>{const snd2=()=>{if(c.open)c.send({t:'room',id:rid});else setTimeout(snd2,300)};snd2();NET.peer=P2;setTimeout(()=>{try{p.destroy()}catch(e){}},2500)});P2.on('connection',c2=>p2pWire(c2,true))})});
   p.on('error',e=>{if(e.type!=='unavailable-id')return;try{p.destroy()}catch(_){}const g=mkPeer();NET.peer=g;g.on('connection',c=>{if(PL.net&&PL.net.kind==='p2p'&&!PL.over)p2pWire(c,false);else p2pOver(c)});g.on('disconnected',()=>{try{g.reconnect()}catch(e){}});g.on('open',()=>{NET.hostId=NET.remoteId=id;const c=g.connect(id,{reliable:true});p2pWire(c,false);setTimeout(()=>{if(!PL.net&&!stop)tryOnce()},6000)});g.on('error',()=>setTimeout(tryOnce,1500))})};tryOnce()}
 const netWake=()=>{if(document.hidden||!PL.net||PL.over)return;if(PL.net.kind==='lichess'&&NET.resume){NET.resume();return}};['focus','pageshow','online'].forEach(ev=>addEventListener(ev,netWake));
@@ -1816,7 +1817,7 @@ function plStarN(){const h=PL.helps||0;return h===0?3:h<=2?2:1}
 const starRow=n=>`<div class="stars3">${[1,2,3].map(i=>`<span class="${i<=n?'on':''}" style="animation-delay:${i*.18}s">${icon('star')}</span>`).join('')}</div>`;
 function plStars(){const el=$('#plStars');if(!el)return;if(!PL.c||PL.local){el.innerHTML='';return}const n=plStarN();el.innerHTML=[1,2,3].map(i=>`<i class="${i<=n?'on':''}">${icon('star')}</i>`).join('')}
 function gameOver(why){if(PL.net&&PL.net.kind==='lichess'){try{localStorage.removeItem('bc_lgid')}catch(e){}}if(PL.over)return;PL.over=true;clearInterval(PL.tick);PL.thinking=false;const c=PL.c;let res,msg;
- if(why==='resign'){res=PL.you==='w'?'0-1':'1-0';msg='Você desistiu.';if(PL.net)PL.net.resign()}else if(why==='oresign'){res=PL.you==='w'?'1-0':'0-1';msg='O adversário desistiu.'}else if(why==='agreed'){res='1/2-1/2';msg='Empate por acordo'}else if(why==='abort'){res='*';msg='Partida encerrada pelo servidor.'}else if(why==='ndraw'){res='1/2-1/2';msg=PL.netSt==='outoftime'?'Empate: o tempo acabou, mas não havia material para dar mate.':PL.netSt==='stalemate'?'Empate por afogamento.':'Empate.'}else if(why==='nwin'||why==='nlose'){const me=why==='nwin';res=(PL.you==='w')===me?'1-0':'0-1';msg=({outoftime:me?'O tempo do adversário acabou.':'Seu tempo acabou.',resign:me?'O adversário desistiu.':'Você desistiu.',timeout:me?'O adversário abandonou a partida.':'Você ficou ausente.',mate:'Xeque-mate.'})[PL.netSt]||(me?'Vitória.':'Derrota.')}
+ if(why==='resign'){res=PL.you==='w'?'0-1':'1-0';msg='Você desistiu.';if(PL.net)PL.net.resign()}else if(why==='oresign'){res=PL.you==='w'?'1-0':'0-1';msg='O adversário desistiu.'}else if(why==='agreed'){res='1/2-1/2';msg='Empate por acordo'}else if(why==='abort'){res='*';msg=liEndTxt(0)}else if(why==='ndraw'){res='1/2-1/2';msg=PL.netSt==='outoftime'?'Empate: o tempo acabou, mas não havia material para dar mate.':PL.netSt==='stalemate'?'Empate por afogamento.':'Empate.'}else if(why==='nwin'||why==='nlose'){const me=why==='nwin';res=(PL.you==='w')===me?'1-0':'0-1';msg=({outoftime:me?'O tempo do adversário acabou.':'Seu tempo acabou.',resign:me?'O adversário desistiu.':'Você desistiu.',timeout:me?'O adversário abandonou a partida.':'Você ficou ausente.',mate:'Xeque-mate.'})[PL.netSt]||(me?'Vitória.':'Derrota.')}
  else if(why==='time'){const s=c.turn();res=s==='w'?'0-1':'1-0';msg=(s==='w'?'Brancas':'Pretas')+' perderam no tempo.'}
  else if(c.in_checkmate()){res=c.turn()==='w'?'0-1':'1-0';msg='Xeque-mate!'}else{res='1/2-1/2';msg=c.in_stalemate()?'Afogamento.':c.in_threefold_repetition()?'Repetição de posição.':c.insufficient_material()?'Material insuficiente.':'Regra dos 50 lances.'}
  const youWin=(!PL.local||!!PL.net)&&((res==='1-0'&&PL.you==='w')||(res==='0-1'&&PL.you==='b'));const draw=res==='1/2-1/2';if(PL.net&&PL.net.kind==='p2p'&&res!=='*'){NET.drawP=0;serAdd(youWin,draw)}
@@ -4829,7 +4830,7 @@ function gmKings(o){const bd=$('#bPlay');if(!bd)return;bd.querySelectorAll('.gmk
  put(W,'win',crown);put(L,'lose',o.how==='mate'?'#':o.how==='time'?icon('timer'):o.how==='resign'?icon('flag'):'×')}
 
 /* ---------- fim de jogo: modal compacto (estilo Game Over) ---------- */
-function gmHow(o){const w=o.why||'',c=PL.c;if(w==='resign'||w==='oresign')return['resign','por desistência'];if(w==='time')return['time','no tempo'];if(w==='agreed')return['agreed','por acordo'];if(w==='abort')return['abort','encerrada pelo servidor'];if(w==='ndraw')return['draw',PL.netSt==='outoftime'?'tempo esgotado sem material para mate':PL.netSt==='stalemate'?'por afogamento':'empate'];
+function gmHow(o){const w=o.why||'',c=PL.c;if(w==='resign'||w==='oresign')return['resign','por desistência'];if(w==='time')return['time','no tempo'];if(w==='agreed')return['agreed','por acordo'];if(w==='abort')return['abort',liEndTxt(1)];if(w==='ndraw')return['draw',PL.netSt==='outoftime'?'tempo esgotado sem material para mate':PL.netSt==='stalemate'?'por afogamento':'empate'];
  if(w==='nwin'||w==='nlose'){const k=PL.netSt;return k==='outoftime'?['time','no tempo']:k==='resign'?['resign','por desistência']:k==='timeout'?['resign','por abandono']:k==='mate'?['mate','por xeque-mate']:['', '']}
  if(c&&c.in_checkmate())return['mate','por xeque-mate'];if(c&&c.in_stalemate())return['draw','por afogamento'];if(c&&c.in_threefold_repetition())return['draw','por repetição'];if(c&&c.insufficient_material())return['draw','material insuficiente'];return['draw','pela regra dos 50 lances']}
 function goModal(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('.modalbg').forEach(m=>{if(m.querySelector('#goAn,#lpAn'))m.remove()});
@@ -6199,7 +6200,7 @@ var FRIG=(()=>{
  setInterval(()=>{if(!PL||!PL.net||PL.net.kind!=='p2p'){return}if(PL.over){if(rd())wr(null);return}const c=NET.conn;if(!c||!c.peer)return;wr({peer:/^brutalchess-q-/.test(c.peer)&&NET.remoteId?NET.remoteId:c.peer,opp:PL.net.opp,col:PL.you,tc:PL.net.tc||0,inc:PL.net.inc||0,n:PL.c.history().length,ts:Date.now()})},1500);
  const _ns=netStart;netStart=function(net){if(RES&&net&&net.kind==='p2p'){net.color=RES.col;net.tc=RES.tc;net.inc=RES.inc;RES=null;[700,2000].forEach(t=>setTimeout(()=>{try{NET.conn&&NET.conn.open&&NET.conn.send({t:'need'})}catch(e){}},t))}return _ns.apply(this,arguments)};
  async function resume(L){RES={col:L.col,tc:L.tc,inc:L.inc};try{await loadPeer()}catch(e){toast('Sem conexão','Não deu para reconectar.','info');RES=null;return}
-  const p=(NET.pres&&!NET.pres.disconnected&&NET.pres.open!==false)?NET.pres:new Peer();const go=()=>{const conn=p.connect(L.peer,{reliable:true,metadata:{resume:1}});NET.peer=p;NET.remoteId=L.peer;conn.on('data',d=>{if(d&&d.t==='over'&&!(PL.net&&!PL.over)){L.over=1;RES=null;wr(null);toast('A partida já terminou','O resultado ficou salvo no histórico.','info')}});p2pWire(conn,false);
+  const p=(NET.pres&&!NET.pres.disconnected&&NET.pres.open!==false)?NET.pres:new Peer();const go=()=>{const conn=p.connect(L.peer,{reliable:true,metadata:{resume:1,name:S.name}});conn._rsOut=1;NET.peer=p;NET.remoteId=L.peer;conn.on('data',d=>{if(d&&d.t==='over'&&!(PL.net&&!PL.over)){L.over=1;RES=null;wr(null);toast('A partida já terminou','O resultado ficou salvo no histórico.','info')}});p2pWire(conn,false);
    const to=setTimeout(()=>{if(!L.over&&!(PL.net&&!PL.over)){RES=null;toast('Não consegui reconectar',(L.opp||'O adversário')+' pode ter saído da partida.','info')}},12000);conn.on('open',()=>{})};
   if(p.open||p.id)go();else p.on('open',go);toast('Reconectando…','Voltando à partida contra '+(L.opp||'seu adversário'),'info')}
  setTimeout(()=>{const L=rd();if(!L)return;if(Date.now()-L.ts>10*60e3||PL.net){wr(null);return}
@@ -6207,6 +6208,36 @@ var FRIG=(()=>{
   M.el.querySelector('#rsY').onclick=()=>{M.close();resume(L)};M.el.querySelector('#rsN').onclick=()=>{M.close();wr(null)}},3200);
 })();
 /* ===== /m_resume ===== */
+/* ===== online_rt: pareamento, robustez e textos do modo online ===== */
+/* fim no Lichess sem vencedor: texto conforme o status (antes: sempre "encerrada pelo servidor") */
+function liEndTxt(short){const s=(PL&&PL.netSt)||'',T={aborted:['Partida abortada no Lichess.','abortada'],noStart:['Partida cancelada: o primeiro lance não saiu a tempo.','sem o primeiro lance'],timeout:['Partida encerrada: um jogador saiu e não voltou a tempo.','por ausência'],outoftime:['O tempo acabou.','no tempo'],cheat:['Partida encerrada pelo Lichess.','pelo Lichess']}[s]||['A partida terminou sem vencedor.','sem vencedor'];return T[short?1:0]}
+/* retomada (m_resume) só vale para a partida viva contra o mesmo adversário */
+function p2pRsOk(m){return !!(PL.net&&PL.net.kind==='p2p'&&!PL.over&&(!m||!m.name||(lvTxt(m.name,20)||'Amigo')===PL.net.opp))}
+{const _g=gameOver;gameOver=function(){const r=_g.apply(this,arguments);try{if(PL.over)localStorage.removeItem('bc_live')}catch(e){}return r}}
+/* PC: reações numa linha e Chat/Assistir/Empate lado a lado, mesma largura (antes o Empate caía sozinho na 2ª linha) */
+{const st=document.createElement('style');st.id='ortCss';st.textContent=`@media (min-width:701px){
+#netRow:not([hidden]){display:flex;flex-wrap:wrap!important;gap:8px;align-items:stretch}
+#netRow>.nemo2{flex:1 1 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#netRow>.nemo2 button{width:auto}
+#netRow>.btn{flex:1 1 0;min-width:0;margin:0!important;justify-content:center;white-space:nowrap;padding-left:8px;padding-right:8px;gap:6px}
+#netRow>.btn span{overflow:hidden;text-overflow:ellipsis}
+#netRow>.nphr,#netRow>.nchat,#netRow>div{flex:1 1 100%}}
+.ort-s{gap:10px}
+.ort-ring{position:relative;width:52px;height:52px}
+.ort-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ort-ring circle{fill:none;stroke:#ffffff14;stroke-width:3}
+.ort-ring .fg{stroke:var(--br,#ff6a3d);stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:132}
+.ort-ring.go .fg{stroke-dashoffset:0;transition:stroke-dashoffset var(--d,25s) linear}
+.ort-ring i{position:absolute;inset:0;margin:auto;width:10px;height:10px;border-radius:50%;background:var(--br,#ff6a3d);animation:ortP 1.4s ease-in-out infinite}
+@keyframes ortP{50%{transform:scale(.55);opacity:.5}}
+.ort-h{margin:0;max-width:290px;text-align:center;color:#9097a3;font:500 12.5px/1.45 var(--font)}
+.on2-s.ort-s .ort-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:300px;height:48px;border:0;border-radius:12px;background:var(--br,#ff6a3d);color:#fff;font:750 15px/1 var(--font)}
+.ort-go span{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#00000038;display:grid;place-items:center;font:700 12px/1 var(--font);font-variant-numeric:tabular-nums}
+.on2-s.ort-s #ortMore{width:100%;max-width:300px}
+.on2-s.ort-s .ort-x{border:0;height:auto;padding:4px 10px;color:#9097a3;font-weight:600}
+.ort-bt{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;background:#ffffff12;color:#9aa1ab;font:600 10.5px/1.5 var(--font);vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.ort-ring i{animation:none}.ort-ring.go .fg{transition:none;stroke-dashoffset:66}}`;document.head.appendChild(st)}
+/* ===== /online_rt ===== */
 (function(){const st=document.createElement('style');st.textContent="\n.rxlive{position:fixed;z-index:520;pointer-events:none;width:28px;height:28px;margin:-14px 0 0 -14px;animation:rxUp 3.6s ease-out forwards;will-change:transform,opacity}\n.rxlive.me{width:22px;height:22px;margin:-11px 0 0 -11px;opacity:.9}\n.rxlive img{width:100%;height:100%}\n@keyframes rxUp{0%{transform:translate(0,4px);opacity:0}12%{transform:translate(0,0);opacity:1}75%{transform:translate(calc(var(--dx)*.4),-14px);opacity:1}100%{transform:translate(calc(var(--dx)*.5),-22px);opacity:0}}\n@media (prefers-reduced-motion:reduce){.rxlive{animation:rxF 1.6s forwards}@keyframes rxF{0%,70%{opacity:1}100%{opacity:0}}}\n.emofly{display:none!important}\n#nChatBtn{position:relative}\n#nChatBtn em{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ef4444;color:#fff;font:800 11px/18px var(--font);font-style:normal;box-shadow:0 0 0 2px #0d1015}\n#nSheet{position:fixed;z-index:600;right:16px;bottom:16px;width:min(360px,calc(100vw - 32px));max-height:min(420px,60vh);display:flex;flex-direction:column;background:#12151b;border:1px solid #ffffff14;border-radius:16px;box-shadow:0 20px 50px #000b;animation:muxUp .2s var(--ez,ease) both}\n#nSheet[hidden]{display:none}\n.nsh-hd{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;border-bottom:1px solid #ffffff0d}\n#nSheet .nchat-log{flex:1;max-height:none;min-height:80px}\n@media (max-width:900px){#nSheet{left:0;right:0;bottom:0;width:auto;max-height:46dvh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}\nbody.kbopen .bar{display:none!important}\n";document.head.appendChild(st);
  /* narração sem voz na partida */
  try{window.fxSayImpl=function(){}}catch(e){}
@@ -6640,22 +6671,35 @@ window.ghostErr=async(fen,u)=>{if(!G)return null;G.err=0;const c=new Chess(fen),
  const base=await val(uciObj(u));if(base==null||base<-600||base>900)return null;
  for(const [m] of C.slice(0,4)){const v=await val(m);if(v==null)continue;const loss=base-v;if(loss>=lo&&loss<=hi){G.since=0;G.err=1;return m.from+m.to+(m.promotion||'')}}
  return null};
-function startGhost(){ghostOff();const nm=nick(),r=Math.max(250,Math.min(2700,Math.round((S.cr||800)+N(-70,70))));
+function startGhost(r0){ghostOff();const nm=nick(),r=r0||ghostR();
  const sty=['Posicional','Agressivo','Tático','Sólido'];G=mkBot('ghost',nm,r,'_g','',R(sty),'',false,500);Object.assign(G,ghostCurve(r));G.n=nm;G.ghost=1;G.tf=.85+Math.random()*.35;G.since=0;BOTS.push(G);
  try{const u=letterAv(nm);AV.ghost={n:u,h:u,t:u,s:u}}catch(e){}
  if(PL.net)netClose();PL.cup=null;PL.fr=null;PL.bot='ghost';PL.tc=TCV[0];PL.inc=TCV[1];PL.color='r';
  document.body.classList.add('ghost');document.body.classList.remove('phub');startGame(false)}
 {const _pp=plPlayers;plPlayers=function(){const r=_pp.apply(this,arguments);if(PL.bot==='ghost')[document.getElementById('plTop'),document.getElementById('plBot')].forEach(x=>{if(x&&x.dataset.side===PL.you){const sm=x.querySelector('.nm small');if(sm)sm.textContent=S.cr||800}});return r}}
 {const _s=say;say=function(){if(PL.bot==='ghost')return;return _s.apply(this,arguments)}}
+{const _pp=plPlayers;plPlayers=function(){const r=_pp.apply(this,arguments);if(PL.bot==='ghost')[document.getElementById('plTop'),document.getElementById('plBot')].forEach(x=>{if(!x||x.dataset.side===PL.you)return;const nm=x.querySelector('.nm');if(nm&&!nm.querySelector('.ort-bt')){const sm=nm.querySelector('small');const t=document.createElement('span');t.className='ort-bt';t.textContent='bot';t.title='Bot do seu nível (ninguém estava livre)';sm?sm.after(t):nm.appendChild(t)}});return r}}
+{const _go=gameOver;gameOver=function(){const was=PL.over,gh=PL.bot==='ghost';const r=_go.apply(this,arguments);try{if(gh&&!was&&PL.over&&PL.lastGO&&!PL.lastGO.abort){const o=PL.lastGO;let ls=+localStorage.getItem('bc_olls')||0;ls=o.youWin||o.draw?0:ls+1;localStorage.setItem('bc_olls',String(ls))}}catch(e){}return r}}
 /* busca */
 let S2=null;
-function stopSearch(){if(!S2)return;clearTimeout(S2.gt);clearInterval(S2.iv);const x=S2.h&&S2.h.querySelector('#qmX');if(x&&!PL.net)x.click();S2.h&&S2.h.remove();S2=null}
-function search(P){stopSearch();const box=P.querySelector('#on2Box');const h=document.createElement('div');h.hidden=true;document.body.appendChild(h);
- S2={h,t0:Date.now()};NET.qtc=TCV[0]/60;NET.qinc=TCV[1];
- box.innerHTML=`<div class="on2-s"><div class="rg"></div><b>Procurando adversário</b><small id="on2T">${lab(TCV)} · 0:00</small><button id="on2X">Cancelar</button></div>`;
- S2.iv=setInterval(()=>{const e=document.getElementById('on2T');if(!e||!S2)return;const s=Math.floor((Date.now()-S2.t0)/1000);e.textContent=`${lab(TCV)} · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},500);
+function stopSearch(){if(!S2)return;clearTimeout(S2.gt);clearInterval(S2.iv);(S2.T||[]).forEach(t=>clearTimeout(t));const x=S2.h&&S2.h.querySelector('#qmX');if(x&&!PL.net)x.click();S2.h&&S2.h.remove();S2=null}
+/* pessoas reais têm prioridade: RW ms só procurando gente (anel mostra a janela); depois oferece um bot do seu nível com contagem (pausa com a aba oculta) e segue procurando */
+const RW=25000;
+function search(P){stopSearch();const box=P.querySelector('#on2Box');if(!box)return;const h=document.createElement('div');h.hidden=true;document.body.appendChild(h);
+ S2={h,t0:Date.now(),T:[]};NET.qtc=TCV[0]/60;NET.qinc=TCV[1];
  try{quickMatch(h,TCV[0]/60)}catch(e){}
- const wait=N(5500,12500);S2.gt=setTimeout(()=>{if(!S2||PL.net)return;stopSearch();startGhost()},wait)}
+ const clr=()=>{S2.T.forEach(t=>clearTimeout(t));S2.T=[]};
+ const look=()=>{if(!S2)return;clr();box.innerHTML=`<div class="on2-s ort-s" role="status"><div class="ort-ring" style="--d:${RW}ms"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="fg" cx="24" cy="24" r="21"/></svg><i></i></div><b>Procurando jogador</b><small id="on2T">${lab(TCV)} · 0:00</small><p class="ort-h">Pessoas reais têm prioridade. Se ninguém aparecer, sugerimos um bot do seu nível.</p><button id="on2X">Cancelar</button></div>`;
+  tick();requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=box.querySelector('.ort-ring');f&&f.classList.add('go')}));S2.T.push(setTimeout(offer,RW))};
+ const offer=()=>{if(!S2||PL.net)return;clr();const r=S2.r=ghostR();let n=8;
+  box.innerHTML=`<div class="on2-s ort-s" role="status"><b>Nenhum jogador livre agora</b><small id="on2T">${lab(TCV)}</small><p class="ort-h">Seguimos procurando pessoas enquanto isso.</p><button class="ort-go" id="ortBot">Jogar contra bot · ${r}<span id="ortCd">${n}</span></button><button id="ortMore">Continuar procurando</button><button class="ort-x" id="on2X">Cancelar</button></div>`;
+  box.querySelector('#ortBot').onclick=()=>{snd&&snd('click');go()};box.querySelector('#ortMore').onclick=()=>{snd&&snd('click');look()};
+  S2.T.push(setInterval(()=>{if(!S2||PL.net||document.hidden)return;n--;const e=document.getElementById('ortCd');if(e)e.textContent=Math.max(0,n);if(n<=0)go()},1000))};
+ const go=()=>{if(!S2||PL.net)return;const r=S2.r;stopSearch();startGhost(r)};
+ const tick=()=>{const e=document.getElementById('on2T');if(!e||!S2||!e.closest('.ort-s')||!document.querySelector('.ort-ring'))return;const s=Math.floor((Date.now()-S2.t0)/1000);e.textContent=`${lab(TCV)} · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+ S2.iv=setInterval(tick,500);look()}
+/* nível do bot de preenchimento: um pouco abaixo do seu rating e mais fácil depois de derrotas seguidas contra ele */
+const ghostR=()=>{let ls=0;try{ls=+localStorage.getItem('bc_olls')||0}catch(e){}return Math.max(250,Math.min(2700,Math.round(((S.cr||800)-25-Math.min(3,ls)*40+N(-60,40))/5)*5))};
 window.on2Go=v=>{TCV=v;saveTc();renderOn2();search(document.getElementById('onPane'))};
 function renderOn2(){const P=document.getElementById('onPane');if(!P)return;const c=catOf(TCV);
  P.innerHTML=`<div class="on2">
