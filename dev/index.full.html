@@ -4424,6 +4424,36 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 .rail>*{flex-shrink:0}
 @media (max-height:760px){.rail{padding-top:14px!important;padding-bottom:8px!important}.rail .ngrp{padding:8px 14px 2px!important}.rail .nav{padding:5px 14px!important}.rail .me{margin-top:8px!important}}
 @media (max-height:640px){.rail .ngrp{padding:0!important;height:10px;font-size:0!important;overflow:hidden}.rail .nav{padding:4px 14px!important}.rail .brand{padding-bottom:26px!important}.rail .me{position:sticky;bottom:0;z-index:2;background:#0e1218!important}}
+/* encaixe em telas pequenas: nada cortado, alvos de 36px, rótulos ≥12px sem caixa-alta espaçada */
+#v-inicio.hv2 .hm-quick small,#v-inicio.hv2 .hx-now small,#v-inicio.hv2 .hx-card small{font-size:12px!important;letter-spacing:0!important;text-transform:none!important}
+#v-inicio.hv2 .hm-coach #homeCoach .who{font-size:12px!important;letter-spacing:0!important;text-transform:none!important}
+#v-inicio.hv2 .hx-ml .hx-mh{font-size:12px;letter-spacing:0;text-transform:none;font-weight:700}
+#v-inicio.hv2 .hx-wk span{font-size:12px}
+#v-inicio.hv2 .hx-m b{white-space:normal;overflow:visible;text-overflow:clip}
+#v-inicio.hv2 .hx-cap-go{height:36px;min-height:36px}
+@media (max-width:600px){
+ #v-inicio.hv2 .hm-pt{align-self:stretch}
+ #v-inicio.hv2 .hm-pt small{white-space:normal;overflow:visible;text-overflow:clip}
+ #v-inicio.hv2 .hm-pi{width:36px;height:36px}
+ #v-inicio.hv2 .hx-cap{min-height:36px}
+}
+@media (max-width:370px){#v-inicio.hv2 .hm-quick small{font-size:11px!important}}
+.tvboard{grid-template-columns:28px minmax(0,1fr)}
+.tvbar span{font-size:11px;letter-spacing:-.02em}
+#v-assistir .cb .who{font-size:12px;letter-spacing:0;text-transform:none}
+@media (max-width:600px){
+ .tvnm>div{flex-wrap:wrap;row-gap:0}
+ .tvnm b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
+ #legGrid .legend{grid-template-rows:auto;row-gap:10px}
+ #legGrid .legend>.mini{grid-row:1}
+ #legGrid .legend>div:not(.mini){grid-row:1;align-self:center}
+ #legGrid .legend>p.small{grid-row:2;grid-column:1/-1;display:block;-webkit-line-clamp:unset;overflow:visible}
+ #legGrid .legend>.btn{grid-row:3;grid-column:1/-1}
+}
+@media (max-width:900px){.bar .nav{font-size:clamp(11px,2.9vw,11.5px)!important}}
+#v-arena .arhead small,#v-arena .art small{font-size:12px;letter-spacing:0;text-transform:none;font-weight:700}
+#arGrid .art small{white-space:normal;overflow:visible;text-overflow:clip}
+@container (max-width:119px){.mgd-t{display:none}}
 </style>
 
 <div class="app">
