@@ -1106,6 +1106,37 @@ html body #onb .mux-in-fine{color:#7d8794}
 }
 @media(prefers-reduced-motion:reduce){#onb .ob-b,#onb .ob-cap{animation:none}}
 /* hm-v2:css:end */
+/* ia:css:start — Início, tutorial, menu Mais, Arena/Minigames/Torneios/Assistir (tokens da identidade) */
+:root{--t-s:12px;--t-m:14px;--t-l:18px;--t-xl:32px;--r1:8px;--r2:14px;--sh1:0 1px 0 rgba(255,255,255,.05) inset;--sh2:0 8px 24px rgba(0,0,0,.35);--tx:#e8edf3;--tx2:#9aa6b8;--ia-ln:rgba(255,255,255,.08);--ia-ez:cubic-bezier(.2,.8,.2,1);--ia-pri:#e8532f;--ia-prih:#f0623e}
+/* topo do celular: sem pílulas; "Mais" mora na barra inferior */
+@media (max-width:900px){
+ html body .mtop{gap:14px!important}
+ html body .mtop .brand .wm i{letter-spacing:.14em!important}
+ html body .mtop .chip{height:auto!important;min-height:32px;padding:0 2px!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;display:inline-flex!important;align-items:center;gap:5px}
+ html body .mtop .fzchip{font:700 16px/1 var(--font)!important}
+ html body .mtop #mLvl{display:inline-flex!important;font:600 13px/1 var(--font)!important;color:var(--tx2)!important;text-decoration:none}
+ html body .mtop #moreBtn{display:none!important}
+ html body.arcplay .mtop #moreBtn,html body.gmlive .mtop #moreBtn{display:inline-flex!important;border:0!important;padding:0 6px!important}
+ html body.arcplay .mtop #moreBtn span,html body.gmlive .mtop #moreBtn span{display:none!important}
+ #bar button.nav{border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0;margin:0}
+ #bar .nav .ns{white-space:nowrap}
+}
+/* folha Mais e Som e animações */
+.modal.msheet .msh-hd b{font:800 var(--t-l)/1.1 var(--wm)!important;letter-spacing:-.01em}
+.modal.msheet .msh-sec{font:600 13px/1.2 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#8a93a6!important;margin:18px 0 6px!important}
+.modal.msheet .msh-ic{border:0!important;background:rgba(255,255,255,.05);color:#c9d1dc;border-radius:var(--r1)}
+.modal.msheet svg.i{stroke-width:1.75}
+.modal.msheet .msh-t b{font-size:var(--t-m)!important;font-weight:600!important}
+.modal.msheet .msh-t small{font-size:var(--t-s)!important;color:#8a93a6!important}
+.modal.msheet .msh-l>button{font:600 var(--t-m)/1.3 var(--font)!important}
+.modal.msheet .msh-l>button>.msh-st{flex:1;min-width:0;text-align:left}
+.modal.msheet .msh-l>button>.msh-st b{font-weight:600}
+.modal.msheet .msh-l>button small{font-size:var(--t-s)!important;color:#8a93a6!important}
+.modal.msheet .msh-l>.msh-v{font:600 var(--t-m) var(--font)!important}
+.modal.msheet .msh-qs{margin-top:12px}
+@media (max-width:400px){.modal.msheet .msh-g .msh-t small{display:none}.modal.msheet .msh-g .msh-i{min-height:52px}.modal.msheet .msh-i{gap:8px}.modal.msheet .msh-ic{width:30px;height:30px}.modal.msheet .msh-g .msh-i:nth-child(odd){padding-right:6px}.modal.msheet .msh-g .msh-i:nth-child(even){padding-left:8px}}
+@media (max-width:340px){.modal.msheet{padding-left:14px!important;padding-right:14px!important}.modal.msheet .msh-g .msh-i{gap:6px}.modal.msheet .msh-g .msh-i:nth-child(even){padding-left:6px}.modal.msheet .msh-g .msh-t b{font-size:13px!important;letter-spacing:-.01em}}
+/* ia:css:end */
 @keyframes wSurp{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-5px) scale(1.03)}40%{transform:translateY(0) scale(.99)}}
 @media (prefers-reduced-motion:reduce){img.fen[data-m]{animation:none!important}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:380;width:100%;height:100%}
@@ -4409,4 +4440,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=28b694b1"></script>
+<script src="app.js?v=4e295d55"></script>
