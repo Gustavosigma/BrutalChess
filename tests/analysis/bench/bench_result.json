@@ -1,0 +1,44 @@
+{
+ "antes": {
+  "tp": 10,
+  "fp": 0,
+  "fn": 5,
+  "tn": 118,
+  "P": 1,
+  "R": 0.6666666666666666,
+  "F1": 0.8,
+  "cnt": {
+   "book": 121,
+   "inaccuracy": 23,
+   "best": 180,
+   "good": 38,
+   "excellent": 30,
+   "mistake": 16,
+   "great": 30,
+   "brilliant": 14,
+   "blunder": 13,
+   "miss": 4
+  }
+ },
+ "depois": {
+  "tp": 11,
+  "fp": 0,
+  "fn": 4,
+  "tn": 118,
+  "P": 1,
+  "R": 0.7333333333333333,
+  "F1": 0.846153846153846,
+  "cnt": {
+   "book": 121,
+   "inaccuracy": 23,
+   "best": 178,
+   "good": 38,
+   "excellent": 30,
+   "mistake": 16,
+   "great": 28,
+   "brilliant": 18,
+   "blunder": 13,
+   "miss": 4
+  }
+ }
+}

@@ -46,7 +46,7 @@ const G={
  karol:"[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.10\"]\n[Round \"-\"]\n[White \"karol2150\"]\n[Black \"Felix2447\"]\n[Result \"0-1\"]\n[CurrentPosition \"r4rk1/ppp3pp/3pp3/7Q/3pP3/8/PPq3PP/n1K1R3 w - - 2 19\"]\n[Timezone \"UTC\"]\n[ECO \"C24\"]\n[ECOUrl \"https://www.chess.com/openings/Bishops-Opening-Berlin-Defense-3.d3-Bc5\"]\n[UTCDate \"2026.12.10\"]\n[UTCTime \"11:46:42\"]\n[WhiteElo \"279\"]\n[BlackElo \"296\"]\n[TimeControl \"180+2\"]\n[Termination \"Felix2447 won by checkmate\"]\n[StartTime \"11:46:42\"]\n[EndDate \"2026.12.10\"]\n[EndTime \"11:51:08\"]\n[Link \"https://www.chess.com/game/live/5e954eac-f48f-11f1-8fb8-9f671601000f\"]\n\n1. e4 {[%clk 0:03:01.4]} 1... e5 {[%clk 0:02:59.6]} 2. Bc4 {[%clk 0:03:00.6]} 2... Nf6 {[%clk 0:02:58.3]} 3. d3 {[%clk 0:02:57]} 3... Bc5 {[%clk 0:02:57.8]} 4. Bg5 {[%clk 0:02:56.2]} 4... Nc6 {[%clk 0:02:54.3]} 5. Bxf6 {[%clk 0:02:54.4]} 5... Qxf6 {[%clk 0:02:54.8]} 6. Qe2 {[%clk 0:02:44.3]} 6... d6 {[%clk 0:02:49.2]} 7. Nf3 {[%clk 0:02:41]} 7... Bd4 {[%clk 0:02:47.5]} 8. Nc3 {[%clk 0:02:37.5]} 8... O-O {[%clk 0:02:35.3]} 9. Nxd4 {[%clk 0:02:34.5]} 9... Nxd4 {[%clk 0:02:36.9]} 10. Qh5 {[%clk 0:02:22]} 10... Nxc2+ {[%clk 0:02:35.5]} 11. Kd1 {[%clk 0:02:20.4]} 11... Nxa1 {[%clk 0:02:37.4]} 12. Ne2 {[%clk 0:02:18.8]} 12... Be6 {[%clk 0:02:29.9]} 13. Bxe6 {[%clk 0:02:07.9]} 13... fxe6 {[%clk 0:02:30.8]} 14. Nd4 {[%clk 0:01:58.2]} 14... exd4 {[%clk 0:02:05.2]} 15. Re1 {[%clk 0:01:57.9]} 15... Qxf2 {[%clk 0:01:14.9]} 16. Re2 {[%clk 0:01:54.3]} 16... Qf1+ {[%clk 0:01:14.7]} 17. Re1 {[%clk 0:01:54.4]} 17... Qxd3+ {[%clk 0:01:12.7]} 18. Kc1 {[%clk 0:01:42.2]} 18... Qc2# {[%clk 0:01:13.6]} 0-1"};
 const ONLY=process.env.ONLY||'';
 
-const SEV={book:0,brilliant:0,great:0,best:0,excellent:1,good:2,inaccuracy:3,miss:4,mistake:4,blunder:5};
+const SEV={book:0,brilliant:0,great:0,best:0,excellent:1,good:2,tricky:2,inaccuracy:3,miss:4,mistake:4,blunder:5};
 const R=[];const add=(id,name,expected,obtained,pass,extra={})=>{R.push({id,name,expected,obtained,pass:!!pass,...extra});console.log((pass?'PASS':'FAIL')+' '+id+' '+name+' → '+obtained)};
 const ev=e=>!e?'–':e.m!=null?'#'+e.m:(e.cp>0?'+':'')+(e.cp/100).toFixed(2);
 const mv=(r,i)=>r.san[i]+' = '+r.cls[i]+(r.det[i]?` (perda PE ${r.det[i].l.toFixed(3)}, antes ${r.det[i].b.toFixed(3)} → depois ${r.det[i].a.toFixed(3)}${r.det[i].cf!=null?', confiança '+r.det[i].cf:''})`:'');
@@ -102,7 +102,7 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
 
  /* ---------- unidade: detectores (avaliações sintéticas, regras exatas) ---------- */
  const S=await p.evaluate(()=>{const CC=__ev('classifyCore');
-  const f=(o)=>({u:'a1a2',c:'w',book:0,recap:0,mate:0,sac:0,fc:0,n:20,...o});
+  const f=(o)=>({u:'a1a2',c:'w',book:0,recap:0,mate:0,sac:0,sk:1,thr:0,fc:0,n:20,...o}); /* sk/thr: atributos da v5 (sacrifício mantido após a melhor resposta; ameaça p/ Complicado) */
   const one=(F,evs,elo)=>CC(F,evs,elo||{w:1500,b:1500},'rapid');
   const out={};
   out.winSac=one([f({sac:5})],[{e:{cp:1500},best:'a1a2',lines:[{e:{cp:1500},pv:['a1a2']},{e:{cp:1400},pv:['b1b2']}]},{e:{cp:1500},lines:[]}]).cls[0];
@@ -158,6 +158,15 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
  add('S17','Em xeque, peça que cai por garfo/espeto não conta como sacrifício','11.Kd1 (karol), 36.Kg3 e 14…Be6: sacrifício <2',`${SK.kd1san} ${SK.kd1} · Kg3 ${SK.kg3} · Be6 ${SK.be6}`,SK.kd1san==='Kd1'&&SK.kd1<2&&SK.kg3<2&&SK.be6<2,{fpfn:'evita FP de brilhante'});
  add('S15','Lance de teoria fica fora da precisão','precisão das brancas muda quando o 1º lance é teoria',`com o lance: ${S.bookAcc.com} · sem (teoria): ${S.bookAcc.sem} · classe ${S.bookAcc.cls}`,S.bookAcc.cls==='book'&&S.bookAcc.sem<S.bookAcc.com,{ev:'1º lance 0 perda, 2º perde muito'});
  function SEVX(k){return SEV[k]??-1}
+ /* ---------- nomes, códigos e ícones (v5) ---------- */
+ const L=await p.evaluate(async()=>{const CN=__ev('CN'),CL=__ev('CL'),CLORD=__ev('CLORD'),CI=__ev('CLSICONS'),ic=__ev('ic');
+  const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i.width>0);i.onerror=()=>r(false);i.src=CI.tricky});
+  const d=document.createElement('div');d.innerHTML=ic('tricky');const t=d.firstChild.getAttribute('title')||'';
+  return{names:['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder','tricky'].map(k=>CN[k]).join('|'),
+   codes:CL.map((k,i)=>String.fromCharCode(97+i)+'='+k).join(' '),ord:CLORD.length===CL.length&&CL.every(k=>CLORD.includes(k)&&CI[k]),img,t,ver:__ev('CLSV')}});
+ add('L1','Nomes do Chess.com em português (Gafe, Perdeu chance, Teórico, Complicado)','Brilhante|Ótimo|Melhor|Excelente|Bom|Teórico|Imprecisão|Erro|Perdeu chance|Gafe|Complicado',L.names,L.names==='Brilhante|Ótimo|Melhor|Excelente|Bom|Teórico|Imprecisão|Erro|Perdeu chance|Gafe|Complicado');
+ add('L2','Códigos de 1 letra do Raio-X estáveis (classes antigas decodificam igual; tricky = k)','a=brilliant … j=blunder, k=tricky',L.codes,L.codes.startsWith('a=brilliant b=great c=best d=excellent e=good f=book g=inaccuracy h=mistake i=miss j=blunder')&&/k=tricky$/.test(L.codes)&&L.ord&&L.ver>=5);
+ add('L3','Ícone do Complicado carrega e a dica diz que é aproximação','imagem ok + title com "aproximação"',`img=${L.img} · "${L.t.slice(0,60)}…"`,L.img&&/aproximação/.test(L.t));
 
  /* ---------- motor real ---------- */
  if(ONLY==='fast'){const pass=R.filter(x=>x.pass).length;console.log(`\n${pass}/${R.length} passaram (sem motor)`);if(errs.length)console.log('ERROS',errs);await b.close();process.exit(pass===R.length?0:1)}
@@ -166,7 +175,7 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
  const A={};const run=async(k,o={})=>{const t=Date.now();const r=await p.evaluate(([pg,d,o])=>__ev('anHeadless')(pg,{depth:d,...o}),[G[k],DEPTH,o]);if(!r||r.err)throw new Error(k+' '+JSON.stringify(r));console.log(`  ${k}: ${r.kind} ${r.secs}s (${((Date.now()-t)/1000).toFixed(1)}s)`);return r};
  for(const k of Object.keys(G))A[k]=await run(k);
  const ix=(r,i)=>mv(r,i),C=(r,i)=>r.cls[i];
- let r=A.opera;add('E2','Ópera (Morphy 1858): 13.Txd7 e 16.Db8+ brilhantes','13.Rxd7 e 16.Qb8+ = brilhante',ix(r,24)+' · '+ix(r,30),C(r,24)==='brilliant'&&C(r,30)==='brilliant',{ev:ev(r.ev[24])+' / '+ev(r.ev[30]),persp:'brancas',secs:r.secs});
+ let r=A.opera;add('E2','Ópera (Morphy 1858): 16.Db8+ brilhante (Wikipedia: "queen sacrifice"); 13.Txd7 não (a melhor resposta 13...Cxd7 deixa 14.Bxe7 recuperar: troca, não sacrifício)','16.Qb8+ = brilhante; 13.Rxd7 ≠ brilhante',ix(r,24)+' · '+ix(r,30),C(r,24)!=='brilliant'&&C(r,30)==='brilliant',{ev:ev(r.ev[24])+' / '+ev(r.ev[30]),persp:'brancas',secs:r.secs});
  add('E3','Ópera: precisão (brancas ≥85 e acima das pretas) e erro só das pretas','brancas ≥85 > pretas; brancas sem erro/capivarada; pretas com ≥1',`brancas ${r.acc.w} · pretas ${r.acc.b} · erros brancas ${r.cls.filter((c,i)=>i%2===0&&SEV[c]>=4).length} · erros pretas ${r.cls.filter((c,i)=>i%2===1&&SEV[c]>=4).length}`,r.acc.w>=85&&r.acc.w>r.acc.b&&!r.cls.some((c,i)=>i%2===0&&SEV[c]>=4)&&r.cls.some((c,i)=>i%2===1&&SEV[c]>=4));
  add('E4','Ópera: mate e resposta forçada','16...Cxb8 (único lance) e 17.Td8# = melhor',ix(r,31)+' · '+ix(r,32),C(r,31)==='best'&&C(r,32)==='best',{persp:'pretas / brancas'});
  r=A.fool;add('E5','Mate do Louco: 2.g4?? capivarada mesmo estando na base de aberturas','2.g4 = capivarada; 2...Dh4# = melhor',ix(r,2)+' · '+ix(r,3),C(r,2)==='blunder'&&C(r,3)==='best',{ev:ev(r.ev[2])+' → '+ev(r.ev[3]),persp:'brancas erram'});
