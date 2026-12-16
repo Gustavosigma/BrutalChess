@@ -3980,8 +3980,6 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
        <div class="seg" id="xPer"><button data-p="1m">Este mês</button><button data-p="3m">3 meses</button><button data-p="6m">6 meses</button><button data-p="12m">1 ano</button><button class="on" data-p="all">Tudo</button></div>
        <label class="f" style="margin-top:0">Limite de partidas</label>
        <div class="seg" id="xN"><button data-n="100">100</button><button data-n="500">500</button><button data-n="1500">1500</button><button class="on" data-n="99999">Sem limite</button></div>
-       <label class="f" style="margin-top:0">Profundidade</label>
-       <div class="seg" id="xDepth"><button data-d="9">Rápida</button><button data-d="12">Normal</button><button class="on" data-d="15">Profunda</button><button data-d="18">Máxima</button></div><p class="small mut dnote" id="xDNote" hidden></p>
        <label class="f">Enviar arquivo .pgn</label>
        <p class="small mut" style="margin-top:0">Se a busca automática não funcionar (no app do Claude ela é bloqueada), baixe suas partidas e envie o arquivo.</p>
        <div class="row"><a class="btn blue" id="xDl" href="#" target="_blank" rel="noopener"><svg class="i" data-i="download"></svg>Baixar minhas partidas</a><label class="btn" for="xFile"><svg class="i" data-i="upload"></svg>Enviar arquivo .pgn</label><input type="file" id="xFile" accept=".pgn,.txt" hidden></div>
@@ -4000,14 +3998,12 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
        <label class="hsr-in"><svg class="i" data-i="search"></svg><input type="search" id="anSrch" placeholder="Buscar adversário, data, abertura, resultado…" autocomplete="off" spellcheck="false" aria-label="Buscar partida"><button type="button" class="hsr-x" id="anSrchX" hidden aria-label="Limpar"><svg class="i" data-i="x"></svg></button></label>
        <div class="hsr-chips" id="anSrchF"><button data-f="" class="on">Todas</button><button data-f="w">Vitórias</button><button data-f="l">Derrotas</button><button data-f="d">Empates</button><button data-f="br">Com brilhante</button></div>
        <div class="list" id="anHist"></div></div>
-      <details class="adv" id="anAdv"><summary><span>Opções avançadas</span><small id="anAdvS">Colar PGN, profundidade</small><svg class="i" data-i="chevron-down"></svg></summary>
+      <details class="adv" id="anAdv"><summary><span>Opções avançadas</span><small id="anAdvS">Colar PGN</small><svg class="i" data-i="chevron-down"></svg></summary>
        <label class="f" for="pgnIn" style="margin-top:4px">Colar PGN</label>
        <textarea id="pgnIn" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bb5 ..." autocomplete="off" spellcheck="false"></textarea>
        <div class="row" style="margin-top:10px"><label class="btn sm" for="pgnFile"><svg class="i" data-i="upload"></svg>Arquivo .pgn</label><input type="file" id="pgnFile" accept=".pgn,.txt" hidden><button class="btn sm" id="ex1">Exemplo: Morphy</button><button class="btn sm" id="ex2">Exemplo: A Imortal</button></div>
        <label class="f">Você jogou de</label>
        <div class="seg" id="youTabs"><button class="on" data-c="w">Brancas</button><button data-c="b">Pretas</button><button data-c="n">Só assistir</button></div>
-       <label class="f" style="margin-top:0">Profundidade</label>
-       <div class="seg" id="depthTabs"><button data-d="12">Rápida</button><button data-d="16">Normal</button><button class="on" data-d="20">Profunda</button><button data-d="24">Máxima</button></div><p class="small mut dnote" id="anDNote" hidden></p>
        <button class="btn pri lg wide" id="anGo"><svg class="i" data-i="search"></svg>Analisar</button><button class="btn ghost wide" id="anMulti" style="margin-top:8px" hidden><svg class="i" data-i="scan-search"></svg>Fazer Raio-X destas partidas</button><p class="small" id="anErr" style="color:var(--red);margin:8px 0 0"></p>
       </details>
      </div>
@@ -4151,4 +4147,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=dce37c28"></script>
+<script src="app.js?v=9b428a38"></script>
