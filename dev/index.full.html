@@ -9897,6 +9897,8 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  q('#goNew').onclick=()=>{M.close();if(PL.net){netClose();onlineModal()}else{goNew();if(!loc)setTimeout(()=>{const g=mq('#botList');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},120)}};
  if(PL.net&&ga){if(!(PL.net.kind==='p2p'&&PL.net.open&&PL.net.open())){ga.remove();q('.gx-b').classList.add('one')}else ga.onclick=()=>{M.close();PL.net.rematch()}}
  try{vdPaint()}catch(e){}
+ /* se o veredito não chegar (motor indisponível), o Fenrir não fica "pensando" para sempre */
+ if(vd)setTimeout(()=>{const el=M.el.querySelector('#gxSay');if(el&&(!VD.st||VD.st.wait)){el.textContent='Na revisão eu mostro onde a partida virou.';const ch=M.el.querySelector('#gxChips');if(ch)ch.remove()}},30000);
  {const bg=M.el.closest('.modalbg')||M.el;if(bg&&!(S.tips&&S.tips.rev)){const mo=new MutationObserver(()=>{if(bg.isConnected)return;mo.disconnect();setTimeout(()=>{if(curView!=='jogar')return;const t=[...document.querySelectorAll('#v-jogar button')].find(b=>/Revis/.test(b.textContent)&&b.getBoundingClientRect().width>4);if(t)muxTip('rev',t,'<b>Revisão</b>: veja lance a lance onde a partida virou.',{force:1})},450)});mo.observe(document.body,{childList:true})}}return M}
 /* fim de partida: o Fenrir fala uma frase e os 3 números chegam juntos */
 function gxPaint(){const el=document.getElementById('gxSay');if(!el)return false;const v=VD.st;if(!v||v.wait)return true;
