@@ -2695,6 +2695,113 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
 @media (max-width:400px){.rvbar{gap:5px}.rvbar>.rvb{flex-basis:41px}.rvb.pri svg{display:none}.rvb.pri{font-size:14.5px}}
 @media (max-width:900px){#anRun.rvsum #anCoach .rvph{-webkit-line-clamp:unset!important}body.lock[data-lay=an] #anRun .side>#anCoach.rvexp~#anGraph{order:0!important}}
 @media (max-width:360px){.rvbar{gap:4px}.rvbar>.rvb{flex-basis:36px;border-radius:9px}.rvb.pri{font-size:14px;padding:0 6px}#anCoach .rvh .hl{font-size:13px}#anCoach .rvh .hl b{font-size:15.5px}#anCoach .evc{font-size:12px;padding:4px 5px}}
+/* ===== Análise v2 (visual): importação limpa, resumo alinhado, revisão sem duplicidade ===== */
+html:not(#_) body[data-view=analise]{background:var(--bg)!important}
+#anGame{display:flex;flex-direction:column;gap:20px;max-width:680px}
+#anGame>.fx-anq{display:none!important}
+#anGame>.anv-sec+.anv-sec,#anGame>.hsr{margin:0;border-top:1px solid var(--line,#ffffff12);padding-top:20px}
+#anGame .anv-h{display:block;margin:0 0 10px;padding:0;font:700 15px/1.3 var(--font);color:var(--ink);letter-spacing:0;text-transform:none}
+#anGame h2.anv-h svg{display:none}
+#anGame .anv-ta{position:relative}
+#v-analise #pgnIn{display:block;width:100%;min-height:92px;max-height:42vh;padding:12px 14px;border:1px solid #ffffff1c;border-radius:12px;background:var(--s1,#11141a);font:500 14px/1.5 var(--font);resize:vertical;outline:none;box-shadow:none;transition:border-color .15s}
+#v-analise #pgnIn::placeholder{color:#7b8390}
+#v-analise #pgnIn:focus{border-color:var(--br)}
+#v-analise input[type=text]:focus,#v-analise input[type=search]:focus{border-color:var(--br)}
+#v-analise input:focus-visible,#v-analise textarea:focus-visible{outline:none}
+#anGame .anv-det{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#1c2129;color:#9cc97a;font:600 12px/1.2 var(--font);pointer-events:none;animation:anvIn .25s var(--ease,ease) both}
+#anGame .anv-det[hidden]{display:none}#anGame .anv-det svg{width:13px;height:13px}#anGame .anv-det.bad{color:#e9a25c}
+#anGame .anv-acts{display:flex;gap:8px;margin-top:10px}
+#anGame .anv-acts .btn{min-height:46px;min-width:0;justify-content:center;white-space:nowrap}
+#anGame .anv-acts #anGo{flex:1 1 auto}
+#anGame .anv-acts .btn.ghost{flex:0 0 auto;padding-left:14px;padding-right:14px}
+#anGame .anv-acts #anGo[disabled]{opacity:.6;cursor:progress}
+#anGame .anv-msg{display:flex;align-items:center;gap:8px;margin:10px 0 0;color:var(--mut)}
+#anGame .anv-msg[hidden]{display:none}
+.anv-spin{width:14px;height:14px;flex:none;border-radius:50%;border:2px solid #ffffff2a;border-top-color:var(--br);animation:spin .8s linear infinite}
+#anGame #anErr:empty{display:none}
+#anGame .adv{margin-top:10px;border-top:0}
+#anGame .adv>summary{padding:8px 2px;font-size:13.5px;color:var(--mut)}
+#anAdvS{display:none!important}
+#anGame .acct{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:0}
+#anGame .acct .seg{margin:0;flex:0 0 auto}
+#anGame .acct input{flex:1 1 200px;min-width:0;font-size:16px;font-weight:600;min-height:46px}
+#anGame .acct .btn{flex:0 0 auto;min-height:46px}
+#anGame #userGo{background:var(--s3,#212734);border:1px solid #ffffff14;color:var(--ink);box-shadow:none}#anGame #userGo:hover{background:var(--s4,#2b3242)}
+#anGame #userMsg:empty{display:none}#anGame #userGames:empty{display:none}
+#v-analise #anSrchF{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;padding-right:20px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+#v-analise #anSrchF::-webkit-scrollbar{display:none}
+#v-analise #anSrchF button{flex:none}
+@media (max-width:520px){#anGame .acct .seg{flex:1 1 100%}#anGame .acct input{flex:1 1 60%}#anGame .anv-acts .btn.ghost{padding-left:12px;padding-right:12px}}
+@media (max-width:370px){#anGame .anv-acts .btn.ghost svg{display:none}}
+@keyframes anvIn{from{opacity:0;transform:translateY(6px)}}
+/* jogadores na revisão */
+#anRun .pav.anv-me{overflow:hidden;padding:0;background:#262a33}
+#anRun .player .nm small{font-weight:600}
+/* progresso: bloco único (título, %, barra fina, lance x de y) */
+#anRun #anProg{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:12px 14px;border:1px solid var(--line,#ffffff12);border-radius:12px;background:var(--s1,#11141a)}
+#anRun #anProg[hidden]{display:none!important}
+#anProg .anpt{font:700 14px/1.2 var(--font);color:var(--ink)}
+#anRun #anProgN{min-width:0!important;font:700 13px/1 var(--font);color:var(--mut);font-variant-numeric:tabular-nums;text-align:right}
+#anRun #anProg .prog{grid-column:1/-1;height:6px;margin:2px 0 0;border-radius:6px;background:#ffffff12;overflow:hidden}
+#anRun #anProg .prog i{display:block;height:100%;border-radius:6px;background:var(--br);transition:width .4s cubic-bezier(.2,.8,.3,1)}
+#anProg .anpl{grid-column:1/-1;font:600 12.5px/1.3 var(--font);color:var(--mut)}
+#anRun.anbusy .tools [data-nav],#anRun.anbusy #anPlay{pointer-events:none;opacity:.35}
+#anRun.anbusy #anGraph,#anRun.anbusy #anTabs,#anRun.anbusy #anPanes,#anRun.anbusy #rvMore{display:none!important}
+/* abas: 4 colunas iguais, nada cortado */
+#anRun #anTabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+#anRun #anTabs button{min-width:0;padding:0 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center;text-align:center}
+#anGraph .gpt{text-transform:none!important;letter-spacing:0!important;font-size:10px!important;font-weight:600!important}
+/* resumo */
+#anSum .rvs{gap:16px}
+#anSum .rvsg{height:72px;border-radius:8px;margin:0;background:#3a3835}
+#anSum .rvg{grid-template-columns:minmax(0,1fr) 92px 36px 92px;margin:0;row-gap:0}
+#anSum .rvg .rvgl,#anSum .rvg .rvgc,#anSum .rvg .rvgi{border-top:0;min-height:40px;padding:0}
+#anSum .rvg .rvgl{font:600 14px/1.2 var(--font);color:#d6dae1}
+#anSum .rvg .rvgl.rvgh{color:var(--mut);font-weight:600;font-size:13.5px;align-self:center;padding:0}
+#anSum .rvg .rvgp{padding:0 2px 10px;gap:4px}
+#anSum .rvg .rvgp .rvav{width:52px;height:52px;border-radius:10px}
+#anSum .rvg .rvgp .nm{max-width:90px;font:700 13px/1.2 var(--font)}
+#anSum .rvg>.rvgl:nth-of-type(2),#anSum .rvg>.rvgl:nth-of-type(2)~.rvgc:nth-of-type(-n+3){min-height:58px}
+#anSum .rvg .rvbox{min-width:76px;height:40px;border-radius:7px;font:800 18px/1 var(--font)}
+#anSum .rvg .cntb{font:800 16px/1 var(--font);color:#4d535d}
+#anSum .rvg .rvgi svg,#anSum .rvg .rvgi img{width:26px;height:26px}
+#anSum .rvs-ph{grid-template-columns:36px repeat(3,minmax(0,1fr));gap:10px 6px;padding:14px 0 0;border-top:1px solid var(--line,#ffffff12)}
+#anSum .rvs-ph>span:nth-child(-n+4){font:600 12px/1.2 var(--font);letter-spacing:0;text-transform:none;color:#9aa0a6}
+#anSum .rvmom{border-color:var(--line,#ffffff14);background:var(--s1,#11141a)}
+#anSum .rvk2{font:600 12px/1.2 var(--font);letter-spacing:0;text-transform:none;color:#9aa0a6}
+#anSum .rvk2 svg{color:var(--br)}
+#anSum .rvdp{font-size:12px;padding-bottom:4px}
+#anRun:not(.rvsum) #anSum .rvs{animation:anvIn .35s var(--ease,ease) both}
+@media (max-width:900px){
+ #anRun.rvsum{animation:anvIn .35s var(--ease,ease) both}
+ body.lock[data-lay=an] #anRun.rvsum .lockplay>.side{padding-bottom:0!important;gap:14px!important}
+ #anRun.rvsum #anCoach .ava.fen{width:60px!important;height:60px!important}
+ #anRun.rvsum .rvcta{bottom:0;margin:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+ #anRun.rvsum .rvcta::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:24px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+ #anRun.rvsum #anNew{margin-bottom:14px}
+ #anRun.rvsum .rvdp{order:9}
+}
+@media (max-width:360px){#anSum .rvg{grid-template-columns:minmax(0,1fr) 80px 32px 80px}#anSum .rvg .rvbox{min-width:68px;font-size:16.5px}#anSum .rvg .rvgp .nm{max-width:78px}#anRun #anTabs button{font-size:12.5px;padding:0 2px}}
+/* PC: um único conjunto de controles (barra da revisão); Virar/Automático/Aparência embaixo */
+@media (min-width:901px){
+ #anRun.rvready .play>div:first-child>.tools{display:none!important}
+ #anRun.rvready:not(.rvsum) #rvMore{display:flex;gap:6px;flex-wrap:wrap}
+ #rvMore button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 10px;border-radius:10px;border:1px solid #ffffff14;background:none;color:var(--mut);font:700 12.5px var(--font);cursor:pointer}
+ #rvMore button:hover{color:var(--ink);border-color:#ffffff26}#rvMore svg{width:15px;height:15px}
+ #anRun #anCoach .cb{max-height:none!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+ #anRun #anCoach .rvph{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+}
+/* avisos: um só, embaixo, acima da barra */
+body #toasts .toast{animation:anvTin .35s cubic-bezier(.2,.8,.3,1) both!important}
+body #toasts .toast.tgo{animation:anvTout .3s ease forwards!important}
+@keyframes anvTin{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes anvTout{to{opacity:0;transform:translateY(8px)}}
+@media (max-width:980px){
+ body #toasts{top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+ body:has(#anRun.rvsum:not([hidden])) #toasts{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){body #toasts .toast,#anRun.rvsum,#anSum .rvs,#anGame .anv-det{animation-name:anvFade!important}body #toasts .toast.tgo{animation-name:anvFadeOut!important}}
+@keyframes anvFade{from{opacity:0}}@keyframes anvFadeOut{to{opacity:0}}
 /* feat_online */
 .modal.onm{text-align:left;width:min(100%,460px)}.modal.onm h2{text-align:center}
 .onm .onentry .oncard b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -4005,27 +4112,29 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
      <div id="xOut" style="margin-top:14px"></div>
     </div>
     <div id="anGame">
-     <div class="card xhero">
-      <h2><svg class="i" data-i="user"></svg>Suas partidas</h2>
-      <p class="mut small" style="margin-top:0">Escolha a plataforma, digite o nickname e toque na partida para ver lance a lance.</p>
-      <div class="acct"><div class="seg" id="siteTabs"><button class="on" data-s="chesscom">Chess.com</button><button data-s="lichess">Lichess</button></div><input type="text" id="userIn" placeholder="nickname" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nickname"><button class="btn pri" id="userGo">Buscar</button></div>
-      <div class="small" id="userMsg" style="margin-top:10px"></div>
-      <div class="list" id="userGames" style="margin-top:8px"></div>
-      <div class="hsr" id="anHistBox"><div class="hsr-h"><b>Histórico</b><span class="mut small" id="anHistN"></span></div>
-       <label class="hsr-in"><svg class="i" data-i="search"></svg><input type="search" id="anSrch" placeholder="Buscar adversário, data, abertura, resultado…" autocomplete="off" spellcheck="false" aria-label="Buscar partida"><button type="button" class="hsr-x" id="anSrchX" hidden aria-label="Limpar"><svg class="i" data-i="x"></svg></button></label>
-       <div class="hsr-chips" id="anSrchF"><button data-f="" class="on">Todas</button><button data-f="w">Vitórias</button><button data-f="l">Derrotas</button><button data-f="d">Empates</button><button data-f="br">Com brilhante</button></div>
-       <div class="list" id="anHist"></div></div>
-      <details class="adv" id="anAdv"><summary><span>Opções avançadas</span><small id="anAdvS">Colar PGN, profundidade</small><svg class="i" data-i="chevron-down"></svg></summary>
-       <label class="f" for="pgnIn" style="margin-top:4px">Colar PGN</label>
-       <textarea id="pgnIn" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bb5 ..."></textarea>
-       <div class="row" style="margin-top:10px"><label class="btn sm" for="pgnFile"><svg class="i" data-i="upload"></svg>Arquivo .pgn</label><input type="file" id="pgnFile" accept=".pgn,.txt" hidden><button class="btn sm" id="ex1">Exemplo: Morphy</button><button class="btn sm" id="ex2">Exemplo: A Imortal</button></div>
+     <section class="anv-sec anv-paste">
+      <label class="anv-h" for="pgnIn">Colar link ou PGN</label>
+      <div class="anv-ta"><textarea id="pgnIn" rows="3" placeholder="Link da partida (Chess.com ou Lichess) ou o PGN" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><span class="anv-det" id="anDet" hidden></span></div>
+      <div class="anv-acts"><button class="btn pri" id="anGo"><svg class="i" data-i="search"></svg>Analisar</button><label class="btn ghost" for="pgnFile"><svg class="i" data-i="upload"></svg>Arquivo</label><input type="file" id="pgnFile" accept=".pgn,.txt" hidden><button class="btn ghost" type="button" data-fxanq="ex"><svg class="i" data-i="play"></svg>Exemplo</button><button class="btn sm" id="ex1" hidden>Exemplo: Morphy</button><button class="btn sm" id="ex2" hidden>Exemplo: A Imortal</button></div>
+      <p class="small anv-msg" id="anMsg" hidden></p><p class="small" id="anErr" style="color:var(--red);margin:8px 0 0"></p>
+      <button class="btn ghost wide" id="anMulti" style="margin-top:8px" hidden><svg class="i" data-i="scan-search"></svg>Fazer Raio-X destas partidas</button>
+      <details class="adv" id="anAdv"><summary><span>Lado e profundidade</span><small id="anAdvS"></small><svg class="i" data-i="chevron-down"></svg></summary>
        <label class="f">Você jogou de</label>
        <div class="seg" id="youTabs"><button class="on" data-c="w">Brancas</button><button data-c="b">Pretas</button><button data-c="n">Só assistir</button></div>
        <label class="f" style="margin-top:0">Profundidade</label>
        <div class="seg" id="depthTabs"><button data-d="12">Rápida</button><button data-d="16">Normal</button><button class="on" data-d="20">Profunda</button><button data-d="24">Máxima</button></div><p class="small mut dnote" id="anDNote" hidden></p>
-       <button class="btn pri lg wide" id="anGo"><svg class="i" data-i="search"></svg>Analisar</button><button class="btn ghost wide" id="anMulti" style="margin-top:8px" hidden><svg class="i" data-i="scan-search"></svg>Fazer Raio-X destas partidas</button><p class="small" id="anErr" style="color:var(--red);margin:8px 0 0"></p>
       </details>
-     </div>
+     </section>
+     <section class="anv-sec">
+      <h2 class="anv-h">Buscar por perfil</h2>
+      <div class="acct"><div class="seg" id="siteTabs"><button class="on" data-s="chesscom">Chess.com</button><button data-s="lichess">Lichess</button></div><input type="text" id="userIn" placeholder="nickname" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nickname"><button class="btn pri" id="userGo">Buscar</button></div>
+      <div class="small" id="userMsg" style="margin-top:10px"></div>
+      <div class="list" id="userGames" style="margin-top:8px"></div>
+     </section>
+      <div class="hsr" id="anHistBox"><div class="hsr-h"><b>Histórico</b><span class="mut small" id="anHistN"></span></div>
+       <label class="hsr-in"><svg class="i" data-i="search"></svg><input type="search" id="anSrch" placeholder="Buscar adversário, data, abertura, resultado…" autocomplete="off" spellcheck="false" aria-label="Buscar partida"><button type="button" class="hsr-x" id="anSrchX" hidden aria-label="Limpar"><svg class="i" data-i="x"></svg></button></label>
+       <div class="hsr-chips" id="anSrchF"><button data-f="" class="on">Todas</button><button data-f="w">Vitórias</button><button data-f="l">Derrotas</button><button data-f="d">Empates</button><button data-f="br">Com brilhante</button></div>
+       <div class="list" id="anHist"></div></div>
     </div>
    </div>
    <div id="anRun" hidden>
@@ -4166,4 +4275,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=6137d250"></script>
+<script src="app.js?v=2f41c875"></script>
