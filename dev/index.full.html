@@ -1311,6 +1311,9 @@ body[data-view=assistir] #aiBtn,body[data-view=minigames]:has(#mgRun:not([hidden
 }
 @media(max-width:350px){#v-assistir #tvCh button{padding:8px 4px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.ia-pop{animation:none}}
+#v-assistir .tvrt{flex:none}
+@media(max-width:1100px){#v-inicio.hv2 .hm-path>svg:last-child{display:none}#cupBox .bracket .bp>.small{display:none}}
+@media(max-width:360px){#v-inicio.hv2 #potdGo{padding:0 12px!important}#v-inicio.hv2 #potdGo .ia-pg-m{flex:none}}
 /* ia:css:end */
 @keyframes wSurp{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-5px) scale(1.03)}40%{transform:translateY(0) scale(.99)}}
 @media (prefers-reduced-motion:reduce){img.fen[data-m]{animation:none!important}}
@@ -5852,7 +5855,7 @@ function iaCupPv(){const C=S.cup,box=$('#cupBox'),tc=$('#tr_cup');if(!box||!tc)r
  tc.classList.toggle('ia-live',!!C&&!C.done&&!out);if(C)return;
  const T=TIERS.find(t=>t[0]===TRS.tier)||TIERS[0],mid=(T[2]+T[3])/2;let pool=BOTS.filter(b=>b.e>=T[2]&&b.e<=T[3]);if(pool.length<7)pool=BOTS.slice().sort((a,b)=>Math.abs(a.e-mid)-Math.abs(b.e-mid)).slice(0,7);
  pool=pool.slice().sort((a,b)=>a.e-b.e);const lo=pool[0].e,hi=pool[pool.length-1].e;
- const e0='<div class="bp ia-e"><i></i><s></s></div>',me=`<div class="bp">${pAv('me')}<span class="nm1">${esc(S.name||'Você')}</span><span class="small mut">${pElo('me')}</span></div>`;
+ const e0='<div class="bp ia-e"><i></i><s></s></div>',me=`<div class="bp">${pAv('me')}<span class="nm1">${esc(S.name||'Você')}</span></div>`;
  const RN=['Quartas de final','Semifinal','Final'];
  const br=`<div class="bracket ia-pv" aria-hidden="true">${[4,2,1].map((n,ri)=>`<div class="bcol"><div class="botgrp">${RN[ri]}</div><div class="bms">${Array.from({length:n},(_,i)=>`<div class="bm${!ri&&!i?' bme':''}">${!ri&&!i?me:e0}${e0}</div>`).join('')}</div></div>`).join('')}<div class="bcol bchamp"><div class="botgrp">Campeão</div><div class="bms"><div class="bm ia-ch">${icon('trophy')}</div></div></div></div>`;
  box.innerHTML=`<div class="ia-cph"><div><h3>Copa ${esc(T[1])}</h3><div class="ia-cpm">8 jogadores · mata-mata · ${TRS.tc?TRS.tc/60+' min por jogador':'sem relógio'}</div></div><div class="ia-prize">${icon('trophy')}<span><b>+150 XP</b> e um troféu para o campeão${S.cups?` · você tem ${S.cups}`:''}</span></div></div><div class="ia-pool"><span class="ia-pl">Sorteio entre bots de Elo ${lo} a ${hi}</span><div class="ia-avs">${pool.slice(0,10).map(b=>`<span class="ia-av" title="${esc(b.n)} · ${b.e}">${avImg(b.id,'n','ava','width:32px;height:32px;border-radius:8px')}</span>`).join('')}</div></div>${br}`}
