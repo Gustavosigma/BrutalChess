@@ -7097,7 +7097,7 @@ async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';
  $('#anInput').hidden=true;$('#anRun').hidden=false;$('#anRetryRow').hidden=true;$('#anSum').innerHTML='';$('#anKey').innerHTML='<p class="mut small" style="margin:0">Os momentos-chave aparecem quando a análise terminar.</p>';$('#anTabs').hidden=!moves.length;anTab('moves');$('#anProg').hidden=false;$('#anProgN').textContent='0%';$('#anProgB').style.width='0';bAn.setFlip(you==='b');
  AN._cm=0;anNames();anShow();window.scrollTo(0,0);anCoach.say('Analisando a partida. Leva só alguns segundos.','t');
  let engs=null,ek='sf18';
- if(moves.length){if(!SF18.mod&&!SF18.bad&&!await SF18.cached()){let lt=0;const cb=p=>{if(tok!==AN.token||p>=1)return;const t=Date.now();if(t-lt<300)return;lt=t;anCoach.say(`Baixando o Stockfish 18 completo (113 MB, só na primeira vez)… <b>${Math.round(p*100)}%</b>`,'t')};SF18.cb.add(cb);try{await SF18.load()}finally{SF18.cb.delete(cb)}if(tok!==AN.token)return;if(SF18.mod)anCoach.say('Motor pronto. Analisando a partida…','t')}engs=await apool(nEngA())}
+ if(moves.length){if(!SF18.mod&&!SF18.bad&&!await SF18.cached()){/* o % do download aparece só na área de progresso (anPL), não no balão do Fenrir */await SF18.load();if(tok!==AN.token)return}engs=await apool(nEngA())}
  if(tok!==AN.token)return;
  if(!engs){ek='lite';engs=await pool(moves.length?nEng():1);if(moves.length&&engs.length)anCoach.say('O Stockfish 18 completo não carregou neste aparelho. Usando o motor reduzido (Stockfish 19 Lite).','s')}
  if(!engs.length){anCoach.say('O motor Stockfish não carregou neste navegador. Atualize a página.','s','bad');return}
@@ -7132,10 +7132,10 @@ const epS=(e,side,r,mode)=>calculateExpectedPoints(povE(e,side),r,mode);
 function gameMode(H){const t=String((H&&H.TimeControl)||'').trim(),ev=String((H&&H.Event)||'');if(/^\d+\/\d+$/.test(t)||/daily|correspond/i.test(ev))return 'daily';const m=t.match(/^(\d+)(?:\+(\d+))?$/);if(!m)return 'rapid';const x=+m[1]+40*(+m[2]||0);return x<180?'bullet':x<600?'blitz':x<1800?'rapid':'classical'}
 /* Classificação V2 por perda de PE (limite superior incluso, faixas sem sobreposição):
  Melhor = lance do motor, lance da mesma busca com perda ≤ bestTol, ou perda zero (como o 0,00 do Chess.com) · Excelente ≤0,02 · Bom ≤0,05 · Imprecisão ≤0,10 · Erro ≤0,20 · Capivarada >0,20.
- Precedência: Teoria → Brilhante → Ótimo → Chance perdida → faixas acima. Lance que entrega mate forçado (antes não havia) é capivarada (erro se já estava perdido, PE<0,05).
+ Precedência: Teoria → Brilhante → Ótimo → Chance perdida → faixas acima. Brilhante exige sacrifício real (nunca lance de rei; em xeque só a peça entregue pelo próprio lance) e posição boa depois (PE ≥0,48). Lance que entrega mate forçado (antes não havia) é capivarada (erro se já estava perdido, PE<0,05).
  Teoria: posição da base de aberturas do Lichess, perda ≤0,05, não é mate e não vem logo após erro do rival. */
 /* versão do classificador: classes guardadas no Raio-X (XC) só são reaproveitadas se foram feitas por esta versão */
-const CLSV=3;
+const CLSV=4;
 const CLV2={bestTol:0,exc:.02,good:.05,inacc:.10,mist:.20,greatGap:.15,brConf:.35,missOpp:.10,bookMax:.05};
 const clsLoss=(l,best,C=CLV2)=>best?'best':l<=C.exc?'excellent':l<=C.good?'good':l<=C.inacc?'inaccuracy':l<=C.mist?'mistake':'blunder';
 /* confiança do brilhante (0..1): tamanho do sacrifício, proximidade do melhor lance, se era lance único, e como fica a posição depois */
@@ -7157,7 +7157,7 @@ function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc
   const pl=loss[i-1]||0;let c,cf=0;
   const mA=e=>!!(e&&(e.m!=null?(side==='w'?e.m<0:e.m>0):(side==='w'?e.cp<=-10000:e.cp>=10000))),allowM=!isBest&&!mA(E.e)&&mA(N.e);
   if(f.book&&!f.mate&&l<=C.bookMax&&!['mistake','blunder','miss'].includes(cls[i-1]))c='book';
-  else if(!f.recap&&!f.mate&&(isBest||l<=tolB)&&after>=.48&&(!won||(mt(E.e)&&!(L[1]&&mt(L[1].e))))&&f.sac>=2&&(cf=brConf(f.sac,isBest,l,tolB,gap,after))>=C.brConf)c='brilliant';
+  else if(!f.recap&&!f.mate&&f.p!=='k'&&(isBest||l<=tolB)&&after>=.48&&(!won||(mt(E.e)&&!(L[1]&&mt(L[1].e))))&&f.sac>=2&&(cf=brConf(f.sac,isBest,l,tolB,gap,after))>=C.brConf)c='brilliant';
   else if(bestC&&gap!=null&&gap>=C.greatGap&&!won&&second<.9&&after>=.3&&!f.recap&&!f.mate&&f.n>1&&(!f.fc||gap>=.25))c='great';
   else{c=clsLoss(l,bestC,C);
    if((c==='inaccuracy'||c==='mistake'||c==='blunder')&&i>0&&pl>C.inacc){const pB=P(evs[i-1].e);if(before-pB>=C.missOpp&&after>=pB-.05&&l>=.5*(before-pB))c='miss'}
@@ -7201,7 +7201,8 @@ async function bookNet(fens,dead){const out=new Set();if(typeof onWeb!=='undefin
   if(n>=BOOKN)out.add(k);else if(!isBook(fens[i]))break}
  if(ch){const ks=Object.keys(M);if(ks.length>4000)ks.slice(0,ks.length-4000).forEach(x=>delete M[x]);try{localStorage.setItem(MBK,JSON.stringify(M))}catch(e){}}return out}
 function anFeats(D){const {fens,moves}=D;return moves.map((mv,i)=>{const f={u:mv.from+mv.to+(mv.promotion||''),c:mv.color,p:mv.piece,book:i<40&&(isBook(fens[i+1])||!!(D.bkN&&D.bkN.has(fkey(fens[i+1]))))?1:0,recap:i>0&&moves[i-1].captured&&moves[i-1].to===mv.to?1:0,mate:/#/.test(mv.san||'')?1:0};
- let s,nl,fc;Object.defineProperty(f,'sac',{get:()=>s??(s=Math.max(sacInfo(fens[i],mv),pvSac(fens[i],mv,D.evs&&D.evs[i+1]&&D.evs[i+1].lines&&D.evs[i+1].lines[0]&&D.evs[i+1].lines[0].pv),pvSac(fens[i],mv,moves.slice(i+1,i+7).map(x=>x.from+x.to+(x.promotion||'')))))});Object.defineProperty(f,'fc',{get:()=>fc??(fc=mv.captured&&seeSq(fens[i],mv.to)>=2?1:0)});Object.defineProperty(f,'n',{get:()=>nl??(nl=new Chess(fens[i]).moves().length)});return f})}
+ let s,nl,fc;/* em xeque o lance é resposta forçada: material que cai depois (garfo, espeto) já estava perdido, não é sacrifício. Só conta a peça entregue pelo próprio lance (sacInfo) */
+ Object.defineProperty(f,'sac',{get:()=>s??(s=new Chess(fens[i]).in_check()?sacInfo(fens[i],mv):Math.max(sacInfo(fens[i],mv),pvSac(fens[i],mv,D.evs&&D.evs[i+1]&&D.evs[i+1].lines&&D.evs[i+1].lines[0]&&D.evs[i+1].lines[0].pv),pvSac(fens[i],mv,moves.slice(i+1,i+7).map(x=>x.from+x.to+(x.promotion||'')))))});Object.defineProperty(f,'fc',{get:()=>fc??(fc=mv.captured&&seeSq(fens[i],mv.to)>=2?1:0)});Object.defineProperty(f,'n',{get:()=>nl??(nl=new Chess(fens[i]).moves().length)});return f})}
 function classify(D){const {moves,evs}=D;if(!D._F||D._F.length!==moves.length)D._F=anFeats(D);const ev=evs.slice(0,moves.length+1).map(x=>x||{e:{cp:0},lines:[]});
  D.mode=gameMode(D.H);const r=classifyCore(D._F,ev,anElo(D),D.mode);D.cls=r.cls;D.loss=r.loss;D.acc=r.acc;D.det=r.det}
 
