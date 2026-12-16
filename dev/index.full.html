@@ -7721,19 +7721,69 @@ window.DMLES=DMLES;window.__ev=c=>eval(c);
 /* Análise em segundo plano: pílula de progresso fora da tela + aviso (sistema/app) quando termina */
 (function(){let el=null,asked=false;
  const mk=()=>{if(el)return el;el=document.createElement('button');el.id='anPill';el.type='button';el.hidden=true;el.onclick=()=>{el.hidden=true;location.hash='#analise'};document.body.appendChild(el);return el};
- const LN=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
- const perm=async()=>{if(asked)return;asked=true;try{const l=LN();if(l){await l.requestPermissions();l.addListener&&l.addListener('localNotificationActionPerformed',()=>{location.hash='#analise'})}else if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}};
- const sys=async(D)=>{const t='Análise pronta',b=(D.H&&D.H.White&&D.H.Black?D.H.White+' x '+D.H.Black+'. ':'')+'Toque para ver os lances e a precisão.';try{const l=LN();if(l){await l.schedule({notifications:[{id:7,title:t,body:b,schedule:{at:new Date(Date.now()+250)}}]});return}if('Notification' in window&&Notification.permission==='granted'&&document.hidden){const n=new Notification(t,{body:b,icon:'thumb.png',tag:'bc-analysis'});n.onclick=()=>{window.focus();location.hash='#analise';n.close()}}}catch(e){}};
- document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#anRun,#anInput,[data-an],#anGo,.btn'))if(AN&&AN.data&&!AN.data.done)perm()},true);
- setInterval(()=>{if(typeof AN==='undefined'||typeof curView==='undefined')return;const D=AN.data,p=mk();
+ const LN=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;const vis=()=>!document.hidden;
+ try{const l=LN();l&&l.addListener&&l.addListener('localNotificationActionPerformed',a=>{const x=a&&a.notification&&a.notification.extra;location.hash='#'+(x&&x.go||'analise')})}catch(e){}
+ /* app: pede a permissão de notificação; navegador: só dentro de um toque do usuário */
+ const perm=async g=>{if(asked)return;try{const l=LN();if(l){asked=true;await l.requestPermissions()}else if(g&&'Notification' in window&&Notification.permission==='default'){asked=true;Notification.requestPermission()}}catch(e){}};
+ const rmN=()=>{try{const l=LN();l&&l.removeDeliveredNotifications&&l.removeDeliveredNotifications({notifications:[{id:7,title:'',body:''}]}).catch(()=>{})}catch(e){}};
+ const sys=async(D)=>{const t='Análise pronta',b=(D.H&&D.H.White&&D.H.Black?D.H.White+' x '+D.H.Black+'. ':'')+'Toque para ver os lances e a precisão.';try{const l=LN();if(l){await l.schedule({notifications:[{id:7,title:t,body:b,smallIcon:'ic_stat_bc',extra:{go:'analise'}}]});return}if('Notification' in window&&Notification.permission==='granted'&&document.hidden){const n=new Notification(t,{body:b,icon:'thumb.png',tag:'bc-analysis'});n.onclick=()=>{window.focus();location.hash='#analise';n.close()}}}catch(e){}};
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#anRun,#anInput,[data-an],#anGo,.btn'))if(AN&&AN.data&&!AN.data.done)perm(true)},true);
+ const tick=()=>{if(typeof AN==='undefined'||typeof curView==='undefined')return;const D=AN.data,p=mk(),onAn=curView==='analise';
   if(!D){p.hidden=true;return}
   if(!D.done&&!D._pm){D._pm=1;perm()}
   try{if(!D.done&&!document.hidden&&navigator.wakeLock&&!window._anWL){navigator.wakeLock.request('screen').then(w=>{window._anWL=w;w.addEventListener('release',()=>{window._anWL=null})}).catch(()=>{})}else if(D.done&&window._anWL){window._anWL.release();window._anWL=null}}catch(e){}
-  if(curView==='analise'){p.hidden=true;if(D.done)D._seen=1;return}
-  if(!D.done){const pg=$('#anProg');if(pg&&!pg.hidden){const n=parseInt($('#anProgN').textContent)||0;p.className='run';p.innerHTML=`<span class="apr"><i style="width:${n}%"></i></span><span class="apt"><b>Analisando a partida</b><small>Continua em segundo plano · ${n}%</small></span>`;p.hidden=false}else p.hidden=true;return}
+  /* só conta como "visto" com o app na frente: na tela da análise, mas minimizado, ainda avisa quando terminar */
+  if(onAn&&vis()){p.hidden=true;if(D.done&&!D._seen){D._seen=1;if(D._ntf)rmN()}return}
+  if(!D.done){if(onAn){p.hidden=true;return}const pg=$('#anProg');if(pg&&!pg.hidden){const n=parseInt($('#anProgN').textContent)||0;p.className='run';p.innerHTML=`<span class="apr"><i style="width:${n}%"></i></span><span class="apt"><b>Analisando a partida</b><small>Continua em segundo plano · ${n}%</small></span>`;p.hidden=false}else p.hidden=true;return}
   if(D._seen){p.hidden=true;return}
-  if(!D._ntf){D._ntf=1;try{snd('notify')}catch(e){}sys(D)}
-  p.className='ok';p.innerHTML='<span class="apt"><b>Análise pronta</b><small>Toque para ver</small></span><span class="apg">Ver</span>';p.hidden=false},700)})();
+  if(!D._ntf){D._ntf=1;if(vis())try{snd('notify')}catch(e){}sys(D)}
+  if(onAn){p.hidden=true;return}
+  p.className='ok';p.innerHTML='<span class="apt"><b>Análise pronta</b><small>Toque para ver</small></span><span class="apg">Ver</span>';p.hidden=false};
+ window.__anTick=tick;setInterval(tick,700)})();
+/* APK Android em segundo plano: com análise ou partida online rodando e o app minimizado (ou tela apagada), liga um serviço em primeiro plano
+ com notificação discreta. Ele mantém o processo e a CPU (wake lock parcial) acordados, então os Web Workers do Stockfish e a conexão da partida
+ seguem vivos; o WebView continua "oculto" (música, vozes e animações pausam como antes). Desliga ao terminar ou ao voltar ao app.
+ No navegador, e em APK antigo sem o plugin, não faz nada. */
+(function(){let nat=false;try{nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){}if(!nat)return;
+ const PG=n=>{try{if(Capacitor.isPluginAvailable&&!Capacitor.isPluginAvailable(n))return null;return(Capacitor.Plugins&&Capacitor.Plugins[n])||null}catch(e){return null}};
+ if(!PG('ForegroundService'))return;
+ const CH='bc_bg',base={id:4207,smallIcon:'ic_stat_bc',silent:true,notificationChannelId:CH,serviceType:1};/* 1 = FOREGROUND_SERVICE_TYPE_DATA_SYNC */
+ let bg=false,run=false,t0=0,last='',lastT=0,kind='',fails=0,noRetry=false,chan=false,hb=null,hbU='',sp=-1,st=0,opp='',asked=false;
+ try{asked=!!localStorage.getItem('bc_ntfask')}catch(e){}
+ let qp=Promise.resolve();const q=f=>{qp=qp.then(f).catch(()=>{})};/* chamadas nativas em fila, na ordem */
+ const anPct=()=>{try{const D=typeof AN!=='undefined'&&AN.data,pg=$('#anProg');if(!D||D.done||!pg||pg.hidden)return null;
+  const n=parseInt(($('#anProgN')||{}).textContent)||0,now=Date.now();if(n!==sp){sp=n;st=now}return now-st>8*60e3?null:n}catch(e){return null}};/* 8 min parado = travou: não segura o serviço */
+ const netOn=()=>{try{return typeof PL!=='undefined'&&!!PL.net&&PL.net.kind!=='corr'&&!!PL.c&&!PL.over}catch(e){return false}};
+ const task=()=>{const n=anPct();
+  if(netOn()){let b='';try{const h=PL.c.history(),lm=h[h.length-1];opp=PL.net.opp||'Adversário';b=PL.c.turn()===PL.you?'Sua vez'+(lm?' · '+opp+' jogou '+lm:''):'Vez de '+opp}catch(e){}
+   return{k:'net',title:'Partida online em andamento',body:b+(n!=null?' · análise '+n+'%':'')}}
+  if(n!=null){let vs='';try{const H=AN.data.H||{};if(H.White&&H.Black)vs=H.White+' x '+H.Black+' · '}catch(e){}return{k:'an',title:'Analisando partida… '+n+'%',body:vs+'continua com o app em segundo plano'}}
+  return null};
+ const go=T=>{const k=T.title+'|'+T.body;kind=T.k;
+  if(!run){if(noRetry)return;run=true;t0=lastT=Date.now();last=k;
+   q(async()=>{const F=PG('ForegroundService');
+    if(!chan){chan=true;try{await F.createNotificationChannel({id:CH,name:'Atividade em segundo plano',description:'Análise e partida online seguindo com o app minimizado',importance:2})}catch(e){}}
+    if(!run)return;try{await F.startForegroundService({...base,title:T.title,body:T.body})}catch(e){run=false;noRetry=true;try{await F.stopForegroundService()}catch(_){}}});return}
+  if(k===last||fails>2)return;const now=Date.now();if(now-lastT<2500)return;last=k;lastT=now;
+  q(async()=>{if(!run)return;try{await PG('ForegroundService').updateForegroundService({...base,title:T.title,body:T.body});fails=0}catch(e){fails++}})};
+ /* parar só 2,5 s depois de ligar: parar antes do serviço subir derruba o app no Android */
+ const end=()=>{if(!run)return;run=false;const w=Math.max(0,2500-(Date.now()-t0));
+  q(async()=>{if(w)await new Promise(r=>setTimeout(r,w));if(run)return;try{await PG('ForegroundService').stopForegroundService()}catch(e){}})};
+ const LN=()=>PG('LocalNotifications');
+ const ended=()=>{try{const l=LN();if(!l||typeof PL==='undefined'||!PL.over)return;l.schedule({notifications:[{id:9,title:'Partida encerrada',body:'A partida contra '+(opp||'o adversário')+' terminou. Toque para ver o resultado.',smallIcon:'ic_stat_bc',extra:{go:'jogar'}}]}).catch(()=>{})}catch(e){}};
+ const sync=()=>{if(!bg)return;const T=task();if(T){go(T);return}if(run){const was=kind;end();if(was==='net')ended()}try{window.__anTick&&window.__anTick()}catch(e){}};
+ /* relógio num worker: timers da página oculta são freados, os do worker não */
+ const hbOn=()=>{if(hb)return;try{hbU=URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},1500)'],{type:'text/javascript'}));hb=new Worker(hbU);hb.onmessage=sync}catch(e){hb=setInterval(sync,1500)}};
+ const hbOff=()=>{if(!hb)return;try{typeof hb==='number'?clearInterval(hb):hb.terminate()}catch(e){}hb=null;if(hbU){try{URL.revokeObjectURL(hbU)}catch(e){}hbU=''}};
+ const setBg=v=>{v=!!v;if(v===bg)return;bg=v;if(v){noRetry=false;fails=0;hbOn();sync()}else{hbOff();end();try{const l=LN();l&&l.removeDeliveredNotifications&&l.removeDeliveredNotifications({notifications:[{id:9,title:'',body:''}]}).catch(()=>{})}catch(e){}}};
+ document.addEventListener('visibilitychange',()=>setBg(document.hidden));
+ try{const A=PG('App');A&&A.addListener&&A.addListener('appStateChange',s=>setBg(!(s&&s.isActive)))}catch(e){}
+ /* partida online: pede a permissão de notificação uma vez, no começo da partida (Android 13+) */
+ setInterval(()=>{if(bg||asked||!netOn())return;try{if(PL.c.history().length>1)return}catch(e){return}asked=true;try{localStorage.setItem('bc_ntfask','1')}catch(e){}try{const F=PG('ForegroundService');F.requestPermissions().catch(()=>{})}catch(e){}},4000);
+ window.__bgk={get bg(){return bg},get run(){return run},task,sync,setBg};
+})();
+/* bcBusy (fora deste bloco) não enxerga PL/G: a checagem "partida em andamento" vem daqui */
+window.__bcBusy=()=>{try{if(PL.c&&!PL.over)return true;if(G.g&&!G.ended)return true}catch(e){}return false};
 function dmLesList(){const el=$('#dmLes');if(!el)return;const d=S.dml||{};el.innerHTML=DMLES.map((l,i)=>`<button class="li" data-dml="${i}"><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="dlnum${d[i]?' ok':''}">${d[i]?icon('check'):i+1}</span><span><b>${l[0]}</b><br><span class="small mut">${l[1].split('.')[0]}.</span></span></span>${icon('chevron-right')}</button>`).join('');$('#dmLesN').textContent=`${Object.keys(d).length}/${DMLES.length}`}
 function dmLesson(i){const L=DMLES[i];if(!L)return dmSetup();DM.var='br';DM.les=i;DM.lesDone=false;DM.you='w';DM.tok++;DM.on=true;const b=Array(64).fill(null);L[2].w.forEach(x=>{const[q,k]=x.split(':');b[sqI(q)]=k?'W':'w'});L[2].b.forEach(x=>b[sqI(x)]='b');
  DM.b=b;DM.turn='w';DM.sel=null;DM.over=false;DM.last=[];DM.busy=false;DM.hist=[];DM.vi=null;$('#dmSetup').hidden=true;$('#dmLive').hidden=false;$('#dmPost').hidden=true;$('#dmUndo').hidden=true;$('#dmQuit').hidden=true;
@@ -11615,7 +11665,7 @@ function bcAppRow(body){const d=document.createElement('div');d.className='bkapp
   st.textContent='Nova versão '+i.v+' disponível. Instala por cima, sem perder a conta.';const b=document.createElement('button');b.className='btn pri';b.textContent='Baixar e instalar';b.onclick=()=>{b.disabled=true;bcApkGo(i.a,t=>{st.textContent=t})};box.appendChild(b)})}
 
 /* nunca recarrega no meio de uma partida: espera ela acabar */
-function bcBusy(){try{if(typeof PL!=='undefined'&&PL.c&&!PL.over)return true;if(typeof G!=='undefined'&&G.g&&!G.ended)return true}catch(e){}return false}
+function bcBusy(){try{if(window.__bcBusy)return !!window.__bcBusy();if(typeof PL!=='undefined'&&PL.c&&!PL.over)return true;if(typeof G!=='undefined'&&G.g&&!G.ended)return true}catch(e){}return false}
 function bcReloadSafe(){if(!bcBusy()){location.reload();return}if(window.__bcPend)return;window.__bcPend=1;try{toast('Atualização na fila','O app atualiza sozinho quando a partida terminar.','info')}catch(e){}const iv=setInterval(()=>{if(!bcBusy()){clearInterval(iv);setTimeout(()=>location.reload(),2500)}},2000)}
 /* conferir atualização (Configurações) */
 window.__bcTagP=fetch(location.pathname,{cache:'no-store'}).then(r=>r.headers.get('etag')||r.headers.get('last-modified')||'').then(t=>window.__bcTag=t).catch(()=>{});
