@@ -76,3 +76,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] Aulas insanas: animações fodas no tabuleiro inicial; tudo harmônico sem poluição
 - [ ] Dono pediu 50 agentes investigando tudo (agentes bloqueados pelo limite até 17h UTC)
 - 16/12: retomar tudo após limite semanal (agentes param no meio).
+- 16/12: transformação completa (servidor de análise, classificação Brilhante/Complicado, legal/LGPD, acessibilidade, coach, viabilidade)
