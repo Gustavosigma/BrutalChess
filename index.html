@@ -1218,8 +1218,102 @@ html body #v-inicio.hv2 #hxDcGo b{white-space:nowrap!important;overflow:hidden!i
 html body .ht-board{width:240px!important;max-width:100%}
 .ht-board .cr,.ht-board .cf{font-size:10px!important;font-weight:700!important;opacity:.6}
 .ht-board .cr{left:3px!important;top:3px!important}.ht-board .cf{right:3px!important;bottom:3px!important;left:auto!important}
+/* ---- Arena ---- */
+#v-arena .arhead small{display:none}
+#v-arena .arhead h1{margin-top:0}
+html body #arGrid .art small{font:600 12px/1.3 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#8a93a6!important;white-space:nowrap}
+#arGrid .arc{border-radius:var(--r2)}
+#arGrid .arc .arv{border-radius:var(--r2)}
+/* ---- Minigames ---- */
+#v-minigames .mgcats{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:4px!important;margin:16px 0 6px!important;-webkit-overflow-scrolling:touch}
+#v-minigames .mgcats::-webkit-scrollbar{display:none}
+#v-minigames .mgcats button{flex:none;white-space:nowrap;border-radius:var(--r1)!important;box-shadow:none!important;padding:0 14px!important;min-height:36px!important;font:600 14px/1 var(--font)!important}
+#v-minigames .mgcats button.on{background:rgba(255,255,255,.08)!important;color:#fff!important}
+#v-minigames .mgk-b small,#v-minigames .mgsh small{font:600 12px/1.2 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#8a93a6!important}
+#v-minigames .mgday-t small{font:600 12px/1.2 var(--font)!important;letter-spacing:0!important;text-transform:none!important}
+#v-minigames .mgin-top small{font:600 12px/1.2 var(--font)!important;letter-spacing:0!important;text-transform:none!important;filter:none!important;color:#8a93a6!important}
+#v-minigames .mgend-h{font:600 13px/1.2 var(--font)!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:430px){#v-minigames .mgcats{gap:2px!important}#v-minigames .mgcats button{padding:0 10px!important}}
+@media(max-width:380px){#v-minigames .mgcats button{padding:0 9px!important;font-size:13px!important}}
+@media(max-width:340px){#v-minigames .mgcats button{padding:0 7px!important}}
+#v-minigames .mgk-new{font:600 12px/1 var(--font);color:#8a93a6}
+#v-minigames .mgk,#v-minigames .mgday{border-radius:var(--r2)}
+#v-minigames .mgsh1{grid-template-columns:32px minmax(0,1fr);padding-bottom:10px}
+#v-minigames .mgsh1 .mgi{width:32px;height:32px;border-radius:var(--r1)}
+#v-minigames .mgsh1 .mgi svg{width:18px;height:18px}
+#v-minigames .mgsh1 b{font:700 15px/1.2 var(--font)}
+#mgHud:empty{display:none}
+#v-minigames .hud .prompt{font-size:28px!important;line-height:1}
+@media(max-width:900px){
+ /* abertura do minigame no celular: cartão inteiro, sem tabuleiro cortado atrás */
+ #mgRun:has(#mgOver .mgin) #bMg,#mgRun:has(#mgOver .mgin) #mgBar,#mgRun:has(#mgOver .mgin) #mgSide{display:none!important}
+ #mgRun:has(#mgOver .mgin) .boardwrap{aspect-ratio:auto!important;height:auto!important;min-height:0!important}
+ #mgRun:has(#mgOver .mgin) #mgOver{position:static!important;inset:auto!important;padding:0!important;background:none!important;display:block!important;overflow:visible!important;animation:none}
+ #mgOver .card.mgin{max-width:none!important;margin:0!important;padding:16px!important;border-radius:var(--r2)!important;animation:iaUp .32s var(--ia-ez) both}
+ #mgRun:has(#mgOver .mgin) #mgBack{margin-top:4px}
+}
+body[data-view=assistir] #aiBtn,body[data-view=minigames]:has(#mgRun:not([hidden])) #aiBtn{display:none!important}
+@keyframes iaUp{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){#mgOver .card.mgin{animation:none!important}}
 @media(max-width:600px){#v-inicio.hv2 .hx-today .ia-sum{gap:4px 14px}#v-inicio.hv2 .hm-cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
 @media(max-width:340px){#v-inicio.hv2 .hm-quick img{display:none}#v-inicio.hv2 .hm-quick{padding:0 12px!important}}
+/* Torneios: ajustes soltos na página (sem cartão dentro de cartão), prévia da copa, chave empilhada no celular */
+#tr_cup>.card:first-child{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:16px!important}
+#tr_cup.ia-live>.card:first-child{display:none}
+#cupBox{border-radius:var(--r2)!important}
+.ia-cph{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 24px;flex-wrap:wrap;margin-bottom:14px}
+.ia-cph h3,#cupBox h3{margin:0 0 4px!important;font-size:var(--t-l);font-weight:700}#cupBox .row.between .small{font-size:var(--t-m)}
+.ia-cpm,.ia-pl{font-size:var(--t-m);color:var(--tx2)}
+.ia-prize{display:flex;align-items:center;gap:8px;font-size:var(--t-m);color:var(--tx2);padding-top:2px}.ia-prize b{color:var(--tx)}.ia-prize svg{width:18px;height:18px;color:var(--gold);flex:none}
+.ia-pv .bm{animation:none!important}
+.ia-pv .bp.ia-e{min-height:38px}.ia-pv .bp.ia-e i{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.04);flex:none}.ia-pv .bp.ia-e s{display:block;height:8px;width:55%;border-radius:4px;background:rgba(255,255,255,.05)}
+.ia-pv .ia-ch{display:grid;place-items:center;min-height:90px}.ia-pv .ia-ch svg{width:28px;height:28px;color:var(--gold);opacity:.55}
+.ia-pool{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}.ia-pv{margin-top:20px;padding-top:18px;border-top:1px solid var(--ia-ln)}
+.ia-avs{display:flex;gap:6px;flex-wrap:wrap}.ia-av{display:block;line-height:0}
+:is(#v-torneios,#v-assistir,#v-arena,#v-minigames,#v-damas) .card h2{text-transform:none!important;letter-spacing:0!important;font-size:var(--t-m)!important;font-weight:700!important;color:var(--tx)!important}
+@media(max-width:600px){
+ .ia-pv{display:none!important}
+ #tr_cup>.card:first-child .row>div{flex:1 1 100%!important;min-width:0!important}
+ #tr_cup>.card:first-child #cupNewBtn{width:100%}
+ #tr_cup>.card:first-child #cupTc{display:flex!important}#tr_cup>.card:first-child #cupTc button{flex:1}
+ .ia-av img{width:30px!important;height:30px!important}.ia-av:nth-child(n+9){display:none}
+ #cupBox:has(.bracket:not(.ia-pv)){display:flex;flex-direction:column}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child{display:contents}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn{order:3;align-self:flex-start;margin-top:14px}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn.pri{order:1;align-self:stretch;margin:0 0 16px;min-width:0}
+ #cupBox .bracket:not(.ia-pv) .bp>.small{display:none}
+ #cupBox .bracket:not(.ia-pv){order:2;grid-template-columns:1fr!important;overflow:visible!important;gap:14px}
+ #cupBox .bracket:not(.ia-pv) .bms{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+ #cupBox .bracket:not(.ia-pv) .botgrp{margin:0 0 6px}
+ #cupBox .bracket:not(.ia-pv) .bchamp .bms{grid-template-columns:1fr}
+}
+@media(max-width:380px){.ia-av img{width:28px!important;height:28px!important}.ia-av:nth-child(n+8){display:none}}
+/* Assistir: títulos sem caixa alta, barra de avaliação legível, relógio ativo evidente, selo de título com explicação no toque */
+:is(#v-torneios,#v-assistir,#v-arena,#v-minigames,#v-damas) h2{text-transform:none!important;letter-spacing:0!important}
+#v-assistir>h2{font-size:var(--t-l)!important;font-weight:700!important;color:var(--tx)!important}
+#v-assistir .tvhead h2{font-size:16px!important;font-weight:700!important;color:var(--tx)!important}
+#tvMeta{display:none!important}
+#v-assistir .tvnar .who{text-transform:none!important;letter-spacing:0!important;font-size:var(--t-s)!important;font-weight:700!important;color:var(--tx2)!important}
+.ia-lbl{font-size:var(--t-m);font-weight:700;color:var(--tx)}
+#v-assistir .tvttl{cursor:pointer;border-radius:6px}#v-assistir .tvttl:focus-visible{outline:2px solid var(--ia-pri);outline-offset:2px}
+.ia-pop{position:fixed;z-index:9999;background:#1d2229;border:1px solid var(--ia-ln);border-radius:var(--r1);box-shadow:var(--sh2);padding:10px 12px;font-size:var(--t-m);line-height:1.45;color:var(--tx2);animation:iaUp .18s var(--ia-ez) both}
+.ia-pop b{display:block;color:var(--tx);margin-bottom:2px}
+#v-assistir .tvboard{grid-template-columns:26px minmax(0,1fr)!important}
+#v-assistir .tvbar span{font:700 11px/1 var(--font)!important;color:#1b1d21!important;top:auto!important;bottom:6px!important;letter-spacing:-.02em}
+#v-assistir .tvbar.ia-neg span{color:#e8edf3!important}
+#v-assistir .tvbar.ia-flip{align-items:flex-start!important}
+#v-assistir .tvbar.ia-neg:not(.ia-flip) span,#v-assistir .tvbar.ia-flip:not(.ia-neg) span{top:6px!important;bottom:auto!important}
+#v-assistir .tvclk:not(.on){background:transparent!important;color:var(--tx2)!important;box-shadow:inset 0 0 0 1px var(--ia-ln)}
+@media(max-width:600px){
+ #v-assistir #tvCh{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:4px;width:100%}
+ #v-assistir #tvCh button{flex:1 1 auto;justify-content:center;padding:8px 6px;font-size:13px}
+ #v-assistir #tvCh button svg{display:none}
+}
+@media(max-width:350px){#v-assistir #tvCh button{padding:8px 4px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ia-pop{animation:none}}
+#v-assistir .tvrt{flex:none}
+@media(max-width:1100px){#v-inicio.hv2 .hm-path>svg:last-child{display:none}#cupBox .bracket .bp>.small{display:none}}
+@media(max-width:360px){#v-inicio.hv2 #potdGo{padding:0 12px!important}#v-inicio.hv2 #potdGo .ia-pg-m{flex:none}}
 /* ia:css:end */
 @keyframes wSurp{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-5px) scale(1.03)}40%{transform:translateY(0) scale(.99)}}
 @media (prefers-reduced-motion:reduce){img.fen[data-m]{animation:none!important}}
@@ -4064,7 +4158,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 .aush{background:radial-gradient(46% 15% at 50% 86%,#000b,#0000);opacity:0}
 .auring{border-radius:50%;box-shadow:inset 0 0 0 .5cqw #ffd25c;opacity:0}
 .aufx.ok{background:#5f9e3552;animation:auTint .9s ease-out forwards}
-.aufx.bad{background:rgba(217,83,74,.35);animation:auShake .3s ease-in-out,auTint 1s ease-out forwards}
+.aufx.bad{background:rgba(217,83,74,.35);animation:auTint 1s ease-out forwards}
 .aufx u{position:absolute;inset:6%;border-radius:50%;box-shadow:0 0 0 .5cqw currentColor;opacity:0}
 .aufx.ok u{color:#8fd35a;animation:auRing .6s cubic-bezier(.2,.7,.2,1) forwards}
 .aufx.gold u{color:#ffd25c;animation:auRing .6s cubic-bezier(.2,.7,.2,1) forwards}
@@ -4103,6 +4197,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 .lt-pc{font-size:12px!important}
 #learnRun .lshead{font-size:13px!important}
 #learnBox>.row .small[style],#endBox>.row .small[style]{text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
+#learnBox h2,#endBox h2{text-transform:none!important;letter-spacing:0!important;font:800 22px/1.2 var(--font)!important;color:#fff!important;margin:2px 0 4px!important}
 /* trilha: chips de unidade e respiro no topo */
 .lt-u{display:flex;gap:6px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:none;flex:none}
 .lt-u::-webkit-scrollbar{display:none}
@@ -4171,6 +4266,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
  #learnRun .lvbar{flex-wrap:nowrap!important;gap:6px!important}
  #learnRun .lvbar button{padding:6px 9px!important;white-space:nowrap}
  #learnRun .lvbar #lvS{display:none!important}
+ #learnRun #learnBtns .btn:not(.pri){height:44px}
  #learnRun .lvbar #lvM{font-size:0!important;gap:0!important;width:34px;justify-content:center;padding:6px 0!important}
 }
 .lt-u{-webkit-mask:linear-gradient(90deg,#0000,#000 14px,#000 calc(100% - 28px),#0000);mask:linear-gradient(90deg,#0000,#000 14px,#000 calc(100% - 28px),#0000);padding-right:24px}
@@ -4530,6 +4626,36 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 .rail>*{flex-shrink:0}
 @media (max-height:760px){.rail{padding-top:14px!important;padding-bottom:8px!important}.rail .ngrp{padding:8px 14px 2px!important}.rail .nav{padding:5px 14px!important}.rail .me{margin-top:8px!important}}
 @media (max-height:640px){.rail .ngrp{padding:0!important;height:10px;font-size:0!important;overflow:hidden}.rail .nav{padding:4px 14px!important}.rail .brand{padding-bottom:26px!important}.rail .me{position:sticky;bottom:0;z-index:2;background:#0e1218!important}}
+/* encaixe em telas pequenas: nada cortado, alvos de 36px, rótulos ≥12px sem caixa-alta espaçada */
+#v-inicio.hv2 .hm-quick small,#v-inicio.hv2 .hx-now small,#v-inicio.hv2 .hx-card small{font-size:12px!important;letter-spacing:0!important;text-transform:none!important}
+#v-inicio.hv2 .hm-coach #homeCoach .who{font-size:12px!important;letter-spacing:0!important;text-transform:none!important}
+#v-inicio.hv2 .hx-ml .hx-mh{font-size:12px;letter-spacing:0;text-transform:none;font-weight:700}
+#v-inicio.hv2 .hx-wk span{font-size:12px}
+#v-inicio.hv2 .hx-m b{white-space:normal;overflow:visible;text-overflow:clip}
+#v-inicio.hv2 .hx-cap-go{height:36px;min-height:36px}
+@media (max-width:600px){
+ #v-inicio.hv2 .hm-pt{align-self:stretch}
+ #v-inicio.hv2 .hm-pt small{white-space:normal;overflow:visible;text-overflow:clip}
+ #v-inicio.hv2 .hm-pi{width:36px;height:36px}
+ #v-inicio.hv2 .hx-cap{min-height:36px}
+}
+@media (max-width:370px){#v-inicio.hv2 .hm-quick small{font-size:11px!important}}
+.tvboard{grid-template-columns:28px minmax(0,1fr)}
+.tvbar span{font-size:11px;letter-spacing:-.02em}
+#v-assistir .cb .who{font-size:12px;letter-spacing:0;text-transform:none}
+@media (max-width:600px){
+ .tvnm>div{flex-wrap:wrap;row-gap:0}
+ .tvnm b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
+ #legGrid .legend{grid-template-rows:auto;row-gap:10px}
+ #legGrid .legend>.mini{grid-row:1}
+ #legGrid .legend>div:not(.mini){grid-row:1;align-self:center}
+ #legGrid .legend>p.small{grid-row:2;grid-column:1/-1;display:block;-webkit-line-clamp:unset;overflow:visible}
+ #legGrid .legend>.btn{grid-row:3;grid-column:1/-1}
+}
+@media (max-width:900px){.bar .nav{font-size:clamp(11px,2.9vw,11.5px)!important}}
+#v-arena .arhead small,#v-arena .art small{font-size:12px;letter-spacing:0;text-transform:none;font-weight:700}
+#arGrid .art small{white-space:normal;overflow:visible;text-overflow:clip}
+@container (max-width:119px){.mgd-t{display:none}}
 </style>
 
 <div class="app">
@@ -4715,7 +4841,7 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 
   <!-- TORNEIOS -->
   <section class="view" id="v-torneios" hidden>
-   <h1>Torneios</h1><p class="sub">Copas eliminatórias contra os bots, torneios presenciais com seus amigos e torneios online acontecendo agora.</p>
+   <h1>Torneios</h1><p class="sub">Copas contra bots, com amigos e online.</p>
    <div class="seg" id="trTabs" style="max-width:560px"><button class="on" data-t="cup">Copa contra bots</button><button data-t="fr">Com amigos</button><button data-t="on">Online</button></div>
    <div id="tr_cup"><div class="card" style="margin-bottom:14px"><div class="row" style="gap:16px;align-items:flex-end"><div style="flex:1;min-width:220px"><label class="f" style="margin-top:0">Divisão</label><div class="seg" id="cupTier" style="margin:0"><button class="on" data-t="ini">Iniciante</button><button data-t="int">Intermediário</button><button data-t="adv">Avançado</button><button data-t="mes">Mestres</button></div></div><div style="min-width:220px"><label class="f" style="margin-top:0">Tempo</label><div class="seg" id="cupTc" style="margin:0"><button class="on" data-t="0">Livre</button><button data-t="180">3 min</button><button data-t="600">10 min</button></div></div><button class="btn pri" id="cupNewBtn"><svg class="i" data-i="trophy"></svg>Criar copa</button></div></div><div class="card" id="cupBox"></div></div>
    <div id="tr_fr" hidden><div class="card" id="frBox"></div></div>
@@ -4724,7 +4850,7 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 
   <!-- ASSISTIR -->
   <section class="view" id="v-assistir" hidden>
-   <h1>Assistir</h1><p class="sub">Partidas lendárias comentadas pelo Fenrir lance a lance, xadrez ao vivo e os torneios que estão acontecendo agora.</p>
+   <h1>Assistir</h1><p class="sub">Partidas lendárias comentadas e xadrez ao vivo.</p>
    <div class="tvcard" id="tvBox"></div>
    <h2><svg class="i" data-i="crown" style="color:var(--gold)"></svg>Partidas lendárias</h2>
    <div class="grid g3" id="legGrid" style="margin-bottom:20px"></div>
@@ -4809,4 +4935,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=977ad464"></script>
+<script src="app.js?v=8a6a89c3"></script>
