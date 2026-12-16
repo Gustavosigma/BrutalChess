@@ -1218,8 +1218,102 @@ html body #v-inicio.hv2 #hxDcGo b{white-space:nowrap!important;overflow:hidden!i
 html body .ht-board{width:240px!important;max-width:100%}
 .ht-board .cr,.ht-board .cf{font-size:10px!important;font-weight:700!important;opacity:.6}
 .ht-board .cr{left:3px!important;top:3px!important}.ht-board .cf{right:3px!important;bottom:3px!important;left:auto!important}
+/* ---- Arena ---- */
+#v-arena .arhead small{display:none}
+#v-arena .arhead h1{margin-top:0}
+html body #arGrid .art small{font:600 12px/1.3 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#8a93a6!important;white-space:nowrap}
+#arGrid .arc{border-radius:var(--r2)}
+#arGrid .arc .arv{border-radius:var(--r2)}
+/* ---- Minigames ---- */
+#v-minigames .mgcats{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:4px!important;margin:16px 0 6px!important;-webkit-overflow-scrolling:touch}
+#v-minigames .mgcats::-webkit-scrollbar{display:none}
+#v-minigames .mgcats button{flex:none;white-space:nowrap;border-radius:var(--r1)!important;box-shadow:none!important;padding:0 14px!important;min-height:36px!important;font:600 14px/1 var(--font)!important}
+#v-minigames .mgcats button.on{background:rgba(255,255,255,.08)!important;color:#fff!important}
+#v-minigames .mgk-b small,#v-minigames .mgsh small{font:600 12px/1.2 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#8a93a6!important}
+#v-minigames .mgday-t small{font:600 12px/1.2 var(--font)!important;letter-spacing:0!important;text-transform:none!important}
+#v-minigames .mgin-top small{font:600 12px/1.2 var(--font)!important;letter-spacing:0!important;text-transform:none!important;filter:none!important;color:#8a93a6!important}
+#v-minigames .mgend-h{font:600 13px/1.2 var(--font)!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:430px){#v-minigames .mgcats{gap:2px!important}#v-minigames .mgcats button{padding:0 10px!important}}
+@media(max-width:380px){#v-minigames .mgcats button{padding:0 9px!important;font-size:13px!important}}
+@media(max-width:340px){#v-minigames .mgcats button{padding:0 7px!important}}
+#v-minigames .mgk-new{font:600 12px/1 var(--font);color:#8a93a6}
+#v-minigames .mgk,#v-minigames .mgday{border-radius:var(--r2)}
+#v-minigames .mgsh1{grid-template-columns:32px minmax(0,1fr);padding-bottom:10px}
+#v-minigames .mgsh1 .mgi{width:32px;height:32px;border-radius:var(--r1)}
+#v-minigames .mgsh1 .mgi svg{width:18px;height:18px}
+#v-minigames .mgsh1 b{font:700 15px/1.2 var(--font)}
+#mgHud:empty{display:none}
+#v-minigames .hud .prompt{font-size:28px!important;line-height:1}
+@media(max-width:900px){
+ /* abertura do minigame no celular: cartão inteiro, sem tabuleiro cortado atrás */
+ #mgRun:has(#mgOver .mgin) #bMg,#mgRun:has(#mgOver .mgin) #mgBar,#mgRun:has(#mgOver .mgin) #mgSide{display:none!important}
+ #mgRun:has(#mgOver .mgin) .boardwrap{aspect-ratio:auto!important;height:auto!important;min-height:0!important}
+ #mgRun:has(#mgOver .mgin) #mgOver{position:static!important;inset:auto!important;padding:0!important;background:none!important;display:block!important;overflow:visible!important;animation:none}
+ #mgOver .card.mgin{max-width:none!important;margin:0!important;padding:16px!important;border-radius:var(--r2)!important;animation:iaUp .32s var(--ia-ez) both}
+ #mgRun:has(#mgOver .mgin) #mgBack{margin-top:4px}
+}
+body[data-view=assistir] #aiBtn,body[data-view=minigames]:has(#mgRun:not([hidden])) #aiBtn{display:none!important}
+@keyframes iaUp{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){#mgOver .card.mgin{animation:none!important}}
 @media(max-width:600px){#v-inicio.hv2 .hx-today .ia-sum{gap:4px 14px}#v-inicio.hv2 .hm-cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
 @media(max-width:340px){#v-inicio.hv2 .hm-quick img{display:none}#v-inicio.hv2 .hm-quick{padding:0 12px!important}}
+/* Torneios: ajustes soltos na página (sem cartão dentro de cartão), prévia da copa, chave empilhada no celular */
+#tr_cup>.card:first-child{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:16px!important}
+#tr_cup.ia-live>.card:first-child{display:none}
+#cupBox{border-radius:var(--r2)!important}
+.ia-cph{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 24px;flex-wrap:wrap;margin-bottom:14px}
+.ia-cph h3,#cupBox h3{margin:0 0 4px!important;font-size:var(--t-l);font-weight:700}#cupBox .row.between .small{font-size:var(--t-m)}
+.ia-cpm,.ia-pl{font-size:var(--t-m);color:var(--tx2)}
+.ia-prize{display:flex;align-items:center;gap:8px;font-size:var(--t-m);color:var(--tx2);padding-top:2px}.ia-prize b{color:var(--tx)}.ia-prize svg{width:18px;height:18px;color:var(--gold);flex:none}
+.ia-pv .bm{animation:none!important}
+.ia-pv .bp.ia-e{min-height:38px}.ia-pv .bp.ia-e i{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.04);flex:none}.ia-pv .bp.ia-e s{display:block;height:8px;width:55%;border-radius:4px;background:rgba(255,255,255,.05)}
+.ia-pv .ia-ch{display:grid;place-items:center;min-height:90px}.ia-pv .ia-ch svg{width:28px;height:28px;color:var(--gold);opacity:.55}
+.ia-pool{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}.ia-pv{margin-top:20px;padding-top:18px;border-top:1px solid var(--ia-ln)}
+.ia-avs{display:flex;gap:6px;flex-wrap:wrap}.ia-av{display:block;line-height:0}
+:is(#v-torneios,#v-assistir,#v-arena,#v-minigames,#v-damas) .card h2{text-transform:none!important;letter-spacing:0!important;font-size:var(--t-m)!important;font-weight:700!important;color:var(--tx)!important}
+@media(max-width:600px){
+ .ia-pv{display:none!important}
+ #tr_cup>.card:first-child .row>div{flex:1 1 100%!important;min-width:0!important}
+ #tr_cup>.card:first-child #cupNewBtn{width:100%}
+ #tr_cup>.card:first-child #cupTc{display:flex!important}#tr_cup>.card:first-child #cupTc button{flex:1}
+ .ia-av img{width:30px!important;height:30px!important}.ia-av:nth-child(n+9){display:none}
+ #cupBox:has(.bracket:not(.ia-pv)){display:flex;flex-direction:column}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child{display:contents}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn{order:3;align-self:flex-start;margin-top:14px}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn.pri{order:1;align-self:stretch;margin:0 0 16px;min-width:0}
+ #cupBox .bracket:not(.ia-pv) .bp>.small{display:none}
+ #cupBox .bracket:not(.ia-pv){order:2;grid-template-columns:1fr!important;overflow:visible!important;gap:14px}
+ #cupBox .bracket:not(.ia-pv) .bms{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+ #cupBox .bracket:not(.ia-pv) .botgrp{margin:0 0 6px}
+ #cupBox .bracket:not(.ia-pv) .bchamp .bms{grid-template-columns:1fr}
+}
+@media(max-width:380px){.ia-av img{width:28px!important;height:28px!important}.ia-av:nth-child(n+8){display:none}}
+/* Assistir: títulos sem caixa alta, barra de avaliação legível, relógio ativo evidente, selo de título com explicação no toque */
+:is(#v-torneios,#v-assistir,#v-arena,#v-minigames,#v-damas) h2{text-transform:none!important;letter-spacing:0!important}
+#v-assistir>h2{font-size:var(--t-l)!important;font-weight:700!important;color:var(--tx)!important}
+#v-assistir .tvhead h2{font-size:16px!important;font-weight:700!important;color:var(--tx)!important}
+#tvMeta{display:none!important}
+#v-assistir .tvnar .who{text-transform:none!important;letter-spacing:0!important;font-size:var(--t-s)!important;font-weight:700!important;color:var(--tx2)!important}
+.ia-lbl{font-size:var(--t-m);font-weight:700;color:var(--tx)}
+#v-assistir .tvttl{cursor:pointer;border-radius:6px}#v-assistir .tvttl:focus-visible{outline:2px solid var(--ia-pri);outline-offset:2px}
+.ia-pop{position:fixed;z-index:9999;background:#1d2229;border:1px solid var(--ia-ln);border-radius:var(--r1);box-shadow:var(--sh2);padding:10px 12px;font-size:var(--t-m);line-height:1.45;color:var(--tx2);animation:iaUp .18s var(--ia-ez) both}
+.ia-pop b{display:block;color:var(--tx);margin-bottom:2px}
+#v-assistir .tvboard{grid-template-columns:26px minmax(0,1fr)!important}
+#v-assistir .tvbar span{font:700 11px/1 var(--font)!important;color:#1b1d21!important;top:auto!important;bottom:6px!important;letter-spacing:-.02em}
+#v-assistir .tvbar.ia-neg span{color:#e8edf3!important}
+#v-assistir .tvbar.ia-flip{align-items:flex-start!important}
+#v-assistir .tvbar.ia-neg:not(.ia-flip) span,#v-assistir .tvbar.ia-flip:not(.ia-neg) span{top:6px!important;bottom:auto!important}
+#v-assistir .tvclk:not(.on){background:transparent!important;color:var(--tx2)!important;box-shadow:inset 0 0 0 1px var(--ia-ln)}
+@media(max-width:600px){
+ #v-assistir #tvCh{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:4px;width:100%}
+ #v-assistir #tvCh button{flex:1 1 auto;justify-content:center;padding:8px 6px;font-size:13px}
+ #v-assistir #tvCh button svg{display:none}
+}
+@media(max-width:350px){#v-assistir #tvCh button{padding:8px 4px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ia-pop{animation:none}}
+#v-assistir .tvrt{flex:none}
+@media(max-width:1100px){#v-inicio.hv2 .hm-path>svg:last-child{display:none}#cupBox .bracket .bp>.small{display:none}}
+@media(max-width:360px){#v-inicio.hv2 #potdGo{padding:0 12px!important}#v-inicio.hv2 #potdGo .ia-pg-m{flex:none}}
 /* ia:css:end */
 @keyframes wSurp{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-5px) scale(1.03)}40%{transform:translateY(0) scale(.99)}}
 @media (prefers-reduced-motion:reduce){img.fen[data-m]{animation:none!important}}
@@ -4637,7 +4731,7 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 
   <!-- TORNEIOS -->
   <section class="view" id="v-torneios" hidden>
-   <h1>Torneios</h1><p class="sub">Copas eliminatórias contra os bots, torneios presenciais com seus amigos e torneios online acontecendo agora.</p>
+   <h1>Torneios</h1><p class="sub">Copas contra bots, com amigos e online.</p>
    <div class="seg" id="trTabs" style="max-width:560px"><button class="on" data-t="cup">Copa contra bots</button><button data-t="fr">Com amigos</button><button data-t="on">Online</button></div>
    <div id="tr_cup"><div class="card" style="margin-bottom:14px"><div class="row" style="gap:16px;align-items:flex-end"><div style="flex:1;min-width:220px"><label class="f" style="margin-top:0">Divisão</label><div class="seg" id="cupTier" style="margin:0"><button class="on" data-t="ini">Iniciante</button><button data-t="int">Intermediário</button><button data-t="adv">Avançado</button><button data-t="mes">Mestres</button></div></div><div style="min-width:220px"><label class="f" style="margin-top:0">Tempo</label><div class="seg" id="cupTc" style="margin:0"><button class="on" data-t="0">Livre</button><button data-t="180">3 min</button><button data-t="600">10 min</button></div></div><button class="btn pri" id="cupNewBtn"><svg class="i" data-i="trophy"></svg>Criar copa</button></div></div><div class="card" id="cupBox"></div></div>
    <div id="tr_fr" hidden><div class="card" id="frBox"></div></div>
@@ -4646,7 +4740,7 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 
   <!-- ASSISTIR -->
   <section class="view" id="v-assistir" hidden>
-   <h1>Assistir</h1><p class="sub">Partidas lendárias comentadas pelo Fenrir lance a lance, xadrez ao vivo e os torneios que estão acontecendo agora.</p>
+   <h1>Assistir</h1><p class="sub">Partidas lendárias comentadas e xadrez ao vivo.</p>
    <div class="tvcard" id="tvBox"></div>
    <h2><svg class="i" data-i="crown" style="color:var(--gold)"></svg>Partidas lendárias</h2>
    <div class="grid g3" id="legGrid" style="margin-bottom:20px"></div>
@@ -5962,6 +6056,23 @@ function iaFresh(){const b=S.bot||{};return !(S.botHist||[]).length&&!(S.games||
 function iaTip(t){t=String(t||'').replace(/^(Iniciante|Intermediário|Avançado|Mentalidade|Treino):\s*/,'');const S0=t.split(/(?<=[.!?])\s+/);let o=S0[0].trim();if(o.length<30&&S0[1])o+=' '+S0[1].trim();return o.charAt(0).toUpperCase()+o.slice(1)}
 /* Início no celular: o puzzle do dia é um card; tocar no tabuleiro abre o puzzle */
 document.addEventListener('click',e=>{const p=e.target.closest('#hxPotd .potd');if(!p||!MOB.matches||e.target.closest('.potdi'))return;const g=$('#potdGo');if(g&&!g.hidden)g.click()});
+/* Torneios: sem copa, mostra a prévia da chave, o prêmio e quem pode cair; copa em andamento esconde os ajustes */
+const _iaRc=renderCup;renderCup=function(){_iaRc.apply(this,arguments);try{iaCupPv()}catch(e){}};
+function iaCupPv(){const C=S.cup,box=$('#cupBox'),tc=$('#tr_cup');if(!box||!tc)return;
+ const out=!!C&&C.rounds.flat().some(m=>m[2]&&((m[0]==='me'&&m[2]==='b')||(m[1]==='me'&&m[2]==='a')));
+ tc.classList.toggle('ia-live',!!C&&!C.done&&!out);if(C)return;
+ const T=TIERS.find(t=>t[0]===TRS.tier)||TIERS[0],mid=(T[2]+T[3])/2;let pool=BOTS.filter(b=>b.e>=T[2]&&b.e<=T[3]);if(pool.length<7)pool=BOTS.slice().sort((a,b)=>Math.abs(a.e-mid)-Math.abs(b.e-mid)).slice(0,7);
+ pool=pool.slice().sort((a,b)=>a.e-b.e);const lo=pool[0].e,hi=pool[pool.length-1].e;
+ const e0='<div class="bp ia-e"><i></i><s></s></div>',me=`<div class="bp">${pAv('me')}<span class="nm1">${esc(S.name||'Você')}</span></div>`;
+ const RN=['Quartas de final','Semifinal','Final'];
+ const br=`<div class="bracket ia-pv" aria-hidden="true">${[4,2,1].map((n,ri)=>`<div class="bcol"><div class="botgrp">${RN[ri]}</div><div class="bms">${Array.from({length:n},(_,i)=>`<div class="bm${!ri&&!i?' bme':''}">${!ri&&!i?me:e0}${e0}</div>`).join('')}</div></div>`).join('')}<div class="bcol bchamp"><div class="botgrp">Campeão</div><div class="bms"><div class="bm ia-ch">${icon('trophy')}</div></div></div></div>`;
+ box.innerHTML=`<div class="ia-cph"><div><h3>Copa ${esc(T[1])}</h3><div class="ia-cpm">8 jogadores · mata-mata · ${TRS.tc?TRS.tc/60+' min por jogador':'sem relógio'}</div></div><div class="ia-prize">${icon('trophy')}<span><b>+150 XP</b> e um troféu para o campeão${S.cups?` · você tem ${S.cups}`:''}</span></div></div><div class="ia-pool"><span class="ia-pl">Sorteio entre bots de Elo ${lo} a ${hi}</span><div class="ia-avs">${pool.slice(0,10).map(b=>`<span class="ia-av" title="${esc(b.n)} · ${b.e}">${avImg(b.id,'n','ava','width:32px;height:32px;border-radius:8px')}</span>`).join('')}</div></div>${br}`}
+['#cupTier','#cupTc'].forEach(s=>{const el=$(s);if(el)el.addEventListener('click',()=>setTimeout(()=>{if(!S.cup)iaCupPv()},0))});
+/* Assistir: o selo do título (GM, IM…) explica o que é num toque */
+function iaPopX(){const o=document.querySelector('.ia-pop');if(o)o.remove();return !!o}
+document.addEventListener('click',e=>{const b=e.target.closest('#v-assistir .tvttl');const had=iaPopX();if(!b||had)return;const T=TTL[b.textContent.trim()];if(!T)return;const r=b.getBoundingClientRect(),d=document.createElement('div'),w=Math.min(280,innerWidth-24);d.className='ia-pop';d.setAttribute('role','tooltip');d.innerHTML=`<b>${esc(T[0])}</b>${esc(T[1])}`;d.style.width=w+'px';d.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px';document.body.appendChild(d);const hh=d.offsetHeight;d.style.top=(r.bottom+8+hh>innerHeight-8?Math.max(8,r.top-8-hh):r.bottom+8)+'px'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')iaPopX();else if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('#v-assistir .tvttl')){e.preventDefault();e.target.click()}});
+addEventListener('scroll',e=>{const t=e.target;if(document.querySelector('.ia-pop')&&(t===document||(t.contains&&t.contains($('#v-assistir')))))iaPopX()},{capture:true,passive:true});addEventListener('hashchange',()=>iaPopX());
 /* ia:js:end */
 function nextTip(){const r=S.cr||(S.pr?S.pr-200:800);const lv=r<1100?'b':r<1700?'i':'a';const L=TIPS2.t;let seen=S.tip2Seen||[];if(seen.length>=L.length-5)seen=[];let pool=L.map((x,i)=>[x,i]).filter(([x,i])=>!seen.includes(i));const mine=pool.filter(([x])=>x.l===lv||x.l==='m');if(mine.length&&Math.random()<.75)pool=mine;const [x,k]=pool[Math.floor(Math.random()*pool.length)];seen.push(k);S.tip2Seen=seen;save();return iaTip(x.t)}
 const SESS={start:Date.now(),homeN:0,lastTip:null,from:null};
@@ -7305,7 +7416,7 @@ function cupAdvance(){const C=S.cup;let r=C.rounds[C.rounds.length-1];
 function cupMyMatch(){const C=S.cup;if(!C||C.done)return null;const r=C.rounds[C.rounds.length-1];const mi=r.findIndex(m=>!m[2]&&(m[0]==='me'||m[1]==='me'));return mi<0?null:{ri:C.rounds.length-1,mi,m:r[mi]}}
 function renderCup(){const C=S.cup,el=$('#cupBox');if(!C){el.innerHTML=`<p class="mut" style="margin:0">Nenhuma copa em andamento. Escolha a divisão e o tempo e crie a sua.</p>`;return}
  var RN=['Quartas de final','Semifinal','Final'];const my=cupMyMatch();const out=C.rounds.flat().some(m=>m[2]&&((m[0]==='me'&&m[2]==='b')||(m[1]==='me'&&m[2]==='a')));
- el.innerHTML=`<div class="row between" style="margin-bottom:12px"><div><h3 style="margin:0">Copa ${esc(C.name)}</h3><div class="small mut">${C.tc?C.tc/60+' min por jogador':'Sem relógio'} · eliminatória com 8 jogadores</div></div>${C.done?`<span class="tag" style="background:var(--gold);color:#3a2600">${icon('trophy','width:13px;height:13px')}Campeão: ${esc(tpName(C.champ))}</span>`:out?'<span class="tag">Você foi eliminado</span>':''}</div>
+ el.innerHTML=`<div class="row between" style="margin-bottom:12px"><div><h3 style="margin:0">Copa ${esc(C.name)}</h3><div class="small mut">8 jogadores · mata-mata · ${C.tc?C.tc/60+' min por jogador':'sem relógio'}</div></div>${C.done?`<span class="tag" style="background:var(--gold);color:#3a2600">${icon('trophy','width:13px;height:13px')}Campeão: ${esc(tpName(C.champ))}</span>`:out?'<span class="tag">Você foi eliminado</span>':''}</div>
  <div class="bracket">${[0,1,2].map(ri=>`<div class="bcol"><div class="botgrp">${RN[ri]}</div><div class="bms">${(C.rounds[ri]||Array(4>>ri).fill([null,null,null])).map(m=>`<div class="bm${m[0]==='me'||m[1]==='me'?' bme':''}">${[0,1].map(k=>{const id=m[k];if(!id)return `<div class="bp mut">a definir</div>`;const win=m[2]&&((k===0&&m[2]==='a')||(k===1&&m[2]==='b'));const lose=m[2]&&!win;return `<div class="bp${win?' win':''}${lose?' lose':''}">${pAv(id)}<span class="nm1">${esc(tpName(id))}</span><span class="small mut">${pElo(id)}</span>${win?icon('check','width:15px;height:15px;color:var(--g)'):''}</div>`}).join('')}</div>`).join('')}</div></div>`).join('')}<div class="bcol bchamp"><div class="botgrp">Campeão</div><div class="bms">${C.champ?`<div class="bm champ">${pAv(C.champ,'width:56px;height:56px;border-radius:14px')}<b>${esc(tpName(C.champ))}</b>${icon('trophy','width:22px;height:22px;color:var(--gold)')}</div>`:`<div class="bm" style="opacity:.5;display:grid;place-items:center;min-height:90px">${icon('trophy','width:28px;height:28px;color:var(--gold)')}</div>`}</div></div></div>
  <div class="row" style="margin-top:14px">${my?`<button class="btn pri lg" id="cupPlay">${icon('swords')}Jogar: ${RN[my.ri]} contra ${esc(tpName(my.m[0]==='me'?my.m[1]:my.m[0]))}</button>`:''}${C.done||out?`<button class="btn" id="cupAgain">${icon('rotate-ccw')}Nova copa</button>`:''}<button class="btn ghost sm" id="cupQuit">${C.done?'Fechar':'Abandonar copa'}</button></div>`;
  const pb=$('#cupPlay');if(pb)pb.onclick=()=>cupPlayNext();window.cupPlayNext=()=>{const C=S.cup,my=cupMyMatch();if(!C||!my)return;const opp=my.m[0]==='me'?my.m[1]:my.m[0];PL.cup={ri:my.ri,mi:my.mi};PL.tc=C.tc;PL.inc=0;setSeg('#tcTabs','t',String(C.tc));location.hash='jogar';setTimeout(()=>{startGame(false,null,opp);PL.cup={ri:my.ri,mi:my.mi};playCoach.say(`<b>${RN[my.ri]} da Copa ${esc(C.name)}.</b> Vença para avançar. Empate leva a uma partida de desempate.`,'h','info')},80)};
@@ -7337,7 +7448,7 @@ function renderFr(){const F=S.fr,el=$('#frBox');if(!F){el.innerHTML=`<p class="s
 async function trOnline(){const el=$('#trOnList');if(!onWeb){el.innerHTML='<p class="small mut" style="margin:0">A lista de torneios ao vivo aparece no site do GitHub (o app do Claude bloqueia o acesso ao Lichess).</p>';return}
  el.innerHTML='<p class="small mut" style="margin:0">Carregando torneios…</p>';
  try{const j=await (await fetch('https://lichess.org/api/tournament')).json();const L=[...(j.started||[]),...(j.created||[])].slice(0,12);
-  el.innerHTML=L.map(t=>`<a class="li" href="https://lichess.org/tournament/${encodeURIComponent(t.id)}" target="_blank" rel="noopener"><span><b>${esc(t.fullName||'Torneio')}</b><br><span class="small mut">${t.clock?Math.round(t.clock.limit/60)+'+'+t.clock.increment:''} · ${t.nbPlayers||0} jogadores${t.status===20?' · <b style="color:var(--red)">AO VIVO</b>':''}</span></span>${icon('chevron-right')}</a>`).join('')||'<p class="mut small" style="margin:0">Nenhum torneio agora.</p>'}
+  el.innerHTML=L.map(t=>`<a class="li" href="https://lichess.org/tournament/${encodeURIComponent(t.id)}" target="_blank" rel="noopener"><span><b>${esc(t.fullName||'Torneio')}</b><br><span class="small mut">${t.clock?Math.round(t.clock.limit/60)+'+'+t.clock.increment:''} · ${t.nbPlayers||0} jogadores${t.status===20?' · <b style="color:var(--red)">ao vivo</b>':''}</span></span>${icon('chevron-right')}</a>`).join('')||'<p class="mut small" style="margin:0">Nenhum torneio agora.</p>'}
  catch(e){el.innerHTML='<p class="small mut" style="margin:0">Não consegui carregar agora.</p>'}}
 VIEWS.torneios={enter(){renderCup();renderFr()}};
 $('#cupNewBtn').onclick=()=>{if(S.cup&&!S.cup.done){const M=modal(`<div class="big" style="font-size:28px">Começar outra copa?</div><p class="sub">A copa atual será abandonada.</p><div class="row"><button class="btn pri" style="flex:1" id="cnY">Criar nova</button><button class="btn" style="flex:1" data-close>Manter</button></div>`);M.el.querySelector('#cnY').onclick=()=>{M.close();cupNew()}}else cupNew()};
@@ -7385,9 +7496,9 @@ function tvSan(P,lm){if(!lm)return '';const f=lm.slice(0,2),t=lm.slice(2,4),pr=l
 function tvPlayer(p,side,full){const u=p.user||{},I=TV.U[(u.name||'').toLowerCase()],pf=I&&I.profile||{},T=TTL[u.title];const fc=String(pf.flag||pf.country||'').toLowerCase();const flag=/^[a-z]{2}(-[a-z]{3})?$/.test(fc)?`<img src="https://flagcdn.com/w40/${fc}.png" alt="${esc(fc.toUpperCase())}" onerror="this.remove()">`:'';const prf=I&&I.perfs||{};
  const rt=[['bullet','Bala'],['blitz','Blitz'],['rapid','Rápida'],['classical','Clássica']].filter(([k])=>prf[k]&&prf[k].games>20).map(([k,n])=>`<span><b>${prf[k].rating}</b>${n}</span>`).join('');
  const on=TV.turn===p.color[0]&&TV.fen;return `<div class="tvpl${on?' on':''}" data-side="${side}"><div class="tvpl-top"><span class="tvav${u.title?' ttl':''}" style="--h:${hashStr(u.name||'?')%360}">${TVAV[(u.name||'').toLowerCase()]?`<img class="tvface" src="${esc(TVAV[(u.name||'').toLowerCase()])}" alt="" referrerpolicy="no-referrer">`:`<span class="tvini">${esc((u.name||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`}${flag?`<i class="tvflag">${flag}</i>`:''}</span>
- <div class="tvnm"><div>${u.title?`<span class="tvttl" title="${T?esc(T[0]):''}">${esc(u.title)}</span>`:''}<b>${esc(u.name||'Anônimo')}</b><span class="tvrt">${p.rating||''}</span></div><span class="small mut">${esc(pf.realName||pf.fullName||[pf.firstName,pf.lastName].filter(Boolean).join(' ')||'')}${I&&I.count?` · ${I.count.all.toLocaleString('pt-BR')} partidas`:''}</span></div>
+ <div class="tvnm"><div>${u.title?`<span class="tvttl" role="button" tabindex="0" aria-label="${T?esc(T[0]):esc(u.title)}">${esc(u.title)}</span>`:''}<b>${esc(u.name||'Anônimo')}</b><span class="tvrt">${p.rating||''}</span></div><span class="small mut">${esc(pf.realName||pf.fullName||[pf.firstName,pf.lastName].filter(Boolean).join(' ')||'')}${I&&I.count?` · ${I.count.all.toLocaleString('pt-BR')} partidas`:''}</span></div>
  ${full?'':`<span class="tvclk${on?' on':''}" data-tvc="${p.color[0]}">${tvClk(p.seconds)}</span>`}</div>
- ${full&&(T||rt||pf.bio)?`<div class="tvabout">${T?`<div><b>${esc(u.title)} · ${T[0]}</b><span class="small mut"> — ${T[1]}</span></div>`:''}${pf.bio?`<div class="small mut tvbio">“${esc(pf.bio.slice(0,160))}${pf.bio.length>160?'…':''}”</div>`:''}${rt?`<div class="tvrts">${rt}</div>`:''}${I?`<a class="small" href="https://lichess.org/@/${esc(u.name)}" target="_blank" rel="noopener">Ver perfil no Lichess ${icon('external-link')}</a>`:''}</div>`:''}</div>`}
+ ${full&&(rt||pf.bio||I)?`<div class="tvabout">${pf.bio?`<div class="small mut tvbio">“${esc(pf.bio.slice(0,160))}${pf.bio.length>160?'…':''}”</div>`:''}${rt?`<div class="tvrts">${rt}</div>`:''}${I?`<a class="small" href="https://lichess.org/@/${esc(u.name)}" target="_blank" rel="noopener">Ver perfil no Lichess ${icon('external-link')}</a>`:''}</div>`:''}</div>`}
 function tvDraw(){const P=TV.P;if(!P||!$('#tvTop')||!$('#tvBot'))return;const w=P.find(p=>p.color==='white'),bl=P.find(p=>p.color==='black');const top=TV.b.flip?w:bl,bot=TV.b.flip?bl:w;$('#tvTop').innerHTML=tvPlayer(top,'t');$('#tvBot').innerHTML=tvPlayer(bot,'b');const A=$('#tvAbout');if(A)A.innerHTML=tvPlayer(w,'w',1)+tvPlayer(bl,'k',1);
  const L=$('#tvMoves');if(L){let h='';for(let i=0;i<TV.mv.length;i+=2)h+=`<span class="n">${TV.n0+i/2}.</span><span>${TV.mv[i]||''}</span><span>${TV.mv[i+1]||''}</span>`;L.innerHTML=h||'<span class="n" style="grid-column:1/-1">Aguardando lances…</span>';L.scrollTop=L.scrollHeight}}
 const NAR={busy:0,next:0,last:''};
@@ -7410,7 +7521,7 @@ function tvComment(e,p,bm){const sp=tvSpeed(),fast=sp==='bullet'||sp==='blitz';c
  if(nmv>3)tvNarrate(rnd(opts),1)}
 function tvAge(){const el=$('#tvSay');if(!el||NAR.ply==null)return;const age=TV.mv.length-NAR.ply,fast=['bullet','blitz'].includes(tvSpeed());if(age>=(fast?2:4))el.classList.add('old');if(age>=(fast?5:8)){el.innerHTML='<span class="mut">Acompanhando a partida…</span>';el.classList.remove('old');NAR.ply=null;NAR.last='';NAR.busy=0}}
 async function tvEval(fen){try{const c0=new Chess(fen);if(c0.game_over()){TV.turn=null;$('#tvEvT').innerHTML=`<b>${c0.in_checkmate()?'Xeque-mate.':'Partida empatada.'}</b>`;$('#tvBar').style.height=c0.in_checkmate()?(c0.turn()==='w'?'0%':'100%'):'50%';$('#tvEvN').textContent=c0.in_checkmate()?'#':'½';const el=$('#tvSay');if(el){el.innerHTML=c0.in_checkmate()?'<b>Xeque-mate!</b> Fim de jogo.':'Empate.';NAR.mate=false}return}}catch(e){}const t=++TV.tok;TVE.cancel();const ok=await TVE.start();if(!ok)return;const r=await TVE.search(fen,{movetime:1400,multipv:1});if(!r||t!==TV.tok||!r.lines[0]||!$('#tvBar'))return;const e=toW(r.lines[0],fen.split(' ')[1]);const p=wp(e);if(NAR.mate&&e.m==null){const el=$('#tvSay');if(el){el.innerHTML='<span class="mut">O mate escapou. Segue o jogo.</span>';NAR.mate=false;NAR.ply=TV.mv.length}}
- $('#tvBar').style.height=(p*100).toFixed(1)+'%';$('#tvEvN').textContent=evTxt(e);const d=e.m!=null?(e.m>0?'Brancas têm mate':'Pretas têm mate'):Math.abs(e.cp)<40?'Posição equilibrada':Math.abs(e.cp)<150?(e.cp>0?'Brancas um pouco melhor':'Pretas um pouco melhor'):(e.cp>0?'Brancas bem melhor':'Pretas bem melhor');
+ $('#tvBar').style.height=(p*100).toFixed(1)+'%';$('#tvEvN').textContent=evTxt(e);{const bb=$('#tvBar').parentNode;bb.classList.toggle('ia-neg',p<.5);bb.classList.toggle('ia-flip',!!(TV.b&&TV.b.flip))}const d=e.m!=null?(e.m>0?'Brancas têm mate':'Pretas têm mate'):Math.abs(e.cp)<40?'Posição equilibrada':Math.abs(e.cp)<150?(e.cp>0?'Brancas um pouco melhor':'Pretas um pouco melhor'):(e.cp>0?'Brancas bem melhor':'Pretas bem melhor');
  let bm='';try{bm=san(fen,r.best)}catch(_){bm=''}$('#tvEvT').innerHTML=`<b>${d}</b>${bm?` · motor sugere <b>${esc(bm)}</b>`:''}`;
  tvComment(e,p,bm);TV.prevP=p}
 async function tvStart(ch){TV.ch=ch||TV.ch;try{TV.ctl&&TV.ctl.abort()}catch(e){}clearInterval(TV.tick);TV.P=null;TV.mv=[];TV.fen=null;TV.prevP=null;const box=$('#tvBox');
@@ -7419,7 +7530,7 @@ async function tvStart(ch){TV.ch=ch||TV.ch;try{TV.ctl&&TV.ctl.abort()}catch(e){}
  <div class="tvgrid"><div class="tvleft"><div id="tvTop"></div><div class="tvboard"><div class="tvbar"><i id="tvBar" style="height:50%"></i><span id="tvEvN">0.0</span></div><div id="tvBoard"></div></div><div id="tvBot"></div></div>
  <div class="tvside"><div class="tvnar"><img src="${MASCOT.full||MASCOT.n}" alt="" class="tvnarimg"><div class="cb" style="flex:1"><span class="who">Fenrir · narrador</span><span class="tx" id="tvSay">Assistindo pela TV do Lichess. Eu comento os momentos importantes.</span></div></div><div class="tvev"><span class="small mut">Avaliação do Stockfish ao vivo</span><div id="tvEvT" class="small" style="margin-top:4px">Calculando…</div></div>
  
- <div class="moves" id="tvMoves" style="max-height:180px"></div><span class="small mut" style="letter-spacing:1.5px;text-transform:uppercase;font-weight:800">Quem está jogando</span><div id="tvAbout" class="tvabt"></div><p class="small mut" style="margin:0">Partidas trocam sozinhas quando uma termina.</p></div></div>`;
+ <div class="moves" id="tvMoves" style="max-height:180px"></div><span class="ia-lbl">Quem está jogando</span><div id="tvAbout" class="tvabt"></div><p class="small mut" style="margin:0">Partidas trocam sozinhas quando uma termina.</p></div></div>`;
  $('#tvCh').onclick=e=>{const b=e.target.closest('[data-c]');if(b){snd('click');tvStart(b.dataset.c)}};
  TV.b=Board($('#tvBoard'),{can:()=>false});TV.tick=setInterval(()=>{if(!TV.P||!TV.turn)return;const p=TV.P.find(x=>x.color[0]===TV.turn);if(p&&p.seconds>0){p.seconds--;const el=document.querySelector(`[data-tvc="${TV.turn}"]`);if(el){el.textContent=tvClk(p.seconds);el.classList.toggle('low',p.seconds<20)}}},1000);
  const ctl=new AbortController();TV.ctl=ctl;
@@ -7516,7 +7627,7 @@ function mgGrid(){const box=$('#mgGrid');if(!box)return;const X=mgSt(),dy=mgDail
  let top=$('#mgTop');if(!top){top=document.createElement('div');top.id='mgTop';box.before(top)}
  top.innerHTML=`<button class="mgday" data-g="${dy.id}" style="--c:${dy.c}"><div class="mgd mid" data-demo="${dy.id}"></div><div class="mgday-t"><small>${icon('calendar')}Jogo do dia${done?' · feito hoje':' · XP em dobro'}</small><b>${dy.n}</b><span>${dy.d}</span><em>${icon('play')}${done?'Jogar de novo':'Jogar agora'}</em></div></button>
  <div class="mgcats" id="mgCats">${[['all','Todos'],...Object.entries(MGCAT).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button class="${MGF===k?'on':''}" data-mgf="${k}">${n}</button>`).join('')}</div>`;
- box.className='mgcards';box.innerHTML=MG.filter(m=>MGF==='all'||m.cat===MGF).map(m=>{const rec=S.mg[m.id]||0,pl=X.p[m.id]||0;return `<button class="mgk" data-g="${m.id}" style="--c:${m.c}"><div class="mgd" data-demo="${m.id}"></div><div class="mgk-b"><small>${MGCAT[m.cat][0]}${m.nw&&!pl?'<i class="mgnew">Novo</i>':''}</small><h3>${m.n}</h3><p>${m.d}</p><div class="mgk-f">${medHtml(m.id,rec)}<span>Recorde <b>${rec}</b></span></div></div></button>`}).join('');
+ box.className='mgcards';box.innerHTML=MG.filter(m=>MGF==='all'||m.cat===MGF).map(m=>{const rec=S.mg[m.id]||0,pl=X.p[m.id]||0;return `<button class="mgk" data-g="${m.id}" style="--c:${m.c}"><div class="mgd" data-demo="${m.id}"></div><div class="mgk-b"><small>${MGCAT[m.cat][0]}</small><h3>${m.n}</h3><p>${m.d}</p><div class="mgk-f">${pl||rec?`${medHtml(m.id,rec)}<span>Recorde <b>${rec}</b></span>`:'<span class="mgk-new">Novo</span>'}</div></div></button>`}).join('');
  mgDemoMount()}
 $('#mgList').onclick=e=>{const f=e.target.closest('[data-mgf]');if(f){MGF=f.dataset.mgf;snd('click');mgGrid();return}const c=e.target.closest('[data-g]');if(c){snd('click');mgOpen(c.dataset.g)}};
 $('#mgBack').onclick=()=>{mgStop();G.g=null;G.ended=true;$('#mgList').hidden=false;$('#mgRun').hidden=true;mgGrid()};
@@ -7531,7 +7642,7 @@ function mgOpen(id){G.g=MG.find(m=>m.id===id);if(!G.g)return;G.ended=true;$('#mg
  ${dy?'<p class="mgin-day">Jogo do dia: a primeira partida hoje vale XP em dobro.</p>':''}
  <button class="btn pri lg wide" id="mgGo">${icon('play')}Começar</button></div>`;
  G.flip=false;if(id==='coord')seg('#coordSide',d=>G.flip=d.c==='b');$('#mgGo').onclick=mgStart;
- $('#mgSide').innerHTML=`<div class="mgsh" style="--c:${G.g.c}"><span class="mgi">${icon(G.g.i)}</span><div><small>Objetivo</small><b>${G.g.d}</b></div></div><p class="small mut" style="margin:10px 0 0">${(X.p[id]||0)?`Você já jogou ${X.p[id]} vez${X.p[id]>1?'es':''}. ${MEDN[mgMedal(id,best)]}${mgMedal(id,best)?' conquistado':''}.`:'Primeira vez aqui. Leia o passo a passo ao lado e bora.'}</p>`;
+ $('#mgSide').innerHTML=`<div class="mgsh" style="--c:${G.g.c}"><span class="mgi">${icon(G.g.i)}</span><div><small>Objetivo</small><b>${G.g.d}</b></div></div><p class="small mut" style="margin:10px 0 0">${(X.p[id]||0)?`Você já jogou ${X.p[id]} vez${X.p[id]>1?'es':''}. ${MEDN[mgMedal(id,best)]}${mgMedal(id,best)?' conquistado':''}.`:'Primeira vez aqui. Leia os passos e bora.'}</p>`;
  $('#mgHud').innerHTML='';mgDemoMount();window.scrollTo(0,0)}
 function mgReset(){mgStop();G.can=null;G.dests=null;G.onMove=null;G.onClick=null;G.hudX='';bMg.arrows=[];bMg.marks={};bMg.badge=null;bMg.hide=false;bMg.setFlip(false);$('#bMg').classList.remove('nocoord','blind','shooting');const l=$('#mgFx');if(l)l.innerHTML=''}
 function mgStop(){clearInterval(G.t);G.t=null}
@@ -7543,7 +7654,7 @@ function mgNums(map){const l=mgLayer();l.querySelectorAll('.mgnum').forEach(x=>x
 const mgMul=()=>G.streak>=10?3:G.streak>=5?2:1;
 function mgFb(html,k){const e=$('#mgFb');if(e){e.className='mgfb '+(k||'');e.innerHTML=html}}
 function mgQ(html){const e=$('#mgQ');if(e)e.innerHTML=html}
-function mgPanel(html){$('#mgSide').innerHTML=`<div class="mgsh" style="--c:${G.g.c}"><span class="mgi">${icon(G.g.i)}</span><div><small>${G.g.n}</small><b>${G.g.d}</b></div></div><div class="mgq" id="mgQ">${html||''}</div><p class="mgfb" id="mgFb"></p>`}
+function mgPanel(html){$('#mgSide').innerHTML=`<div class="mgsh mgsh1" style="--c:${G.g.c}"><span class="mgi">${icon(G.g.i)}</span><div><b>${G.g.n}</b></div></div><div class="mgq" id="mgQ">${html||''}</div><p class="mgfb" id="mgFb"></p>`}
 function mgOk(pts=1,sq,msg){G.hits++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);const mul=mgMul(),gain=pts*mul;G.score+=gain;mgPop('+'+gain,sq,mul>1?'x'+mul:'');
  if(G.streak===5||G.streak===10){mgBanner('Combo x'+mul,G.streak+' acertos seguidos');snd('notify')}else snd('correct');
  if(G.g.lv&&G.g.lv<99&&G.hits%G.g.lv===0){G.lvl++;setTimeout(()=>{if(!G.ended)mgBanner('Nível '+G.lvl,G.lvTxt||'Ficou mais difícil')},G.streak===5||G.streak===10?900:150)}
@@ -7557,10 +7668,10 @@ function mgHud(){if(!G.g)return;const left=G.g.t&&G.end?Math.max(0,G.end-Date.no
 async function mgCount(){const o=$('#mgOver');o.hidden=false;for(const n of ['3','2','1','Já!']){if(!G.g||$('#mgRun').hidden)return;o.innerHTML=`<div class="mgcd${n.length>1?' go':''}" style="--c:${G.g.c}">${n}</div>`;snd(n.length>1?'start':'tick');await sleep(n.length>1?420:520)}o.hidden=true;o.innerHTML=''}
 const MGRUN={};
 async function mgStart(){const g0=G.g;if(!g0)return;G.ended=false;mgReset();$('#mgOver').hidden=true;Object.assign(G,{score:0,data:{},lastSec:-1,hits:0,miss:0,streak:0,bestStreak:0,lvl:1,lives:g0.lives||0,lvTxt:'',end:0});act();
- mgPanel('<p class="mut small" style="margin:0">Preparando…</p>');$('#mgHud').innerHTML='';$('#mgBar').hidden=!g0.t;$('#mgBar i').style.width='100%';
+ mgPanel(`<p class="mgq-t">${g0.d}</p>`);$('#mgHud').innerHTML='';$('#mgBar').hidden=!g0.t;$('#mgBar i').style.width='100%';
  try{await Promise.all([loadBand(12),loadMate1()])}catch(e){}await mgCount();if(G.g!==g0||$('#mgRun').hidden)return;
  if(g0.t){G.end=Date.now()+g0.t*1000;G.t=setInterval(mgHud,200)}MGRUN[g0.id]();mgHud()}
-function mgEnd(){if(G.ended||!G.g)return;G.ended=true;mgStop();{const sd=$('#mgSide');if(sd){sd.style.pointerEvents='none';sd.style.opacity='.55';setTimeout(()=>{sd.style.pointerEvents='';sd.style.opacity=''},50)}}G.can=()=>false;G.onClick=null;G.onMove=null;
+function mgEnd(){if(G.ended||!G.g)return;G.ended=true;mgStop();G.hudX='';try{mgHud()}catch(e){}{const sd=$('#mgSide');if(sd){sd.style.pointerEvents='none';sd.style.opacity='.55';setTimeout(()=>{sd.style.pointerEvents='';sd.style.opacity=''},50)}}G.can=()=>false;G.onClick=null;G.onMove=null;
  const g=G.g,id=g.id,prev=S.mg[id]||0,rec=G.score>prev;if(rec)S.mg[id]=G.score;S.mgn++;const X=mgSt();X.p[id]=(X.p[id]||0)+1;const daily=mgDaily().id===id&&X.dd!==today();if(daily)X.dd=today();save();
  const best=S.mg[id]||0,med=mgMedal(id,G.score);snd(rec&&G.score?'win':'draw');prog('mg');
  const nxt=med<3?Math.max(1,g.md[med]-G.score):0;
@@ -9564,7 +9675,7 @@ function arRender(){const g=$('#arGrid');if(!g)return;const best=MG.filter(m=>S.
  const dmP={1:'',3:'',5:'',6:'',8:'',10:'',25:'w',27:'w',29:'w',30:'w',32:'w',34:'w',13:'',20:'w'};
  const dm=Array.from({length:36},(_,i)=>{const d=(i+Math.floor(i/6))%2===1;return `<i class="${d?'d':''}">${d&&i in dmP?`<b class="${dmP[i]}"></b>`:''}</i>`}).join('');
  g.innerHTML=`<button class="arc" data-ar="mg"><div class="arv"><div class="mgd ar" data-demo="knight"></div></div><div class="art"><small>${MG.length} jogos rápidos</small><b>Minigames</b><span>Rota do cavalo, mate relâmpago, memória, dama comilona e mais. Medalhas e recorde em cada um.</span><em>${best?`Seu recorde: ${S.mg[best.id]} em ${esc(best.n)}`:'Nenhum recorde ainda'}</em></div>${icon('chevron-right')}</button>
- <button class="arc" data-ar="960"><div class="arv"><div class="mini" id="ar960"></div></div><div class="art"><small>Xadrez com peças embaralhadas</small><b>Xadrez 960</b><span>A fileira de trás começa sorteada. Abertura decorada não ajuda: só cálculo.</span><em>Contra ${esc(botById(PL.bot).n)} · não vale rating</em></div>${icon('chevron-right')}</button>
+ <button class="arc" data-ar="960"><div class="arv"><div class="mini" id="ar960"></div></div><div class="art"><small>Variante</small><b>Xadrez 960</b><span>A fileira de trás começa sorteada. Abertura decorada não ajuda: só cálculo.</span><em>Contra ${esc(botById(PL.bot).n)} · não vale rating</em></div>${icon('chevron-right')}</button>
  <button class="arc" data-ar="dm"><div class="arv"><div class="dmart">${dm}</div></div><div class="art"><small>4 variantes</small><b>Damas</b><span>Brasileira, internacional, americana e russa, com 8 adversários e aulas.</span><em>Rating de damas: ${Math.round(S.dmr||800)}</em></div>${icon('chevron-right')}</button>`;
  if(!AR960){AR960EL=$('#ar960');AR960=mkBoard(AR960EL,{static:true,nocoord:true})}else $('#ar960').replaceWith(AR960EL);try{AR960.set(fen960(),null,{anim:false})}catch(e){}try{mgDemoMount()}catch(e){}}
 VIEWS.arena={enter(){arRender()}};
