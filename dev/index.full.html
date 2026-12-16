@@ -3780,7 +3780,7 @@ html body.lock #learnRun #learnCoach img{width:36px!important;height:36px!import
 /* prévia de efeitos: só o dono vê (painel mantido) */
 html:not(.bcown) #prevFxCard{display:none!important}
 img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-position:50% 30%;transform:scale(1.0);clip-path:circle(47% at 50% 50%)}
-@media (min-width:981px){
+@media (min-width:901px){
 #learnRun .side{background:var(--s2);border-radius:10px;padding:0!important;gap:0!important;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px #0006;align-self:stretch}
 #learnRun .lshead{background:var(--s2);padding:14px 16px 10px;color:#a09e9a;font:700 12px/1 var(--font)}
 #learnRun .lsteps{background:var(--s2);padding:0 16px 14px;margin:0;border-bottom:1px solid #ffffff0a}
@@ -3800,7 +3800,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 #learnRun #learnBtns .btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brd)}
 }
 
-@media (min-width:981px){#learnRun .xbar .prog i{background:var(--g)!important}#learnRun .lsteps i,#learnRun .lsteps>*{border-radius:3px}#learnRun #lrTop .lrtrack{opacity:0}}
+@media (min-width:901px){#learnRun .xbar .prog i{background:var(--g)!important}#learnRun .lsteps i,#learnRun .lsteps>*{border-radius:3px}#learnRun #lrTop .lrtrack{opacity:0}}
 
 #bLearn .hx.tgt,.lt-bd .hx.tgt{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z' fill='%23f6c544' stroke='%23c98a12' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M12 5.2l1.9 3.9 3.2.5' fill='none' stroke='%23fff3c4' stroke-width='1.1' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") center/56% no-repeat!important;animation:lrStar 2.6s ease-in-out infinite!important;filter:drop-shadow(0 2px 2px #0004)}
 #bLearn .hx.tgt:nth-of-type(2n){animation-delay:-1.3s!important}
@@ -3850,6 +3850,160 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 .ltm.sel .md{outline:0!important}
 
 .ltm.done .md::after{inset:auto -3px -3px auto!important;transform:none!important;animation:none!important;opacity:1!important;border:0!important}
+
+/* ===== aulas_fx: estrelas de verdade, entrada do tabuleiro, acerto/erro, lição no celular, cartões de curso ===== */
+#bLearn .hx.tgt,.lt-bd .hx.tgt{display:none!important}
+.austars{position:absolute;inset:0;pointer-events:none;z-index:1}
+.bd.aupre{opacity:0}
+.aust,.aush,.auring,.aufx{position:absolute;width:12.5%;height:12.5%;pointer-events:none}
+.aust{display:grid;place-items:center}
+.aust::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,#ffd25c4d 0,#ffd25c1a 48%,#ffd25c00 70%);animation:auGlow 2.6s ease-in-out var(--d,0s) infinite}
+.aust>b{position:relative;display:block;width:58%;height:58%;animation:auBob 2.6s ease-in-out var(--d,0s) infinite}
+.aust svg,.aufly svg,.autally svg{display:block;width:100%;height:100%;overflow:visible}
+.aust>b svg{filter:drop-shadow(0 1px 1.5px #0005)}
+.aust .s,.aufly .s,.autally i.on .s{fill:#f6c544;stroke:#b97c0e;stroke-width:1.2;stroke-linejoin:round}
+.aust .h,.aufly .h,.autally i.on .h{fill:none;stroke:#fff3c4;stroke-width:1.1;stroke-linecap:round;opacity:.85}
+.aust.in{animation:auIn .44s cubic-bezier(.3,.7,.4,1) both}
+.aust.out{animation:auOut .22s ease-in forwards}
+@keyframes auBob{0%,100%{transform:translateY(3%)}50%{transform:translateY(-6%)}}
+@keyframes auGlow{0%,100%{opacity:.5;transform:scale(.88)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes auIn{0%{opacity:0;transform:scale(0) rotate(-70deg)}62%{opacity:1;transform:scale(1.22) rotate(6deg)}100%{opacity:1;transform:none}}
+@keyframes auOut{to{opacity:0;transform:scale(.4)}}
+.aush{background:radial-gradient(46% 15% at 50% 86%,#000b,#0000);opacity:0}
+.auring{border-radius:50%;box-shadow:inset 0 0 0 .5cqw #ffd25c;opacity:0}
+.aufx.ok{background:#5f9e3552;animation:auTint .9s ease-out forwards}
+.aufx.bad{background:rgba(217,83,74,.35);animation:auShake .3s ease-in-out,auTint 1s ease-out forwards}
+.aufx u{position:absolute;inset:6%;border-radius:50%;box-shadow:0 0 0 .5cqw currentColor;opacity:0}
+.aufx.ok u{color:#8fd35a;animation:auRing .6s cubic-bezier(.2,.7,.2,1) forwards}
+.aufx.gold u{color:#ffd25c;animation:auRing .6s cubic-bezier(.2,.7,.2,1) forwards}
+.aufx.bad u{display:none}
+@keyframes auTint{0%{opacity:0}15%,60%{opacity:1}100%{opacity:0}}
+@keyframes auShake{0%,100%{transform:none}25%{transform:translateX(-5%)}50%{transform:translateX(5%)}75%{transform:translateX(-3%)}}
+@keyframes auRing{0%{opacity:.95;transform:scale(.45)}100%{opacity:0;transform:scale(1.5)}}
+.aufly{position:fixed;z-index:9999;pointer-events:none;will-change:transform;filter:drop-shadow(0 4px 6px #0006)}
+.autally{display:inline-flex;align-items:center;gap:3px;flex:none;padding:6px 9px;border-radius:99px;background:#ffffff0f;margin-left:auto}
+.autally[hidden]{display:none!important}
+.autally i{display:block;width:18px;height:18px}
+.autally i .s{fill:#ffffff12;stroke:#ffffff45;stroke-width:1.3;stroke-linejoin:round}
+.autally i .h{display:none}
+.autally i.on .h{display:block}
+.autally i.on{animation:auSlot .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes auSlot{0%{transform:scale(.5)}60%{transform:scale(1.3)}100%{transform:none}}
+#learnCoach img{transition:box-shadow .2s}
+#learnCoach.au-no img{box-shadow:0 0 0 2px var(--s3),0 0 0 4px #d9534a!important}
+#learnCoach.au-ok img{box-shadow:0 0 0 2px var(--s3),0 0 0 4px #5f9e35!important}
+#bLearn .cr,#bLearn .cf,.lt-bd .cr,.lt-bd .cf{font-size:clamp(9px,1.8cqw,12px)!important}
+/* perguntas de escolha: cor imediata (verde com check / vermelho com x) */
+.lqo .btn{min-height:46px;position:relative;transition:background .15s,border-color .15s,opacity .2s}
+#lrQ .lqo .btn.ok,#lrQ .lqo .btn.no{opacity:1!important;color:#fff!important;text-decoration:none!important;padding-right:42px}
+#lrQ .lqo .btn.ok{background:#5f9e3540!important;border:1px solid #5f9e35!important;animation:auPop .36s cubic-bezier(.3,1.5,.5,1)}
+#lrQ .lqo .btn.no{background:#d9534a33!important;border:1px solid #d9534a!important;animation:auNo .3s ease-in-out}
+#lrQ .lqo .btn.ok::after,#lrQ .lqo .btn.no::after{content:"";position:absolute;right:12px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#5f9e35 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+#lrQ .lqo .btn.no::after{background:#d9534a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/13px no-repeat}
+.lqo .btn:disabled:not(.ok):not(.no){opacity:.5}
+@keyframes auPop{50%{transform:scale(1.025)}}
+@keyframes auNo{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion:reduce){.aust::before,.aust>b,.aust.in,.aufx u,.autally i.on,.lqo .btn.ok,.lqo .btn.no{animation:none!important}.aufx.bad{animation:auTint 1s ease-out forwards!important}}
+.noanim .aust::before,.noanim .aust>b{animation:none!important}
+/* rótulos sem caixa alta espaçada */
+.lt-c p small,.ltm .lb small,.lt-mi small,.lt-pc,#learnRun .lrl-h span,#learnRun .coach .who,#v-aberturas .lnew{text-transform:none!important;letter-spacing:0!important}
+.lt-c p small,.ltm .lb small,.lt-mi small{font-size:12.5px!important;font-weight:700!important}
+.lt-pc{font-size:12px!important}
+#learnRun .lshead{font-size:13px!important}
+#learnBox>.row .small[style],#endBox>.row .small[style]{text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
+/* trilha: chips de unidade e respiro no topo */
+.lt-u{display:flex;gap:6px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:none;flex:none}
+.lt-u::-webkit-scrollbar{display:none}
+.lt-u button{flex:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:99px;border:1px solid #ffffff14;background:transparent;color:var(--mut);font:700 13px/1 var(--font);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.lt-u button i{width:8px;height:8px;border-radius:50%;background:var(--uc)}
+.lt-u button svg{width:14px;height:14px;color:var(--uc);stroke-width:3}
+.lt-u button:hover{color:#fff;border-color:#ffffff2e}
+.lt-u button.on{background:color-mix(in srgb,var(--uc) 16%,transparent);border-color:color-mix(in srgb,var(--uc) 55%,transparent);color:#fff}
+.lt-w{padding-top:24px;-webkit-mask:linear-gradient(#0000,#000 30px,#000 calc(100% - 28px),#0000);mask:linear-gradient(#0000,#000 30px,#000 calc(100% - 28px),#0000)}
+@media (max-width:980px){
+ #lrTrail .lt-h{padding:14px 16px 0}
+ #lrTrail .lt-ti{font-size:18px}
+ #lrTrail .lt-c p{font-size:14.5px!important;line-height:1.45!important}
+ #lrTrail .lt-c img{width:46px!important;height:46px!important}
+ #lrTrail .ltm .lb{font-size:14px}
+ #lrTrail .ltm.nx .lb{font-size:15.5px}
+ #lrTrail .lt-m .nv button{width:44px;height:44px;border-radius:12px}
+ #lrTrail .lt-b{grid-template-columns:54px 1fr}
+ #lrTrail .lt-b button{height:54px}
+ #lrTrail .lt-u button{height:40px;padding:0 14px;font-size:14px}
+ /* lição no celular: tabuleiro de ponta a ponta, painel em grade fixa, Continuar sempre visível */
+ html body.lock[data-lay=lesson] main{padding-left:0!important;padding-right:0!important}
+ html body.lock[data-lay=lesson] #learnRun .lockplay>div:first-child{align-self:center;max-width:100%}
+ html body.lock[data-lay=lesson] #learnRun .hud{padding:0 12px;gap:10px!important}
+ html body.lock[data-lay=lesson] #learnRun #learnBack{width:44px!important;height:44px!important;min-height:44px!important;border-radius:12px!important}
+ html body.lock[data-lay=lesson] #learnRun #learnTitle{font-size:17px!important}
+ html body.lock[data-lay=lesson] #learnRun .lrtop:not(:has(.lrcombo.on)){display:none!important}
+ html body.lock[data-lay=lesson] #learnRun .lrtop{padding:0 12px}
+ html body.lock[data-lay=lesson] #bLearn{border-radius:2px}
+ html body.lock[data-lay=lesson] #learnRun .lockplay>.side{position:relative!important;align-self:stretch!important;display:flex!important;flex-direction:column;gap:10px!important;padding:10px 12px!important;overflow:hidden!important;width:auto!important;max-width:none!important;box-sizing:border-box}
+ html body.lock[data-lay=lesson] #learnRun .side>.lsteps{flex:none;height:44px;align-items:center;margin:0 156px 0 0!important}
+ html body.lock[data-lay=lesson] #learnRun .side>.lvbar{position:absolute!important;top:10px;right:12px;display:flex!important;gap:6px!important;overflow:visible!important}
+ html body.lock[data-lay=lesson] #learnRun .lvbar button{width:44px;height:44px!important;min-height:44px!important;padding:0!important;font-size:0!important;flex:none!important;justify-content:center;border-radius:12px!important;border:0!important;background:#ffffff0d!important}
+ html body.lock[data-lay=lesson] #learnRun .lvbar button .i{margin:0!important;width:19px;height:19px}
+ html body.lock[data-lay=lesson] #learnRun .lvbar #lvS,html body.lock[data-lay=lesson] #learnRun .lvbar .lveq{display:none!important}
+ html body.lock[data-lay=lesson] #learnRun .side>#learnCoach{flex:0 1 auto!important;min-height:84px!important;padding:12px!important;box-sizing:border-box}
+ html body.lock[data-lay=lesson] #learnRun #learnCoach .tx{font-size:15px!important;line-height:1.45!important}
+ html body.lock[data-lay=lesson] #learnRun #learnCoach img{width:40px!important;height:40px!important}
+ html body.lock[data-lay=lesson] #learnRun .side>#lrQ{flex:none;margin:0!important}
+ html body.lock[data-lay=lesson] #learnRun #lrQ .lqo{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+ html body.lock[data-lay=lesson] #learnRun #lrQ p{font-size:15px}
+ html body.lock[data-lay=lesson] #learnRun .side>#lrList,html body.lock[data-lay=lesson] #learnRun .side>.xbar,html body.lock[data-lay=lesson] #learnRun .side>.lshead{display:none!important}
+ html body.lock[data-lay=lesson] #learnRun .side>#learnBtns{flex:none;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:auto;gap:8px!important;position:static!important;margin:auto 0 0!important;padding:0!important}
+ html body.lock[data-lay=lesson] #learnRun #learnBtns .btn{width:100%;min-width:0!important;height:48px!important;min-height:48px!important;padding:0 6px!important;font-size:14px!important;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;gap:6px;flex:none!important}
+ html body.lock[data-lay=lesson] #learnRun #learnBtns .btn.pri{grid-column:span 2;height:50px!important;font-size:16px!important}
+ html body.lock[data-lay=lesson] #learnRun #learnBtns:has(.btn:nth-child(4)) .btn:not(.pri) .i{display:none}
+ html body.lock[data-lay=lesson] #learnRun .side>#learnBtns{position:sticky!important;bottom:0;z-index:3;background:var(--bg,#121418);box-shadow:0 -10px 12px -4px var(--bg,#121418)}
+ html body.lock[data-lay=lesson] #learnRun .lockplay>.side{overflow:hidden auto!important;scrollbar-width:none}
+}
+@media (max-width:380px){html body.lock[data-lay=lesson] #learnRun #learnBtns .btn:not(.pri) .i{display:none}}
+/* lição no PC: mesmo tamanho de tabuleiro da trilha, título junto do botão */
+@media (min-width:981px){
+ #learnRun .play{grid-template-columns:min(var(--ltS,660px),calc(100dvh - 150px)) var(--ltP,380px)!important;gap:20px!important;justify-content:center!important}
+ #learnRun .hud{justify-content:flex-start!important;gap:14px}
+ #learnRun #learnTitle{font-size:19px!important}
+ #learnRun .lvbar{flex-wrap:nowrap!important;gap:6px!important}
+ #learnRun .lvbar button{padding:6px 10px!important;white-space:nowrap}
+ #learnRun .lvbar #lvM{font-size:0!important;gap:0!important;width:34px;justify-content:center;padding:6px 0!important}
+ #learnRun .lvbar .lveq{margin-left:auto}
+ #learnRun #learnBtns .btn:not(.pri){height:44px}
+}
+/* faixa 901–980 (PC com zoom): duas colunas em vez de rolar */
+@media (min-width:901px) and (max-width:980px){
+ #learnRun .play{grid-template-columns:minmax(0,min(calc(100dvh - 150px),calc(100% - 336px))) 320px!important;gap:16px!important;justify-content:center!important}
+ #learnRun .hud{justify-content:flex-start!important;gap:12px}
+ #learnRun .lvbar{flex-wrap:nowrap!important;gap:6px!important}
+ #learnRun .lvbar button{padding:6px 9px!important;white-space:nowrap}
+ #learnRun .lvbar #lvS{display:none!important}
+ #learnRun .lvbar #lvM{font-size:0!important;gap:0!important;width:34px;justify-content:center;padding:6px 0!important}
+}
+.lt-u{-webkit-mask:linear-gradient(90deg,#0000,#000 14px,#000 calc(100% - 28px),#0000);mask:linear-gradient(90deg,#0000,#000 14px,#000 calc(100% - 28px),#0000);padding-right:24px}
+/* Todas as aulas: cartões de curso com progresso */
+#lessonList.lmods{gap:14px}
+#lessonList .lmod.au{background:var(--s2);border-radius:14px;padding:16px;box-shadow:inset 0 1px 0 #ffffff08}
+#lessonList .lmod.au .lmh{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 12px;padding:0;border:0}
+#lessonList .lmi{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:var(--uc);color:#fff;box-shadow:inset 0 1.5px 0 #ffffff40,0 3px 0 color-mix(in srgb,var(--uc) 60%,#000)}
+#lessonList .lmi svg{width:22px;height:22px;stroke-width:2.3}
+#lessonList .lmt b{font:800 17px/1.2 var(--font);color:#fff}
+#lessonList .lmt .small{margin-top:3px;font-size:13px;line-height:1.35}
+#lessonList .lmc{font:700 13px/1 var(--font);color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+#lessonList .lmc b{color:#fff}
+#lessonList .lmp{height:6px;border-radius:99px;background:var(--s4);overflow:hidden;margin:0 0 14px}
+#lessonList .lmp i{display:block;height:100%;border-radius:inherit;background:var(--uc)}
+#lessonList .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+#lessonList .lesson{min-height:52px;padding:8px 12px 8px 8px;background:var(--s3);border-radius:10px;gap:12px;font:600 15px/1.25 var(--font);color:var(--ink)}
+#lessonList .lesson:hover{background:var(--s4);transform:none}
+#lessonList .lesson>span:not(.ok):not(.go){flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
+#lessonList .lesson small{font:700 12px/1 var(--font);color:var(--mut);min-width:16px;font-variant-numeric:tabular-nums}
+#lessonList .lesson .ok{width:22px;height:22px;border-radius:50%;background:#5f9e35;color:#fff;display:grid;place-items:center;margin-left:auto;flex:none}
+#lessonList .lesson .ok svg{width:13px;height:13px;stroke-width:3.4}
+#lessonList .lesson .go{margin-left:auto;font:700 12.5px/1 var(--font);color:#fff;background:var(--br);padding:6px 9px;border-radius:8px;flex:none}
+#lessonList .lesson.nx{box-shadow:inset 0 0 0 1.5px var(--br)}
+/* ===== /aulas_fx ===== */
 
 /* ===== Perfil 10/12: 2 colunas limpas, medalhas, lista de brilhantes ===== */
 .pfgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:16px;align-items:start;margin-top:16px}
@@ -3906,7 +4060,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 
 .lrlist{display:none}
 @media (min-width:981px) and (max-height:799px){#learnRun .lrlist{display:none!important}}
-@media (min-width:981px){#learnRun .lrlist{display:flex;flex-direction:column;flex:1 1 0;min-height:0;margin:14px 14px 0;border-top:1px solid var(--ln);padding-top:12px}
+@media (min-width:901px){#learnRun .lrlist{display:flex;flex-direction:column;flex:1 1 0;min-height:0;margin:14px 14px 0;border-top:1px solid var(--ln);padding-top:12px}
 .lrl-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:0 6px 8px}.lrl-h b{color:var(--ink);letter-spacing:0;font-size:12px}
 .lrl-b{overflow:auto;display:flex;flex-direction:column;gap:2px;min-height:0;scrollbar-width:thin}
 .lrl-i{display:flex;align-items:center;gap:12px;padding:7px 10px;border:0;border-radius:8px;background:none;text-align:left;color:var(--ink);transition:background .15s}
@@ -8545,11 +8699,13 @@ const lmod=l=>l.m||(/^m_/.test(l.id)?'mates':/^t_/.test(l.id)?'tat':'base');
 const LCOL={g:'#7cb342',r:'#e5533f',b:'#4f8fd6',o:'#f0a02a',y:'#f4b73a'};
 function lessonList(){endList();S.learn=S.learn||{};const el=$('#lessonList');el.className='lmods';
  el.innerHTML=LMODS.map(([k,n,d])=>{const L=LESSONS.map((l,i)=>[l,i]).filter(([l])=>lmod(l)===k);if(!L.length)return'';const dn=L.filter(([l])=>S.learn[l.id]).length;
-  return `<div class="lmod" data-mod="${k}"><div class="lmh"><div><b>${n}</b>${k==='foco'?'<span class="lnew">novo</span>':''}<div class="small mut">${d}</div></div><span class="small mut">${dn}/${L.length}</span></div><div class="lessons">${L.map(([l,i])=>`<button class="lesson" data-ls="${i}"><i data-p="${l.p}"></i><span>${i+1}. ${l.n}</span>${S.learn[l.id]?`<span class="ok">${icon('check')}</span>`:''}</button>`).join('')}</div></div>`}).join('')}
+  let uc='#81b64c',ui='graduation-cap';try{uc=LMC[k]||uc;ui=LUI[k]||ui}catch(e){}const nxi=LESSONS.findIndex(l=>!S.learn[l.id]);
+  return `<div class="lmod au${dn===L.length?' all':''}" data-mod="${k}" style="--uc:${uc}"><div class="lmh"><span class="lmi">${icon(ui)}</span><div class="lmt"><b>${n}</b>${k==='foco'?'<span class="lnew">novo</span>':''}<div class="small mut">${d}</div></div><span class="lmc"><b>${dn}</b>/${L.length}</span></div><div class="lmp" aria-hidden="true"><i style="width:${dn*100/L.length}%"></i></div><div class="lessons">${L.map(([l,i])=>`<button class="lesson${S.learn[l.id]?' dn':''}${i===nxi?' nx':''}" data-ls="${i}"><i data-p="${l.p}"></i><span><small>${i+1}</small>${l.n}</span>${S.learn[l.id]?`<span class="ok">${icon('check')}</span>`:i===nxi?'<span class="go">Próxima</span>':''}</button>`).join('')}</div></div>`}).join('')}
 $('#lessonList').onclick=e=>{const b=e.target.closest('[data-ls]');if(b){snd('click');lrOpen(+b.dataset.ls)}};
 /* Aulas no PC: trilha */
 
 function ltXP(l){return l.m==='foco'?15:10}
+const LSHORT={base:'Como jogar',mates:'Mates',tat:'Táticas',fin:'Finais',peoes:'Peões',foco:'Foco'};
 const LMC={base:'#81b64c',mates:'#e5735a',tat:'#5d9cec',fin:'#e8b13a',peoes:'#3fb7a4',foco:'#a77bd9'};const LUI={base:'crown',mates:'swords',tat:'zap',fin:'flag',peoes:'target',foco:'brain'};
 function ltPopX(){document.querySelectorAll('.lt-pop').forEach(x=>x.remove());document.querySelectorAll('.ltm.sel').forEach(x=>x.classList.remove('sel'))}
 /* @js-play: inserir código novo desta área logo abaixo (escopo global do app) */
@@ -8713,7 +8869,7 @@ function ltSwitch(d){const T=$('#lrTrail');if(!T)return;T._dir=d;if(T._sx)return
  const o={duration:150,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'};
  T._an=[p.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-d*44}px)`}],o),...[...tx].map(x=>x.animate([{opacity:1},{opacity:0}],o))];
  T._sx=setTimeout(()=>{T._sx=0;lrTrail()},140)}
-function ltSize(){const T=$('#lrTrail'),V=$('#v-aberturas');if(!T||!V)return;if(innerWidth<981){const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(.74,(lw.clientWidth-8)/(parseFloat(lp.style.width)||340));lp.style.zoom=Math.abs(z-1)>.002?z.toFixed(3):''}return}const W=V.clientWidth,H=innerHeight;let P=Math.round(Math.max(300,Math.min(380,W*.32)));let Sz=Math.floor(Math.min(H-64,W-P-20,900));if(Sz<360)Sz=360;T.style.setProperty('--ltS',Sz+'px');T.style.setProperty('--ltP',P+'px');T.classList.toggle('ltc',Sz<580);const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(1,(lw.clientWidth-8)/(parseFloat(lp.style.width)||340));lp.style.zoom=z<.999?z.toFixed(3):''}}
+function ltSize(){const T=$('#lrTrail'),V=$('#v-aberturas');if(!T||!V)return;if(innerWidth<981){const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(1.1,(lw.clientWidth-4)/(parseFloat(lp.style.width)||340));lp.style.zoom=Math.abs(z-1)>.002?z.toFixed(3):''}return}const W=V.clientWidth,H=innerHeight;let P=Math.round(Math.max(300,Math.min(380,W*.32)));let Sz=Math.floor(Math.min(H-64,W-P-20,900));if(Sz<360)Sz=360;T.style.setProperty('--ltS',Sz+'px');T.style.setProperty('--ltP',P+'px');V.style.setProperty('--ltS',Sz+'px');V.style.setProperty('--ltP',P+'px');T.classList.toggle('ltc',Sz<580);const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(1,(lw.clientWidth-8)/(parseFloat(lp.style.width)||340));lp.style.zoom=z<.999?z.toFixed(3):''}}
 addEventListener('resize',()=>{clearTimeout(ltSize._t);ltSize._t=setTimeout(ltSize,80)});
 function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');window.scrollTo(0,0)}}
  S.learn=S.learn||{};const nxI=LESSONS.findIndex(l=>!S.learn[l.id]),nx=nxI<0?0:nxI;const mods=LMODS.filter(([k])=>LESSONS.some(l=>lmod(l)===k));
@@ -8724,13 +8880,14 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if
  const msg=all?`<small>Profa. Lumi</small><span>Unidade concluída! Você dominou <b>${esc(M[1])}</b>. ${nm?`Agora siga para <b>${esc(nm[1])}</b>.`:'Toque numa aula para revisar.'}</span>`:`<small>Profa. Lumi</small><span>Próxima aula: <b>${esc(cur.n)}</b>. ${esc(ltTip(cur,M))}</span>`;
  const goT=all?(nm?'Próxima unidade':'Revisar unidade'):'Começar aula';
  const _H=`<div class="lt-p"><div class="lt-h"><span class="lt-ti">${icon('graduation-cap')}Aulas</span><span class="lt-tot" title="Aulas concluídas no total"><i style="--v:${Math.round(tD*100/LESSONS.length)}"></i><span><b>${tD}</b>/${LESSONS.length} aulas</span></span></div>
+ <div class="lt-u" role="tablist" aria-label="Unidades">${mods.map(([k,n])=>{const Lk=LESSONS.filter(l=>lmod(l)===k),ok=Lk.length&&Lk.every(l=>S.learn[l.id]);return `<button type="button" role="tab" data-ltu="${k}" aria-selected="${k===LTM}" class="${k===LTM?'on':''}${ok?' ok':''}" style="--uc:${LMC[k]||'#81b64c'}">${ok?icon('check'):'<i></i>'}${esc(LSHORT[k]||n)}</button>`}).join('')}</div>
  <div class="lt-c"><img src="av/lumi_n.webp" alt="Profa. Lumi"><p>${msg}</p></div>
  <div class="lt-w" id="ltW">${ltPath(L,curI)}</div>
  <div class="lt-f"><div class="lt-m"><span class="lt-ut" style="--uc:${LMC[LTM]||'#81b64c'}">${icon(LUI[LTM]||'graduation-cap')}</span><div class="lt-mi"><small>Unidade ${mi+1} de ${mods.length}</small><b>${esc(M[1])}</b></div><div class="nv"><button type="button" data-ltm="-1" aria-label="Unidade anterior" title="Unidade anterior"${mi?'':' disabled'}>${icon('chevron-left')}</button><button type="button" data-ltm="1" aria-label="Próxima unidade" title="Próxima unidade"${nm?'':' disabled'}>${icon('chevron-right')}</button></div></div>
  <div class="lt-pb"><span class="lt-br" role="progressbar" aria-label="Progresso da unidade" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${dn}"><i style="width:${dn*100/L.length}%"></i></span><span class="ct">${dn}/${L.length} · <b>${xpD}</b>/${xpT} XP</span></div>
  <div class="lt-b"><button class="ls" type="button" id="ltList" aria-label="Todas as aulas" title="Todas as aulas e aberturas">${icon('list')}</button><button class="go" type="button" id="ltGo">${goT}</button></div></div></div>`;
  const _op=T.querySelector('.lt-p');T._sw=!!(_op&&LTB&&LTB._h&&T.contains(LTB._h));const dir=T._dir||0;T._dir=0;clearTimeout(T._sx);T._sx=0;(T._an||[]).forEach(a=>{try{a.cancel()}catch(e){}});T._an=[];
- if(T._sw)_op.outerHTML=_H;else T.innerHTML='<div class="lt-bd" id="ltBd"></div>'+_H;
+ if(T._sw)ltPatch(_op,_H);else T.innerHTML='<div class="lt-bd" id="ltBd"></div>'+_H;
  try{fillIcons&&fillIcons(T)}catch(e){}
  const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else if(bd!==LTB._h)bd.replaceWith(LTB._h)}catch(e){console.warn(e)}clearTimeout(T._t);clearTimeout(LTH);T._k=curI;ltSize();
  const an=ltAnim();ltShow(curI,dir&&an?2:0);LTB&&(LTB._p=curI);
@@ -8741,11 +8898,11 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if
   [...p.querySelectorAll('.ltm .md')].forEach((m,k)=>T._an.push(m.animate([{transform:'scale(.82)'},{transform:'none'}],{duration:340,delay:40+k*28,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'})))}
  if(T._away&&an&&T.offsetParent){try{T._an.push(T.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'}))}catch(e){}}T._away=0;
  requestAnimationFrame(()=>ltGlow(an&&(dir||!_op)));
- const hv=e=>{const b=e.target.closest('[data-lt]');const k=b?+b.dataset.lt:curI;if(k===T._k)return;T._k=k;ltHov(b?k:null);clearTimeout(T._t);T._t=setTimeout(()=>{if(LTB&&T._k!==LTB._p){LTB._p=T._k;ltShow(T._k,1)}},130)};
- T.onmouseover=hv;T.onfocusin=hv;T.onmouseleave=()=>{if(T.contains(document.activeElement)&&document.activeElement.matches('[data-lt]'))return;T._k=curI;ltHov(null);clearTimeout(T._t);T._t=setTimeout(()=>{if(LTB&&LTB._p!==curI){LTB._p=curI;ltShow(curI,1)}},130)};T.onfocusout=e=>{if(!T.contains(e.relatedTarget))T.onmouseleave()};
+ const hv=e=>{const b=e.target.closest('[data-lt]');if(!b&&e.type==='mouseover'&&e.target.closest('.lt-w'))return;const k=b?+b.dataset.lt:curI;if(k===T._k)return;T._k=k;ltHov(b?k:null);clearTimeout(T._t);T._t=setTimeout(()=>{if(LTB&&T._k!==LTB._p){LTB._p=T._k;ltShow(T._k,1)}},b?140:240)};
+ T.onmouseover=hv;T.onfocusin=hv;T.onmouseleave=()=>{if(T.contains(document.activeElement)&&document.activeElement.matches('[data-lt]'))return;T._k=curI;ltHov(null);clearTimeout(T._t);T._t=setTimeout(()=>{if(LTB&&LTB._p!==curI){LTB._p=curI;ltShow(curI,1)}},240)};T.onfocusout=e=>{if(!T.contains(e.relatedTarget))T.onmouseleave()};
  const sw=d=>{const c=mods.findIndex(m=>m[0]===LTM),t=mods[c+d];if(!t)return;LTM=t[0];ltSwitch(d)};
  T.onkeydown=e=>{if(e.target.closest('input,textarea'))return;if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target.closest('.nv')){e.preventDefault();sw(e.key==='ArrowLeft'?-1:1)}};
- T.onclick=e=>{const g=e.target.closest('[data-lgo]');if(g){snd('click');const k=+g.dataset.lgo;ltPopX();lrOpen(k);return}const b=e.target.closest('[data-lt]');if(b){snd('click');ltPop(b);return}if(!e.target.closest('.lt-pop'))ltPopX();const m=e.target.closest('[data-ltm]');if(m&&!m.disabled){snd('click');sw(+m.dataset.ltm);return}
+ T.onclick=e=>{const u=e.target.closest('[data-ltu]');if(u){const c=mods.findIndex(m=>m[0]===LTM),j=mods.findIndex(m=>m[0]===u.dataset.ltu);if(j>=0&&j!==c){snd('click');ltPopX();LTM=mods[j][0];ltSwitch(j>c?1:-1)}return}const g=e.target.closest('[data-lgo]');if(g){snd('click');const k=+g.dataset.lgo;ltPopX();lrOpen(k);return}const b=e.target.closest('[data-lt]');if(b){snd('click');ltPop(b);return}if(!e.target.closest('.lt-pop'))ltPopX();const m=e.target.closest('[data-ltm]');if(m&&!m.disabled){snd('click');sw(+m.dataset.ltm);return}
   if(e.target.closest('#ltGo')){snd('click');if(all&&nm)sw(1);else lrOpen(all?L[0][1]:curI);return}if(e.target.closest('#ltList')){snd('click');V.classList.add('lslist');window.scrollTo(0,0)}}}
 {const _ll=lessonList;lessonList=function(){const r=_ll.apply(this,arguments);try{lrTrail()}catch(e){console.warn(e)}return r}}
 {const _o=lrOpen;lrOpen=function(i){const T=$('#lrTrail'),fr=!!(T&&T.offsetParent);const r=_o.apply(this,arguments);if(fr){T._away=1;clearTimeout(T._t);clearTimeout(LTH);if(ltAnim()){const R=$('#learnRun');try{R&&R.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'})}catch(e){}}}return r}}
@@ -8868,6 +9025,111 @@ function lrDests(sq){if(LR.c){try{return LR.c.moves({square:sq,verbose:true}).ma
  if(p[1]==='R')return slide(sq,O,8);if(p[1]==='B')return slide(sq,D,8);if(p[1]==='Q')return slide(sq,[...O,...D],8);if(p[1]==='K')return slide(sq,[...O,...D],1);
  if(p[1]==='N')return slide(sq,[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],1);
  if(p[1]==='P'){const f=sq[0],r=+sq[1],o=[];const a=f+(r+1);if(r<8&&!LR.P[a]){o.push(a);const b=f+(r+2);if(r===2&&!LR.P[b])o.push(b)}return o}return[]}
+
+/* ===== aulas_fx: entrada do tabuleiro, estrelas de verdade, acerto/erro, lance ilegal explicado, Lumi reage ===== */
+const AU={fps:[],last:null,tN:0,tG:0,hv:0,op:0,enter:0};
+const auOn=()=>ltAnim()&&!document.hidden&&!document.documentElement.classList.contains('noanim');
+const AUSV='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/><path class="h" d="M12 5.4l1.8 3.7 3.1.5"/></svg>';
+function auXY(b,sq){const f=FILES.indexOf(sq[0]),r=+sq[1]-1;return b.flip?[7-f,r]:[f,7-r]}
+function auSqAt(el,b,e){const r=el.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*8),y=Math.floor((e.clientY-r.top)/r.height*8);if(x<0||x>7||y<0||y>7)return null;return FILES[b.flip?7-x:x]+((b.flip?y:7-y)+1)}
+/* FPS simples: rAF só enquanto a animação roda (nada de laço permanente) */
+function auFps(ms,tag){const t0=performance.now();let n=0,lt=t0,w=0;const f=t=>{n++;w=Math.max(w,t-lt);lt=t;if(t-t0<ms)requestAnimationFrame(f);else{const d=t-t0,r={tag,ms:Math.round(d),frames:n,fps:Math.round(n*1e3/d),worst:Math.round(w)};AU.last=r;AU.fps.push(r);if(AU.fps.length>30)AU.fps.shift();window.__auFps=AU.fps}};requestAnimationFrame(f)}
+/* estrelas: camada própria e estável (não é recriada a cada render: não pisca nem reinicia o balanço) */
+function auLayer(el){let L=el.querySelector(':scope>.austars');if(!L){L=document.createElement('div');L.className='austars';el.appendChild(L)}return L}
+function auStars(b,el){if(!b||!el||b._au)return;b._au={el,m:{}};const r0=b.render;b.render=function(){r0.apply(this,arguments);try{auStarSync(b)}catch(e){}};auStarSync(b)}
+function auStarSync(b){const A=b._au,L=auLayer(A.el),an=auOn(),want=b.hide?[]:Object.keys(b.marks||{}).filter(s=>b.marks[s]==='tgt');
+ for(const s in A.m)if(!want.includes(s)){const n=A.m[s];delete A.m[s];if(an){n.classList.add('out');setTimeout(()=>n.remove(),240)}else n.remove()}
+ for(const s of want){let n=A.m[s];const[x,y]=auXY(b,s);if(!n||!n.isConnected){n=document.createElement('i');n.className='aust';n.innerHTML='<b>'+AUSV+'</b>';n.style.setProperty('--d',(-((x*5+y*3)%8)*.33).toFixed(2)+'s');L.appendChild(n);A.m[s]=n;if(an)n.classList.add('in')}n.style.left=x*12.5+'%';n.style.top=y*12.5+'%'}}
+/* efeito numa casa: ok (pulso verde), bad (vermelho suave que treme), gold (anel da estrela) */
+function auSqFx(b,sq,k){if(!b||!b._au||!sq)return;const[x,y]=auXY(b,sq),e=document.createElement('i');e.className='aufx '+k;e.style.left=x*12.5+'%';e.style.top=y*12.5+'%';e.innerHTML='<u></u>';auLayer(b._au.el).appendChild(e);setTimeout(()=>e.remove(),1000)}
+/* Lumi reage: balança a cabeça no erro, acena no acerto; anel do avatar muda de cor */
+function auLumi(k){const c=$('#learnCoach');if(!c||$('#learnRun').hidden)return;const im=c.querySelector('img');c.classList.remove('au-ok','au-no');void c.offsetWidth;c.classList.add(k==='no'?'au-no':'au-ok');clearTimeout(AU.lt);AU.lt=setTimeout(()=>c.classList.remove('au-ok','au-no'),1200);
+ if(!im||!auOn())return;try{AU.la&&AU.la.cancel();AU.la=im.animate(k==='no'?[{rotate:'0deg'},{rotate:'-9deg',offset:.2},{rotate:'7deg',offset:.45},{rotate:'-4deg',offset:.7},{rotate:'0deg'}]:[{translate:'0 0'},{translate:'0 -5px',offset:.3},{translate:'0 0',offset:.55},{translate:'0 -2px',offset:.75},{translate:'0 0'}],{duration:k==='no'?480:440,easing:'ease-out'})}catch(e){}}
+/* placar de estrelas no topo da lição */
+function auTally(){const hud=$('#learnRun .hud');if(!hud)return;let t=$('#auTally');const n=!LR.c&&LR.stars?LR.stars.length:0;AU.tN=n;AU.tG=0;
+ if(!n){if(t)t.hidden=true;return}
+ if(!t){t=document.createElement('span');t.id='auTally';t.className='autally';t.setAttribute('role','status');hud.insertBefore(t,$('#lrClock'))}
+ t.hidden=false;t.setAttribute('aria-label',`Estrelas: 0 de ${n}`);t.innerHTML=Array.from({length:n},()=>'<i>'+AUSV+'</i>').join('')}
+/* estrela capturada: pulo + voo em arco até o placar */
+function auFly(b,sq){const A=b&&b._au;if(!A)return false;const n=A.m[sq];if(!n)return false;delete A.m[sq];auSqFx(b,sq,'gold');auLumi('ok');
+ const t=$('#auTally'),slot=t&&!t.hidden?t.children[AU.tG]:null;AU.tG++;const got=AU.tG;
+ const done=()=>{if(slot&&!slot.classList.contains('on')){slot.classList.add('on');t.setAttribute('aria-label',`Estrelas: ${got} de ${AU.tN}`)}};
+ if(!auOn()){n.remove();done();return true}
+ const s=n.querySelector('b').getBoundingClientRect(),f=document.createElement('i');f.className='aufly';f.innerHTML=AUSV;f.style.cssText=`left:${s.left}px;top:${s.top}px;width:${s.width}px;height:${s.height}px`;document.body.appendChild(f);n.remove();
+ let dx=0,dy=-s.height*1.8,sc=.6;if(slot){const q=slot.getBoundingClientRect();if(q.width){dx=q.left+q.width/2-(s.left+s.width/2);dy=q.top+q.height/2-(s.top+s.height/2);sc=q.width/s.width}}
+ const P0=[0,-10],P1=[dx*.3,Math.min(0,dy)-Math.max(56,s.height*1.2)],K=[{transform:'translate(0px,0px) scale(1) rotate(0deg)',offset:0}];
+ for(let i=0;i<=10;i++){const u=i/10,v=1-u,x=v*v*P0[0]+2*v*u*P1[0]+u*u*dx,y=v*v*P0[1]+2*v*u*P1[1]+u*u*dy;K.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(1.35+(sc-1.35)*u).toFixed(3)}) rotate(${Math.round(-14+230*u)}deg)`,offset:+(.16+.84*u).toFixed(3)})}
+ if(!slot)K[K.length-1].opacity=0;
+ const a=f.animate(K,{duration:780,easing:'cubic-bezier(.33,0,.2,1)',fill:'forwards'});const end=()=>{if(f.isConnected){f.remove();done()}};a.onfinish=end;setTimeout(end,1300);auFps(820,'estrela');return true}
+/* entrada do tabuleiro: inclinação 3D que assenta, casas em onda, peças caindo em cascata com sombra, estrelas surgindo com brilho.
+   Só transform/opacity, ≤1,2 s; mini = troca de posição (só as peças). */
+function auIntro(el,o){o=o||{};if(!el||!auOn()||!el.offsetParent)return 0;const mini=!!o.mini;
+ el.getAnimations().forEach(a=>a.cancel());(el._auA||[]).forEach(a=>{try{a.cancel()}catch(e){}});const R=el._auA=[];
+ const L=auLayer(el);L.querySelectorAll('.aush,.auring').forEach(x=>x.remove());
+ const A=(e,k,t)=>{try{R.push(e.animate(k,Object.assign({fill:'backwards'},t)))}catch(x){}};
+ const E='cubic-bezier(.16,1,.3,1)',w=(x,y)=>x+(7-y);
+ const pos=e=>{const m=/translate\(\s*(-?[\d.]+)%\s*,\s*(-?[\d.]+)%/.exec(e.style.transform||'');return m?[Math.round(m[1]/100),Math.round(m[2]/100)]:[0,0]};
+ let T=0;
+ if(!mini){const tf=getComputedStyle(el).transform;
+  A(el,!tf||tf==='none'?[{transform:'perspective(1100px) rotateX(16deg) scale(.94)',opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}]:[{opacity:0},{opacity:1}],{duration:720,easing:E});
+  if(el.closest('.bimg')){const s=el.querySelector('.sqs');s&&A(s,[{opacity:0,scale:'.96'},{opacity:1,scale:'1'}],{duration:520,easing:E})}
+  else[...el.querySelectorAll('.sqs>.sq')].forEach((s,i)=>A(s,[{opacity:0,scale:'.3'},{opacity:1,scale:'1'}],{duration:380,delay:30+w(i%8,i>>3)*22,easing:E}))}
+ const pcs=[...el.querySelectorAll('.pcs>.pc:not(.pout)')];
+ pcs.forEach(p=>{const[x,y]=pos(p),d=(mini?0:240)+w(x,y)*(mini?12:28),du=mini?300:440;
+  A(p,mini?[{translate:'0 -22%',opacity:0},{translate:'0 0',opacity:1}]:[{translate:'0 -78%',scale:'1.12',opacity:0},{opacity:1,offset:.3},{translate:'0 0',scale:'1',opacity:1}],{duration:du,delay:d,easing:E});
+  if(!mini){const h=document.createElement('i');h.className='aush';h.style.left=x*12.5+'%';h.style.top=y*12.5+'%';L.prepend(h);A(h,[{opacity:0,transform:'scale(1.7)'},{opacity:.5,transform:'scale(1)',offset:.8},{opacity:0,transform:'scale(1)'}],{duration:540,delay:d,easing:'ease-out',fill:'both'});setTimeout(()=>h.remove(),d+600)}
+  T=Math.max(T,d+du)});
+ const sd=mini?Math.min(T,200):Math.max(560,Math.min(T-280,700));
+ [...L.querySelectorAll('.aust')].forEach((s,i)=>{s.classList.remove('in');const d=sd+i*60;A(s,[{scale:'0',rotate:'-70deg',opacity:0},{scale:'1.24',rotate:'6deg',opacity:1,offset:.62},{scale:'1',rotate:'0deg',opacity:1}],{duration:mini?320:420,delay:d,easing:'cubic-bezier(.3,.7,.4,1)'});
+  if(!mini){const g=document.createElement('i');g.className='auring';g.style.left=s.style.left;g.style.top=s.style.top;L.appendChild(g);A(g,[{opacity:.9,transform:'scale(.3)'},{opacity:0,transform:'scale(1.9)'}],{duration:560,delay:d+160,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'});setTimeout(()=>g.remove(),d+760)}
+  T=Math.max(T,d+(mini?320:420))});
+ [el.querySelector('.hls'),el.querySelector('svg.arw')].forEach(x=>x&&A(x,[{opacity:0},{opacity:1}],{duration:260,delay:mini?100:Math.max(520,T-400),easing:'ease-out'}));
+ auFps(Math.min(1400,T+100),o.tag||(mini?'troca':'entrada'));return T}
+/* por que o lance não vale (lance ilegal) */
+function auWhy(f,t){const P=bLearn.P,p=P[f]||'',k=p[1],F=FILES.indexOf(f[0]),Rk=+f[1],dx=FILES.indexOf(t[0])-F,dy=+t[1]-Rk,ax=Math.abs(dx),ay=Math.abs(dy),fw=p[0]==='b'?-1:1;
+ if(P[t]&&P[t][0]===p[0])return'Nessa casa já tem uma peça sua. Ninguém captura a própria peça.';
+ if(LR.c){try{const c=new Chess(LR.c.fen());if(c.moves({square:f,verbose:true,legal:false}).some(m=>m.to===t))return c.in_check()?'Seu rei está em xeque. Primeiro tire o rei do perigo.':'Esse lance deixaria o seu rei em xeque, então não vale.'}catch(e){}}
+ const line=!dx||!dy,diag=ax===ay,blk=()=>{const sx=Math.sign(dx),sy=Math.sign(dy);for(let i=1;i<Math.max(ax,ay);i++)if(P[FILES[F+sx*i]+(Rk+sy*i)])return true;return false};
+ if(k==='R')return diag?'A torre não anda na diagonal. Tente em linha reta.':line&&blk()?'Tem uma peça no caminho. A torre não pula peças.':'A torre anda só em linha reta: para frente, para trás ou para os lados.';
+ if(k==='B')return line?'O bispo não anda em linha reta. Ele só anda na diagonal.':diag&&blk()?'Tem uma peça no caminho. O bispo não pula peças.':'O bispo só anda na diagonal.';
+ if(k==='Q')return(line||diag)&&blk()?'Tem uma peça no caminho. A dama não pula peças.':'A dama anda em linha reta ou na diagonal, mas nunca em L.';
+ if(k==='K')return Math.max(ax,ay)>1?'O rei anda só uma casa por vez, em qualquer direção.':'O rei não pode ir para uma casa atacada.';
+ if(k==='N')return'O cavalo anda em L: duas casas para um lado e uma para o outro.';
+ if(k==='P')return dy*fw<=0?'O peão nunca anda para trás.':dx?'O peão só anda na diagonal quando captura uma peça.':'O peão anda uma casa para frente (duas na primeira jogada) e não passa por cima de peças.';
+ return'Esse lance não vale. Toque na peça e veja os pontos: são as casas possíveis.'}
+function auIllegal(f,t){if(!LR.ex||LR.solved||!LR.can||VS.speaking)return;const e=bLearn.els[f];
+ if(e&&auOn())try{e.animate([{translate:'0 0'},{translate:'-4px 0',offset:.2},{translate:'4px 0',offset:.45},{translate:'-3px 0',offset:.7},{translate:'0 0'}],{duration:250,easing:'ease-in-out',delay:120})}catch(x){}
+ auSqFx(bLearn,t,'bad');auLumi('no');try{snd('illegal')}catch(x){}learnCoach.say(auWhy(f,t),'s','bad',true)}
+/* lança o efeito no tabuleiro da lição */
+auStars(bLearn,$('#bLearn'));
+{const el=$('#bLearn');let st=null;const mine=sq=>{const p=bLearn.P[sq];return p&&(LR.c?p[0]===LR.c.turn():p[0]==='w')};
+ el.addEventListener('pointerdown',e=>{st=e.button>0?null:{sq:auSqAt(el,bLearn,e),sel:bLearn.sel,x:e.clientX,y:e.clientY}},true);
+ el.addEventListener('pointerdown',e=>{const s=st;if(!s||!s.sq||!s.sel||s.sel===s.sq||bLearn.sel)return;if(!mine(s.sel)||bLearn.dests(s.sel).includes(s.sq))return;auIllegal(s.sel,s.sq)});
+ el.addEventListener('pointerup',e=>{const s=st;st=null;if(!s||!s.sq||e.button>0)return;const t=auSqAt(el,bLearn,e);if(!t||t===s.sq||Math.hypot(e.clientX-s.x,e.clientY-s.y)<10)return;if(!mine(s.sq)||!bLearn.dests(s.sq).length||bLearn.dests(s.sq).includes(t))return;auIllegal(s.sq,t)})}
+lrStarPop=(o=>function(sq){if(!auFly(bLearn,sq))o(sq)})(lrStarPop);
+{const _mv=lrMove;lrMove=function(f,t){const ex=LR.ex,tr=LR.tries,k=LR.k,sv=LR.solved,nb=LR.c?0:Object.values(LR.P||{}).filter(x=>x[0]==='b').length;const r=_mv.apply(this,arguments);
+ try{if(ex){if(LR.tries>tr){auSqFx(bLearn,t,'bad');const e=bLearn.els[t];if(e&&auOn())e.animate([{translate:'0 0'},{translate:'-4px 0',offset:.2},{translate:'4px 0',offset:.45},{translate:'-3px 0',offset:.7},{translate:'0 0'}],{duration:250,easing:'ease-in-out',delay:140})}
+  else if(LR.k>k||(LR.solved&&!sv)||(!LR.c&&Object.values(LR.P||{}).filter(x=>x[0]==='b').length<nb))auSqFx(bLearn,t,'ok')}}catch(e){}return r}}
+{const _s=snd;snd=function(k){try{if(curView==='aberturas'&&!$('#learnRun').hidden){if(k==='wrong')auLumi('no');else if(k==='correct')auLumi('ok')}}catch(e){}return _s.apply(this,arguments)}}
+{const _st=lrStep;lrStep=function(){const r=_st.apply(this,arguments);try{auTally()}catch(e){}return r}}
+{const _sh=lrShow;lrShow=function(f){const ch=f!==bLearn.fen,r=_sh.apply(this,arguments);if(ch&&!AU.op&&bLearn.fen!==EMPTY)try{auIntro($('#bLearn'),{mini:true})}catch(e){}return r}}
+{const _o=lrOpen;lrOpen=function(){AU.op=1;let r;try{r=_o.apply(this,arguments)}finally{AU.op=0}try{auIntro($('#bLearn'),{tag:'lição'})}catch(e){}return r}}
+/* trilha (PC): entrada ao abrir Aulas ou voltar da lição; troca de unidade em cascata; prévia no hover sem piscar */
+{const _lt=lrTrail;lrTrail=function(){const T0=$('#lrTrail'),first=!T0||!T0.querySelector('.lt-p'),away=!!(T0&&T0._away),en=AU.enter;AU.enter=0;const r=_lt.apply(this,arguments);
+ try{const u=$('#lrTrail .lt-u'),o=u&&u.querySelector('.on');if(o)u.scrollLeft=Math.max(0,o.offsetLeft-(u.clientWidth-o.offsetWidth)/2)}catch(e){}
+ try{if(LTB&&LTB._h){auStars(LTB,LTB._h);if((first||away||en)&&LTB._h.offsetParent&&auOn()){const h=LTB._h;if(performance.now()<6000){/* abertura do app: espera a página assentar para a entrada não engasgar */h.classList.add('aupre');clearTimeout(AU.pt);const go=()=>{h.classList.remove('aupre');auIntro(h,{tag:'trilha'})};AU.pt=setTimeout(()=>(window.requestIdleCallback||setTimeout)(go,{timeout:500}),120)}else auIntro(h,{tag:'trilha'})}}}catch(e){}return r}}
+{const _ls=ltShow;ltShow=function(i,an){const r=_ls.apply(this,arguments);try{if(an&&LTB&&LTB._h){LTB._fa&&LTB._fa.cancel();if(auOn()){if(an>1)auIntro(LTB._h,{mini:true});else{const now=performance.now(),q=now-AU.hv>260;AU.hv=now;(LTB._fb||[]).forEach(a=>a.cancel());LTB._fb=q?[...LTB._h.querySelectorAll('.pcs,.austars,.hls')].map(x=>x.animate([{opacity:.3},{opacity:1}],{duration:180,easing:'ease-out'})):[]}}}}catch(e){}return r}}
+if(VIEWS.aberturas){const _en=VIEWS.aberturas.enter;VIEWS.aberturas.enter=function(){AU.enter=1;return _en.apply(this,arguments)}}
+/* troca de unidade sem recriar o painel: só o que muda é trocado (setas, Lumi e botão ficam parados) */
+function ltPatch(op,H){const t=document.createElement('template');t.innerHTML=H;const np=t.content.firstElementChild;if(!np)return;
+ ['.lt-h','.lt-u','.lt-c p','#ltW','.lt-ut','.lt-mi','.lt-pb'].forEach(s=>{const a=op.querySelector(s),b=np.querySelector(s);if(a&&b)a.replaceWith(b)});
+ const nb=np.querySelectorAll('.nv [data-ltm]'),ob=op.querySelectorAll('.nv [data-ltm]');nb.forEach((b,i)=>{if(ob[i])ob[i].disabled=b.disabled});
+ const g0=op.querySelector('#ltGo'),g1=np.querySelector('#ltGo');if(g0&&g1)g0.textContent=g1.textContent}
+/* celular: se o painel não cabe (pergunta com opções), o tabuleiro encolhe para o botão Continuar ficar visível */
+function auLay(){const B=document.body,R=$('#learnRun');if(!R||R.hidden||!B.classList.contains('lock')||B.dataset.lay!=='lesson')return;const side=R.querySelector('.lockplay>.side'),col=side&&side.previousElementSibling;if(!col)return;
+ const over=side.scrollHeight-side.clientHeight;if(over>2){const w=col.getBoundingClientRect().width;col.style.setProperty('width',Math.max(Math.min(w,Math.round(innerWidth*.62)),Math.floor(w-over-2))+'px','important')}}
+{const _lf=layFit;layFit=function(){const r=_lf.apply(this,arguments);try{auLay()}catch(e){}return r}}
+/* ===== /aulas_fx ===== */
 
 /* ======================= TUTORIAL INTERATIVO ======================= */
 const TUT={on:false,i:0,wait:null,int:null,coach:null};
