@@ -2921,7 +2921,9 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
  body.lock[data-lay=game] .player .nm{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline;align-content:center;column-gap:6px;row-gap:3px;line-height:1.05;white-space:normal!important}
  body.lock[data-lay=game] .player .nm small{font-size:11.5px}
  body.lock[data-lay=game] .player .captured{flex-basis:100%!important;height:14px!important}
- body.lock[data-lay=game] .lockplay{justify-content:flex-start;padding-top:clamp(8px,8vh,80px)}
+ body.lock[data-lay=game] .lockplay{justify-content:flex-start;padding-top:8px}
+ body.lock[data-lay=game] .lockplay>:first-child{margin-top:auto!important}
+ body.lock[data-lay=game] .lockplay>:last-child{margin-bottom:auto!important}
  body.lock[data-lay=game] .lockplay>.side{flex:0 1 auto!important}
  body.lock[data-lay=game] .clock{font-size:19px;min-width:76px;padding:7px 10px;border-radius:8px}
 }
@@ -3111,6 +3113,7 @@ html body #mCta #mCtaGo{flex:1;min-width:0;min-height:48px;justify-content:cente
  html body #botList{padding-top:14px}
  html body #playSetup>.card>#startBot,html body #playSetup>.card>.mux-pan:not(.sheet){display:none!important}
  html body #mCta{gap:8px!important;padding:8px!important;border:1px solid #ffffff14!important;box-shadow:0 10px 30px #000a!important;background:#151922f5!important}
+ html body #mCta{left:0!important;right:0!important;border-radius:0!important;border-width:1px 0 0!important;border-color:#ffffff12!important;background:#12151b!important;box-shadow:0 -12px 24px -12px #000c!important;padding:8px max(16px,var(--gut,16px))!important}
  html body #mCta .mcta-who{display:none}
 }
 @media (max-width:360px){.mux-hero{grid-template-columns:80px minmax(0,1fr)}html body #botStage .mux-hero .ava{width:80px!important;height:80px!important}.mux-k{width:30px;height:30px}html body #mCta .mux-fo{width:46px}.mux-say{font-size:13px}}
@@ -9821,7 +9824,7 @@ function muxList(){const el=mq('#botList');if(!el)return;const C=cusBot();const 
  if(!PL.cat||!(cats.includes(PL.cat)||PL.cat==='_c'))PL.cat=cur&&(cats.includes(cur.cat)||cur.cat==='_c')?cur.cat:cats[0];const oc=MUXP.closed?null:PL.cat;
  if(!el._mxc){el._mxc=1;el.addEventListener('click',e=>{const h=e.target.closest('.mux-sh');if(!h)return;if(h.closest('.mux-sec.open')){e.stopPropagation();e.preventDefault();MUXP.closed=true;snd('click');muxList()}else MUXP.closed=false},true)}
  const r=C.e,pc=(r-100)/29;
- const cus=`<section class="mux-sec mux-cus${oc==='_c'?' open':''}"><button type="button" class="mux-sh" data-cat="_c" aria-expanded="${oc==='_c'}">${avImg('custom','n','mux-sha')}<span class="mux-sht"><b>Bot Personalizado</b><small>Você escolhe a força</small></span><span class="mux-cnt">${oc==='_c'?'':`${r}`}${icon('chevron-down')}</span></button>${oc==='_c'?`<div class="mux-cb"><div class="mux-cr"><b id="muxCv">${r}</b><span id="muxCl">${cusLvl(r)}</span></div><div class="mux-rg"><input type="range" id="muxCr" min="100" max="3000" step="50" value="${r}" aria-label="Força do bot" style="--p:${pc}%;--tc:${cusTc(r)}">${[400,700,1000,1300,1600,1900,2200,2500].map(p=>`<i class="mux-tk${r>=p?' on':''}${Math.abs(r-p)<=60?' hid':''}" data-v="${p}" style="left:calc(12px + (100% - 24px) * ${(p-100)/2900})"></i>`).join('')}</div><div class="mux-ct"><span>100</span><span>1000</span><span>2000</span><span>3000</span></div></div>`:''}</section>`;
+ const cus=`<section class="mux-sec mux-cus${oc==='_c'?' open':''}"><button type="button" class="mux-sh" data-cat="_c" aria-expanded="${oc==='_c'}">${avImg('custom','n','mux-sha')}<span class="mux-sht"><b>Bot Personalizado</b><small>Você escolhe a força</small></span><span class="mux-cnt">${oc==='_c'?'':`Elo ${r}`}${icon('chevron-down')}</span></button>${oc==='_c'?`<div class="mux-cb"><div class="mux-cr"><b id="muxCv">${r}</b><span id="muxCl">${cusLvl(r)}</span></div><div class="mux-rg"><input type="range" id="muxCr" min="100" max="3000" step="50" value="${r}" aria-label="Força do bot" style="--p:${pc}%;--tc:${cusTc(r)}">${[400,700,1000,1300,1600,1900,2200,2500].map(p=>`<i class="mux-tk${r>=p?' on':''}${Math.abs(r-p)<=60?' hid':''}" data-v="${p}" style="left:calc(12px + (100% - 24px) * ${(p-100)/2900})"></i>`).join('')}</div><div class="mux-ct"><span>100</span><span>1000</span><span>2000</span><span>3000</span></div></div>`:''}</section>`;
  el.innerHTML=cus+cats.map(c=>{const Lc=BOTS.filter(b=>b.cat===c),d=Lc.filter(b=>S.beat&&S.beat[b.id]).length,open=c===oc,rep=Lc.find(b=>b.id===PL.bot)||Lc[0],es=Lc.map(b=>b.e).filter(Boolean);
   return `<section class="mux-sec${open?' open':''}"><button type="button" class="mux-sh" data-cat="${esc(c)}" aria-expanded="${open}">${avImg(rep.id,'n','mux-sha')}<span class="mux-sht"><b>${esc(CATNM[c]||c)}</b><small>${es.length?`${Math.min(...es)}–${Math.max(...es)}`:''}</small></span><span class="mux-cnt">${d?`<em>${icon('crown')}${d}</em>`:''}${Lc.length} bots${icon('chevron-down')}</span></button>${open?`<div class="mux-grid">${Lc.map(b=>`<button class="bcard mux-c${b.id===PL.bot?' on':''}" data-b="${b.id}" aria-label="${esc(b.n)}${b.e?', '+b.e:''}" title="${esc(b.n)}${b.e?' · '+b.e:''}">${avImg(b.id,'n','')}${muxSt(b.id)}</button>`).join('')}</div>`:''}</section>`}).join('');
  if(oc==='_c'&&PL.bot!=='custom'){PL.bot='custom';setTimeout(()=>{try{muxHero()}catch(e){}},0)}
