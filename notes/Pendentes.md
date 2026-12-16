@@ -76,3 +76,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] Aulas insanas: animações fodas no tabuleiro inicial; tudo harmônico sem poluição
 - [ ] Dono pediu 50 agentes investigando tudo (agentes bloqueados pelo limite até 17h UTC)
 - 16/12: retomar tudo após limite semanal (agentes param no meio).
+- [x] 16/12 Legal: auditoria LGPD/terceiros, páginas Privacidade/Termos/Armazenamento/Licenças/Seus dados, exportar/apagar dados, XSS, acessibilidade WCAG (axe 54→1), viabilidade (branch legal). Dono: preencher [NOME DO RESPONSÁVEL]/[E-MAIL DE CONTATO] e ver pendências em AUDITORIA_LEGAL.md §6.
