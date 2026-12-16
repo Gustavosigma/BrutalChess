@@ -79,3 +79,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - 16/12: transformação completa (servidor de análise, classificação Brilhante/Complicado, legal/LGPD, acessibilidade, coach, viabilidade)
 - [x] 16/12 Legal: auditoria LGPD/terceiros, páginas Privacidade/Termos/Armazenamento/Licenças/Seus dados, exportar/apagar dados, XSS, acessibilidade WCAG (axe 54→1), viabilidade (branch legal). Dono: preencher [NOME DO RESPONSÁVEL]/[E-MAIL DE CONTATO] e ver pendências em AUDITORIA_LEGAL.md §6.
 - 16/12: lembrar Firebase (limite de contas); remover tudo com copyright; hospedar servidor; PC menos esticado/estilo chess.com; trilha mais bonita/cartunesca + amigos na trilha; aba Amigos (adicionar, mensagens, perfil); voz da professora melhor; tela de jogo sem setas/personalizar (menos poluição)
+- 16/12: tela de revisão da análise feia/apertada (lobo pequeno, balão grande, espaço sobrando); Aulas no PC feia; Oracle pede CNPJ
