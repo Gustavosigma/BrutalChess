@@ -1,0 +1,60 @@
+/* Testes de regressão do classificador puro (Node, sem navegador e sem motor): node tests/analysis/cls.test.js
+   Cada teste cita o bug/regra (v5, 16/12/2026). Avaliações sintéticas + posições reais (chess.js). */
+const {loadCls}=require('./bench/cls.js');const A=loadCls(),Chess=A.Chess;
+const R=[];const t=(id,name,ok,got)=>{R.push(!!ok);console.log((ok?'PASS ':'FAIL ')+id+' '+name+(got!==undefined?' → '+got:''))};
+const f=o=>({u:'a1a2',c:'w',p:'n',book:0,recap:0,mate:0,sac:0,sk:1,thr:0,fc:0,n:20,...o});
+const one=(F,evs,elo,mode)=>A.classifyCore(F,evs,elo||{w:1500,b:1500},mode||'rapid');
+const play=(sans,fen)=>{const c=new Chess(fen),fens=[c.fen()],moves=[];for(const s of sans){const m=c.move(s);if(!m)throw new Error('lance ilegal '+s);moves.push(m);fens.push(c.fen())}return{fens,moves}};
+const mv=(fen,san)=>new Chess(fen).move(san);
+/* Lichess (página pública lichess.org/page/accuracy): win% = 50+50·(2/(1+e^(−0,00368208·cp))−1), cp limitado a ±1000; acc = 103,1668·e^(−0,04354·Δ)−3,1669 (+1) */
+const wl=cp=>{cp=Math.max(-1000,Math.min(1000,cp));return 50+50*(2/(1+Math.exp(-0.00368208*cp))-1)},al=d=>Math.max(0,Math.min(100,103.1668100711649*Math.exp(-0.04354415386753951*d)-3.166924740191411+1));
+
+/* ---- precisão ---- */
+{const ev=[{e:{cp:0},best:'a1a2',lines:[{e:{cp:0},pv:['a1a2']}]},{e:{cp:-100},lines:[]}];const exp=al(wl(0)-wl(-100));
+ const r1=one([f({u:'b1b2'})],ev,{w:400,b:400}),r2=one([f({u:'b1b2'})],ev,{w:2800,b:2800});
+ t('A1','precisão por lance = fórmula do Lichess (bug v4: usava a curva de PE com rating padrão, k×0,8, e inflava a precisão)',Math.abs(r1.acc.w-exp)<0.06,`${r1.acc.w} vs Lichess ${exp.toFixed(2)}`);
+ t('A2','precisão não depende do rating de quem joga',r1.acc.w===r2.acc.w,`${r1.acc.w} / ${r2.acc.w}`)}
+{const ev=[{e:{m:3},best:'a1a2',lines:[{e:{m:3},pv:['a1a2']}]},{e:{cp:900},lines:[]}];const r=one([f({u:'b1b2'})],ev);const exp=al(wl(1000)-wl(900));
+ t('A3','perder mate em 3 mas ficar +9: perda pequena como no Lichess (bug v4: mate valia PE 1 e a perda virava ~6 pontos de win%)',Math.abs(r.acc.w-exp)<0.06&&r.acc.w>90,`${r.acc.w} (Lichess ${exp.toFixed(1)})`)}
+{const ev=[];for(let k=0;k<11;k++)ev.push({e:{cp:20},best:k%2?'h7h6':'a1a2',lines:[{e:{cp:20},pv:[k%2?'h7h6':'a1a2']}]});const F=[];for(let k=0;k<10;k++)F.push(f({c:k%2?'b':'w',u:k%2?'h7h6':'a1a2'}));
+ const r=one(F,ev);t('A4','partida só com lances do motor = 100% para os dois lados',r.acc.w===100&&r.acc.b===100,`${r.acc.w} / ${r.acc.b}`)}
+
+/* ---- Brilhante ---- */
+const op=play(['e4','e5','Nf3','d6','d4','Bg4','dxe5','Bxf3','Qxf3','dxe5','Bc4','Nf6','Qb3','Qe7','Nc3','c6','Bg5','b5','Nxb5','cxb5','Bxb5+','Nbd7','O-O-O','Rd8','Rxd7','Rxd7']);
+{const i=24,ev=op.fens.map(()=>({e:{cp:300},lines:[]}));ev[i+1]={e:{cp:510},lines:[{e:{cp:510},pv:['f6d7','g5e7','f8e7']}]};
+ const F=A.clsFeats(op.fens,op.moves,ev,[]);
+ t('B1','13.Txd7 (Ópera): a melhor resposta (13...Cxd7) deixa 14.Bxe7 recuperar na hora → não é sacrifício (bug v4: contava a resposta da partida, 13...Txd7)',F[i].sac<2||!F[i].sk,`sac ${F[i].sac}, sk ${F[i].sk}`);
+ t('B2','sacKeep: toma e recupera no lance seguinte = 0',A.sacKeep(op.fens[i],op.moves[i],['f6d7','g5e7','f8e7'])===0)}
+const gc=play(['Nf3','Nf6','c4','g6','Nc3','Bg7','d4','O-O','Bf4','d5','Qb3','dxc4','Qxc4','c6','e4','Nbd7','Rd1','Nb6','Qc5','Bg4','Bg5','Na4','Qa3','Nxc3','bxc3','Nxe4','Bxe7','Qb6','Bc4','Nxc3','Bc5','Rfe8+','Kf1','Be6']);
+{const i=33;t('B3','17...Be6!! (Fischer): dama já atacada, podia fugir e foi deixada en prise → leftHang ≥2 (bug v4: só via a resposta ruim da partida)',A.leftHang(gc.fens[i],gc.moves[i])>=2,A.leftHang(gc.fens[i],gc.moves[i]));
+ t('B4','17...Be6: melhor resposta 18.Dxc3 recusa a dama, que segue en prise → sacrifício mantido',A.sacKeep(gc.fens[i],gc.moves[i],['a3c3','b6c5','d4c5'])===1)}
+{const fen='4k3/8/8/8/8/8/3q4/R3K3 w - - 0 1';t('B5','em xeque nada conta como peça deixada (resposta forçada)',A.leftHang(fen,mv(fen,'Kf1'))===0||new Chess(fen).in_check()&&A.leftHang(fen,mv(fen,'Kxd2'))<=0)}
+{const base=[{e:{cp:200},best:'a1a2',lines:[{e:{cp:200},pv:['a1a2']},{e:{cp:160},pv:['b1b2']}]},{e:{cp:160},lines:[]}];
+ const yes=one([f({sac:3,u:'b1b2'})],base,{w:800,b:800}).cls[0],no=one([f({sac:3,sk:0,u:'b1b2'})],base,{w:800,b:800}).cls[0];
+ t('B6','mesmo cenário: brilhante só se o sacrifício continua depois da melhor resposta (sk)',yes==='brilliant'&&no!=='brilliant',`sk=1 ${yes} · sk=0 ${no}`)}
+{const r=one([f({sac:5,u:'a1a2'})],[{e:{cp:-900},best:'a1a2',lines:[{e:{cp:-900},pv:['a1a2']},{e:{cp:-1200},pv:['b1b2']}]},{e:{cp:-900},lines:[]}]).cls[0];
+ t('B7','sacrifício em posição perdida não é brilhante',r!=='brilliant',r)}
+
+{const ev=[{e:{cp:996},best:'a1a2',lines:[{e:{cp:996},pv:['a1a2']},{e:{cp:579},pv:['b1b2']}]},{e:{cp:982},lines:[]}];const r=one([f({sac:2})],ev,{w:493,b:493}).cls[0];
+ t('B8','rating 493, +9,96: sacrifício com a partida já ganha não é brilhante (bug v4: a curva plana do rating baixo dava PE 0,90 < 0,95 e não via "já ganha")',r!=='brilliant',r)}
+/* ---- Complicado (Tricky, aproximação) ---- */
+{const fen='r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1';t('T1','ameaça: Cc7+ garfa rei e torre → fork',A.trkThreat(fen,mv(fen,'Nc7+'))==='fork',A.trkThreat(fen,mv(fen,'Nc7+')))}
+{const p=play(['e4','e5','Bc4','Nc6']);const fen=p.fens[4];t('T2','ameaça: Dh5 ameaça Dxf7# → mate',A.trkThreat(fen,mv(fen,'Qh5'))==='mate',A.trkThreat(fen,mv(fen,'Qh5')))}
+{const p=play(['e4','e5','Bc4','Nc6','Nf3','Nf6']);const fen=p.fens[6];t('T3','recuo (Bf1) nunca é ameaça',A.trkThreat(fen,mv(fen,'Bf1'))===0)}
+{const fen='4k3/8/8/3p4/8/8/8/3QK3 w - - 0 1';t('T4','isca: dama entregue (Dxd5? não; Dd4 atacada por nada) — lance quieto sem alvo não é ameaça',A.trkThreat(fen,mv(fen,'Qd2'))===0)}
+const TE=(l2,l3)=>[{e:{cp:50},best:'a1a2',lines:[{e:{cp:50},pv:['a1a2']},{e:{cp:10},pv:['b1b2']}]},{e:{cp:20},lines:[{e:{cp:20},pv:['h7h6']},{e:{cp:l2},pv:['g7g6']}].concat(l3!=null?[{e:{cp:l3},pv:['f7f6']}]:[])}];
+{const r=one([f({u:'b1b2',thr:'fork'})],TE(400,450));t('T5','Bom + garfo + 2ª e 3ª respostas do rival perdem muito → Complicado',r.cls[0]==='tricky',`${r.cls[0]} (perda ${r.det[0].l.toFixed(3)})`)}
+{const r=one([f({u:'b1b2',thr:'fork'})],TE(40,60));t('T6','mesma ameaça, mas o rival tem várias defesas → continua Bom',r.cls[0]==='good',r.cls[0])}
+{const r=one([f({u:'b1b2',thr:'fork'})],TE(400,30));t('T7','3ª resposta também segura → não é Complicado',r.cls[0]!=='tricky',r.cls[0])}
+{const r=one([f({u:'b1b2',thr:0})],TE(400,450));t('T8','sem ameaça (thr=0) → não é Complicado',r.cls[0]==='good',r.cls[0])}
+{const r=one([f({u:'b1b2',thr:'fork',recap:1})],TE(400,450));t('T9','recaptura nunca é Complicado',r.cls[0]!=='tricky',r.cls[0])}
+{const r=one([f({u:'b1b2',thr:'fork',p:'k'})],TE(400,450));t('T10','lance de rei nunca é Complicado',r.cls[0]!=='tricky',r.cls[0])}
+{const E=TE(400,450);E[0].best='b1b2';const r=one([f({u:'b1b2',thr:'fork'})],E);t('T11','o melhor lance continua Melhor (Complicado só sobre Bom/Imprecisão)',r.cls[0]==='best',r.cls[0])}
+{const E=TE(400,450);E[0].e={cp:1500};E[0].lines[0].e={cp:1500};E[1].e={cp:1400};const r=one([f({u:'b1b2',thr:'fork'})],E);t('T12','posição já decidida (PE ≥0,95) → não é Complicado',r.cls[0]!=='tricky',r.cls[0])}
+
+{const r=one([f({u:'b1b2',thr:'fork',p:'r',x:5})],TE(400,450));t('T13','troca (torre toma torre) nunca é Complicado',r.cls[0]!=='tricky',r.cls[0])}
+/* ---- Perdeu chance / versão ---- */
+{const ev=[{e:{cp:0},best:'a7a6',lines:[{e:{cp:0},pv:['a7a6']}]},{e:{cp:500},best:'c1c2',lines:[{e:{cp:500},pv:['c1c2']},{e:{cp:20},pv:['d1d2']}]},{e:{cp:20},lines:[]}];
+ const r=one([f({c:'b',u:'h7h6'}),f({u:'d1d2'})],ev);t('M1','Perdeu chance: rival erra (0→+5) e você devolve (+0,2)',r.cls[1]==='miss',r.cls.join(','))}
+t('V1','CLS_VERSION subiu (≥5): classes antigas do Raio-X são recalculadas',A.CLSV>=5,A.CLSV);
+const pass=R.filter(Boolean).length;console.log(`\n${pass}/${R.length} passaram (classificador puro, Node)`);process.exit(pass===R.length?0:1);
