@@ -1174,13 +1174,14 @@ html body #v-inicio.hv2 #hmQuick small{font:600 12px/1 var(--font)!important;let
 #v-inicio.hv2 .hx-m.done .hx-mi{background:#7cb342;color:#0d1a05}
 #v-inicio.hv2 .hx-mt{display:block;min-width:0}
 #v-inicio.hv2 .hx-m b{font:600 14px/1.35 var(--font)}
+#v-inicio.hv2 .hx-ml .hx-m:not(.dc) b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 html body #v-inicio.hv2 #hxDcGo b{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #v-inicio.hv2 .hx-mt small{display:block;font:500 12px/1.35 var(--font);color:var(--tx2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #v-inicio.hv2 .hx-m .hx-mp{margin-top:6px}
 #v-inicio.hv2 .hx-m .hx-mp span{font:600 12px/1 var(--font)}
 #v-inicio.hv2 .hx-m .hx-xp{font:700 12px/1 var(--font)}
 #v-inicio.hv2 .ia-go{font:700 13px/1 var(--font);color:#ff8a52;white-space:nowrap;padding:8px 0 8px 8px}
-#v-inicio.hv2 .ia-now.ready .hx-mi{color:#f4b73a;background:rgba(244,183,58,.1)}
+#v-inicio.hv2 .ia-now.ia-ready .hx-mi{color:#f4b73a;background:rgba(244,183,58,.1)}
 /* legenda do tabuleiro em 1 linha */
 #v-inicio.hv2 .hx-cap-t{min-width:0}
 #v-inicio.hv2 .hx-cap-t b,#v-inicio.hv2 .hx-cap-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
@@ -4995,7 +4996,7 @@ function wkGet(){const k=wkKey();if(!S.wk||S.wk.k!==k)S.wk={k,xp:0,g:Math.min(20
 function wkAdd(n){const W=wkGet();W.xp+=n;if(!W.done&&W.xp>=W.g){W.done=1;setTimeout(()=>{snd('level');confetti(140);toast('Meta da semana batida!','+150 XP de bônus','mission');gainXP(150,'Meta semanal')},1300)}}
 function frzFix(){try{if(!S.frz||!S.days||!S.days.length)return;const D=new Set(S.days),y=new Date();y.setDate(y.getDate()-1);const miss=[];while(!D.has(dkey(y))&&miss.length<=S.frz){miss.push(dkey(y));y.setDate(y.getDate()-1)}if(!miss.length||miss.length>S.frz||!D.has(dkey(y)))return;S.frz-=miss.length;S.days=[...S.days,...miss].sort().slice(-400);S.frzUsed=(S.frzUsed||0)+miss.length;save();const n=streak();setTimeout(()=>toast('Escudo de sequência usado',`Sua sequência de ${n} dias foi salva`,'info'),1500)}catch(e){}}
 const opTot=()=>{try{return OPENINGS.reduce((a,o)=>a+((o.L&&o.L.length)||0),0)||21}catch(e){return 21}};
-const MISS=[{id:'pz5',t:'Resolva 5 puzzles',k:'pz',n:5,i:'puzzle'},{id:'pz15',t:'Resolva 15 puzzles',k:'pz',n:15,i:'puzzle'},{id:'win1',t:'Vença um bot',k:'win',n:1,i:'trophy'},{id:'game2',t:'Jogue 2 partidas contra bots',k:'game',n:2,i:'swords'},{id:'mg2',t:'Jogue 2 minigames',k:'mg',n:2,i:'gamepad-2'},{id:'op1',t:'Complete uma aula de abertura',k:'op',n:1,i:'book-open'},{id:'an1',t:'Analise uma partida sua',k:'an',n:1,i:'chart-line'},{id:'st5',t:'Acerte 5 puzzles seguidos',k:'streak',n:5,i:'flame'},{id:'rush10',t:'Faça 10 pontos no Puzzle Rush',k:'rush',n:10,i:'zap'},{id:'potd',t:'Resolva o puzzle do dia',k:'potd',n:1,i:'calendar-days'},{id:'mine3',t:'Corrija 3 erros seus',k:'mine',n:3,i:'brain'},{id:'first',t:'Complete sua primeira partida',k:'game',n:1,i:'swords'}];
+const MISS=[{id:'pz5',t:'Resolva 5 puzzles',k:'pz',n:5,i:'puzzle'},{id:'pz15',t:'Resolva 15 puzzles',k:'pz',n:15,i:'puzzle'},{id:'win1',t:'Vença um bot',k:'win',n:1,i:'trophy'},{id:'game2',t:'Jogue 2 partidas',k:'game',n:2,i:'swords'},{id:'mg2',t:'Jogue 2 minigames',k:'mg',n:2,i:'gamepad-2'},{id:'op1',t:'Complete uma aula',k:'op',n:1,i:'book-open'},{id:'an1',t:'Analise uma partida sua',k:'an',n:1,i:'chart-line'},{id:'st5',t:'Acerte 5 puzzles seguidos',k:'streak',n:5,i:'flame'},{id:'rush10',t:'Faça 10 pontos no Rush',k:'rush',n:10,i:'zap'},{id:'potd',t:'Resolva o puzzle do dia',k:'potd',n:1,i:'calendar-days'},{id:'mine3',t:'Corrija 3 erros seus',k:'mine',n:3,i:'brain'},{id:'first',t:'Complete sua primeira partida',k:'game',n:1,i:'swords'}];
 function dm(){const d=today();if(!S.dm||S.dm.d!==d||!S.dm.v2){const old=S.dm&&S.dm.d===d?S.dm:null;let ids=[];
  if(iaFresh())ids=['first'];else{const hasG=(S.games||[]).length>0;let h=hashStr(d);const pool=MISS.filter(m=>m.id!=='first'&&(hasG||!/^(mine|an)$/.test(m.k)));const ks=new Set();
   while(ids.length<3&&pool.length){const m=pool.splice(h%pool.length,1)[0];h=Math.floor(h/7)+13;if(ks.has(m.k)||(m.k==='streak'&&ks.has('pz'))||(m.k==='pz'&&ks.has('streak')))continue;ks.add(m.k);ids.push(m.id)}}
@@ -9844,7 +9845,7 @@ function hxToday(){const el=q('#hxToday');if(!el)return;const td=today(),n=strea
  el.innerHTML=`<div class="hx-th"><h2>Hoje</h2>${fresh?'':`<span>Missões renovam em ${hl}h</span>`}</div>
  ${fresh?'':`<div class="hx-l"><div class="ia-sum"><span class="ia-stk${played?' on':''}">${icon('flame')}<b>${n}</b> ${pl(n,'dia seguido','dias seguidos')}</span><span><b>${done}/${tot}</b> ${pl(tot,'missão','missões')}</span><a href="#perfil">Nível <b>${L}</b></a></div>
  ${wkOn||n?`<div class="hx-wk" aria-label="Dias treinados nesta semana">${wk}</div>`:''}
- ${showN?`<button class="hx-m ia-now ${N.cls||''}" type="button" data-now="${N.k}"><span class="hx-mi">${icon(N.ic)}</span><span class="hx-mt"><b>${esc(N.t)}</b><small>${esc(N.s)}</small></span><span class="ia-go">${esc(N.b)}</span></button>`:''}
+ ${showN?`<button class="hx-m ia-now${N.k==='chest'?' ia-ready':''}" type="button" data-now="${N.k}"><span class="hx-mi">${icon(N.ic)}</span><span class="hx-mt"><b>${esc(N.k==='chest'?'Baú do dia pronto':N.t)}</b><small>${esc(N.k==='chest'?N.s.split('.')[0]+' · cresce com a sequência':N.s)}</small></span><span class="ia-go">${esc(N.b)}</span></button>`:''}
  ${R?`<button class="hx-m ia-rv" type="button" id="hxRvT"><span class="hx-mi">${avImg(RB.id,R.last==='lost'?'h':R.last==='won'?'s':'n','')}</span><span class="hx-mt"><b>Rival: ${esc(RB.n)} · ${R.e}</b><small>Você ${R.w||0} × ${R.l||0} ${esc(RB.n.split(' ')[0])}</small></span><span class="ia-go">Desafiar</span></button>`:''}</div>`}
  <div class="hx-ml">${D.ids.map(id=>{const m=MISS.find(x=>x.id===id);return m?row(m,Math.min(m.n,D.p[id]||0),!!D.done[id]):''}).join('')}
  ${X?`<button class="hx-m dc${dd?' done':''}" type="button" id="hxDcGo"><span class="hx-mi">${dd?icon('check'):avImg(X.B.id,'n','')}</span><span class="hx-mt"><b>Desafio: ${esc(X.B.n)} ${esc(X.txt)}</b><small>${dd?'Vencido hoje':`Mais forte (${X.B.e}), mas com peça a menos`}</small></span><span class="hx-xp">${dd?'Feito':'+80 XP'}</span></button>`:''}</div>`;
