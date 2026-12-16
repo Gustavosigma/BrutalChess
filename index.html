@@ -2921,7 +2921,9 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
  body.lock[data-lay=game] .player .nm{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline;align-content:center;column-gap:6px;row-gap:3px;line-height:1.05;white-space:normal!important}
  body.lock[data-lay=game] .player .nm small{font-size:11.5px}
  body.lock[data-lay=game] .player .captured{flex-basis:100%!important;height:14px!important}
- body.lock[data-lay=game] .lockplay{justify-content:flex-start;padding-top:clamp(8px,8vh,80px)}
+ body.lock[data-lay=game] .lockplay{justify-content:flex-start;padding-top:8px}
+ body.lock[data-lay=game] .lockplay>:first-child{margin-top:auto!important}
+ body.lock[data-lay=game] .lockplay>:last-child{margin-bottom:auto!important}
  body.lock[data-lay=game] .lockplay>.side{flex:0 1 auto!important}
  body.lock[data-lay=game] .clock{font-size:19px;min-width:76px;padding:7px 10px;border-radius:8px}
 }
@@ -3111,6 +3113,7 @@ html body #mCta #mCtaGo{flex:1;min-width:0;min-height:48px;justify-content:cente
  html body #botList{padding-top:14px}
  html body #playSetup>.card>#startBot,html body #playSetup>.card>.mux-pan:not(.sheet){display:none!important}
  html body #mCta{gap:8px!important;padding:8px!important;border:1px solid #ffffff14!important;box-shadow:0 10px 30px #000a!important;background:#151922f5!important}
+ html body #mCta{left:0!important;right:0!important;border-radius:0!important;border-width:1px 0 0!important;border-color:#ffffff12!important;background:#12151b!important;box-shadow:0 -12px 24px -12px #000c!important;padding:8px max(16px,var(--gut,16px))!important}
  html body #mCta .mcta-who{display:none}
 }
 @media (max-width:360px){.mux-hero{grid-template-columns:80px minmax(0,1fr)}html body #botStage .mux-hero .ava{width:80px!important;height:80px!important}.mux-k{width:30px;height:30px}html body #mCta .mux-fo{width:46px}.mux-say{font-size:13px}}
@@ -3124,6 +3127,48 @@ html body #mCta #mCtaGo{flex:1;min-width:0;min-height:48px;justify-content:cente
  #mCta{display:none!important}
 }
 /* ---- Modal de resultado ---- */
+/* ---- gx: fim de partida (resultado, uma frase do Fenrir, 3 números, 1 ação principal) ---- */
+.modal.gom.gx{width:min(100%,360px);padding:16px;border-radius:16px;background:#15181e;border:1px solid #ffffff14;box-shadow:0 24px 64px #000b;text-align:center;overflow:auto;animation:gxIn .22s var(--ez) both!important}
+@keyframes gxIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes gxFade{from{opacity:0}}
+.gx .gx-hd{position:relative;padding:4px 40px 0}
+.gx .gx-ib{position:absolute;top:-2px;width:36px;height:36px;min-height:0;padding:0;display:grid;place-items:center;border-radius:8px;background:transparent;border:0;box-shadow:none;color:var(--mut)}
+.gx .gx-ib:hover{background:#ffffff0d;color:var(--ink)}
+.gx .gx-ib svg{width:20px;height:20px}
+.gx .gx-x{right:0}.gx .gx-sh{left:0}
+.gx .gx-t{font:700 22px/1.25 var(--wm);letter-spacing:-.01em;color:#fff;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gx .gx-r{margin:4px -32px 0;font-size:13px;line-height:1.4;color:var(--mut)}
+.gx .gx-m{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;margin:8px -32px 0;font-size:13px;line-height:1.4;color:var(--mut)}
+.gx .gx-m b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.gx .gx-m .up{color:var(--g);font-weight:700}.gx .gx-m .dn{color:#ff7a66;font-weight:700}
+.gx .gx-st{display:inline-flex;gap:2px}.gx .gx-st i{display:inline-flex;color:#3a4150}.gx .gx-st i.on{color:var(--gold)}.gx .gx-st svg{width:14px;height:14px;fill:currentColor}
+.gx .gx-co{display:flex;align-items:flex-end;gap:8px;margin-top:16px;text-align:left}
+.gx .gx-co>img{width:44px;height:44px;flex:none;object-fit:contain;object-position:50% 0}
+.gx .gx-bb{position:relative;flex:1;min-width:0;margin:0;padding:10px 12px;border-radius:12px 12px 12px 4px;background:#22262e;color:#e3e8ee;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.gx .gx-bb b{color:#fff;font-weight:700;white-space:nowrap}
+.gx .gx-bb .vdmv .fg{filter:brightness(0) invert(1)}
+.gx .gx-w{color:var(--mut)}
+.gx .gx-w i{display:inline-block;width:4px;height:4px;margin-left:3px;border-radius:50%;background:currentColor;animation:muxPulse .6s ease-in-out infinite alternate}
+.gx .gx-w i+i{animation-delay:.2s}.gx .gx-w i+i+i{animation-delay:.4s}
+.gx .gx-ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.gx .gx-ch>div{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.gx .gx-ch .n{display:flex;align-items:center;gap:6px;height:20px}
+.gx .gx-ch .n .ic{width:18px;height:18px;flex:none}
+.gx .gx-ch b{font:700 15px/1 var(--wm);color:#fff;font-variant-numeric:tabular-nums}
+.gx .gx-ch small{max-width:100%;font-size:12px;line-height:1.25;color:var(--mut);text-align:center;overflow-wrap:anywhere}
+.gx .gx-sk{display:block;width:10px;height:13px;border-radius:3px;background:#ffffff1a;animation:muxPulse 1s ease-in-out infinite alternate}
+.gx .gx-in{animation:gxFade .2s ease-out both}
+.gx .gx-ok svg{width:14px;height:14px;color:var(--g)}
+.modal.gx #goAn,.modal.gx #abAg{margin-top:16px;min-height:52px;padding:0 16px;font-size:15px;font-weight:700;border-radius:10px}
+.gx .gx-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.gx .gx-b.one{grid-template-columns:1fr}
+.gx .gx-m>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.modal.gx .gx-b .btn{min-width:0;min-height:44px;padding:0 12px;border:0!important;border-radius:10px;background:#ffffff0f!important;box-shadow:none!important;color:#dfe4ea;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal.gx .gx-b .btn:hover{background:#ffffff1a!important}
+/* com o resultado aberto: a barra de ações da partida some (não duplica botões) e o toast de XP desce para não cobrir o cabeçalho */
+body:has(.modalbg>.modal.gom) #gmBar,body:has(.modalbg>.modal.gom) #playLive>#postRow{visibility:hidden}
+@media (max-width:980px){body:has(.modalbg>.modal.gom) #toasts{top:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
+@media (max-height:640px){.modal.gom.gx{padding:12px 16px}.gx .gx-co,.gx .gx-ch,.modal.gx #goAn{margin-top:12px}}
+@media (prefers-reduced-motion:reduce){.modal.gom.gx,.gx .gx-in{animation:none!important}.gx .gx-sk,.gx .gx-w i{animation:none}}
 .modal.gom.mux-go{width:min(100%,380px);padding:18px 18px 14px;text-align:center}
 .mux-go .go-hd{padding:0 26px}
 .mux-go .go-t{font:800 28px/1.05 var(--wm);letter-spacing:-.02em;color:#fff}
@@ -4166,4 +4211,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=c3f62398"></script>
+<script src="app.js?v=94190e42"></script>
