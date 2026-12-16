@@ -3679,7 +3679,7 @@ html body.lock #learnRun #learnCoach img{width:36px!important;height:36px!import
 /* prévia de efeitos: só o dono vê (painel mantido) */
 html:not(.bcown) #prevFxCard{display:none!important}
 img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-position:50% 30%;transform:scale(1.0);clip-path:circle(47% at 50% 50%)}
-@media (min-width:981px){
+@media (min-width:901px){
 #learnRun .side{background:var(--s2);border-radius:10px;padding:0!important;gap:0!important;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px #0006;align-self:stretch}
 #learnRun .lshead{background:var(--s2);padding:14px 16px 10px;color:#a09e9a;font:700 12px/1 var(--font)}
 #learnRun .lsteps{background:var(--s2);padding:0 16px 14px;margin:0;border-bottom:1px solid #ffffff0a}
@@ -3699,7 +3699,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 #learnRun #learnBtns .btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brd)}
 }
 
-@media (min-width:981px){#learnRun .xbar .prog i{background:var(--g)!important}#learnRun .lsteps i,#learnRun .lsteps>*{border-radius:3px}#learnRun #lrTop .lrtrack{opacity:0}}
+@media (min-width:901px){#learnRun .xbar .prog i{background:var(--g)!important}#learnRun .lsteps i,#learnRun .lsteps>*{border-radius:3px}#learnRun #lrTop .lrtrack{opacity:0}}
 
 #bLearn .hx.tgt,.lt-bd .hx.tgt{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z' fill='%23f6c544' stroke='%23c98a12' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M12 5.2l1.9 3.9 3.2.5' fill='none' stroke='%23fff3c4' stroke-width='1.1' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") center/56% no-repeat!important;animation:lrStar 2.6s ease-in-out infinite!important;filter:drop-shadow(0 2px 2px #0004)}
 #bLearn .hx.tgt:nth-of-type(2n){animation-delay:-1.3s!important}
@@ -3753,6 +3753,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 /* ===== aulas_fx: estrelas de verdade, entrada do tabuleiro, acerto/erro, lição no celular, cartões de curso ===== */
 #bLearn .hx.tgt,.lt-bd .hx.tgt{display:none!important}
 .austars{position:absolute;inset:0;pointer-events:none;z-index:1}
+.bd.aupre{opacity:0}
 .aust,.aush,.auring,.aufx{position:absolute;width:12.5%;height:12.5%;pointer-events:none}
 .aust{display:grid;place-items:center}
 .aust::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,#ffd25c4d 0,#ffd25c1a 48%,#ffd25c00 70%);animation:auGlow 2.6s ease-in-out var(--d,0s) infinite}
@@ -3793,11 +3794,11 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 #bLearn .cr,#bLearn .cf,.lt-bd .cr,.lt-bd .cf{font-size:clamp(9px,1.8cqw,12px)!important}
 /* perguntas de escolha: cor imediata (verde com check / vermelho com x) */
 .lqo .btn{min-height:46px;position:relative;transition:background .15s,border-color .15s,opacity .2s}
-.lqo .btn.ok,.lqo .btn.no{opacity:1!important;color:#fff!important;text-decoration:none!important;padding-right:42px}
-.lqo .btn.ok{background:#5f9e3540!important;border:1px solid #5f9e35!important;animation:auPop .36s cubic-bezier(.3,1.5,.5,1)}
-.lqo .btn.no{background:#d9534a33!important;border:1px solid #d9534a!important;animation:auNo .3s ease-in-out}
-.lqo .btn.ok::after,.lqo .btn.no::after{content:"";position:absolute;right:12px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#5f9e35 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
-.lqo .btn.no::after{background:#d9534a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/13px no-repeat}
+#lrQ .lqo .btn.ok,#lrQ .lqo .btn.no{opacity:1!important;color:#fff!important;text-decoration:none!important;padding-right:42px}
+#lrQ .lqo .btn.ok{background:#5f9e3540!important;border:1px solid #5f9e35!important;animation:auPop .36s cubic-bezier(.3,1.5,.5,1)}
+#lrQ .lqo .btn.no{background:#d9534a33!important;border:1px solid #d9534a!important;animation:auNo .3s ease-in-out}
+#lrQ .lqo .btn.ok::after,#lrQ .lqo .btn.no::after{content:"";position:absolute;right:12px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#5f9e35 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+#lrQ .lqo .btn.no::after{background:#d9534a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/13px no-repeat}
 .lqo .btn:disabled:not(.ok):not(.no){opacity:.5}
 @keyframes auPop{50%{transform:scale(1.025)}}
 @keyframes auNo{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
@@ -3853,13 +3854,31 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
  html body.lock[data-lay=lesson] #learnRun #learnBtns .btn{width:100%;min-width:0!important;height:48px!important;min-height:48px!important;padding:0 6px!important;font-size:14px!important;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;gap:6px;flex:none!important}
  html body.lock[data-lay=lesson] #learnRun #learnBtns .btn.pri{grid-column:span 2;height:50px!important;font-size:16px!important}
  html body.lock[data-lay=lesson] #learnRun #learnBtns:has(.btn:nth-child(4)) .btn:not(.pri) .i{display:none}
+ html body.lock[data-lay=lesson] #learnRun .side>#learnBtns{position:sticky!important;bottom:0;z-index:3;background:var(--bg,#121418);box-shadow:0 -10px 12px -4px var(--bg,#121418)}
+ html body.lock[data-lay=lesson] #learnRun .lockplay>.side{overflow:hidden auto!important;scrollbar-width:none}
 }
+@media (max-width:380px){html body.lock[data-lay=lesson] #learnRun #learnBtns .btn:not(.pri) .i{display:none}}
 /* lição no PC: mesmo tamanho de tabuleiro da trilha, título junto do botão */
 @media (min-width:981px){
  #learnRun .play{grid-template-columns:min(var(--ltS,660px),calc(100dvh - 150px)) var(--ltP,380px)!important;gap:20px!important;justify-content:center!important}
  #learnRun .hud{justify-content:flex-start!important;gap:14px}
  #learnRun #learnTitle{font-size:19px!important}
+ #learnRun .lvbar{flex-wrap:nowrap!important;gap:6px!important}
+ #learnRun .lvbar button{padding:6px 10px!important;white-space:nowrap}
+ #learnRun .lvbar #lvM{font-size:0!important;gap:0!important;width:34px;justify-content:center;padding:6px 0!important}
+ #learnRun .lvbar .lveq{margin-left:auto}
+ #learnRun #learnBtns .btn:not(.pri){height:44px}
 }
+/* faixa 901–980 (PC com zoom): duas colunas em vez de rolar */
+@media (min-width:901px) and (max-width:980px){
+ #learnRun .play{grid-template-columns:minmax(0,min(calc(100dvh - 150px),calc(100% - 336px))) 320px!important;gap:16px!important;justify-content:center!important}
+ #learnRun .hud{justify-content:flex-start!important;gap:12px}
+ #learnRun .lvbar{flex-wrap:nowrap!important;gap:6px!important}
+ #learnRun .lvbar button{padding:6px 9px!important;white-space:nowrap}
+ #learnRun .lvbar #lvS{display:none!important}
+ #learnRun .lvbar #lvM{font-size:0!important;gap:0!important;width:34px;justify-content:center;padding:6px 0!important}
+}
+.lt-u{-webkit-mask:linear-gradient(90deg,#0000,#000 14px,#000 calc(100% - 28px),#0000);mask:linear-gradient(90deg,#0000,#000 14px,#000 calc(100% - 28px),#0000);padding-right:24px}
 /* Todas as aulas: cartões de curso com progresso */
 #lessonList.lmods{gap:14px}
 #lessonList .lmod.au{background:var(--s2);border-radius:14px;padding:16px;box-shadow:inset 0 1px 0 #ffffff08}
@@ -3938,7 +3957,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 
 .lrlist{display:none}
 @media (min-width:981px) and (max-height:799px){#learnRun .lrlist{display:none!important}}
-@media (min-width:981px){#learnRun .lrlist{display:flex;flex-direction:column;flex:1 1 0;min-height:0;margin:14px 14px 0;border-top:1px solid var(--ln);padding-top:12px}
+@media (min-width:901px){#learnRun .lrlist{display:flex;flex-direction:column;flex:1 1 0;min-height:0;margin:14px 14px 0;border-top:1px solid var(--ln);padding-top:12px}
 .lrl-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:0 6px 8px}.lrl-h b{color:var(--ink);letter-spacing:0;font-size:12px}
 .lrl-b{overflow:auto;display:flex;flex-direction:column;gap:2px;min-height:0;scrollbar-width:thin}
 .lrl-i{display:flex;align-items:center;gap:12px;padding:7px 10px;border:0;border-radius:8px;background:none;text-align:left;color:var(--ink);transition:background .15s}
@@ -8686,7 +8705,8 @@ lrStarPop=(o=>function(sq){if(!auFly(bLearn,sq))o(sq)})(lrStarPop);
 {const _o=lrOpen;lrOpen=function(){AU.op=1;let r;try{r=_o.apply(this,arguments)}finally{AU.op=0}try{auIntro($('#bLearn'),{tag:'lição'})}catch(e){}return r}}
 /* trilha (PC): entrada ao abrir Aulas ou voltar da lição; troca de unidade em cascata; prévia no hover sem piscar */
 {const _lt=lrTrail;lrTrail=function(){const T0=$('#lrTrail'),first=!T0||!T0.querySelector('.lt-p'),away=!!(T0&&T0._away),en=AU.enter;AU.enter=0;const r=_lt.apply(this,arguments);
- try{if(LTB&&LTB._h){auStars(LTB,LTB._h);if((first||away||en)&&LTB._h.offsetParent)auIntro(LTB._h,{tag:'trilha'})}}catch(e){}return r}}
+ try{const u=$('#lrTrail .lt-u'),o=u&&u.querySelector('.on');if(o)u.scrollLeft=Math.max(0,o.offsetLeft-(u.clientWidth-o.offsetWidth)/2)}catch(e){}
+ try{if(LTB&&LTB._h){auStars(LTB,LTB._h);if((first||away||en)&&LTB._h.offsetParent&&auOn()){const h=LTB._h;if(performance.now()<6000){/* abertura do app: espera a página assentar para a entrada não engasgar */h.classList.add('aupre');clearTimeout(AU.pt);const go=()=>{h.classList.remove('aupre');auIntro(h,{tag:'trilha'})};AU.pt=setTimeout(()=>(window.requestIdleCallback||setTimeout)(go,{timeout:500}),120)}else auIntro(h,{tag:'trilha'})}}}catch(e){}return r}}
 {const _ls=ltShow;ltShow=function(i,an){const r=_ls.apply(this,arguments);try{if(an&&LTB&&LTB._h){LTB._fa&&LTB._fa.cancel();if(auOn()){if(an>1)auIntro(LTB._h,{mini:true});else{const now=performance.now(),q=now-AU.hv>260;AU.hv=now;(LTB._fb||[]).forEach(a=>a.cancel());LTB._fb=q?[...LTB._h.querySelectorAll('.pcs,.austars,.hls')].map(x=>x.animate([{opacity:.3},{opacity:1}],{duration:180,easing:'ease-out'})):[]}}}}catch(e){}return r}}
 if(VIEWS.aberturas){const _en=VIEWS.aberturas.enter;VIEWS.aberturas.enter=function(){AU.enter=1;return _en.apply(this,arguments)}}
 /* troca de unidade sem recriar o painel: só o que muda é trocado (setas, Lumi e botão ficam parados) */
@@ -8696,7 +8716,7 @@ function ltPatch(op,H){const t=document.createElement('template');t.innerHTML=H;
  const g0=op.querySelector('#ltGo'),g1=np.querySelector('#ltGo');if(g0&&g1)g0.textContent=g1.textContent}
 /* celular: se o painel não cabe (pergunta com opções), o tabuleiro encolhe para o botão Continuar ficar visível */
 function auLay(){const B=document.body,R=$('#learnRun');if(!R||R.hidden||!B.classList.contains('lock')||B.dataset.lay!=='lesson')return;const side=R.querySelector('.lockplay>.side'),col=side&&side.previousElementSibling;if(!col)return;
- const over=side.scrollHeight-side.clientHeight;if(over>2){const w=col.getBoundingClientRect().width;col.style.setProperty('width',Math.max(200,Math.floor(w-over-2))+'px','important')}}
+ const over=side.scrollHeight-side.clientHeight;if(over>2){const w=col.getBoundingClientRect().width;col.style.setProperty('width',Math.max(Math.min(w,Math.round(innerWidth*.62)),Math.floor(w-over-2))+'px','important')}}
 {const _lf=layFit;layFit=function(){const r=_lf.apply(this,arguments);try{auLay()}catch(e){}return r}}
 /* ===== /aulas_fx ===== */
 

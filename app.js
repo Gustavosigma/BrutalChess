@@ -4385,7 +4385,8 @@ lrStarPop=(o=>function(sq){if(!auFly(bLearn,sq))o(sq)})(lrStarPop);
 {const _o=lrOpen;lrOpen=function(){AU.op=1;let r;try{r=_o.apply(this,arguments)}finally{AU.op=0}try{auIntro($('#bLearn'),{tag:'lição'})}catch(e){}return r}}
 /* trilha (PC): entrada ao abrir Aulas ou voltar da lição; troca de unidade em cascata; prévia no hover sem piscar */
 {const _lt=lrTrail;lrTrail=function(){const T0=$('#lrTrail'),first=!T0||!T0.querySelector('.lt-p'),away=!!(T0&&T0._away),en=AU.enter;AU.enter=0;const r=_lt.apply(this,arguments);
- try{if(LTB&&LTB._h){auStars(LTB,LTB._h);if((first||away||en)&&LTB._h.offsetParent)auIntro(LTB._h,{tag:'trilha'})}}catch(e){}return r}}
+ try{const u=$('#lrTrail .lt-u'),o=u&&u.querySelector('.on');if(o)u.scrollLeft=Math.max(0,o.offsetLeft-(u.clientWidth-o.offsetWidth)/2)}catch(e){}
+ try{if(LTB&&LTB._h){auStars(LTB,LTB._h);if((first||away||en)&&LTB._h.offsetParent&&auOn()){const h=LTB._h;if(performance.now()<6000){/* abertura do app: espera a página assentar para a entrada não engasgar */h.classList.add('aupre');clearTimeout(AU.pt);const go=()=>{h.classList.remove('aupre');auIntro(h,{tag:'trilha'})};AU.pt=setTimeout(()=>(window.requestIdleCallback||setTimeout)(go,{timeout:500}),120)}else auIntro(h,{tag:'trilha'})}}}catch(e){}return r}}
 {const _ls=ltShow;ltShow=function(i,an){const r=_ls.apply(this,arguments);try{if(an&&LTB&&LTB._h){LTB._fa&&LTB._fa.cancel();if(auOn()){if(an>1)auIntro(LTB._h,{mini:true});else{const now=performance.now(),q=now-AU.hv>260;AU.hv=now;(LTB._fb||[]).forEach(a=>a.cancel());LTB._fb=q?[...LTB._h.querySelectorAll('.pcs,.austars,.hls')].map(x=>x.animate([{opacity:.3},{opacity:1}],{duration:180,easing:'ease-out'})):[]}}}}catch(e){}return r}}
 if(VIEWS.aberturas){const _en=VIEWS.aberturas.enter;VIEWS.aberturas.enter=function(){AU.enter=1;return _en.apply(this,arguments)}}
 /* troca de unidade sem recriar o painel: só o que muda é trocado (setas, Lumi e botão ficam parados) */
@@ -4395,7 +4396,7 @@ function ltPatch(op,H){const t=document.createElement('template');t.innerHTML=H;
  const g0=op.querySelector('#ltGo'),g1=np.querySelector('#ltGo');if(g0&&g1)g0.textContent=g1.textContent}
 /* celular: se o painel não cabe (pergunta com opções), o tabuleiro encolhe para o botão Continuar ficar visível */
 function auLay(){const B=document.body,R=$('#learnRun');if(!R||R.hidden||!B.classList.contains('lock')||B.dataset.lay!=='lesson')return;const side=R.querySelector('.lockplay>.side'),col=side&&side.previousElementSibling;if(!col)return;
- const over=side.scrollHeight-side.clientHeight;if(over>2){const w=col.getBoundingClientRect().width;col.style.setProperty('width',Math.max(200,Math.floor(w-over-2))+'px','important')}}
+ const over=side.scrollHeight-side.clientHeight;if(over>2){const w=col.getBoundingClientRect().width;col.style.setProperty('width',Math.max(Math.min(w,Math.round(innerWidth*.62)),Math.floor(w-over-2))+'px','important')}}
 {const _lf=layFit;layFit=function(){const r=_lf.apply(this,arguments);try{auLay()}catch(e){}return r}}
 /* ===== /aulas_fx ===== */
 
