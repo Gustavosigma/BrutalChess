@@ -1,6 +1,6 @@
 # Bench do classificador — antes (c12c506, v4) × depois (v5)
 
-Gerado por `tests/analysis/bench/bench.js` em 2026-12-16 20:28 UTC. Mesmas avaliações para as duas versões (`evals.json`, Stockfish 18 NNUE, pipeline da Revisão: MultiPV 2 em tudo + MultiPV 3 nas críticas, profundidade-alvo 20).
+Gerado por `tests/analysis/bench/bench.js` em 2026-12-16 20:38 UTC. Mesmas avaliações para as duas versões (`evals.json`, Stockfish 18 NNUE, pipeline da Revisão: MultiPV 2 em tudo + MultiPV 3 nas críticas, profundidade-alvo 20).
 Partidas, fontes e rótulos: `games.json` (cada rótulo cita a anotação publicada). Lances sem rótulo não entram em precisão/recall.
 
 ## Brilhante: precisão / recall / F1 (só lances rotulados)
@@ -53,23 +53,42 @@ Partidas, fontes e rótulos: `games.json` (cada rótulo cita a anotação public
 | blunder | 13 | 13 |
 | miss | 4 | 4 |
 
-## Complicado e Perdeu chance (versão nova) no bench
+## Complicado e Perdeu chance (todas as partidas) e Brilhante nas partidas da API (sem rótulo)
 
-Não há rótulo público lance a lance para essas classes (o Chess.com não expõe a classificação por lance na API); a lista é para conferência manual.
+Não há rótulo público lance a lance para essas classes: a API do Chess.com não traz a classificação de cada lance. A lista é para conferência manual.
 
-| Partida | Lance | Classe | Ameaça | Perda PE |
+| Partida | Lance | Antes → depois | Ameaça | Perda PE |
 |---|---|---|---|---|
-| immortal | 17.Nd5 | Perdeu chance | – | 0.075 |
-| immortal | 18...Bxg1 | Perdeu chance | – | 0.187 |
-| rotlewi | 19...Bb6+ | Perdeu chance | – | 0.083 |
-| lasker_thomas | 9...Bb7 | Perdeu chance | – | 0.126 |
+| immortal | 17.Nd5 | miss → Perdeu chance | – | 0.075 |
+| immortal | 18...Bxg1 | miss → Perdeu chance | – | 0.187 |
+| rotlewi | 19...Bb6+ | miss → Perdeu chance | – | 0.083 |
+| lasker_thomas | 9...Bb7 | miss → Perdeu chance | – | 0.126 |
+| acc0 | 17.Rxd5+ | miss → Perdeu chance | – | 0.135 |
+| acc0 | 19.Bd3 | miss → Perdeu chance | – | 0.167 |
+| acc1 | 8.O-O | miss → Perdeu chance | – | 0.154 |
+| acc2 | 20.Qh5+ | miss → Perdeu chance | – | 0.313 |
+| acc2 | 31.Qg3+ | miss → Perdeu chance | – | 0.083 |
+| acc3 | 10...h5 | miss → Perdeu chance | – | 0.262 |
+| acc3 | 11.g4 | miss → Perdeu chance | – | 0.258 |
+| acc3 | 13...Bxg4 | miss → Perdeu chance | – | 0.254 |
+| acc4 | 15.Bxf7+ | good → Complicado | fork | 0.035 |
+| acc5 | 17.Bxg7 | brilliant → Brilhante | – | 0.000 |
+| acc6 | 17.Qe3 | brilliant → Brilhante | – | 0.000 |
+| acc7 | 32...h5 | miss → Perdeu chance | – | 0.193 |
+| acc8 | 22.Nxd4 | brilliant → Brilhante | – | 0.000 |
+| acc9 | 33...Rbb8 | miss → Perdeu chance | – | 0.190 |
+| acc12 | 37.Kg3 | miss → Perdeu chance | – | 0.152 |
+| acc12 | 37...Na5 | miss → Perdeu chance | – | 0.088 |
+| acc13 | 11.Nfd2 | miss → Perdeu chance | – | 0.112 |
+| acc13 | 27.Bxc6 | miss → Perdeu chance | – | 0.104 |
 
 ## Precisão × Chess.com (CAPS2 oficial da API pública)
 
 | Grupo | n | Antes: erro médio (viés) | Depois: erro médio (viés) | Antes >10 pts | Depois >10 pts |
 |---|---|---|---|---|---|
-| todos | 10 | 8.7 (+6.9) | 8.1 (+4.7) | 3 | 3 |
-| rating < 1000 | 10 | 8.7 (+6.9) | 8.1 (+4.7) | 3 | 3 |
+| todos | 30 | 8.4 (+4.5) | 7.7 (+2.8) | 8 | 7 |
+| rating < 1000 | 18 | 9.8 (+3.5) | 9.1 (+1.8) | 5 | 5 |
+| rating ≥ 2500 | 12 | 6.4 (+6.0) | 5.5 (+4.3) | 3 | 2 |
 
 | Partida | Ratings | Chess.com B/P | Antes B/P | Depois B/P |
 |---|---|---|---|---|
@@ -77,6 +96,16 @@ Não há rótulo público lance a lance para essas classes (o Chess.com não exp
 | acc1 | 502/485 | 72.7 / 69.3 | 80.4 / 69.2 | 79.0 / 66.2 |
 | acc2 | 443/445 | 68.1 / 73.2 | 79.3 / 68.9 | 77.1 / 62.1 |
 | acc3 | 214/268 | 26.9 / 34.5 | 49.6 / 60.7 | 45.8 / 55.9 |
+| acc4 | 205/278 | 83.4 / 80.2 | 43.9 / 82.0 | 43.1 / 80.7 |
+| acc5 | 286/235 | 90.6 / 76.5 | 93.8 / 84.8 | 93.2 / 84.2 |
+| acc6 | 296/278 | 97.8 / 91.5 | 96.9 / 84.3 | 96.9 / 83.5 |
+| acc7 | 312/305 | 72.5 / 61.5 | 81.5 / 81.0 | 78.4 / 78.5 |
+| acc8 | 2911/3441 | 85.5 / 96.9 | 83.1 / 97.2 | 81.7 / 96.8 |
+| acc9 | 3442/3020 | 88.4 / 79.2 | 92.4 / 86.8 | 90.9 / 85.3 |
+| acc10 | 3461/3311 | 95.0 / 86.1 | 95.9 / 94.1 | 94.9 / 92.7 |
+| acc11 | 2874/3448 | 72.7 / 89.6 | 84.9 / 96.2 | 82.3 / 95.4 |
+| acc12 | 3449/2873 | 77.8 / 74.5 | 91.2 / 89.4 | 89.6 / 87.5 |
+| acc13 | 2872/3450 | 80.1 / 85.3 | 80.5 / 90.7 | 76.4 / 88.6 |
 | karol | 279/296 | 69.6 / 87.7 | 73.3 / 94.2 | 71.1 / 93.0 |
 
 ## O que mudou no Brilhante (v4 → v5) e por quê
