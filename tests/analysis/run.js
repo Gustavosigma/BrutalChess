@@ -120,6 +120,17 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
   out.bookBad=one([f({book:1,u:'b1b2'})],[{e:{cp:0},best:'a1a2',lines:[{e:{cp:0},pv:['a1a2']}]},{e:{cp:-600},lines:[]}]).cls[0];
   out.bookOk=one([f({book:1})],[{e:{cp:20},best:'a1a2',lines:[{e:{cp:20},pv:['a1a2']}]},{e:{cp:20},lines:[]}]).cls[0];
   out.recap=one([f({sac:5,recap:1})],[{e:{cp:50},best:'a1a2',lines:[{e:{cp:50},pv:['a1a2']},{e:{cp:-300},pv:['b1b2']}]},{e:{cp:50},lines:[]}]).cls[0];
+  /* S13: a linha do lance no MultiPV dizia +0,30, mas depois da melhor resposta a posição vale −0,50 → a perda é a de −0,50 (sem viés a favor de quem jogou) */
+  const nb=one([f({u:'b1b2'})],[{e:{cp:30},best:'a1a2',lines:[{e:{cp:30},pv:['a1a2']},{e:{cp:30},pv:['b1b2']}]},{e:{cp:-50},lines:[]}]);
+  const nb2=one([f({u:'b1b2'})],[{e:{cp:30},best:'a1a2',lines:[{e:{cp:30},pv:['a1a2']},{e:{cp:10},pv:['b1b2']}]},{e:{cp:-50},lines:[]}]);
+  out.noBias={l:nb2.det[0].l,cls:nb2.cls[0],tie:nb.cls[0]};
+  /* S14: lance fora do MultiPV, mas a posição seguinte vale o mesmo que a anterior → perda zero = melhor */
+  out.zero=one([f({u:'c1c2'})],[{e:{cp:40},best:'a1a2',lines:[{e:{cp:40},pv:['a1a2']},{e:{cp:20},pv:['b1b2']}]},{e:{cp:40},lines:[]}]).cls[0];
+  /* S15: lances de teoria não entram na precisão: mesma partida, com e sem a marca de livro no 1º lance */
+  const evB=[{e:{cp:20},best:'a1a2',lines:[{e:{cp:20},pv:['a1a2']}]},{e:{cp:20},best:'h7h6',lines:[{e:{cp:20},pv:['h7h6']}]},{e:{cp:-200},lines:[]}];
+  const FB2=b=>[f({book:b}),f({c:'b',u:'h7h6'}),f({u:'e1e2'})];
+  const evB2=evB.slice(0,2).concat([{e:{cp:20},best:'d1d2',lines:[{e:{cp:20},pv:['d1d2']}]},{e:{cp:-200},lines:[]}]);
+  const a0=one(FB2(0),evB2),a1=one(FB2(1),evB2);out.bookAcc={com:a0.acc.w,sem:a1.acc.w,cls:a1.cls[0],nW:a1.acc.w!=null};
   return out});
  add('S1','Sacrifício já ganhando totalmente não é brilhante','não brilhante (melhor)',S.winSac,S.winSac==='best',{fpfn:'evita FP de brilhante',ev:'+15,00',persp:'brancas'});
  add('S2','Sacrifício que é o único caminho de mate forçado é brilhante','brilhante',S.mateSac.cls[0]+' (confiança '+S.mateSac.det[0].cf+')',S.mateSac.cls[0]==='brilliant',{ev:'#3',persp:'brancas'});
@@ -133,6 +144,9 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
  add('S10','Teoria com erro grave não vira "teoria"','capivarada',S.bookBad,S.bookBad==='blunder',{fpfn:'evita FP de teoria'});
  add('S11','Teoria correta','teoria',S.bookOk,S.bookOk==='book');
  add('S12','Recaptura não é brilhante','não brilhante',S.recap,S.recap!=='brilliant',{fpfn:'evita FP'});
+ add('S13','Perda medida depois da melhor resposta (sem viés a favor de quem jogou)','perda = PE(+0,30) − PE(−0,50) ≈ 0,06 (antes: ≈ 0,015 pela linha +0,10 do MultiPV); empate na busca = melhor',`perda ${S.noBias.l.toFixed(4)} (${S.noBias.cls}); empatado: ${S.noBias.tie}`,S.noBias.l>0.04&&S.noBias.cls!=='best'&&S.noBias.tie==='best',{ev:'+0,30 → −0,50'});
+ add('S14','Perda zero conta como melhor (0,00 PE)','melhor',S.zero,S.zero==='best',{ev:'+0,40 → +0,40'});
+ add('S15','Lance de teoria fica fora da precisão','precisão das brancas muda quando o 1º lance é teoria',`com o lance: ${S.bookAcc.com} · sem (teoria): ${S.bookAcc.sem} · classe ${S.bookAcc.cls}`,S.bookAcc.cls==='book'&&S.bookAcc.sem<S.bookAcc.com,{ev:'1º lance 0 perda, 2º perde muito'});
  function SEVX(k){return SEV[k]??-1}
 
  /* ---------- motor real ---------- */
