@@ -1,6 +1,9 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function me(uid) { return signed() && request.auth.uid == uid; }
+
     // Telemetria anônima do Fenrir Ops: qualquer visitante só CRIA/ATUALIZA o próprio pacote; ninguém lê pelo site.
     match /tele/{id} {
       allow read: if false;
@@ -8,6 +11,57 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['d','t','j'])
         && request.resource.data.d is string && request.resource.data.j is string;
     }
+
+    // Progresso salvo (saves/{uid}): só o dono.
+    match /saves/{uid} { allow read, write: if me(uid); }
+
+    // @usuário -> uid: quem tem login consulta; cada um só reserva/libera o próprio.
+    match /usernames/{u} {
+      allow read: if signed();
+      allow create, update: if signed() && request.resource.data.uid == request.auth.uid
+        && u.matches('^[a-z0-9_]{3,16}$');
+      allow delete: if signed() && resource.data.uid == request.auth.uid;
+    }
+
+    // Perfil público mínimo (aba Amigos e trilha): leitura com login; escrita só do dono.
+    match /profiles/{uid} {
+      allow read: if signed();
+      allow write: if me(uid) && request.resource.size() < 2000
+        && request.resource.data.keys().hasOnly(['u','n','av','pr','lv','ps','pz','t'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 24;
+    }
+
+    // Pedidos de amizade: id = {para}_{de}. Só remetente e destinatário leem; só o remetente cria.
+    match /freq/{id} {
+      allow read: if signed() && (resource.data.f == request.auth.uid || resource.data.to == request.auth.uid);
+      allow create: if signed() && request.resource.data.f == request.auth.uid
+        && id == request.resource.data.to + '_' + request.auth.uid
+        && request.resource.data.to != request.auth.uid
+        && request.resource.data.keys().hasOnly(['f','to','fu','fn','t']);
+      allow delete: if signed() && (resource.data.f == request.auth.uid || resource.data.to == request.auth.uid);
+    }
+
+    // Amizade: id = {a}_{b} (ordenado). Só quem RECEBEU o pedido cria (aceitar); qualquer membro desfaz.
+    match /fr/{id} {
+      allow read: if signed() && request.auth.uid in resource.data.m;
+      allow create: if signed() && request.auth.uid in request.resource.data.m
+        && request.resource.data.m.size() == 2
+        && id == request.resource.data.m[0] + '_' + request.resource.data.m[1]
+        && exists(/databases/$(db)/documents/freq/$(request.auth.uid + '_' + (request.resource.data.m[0] == request.auth.uid ? request.resource.data.m[1] : request.resource.data.m[0])));
+      allow delete: if signed() && request.auth.uid in resource.data.m;
+    }
+
+    // Mensagens: só os dois amigos leem/escrevem; texto até 500 caracteres; sem editar.
+    match /chats/{cid}/m/{mid} {
+      allow read: if signed() && request.auth.uid in cid.split('_')
+        && exists(/databases/$(db)/documents/fr/$(cid));
+      allow create: if signed() && request.resource.data.f == request.auth.uid
+        && request.auth.uid in cid.split('_')
+        && exists(/databases/$(db)/documents/fr/$(cid))
+        && request.resource.data.x is string && request.resource.data.x.size() <= 500
+        && request.resource.data.keys().hasOnly(['f','x','t']);
+    }
+
     match /{document=**} { allow read, write: if false; }
   }
 }
