@@ -1080,7 +1080,7 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
 /* ===== Porta de entrada (primeira visita): sem brilho laranja, convidado visível, tabuleiro no PC ===== */
 html body #onb.mux-in{background:radial-gradient(1000px 520px at 50% -12%,rgba(255,255,255,.045),transparent 70%),#0c0e12!important}
 html body #onb .mux-in-fen{box-shadow:0 18px 40px -12px #000,0 0 0 1px #ffffff12!important}
-html body #onb .acx-pri,html body #onb #acUp{background:#e5482a!important;box-shadow:none!important;min-height:54px;font-size:16.5px;transition:background-color .2s,transform .15s}
+html body #onb .acx-pri,html body #onb #acUp{background:var(--ia-pri)!important;box-shadow:none!important;min-height:54px;font-size:16.5px;transition:background-color .2s,transform .15s}
 html body #onb .acx-pri:hover:not(:disabled){background:#ee5532!important}
 html body #onb .acx-pri:active:not(:disabled),html body #onb .acx-sec:active,html body #onb .mux-g:active{transform:scale(.985)}
 html body #onb .acx-sec{transition:background-color .2s,border-color .2s,transform .15s}
@@ -1264,8 +1264,8 @@ html body .ht-board{width:240px!important;max-width:100%}
 .hn-go{background:var(--panel)!important;border-color:rgba(255,120,70,.25)!important}
 .tag{border-radius:6px!important}
 .btn{border-radius:9px!important}
-.btn.pri{background:linear-gradient(180deg,#ff6a45,#e5482a)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px -6px rgba(229,72,42,.6)!important}
-.btn:not(.pri):not(.red):not(.gold){background:linear-gradient(180deg,#1d2128,#171a20)!important;border:1px solid var(--line)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important}
+.btn.pri{background:var(--ia-pri)!important;box-shadow:none!important}
+.btn:not(.pri):not(.red):not(.gold):not(.ghost){background:#1b1f26!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:var(--sh1)!important}
 #hiTitle .hg{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 #hiTitle .hg .ch{background:inherit;-webkit-background-clip:text;background-clip:text}
 #hiTitle .hn{background:linear-gradient(180deg,#ffc8a0 0%,#ff8a52 55%,#e0582f 100%)!important;background-size:100% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:none!important}#hiTitle .hn .ch{background:inherit!important;-webkit-background-clip:text!important;background-clip:text!important}
@@ -1293,7 +1293,7 @@ html body .ht-board{width:240px!important;max-width:100%}
 .prog i,.hn-bar i{background:linear-gradient(90deg,#ff6a45,#ffb36b)!important;box-shadow:0 0 10px rgba(255,120,70,.45)!important}
 .hn-ring .fg{stroke:#ff8a5a!important;filter:drop-shadow(0 0 4px #ff8a5a88)}
 .mission.done .bx{background:linear-gradient(180deg,#ff6a45,#d9472a)!important;color:#fff!important}
-.btn.pri:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 26px -6px rgba(229,72,42,.8)!important;transform:translateY(-1px)}
+.btn.pri:hover{background:var(--ia-prih)!important;box-shadow:none!important}
 .rail .nav.on{background:linear-gradient(90deg,rgba(255,106,69,.16),transparent 80%)!important}
 .rail .nav:hover .ni{color:#ff8a5a!important}
 
@@ -1424,7 +1424,7 @@ html.noanim :is(.view,.view.venter .bcard,.view.venter .mission,.view.venter .li
 .netser{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;padding:8px 12px;border-radius:12px;background:var(--s2);color:#ffb36b;white-space:nowrap}.netser svg{width:16px;height:16px}
 
 /* revisão de design */
-.btn.pri{background:linear-gradient(180deg,#e2502f,#c93c22)!important}.btn.pri:hover{background:linear-gradient(180deg,#ea5a38,#d0432a)!important}
+
 .bot small,.bcard .binfo span{font-size:11px!important}
 .view{padding-bottom:96px}
 .tvbio{display:none}.tvav{background:var(--s3)!important;color:var(--mut)!important}
@@ -3490,8 +3490,8 @@ details.pfd[open]>summary{margin-bottom:12px}
 }
 
 /* acabamento: botão sólido, sem brilho exagerado */
-.hx-play,.btn.pri.lg{background:#e5482a!important;box-shadow:0 4px 14px -6px rgba(0,0,0,.6)!important;text-shadow:none!important}
-.hx-play:hover,.btn.pri.lg:hover{background:#ee5532!important;box-shadow:0 6px 18px -6px rgba(0,0,0,.7)!important}
+.hx-play,.btn.pri.lg{background:var(--ia-pri)!important;box-shadow:none!important;text-shadow:none!important}
+.hx-play:hover,.btn.pri.lg:hover{background:var(--ia-prih)!important;box-shadow:none!important}
 /* desempenho: não pinta o que está fora da tela */
 .hx-sec,.hx-hist,.view>.card,.view .grid>.card{content-visibility:auto;contain-intrinsic-size:auto 280px}
 img{decoding:async}
@@ -4460,6 +4460,15 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 @container (max-width:119px){.mgd-t{display:none}}
 /* identidade global (agente design): rótulos sem caixa-alta, escala 12/14/16/18/22/32, raios 8/14, sombras sh1/sh2, botões padrão */
 #pcHist .hh{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:700!important}
+.btn{border-radius:8px!important;font-weight:700!important;min-height:44px}
+.btn.sm{border-radius:8px!important}
+.btn.pri,#learnRun #learnBtns .btn.pri{background:var(--ia-pri)!important;box-shadow:none!important;text-shadow:none!important;border-color:transparent!important;color:#fff}
+.btn.pri:hover{background:var(--ia-prih)!important;box-shadow:none!important;transform:none!important}
+.btn.pri:active,#learnRun #learnBtns .btn.pri:active{box-shadow:none!important;transform:scale(.98)}
+.btn:not(.pri):not(.red):not(.gold):not(.ghost){background:#1b1f26!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:var(--sh1)!important}
+.btn:not(.pri):not(.red):not(.gold):not(.ghost):hover{background:#232833!important}
+.btn.ghost{background:transparent!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important}
+.btn.ghost:hover{background:rgba(255,255,255,.05)!important}
 </style>
 
 <div class="app">
