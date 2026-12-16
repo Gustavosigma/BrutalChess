@@ -7201,6 +7201,28 @@ async function evalTwo(D,depth,engs,dead,prog,fastN,deepN){const fens=D.fens,n=f
  await run(cl,{multipv:3,nodes:deepN,fresh:1},true);D._F=null}
 const OFFQ={};async function offAcc(H){try{if(!onWeb)return;const L=H.Link||'';if(!/chess\.com\/game\//.test(L))return;window.OFFACC=window.OFFACC||{};if(OFFACC[L])return;const d=(H.UTCDate||H.Date||'').split('.');if(d.length<3)return;
  for(const u of [H.White,H.Black].filter(Boolean)){const url=`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/${d[0]}/${d[1]}`;const g=await(OFFQ[url]||(OFFQ[url]=fetch(url).then(r=>r.ok?r.json():null).catch(()=>null)));if(!g||!g.games)continue;g.games.forEach(x=>{if(x.accuracies)OFFACC[x.url]=x.accuracies});if(OFFACC[L])return}}catch(e){}}
+/* Servidor de análise (opcional). Sem URL (constante ANSRV ou localStorage 'bc_ansrv'), nada muda: a análise roda no navegador.
+   Com URL: envia a partida, mostra a prévia (QUICK) e depois a análise final (FULL); o job fica salvo em 'bc_anjob' e é retomado se a página recarregar. */
+const ANSRV='',ASJ='bc_anjob';
+const anSrv=()=>{let u='';try{u=localStorage.getItem('bc_ansrv')||''}catch(e){}return String(u||ANSRV).trim().replace(/\/+$/,'')};
+const asjGet=()=>{try{return JSON.parse(localStorage.getItem(ASJ)||'null')}catch(e){return null}},asjSet=v=>{try{v?localStorage.setItem(ASJ,JSON.stringify(v)):localStorage.removeItem(ASJ)}catch(e){}};
+async function anSrvRun(D,tok,prog){const base=anSrv(),dead=()=>tok!==AN.token,k=hashStr(D.fens[0]+D.moves.map(m=>m.san).join(' ')+'|'+(+S.cr||0));let J=asjGet();
+ if(!J||J.k!==k||J.b!==base){try{const r=await fetch(base+'/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pgn:D.pgn,rating:+S.cr||0})});const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.id){if(j.error&&r.status!==503)anCoach.say('Servidor de análise: '+j.error+' Analisando neste aparelho.','s');return null}J={k,b:base,id:j.id,t:j.token,pgn:D.pgn,you:D.you};asjSet(J)}catch(e){return null}}
+ anCoach.say('Analisando no servidor. A prévia chega em segundos; o resultado final vem logo depois.','t');
+ const H={headers:{Authorization:'Bearer '+J.t}},url=`${base}/jobs/${encodeURIComponent(J.id)}`;
+ const full=await new Promise(res=>{let es=null,pt=null,fin=false,q=false;
+  const end=v=>{if(fin)return;fin=true;try{es&&es.close()}catch(e){}clearTimeout(pt);res(v)};
+  const view=v=>{if(dead())return end(null);if(v.quick&&!q&&!v.full){q=true;D.evs=v.quick.evs;D.bkN=new Set(v.quick.bkN);D._F=null;classify(D);D.prelim=true;anShow();drawGraph();$('#anProgN').textContent='Prévia · '+(v.progress||30)+'%';anCoach.say('Prévia pronta (análise rápida). Refinando a análise final…','t')}
+   if(v.full)return end(v.full);if(v.status==='failed'||v.status==='cancelled')return end(null);if(v.progress!=null){prog(v.progress);if(q)$('#anProgN').textContent='Prévia · '+v.progress+'%'}};
+  const poll=async()=>{if(fin)return;if(dead())return end(null);try{const r=await fetch(url,H);if(r.status===404)return end(null);if(r.ok)view(await r.json())}catch(e){}if(!fin)pt=setTimeout(poll,2000)};
+  if(typeof EventSource!=='function')return poll();
+  es=new EventSource(url+'/events?token='+encodeURIComponent(J.t));const on=(t,f)=>es.addEventListener(t,e=>{try{f(JSON.parse(e.data))}catch(x){}});
+  on('snapshot',view);on('progress',m=>view({progress:m.progress}));on('quick',m=>view({quick:m.result}));on('full',m=>view({full:m.result}));on('status',m=>{if(m.status==='failed'||m.status==='cancelled')end(null)});
+  es.onerror=()=>{try{es.close()}catch(e){}if(!fin)poll()}});
+ if(dead()){if(!full)fetch(url,{method:'DELETE',...H}).catch(()=>{});return null}
+ asjSet(null);D.prelim=false;if(!full){anCoach.say('O servidor não terminou a análise. Analisando neste aparelho.','s');return null}
+ D.evs=full.evs;D.engK='srv';D.eng='Servidor · '+String(full.engine||'Stockfish').split('|')[0];return{bkN:new Set(full.bkN)}}
 async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';let c,fens=[],moves=[],H={};
  if(startFen){fens=[startFen];H={White:'Posição',Black:'',Result:''}}
  else{c=loadGame(pgn||'');if(!c){$('#anErr').textContent='Não consegui ler esse PGN. Confira se copiou a partida inteira.';snd('illegal');return}H=c.header();const hist=c.history({verbose:true});const s=new Chess(H.FEN||undefined);fens.push(s.fen());for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}}
@@ -7208,14 +7230,18 @@ async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';
  AN.data={fens,moves,H,you,evs:[],cls:[],pgn,done:false,acc:{}};AN.ply=0;
  $('#anInput').hidden=true;$('#anRun').hidden=false;$('#anRetryRow').hidden=true;$('#anSum').innerHTML='';$('#anKey').innerHTML='<p class="mut small" style="margin:0">Os momentos-chave aparecem quando a análise terminar.</p>';$('#anTabs').hidden=!moves.length;anTab('moves');$('#anProg').hidden=false;$('#anProgN').textContent='0%';$('#anProgB').style.width='0';bAn.setFlip(you==='b');
  AN._cm=0;anNames();anShow();window.scrollTo(0,0);anCoach.say('Analisando a partida. Leva só alguns segundos.','t');
+ let t0=performance.now(),bkP=null;const dead=()=>tok!==AN.token;const offP=null;
+ /* análise no servidor (opcional, só com URL configurada): prévia rápida e depois a final; sem servidor ou se ele falhar, segue a análise local de sempre */
+ const SV=moves.length&&anSrv()?await anSrvRun(AN.data,tok,(pct,i)=>{$('#anProgN').textContent=Math.round(pct)+'%';$('#anProgB').style.width=pct+'%';if(i===AN.ply)anShowEval();drawGraph()}):null;if(dead())return;
+ if(SV){bkP=Promise.resolve(SV.bkN)}else{
  let engs=null,ek='sf18';
  if(moves.length){if(!SF18.mod&&!SF18.bad&&!await SF18.cached()){/* o % do download aparece só na área de progresso (anPL), não no balão do Fenrir */await SF18.load();if(tok!==AN.token)return}engs=await apool(nEngA())}
  if(tok!==AN.token)return;
  if(!engs){ek='lite';engs=await pool(moves.length?nEng():1);if(moves.length&&engs.length)anCoach.say('O Stockfish 18 completo não carregou neste aparelho. Usando o motor reduzido (Stockfish 19 Lite).','s')}
  if(!engs.length){anCoach.say('O motor Stockfish não carregou neste navegador. Atualize a página.','s','bad');return}
  AN.data.engK=ek;AN.data.eng=ek==='sf18'?'Stockfish 18 · NNUE completo':'Stockfish 19 Lite (motor reduzido)';
- const t0=performance.now();const dead=()=>tok!==AN.token;const offP=null;const[fm,dm]=aTimes(AN.depth,engs[0].kind);const bkP=moves.length?bookNet(fens,dead).catch(()=>new Set()):Promise.resolve(new Set());
- await evalTwo(AN.data,AN.depth,engs,dead,(pct,i)=>{$('#anProgN').textContent=Math.round(pct)+'%';$('#anProgB').style.width=pct+'%';if(i===AN.ply)anShowEval();drawGraph()},fm,dm,true);if(dead())return;
+ t0=performance.now();const[fm,dm]=aTimes(AN.depth,engs[0].kind);bkP=moves.length?bookNet(fens,dead).catch(()=>new Set()):Promise.resolve(new Set());
+ await evalTwo(AN.data,AN.depth,engs,dead,(pct,i)=>{$('#anProgN').textContent=Math.round(pct)+'%';$('#anProgB').style.width=pct+'%';if(i===AN.ply)anShowEval();drawGraph()},fm,dm,true);if(dead())return;}
  if(offP)await offP;AN.data.bkN=await bkP;AN.data._F=null;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;{const dl=AN.data.evs.filter(x=>x&&x.dp>=8).map(x=>x.dp);AN.data.dpAvg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):0}if(IS_MOB)apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly)AN.ply=Math.min(goPly,fens.length-1);else anTab('sum');anShow();drawGraph();snd('notify');
  if(AN.gdd&&AN.gdd===pgn&&S.gdd!==today()){S.gdd=today();AN.gdd=null;save();setTimeout(()=>{gainXP(25,'Partida do dia');toast('Partida do dia estudada','+25 XP','xp')},900)}if(moves.length&&you!=='n'){if(!AN.noRec)recordGame(AN.data);else{const gid='g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+H.White+H.Black);if(S.games.some(g=>g.id===gid))recordGame(AN.data)}}}
 /* revisão sem interface: mesma busca e classificação da tela, usada pela bateria de testes (tests/analysis) */
@@ -7421,7 +7447,7 @@ function anHist(){const L=$('#anHist');if(!L)return;try{anTrend()}catch(e){}cons
  X.onclick=e=>{e.preventDefault();I.value='';X.hidden=true;HS.q='';anHist();I.focus()};
  $('#anSrchF').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;snd('click');$('#anSrchF').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));HS.f=b.dataset.f;anHist()};
  $('#anHist').onclick=e=>{const b=e.target.closest('[data-hg]');if(!b)return;const G=(S.games||[]).find(x=>x.id===b.dataset.hg)||(S.gArc||[]).find(x=>x.id===b.dataset.hg);if(!G||!G.pgn)return toast('Partida sem PGN','Não dá para reabrir esta partida.','info');snd('click');AN.noRec=true;AN.gdd=null;AN.jump=null;AN.xg=null;setYou(G.you||'n');startAnalysis(G.pgn,G.you||'n');window.scrollTo({top:0,behavior:'smooth'})}})();
-VIEWS.analise={enter(){try{anHist()}catch(e){}pool(nEng());SF18.cached().then(c=>{if(c)SF18.load()});if(AN.pending){const p=AN.pending;AN.pending=null;AN.noRec=!!p.noRec;AN.gdd=p.gdd?p.pgn:null;AN.jump=p.jump||null;AN.xg=p.xg||null;if(p.fen){setYou('n');startAnalysis('','n',p.fen)}else{setYou(p.you);startAnalysis(p.pgn,p.you,null,p.ply).then(()=>{if(p.auto&&AN.data&&AN.data.done){AN.ply=0;anShow();anAuto(true)}})}}}};
+VIEWS.analise={enter(){try{anHist()}catch(e){}pool(nEng());SF18.cached().then(c=>{if(c)SF18.load()});if(!AN.pending&&!AN.data&&anSrv()){const J=asjGet();if(J&&J.pgn&&J.b===anSrv()){setYou(J.you||'n');startAnalysis(J.pgn,J.you||'n');return}}if(AN.pending){const p=AN.pending;AN.pending=null;AN.noRec=!!p.noRec;AN.gdd=p.gdd?p.pgn:null;AN.jump=p.jump||null;AN.xg=p.xg||null;if(p.fen){setYou('n');startAnalysis('','n',p.fen)}else{setYou(p.you);startAnalysis(p.pgn,p.you,null,p.ply).then(()=>{if(p.auto&&AN.data&&AN.data.done){AN.ply=0;anShow();anAuto(true)}})}}}};
 
 /* ===== feat_rev: revisão guiada com o Fenrir ===== */
 const RV={started:false,ph:{},last:[],scrub:false,alt:false,exp:false,resume:0,keep:0,vt:0,g:{key:''},sumTalk:false,cur:null};

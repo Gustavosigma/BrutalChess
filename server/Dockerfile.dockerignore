@@ -1,0 +1,6 @@
+**
+!chess.min.js
+!dev/index.full.html
+!server/**
+server/bin
+server/data
