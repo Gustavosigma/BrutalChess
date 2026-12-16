@@ -4676,6 +4676,42 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 @media (min-width:701px){html body #playSetup #botList,html body #playSetup #puxFoot{margin-left:0!important;margin-right:0!important}html body #playSetup #puxFoot{padding-left:0!important;padding-right:0!important}}
 .mux-sht small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 .bracket{grid-template-columns:repeat(4,minmax(136px,1fr))}
+
+/* ===== coach com dados + insights do Perfil ===== */
+#anCoach .rvbl{display:block;margin-top:6px;font-size:13px;font-weight:600;line-height:1.4;color:#c7cfda;font-variant-numeric:tabular-nums}
+#anCoach .rvbl .rvl{display:inline-block;margin-right:8px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+#anKey .kmt{display:flex;flex-direction:column;min-width:0;gap:2px;text-align:left}#anKey .kmt small{font-size:12px;line-height:1.3;color:var(--mut);font-weight:500;white-space:normal}
+#anKey .li{align-items:center;gap:10px}
+.pfins{display:flex;flex-direction:column;gap:16px;min-width:0}#v-perfil.pfnew #pfIns{display:none}
+.pfi .ix-e{margin:0;color:var(--mut);font-size:13.5px;line-height:1.5}
+.pfi .ix-t{margin:10px 0 0;color:var(--mut);font-size:13px;line-height:1.45}.pfi .ix-t b{color:var(--ink)}
+.pfi i.up,.pfi i.dn{font-style:normal;font-weight:700;margin-left:6px;font-size:12px;color:var(--mut)}.pfi i.up{color:#81b64c}.pfi i.dn{color:#f0846f}
+.ix-w{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.ix-w>div{background:var(--s1);padding:12px 12px 11px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ix-w b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.15}.ix-w span{font-size:12px;color:var(--mut);line-height:1.3}.ix-w span i{display:block;margin:2px 0 0!important}
+.ix-s{display:block;width:100%;height:92px;overflow:visible}.ix-s polyline{fill:none;stroke:#81b64c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ix-s .avg{stroke:#ffffff26;stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}.ix-sw{position:relative}.ix-d{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;display:grid;place-items:center;cursor:default}.ix-d i{width:7px;height:7px;border-radius:50%;background:#81b64c;box-shadow:0 0 0 2px var(--s1)}.ix-d.last i{width:9px;height:9px}.ix-d:hover i{background:#fff}
+.ix-n{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:4px}.ix-n b{color:var(--ink)}
+.ix-os{display:flex;flex-direction:column}
+.ix-o{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #ffffff10}.ix-o:first-child{border-top:0;padding-top:2px}
+.ix-on{display:flex;flex-direction:column;min-width:0;gap:2px}.ix-on b{font-size:14.5px;color:var(--ink)}.ix-on span{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ix-o .pc{display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid #ffffff40}.ix-o .pc.w{background:#eeeae2}.ix-o .pc.b{background:#262421}
+.ix-or{display:flex;align-items:center;gap:10px;flex:none}.ix-or b{min-width:40px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.wdl{display:flex;width:92px;height:8px;border-radius:4px;overflow:hidden;gap:2px;background:transparent}.wdl i,.ix-l i{display:block}.wdl i.w,.ix-l i.w{background:#81b64c}.wdl i.d,.ix-l i.d{background:#7c8594}.wdl i.l,.ix-l i.l{background:#d9534a}
+.ix-l{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;font-size:11.5px;color:var(--dim)}.ix-l span{display:inline-flex;align-items:center;gap:5px}.ix-l i{width:8px;height:8px;border-radius:2px}
+.ix-ps{display:flex;flex-direction:column;gap:10px}.ix-p{display:grid;grid-template-columns:84px minmax(0,1fr) 34px;align-items:center;gap:10px;font-size:13.5px;color:var(--ink)}
+.ix-pb{height:8px;border-radius:4px;background:#ffffff0d;overflow:hidden}.ix-pb i{display:block;height:100%;border-radius:4px;background:#f09836}
+.ix-p b{text-align:right;font-variant-numeric:tabular-nums}.ix-pf{font-size:12px;color:var(--dim)}
+#piTrain .list{display:flex;flex-direction:column;gap:6px}#piTrain .li{width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left}#piTrain .li[disabled]{opacity:.7;cursor:default}#piTrain .li>.btn{pointer-events:none;flex:none}
+#piTrain .li .row{gap:10px;min-width:0}
+@media (max-width:420px){.wdl{width:64px}.ix-p{grid-template-columns:76px minmax(0,1fr) 30px}.ix-w{grid-template-columns:1fr 1fr}.ix-w>div:last-child:nth-child(odd){grid-column:1/-1}}
+/* celular: chips da Análise e abas das Aulas quebram linha em vez de rolar de lado; avaliação do Assistir legível */
+#v-analise #anSrchF{flex-wrap:wrap!important;overflow:visible!important;padding-right:0!important;-webkit-mask-image:none!important;mask-image:none!important;row-gap:6px}
+.lt-u{flex-wrap:wrap;overflow:visible;row-gap:6px}
+@media (max-width:480px){.lt-u,#lrTrail .lt-u{gap:5px}.lt-u button,#lrTrail .lt-u button{height:32px;padding:0 10px;gap:6px;font-size:13px}}
+#v-assistir .tvboard{grid-template-columns:32px minmax(0,1fr)!important}
+#v-assistir .tvbar span{font-size:13px!important;font-weight:800!important;letter-spacing:-.04em!important}
+.antr{display:flex;align-items:center;gap:10px;margin:4px 0 8px;font-size:12.5px;color:var(--mut)}.antr svg{flex:none;width:96px;height:24px}.antr polyline{fill:none;stroke:#81b64c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.antr b{color:var(--ink)}.antr i{font-style:normal;font-weight:700}.antr i.up{color:#81b64c}.antr i.dn{color:#f0846f}
 </style>
 
 <div class="app">
@@ -4812,6 +4848,7 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
       <div class="list" id="userGames" style="margin-top:8px"></div>
      </section>
       <div class="hsr" id="anHistBox"><div class="hsr-h"><b>Histórico</b><span class="mut small" id="anHistN"></span></div>
+       <div class="antr" id="anTrend" hidden></div>
        <label class="hsr-in"><svg class="i" data-i="search"></svg><input type="search" id="anSrch" placeholder="Buscar adversário, data, abertura, resultado…" autocomplete="off" spellcheck="false" aria-label="Buscar partida"><button type="button" class="hsr-x" id="anSrchX" hidden aria-label="Limpar"><svg class="i" data-i="x"></svg></button></label>
        <div class="hsr-chips" id="anSrchF"><button data-f="" class="on">Todas</button><button data-f="w">Vitórias</button><button data-f="l">Derrotas</button><button data-f="d">Empates</button><button data-f="br">Com brilhante</button></div>
        <div class="list" id="anHist"></div></div>
@@ -4932,6 +4969,7 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <div class="pfgrid">
     <div class="pfcol">
      <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="sparkles"></svg>Classificação dos seus lances</h2></div><div class="trophy" id="pfTrophy"></div></section>
+     <div class="pfins" id="pfIns"></div>
      <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="list-checks"></svg>Partidas analisadas</h2></div><div class="list pfgl" id="pfGames"></div></section>
      <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="medal"></svg>Recordes pessoais</h2></div><div class="recs" id="pfRec"></div></section>
      <details class="card pfd"><summary><h2><svg class="i" data-i="swords"></svg>Partidas contra bots</h2></summary><div class="list" id="pfBots" style="max-height:420px;overflow:auto"></div></details>
@@ -4955,4 +4993,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=7b62b6ec"></script>
+<script src="app.js?v=a6ee2008"></script>
