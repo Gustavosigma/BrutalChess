@@ -1257,6 +1257,37 @@ html body #arGrid .art small{font:600 12px/1.3 var(--font)!important;letter-spac
 @media(prefers-reduced-motion:reduce){#mgOver .card.mgin{animation:none!important}}
 @media(max-width:600px){#v-inicio.hv2 .hx-today .ia-sum{gap:4px 14px}#v-inicio.hv2 .hm-cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
 @media(max-width:340px){#v-inicio.hv2 .hm-quick img{display:none}#v-inicio.hv2 .hm-quick{padding:0 12px!important}}
+/* Torneios: ajustes soltos na página (sem cartão dentro de cartão), prévia da copa, chave empilhada no celular */
+#tr_cup>.card:first-child{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:16px!important}
+#tr_cup.ia-live>.card:first-child{display:none}
+#cupBox{border-radius:var(--r2)!important}
+.ia-cph{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 24px;flex-wrap:wrap;margin-bottom:14px}
+.ia-cph h3,#cupBox h3{margin:0 0 4px!important;font-size:var(--t-l);font-weight:700}#cupBox .row.between .small{font-size:var(--t-m)}
+.ia-cpm,.ia-pl{font-size:var(--t-m);color:var(--tx2)}
+.ia-prize{display:flex;align-items:center;gap:8px;font-size:var(--t-m);color:var(--tx2);padding-top:2px}.ia-prize b{color:var(--tx)}.ia-prize svg{width:18px;height:18px;color:var(--gold);flex:none}
+.ia-pv .bm{animation:none!important}
+.ia-pv .bp.ia-e{min-height:38px}.ia-pv .bp.ia-e i{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.04);flex:none}.ia-pv .bp.ia-e s{display:block;height:8px;width:55%;border-radius:4px;background:rgba(255,255,255,.05)}
+.ia-pv .ia-ch{display:grid;place-items:center;min-height:90px}.ia-pv .ia-ch svg{width:28px;height:28px;color:var(--gold);opacity:.55}
+.ia-pool{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}.ia-pv{margin-top:20px;padding-top:18px;border-top:1px solid var(--ia-ln)}
+.ia-avs{display:flex;gap:6px;flex-wrap:wrap}.ia-av{display:block;line-height:0}
+:is(#v-torneios,#v-assistir,#v-arena,#v-minigames,#v-damas) .card h2{text-transform:none!important;letter-spacing:0!important;font-size:var(--t-m)!important;font-weight:700!important;color:var(--tx)!important}
+@media(max-width:600px){
+ .ia-pv{display:none!important}
+ #tr_cup>.card:first-child .row>div{flex:1 1 100%!important;min-width:0!important}
+ #tr_cup>.card:first-child #cupNewBtn{width:100%}
+ #tr_cup>.card:first-child #cupTc{display:flex!important}#tr_cup>.card:first-child #cupTc button{flex:1}
+ .ia-av img{width:30px!important;height:30px!important}.ia-av:nth-child(n+9){display:none}
+ #cupBox:has(.bracket:not(.ia-pv)){display:flex;flex-direction:column}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child{display:contents}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn{order:3;align-self:flex-start;margin-top:14px}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn.pri{order:1;align-self:stretch;margin:0 0 16px;min-width:0}
+ #cupBox .bracket:not(.ia-pv) .bp>.small{display:none}
+ #cupBox .bracket:not(.ia-pv){order:2;grid-template-columns:1fr!important;overflow:visible!important;gap:14px}
+ #cupBox .bracket:not(.ia-pv) .bms{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+ #cupBox .bracket:not(.ia-pv) .botgrp{margin:0 0 6px}
+ #cupBox .bracket:not(.ia-pv) .bchamp .bms{grid-template-columns:1fr}
+}
+@media(max-width:380px){.ia-av img{width:28px!important;height:28px!important}.ia-av:nth-child(n+8){display:none}}
 /* ia:css:end */
 @keyframes wSurp{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-5px) scale(1.03)}40%{transform:translateY(0) scale(.99)}}
 @media (prefers-reduced-motion:reduce){img.fen[data-m]{animation:none!important}}
@@ -4467,7 +4498,7 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 
   <!-- TORNEIOS -->
   <section class="view" id="v-torneios" hidden>
-   <h1>Torneios</h1><p class="sub">Copas eliminatórias contra os bots, torneios presenciais com seus amigos e torneios online acontecendo agora.</p>
+   <h1>Torneios</h1><p class="sub">Copas contra bots, com amigos e online.</p>
    <div class="seg" id="trTabs" style="max-width:560px"><button class="on" data-t="cup">Copa contra bots</button><button data-t="fr">Com amigos</button><button data-t="on">Online</button></div>
    <div id="tr_cup"><div class="card" style="margin-bottom:14px"><div class="row" style="gap:16px;align-items:flex-end"><div style="flex:1;min-width:220px"><label class="f" style="margin-top:0">Divisão</label><div class="seg" id="cupTier" style="margin:0"><button class="on" data-t="ini">Iniciante</button><button data-t="int">Intermediário</button><button data-t="adv">Avançado</button><button data-t="mes">Mestres</button></div></div><div style="min-width:220px"><label class="f" style="margin-top:0">Tempo</label><div class="seg" id="cupTc" style="margin:0"><button class="on" data-t="0">Livre</button><button data-t="180">3 min</button><button data-t="600">10 min</button></div></div><button class="btn pri" id="cupNewBtn"><svg class="i" data-i="trophy"></svg>Criar copa</button></div></div><div class="card" id="cupBox"></div></div>
    <div id="tr_fr" hidden><div class="card" id="frBox"></div></div>
@@ -4561,4 +4592,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=2272e9d9"></script>
+<script src="app.js?v=13bd1292"></script>

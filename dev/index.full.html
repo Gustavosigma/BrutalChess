@@ -1257,6 +1257,37 @@ html body #arGrid .art small{font:600 12px/1.3 var(--font)!important;letter-spac
 @media(prefers-reduced-motion:reduce){#mgOver .card.mgin{animation:none!important}}
 @media(max-width:600px){#v-inicio.hv2 .hx-today .ia-sum{gap:4px 14px}#v-inicio.hv2 .hm-cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
 @media(max-width:340px){#v-inicio.hv2 .hm-quick img{display:none}#v-inicio.hv2 .hm-quick{padding:0 12px!important}}
+/* Torneios: ajustes soltos na página (sem cartão dentro de cartão), prévia da copa, chave empilhada no celular */
+#tr_cup>.card:first-child{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:16px!important}
+#tr_cup.ia-live>.card:first-child{display:none}
+#cupBox{border-radius:var(--r2)!important}
+.ia-cph{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 24px;flex-wrap:wrap;margin-bottom:14px}
+.ia-cph h3,#cupBox h3{margin:0 0 4px!important;font-size:var(--t-l);font-weight:700}#cupBox .row.between .small{font-size:var(--t-m)}
+.ia-cpm,.ia-pl{font-size:var(--t-m);color:var(--tx2)}
+.ia-prize{display:flex;align-items:center;gap:8px;font-size:var(--t-m);color:var(--tx2);padding-top:2px}.ia-prize b{color:var(--tx)}.ia-prize svg{width:18px;height:18px;color:var(--gold);flex:none}
+.ia-pv .bm{animation:none!important}
+.ia-pv .bp.ia-e{min-height:38px}.ia-pv .bp.ia-e i{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.04);flex:none}.ia-pv .bp.ia-e s{display:block;height:8px;width:55%;border-radius:4px;background:rgba(255,255,255,.05)}
+.ia-pv .ia-ch{display:grid;place-items:center;min-height:90px}.ia-pv .ia-ch svg{width:28px;height:28px;color:var(--gold);opacity:.55}
+.ia-pool{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}.ia-pv{margin-top:20px;padding-top:18px;border-top:1px solid var(--ia-ln)}
+.ia-avs{display:flex;gap:6px;flex-wrap:wrap}.ia-av{display:block;line-height:0}
+:is(#v-torneios,#v-assistir,#v-arena,#v-minigames,#v-damas) .card h2{text-transform:none!important;letter-spacing:0!important;font-size:var(--t-m)!important;font-weight:700!important;color:var(--tx)!important}
+@media(max-width:600px){
+ .ia-pv{display:none!important}
+ #tr_cup>.card:first-child .row>div{flex:1 1 100%!important;min-width:0!important}
+ #tr_cup>.card:first-child #cupNewBtn{width:100%}
+ #tr_cup>.card:first-child #cupTc{display:flex!important}#tr_cup>.card:first-child #cupTc button{flex:1}
+ .ia-av img{width:30px!important;height:30px!important}.ia-av:nth-child(n+9){display:none}
+ #cupBox:has(.bracket:not(.ia-pv)){display:flex;flex-direction:column}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child{display:contents}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn{order:3;align-self:flex-start;margin-top:14px}
+ #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn.pri{order:1;align-self:stretch;margin:0 0 16px;min-width:0}
+ #cupBox .bracket:not(.ia-pv) .bp>.small{display:none}
+ #cupBox .bracket:not(.ia-pv){order:2;grid-template-columns:1fr!important;overflow:visible!important;gap:14px}
+ #cupBox .bracket:not(.ia-pv) .bms{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+ #cupBox .bracket:not(.ia-pv) .botgrp{margin:0 0 6px}
+ #cupBox .bracket:not(.ia-pv) .bchamp .bms{grid-template-columns:1fr}
+}
+@media(max-width:380px){.ia-av img{width:28px!important;height:28px!important}.ia-av:nth-child(n+8){display:none}}
 /* ia:css:end */
 @keyframes wSurp{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-5px) scale(1.03)}40%{transform:translateY(0) scale(.99)}}
 @media (prefers-reduced-motion:reduce){img.fen[data-m]{animation:none!important}}
@@ -4467,7 +4498,7 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 
   <!-- TORNEIOS -->
   <section class="view" id="v-torneios" hidden>
-   <h1>Torneios</h1><p class="sub">Copas eliminatórias contra os bots, torneios presenciais com seus amigos e torneios online acontecendo agora.</p>
+   <h1>Torneios</h1><p class="sub">Copas contra bots, com amigos e online.</p>
    <div class="seg" id="trTabs" style="max-width:560px"><button class="on" data-t="cup">Copa contra bots</button><button data-t="fr">Com amigos</button><button data-t="on">Online</button></div>
    <div id="tr_cup"><div class="card" style="margin-bottom:14px"><div class="row" style="gap:16px;align-items:flex-end"><div style="flex:1;min-width:220px"><label class="f" style="margin-top:0">Divisão</label><div class="seg" id="cupTier" style="margin:0"><button class="on" data-t="ini">Iniciante</button><button data-t="int">Intermediário</button><button data-t="adv">Avançado</button><button data-t="mes">Mestres</button></div></div><div style="min-width:220px"><label class="f" style="margin-top:0">Tempo</label><div class="seg" id="cupTc" style="margin:0"><button class="on" data-t="0">Livre</button><button data-t="180">3 min</button><button data-t="600">10 min</button></div></div><button class="btn pri" id="cupNewBtn"><svg class="i" data-i="trophy"></svg>Criar copa</button></div></div><div class="card" id="cupBox"></div></div>
    <div id="tr_fr" hidden><div class="card" id="frBox"></div></div>
@@ -5791,6 +5822,18 @@ function iaFresh(){const b=S.bot||{};return !(S.botHist||[]).length&&!(S.games||
 function iaTip(t){t=String(t||'').replace(/^(Iniciante|Intermediário|Avançado|Mentalidade|Treino):\s*/,'');const S0=t.split(/(?<=[.!?])\s+/);let o=S0[0].trim();if(o.length<30&&S0[1])o+=' '+S0[1].trim();return o.charAt(0).toUpperCase()+o.slice(1)}
 /* Início no celular: o puzzle do dia é um card; tocar no tabuleiro abre o puzzle */
 document.addEventListener('click',e=>{const p=e.target.closest('#hxPotd .potd');if(!p||!MOB.matches||e.target.closest('.potdi'))return;const g=$('#potdGo');if(g&&!g.hidden)g.click()});
+/* Torneios: sem copa, mostra a prévia da chave, o prêmio e quem pode cair; copa em andamento esconde os ajustes */
+const _iaRc=renderCup;renderCup=function(){_iaRc.apply(this,arguments);try{iaCupPv()}catch(e){}};
+function iaCupPv(){const C=S.cup,box=$('#cupBox'),tc=$('#tr_cup');if(!box||!tc)return;
+ const out=!!C&&C.rounds.flat().some(m=>m[2]&&((m[0]==='me'&&m[2]==='b')||(m[1]==='me'&&m[2]==='a')));
+ tc.classList.toggle('ia-live',!!C&&!C.done&&!out);if(C)return;
+ const T=TIERS.find(t=>t[0]===TRS.tier)||TIERS[0],mid=(T[2]+T[3])/2;let pool=BOTS.filter(b=>b.e>=T[2]&&b.e<=T[3]);if(pool.length<7)pool=BOTS.slice().sort((a,b)=>Math.abs(a.e-mid)-Math.abs(b.e-mid)).slice(0,7);
+ pool=pool.slice().sort((a,b)=>a.e-b.e);const lo=pool[0].e,hi=pool[pool.length-1].e;
+ const e0='<div class="bp ia-e"><i></i><s></s></div>',me=`<div class="bp">${pAv('me')}<span class="nm1">${esc(S.name||'Você')}</span><span class="small mut">${pElo('me')}</span></div>`;
+ const RN=['Quartas de final','Semifinal','Final'];
+ const br=`<div class="bracket ia-pv" aria-hidden="true">${[4,2,1].map((n,ri)=>`<div class="bcol"><div class="botgrp">${RN[ri]}</div><div class="bms">${Array.from({length:n},(_,i)=>`<div class="bm${!ri&&!i?' bme':''}">${!ri&&!i?me:e0}${e0}</div>`).join('')}</div></div>`).join('')}<div class="bcol bchamp"><div class="botgrp">Campeão</div><div class="bms"><div class="bm ia-ch">${icon('trophy')}</div></div></div></div>`;
+ box.innerHTML=`<div class="ia-cph"><div><h3>Copa ${esc(T[1])}</h3><div class="ia-cpm">8 jogadores · mata-mata · ${TRS.tc?TRS.tc/60+' min por jogador':'sem relógio'}</div></div><div class="ia-prize">${icon('trophy')}<span><b>+150 XP</b> e um troféu para o campeão${S.cups?` · você tem ${S.cups}`:''}</span></div></div><div class="ia-pool"><span class="ia-pl">Sorteio entre bots de Elo ${lo} a ${hi}</span><div class="ia-avs">${pool.slice(0,10).map(b=>`<span class="ia-av" title="${esc(b.n)} · ${b.e}">${avImg(b.id,'n','ava','width:32px;height:32px;border-radius:8px')}</span>`).join('')}</div></div>${br}`}
+['#cupTier','#cupTc'].forEach(s=>{const el=$(s);if(el)el.addEventListener('click',()=>setTimeout(()=>{if(!S.cup)iaCupPv()},0))});
 /* ia:js:end */
 function nextTip(){const r=S.cr||(S.pr?S.pr-200:800);const lv=r<1100?'b':r<1700?'i':'a';const L=TIPS2.t;let seen=S.tip2Seen||[];if(seen.length>=L.length-5)seen=[];let pool=L.map((x,i)=>[x,i]).filter(([x,i])=>!seen.includes(i));const mine=pool.filter(([x])=>x.l===lv||x.l==='m');if(mine.length&&Math.random()<.75)pool=mine;const [x,k]=pool[Math.floor(Math.random()*pool.length)];seen.push(k);S.tip2Seen=seen;save();return iaTip(x.t)}
 const SESS={start:Date.now(),homeN:0,lastTip:null,from:null};
@@ -7130,7 +7173,7 @@ function cupAdvance(){const C=S.cup;let r=C.rounds[C.rounds.length-1];
 function cupMyMatch(){const C=S.cup;if(!C||C.done)return null;const r=C.rounds[C.rounds.length-1];const mi=r.findIndex(m=>!m[2]&&(m[0]==='me'||m[1]==='me'));return mi<0?null:{ri:C.rounds.length-1,mi,m:r[mi]}}
 function renderCup(){const C=S.cup,el=$('#cupBox');if(!C){el.innerHTML=`<p class="mut" style="margin:0">Nenhuma copa em andamento. Escolha a divisão e o tempo e crie a sua.</p>`;return}
  var RN=['Quartas de final','Semifinal','Final'];const my=cupMyMatch();const out=C.rounds.flat().some(m=>m[2]&&((m[0]==='me'&&m[2]==='b')||(m[1]==='me'&&m[2]==='a')));
- el.innerHTML=`<div class="row between" style="margin-bottom:12px"><div><h3 style="margin:0">Copa ${esc(C.name)}</h3><div class="small mut">${C.tc?C.tc/60+' min por jogador':'Sem relógio'} · eliminatória com 8 jogadores</div></div>${C.done?`<span class="tag" style="background:var(--gold);color:#3a2600">${icon('trophy','width:13px;height:13px')}Campeão: ${esc(tpName(C.champ))}</span>`:out?'<span class="tag">Você foi eliminado</span>':''}</div>
+ el.innerHTML=`<div class="row between" style="margin-bottom:12px"><div><h3 style="margin:0">Copa ${esc(C.name)}</h3><div class="small mut">8 jogadores · mata-mata · ${C.tc?C.tc/60+' min por jogador':'sem relógio'}</div></div>${C.done?`<span class="tag" style="background:var(--gold);color:#3a2600">${icon('trophy','width:13px;height:13px')}Campeão: ${esc(tpName(C.champ))}</span>`:out?'<span class="tag">Você foi eliminado</span>':''}</div>
  <div class="bracket">${[0,1,2].map(ri=>`<div class="bcol"><div class="botgrp">${RN[ri]}</div><div class="bms">${(C.rounds[ri]||Array(4>>ri).fill([null,null,null])).map(m=>`<div class="bm${m[0]==='me'||m[1]==='me'?' bme':''}">${[0,1].map(k=>{const id=m[k];if(!id)return `<div class="bp mut">a definir</div>`;const win=m[2]&&((k===0&&m[2]==='a')||(k===1&&m[2]==='b'));const lose=m[2]&&!win;return `<div class="bp${win?' win':''}${lose?' lose':''}">${pAv(id)}<span class="nm1">${esc(tpName(id))}</span><span class="small mut">${pElo(id)}</span>${win?icon('check','width:15px;height:15px;color:var(--g)'):''}</div>`}).join('')}</div>`).join('')}</div></div>`).join('')}<div class="bcol bchamp"><div class="botgrp">Campeão</div><div class="bms">${C.champ?`<div class="bm champ">${pAv(C.champ,'width:56px;height:56px;border-radius:14px')}<b>${esc(tpName(C.champ))}</b>${icon('trophy','width:22px;height:22px;color:var(--gold)')}</div>`:`<div class="bm" style="opacity:.5;display:grid;place-items:center;min-height:90px">${icon('trophy','width:28px;height:28px;color:var(--gold)')}</div>`}</div></div></div>
  <div class="row" style="margin-top:14px">${my?`<button class="btn pri lg" id="cupPlay">${icon('swords')}Jogar: ${RN[my.ri]} contra ${esc(tpName(my.m[0]==='me'?my.m[1]:my.m[0]))}</button>`:''}${C.done||out?`<button class="btn" id="cupAgain">${icon('rotate-ccw')}Nova copa</button>`:''}<button class="btn ghost sm" id="cupQuit">${C.done?'Fechar':'Abandonar copa'}</button></div>`;
  const pb=$('#cupPlay');if(pb)pb.onclick=()=>cupPlayNext();window.cupPlayNext=()=>{const C=S.cup,my=cupMyMatch();if(!C||!my)return;const opp=my.m[0]==='me'?my.m[1]:my.m[0];PL.cup={ri:my.ri,mi:my.mi};PL.tc=C.tc;PL.inc=0;setSeg('#tcTabs','t',String(C.tc));location.hash='jogar';setTimeout(()=>{startGame(false,null,opp);PL.cup={ri:my.ri,mi:my.mi};playCoach.say(`<b>${RN[my.ri]} da Copa ${esc(C.name)}.</b> Vença para avançar. Empate leva a uma partida de desempate.`,'h','info')},80)};
@@ -7162,7 +7205,7 @@ function renderFr(){const F=S.fr,el=$('#frBox');if(!F){el.innerHTML=`<p class="s
 async function trOnline(){const el=$('#trOnList');if(!onWeb){el.innerHTML='<p class="small mut" style="margin:0">A lista de torneios ao vivo aparece no site do GitHub (o app do Claude bloqueia o acesso ao Lichess).</p>';return}
  el.innerHTML='<p class="small mut" style="margin:0">Carregando torneios…</p>';
  try{const j=await (await fetch('https://lichess.org/api/tournament')).json();const L=[...(j.started||[]),...(j.created||[])].slice(0,12);
-  el.innerHTML=L.map(t=>`<a class="li" href="https://lichess.org/tournament/${encodeURIComponent(t.id)}" target="_blank" rel="noopener"><span><b>${esc(t.fullName||'Torneio')}</b><br><span class="small mut">${t.clock?Math.round(t.clock.limit/60)+'+'+t.clock.increment:''} · ${t.nbPlayers||0} jogadores${t.status===20?' · <b style="color:var(--red)">AO VIVO</b>':''}</span></span>${icon('chevron-right')}</a>`).join('')||'<p class="mut small" style="margin:0">Nenhum torneio agora.</p>'}
+  el.innerHTML=L.map(t=>`<a class="li" href="https://lichess.org/tournament/${encodeURIComponent(t.id)}" target="_blank" rel="noopener"><span><b>${esc(t.fullName||'Torneio')}</b><br><span class="small mut">${t.clock?Math.round(t.clock.limit/60)+'+'+t.clock.increment:''} · ${t.nbPlayers||0} jogadores${t.status===20?' · <b style="color:var(--red)">ao vivo</b>':''}</span></span>${icon('chevron-right')}</a>`).join('')||'<p class="mut small" style="margin:0">Nenhum torneio agora.</p>'}
  catch(e){el.innerHTML='<p class="small mut" style="margin:0">Não consegui carregar agora.</p>'}}
 VIEWS.torneios={enter(){renderCup();renderFr()}};
 $('#cupNewBtn').onclick=()=>{if(S.cup&&!S.cup.done){const M=modal(`<div class="big" style="font-size:28px">Começar outra copa?</div><p class="sub">A copa atual será abandonada.</p><div class="row"><button class="btn pri" style="flex:1" id="cnY">Criar nova</button><button class="btn" style="flex:1" data-close>Manter</button></div>`);M.el.querySelector('#cnY').onclick=()=>{M.close();cupNew()}}else cupNew()};
