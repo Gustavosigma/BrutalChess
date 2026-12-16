@@ -341,3 +341,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 16/12: servidor de análise (server/, fila, cache, prévia+completa, import por link) — não publicado em hospedagem
 - 16/12: classificador v5 (Brilhante F1 0.80→0.85, Complicado aproximado, precisão Lichess, nomes PT chess.com)
 - 16/12: copyright removido (peças/sons/mp3/memes), voz Lumi melhor; PC 1240px centralizado, jogo sem setas/personalizar no PC
+- 16/12: trilha polida + amigos na trilha; aba Amigos (pedidos, chat, perfil) — falta publicar regras Firestore
