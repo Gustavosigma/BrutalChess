@@ -4763,6 +4763,20 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 .modal[tabindex="-1"]:focus,[role=dialog][tabindex="-1"]:focus,.lg-body:focus:not(:focus-visible){outline:none}
 /* movimento reduzido do sistema */
 @media (prefers-reduced-motion:reduce){html.bc-rm *,html.bc-rm *::before,html.bc-rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* PC limpo (estilo chess.com): largura máxima, colunas equilibradas, menos ruído no tabuleiro */
+@media (hover:hover) and (pointer:fine){
+ html body #playLive #plNav #pvFirst,html body #playLive #plNav #pvPrev,html body #playLive #plNav #pvNext,html body #playLive #plNav #pvLast,html body #playLive #plNav .kbh{display:none!important}
+ html body #playLive #liveRow [data-settings],html body #v-jogar .boardwrap~[data-settings]{display:none!important}
+}
+@media (min-width:1101px){
+ #v-inicio,#v-torneios,#v-assistir,#v-perfil,#v-arena,#v-aberturas,#v-minigames,#v-damas,#v-analise{max-width:1240px;margin-inline:auto}
+ #v-analise #anInput{max-width:none}#v-analise #anInput>.sub{max-width:720px}
+}
+@media (min-width:1201px){
+ #v-analise #anGame{display:grid;max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;align-items:start}
+ #v-analise #anGame>*{grid-column:1}
+ #v-analise #anGame>#anHistBox{grid-column:2;grid-row:1/span 6;margin-top:0;border-top:0;padding-top:0}
+}
 </style>
 
 <div class="app">
