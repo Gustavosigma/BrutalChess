@@ -71,20 +71,20 @@ Contas: só Google (Firebase) e Lichess (OAuth). Pagamentos: **nenhum** (sem pol
 | Peças california, cardinal, maestro, staunty, dubrovny, icpieces, tatiana, gioco, cooke; sons `lisp` | **CC BY-NC-SA 4.0** | OK enquanto não houver receita. **Bloqueiam monetização** |
 | Peças pixel; tabuleiros jpg; sons nes, piano, sfx | AGPLv3+ | OK com fonte aberta |
 | Peças chessnut (Apache), fantasy/spatial/celtic (MIT) | Livres | OK |
-| **Peças alpha** (uso pessoal não comercial), **companion**, **leipzig** (freeware), **riohacha** (sem licença) | Seção "não livre" do COPYING do Lichess | **Ação do dono**: remover ou pedir permissão |
-| **Peças kosal, governor** | Não constam no COPYING do Lichess | **Ação do dono**: confirmar origem |
-| **Sons `standard`, `woodland`** | Lichess lista "outros sons" como não livres | **Ação do dono**: confirmar ou trocar |
+| ~~Peças alpha, companion, leipzig, riohacha~~ | Não livres | **Removidas** (16/12, branch `copy`); escolha salva cai em cburnett |
+| ~~Peças kosal, governor~~ | Origem incerta | **Removidas** |
+| ~~Sons `standard`, `woodland`~~ | Não livres | **Removidos**; padrão agora `piano` (AGPLv3+), escolha antiga migra para piano |
 | Peças brasa, brutal, caliente, fresca, geo, jade, linha, neon, papel, piratas, tripulacao, vitral; tabuleiros jade/obsidiana | Próprias / IA | Confirmar ferramenta e termos |
 | `music/*.mp3` (20 faixas) | Kevin MacLeod, CC BY 4.0 (ID3 confere) | OK: atribuição por faixa na aba Licenças |
 | `voice/v*.mp3`, `voice/fenrir` | Piper, voz pt_BR cadu (dataset CC0) | OK |
-| `voice/lumi` (746 falas) | Kokoro-82M (Apache 2.0), voz pf_dora | OK |
-| `memes/*.webp` (30) | Gerados por IA (Pollinations/FLUX) | **Ação do dono**: conferir termos de uso comercial da Pollinations/FLUX |
+| `voice/lumi` (746 falas) | Kokoro-82M (Apache 2.0), voz pf_dora | OK. Agora é reserva: a Profa. Lumi prefere voz neural boa do aparelho; voz robótica do sistema nunca é usada (fica só texto) |
+| ~~`memes/*.webp`~~ | IA (Pollinations/FLUX), termos incertos | **Removidos**; memes usam os desenhos SVG feitos no app e Fluent Emoji (MIT) |
 | `av/c_*`, retratos dos bots, `fenrir*.webp/png`, `ob-hero.webp`, `thumb.png`, `an1/an2.png`, `dev/art/*` | Arte do dono e IA (Figma AI, ForgeGUI) | **Ação do dono**: guardar prova de autoria/termos das ferramentas |
 | **Rosto da Profa. Lumi** ("rosto (foto)" em Pedidos 03/12) | Desconhecida | **Ação do dono**: confirmar que não é foto de pessoa real sem autorização |
 | `av/l_*` (lendas) | Wikimedia Commons (domínio público; Lasker CC BY-SA 3.0 DE; Marco Aurélio CC BY-SA 4.0) e ilustrações | OK, creditado |
 | `av/e_*`, `av/m_*`, `av/f_*` | Fluent Emoji 3D (MIT), Open Peeps (CC0), Bottts/DiceBear | OK |
 | Bots "inspirados" (Don Corleão, Sr. Sigma, Moai, Shinobi, Guerreiro Ki) | Paródia/homenagem | Risco baixo; evitar nomes/imagens de marcas registradas |
-| `brutal.mp3`, `sounds/brv*.mp3` | Desconhecida | **Ação do dono**: confirmar origem |
+| ~~`brutal.mp3`, `sounds/brv*.mp3`~~ | Desconhecida | **Removidos** (lances brilhantes ficam só com o som sintetizado) |
 | `boards/*.jpg` (exceto jade/obsidiana) | Lichess (AGPLv3+) | OK |
 
 ## 6. Pendências do dono (não dá para fazer por código)
