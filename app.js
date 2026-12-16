@@ -2503,7 +2503,7 @@ function renderCup(){const C=S.cup,el=$('#cupBox');if(!C){el.innerHTML=`<p class
 function cupResult(r){const C=S.cup;if(!C||!PL.cup)return;const m=C.rounds[PL.cup.ri][PL.cup.mi];if(!m||m[2]){PL.cup=null;return}
  if(r==='d'){toast('Empate na copa','Jogue a partida de desempate em Revanche','info');return 'tie'}PL.cup=null;
  const meA=m[0]==='me';m[2]=(r==='w')===meA?'a':'b';cupAdvance();
- if(C.done&&C.champ==='me'){S.cups=(S.cups||0)+1;save();setTimeout(()=>{confetti(260);snd('level');modal(`<div class="res-ic" style="background:var(--gold)">${icon('trophy')}</div><div class="big">Campeão!</div><p class="sub">Você venceu a Copa ${esc(C.name)}. Troféus: <b>${S.cups}</b>.</p><button class="btn gold wide lg" data-close>Erguer a taça</button>`);gainXP(150,'Campeão da copa');checkAch()},1200)}
+ if(C.done&&C.champ==='me'){S.cups=(S.cups||0)+1;save();setTimeout(()=>{confetti(260);snd('level');modal(`<div class="gx-hd"><div class="gxl-n gxc">${icon('trophy')}</div><div class="gx-t">Campeão da Copa ${esc(C.name)}</div><div class="gx-r">Troféus na estante: <b>${S.cups}</b></div></div><button class="btn pri wide lg gxl-go" data-close>Erguer a taça</button>`,'gom gx gxl');gainXP(150,'Campeão da copa');checkAch()},1200)}
  else if(r==='w'&&!C.done)toast('Você avançou!','Próxima fase da copa liberada','mission');save();return 'ok'}
 /* amigos (presencial) */
 function frNew(){const names=[...$$('#frNames input')].map(i=>i.value.trim()).filter(Boolean).slice(0,10);if(names.length<3){toast('Mínimo de 3 jogadores','Adicione mais nomes','info');return}
