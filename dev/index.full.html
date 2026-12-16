@@ -9057,15 +9057,61 @@ vdPaint=function(){const old=$('#plVerdict');if(old)old.remove();const el=$('#go
    prof. cresce com o rating; erro "de verdade" (lance fora do top) cai exponencialmente; lance 100% aleatório só abaixo de 500.
    200 já captura peça solta e desenvolve, mas entrega material de vez em quando (como os bots de 100–250 do Chess.com). */
 function botCurve(e){const sk=20,d=Math.max(4,Math.min(18,Math.round(3.5+e/200))),mp=e<900?8:e<1600?6:e<2200?4:e<2600?2:1,tol=Math.round(10+260*Math.exp(-e/550)),pb=e<2200?+(.26*Math.exp(-e/550)).toFixed(3):0,rand=e<500?+(.04*Math.exp(-(e-200)/200)).toFixed(3):0,mm=e<600?.15*Math.exp(-(e-100)/250):0;return {rand,sk,d,mp,tol,pb,mm}}
-async function botPick(B,fen,eng){eng=eng||Eng;const c=new Chess(fen),ms=c.moves({verbose:true});if(!ms.length)return null;const U=m=>m.from+m.to+(m.promotion||'');
- if(Math.random()<(B.rand||0)||(B.id==='glitch'&&Math.random()<.18)||(B.id==='l_npc'&&Math.random()<.5)){const caps=ms.filter(m=>m.captured);return U(B.style==='Agressivo'&&caps.length&&Math.random()<.5?rnd(caps):rnd(ms))}
+/* bot_elo: força realista por Elo (todos os bots e o adversário de preenchimento do online).
+   Cada lance: busca multipv (prof./largura sobem com o Elo) e sorteia a qualidade do lance como um humano daquele nível:
+   bom (softmax com temperatura T entre os melhores), imprecisão (perde 25–90 cp), erro (80–250 cp) ou capivarada (>=220 cp, até bmx).
+   Erros e capivaradas saem de lances "naturais" (capturas, xeques, peças ativas, centro) e a perda é conferida no motor antes de jogar.
+   Abertura, xeque com poucas saídas e recaptura óbvia quase não têm erro acima de ~900. Tabela e validação: notes/Bots.md */
+const BKT=[
+/*   e    d  mp   T    pi    pm     pb    bmx   mm  vd */
+ [  100,  2,  8,  90, .24, .22,  .20,  2000, .55,  4],
+ [  400,  3,  8,  70, .22, .18,  .16,  2000, .35,  5],
+ [  700,  4,  7,  55, .20, .15,  .12,  1000, .20,  6],
+ [ 1000,  6,  6,  40, .19, .12,  .10,   700, .10,  7],
+ [ 1300,  7,  6,  30, .17, .10,  .065,  550, .05,  8],
+ [ 1600,  9,  5,  22, .15, .07,  .04,   450, .02,  8],
+ [ 1900, 10,  5,  16, .13, .05,  .022,  380, .01,  9],
+ [ 2200, 12,  4,  11, .11, .032, .012,  320,   0, 10],
+ [ 2500, 14,  3,   7, .08, .018, .005,  280,   0, 10],
+ [ 2800, 16,  2,   4, .05, .008, .0015, 250,   0, 10],
+ [ 3100, 18,  1,   1,   0,   0,    0,     0,   0, 10]];
+function botCurve2(e){const T=BKT;e=Math.max(T[0][0],Math.min(T[T.length-1][0],+e||800));let i=0;while(i<T.length-2&&e>T[i+1][0])i++;const a=T[i],b=T[i+1],f=(e-a[0])/(b[0]-a[0]),L=k=>a[k]+(b[k]-a[k])*f;
+ return {d:Math.round(L(1)),mp:Math.max(1,Math.round(L(2))),T:L(3),pi:L(4),pm:L(5),pb:L(6),bmx:L(7),mm:L(8),vd:Math.round(L(9))}}
+const BPV={p:1,n:3,b:3,r:5,q:9,k:0};
+/* troca estática de 2 lances: quanto material o lance m entrega (em peões) */
+function botLossAfter(fen,m){const c=new Chess(fen);const mv=c.move(m);if(!mv)return 99;let worst=0;
+ for(const r of c.moves({verbose:true})){c.move(r);if(c.in_checkmate()){c.undo();return 99}let g=r.captured?BPV[r.captured]:0;if(g){const back=c.moves({verbose:true}).some(x=>x.to===r.to);if(back)g-=BPV[r.piece]}if(r.promotion)g+=8;c.undo();if(g>worst)worst=g}
+ return worst-(mv.captured?BPV[mv.captured]:0)}
+/* lance "natural" que perde entre lo e hi cp (conferido no motor) */
+async function botSlip(B,fen,ms,best,lo,hi,K,eng,seen){const nat=m=>{let s=Math.random()*1.6;const f=m.to.charCodeAt(0)-97,rk=+m.to[1];if(f>=2&&f<=5)s+=.8;if(rk>=3&&rk<=6)s+=.6;if(m.piece==='n'||m.piece==='b')s+=.8;if(m.captured)s+=1.2;if(/\+/.test(m.san))s+=1;if(m.piece==='q')s+=B.e<900?.6:-.6;if(m.piece==='k')s-=2;return s};
+ const P=[];for(const m of ms){const u=m.from+m.to+(m.promotion||'');if(seen.has(u))continue;const ex=botLossAfter(fen,m);if(lo>=220?(ex>=1&&ex<=Math.max(2,Math.round(hi/100))):(ex>=0&&ex<=2))P.push([m,nat(m)-(ex>3?.7*(ex-3):0)])}
+ if(!P.length)return null;P.sort((a,b)=>b[1]-a[1]);
+ for(const [m] of P.slice(0,lo>=220?4:3)){const d=new Chess(fen);d.move(m);if(d.in_checkmate())continue;const e=await eng.search(d.fen(),{skill:20,depth:K.vd,multipv:1});const l=e&&e.lines&&e.lines[0];if(!l)continue;
+  const v=-(l.t==='mate'?(l.v>0?100000-l.v:-100000-l.v):l.v),loss=best-v;if(loss>=lo&&loss<=hi)return m.from+m.to+(m.promotion||'')}
+ return null}
+async function botPick(B,fen,eng){eng=eng||Eng;const c=new Chess(fen),ms=c.moves({verbose:true});if(!ms.length)return null;const U=m=>m.from+m.to+(m.promotion||'');B.err=0;
+ if((B.id==='glitch'&&Math.random()<.18)||(B.id==='l_npc'&&Math.random()<.5)){const caps=ms.filter(m=>m.captured);return U(B.style==='Agressivo'&&caps.length&&Math.random()<.5?rnd(caps):rnd(ms))}
  const ok=await eng.start();if(!ok)return miniBest(fen,B.e>1000?3:2);
- const r=await eng.search(fen,{skill:B.sk,depth:B.d,multipv:B.mp});if(!r||!r.lines||!r.lines.length)return (r&&r.best)||miniBest(fen,2);
- const L=r.lines,cp=l=>l.t==='mate'?(l.v>0?100000-l.v:-100000-l.v):l.v,best=cp(L[0]);
- if(best>50000&&!(Math.random()<(B.mm||0)))return L[0].pv[0];
- if(L.length>1&&Math.random()<(B.pb||0))return L[1+Math.floor(Math.random()*(L.length-1))].pv[0];
- const C=L.map(l=>({l,loss:best-cp(l)})).filter(x=>x.loss<=(B.tol||0));const w=C.map(x=>Math.exp(-x.loss/Math.max(8,(B.tol||8)/2))*(B.style==='Agressivo'&&/x|\+/.test(san(fen,x.l.pv[0]))?1.6:1));
- let k=0,x=Math.random()*w.reduce((a,b)=>a+b,0);while(k<w.length-1&&x>w[k]){x-=w[k];k++}return (C[k]||C[0]||{l:L[0]}).l.pv[0]}
+ const K=botCurve2(B.e);
+ /* relógio apertado ou celular em ritmo rápido: pensa menos fundo (não perde no tempo por "pensar demais") */
+ if(PL.c&&PL.c.fen()===fen&&PL.tc){const tl=PL.t[c.turn()]||0;if(tl<20000)K.d=Math.min(K.d,7);else if(tl<60000)K.d=Math.min(K.d,10);if(IS_MOB&&PL.tc<=180)K.d=Math.min(K.d,12)}if(IS_MOB)K.d=Math.min(K.d,15);
+ const r=await eng.search(fen,{skill:20,depth:K.d,multipv:Math.min(K.mp,ms.length)});if(!r||!r.lines||!r.lines.length)return (r&&r.best)||miniBest(fen,2);
+ const cpv=l=>l.t==='mate'?(l.v>0?100000-l.v:-100000-l.v):l.v,L=r.lines.filter(l=>l&&l.pv&&l.pv[0]),best=cpv(L[0]);
+ if(best>50000&&!(Math.random()<K.mm))return L[0].pv[0];
+ const C=L.map(l=>({u:l.pv[0],loss:Math.max(0,best-cpv(l))}));
+ const ply=(+fen.split(' ')[5]-1)*2+(c.turn()==='b'?1:0);
+ let sc=ply<8?(B.e<700?.6:.2):ply<16?(B.e<900?.9:.6):1;if(c.in_check()&&ms.length<=3)sc*=.3;
+ const lm=PL.c&&PL.c.fen()===fen?PL.c.history({verbose:true}).slice(-1)[0]:null;if(lm&&lm.captured&&B.e>=900&&C[0].u.slice(2,4)===lm.to)sc*=.15;
+ const x=Math.random(),kind=x<K.pb*sc?'B':x<(K.pb+K.pm)*sc?'M':x<(K.pb+K.pm+K.pi)*sc?'I':'';
+ const soft=(arr,T)=>{const w=arr.map(o=>Math.exp(-o.loss/Math.max(1,T))*(B.style==='Agressivo'&&/x|\+/.test(san(fen,o.u))?1.6:1));let k=0,y=Math.random()*w.reduce((p,q)=>p+q,0);while(k<w.length-1&&y>w[k]){y-=w[k];k++}return arr[k]};
+ const inBand=(lo,hi)=>C.filter(o=>o.loss>=lo&&o.loss<=hi);
+ if(kind==='I'||kind==='M'){const lo=kind==='I'?25:80,hi=kind==='I'?90:250;let b=inBand(lo,hi);
+  if(!b.length&&ms.length>C.length){const r2=await eng.search(fen,{skill:20,depth:K.vd,multipv:Math.min(12,ms.length)});const L2=((r2&&r2.lines)||[]).filter(l=>l&&l.pv&&l.pv[0]);if(L2.length){const b2=cpv(L2[0]);b=L2.map(l=>({u:l.pv[0],loss:Math.max(0,b2-cpv(l))})).filter(o=>o.loss>=lo&&o.loss<=hi)}}
+  if(!b.length&&kind==='M'){const g=await botSlip(B,fen,ms,best,lo,hi,K,eng,new Set(C.map(o=>o.u)));if(g){B.err=1;return g}}
+  if(b.length){B.err=kind==='M'?1:0;return soft(b,kind==='I'?60:120).u}}
+ if(kind==='B'){const b=inBand(220,K.bmx);if(b.length&&Math.random()<.5){B.err=1;return b[Math.floor(Math.random()*b.length)].u}
+  const g=await botSlip(B,fen,ms,best,220,K.bmx,K,eng,new Set(C.map(o=>o.u)));if(g){B.err=1;return g}}
+ const good=C.filter(o=>o.loss<=Math.max(12,K.T*2.5));return soft(good.length?good:C,K.T).u}
 
 /* ---- feat_mg2: backup (exportar / importar) ---- */
 function bkHtml(){return `<div class="bk"><p class="mut small" style="margin:0 0 10px">Guarde uma cópia do seu progresso (nível, XP, partidas, puzzles, recordes e preferências) num arquivo .json. Para levar a outro aparelho, importe o arquivo lá.</p><div class="row bk-b"><button class="btn sm" data-bkx>${icon('download')}Exportar backup (.json)</button><button class="btn sm" data-bki>${icon('upload')}Importar backup</button></div></div>`}
@@ -10797,7 +10843,7 @@ function letterAv(n){const c=R(COLS),l=n.replace(/^xX/,'')[0].toUpperCase();retu
 let G=null;
 function ghostOff(){document.body.classList.remove('ghost');const i=BOTS.findIndex(b=>b.id==='ghost');if(i>=0)BOTS.splice(i,1)}
 /* curva própria do fantasma: o motor escolhe entre lances "razoáveis" (tol) e os erros grandes vêm só de ghostErr (sem pb/rand do botCurve, que somavam e entregavam peça à toa) */
-window.ghostCurve=r=>({rand:0,sk:20,pb:0,mm:0,d:Math.max(4,Math.min(13,Math.round(1.5+r/200))),mp:r<1800?5:4,tol:Math.round(18+160*Math.exp(-(r-400)/600))});
+window.ghostCurve=r=>botCurve(r);
 /* tempo humano: abertura 1–3 s (10 min), meio-jogo ~4–7 s, raramente >12 s; rating alto um pouco mais rápido; erro de "pressa" é rápido */
 window.ghostThink=(ms,u)=>{const s=PL.you==='w'?'b':'w',r=(G&&G.e)||1200,c=PL.c;if(!c)return 800;
  const gauss=()=>{let a=0;for(let i=0;i<6;i++)a+=Math.random();return (a-3)/.707};const ln=k=>Math.exp(gauss()*k);
@@ -10815,35 +10861,8 @@ window.ghostThink=(ms,u)=>{const s=PL.you==='w'?'b':'w',r=(G&&G.e)||1200,c=PL.c;
  else{const ph=ply<20?.8:ply<60?1.1:.75;base=med*ph*ln(.45);if(Math.random()<.06)base*=1.8;if(Math.random()<.12)base*=.45}
  base*=rf;if(t<30000)base=Math.min(base,t/25);
  return Math.max(350,Math.min(base,med*2.2,t/10))-(ms||0)};
-/* falhas humanas: pendurar peça / ignorar ameaça (lossAfter = troca estática de 2 lances, em peões) */
-const PV={p:1,n:3,b:3,r:5,q:9,k:0};
-function lossAfter(fen,m){const c=new Chess(fen);const mv=c.move(m);if(!mv)return 99;let worst=0;
- for(const r of c.moves({verbose:true})){c.move(r);if(c.in_checkmate()){c.undo();return 99}let g=r.captured?PV[r.captured]:0;
-  if(g){const back=c.moves({verbose:true}).some(x=>x.to===r.to);if(back)g-=PV[r.piece]}
-  if(r.promotion)g+=8;
-  c.undo();if(g>worst)worst=g}
- const gain=mv.captured?PV[mv.captured]:0;return worst-gain}
-/* prob. por lance e perda máxima proporcionais ao rating; a perda real é conferida no motor (cp) antes de aceitar */
-window.ghostErr=async(fen,u)=>{if(!G)return null;G.err=0;const c=new Chess(fen),r=G.e||1200;
- const ply=(+fen.split(' ')[5]-1)*2+(c.turn()==='b'?1:0);if(c.in_check()||ply<(r<800?8:12)||!u)return null;
- if(PL.c&&PL.c.fen()===fen){const h=PL.c.history({verbose:true}),lm=h[h.length-1];if(lm&&lm.captured&&u.slice(2,4)===lm.to)return null}
- G.since=(G.since||0)+1;const sp=G.since<4&&r>=600?.25:1;
- const pB=Math.max(.0015,Math.min(.09,.085*Math.exp(-(r-400)/430)))*sp,pM=Math.max(.008,Math.min(.12,.11*Math.exp(-(r-400)/650)))*sp;
- const x=Math.random(),kind=x<pB?'B':x<pB+pM?'M':null;if(!kind)return null;
- const lo=kind==='B'?230:70,hi=kind==='M'?220:r<600?750:r<1000?600:r<1400?520:380;
- const l0=lossAfter(fen,uciObj(u));
- const nat=m=>{let s=Math.random()*1.5;const f=m.to.charCodeAt(0)-97,rk=+m.to[1];if(f>=2&&f<=5)s+=1;if(rk>=3&&rk<=6)s+=1;if(m.piece==='n'||m.piece==='b')s+=1;if(m.piece==='q')s-=1;return s};
- const C=[];for(const m of c.moves({verbose:true})){if(m.piece==='k'||m.from+m.to+(m.promotion||'')===u)continue;
-  const ex=lossAfter(fen,m)-l0;
-  /* captura "sacrificando" peça maior (ex.: cavalo por peão defendido): só abaixo de 600 */
-  if(m.captured&&PV[m.piece]>PV[m.captured]&&ex>=1&&r>=600)continue;
-  if(kind==='B'?(ex>=2&&ex<=Math.round(hi/100)):(ex>=0&&ex<=2))C.push([m,nat(m)+(kind==='M'&&ex>=1?1:0)-(ex>3?.8*(ex-3):0)])}
- if(!C.length)return null;C.sort((a,b)=>b[1]-a[1]);
- const cpv=l=>l.t==='mate'?(l.v>0?3000:-3000):l.v;
- const val=async mv=>{const d=new Chess(fen);if(!d.move(mv))return null;if(d.in_checkmate())return 3000;const e=await Eng.search(d.fen(),{skill:20,depth:8,multipv:1});return e&&e.lines&&e.lines[0]?-cpv(e.lines[0]):null};
- const base=await val(uciObj(u));if(base==null||base<-600||base>900)return null;
- for(const [m] of C.slice(0,4)){const v=await val(m);if(v==null)continue;const loss=base-v;if(loss>=lo&&loss<=hi){G.since=0;G.err=1;return m.from+m.to+(m.promotion||'')}}
- return null};
+/* falhas humanas do fantasma: agora no botPick (bot_elo), iguais às dos bots do mesmo Elo */
+window.ghostErr=null;
 function startGhost(r0){ghostOff();const nm=nick(),r=r0||ghostR();
  const sty=['Posicional','Agressivo','Tático','Sólido'];G=mkBot('ghost',nm,r,'_g','',R(sty),'',false,500);Object.assign(G,ghostCurve(r));G.n=nm;G.ghost=1;G.tf=.85+Math.random()*.35;G.since=0;BOTS.push(G);
  try{const u=letterAv(nm);AV.ghost={n:u,h:u,t:u,s:u}}catch(e){}
