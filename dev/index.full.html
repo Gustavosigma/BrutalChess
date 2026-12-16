@@ -10995,30 +10995,23 @@ body.pzcc .hx-pzm{display:none!important}
 @keyframes pcBg{to{transform:translate(-50%,-50%) scale(1)}}
 .pcPts{position:fixed;left:0;top:0;z-index:70;pointer-events:none;padding:6px 11px;border-radius:20px;background:var(--s2);border:1px solid #ffffff1a;color:#fff;font:800 13px/1 var(--font);box-shadow:0 8px 18px -6px #000c;display:flex;align-items:center;gap:6px;opacity:0;will-change:transform;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s}
 .pcPts b{color:#ffb14a}
-.pcLvUp{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:#0a0c10f0;animation:pcFd .25s}
-.pcLvUp.out{opacity:0;transition:opacity .22s}
-.pcLvUp .lvc{position:relative;width:min(400px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 24px 20px;border-radius:16px;background:var(--s1);border:1px solid var(--ln);box-shadow:0 30px 60px -20px #000;animation:pcCard .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes pcCard{from{opacity:0;transform:translateY(16px) scale(.97)}}
-.pcLvUp .lvb{position:relative;width:112px;height:112px;margin-bottom:18px;border-radius:50%;display:grid;place-items:center;background:var(--s2);box-shadow:inset 0 0 0 3px var(--br),0 12px 26px -10px #000;animation:pcFlip .9s cubic-bezier(.2,.9,.25,1.05) .1s both}
-.pcLvUp .lvb .g{font:400 60px/1 "Noto Sans Symbols 2","Segoe UI Symbol",serif;color:#f3efe6;margin-top:-6px}
-.pcLvUp .lvb b{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);min-width:34px;height:26px;padding:0 9px;border-radius:13px;display:grid;place-items:center;background:var(--br);color:#fff;font:800 14px/1 var(--font);box-shadow:0 0 0 3px var(--s1)}
-@keyframes pcFlip{0%{opacity:0;transform:perspective(600px) rotateY(-160deg) scale(.6)}60%{opacity:1}100%{transform:perspective(600px) rotateY(0) scale(1)}}
-.pcLvUp small{font:700 11.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--br)}
-.pcLvUp h2{margin:8px 0 6px;font:800 24px/1.2 var(--font);color:var(--ink);text-transform:none!important;letter-spacing:0}
-.pcLvUp p{margin:0 0 18px;color:var(--mut);font:500 14px/1.45 var(--font)}
-.pcLvUp p b{color:var(--ink)}
-.pcLvUp .lvs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin-bottom:18px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
-.pcLvUp .lvs span{display:flex;flex-direction:column;gap:5px;padding:12px 4px}
-.pcLvUp .lvs span+span{border-left:1px solid var(--ln)}
-.pcLvUp .lvs b{font:800 19px/1 var(--font);color:var(--ink);font-variant-numeric:tabular-nums}
-.pcLvUp .lvs small{font:600 11.5px/1 var(--font);letter-spacing:0;text-transform:none;color:var(--mut)}
-.pcLvUp button{display:grid;place-items:center;width:100%;height:50px;margin:0;padding:0;border:0;border-radius:10px;cursor:pointer;font:800 16px/1 var(--font);text-align:center}
-.pcLvUp .go{color:#fff;background:var(--br);box-shadow:0 3px 0 var(--brd)}
-.pcLvUp .go:active{transform:translateY(2px);box-shadow:0 1px 0 var(--brd)}
-.pcLvUp .lk{height:42px;margin-top:6px;background:none;color:var(--mut);font-weight:700;font-size:14px}
-.pcLvUp .lk:hover{color:var(--ink)}
-.pcLvUp i.cf{position:absolute;left:50%;top:76px;width:7px;height:7px;border-radius:2px;opacity:0;pointer-events:none;animation:pcCf 1.3s cubic-bezier(.2,.7,.3,1) forwards}
-@keyframes pcCf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.pcLvUp{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:#05070ad0;animation:pcFd .2s}
+.pcLvUp.out{opacity:0;transition:opacity .2s}
+.pcLvUp .lvc{position:relative;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px 16px;border-radius:16px;background:#15181e;border:1px solid #ffffff14;box-shadow:0 24px 64px #000b;animation:lvUpIn .22s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lvUpIn{from{opacity:0;transform:translateY(8px)}}
+.pcLvUp .lvb{width:72px;height:72px;margin-bottom:16px;border-radius:50%;display:grid;place-items:center;background:#22262e;box-shadow:inset 0 0 0 2px var(--br)}
+.pcLvUp .lvb img{width:48px;height:48px;animation:lvUpPc .24s .06s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lvUpPc{from{opacity:0;transform:translateY(6px)}}
+.pcLvUp h2{margin:0;font:700 22px/1.25 var(--wm,var(--font));color:#fff;text-transform:none!important;letter-spacing:-.01em}
+.pcLvUp .lvr{margin:8px 0 0;color:#dfe4ea;font:500 15px/1.4 var(--font)}
+.pcLvUp .lvr b{color:#fff;font-weight:700}
+.pcLvUp .lvn{margin:4px 0 0;color:#aab4c3;font:500 13px/1.4 var(--font)}
+.pcLvUp button{display:flex;align-items:center;justify-content:center;width:100%;margin:0;padding:0 16px;border:0;border-radius:10px;cursor:pointer;font:700 15px/1 var(--font);text-align:center;text-transform:none;letter-spacing:0}
+.pcLvUp .go{height:52px;margin-top:24px;color:#fff;background:var(--br)}
+.pcLvUp .go:active{transform:translateY(1px)}
+.pcLvUp .lk{height:44px;margin-top:8px;background:#ffffff0f;color:#dfe4ea;font-weight:600}
+.pcLvUp .lk:hover{background:#ffffff1a}
+@media (prefers-reduced-motion:reduce){.pcLvUp .lvc,.pcLvUp .lvb img{animation:none}}
 @media (min-width:981px) and (max-height:820px){
 body.pzcc #v-puzzles:not(.trail) #pcTop{padding-top:12px}#pcTop .av{width:56px;height:62px}#pcTop .av img{width:62px;height:62px}
 body.pzcc #v-puzzles:not(.trail) #pcStats{margin-top:12px}#pcStats .r1{margin-bottom:8px}#pcHist{margin-top:10px;gap:6px}
@@ -11027,18 +11020,6 @@ body.pzcc #v-puzzles .pcOpt{margin:8px 16px 6px}body.pzcc #v-puzzles .pcOpt .pcO
 body.pzcc #v-puzzles:not(.trail) #pcAct{min-height:0;padding:8px 12px}body.pzcc #v-puzzles #pzModes button{min-height:38px}#pcHist{margin-top:8px}#pcStats .r1{margin-bottom:6px}#pcBub{padding:9px 12px 10px;font-size:13.5px}
 }
 @media (min-width:981px) and (max-width:1279px){body.pzcc #v-puzzles #pzModes{padding:0 4px}body.pzcc #v-puzzles #pzModes button{padding:0 4px;font-size:12.5px}}
-.pcLvUp{background:#060b11ee;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.pcLvUp .lvc{overflow:hidden;background:radial-gradient(130% 70% at 50% 0%,#23405b 0%,#132235 46%,#0c1520 100%);border-color:#ffffff16;padding-top:18px}
-.pcLvUp .lvb{width:170px;height:156px;margin:0 0 8px;border-radius:0;background:none;box-shadow:none;animation:lvPop .75s cubic-bezier(.2,.9,.25,1.15) .05s both}
-.pcLvUp .lvb .ray{position:absolute;left:50%;top:46%;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffc46b2e 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent 100%);mask:radial-gradient(closest-side,#000 25%,transparent 100%);animation:lvRay 18s linear infinite;pointer-events:none}
-.pcLvUp .lvb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pcLvUp .lvb .pc{position:absolute;left:50%;top:20px;width:84px;height:84px;margin-left:-42px;filter:drop-shadow(0 10px 8px #000a) drop-shadow(0 0 18px #ffc46b55);animation:lvPc .9s cubic-bezier(.2,.9,.3,1.15) .3s both}
-.pcLvUp .lvb b{bottom:-4px;box-shadow:0 0 0 3px #132235,0 6px 14px #ff5a3a55}
-.pcLvUp small{color:#ffb35c}
-.pcLvUp .lvs{border-color:#ffffff14}.pcLvUp .lvs span+span{border-color:#ffffff14}
-@keyframes lvRay{to{transform:rotate(360deg)}}
-@keyframes lvPop{from{opacity:0;transform:scale(.4) translateY(24px)}}
-@keyframes lvPc{0%{opacity:0;transform:translateY(-70px) scale(.6)}55%{opacity:1;transform:translateY(6px) scale(1.08,.92)}75%{transform:translateY(-4px) scale(.97,1.04)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.pcTag,.pcBadge,.pcLvUp .lvb,.pcLvUp .lvb .pc,.pcLvUp .lvb .ray,.pcLvUp .lvc,#pcBub.pop,.pcLvUp i.cf{animation-duration:.01s!important}}
 `;document.head.appendChild(st);
 const ic=n=>`<svg class="i" data-i="${n}"></svg>`;
@@ -11118,13 +11099,13 @@ function pts(list,done){const R=document.getElementById('pcR');const bd=document
   setTimeout(()=>{e.style.transition='transform .7s cubic-bezier(.5,0,.3,1),opacity .3s .4s';e.style.transform=at(tx,ty,.45);e.style.opacity=0},900+k*260);
   setTimeout(()=>{e.remove();if(++i===list.length)done&&done()},1650+k*260)})}
 function lvUp(n){if(document.querySelector('.pcLvUp'))return;const done=n-1,ri=rkI(n),nr=ri>rkI(done);const o=document.createElement('div');o.className='pcLvUp';
- o.innerHTML=`<div class="lvc" role="dialog" aria-modal="true" aria-label="Nível concluído"><div class="lvb"><span class="ray"></span><svg viewBox="0 0 160 150" aria-hidden="true"><defs><linearGradient id="lvG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".55" stop-color="#ffa64d"/><stop offset="1" stop-color="#ef7330"/></linearGradient></defs><ellipse cx="80" cy="128" rx="62" ry="13" fill="#000" opacity=".45"/><path d="M24 92 L80 122 L80 140 L24 110Z" fill="#9a3f18" stroke="#9a3f18" stroke-width="8" stroke-linejoin="round"/><path d="M80 122 L136 92 L136 110 L80 140Z" fill="#c2561f" stroke="#c2561f" stroke-width="8" stroke-linejoin="round"/><path d="M24 92 L80 62 L136 92 L80 122Z" fill="url(#lvG)" stroke="url(#lvG)" stroke-width="8" stroke-linejoin="round"/><path d="M24 92 L80 122 L136 92" fill="none" stroke="#ffe6b8" stroke-width="1.6" stroke-linejoin="round" opacity=".85"/></svg><img class="pc" alt="" src="${(()=>{try{return PC.cburnett['w'+'PNBRQK'[ri]]}catch(e){return ''}})()}"><b>${done}</b></div><small>Nível concluído</small><h2>Você completou o nível ${done}!</h2><p>${nr?`Nova patente: <b>${RKN[ri]}</b>. `:''}Próximo: nível ${n}.</p><div class="lvs"><span><b>${Math.round(S.pr)}</b><small>Rating</small></span><span><b>${S.pst||0}</b><small>Sequência</small></span><span><b>${S.ps||0}</b><small>Resolvidos</small></span></div><button type="button" class="go" data-lv="go">Continuar</button><button type="button" class="lk" data-lv="trail">Ver a trilha</button></div>`;
- document.body.appendChild(o);const card=o.querySelector('.lvc');
- if(S.set.anim!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let k=0;k<18;k++){const c=document.createElement('i');c.className='cf';const a=-Math.PI/2+(Math.random()-.5)*2.6,r=80+Math.random()*110;c.style.cssText=`--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r+40).toFixed(0)}px;--r:${Math.round(Math.random()*540)}deg;animation-delay:${350+Math.round(Math.random()*150)}ms;background:${['#ff5a3a','#f3efe6','#c9783e','#8a8f98'][k%4]}`;card.appendChild(c)}
+ o.innerHTML=`<div class="lvc" role="dialog" aria-modal="true" aria-label="Nível ${done} concluído"><div class="lvb"><img alt="" src="${(()=>{try{return PC.cburnett['w'+'PNBRQK'[ri]]}catch(e){return ''}})()}"></div><h2>Nível ${done} concluído</h2>${nr?`<p class="lvr">Nova patente: <b>${RKN[ri]}</b></p>`:''}<p class="lvn">Próximo: nível ${n}</p><button type="button" class="go" data-lv="go">Continuar</button><button type="button" class="lk" data-lv="trail">Ver a trilha</button></div>`;
+ document.body.appendChild(o);
  try{snd('correct')}catch(e){}
  const kd=e=>{if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();close()}};
  const close=go=>{if(o.classList.contains('out'))return;try{snd('click')}catch(e){}o.classList.add('out');document.removeEventListener('keydown',kd);setTimeout(()=>o.remove(),230);if(go==='trail'){const x=document.getElementById('pzToTrail');x&&x.click()}};
  document.addEventListener('keydown',kd);o.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)close(b.dataset.lv);else if(e.target===o)close()});}
+window.__lvUp=lvUp;
 /* ganchos */
 {const _l=pzLoad;pzLoad=function(p,id,review){const r=_l.apply(this,arguments);try{PS.retry=false;build();syncMode();const fxl=V().querySelector('.pcFx');fxl&&(fxl.innerHTML='');stats();if(!review){tStart();bub('',sideTxt(),prompt());act(PS.mode==='rush'?'rush':'play')}}catch(e){}return r}}
 {const _m=pzMove;pzMove=function(f,t,p){const st=PS.step;const r=_m.apply(this,arguments);try{if(PS.done)return r;if(PS.step>st)bub('','Correto!','Continue. Qual o próximo?');else if(PS.c&&bPz.badge&&bPz.badge.c==='mistake'){bub('bad','Não é esse',PS.mode==='rush'?'Cuidado com as vidas.':'Tente de novo. Comece por xeques e capturas.');stats()}}catch(e){}return r}}
