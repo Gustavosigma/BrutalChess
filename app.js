@@ -2066,11 +2066,11 @@ const epS=(e,side,r,mode)=>calculateExpectedPoints(povE(e,side),r,mode);
 /* ritmo pela tag TimeControl do PGN (base + 40×incremento, como Lichess/Chess.com). Sem tag: rápida */
 function gameMode(H){const t=String((H&&H.TimeControl)||'').trim(),ev=String((H&&H.Event)||'');if(/^\d+\/\d+$/.test(t)||/daily|correspond/i.test(ev))return 'daily';const m=t.match(/^(\d+)(?:\+(\d+))?$/);if(!m)return 'rapid';const x=+m[1]+40*(+m[2]||0);return x<180?'bullet':x<600?'blitz':x<1800?'rapid':'classical'}
 /* Classificação V2 por perda de PE (limite superior incluso, faixas sem sobreposição):
- Melhor = lance do motor, ou lance da mesma busca com perda ≤ bestTol · Excelente ≤0,02 · Bom ≤0,05 · Imprecisão ≤0,10 · Erro ≤0,20 · Capivarada >0,20.
+ Melhor = lance do motor, lance da mesma busca com perda ≤ bestTol, ou perda zero (como o 0,00 do Chess.com) · Excelente ≤0,02 · Bom ≤0,05 · Imprecisão ≤0,10 · Erro ≤0,20 · Capivarada >0,20.
  Precedência: Teoria → Brilhante → Ótimo → Chance perdida → faixas acima. Lance que entrega mate forçado (antes não havia) é capivarada (erro se já estava perdido, PE<0,05).
  Teoria: posição da base de aberturas do Lichess, perda ≤0,05, não é mate e não vem logo após erro do rival. */
 /* versão do classificador: classes guardadas no Raio-X (XC) só são reaproveitadas se foram feitas por esta versão */
-const CLSV=2;
+const CLSV=3;
 const CLV2={bestTol:0,exc:.02,good:.05,inacc:.10,mist:.20,greatGap:.15,brConf:.35,missOpp:.10,bookMax:.05};
 const clsLoss=(l,best,C=CLV2)=>best?'best':l<=C.exc?'excellent':l<=C.good?'good':l<=C.inacc?'inaccuracy':l<=C.mist?'mistake':'blunder';
 /* confiança do brilhante (0..1): tamanho do sacrifício, proximidade do melhor lance, se era lance único, e como fica a posição depois */
@@ -2086,7 +2086,7 @@ function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc
      Antes (até 16/12) usava o MAIOR entre essa e a linha do lance no MultiPV anterior: viés sempre a favor de quem jogou
      (perda menor, precisão maior). Só o melhor lance, ou um lance empatado com ele na mesma busca, tem perda zero. */
   const before=P(E.e),aN=P(N.e),isBest=eb||(!!LL&&before-P(LL.e)<=C.bestTol),after=isBest?Math.max(aN,before):aN;
-  const l=Math.max(0,before-after);loss[i]=l;const bestC=isBest;
+  const l=Math.max(0,before-after);loss[i]=l;const bestC=isBest||l<=C.bestTol; /* Melhor = lance do motor, empate com ele, ou lance sem perda nenhuma (a posição seguinte vale o mesmo ou mais) */
   const mt=e=>!!(e&&e.m!=null&&(side==='w'?e.m>0:e.m<0)),second=L[1]?P(L[1].e):null,gap=second!=null?before-second:null;
   const won=before>=.95,tolB=C.exc+.02*Math.max(0,Math.min(1,(2400-(+rt||1500))/1800));
   const pl=loss[i-1]||0;let c,cf=0;
@@ -2098,7 +2098,7 @@ function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc
    if((c==='inaccuracy'||c==='mistake'||c==='blunder')&&i>0&&pl>C.inacc){const pB=P(evs[i-1].e);if(before-pB>=C.missOpp&&after>=pB-.05&&l>=.5*(before-pB))c='miss'}
    if(allowM&&c!=='blunder')c=before>=.05?'blunder':'mistake'}
   cls[i]=c;
-  const nb=epS(E.e,side),nN=epS(N.e,side),na=isBest?Math.max(nN,nb):nN;acc[side].push([i,accMv(Math.max(0,nb-na)*100)]);
+  const nb=epS(E.e,side),nN=epS(N.e,side),na=isBest?Math.max(nN,nb):nN;if(!f.book)acc[side].push([i,accMv(Math.max(0,nb-na)*100)]); /* lance de livro não entra na precisão: é teoria decorada, não decisão medida pelo motor */
   det[i]={b:before,a:after,l,best:E.best||null,cf:c==='brilliant'?Math.round(cf*100)/100:null,gap}}
  const out={cls,loss,acc:{},det};
  const W=evs.slice(0,n+1).map(x=>WPL(x&&x.e)),ws=Math.max(2,Math.min(8,Math.floor(W.length/10))),wins=[];
