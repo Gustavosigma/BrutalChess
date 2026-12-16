@@ -11300,7 +11300,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
 #pzTrail .tr-burst{position:absolute;z-index:99991;width:0;height:0;pointer-events:none}
 #pzTrail .tr-burst i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:1px}
 #pzTrailPc{display:none}
-@media (min-width:981px){#pzTrail{margin:0 auto;max-width:560px;border-radius:16px;box-shadow:0 0 0 1px #ffffff12,0 30px 60px #0008}
+@media (min-width:981px){#pzTrail{margin:0 auto;max-width:720px;border-radius:16px;box-shadow:0 0 0 1px #ffffff12,0 30px 60px #0008}
  #pzTrailPc{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:11px 14px;border-radius:12px;border:0;background:#1b2430;box-shadow:inset 0 0 0 1px #ffffff14;color:#e9eef5;cursor:pointer;text-align:left;font:inherit;transition:background .15s}
  #pzTrailPc:hover{background:#222d3b}
  #pzTrailPc .ic{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:#ff7a3d1a;color:#ff9a52}
@@ -11736,7 +11736,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   if(innerWidth<981){const vl=view.getBoundingClientRect().left;box.style.width=document.documentElement.clientWidth+'px';box.style.marginLeft=(-vl)+'px';box.style.marginRight='0'}else{box.style.width='';box.style.marginLeft='';box.style.marginRight=''}
   const bar=$('#bar'),bh=bar&&getComputedStyle(bar).display!=='none'&&innerWidth<981?bar.offsetHeight:0;
   const H=innerWidth<981?Math.max(480,Math.floor(innerHeight-Math.max(0,box.getBoundingClientRect().top)-bh)):Math.min(880,Math.max(620,innerHeight-110));box.style.height=H+'px';box.classList.toggle('short',H<600);
-  const W=Math.min(box.clientWidth||400,560);G=geo(W);CK=new Map();
+  const W=Math.min(box.clientWidth||400,720);G=geo(W);CK=new Map();
   const prev=last==null?(+S.trLast>=0?+S.trLast:n):last,from=n>prev&&n-prev<=3&&!RM.matches?prev:n;
   const me=typeof myAvHtml==='function'?myAvHtml():esc((S.name||'?')[0].toUpperCase());
   const rt=$('#pzRating')?$('#pzRating').textContent:'—',r=rk(n),nx=RK[(Math.floor(n/10)+1)%6],to=10-n%10,td=S.pzday&&S.pzday.d===today()?S.pzday.n:0,et=Math.floor(n/10)+1,p0=from<n&&Math.floor(from/10)===Math.floor(n/10)?from:n;
