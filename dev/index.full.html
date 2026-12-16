@@ -4017,7 +4017,7 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
        <div class="list" id="anHist"></div></div>
       <details class="adv" id="anAdv"><summary><span>Opções avançadas</span><small id="anAdvS">Colar PGN, profundidade</small><svg class="i" data-i="chevron-down"></svg></summary>
        <label class="f" for="pgnIn" style="margin-top:4px">Colar PGN</label>
-       <textarea id="pgnIn" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bb5 ..."></textarea>
+       <textarea id="pgnIn" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bb5 ..." autocomplete="off" spellcheck="false"></textarea>
        <div class="row" style="margin-top:10px"><label class="btn sm" for="pgnFile"><svg class="i" data-i="upload"></svg>Arquivo .pgn</label><input type="file" id="pgnFile" accept=".pgn,.txt" hidden><button class="btn sm" id="ex1">Exemplo: Morphy</button><button class="btn sm" id="ex2">Exemplo: A Imortal</button></div>
        <label class="f">Você jogou de</label>
        <div class="seg" id="youTabs"><button class="on" data-c="w">Brancas</button><button data-c="b">Pretas</button><button data-c="n">Só assistir</button></div>
@@ -6098,7 +6098,11 @@ const setYou=c=>{AN.you=c;setSeg('#youTabs','c',c)};
 $('#ex1').onclick=()=>{$('#pgnIn').value=EX1;setYou('n')};$('#ex2').onclick=()=>{$('#pgnIn').value=EX2;setYou('n')};
 $('#pgnFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#pgnIn').value=String(r.result).split(/\n\s*\n(?=\[Event)/)[0]};r.readAsText(f)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)try{speechSynthesis.cancel()}catch(e){}});addEventListener('hashchange',()=>{try{speechSynthesis.cancel()}catch(e){}});
-$('#anGo').onclick=()=>{AN.noRec=false;AN.gdd=null;startAnalysis($('#pgnIn').value,AN.you)};
+$('#anGo').onclick=()=>{const tx=$('#pgnIn').value,ng=pgnSplit(tx).length;if(ng>1){$('#anErr').textContent=`O campo tem ${ng} partidas juntas. Deixe só a que você quer analisar (ou use o Raio-X para todas).`;$('#anMulti').hidden=false;snd('illegal');return}AN.noRec=false;AN.gdd=null;startAnalysis(tx,AN.you)};
+/* colar um PGN completo substitui o texto antigo do campo (antes era inserido no cursor e a partida antiga era a analisada) */
+$('#pgnIn').addEventListener('paste',e=>{const t=e.target,v=(e.clipboardData&&e.clipboardData.getData('text'))||'';if(!v.trim()||!t.value.trim())return;
+ if(t.selectionStart===0&&t.selectionEnd===t.value.length)return;const full=/\[\w+\s+"[^"\n]*"\]/.test(v)||/^\s*(\{[^}]*\}\s*)*1\.(?!\.)/.test(v);if(!full)return;
+ e.preventDefault();t.value=v.trim();t.setSelectionRange(0,0);t.scrollTop=0;$('#anErr').textContent='';t.dispatchEvent(new Event('input',{bubbles:true}))});
 const isVer=(site,u)=>!!(S.verAcc&&u&&S.verAcc[site]===String(u).trim().toLowerCase());
 const anyVer=u=>!!(S.verAcc&&u&&Object.values(S.verAcc).includes(String(u).trim().toLowerCase()));
 function xMineSync(){const b=$('#xMine');if(!b)return;const u=$('#xUser').value.trim();const v=isVer(XS.site,u);if(!v)b.classList.remove('on');const t=$('#xMineSub');if(t)t.innerHTML=v?'<span style="color:var(--g)">verificada ✓</span> (soma no meu perfil)':'(conectar)'}
@@ -6135,7 +6139,7 @@ function verifyAcc(){const u=$('#xUser').value.trim();const site=XS.site;
 document.addEventListener('click',e=>{const b=e.target.closest('#xMine');if(!b||b.hidden)return;snd('click');if(b.classList.contains('on')){b.classList.remove('on');return}
  if(isVer(XS.site,$('#xUser').value)){b.classList.add('on');return}verifyAcc()});
 document.addEventListener('input',e=>{if(e.target.id!=='xUser')return;xMineSync();if(isVer(XS.site,e.target.value))$('#xMine').classList.add('on')});
-$('#anNew').onclick=()=>{anAuto(false);AN.token++;POOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;$('#anInput').hidden=false;$('#anRun').hidden=true};
+$('#anNew').onclick=()=>{anAuto(false);AN.token++;POOL.forEach(e=>e.cancel());APOOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;AN.xg=null;AN.jump=null;$('#anInput').hidden=false;$('#anRun').hidden=true};
 $('#userGo').onclick=async()=>{const u=$('#userIn').value.trim();const msg=$('#userMsg'),L=$('#userGames');L.innerHTML='';if(!u){msg.textContent='Digite um nome de usuário.';return}msg.innerHTML='<span class="mut">Buscando…</span>';
  try{let games=[];const ctl=new AbortController();setTimeout(()=>ctl.abort(),9000);
   if(AN.site==='chesscom'){const r=await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/archives`,{signal:ctl.signal});if(r.status===404){msg.textContent='Usuário não encontrado no Chess.com.';return}const a=await r.json();for(const url of a.archives.slice(-2).reverse()){const g=await (await fetch(url)).json();games.push(...g.games.reverse());if(games.length>=15)break}
@@ -6147,7 +6151,13 @@ $('#userGo').onclick=async()=>{const u=$('#userIn').value.trim();const msg=$('#u
   L.onclick=e=>{const b=e.target.closest('[data-ug]');if(!b)return;const g=AN.ug[+b.dataset.ug];const you=g.w.toLowerCase()===u.toLowerCase()?'w':g.b.toLowerCase()===u.toLowerCase()?'b':'n';const site=AN.site,acc=S.myAcc&&S.myAcc[site],mine=isVer(site,u)||(acc?String(acc).toLowerCase()===u.toLowerCase():true);if(mine&&!acc&&you!=='n'){S.myAcc=S.myAcc||{};S.myAcc[site]=u;save()}AN.noRec=!mine;AN.gdd=null;if(!mine&&you!=='n')toast('Partida de outra conta',`Análise completa, mas não soma no seu perfil (sua conta: ${acc})`,'info');setYou(you);startAnalysis(g.pgn,you)}}
  catch(e){const link=AN.site==='chesscom'?`https://www.chess.com/games/archive/${encodeURIComponent(u)}`:`https://lichess.org/@/${encodeURIComponent(u)}/all`;
   msg.innerHTML=`<div class="cb info" style="font-size:14px"><b>A busca automática foi bloqueada aqui.</b> Dentro do app do Claude a página não pode acessar outros sites. Hospedado num site comum, funciona.<br><br>Faça assim: abra <a href="${link}" target="_blank" rel="noopener" style="color:#7fb2ff;text-decoration:underline">suas partidas</a>, toque na partida › <b>Compartilhar</b> › <b>PGN</b> › <b>Copiar</b> e cole no campo ao lado.</div>`}};
-function loadGame(pgn){const c=new Chess();let ok=false;pgn=String(pgn||'').trim().replace(/\]\s*\[/g,']\n[').replace(/^((?:\[[^\]\n]*\]\s*)+)/,h=>h.trim()+'\n\n');try{ok=c.load_pgn(pgn,{sloppy:true})}catch(e){}if(!ok){try{const fm=pgn.match(/\[FEN "([^"]+)"\]/);c.reset();if(fm&&!c.load(fm[1]))c.reset();for(const[,k,v]of pgn.matchAll(/\[(\w+) "([^"]*)"\]/g))c.header(k,v);for(const tok of pgn.replace(/\[[^\]]*\]/g,'').replace(/\{[^}]*\}/g,'').replace(/\d+\.(\.\.)?/g,' ').split(/\s+/).filter(t=>t&&!/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t)))if(!c.move(tok,{sloppy:true}))break;ok=c.history().length>0}catch(e){}}return ok?c:null}
+/* separa um texto em partidas (cabeçalhos depois de lances, ou "1." depois de um resultado). Usado para nunca misturar
+   cabeçalhos de uma partida com lances de outra (bug 16/12: PGN colado dentro do texto antigo do campo analisava a partida antiga). */
+function pgnSplit(t){t=String(t||'').replace(/\r/g,'').replace(/([^\n])[ \t]*(?=\[\w+[ \t]+"[^"\n]*"\])/g,'$1\n');const out=[];let cur='',mv=false,end=false;
+ for(const ln of t.split('\n')){const s=ln.trim();if(/^\[\w+\s+"[^"\n]*"\]$/.test(s)){if(mv){out.push(cur);cur='';mv=false;end=false}cur+=ln+'\n';continue}
+  const nc=s.replace(/\{[^}]*\}/g,' ').trim();if(nc){if(end&&/^1\.(?!\.)/.test(nc)){out.push(cur);cur='';end=false}mv=true;end=/(^|\s)(1-0|0-1|1\/2-1\/2|\*)$/.test(nc)}cur+=ln+'\n'}
+ if(cur.trim())out.push(cur);return out.map(x=>x.trim()).filter(Boolean)}
+function loadGame(pgn){const c=new Chess();let ok=false;pgn=(pgnSplit(pgn)[0]||'').replace(/\]\s*\[/g,']\n[').replace(/^((?:\[[^\]\n]*\]\s*)+)/,h=>h.trim()+'\n\n');try{ok=c.load_pgn(pgn,{sloppy:true})}catch(e){}if(!ok){try{const fm=pgn.match(/\[FEN "([^"]+)"\]/);c.reset();if(fm&&!c.load(fm[1]))c.reset();for(const[,k,v]of pgn.matchAll(/\[(\w+) "([^"]*)"\]/g))c.header(k,v);for(const tok of pgn.replace(/\[[^\]]*\]/g,'').replace(/\{[^}]*\}/g,'').replace(/\d+\.(\.\.)?/g,' ').split(/\s+/).filter(t=>t&&!/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t)))if(!c.move(tok,{sloppy:true}))break;ok=c.history().length>0}catch(e){}}return ok?c:null}
 /* feat_motor: análise determinística (go nodes, hash limpo por posição), 2 passadas, sem nuvem */
 const ATM={9:[3e4,1e5],12:[8e4,2.5e5],15:[2e5,6e5],16:[2.5e5,8e5],18:[3.5e5,1e6],20:[5e5,1.5e6],24:[1e6,3e6]};
 const ATMC={9:[30e3,120e3],12:[50e3,200e3],15:[70e3,300e3],16:[80e3,350e3],18:[100e3,450e3],20:[120e3,600e3],24:[300e3,15e5]};
@@ -6182,7 +6192,7 @@ const OFFQ={};async function offAcc(H){try{if(!onWeb)return;const L=H.Link||'';i
 async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';let c,fens=[],moves=[],H={};
  if(startFen){fens=[startFen];H={White:'Posição',Black:'',Result:''}}
  else{c=loadGame(pgn||'');if(!c){$('#anErr').textContent='Não consegui ler esse PGN. Confira se copiou a partida inteira.';snd('illegal');return}H=c.header();const hist=c.history({verbose:true});const s=new Chess(H.FEN||undefined);fens.push(s.fen());for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}}
- const tok=++AN.token;window._bseen=new Set();POOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;
+ const tok=++AN.token;const xg=AN.xg,jmp=AN.jump;AN.xg=null;AN.jump=null;window._bseen=new Set();POOL.forEach(e=>e.cancel());APOOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;
  AN.data={fens,moves,H,you,evs:[],cls:[],pgn,done:false,acc:{}};AN.ply=0;
  $('#anInput').hidden=true;$('#anRun').hidden=false;$('#anRetryRow').hidden=true;$('#anSum').innerHTML='';$('#anKey').innerHTML='<p class="mut small" style="margin:0">Os momentos-chave aparecem quando a análise terminar.</p>';$('#anTabs').hidden=!moves.length;anTab('moves');$('#anProg').hidden=false;$('#anProgN').textContent='0%';$('#anProgB').style.width='0';bAn.setFlip(you==='b');
  AN._cm=0;anNames();anShow();window.scrollTo(0,0);anCoach.say('Analisando a partida. Leva só alguns segundos.','t');
@@ -6194,7 +6204,7 @@ async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';
  AN.data.engK=ek;AN.data.eng=ek==='sf18'?'Stockfish 18 · NNUE completo':'Stockfish 19 Lite (motor reduzido)';
  const t0=performance.now();const dead=()=>tok!==AN.token;const offP=null;const[fm,dm]=aTimes(AN.depth,engs[0].kind);
  await evalTwo(AN.data,AN.depth,engs,dead,(pct,i)=>{$('#anProgN').textContent=Math.round(pct)+'%';$('#anProgB').style.width=pct+'%';if(i===AN.ply)anShowEval();drawGraph()},fm,dm,true);if(dead())return;
- if(offP)await offP;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(AN.jump){const jk=AN.jump;AN.jump=null;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.xg&&XC[AN.xg]){const X=XC[AN.xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.eng=AN.data.engK;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;if(IS_MOB)apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly)AN.ply=Math.min(goPly,fens.length-1);else anTab('sum');anShow();drawGraph();snd('notify');
+ if(offP)await offP;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;if(IS_MOB)apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly)AN.ply=Math.min(goPly,fens.length-1);else anTab('sum');anShow();drawGraph();snd('notify');
  if(AN.gdd&&AN.gdd===pgn&&S.gdd!==today()){S.gdd=today();AN.gdd=null;save();setTimeout(()=>{gainXP(25,'Partida do dia');toast('Partida do dia estudada','+25 XP','xp')},900)}if(moves.length&&you!=='n'){if(!AN.noRec)recordGame(AN.data);else{const gid='g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+H.White+H.Black);if(S.games.some(g=>g.id===gid))recordGame(AN.data)}}}
 /* revisão sem interface: mesma busca e classificação da tela, usada pela bateria de testes (tests/analysis) */
 async function anHeadless(pgn,o={}){const c=loadGame(pgn);if(!c)return{err:'pgn'};const H=c.header(),hist=c.history({verbose:true}),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}
@@ -6223,6 +6233,8 @@ function gameMode(H){const t=String((H&&H.TimeControl)||'').trim(),ev=String((H&
  Melhor = lance do motor, ou lance da mesma busca com perda ≤ bestTol · Excelente ≤0,02 · Bom ≤0,05 · Imprecisão ≤0,10 · Erro ≤0,20 · Capivarada >0,20.
  Precedência: Teoria → Brilhante → Ótimo → Chance perdida → faixas acima. Lance que entrega mate forçado (antes não havia) é capivarada (erro se já estava perdido, PE<0,05).
  Teoria: posição da base de aberturas do Lichess, perda ≤0,05, não é mate e não vem logo após erro do rival. */
+/* versão do classificador: classes guardadas no Raio-X (XC) só são reaproveitadas se foram feitas por esta versão */
+const CLSV=2;
 const CLV2={bestTol:0,exc:.02,good:.05,inacc:.10,mist:.20,greatGap:.15,brConf:.35,missOpp:.10,bookMax:.05};
 const clsLoss=(l,best,C=CLV2)=>best?'best':l<=C.exc?'excellent':l<=C.good?'good':l<=C.inacc?'inaccuracy':l<=C.mist?'mistake':'blunder';
 /* confiança do brilhante (0..1): tamanho do sacrifício, proximidade do melhor lance, se era lance único, e como fica a posição depois */
@@ -7527,7 +7539,7 @@ const pgnOne=g=>{const H=pgnHdr(g);let o=null;try{o=pgnFast(g,H.FEN)}catch(e){o=
  if(!o){const c=loadGame(g);if(!c)return null;const hist=c.history({verbose:true});const s=new Chess(H.FEN||undefined);const fens=[s.fen()];for(const m of hist){s.move(m);fens.push(s.fen())}o={hist,fens}}
  if(o.hist.length<6)return null;o.H=H;return o};
 function pgnW(){if(PGNW.bad)return null;if(PGNW.w)return PGNW.w;try{const cs=(document.querySelector('script[src*="chess"]')||{}).src||'https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js';
- const src=`importScripts(${JSON.stringify(cs)});${loadGame.toString()};const pgnHdr=${pgnHdr.toString()};const pgnFast=${pgnFast.toString()};const pgnOne=${pgnOne.toString()};onmessage=e=>{const d=e.data;postMessage({id:d.id,out:d.games.map(g=>{try{return pgnOne(g)}catch(x){return null}})})}`;
+ const src=`importScripts(${JSON.stringify(cs)});${pgnSplit.toString()};${loadGame.toString()};const pgnHdr=${pgnHdr.toString()};const pgnFast=${pgnFast.toString()};const pgnOne=${pgnOne.toString()};onmessage=e=>{const d=e.data;postMessage({id:d.id,out:d.games.map(g=>{try{return pgnOne(g)}catch(x){return null}})})}`;
  const w=new Worker(URL.createObjectURL(new Blob([src],{type:'application/javascript'})));
  w.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();PGNW.bad=true;PGNW.w=null;try{w.terminate()}catch(_){}PGNW.q.splice(0).forEach(r=>r.rej())};
  w.onmessage=e=>{const i=PGNW.q.findIndex(r=>r.id===e.data.id);if(i>=0)PGNW.q.splice(i,1)[0].res(e.data.out)};return PGNW.w=w}catch(e){PGNW.bad=true;return null}}
