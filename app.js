@@ -6463,7 +6463,8 @@ var FRIG=(()=>{
   if(kind==='fut')return o+one(MAT);if(kind==='pend')return o+one(MAT)+one(GOLD,'tr-gold','opacity:0;transition:opacity .25s');return o+one(GOLD)}
 
  /* total de puzzles do banco: a trilha vai até o último */
- let TOT=+S.pzTot||60000;fetch('pz/index.json').then(r=>r.json()).then(d=>{const t=Object.values(d).reduce((a,b)=>a+(+b||0),0);if(t>100&&t!==TOT){TOT=t;S.pzTot=t;if(view.classList.contains('trail')&&!view.hidden)draw(false)}}).catch(()=>{});
+ let TOT=+S.pzTot||60000;fetch('pz/index.json').then(r=>r.json()).then(d=>{const t=Object.values(d).reduce((a,b)=>a+(+b||0),0);if(t>100&&t!==TOT){TOT=t;S.pzTot=t;if(view.classList.contains('trail')&&!view.hidden){if(HOP)HOP=2;else draw(false)}}}).catch(()=>{});
+ let HOP=0;
  const CH=8,GAP=104,BOT=130,TOP=330;
  let G=null;
  function geo(W){const T=Math.max(TOT,(S.ps||0)+20),amp=Math.min(W*.25,118),Hs=BOT+TOP+(T-1)*GAP;
@@ -6482,8 +6483,8 @@ var FRIG=(()=>{
 
  /* geradores de objetos por bioma (célula da grade); dn = densidade (ruído suave: bosques e clareiras) */
  const GEN=[
-  (x,y,id,u,p)=>{const dn=vn(x/120,u/1.25),r=R(id,4),s=.92+R(id,5)*.3;
-   if(dn>.57){if(r<.6)return r<.12?tPop(x,y,s,p,id):tRound(x,y,s,p,id)}else if(dn>.42){if(r<.09)return bush(x,y,s,p,id);if(r<.13)return hay(x,y,s,p,id);if(r<.15)return rock(x,y,s*.8,p,id)}
+  (x,y,id,u,p)=>{const dn=vn(x/165,u/1.7),r=R(id,4),s=1+R(id,5)*.32;
+   if(dn>.6){if(r<.62)return r<.12?tPop(x,y,s,p,id):tRound(x,y,s,p,id)}else if(dn>.42){if(r<.09)return bush(x,y,s,p,id);if(r<.13)return hay(x,y,s,p,id);if(r<.15)return rock(x,y,s*.8,p,id)}
    if(r>.9)tuft(x,y,R(id,6)<.5?0:1);else if(r>.86)flow(x,y,R(id,7)<.6?0:1);else if(r<.02)return bush(x,y,s,p,id);return null},
   (x,y,id,u,p)=>{const dn=vn(x/110,u/1.15+17),r=R(id,4),s=.95+R(id,5)*.32;
    if(dn>.4){if(r<.72)return r<.52?tPine(x,y,s,p,id):r<.64?tRound(x,y,s*.95,p,id,mix(p.leaf,p.leaf2,.4)):bush(x,y,s,p,id,p.leaf)}else if(dn>.28){if(r<.16)return tPine(x,y,s,p,id);if(r<.2)return rock(x,y,s*.8,p,id);if(r<.23)return stump(x,y,s,p)}
@@ -6521,7 +6522,7 @@ var FRIG=(()=>{
   /* 1. marcos, moradias, placas de região, estátuas (definem áreas livres) */
   const side=i=>g.X(i)>W/2?-1:1;
   for(let i=Math.max(0,i0-2);i<=Math.min(g.T-1,i1+2);i++){const k=i+1,u=i,b=dom(u),p=pal(u),sd=side(i),X=g.X(i),Y=g.Y(i);
-   if(k%50===25){const x=X+sd*Math.min(W*.31,124),y=Y+6;EX.push([x,y,64]);if(inB(y))items.push([y,[mill,tower,arch,beacon,temple,observatory][b](x,y,1,p,i)])}
+   if(k%50===25){const x=X+sd*Math.min(W*.31,124),y=Y+6;EX.push([x,y,64]);if(inB(y))items.push([y,[mill,tower,arch,beacon,temple,observatory][b](x,y,1.15,p,i)])}
    else if(k%10===5||(b===0&&(k%10===8||k%10===2))){const x=X+sd*Math.min(W*.3,118),y=Y+6,id=i*7+3,fx=R(id,1)<.5?1:-1;if(x>30&&x<W-30){EX.push([x,y,40]);if(inB(y)){
     if(b===0){items.push([y,house(x,y,1,p,id,fx,'cot')]);if(k%10===5){const x2=x-sd*20,y2=y-30;if(x2>26&&x2<W-26){EX.push([x2,y2,26]);items.push([y2,house(x2,y2,.82,p,id+1,-fx,'nochim')])}const x3=x+sd*30,y3=y+14;if(x3>14&&x3<W-14)items.push([y3,hay(x3,y3,1,p,id)])}}
     else if(b===1)items.push([y,house(x,y,1,p,id,fx,'log')]);else if(b===2)items.push([y,adobe(x,y,1,p,id,fx)]);else if(b===3)items.push([y,house(x,y,1,p,id,fx,'snow')]);else if(b===4)items.push([y,shrine(x,y,1,p,id,fx)]);else items.push([y,pod(x,y,1,p,id)])}}}
@@ -6611,7 +6612,7 @@ var FRIG=(()=>{
   const bk=mk('tr-bk'),fx=mk('tr-fx'),w=sc.clientWidth,h=sc.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
   for(const c of [bk,fx]){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.style.top=sc.offsetTop+'px';c.style.height=h+'px'}
   if(FX)FX.on=false;FX={sc,bk,fx,cb:bk.getContext('2d'),cf:fx.getContext('2d'),w,h,dpr,top:sc.scrollTop,P:[],on:false,ts:0};
-  if(!RM.matches)for(let k=0;k<46;k++)FX.P.push(spawn({},Math.random()*w,Math.random()*h))}
+}
  function blob(c,x,y,wd,col){const h=wd*.2;c.fillStyle=col;c.beginPath();c.moveTo(x-wd/2+h*.5,y+h*.5);c.lineTo(x+wd/2-h*.5,y+h*.5);c.arc(x+wd/2-h*.5,y,h*.5,Math.PI/2,-Math.PI/2,true);c.lineTo(x-wd/2+h*.5,y-h*.5);c.arc(x-wd/2+h*.5,y,h*.5,-Math.PI/2,Math.PI/2,true);
   for(const b of [[-.26,.62],[-.02,.9],[.22,.66]]){const r=wd*.16*b[1]+h*.2;c.moveTo(x+b[0]*wd+r,y-h*.35);c.arc(x+b[0]*wd,y-h*.35,r,0,Math.PI*2)}c.fill()}
  function bkDraw(){const F=FX;if(!F||!G||!F.bk.isConnected)return;const g=G,c=F.cb,w=F.w,h=F.h,top=F.sc.scrollTop,ox=(w-g.W)/2,S2=spr(),k=RM.matches?1:0;c.setTransform(F.dpr,0,0,F.dpr,0,0);
@@ -6645,7 +6646,7 @@ var FRIG=(()=>{
    else if(q.t==='wisp'){c.globalAlpha=.13;c.drawImage(S2.wisp,q.x-q.r,q.y-q.r*.32,q.r*2,q.r*.64)}
    else if(q.t==='star'){const a=Math.sin(Math.PI*Math.min(1,q.age/q.life)),L=4.2*a;c.globalAlpha=.9*a;c.strokeStyle='#eef2ff';c.lineWidth=1;c.beginPath();c.moveTo(q.x-L,q.y);c.lineTo(q.x+L,q.y);c.moveTo(q.x,q.y-L);c.lineTo(q.x,q.y+L);c.stroke();c.fillStyle='#fff';c.fillRect(q.x-1,q.y-1,2,2)}}
   c.globalAlpha=1;F.raf=requestAnimationFrame(fxLoop)}
- function fxStart(){if(!FX||RM.matches||FX.on)return;FX.on=true;FX.ts=0;FX.top=FX.sc.scrollTop;requestAnimationFrame(fxLoop)}
+ function fxStart(){if(!FX||RM.matches||FX.on)return;if(!FX.P.length)for(let k=0;k<46;k++)FX.P.push(spawn({},Math.random()*FX.w,Math.random()*FX.h));FX.on=true;FX.ts=0;FX.top=FX.sc.scrollTop;requestAnimationFrame(fxLoop)}
 
  let CK=new Map();
  function sync(n,from){const sc=box.querySelector('.tr-sc'),w=box.querySelector('.tr-w');if(!sc||!G)return;const top=sc.scrollTop,vh=sc.clientHeight,g=G;
@@ -6681,7 +6682,7 @@ var FRIG=(()=>{
   last=n;S.trLast=n;try{save()}catch(e){}pcBtn();
   /* o avatar só anda quando um puzzle é ACERTADO (S.ps): pula de plataforma em plataforma; cada uma acende no pouso */
   const lite=k=>{box.querySelectorAll(`[data-g="${k}"]`).forEach(g=>g.style.opacity='1');const nn=box.querySelector(`[data-n="${k}"]`);nn&&(nn.style.display='none')};
-  if(from<n){let i=from;const hop=()=>{if(i>=n||!meEl.isConnected)return;if(i===from)lite(from);const[x0,y0]=at(i),[x1,y1]=at(i+1),dy=y1-y0,mx2=(x0+x1)/2,my=Math.min(0,dy)-64;goTo(i+1,true);
+  if(from<n){let i=from;HOP=1;const hop=()=>{if(i>=n||!meEl.isConnected){const r=HOP===2;HOP=0;if(r&&meEl.isConnected)draw(false);return}if(i===from)lite(from);const[x0,y0]=at(i),[x1,y1]=at(i+1),dy=y1-y0,mx2=(x0+x1)/2,my=Math.min(0,dy)-64;goTo(i+1,true);
     const T=(x,y,sc2)=>`translate3d(${f(x)}px,${f(y)}px,0)${sc2?' scale('+sc2+')':''}`;
     const a=meEl.animate([{transform:T(x0,0,'1.06,.92')},{transform:T(x0,-4,'.96,1.05'),offset:.12},{transform:T(mx2,my),offset:.5},{transform:T(x1,dy-3,'.97,1.04'),offset:.86},{transform:T(x1,dy,'1.07,.9'),offset:.94},{transform:T(x1,dy)}],{duration:640,easing:'cubic-bezier(.35,.1,.3,1)',fill:'forwards'});
     a.onfinish=()=>{i++;put(i);a.cancel();if(i<n)lite(i);burst(x1,y1);try{hap&&hap('tap')}catch(e){}try{snd('move')}catch(e){}
