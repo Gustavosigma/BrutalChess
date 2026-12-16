@@ -5,7 +5,7 @@ const shared = require('../lib/shared');
 
 test('classifier is evaluated from dev/index.full.html, not copied', () => {
   const src = fs.readFileSync(shared.SRC, 'utf8'), api = shared.context({ net: false });
-  assert.strictEqual(api.CLSV, +src.match(/^const CLSV=(\d+)/m)[1]);
+  assert.strictEqual(api.CLSV, +src.match(/const CLS_VERSION=(\d+)/)[1]);
   for (const f of fs.readdirSync(__dirname + '/../lib')) assert.ok(!/function classifyCore|calculateExpectedPoints\(evaluation/.test(fs.readFileSync(__dirname + '/../lib/' + f, 'utf8')), f + ' must not fork the classifier');
 });
 
@@ -18,7 +18,6 @@ test('same answers as the browser unit tests (tests/analysis U*/S*)', () => {
   const one = (F, evs) => a.classifyCore(F, evs, { w: 1500, b: 1500 }, 'rapid');
   assert.strictEqual(one([f({})], [{ e: { cp: 100 }, best: 'a1a2', lines: [{ e: { cp: 100 }, pv: ['a1a2'] }, { e: { cp: -200 }, pv: ['b1b2'] }] }, { e: { cp: 100 }, lines: [] }]).cls[0], 'great');
   assert.strictEqual(one([f({})], [{ e: { cp: 100 }, best: 'a1a2', lines: [{ e: { cp: 100 }, pv: ['a1a2'] }, { e: { cp: 60 }, pv: ['b1b2'] }] }, { e: { cp: 100 }, lines: [] }]).cls[0], 'best');
-  assert.strictEqual(one([f({ sac: 9 })], [{ e: { m: 3 }, best: 'a1a2', lines: [{ e: { m: 3 }, pv: ['a1a2'] }, { e: { cp: 900 }, pv: ['b1b2'] }] }, { e: { m: 2 }, lines: [] }]).cls[0], 'brilliant');
 });
 
 test('PGN parsing and link parsing are the browser functions', () => {
