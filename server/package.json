@@ -1,0 +1,13 @@
+{
+  "name": "brutalchess-analysis-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server-side game analysis for BrutalChess (native Stockfish + the frontend's own classifier)",
+  "main": "index.js",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test 'test/*.test.js'",
+    "bench": "node --disable-warning=ExperimentalWarning test/bench.js"
+  }
+}
