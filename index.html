@@ -1,3 +1,4 @@
+<html lang="pt-BR">
 <meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -1107,7 +1108,7 @@ html body #onb .mux-in-fine{color:#7d8794}
 @media(prefers-reduced-motion:reduce){#onb .ob-b,#onb .ob-cap{animation:none}}
 /* hm-v2:css:end */
 /* ia:css:start — Início, tutorial, menu Mais, Arena/Minigames/Torneios/Assistir (tokens da identidade) */
-:root{--t-s:12px;--t-m:14px;--t-l:18px;--t-xl:32px;--r1:8px;--r2:14px;--sh1:0 1px 0 rgba(255,255,255,.05) inset;--sh2:0 8px 24px rgba(0,0,0,.35);--tx:#e8edf3;--tx2:#9aa6b8;--ia-ln:rgba(255,255,255,.08);--ia-ez:cubic-bezier(.2,.8,.2,1);--ia-pri:#e8532f;--ia-prih:#f0623e}
+:root{--t-s:12px;--t-m:14px;--t-l:18px;--t-xl:32px;--r1:8px;--r2:14px;--sh1:0 1px 0 rgba(255,255,255,.05) inset;--sh2:0 8px 24px rgba(0,0,0,.35);--tx:#e8edf3;--tx2:#9aa6b8;--ia-ln:rgba(255,255,255,.08);--ia-ez:cubic-bezier(.2,.8,.2,1);--ia-pri:#d4441f;--ia-prih:#f0623e}
 /* topo do celular: sem pílulas; "Mais" mora na barra inferior */
 @media (max-width:900px){
  html body .mtop{gap:14px!important}
@@ -4712,6 +4713,56 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 #v-assistir .tvboard{grid-template-columns:32px minmax(0,1fr)!important}
 #v-assistir .tvbar span{font-size:13px!important;font-weight:800!important;letter-spacing:-.04em!important}
 .antr{display:flex;align-items:center;gap:10px;margin:4px 0 8px;font-size:12.5px;color:var(--mut)}.antr svg{flex:none;width:96px;height:24px}.antr polyline{fill:none;stroke:#81b64c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.antr b{color:var(--ink)}.antr i{font-style:normal;font-weight:700}.antr i.up{color:#81b64c}.antr i.dn{color:#f0846f}
+/* ===== feat_legal + a11y ===== */
+.modalbg.lgbg{z-index:9100}
+.modal.lgx{width:min(100%,760px);text-align:left;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.lgx .lg-hd{display:flex;align-items:center;gap:12px;padding:18px 18px 10px 22px}
+.lgx .lg-hd h2{margin:0;font-size:19px;flex:1;display:flex;align-items:center;gap:10px}
+.lgx .lg-hd h2 svg{width:20px;height:20px;color:#ff8a52}
+.lgx .lg-tabs{display:flex;gap:2px;padding:0 14px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #ffffff12;flex:none}
+.lgx .lg-tabs::-webkit-scrollbar{display:none}
+.lgx .lg-tabs button{flex:none;border:0;background:none;color:#a9b3c2;font:600 13px/1 var(--font);padding:9px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.lgx .lg-tabs button:hover{color:#e8edf3}
+.lgx .lg-tabs button[aria-selected=true]{background:#ffffff14;color:#fff}
+.lgx .lg-body{overflow:auto;padding:16px 22px 24px;overscroll-behavior:contain;min-height:0}
+.lg-doc{font-size:14px;line-height:1.6;color:#c6cdd8}
+.lg-doc h3{font-size:15px;color:#eef1f5;margin:22px 0 6px}
+.lg-doc h3:first-child,.lg-doc .lg-meta+h3{margin-top:4px}
+.lg-doc p{margin:0 0 10px}
+.lg-doc ul{margin:0 0 10px;padding-left:20px}
+.lg-doc li{margin:0 0 4px}
+.lg-doc a,.lg-lnk{color:#ff9e73;text-decoration:underline;text-underline-offset:2px}
+.lg-doc code{font-size:12px;background:#ffffff0d;padding:1px 5px;border-radius:5px}
+.lg-doc .lg-meta{font-size:12px;color:#9aa6b8;margin-bottom:12px}
+.lg-tw{overflow-x:auto;margin:6px 0 14px;border:1px solid #ffffff14;border-radius:10px}
+.lg-t{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
+.lg-t th,.lg-t td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #ffffff0d}
+.lg-t th{color:#eef1f5;font-weight:700;background:#ffffff07}
+.lg-t td:first-child{color:#e3e7ee;min-width:120px}
+.lg-t tr:last-child td{border-bottom:0}
+.lg-act{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.lg-act .btn svg{width:16px;height:16px}
+.lg-lnk{background:none;border:0;padding:0;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.lg-ck input{width:18px;height:18px;accent-color:#ff5a3a}
+.lgx .toggle{width:100%}
+@media (max-width:560px){.modalbg.lgbg{padding:0}.modal.lgx{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}.lgx .lg-hd{padding:14px 12px 8px 18px}.lgx .lg-hd h2{font-size:17px}.lgx .lg-body{padding:14px 18px 32px}.lg-doc{font-size:14px}}
+.mux-in-legal{font-size:12px;color:#8e98a6;margin:14px 0 0;line-height:1.5}
+.mux-in-legal a{color:#c9d0da;text-underline-offset:2px}
+.pf-legal{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:13px}
+.pf-legal a{color:#ff9e73}
+.bc-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+/* lance pelo teclado: invisível até receber foco pelo Tab */
+.kbmv{position:absolute;left:-9999px;top:auto}
+.kbmv:focus-within{position:static;display:flex;align-items:center;gap:8px;margin:8px 0;padding:8px 10px;border:1px solid #ff8a5266;border-radius:10px;background:var(--s1,#11141a)}
+.kbmv label{font-size:12px;color:#c6cdd8;white-space:nowrap}
+.kbmv input{flex:1;min-width:0;background:#0b0d11;border:1px solid #ffffff22;border-radius:8px;color:#fff;font:600 15px/1 var(--font);padding:8px 10px}
+/* foco visível (WCAG 2.4.7/2.4.11) */
+.rail a:focus-visible,.rail button:focus-visible{outline:2px solid #ff8a52!important;outline-offset:-2px}
+.ltm:focus-visible{outline:2px solid #ff8a52!important;outline-offset:2px}
+#v-analise input:focus-visible,#v-analise textarea:focus-visible{outline:2px solid #ff8a52;outline-offset:1px}
+.modal[tabindex="-1"]:focus,[role=dialog][tabindex="-1"]:focus,.lg-body:focus:not(:focus-visible){outline:none}
+/* movimento reduzido do sistema */
+@media (prefers-reduced-motion:reduce){html.bc-rm *,html.bc-rm *::before,html.bc-rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 
 <div class="app">
@@ -4731,7 +4782,7 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
     </div>
     <div class="hx-stage hm-stage">
      <div class="hx-board" id="hxBoard"><div id="demoBoard"></div><div class="hx-ovl" id="hxOvl"></div></div>
-     <div class="hx-cap" id="hxCap"><span class="hx-cap-t"><b id="hxCapN">Partidas históricas</b><span id="hxCapP">ao vivo no tabuleiro</span></span><button class="hx-cap-go" id="hxCapGo" type="button" hidden><svg class="i" data-i="play"></svg><span>Ver partida</span></button><i class="hx-cap-bar"><i id="hxCapBar"></i></i></div>
+     <div class="hx-cap" id="hxCap"><span class="hx-cap-t"><b id="hxCapN">Partidas históricas</b><span id="hxCapP">ao vivo no tabuleiro</span></span><button class="hx-cap-go" id="hxCapGo" type="button" aria-label="Ver partida" hidden><svg class="i" data-i="play"></svg><span>Ver partida</span></button><i class="hx-cap-bar"><i id="hxCapBar"></i></i></div>
     </div>
    </div>
    <nav class="hm-paths" id="hmPaths" aria-label="Treinar"></nav>
@@ -4759,10 +4810,11 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
      <div class="player" id="plTop"></div>
      <div class="boardwrap"><div id="bPlay"></div></div>
      <div class="player" id="plBot"></div>
+     <form class="kbmv" id="kbMv" autocomplete="off"><label for="kbMvIn">Lance pelo teclado</label><input id="kbMvIn" type="text" placeholder="ex.: e4, Cf3, O-O ou e2e4" aria-describedby="kbMvHelp" spellcheck="false" autocapitalize="off" enterkeyhint="send"><span id="kbMvHelp" class="bc-sr">Notação algébrica em português (R rei, D dama, T torre, B bispo, C cavalo), em inglês ou casa de saída e chegada. Os lances da partida são anunciados.</span><span id="kbMvLive" class="bc-sr" aria-live="polite"></span></form>
     </div>
     <div class="side">
      <div id="playSetup">
-      <div class="pmode" id="pMode" role="tablist"><button data-m="bots" class="on">Bots</button><button data-m="on">Online</button><button data-m="fr">Amigos<em id="pmFrN" hidden></em></button></div><div id="onPane" hidden></div>
+      <div class="pmode" id="pMode" role="group" aria-label="Modo de jogo"><button data-m="bots" class="on">Bots</button><button data-m="on">Online</button><button data-m="fr">Amigos<em id="pmFrN" hidden></em></button></div><div id="onPane" hidden></div>
       <div class="botstage" id="botStage"></div>
       <div class="card">
        <div id="botList"></div>
@@ -4980,10 +5032,10 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
      <div class="card" id="acct"></div>
      <div class="card"><h2><svg class="i" data-i="trophy"></svg>Ranking</h2><div class="list" id="rankList"><p class="mut small" style="margin:0">Carregando…</p></div></div>
      <details class="card pfd"><summary><h2><svg class="i" data-i="chart-line"></svg>Números</h2></summary><div id="pfNums" class="cnt" style="grid-template-columns:1fr auto"></div></details>
-     <details class="card pfd"><summary><h2><svg class="i" data-i="settings"></svg>Ajustes e dados</h2></summary><label class="f" for="setName">Seu nome</label><input type="text" id="setName" maxlength="20"><div class="row" style="margin:12px 0 16px"><button class="btn" style="flex:1" data-settings>Personalizar</button><button class="btn" style="flex:1" data-tour>Ver tutorial</button></div><p class="mut small" style="margin-top:0">O progresso fica salvo neste navegador. Faça um backup para não perder nada.</p><div class="row bk-b" style="margin-bottom:10px"><button class="btn sm" data-bkx>Exportar backup (.json)</button><button class="btn sm" data-bki>Importar backup</button></div><div class="row"><button class="btn sm red" id="pfReset">Apagar progresso</button><span id="pfConfirm" hidden class="row"><span class="small">Tem certeza?</span><button class="btn sm red" id="pfYes">Sim, apagar</button><button class="btn sm" id="pfNo">Cancelar</button></span></div></details>
+     <details class="card pfd"><summary><h2><svg class="i" data-i="settings"></svg>Ajustes e dados</h2></summary><label class="f" for="setName">Seu nome</label><input type="text" id="setName" maxlength="20"><div class="row" style="margin:12px 0 16px"><button class="btn" style="flex:1" data-settings>Personalizar</button><button class="btn" style="flex:1" data-tour>Ver tutorial</button></div><p class="mut small" style="margin-top:0">O progresso fica salvo neste navegador. Faça um backup para não perder nada.</p><div class="row bk-b" style="margin-bottom:10px"><button class="btn sm" data-bkx>Exportar backup (.json)</button><button class="btn sm" data-bki>Importar backup</button></div><div class="row"><button class="btn sm red" id="pfReset">Apagar progresso</button><span id="pfConfirm" hidden class="row"><span class="small">Tem certeza?</span><button class="btn sm red" id="pfYes">Sim, apagar</button><button class="btn sm" id="pfNo">Cancelar</button></span></div><p class="small mut" style="margin:12px 0 0">Para exportar ou apagar tudo, inclusive a cópia na nuvem: <a href="#meus-dados" data-legal="dados" style="color:#ff9e73">Seus dados</a>.</p></details>
     </div>
    </div>
-   <details class="pfabout"><summary>Sobre e créditos</summary><p class="foot-note">Motor: Stockfish (GPL). Puzzles: banco aberto do Lichess (CC0). Peças e sons: coleção do Lichess (cburnett, merida, california, cardinal, maestro, staunty, pixel, horsey, alpha, companion, kosal; sons de Enigmahack e outros; licenças GPL/AGPL/CC BY-NC-SA). Personagens: Avataaars (Pablo Stanley) e Bottts via DiceBear. Ícones: Lucide.</p></details>
+   <details class="pfabout"><summary>Sobre e créditos</summary><p class="foot-note">Motor: Stockfish (GPLv3). Puzzles: banco aberto do Lichess (CC0). Peças e sons: coleção do Lichess e autores citados nas licenças. Músicas: Kevin MacLeod (CC BY 4.0). O BrutalChess não é afiliado ao Chess.com nem ao Lichess.</p><p class="pf-legal"><a href="#privacidade" data-legal="priv">Política de Privacidade</a><a href="#termos" data-legal="termos">Termos de Uso</a><a href="#cookies" data-legal="local">Armazenamento e cookies</a><a href="#licencas" data-legal="lic">Licenças e créditos</a><a href="#meus-dados" data-legal="dados">Seus dados</a></p></details>
   </section>
  </main>
  </div>
@@ -4993,4 +5045,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=a6ee2008"></script>
+<script src="app.js?v=5ec80973"></script>
