@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone da barra de status (notificações): cavalo branco, monocromático -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M8,19C8,16.5 9.2,14.8 11,13.6L8.6,13.3C7.4,13.1 6.6,12 7,10.9L9.7,6.5L9.4,3.4L11.8,5C15.7,5.4 17.9,8.6 17.9,13V19Z M5.5,20.2H18.5V22H5.5Z M10.7,8.7a0.85,0.85 0 1,0 1.7,0a0.85,0.85 0 1,0 -1.7,0Z" />
+</vector>
