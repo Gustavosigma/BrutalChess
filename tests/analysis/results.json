@@ -217,6 +217,22 @@
    "ev": "+0,40 → +0,40"
   },
   {
+   "id": "S16",
+   "name": "Lance de rei nunca é brilhante",
+   "expected": "rei: não brilhante; cavalo no mesmo cenário: brilhante",
+   "obtained": "rei good · cavalo brilliant",
+   "pass": true,
+   "fpfn": "evita FP de brilhante"
+  },
+  {
+   "id": "S17",
+   "name": "Em xeque, peça que cai por garfo/espeto não conta como sacrifício",
+   "expected": "11.Kd1 (karol), 36.Kg3 e 14…Be6: sacrifício <2",
+   "obtained": "Kd1 0 · Kg3 0 · Be6 0",
+   "pass": true,
+   "fpfn": "evita FP de brilhante"
+  },
+  {
    "id": "S15",
    "name": "Lance de teoria fica fora da precisão",
    "expected": "precisão das brancas muda quando o 1º lance é teoria",
@@ -239,7 +255,7 @@
    "pass": true,
    "ev": "+5.18 / #2",
    "persp": "brancas",
-   "secs": 123.9
+   "secs": 41.1
   },
   {
    "id": "E3",
@@ -291,13 +307,13 @@
    "pass": true,
    "ev": "-2.24",
    "persp": "pretas",
-   "secs": 100.8
+   "secs": 58.9
   },
   {
    "id": "E9",
    "name": "Byrne × Fischer: Fischer (pretas) mais preciso",
    "expected": "precisão pretas > brancas",
-   "obtained": "brancas 90.8 · pretas 98.2",
+   "obtained": "brancas 91.1 · pretas 98.2",
    "pass": true
   },
   {
@@ -391,14 +407,14 @@
    "id": "E21",
    "name": "Determinismo: mesma partida 2× com cache limpo",
    "expected": "classificações e avaliações idênticas",
-   "obtained": "idênticas=true (9s / 10s)",
+   "obtained": "idênticas=true (8.4s / 8.2s)",
    "pass": true
   },
   {
    "id": "E22",
    "name": "Cache persistente: 3ª rodada usa o cache",
    "expected": "idêntica e ≥5× mais rápida",
-   "obtained": "idêntica=true, 10s → 0s",
+   "obtained": "idêntica=true, 8.2s → 0s",
    "pass": true
   }
  ],
@@ -785,7 +801,7 @@
     0,
     0
    ],
-   "secs": 123.9,
+   "secs": 41.1,
    "ev": [
     {
      "cp": 37
@@ -954,7 +970,7 @@
     1,
     1
    ],
-   "secs": 14.3,
+   "secs": 8.6,
    "ev": [
     {
      "cp": 34
@@ -1069,7 +1085,7 @@
     0,
     0
    ],
-   "secs": 16.7,
+   "secs": 12.7,
    "ev": [
     {
      "cp": 37
@@ -1259,7 +1275,7 @@
     0,
     0
    ],
-   "secs": 16.8,
+   "secs": 10.6,
    "ev": [
     {
      "cp": 37
@@ -1448,8 +1464,8 @@
     "best",
     "best",
     "best",
-    "inaccuracy",
-    "brilliant",
+    "good",
+    "best",
     "best",
     "best",
     "best",
@@ -1476,7 +1492,7 @@
     "best"
    ],
    "acc": {
-    "w": 90.8,
+    "w": 91.1,
     "b": 98.2
    },
    "det": [
@@ -1930,27 +1946,27 @@
     },
     {
      "b": 0.12121664079671651,
-     "a": 0.07060348244255998,
-     "l": 0.05061315835415653,
+     "a": 0.09826859886598242,
+     "l": 0.02294804193073409,
      "best": "f3e1",
      "cf": null,
      "gap": 0.012716108374820997
     },
     {
-     "b": 0.9128028918735296,
-     "a": 0.9128028918735296,
+     "b": 0.8828375699342027,
+     "a": 0.8828375699342027,
      "l": 0,
      "best": "g7f8",
-     "cf": 0.91,
-     "gap": 0.07981656606296805
+     "cf": null,
+     "gap": 0.04027868992426642
     },
     {
-     "b": 0.12004487506796785,
+     "b": 0.10191649247758734,
      "a": 0.12358976412903046,
      "l": 0,
      "best": "f3e1",
      "cf": null,
-     "gap": 0.0754062672791155
+     "gap": 0.05402991666296444
     },
     {
      "b": 0.8562817997835362,
@@ -2226,7 +2242,7 @@
     0,
     0
    ],
-   "secs": 100.8,
+   "secs": 58.9,
    "ev": [
     {
      "cp": 37
@@ -2400,10 +2416,10 @@
      "cp": -538
     },
     {
-     "cp": -700
+     "cp": -602
     },
     {
-     "cp": -541
+     "cp": -591
     },
     {
      "cp": -532
@@ -2586,7 +2602,7 @@
     0,
     0
    ],
-   "secs": 9.2,
+   "secs": 5.8,
    "ev": [
     {
      "cp": 37
@@ -3066,7 +3082,7 @@
     1,
     1
    ],
-   "secs": 2.6,
+   "secs": 2,
    "ev": [
     {
      "cp": 37
@@ -3200,7 +3216,7 @@
     1,
     1
    ],
-   "secs": 1.6,
+   "secs": 1,
    "ev": [
     {
      "cp": 37
@@ -3365,7 +3381,7 @@
     1,
     0
    ],
-   "secs": 7.3,
+   "secs": 5.3,
    "ev": [
     {
      "cp": 37
@@ -3446,7 +3462,7 @@
     0,
     0
    ],
-   "secs": 6.6,
+   "secs": 5,
    "ev": [
     {
      "cp": 377
@@ -3500,7 +3516,7 @@
     0,
     0
    ],
-   "secs": 4.4,
+   "secs": 3.8,
    "ev": [
     {
      "cp": 377
@@ -3543,7 +3559,7 @@
    "book": [
     0
    ],
-   "secs": 0.7,
+   "secs": 0.3,
    "ev": [
     {
      "m": 1
@@ -3583,7 +3599,7 @@
    "book": [
     0
    ],
-   "secs": 1.1,
+   "secs": 1.5,
    "ev": [
     {
      "cp": 1983
@@ -3623,7 +3639,7 @@
    "book": [
     0
    ],
-   "secs": 0.3,
+   "secs": 0.5,
    "ev": [
     {
      "cp": 503
@@ -3846,7 +3862,7 @@
     0,
     0
    ],
-   "secs": 15.4,
+   "secs": 16.8,
    "ev": [
     {
      "cp": 37
@@ -4310,7 +4326,7 @@
     0,
     0
    ],
-   "secs": 26.2,
+   "secs": 22.6,
    "ev": [
     {
      "cp": 37
