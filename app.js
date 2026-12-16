@@ -2778,7 +2778,7 @@ function mgGrid(){const box=$('#mgGrid');if(!box)return;const X=mgSt(),dy=mgDail
  let top=$('#mgTop');if(!top){top=document.createElement('div');top.id='mgTop';box.before(top)}
  top.innerHTML=`<button class="mgday" data-g="${dy.id}" style="--c:${dy.c}"><div class="mgd mid" data-demo="${dy.id}"></div><div class="mgday-t"><small>${icon('calendar')}Jogo do dia${done?' · feito hoje':' · XP em dobro'}</small><b>${dy.n}</b><span>${dy.d}</span><em>${icon('play')}${done?'Jogar de novo':'Jogar agora'}</em></div></button>
  <div class="mgcats" id="mgCats">${[['all','Todos'],...Object.entries(MGCAT).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button class="${MGF===k?'on':''}" data-mgf="${k}">${n}</button>`).join('')}</div>`;
- box.className='mgcards';box.innerHTML=MG.filter(m=>MGF==='all'||m.cat===MGF).map(m=>{const rec=S.mg[m.id]||0,pl=X.p[m.id]||0;return `<button class="mgk" data-g="${m.id}" style="--c:${m.c}"><div class="mgd" data-demo="${m.id}"></div><div class="mgk-b"><small>${MGCAT[m.cat][0]}${m.nw&&!pl?'<i class="mgnew">Novo</i>':''}</small><h3>${m.n}</h3><p>${m.d}</p><div class="mgk-f">${medHtml(m.id,rec)}<span>Recorde <b>${rec}</b></span></div></div></button>`}).join('');
+ box.className='mgcards';box.innerHTML=MG.filter(m=>MGF==='all'||m.cat===MGF).map(m=>{const rec=S.mg[m.id]||0,pl=X.p[m.id]||0;return `<button class="mgk" data-g="${m.id}" style="--c:${m.c}"><div class="mgd" data-demo="${m.id}"></div><div class="mgk-b"><small>${MGCAT[m.cat][0]}</small><h3>${m.n}</h3><p>${m.d}</p><div class="mgk-f">${pl||rec?`${medHtml(m.id,rec)}<span>Recorde <b>${rec}</b></span>`:'<span class="mgk-new">Novo</span>'}</div></div></button>`}).join('');
  mgDemoMount()}
 $('#mgList').onclick=e=>{const f=e.target.closest('[data-mgf]');if(f){MGF=f.dataset.mgf;snd('click');mgGrid();return}const c=e.target.closest('[data-g]');if(c){snd('click');mgOpen(c.dataset.g)}};
 $('#mgBack').onclick=()=>{mgStop();G.g=null;G.ended=true;$('#mgList').hidden=false;$('#mgRun').hidden=true;mgGrid()};
@@ -2793,7 +2793,7 @@ function mgOpen(id){G.g=MG.find(m=>m.id===id);if(!G.g)return;G.ended=true;$('#mg
  ${dy?'<p class="mgin-day">Jogo do dia: a primeira partida hoje vale XP em dobro.</p>':''}
  <button class="btn pri lg wide" id="mgGo">${icon('play')}Começar</button></div>`;
  G.flip=false;if(id==='coord')seg('#coordSide',d=>G.flip=d.c==='b');$('#mgGo').onclick=mgStart;
- $('#mgSide').innerHTML=`<div class="mgsh" style="--c:${G.g.c}"><span class="mgi">${icon(G.g.i)}</span><div><small>Objetivo</small><b>${G.g.d}</b></div></div><p class="small mut" style="margin:10px 0 0">${(X.p[id]||0)?`Você já jogou ${X.p[id]} vez${X.p[id]>1?'es':''}. ${MEDN[mgMedal(id,best)]}${mgMedal(id,best)?' conquistado':''}.`:'Primeira vez aqui. Leia o passo a passo ao lado e bora.'}</p>`;
+ $('#mgSide').innerHTML=`<div class="mgsh" style="--c:${G.g.c}"><span class="mgi">${icon(G.g.i)}</span><div><small>Objetivo</small><b>${G.g.d}</b></div></div><p class="small mut" style="margin:10px 0 0">${(X.p[id]||0)?`Você já jogou ${X.p[id]} vez${X.p[id]>1?'es':''}. ${MEDN[mgMedal(id,best)]}${mgMedal(id,best)?' conquistado':''}.`:'Primeira vez aqui. Leia os passos e bora.'}</p>`;
  $('#mgHud').innerHTML='';mgDemoMount();window.scrollTo(0,0)}
 function mgReset(){mgStop();G.can=null;G.dests=null;G.onMove=null;G.onClick=null;G.hudX='';bMg.arrows=[];bMg.marks={};bMg.badge=null;bMg.hide=false;bMg.setFlip(false);$('#bMg').classList.remove('nocoord','blind','shooting');const l=$('#mgFx');if(l)l.innerHTML=''}
 function mgStop(){clearInterval(G.t);G.t=null}
@@ -2805,7 +2805,7 @@ function mgNums(map){const l=mgLayer();l.querySelectorAll('.mgnum').forEach(x=>x
 const mgMul=()=>G.streak>=10?3:G.streak>=5?2:1;
 function mgFb(html,k){const e=$('#mgFb');if(e){e.className='mgfb '+(k||'');e.innerHTML=html}}
 function mgQ(html){const e=$('#mgQ');if(e)e.innerHTML=html}
-function mgPanel(html){$('#mgSide').innerHTML=`<div class="mgsh" style="--c:${G.g.c}"><span class="mgi">${icon(G.g.i)}</span><div><small>${G.g.n}</small><b>${G.g.d}</b></div></div><div class="mgq" id="mgQ">${html||''}</div><p class="mgfb" id="mgFb"></p>`}
+function mgPanel(html){$('#mgSide').innerHTML=`<div class="mgsh mgsh1" style="--c:${G.g.c}"><span class="mgi">${icon(G.g.i)}</span><div><b>${G.g.n}</b></div></div><div class="mgq" id="mgQ">${html||''}</div><p class="mgfb" id="mgFb"></p>`}
 function mgOk(pts=1,sq,msg){G.hits++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);const mul=mgMul(),gain=pts*mul;G.score+=gain;mgPop('+'+gain,sq,mul>1?'x'+mul:'');
  if(G.streak===5||G.streak===10){mgBanner('Combo x'+mul,G.streak+' acertos seguidos');snd('notify')}else snd('correct');
  if(G.g.lv&&G.g.lv<99&&G.hits%G.g.lv===0){G.lvl++;setTimeout(()=>{if(!G.ended)mgBanner('Nível '+G.lvl,G.lvTxt||'Ficou mais difícil')},G.streak===5||G.streak===10?900:150)}
@@ -2819,10 +2819,10 @@ function mgHud(){if(!G.g)return;const left=G.g.t&&G.end?Math.max(0,G.end-Date.no
 async function mgCount(){const o=$('#mgOver');o.hidden=false;for(const n of ['3','2','1','Já!']){if(!G.g||$('#mgRun').hidden)return;o.innerHTML=`<div class="mgcd${n.length>1?' go':''}" style="--c:${G.g.c}">${n}</div>`;snd(n.length>1?'start':'tick');await sleep(n.length>1?420:520)}o.hidden=true;o.innerHTML=''}
 const MGRUN={};
 async function mgStart(){const g0=G.g;if(!g0)return;G.ended=false;mgReset();$('#mgOver').hidden=true;Object.assign(G,{score:0,data:{},lastSec:-1,hits:0,miss:0,streak:0,bestStreak:0,lvl:1,lives:g0.lives||0,lvTxt:'',end:0});act();
- mgPanel('<p class="mut small" style="margin:0">Preparando…</p>');$('#mgHud').innerHTML='';$('#mgBar').hidden=!g0.t;$('#mgBar i').style.width='100%';
+ mgPanel(`<p class="mgq-t">${g0.d}</p>`);$('#mgHud').innerHTML='';$('#mgBar').hidden=!g0.t;$('#mgBar i').style.width='100%';
  try{await Promise.all([loadBand(12),loadMate1()])}catch(e){}await mgCount();if(G.g!==g0||$('#mgRun').hidden)return;
  if(g0.t){G.end=Date.now()+g0.t*1000;G.t=setInterval(mgHud,200)}MGRUN[g0.id]();mgHud()}
-function mgEnd(){if(G.ended||!G.g)return;G.ended=true;mgStop();{const sd=$('#mgSide');if(sd){sd.style.pointerEvents='none';sd.style.opacity='.55';setTimeout(()=>{sd.style.pointerEvents='';sd.style.opacity=''},50)}}G.can=()=>false;G.onClick=null;G.onMove=null;
+function mgEnd(){if(G.ended||!G.g)return;G.ended=true;mgStop();G.hudX='';try{mgHud()}catch(e){}{const sd=$('#mgSide');if(sd){sd.style.pointerEvents='none';sd.style.opacity='.55';setTimeout(()=>{sd.style.pointerEvents='';sd.style.opacity=''},50)}}G.can=()=>false;G.onClick=null;G.onMove=null;
  const g=G.g,id=g.id,prev=S.mg[id]||0,rec=G.score>prev;if(rec)S.mg[id]=G.score;S.mgn++;const X=mgSt();X.p[id]=(X.p[id]||0)+1;const daily=mgDaily().id===id&&X.dd!==today();if(daily)X.dd=today();save();
  const best=S.mg[id]||0,med=mgMedal(id,G.score),pmed=mgMedal(id,prev),newMed=med>pmed;snd(rec&&G.score?'win':'draw');if((rec||newMed)&&G.score)confetti(newMed&&med===3?220:150);prog('mg');
  const tot=G.hits+G.miss,acc=tot?Math.round(G.hits/tot*100):null,nxt=med<3?g.md[med]-G.score:0;
@@ -4673,7 +4673,7 @@ function arRender(){const g=$('#arGrid');if(!g)return;const best=MG.filter(m=>S.
  const dmP={1:'',3:'',5:'',6:'',8:'',10:'',25:'w',27:'w',29:'w',30:'w',32:'w',34:'w',13:'',20:'w'};
  const dm=Array.from({length:36},(_,i)=>{const d=(i+Math.floor(i/6))%2===1;return `<i class="${d?'d':''}">${d&&i in dmP?`<b class="${dmP[i]}"></b>`:''}</i>`}).join('');
  g.innerHTML=`<button class="arc" data-ar="mg"><div class="arv"><div class="mgd ar" data-demo="knight"></div></div><div class="art"><small>${MG.length} jogos rápidos</small><b>Minigames</b><span>Rota do cavalo, mate relâmpago, memória, dama comilona e mais. Medalhas e recorde em cada um.</span><em>${best?`Seu recorde: ${S.mg[best.id]} em ${esc(best.n)}`:'Nenhum recorde ainda'}</em></div>${icon('chevron-right')}</button>
- <button class="arc" data-ar="960"><div class="arv"><div class="mini" id="ar960"></div></div><div class="art"><small>Xadrez com peças embaralhadas</small><b>Xadrez 960</b><span>A fileira de trás começa sorteada. Abertura decorada não ajuda: só cálculo.</span><em>Contra ${esc(botById(PL.bot).n)} · não vale rating</em></div>${icon('chevron-right')}</button>
+ <button class="arc" data-ar="960"><div class="arv"><div class="mini" id="ar960"></div></div><div class="art"><small>Variante</small><b>Xadrez 960</b><span>A fileira de trás começa sorteada. Abertura decorada não ajuda: só cálculo.</span><em>Contra ${esc(botById(PL.bot).n)} · não vale rating</em></div>${icon('chevron-right')}</button>
  <button class="arc" data-ar="dm"><div class="arv"><div class="dmart">${dm}</div></div><div class="art"><small>4 variantes</small><b>Damas</b><span>Brasileira, internacional, americana e russa, com 8 adversários e aulas.</span><em>Rating de damas: ${Math.round(S.dmr||800)}</em></div>${icon('chevron-right')}</button>`;
  if(!AR960){AR960EL=$('#ar960');AR960=mkBoard(AR960EL,{static:true,nocoord:true})}else $('#ar960').replaceWith(AR960EL);try{AR960.set(fen960(),null,{anim:false})}catch(e){}try{mgDemoMount()}catch(e){}}
 VIEWS.arena={enter(){arRender()}};
