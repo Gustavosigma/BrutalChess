@@ -1403,7 +1403,7 @@ function friendsPanel(B){const me=S.uname;
 async function quickMatch(el,tc){el.innerHTML=`<p class="small mut" style="text-align:center"><span class="livedot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>Procurando jogador do BrutalChess…</p><button class="btn ghost wide" id="qmX">Cancelar</button>`;let stop=false;el.querySelector('#qmX').onclick=()=>{stop=true;netClose();el.innerHTML='<p class="small mut">Busca cancelada.</p>'};
  try{await loadPeer()}catch(e){el.innerHTML='<p class="small" style="color:var(--red)">Sem conexão.</p>';return}
  setTimeout(()=>{if(stop||PL.net||!el.isConnected)return;el.insertAdjacentHTML('beforeend',`<div class="qmfb"><p class="small" style="margin:0 0 8px">Ninguém do BrutalChess procurando agora. Quer jogar contra alguém do <b>Lichess</b> (milhares online)?</p><button class="btn pri wide" id="qmLi">Buscar no Lichess</button></div>`);el.querySelector('#qmLi').onclick=()=>{stop=true;netClose();if(liTok()&&+tc>=10)liSeek(el,tc,0);else liOpen(el,+tc,0)}},20000);
- const id='brutalchess-q-'+tc;const tryOnce=()=>{if(stop||PL.net)return;netClose();const p=mkPeer(id);NET.peer=p;
+ const id='brutalchess-q-'+Math.round((+tc||0)*60)+'-'+(+NET.qinc||0);const tryOnce=()=>{if(stop||PL.net)return;netClose();const p=mkPeer(id);NET.peer=p;
   p.on('open',()=>{p.on('connection',c=>{if(PL.net){c.close();return}p2pWire(c,true);const rid='brutalchess-g-'+Math.random().toString(36).slice(2,10);const P2=mkPeer(rid);P2.on('open',()=>{const snd2=()=>{if(c.open)c.send({t:'room',id:rid});else setTimeout(snd2,300)};snd2();NET.peer=P2;setTimeout(()=>{try{p.destroy()}catch(e){}},2500)});P2.on('connection',c2=>p2pWire(c2,true))})});
   p.on('error',e=>{if(e.type!=='unavailable-id')return;try{p.destroy()}catch(_){}const g=mkPeer();NET.peer=g;g.on('connection',c=>{if(PL.net&&PL.net.kind==='p2p'&&!PL.over)p2pWire(c,false);else p2pOver(c)});g.on('disconnected',()=>{try{g.reconnect()}catch(e){}});g.on('open',()=>{NET.hostId=NET.remoteId=id;const c=g.connect(id,{reliable:true});p2pWire(c,false);setTimeout(()=>{if(!PL.net&&!stop)tryOnce()},6000)});g.on('error',()=>setTimeout(tryOnce,1500))})};tryOnce()}
 const netWake=()=>{if(document.hidden||!PL.net||PL.over)return;if(PL.net.kind==='lichess'&&NET.resume){NET.resume();return}};['focus','pageshow','online'].forEach(ev=>addEventListener(ev,netWake));
@@ -6217,7 +6217,22 @@ function p2pRsOk(m){return !!(PL.net&&PL.net.kind==='p2p'&&!PL.over&&(!m||!m.nam
 #netRow>.nemo2 button{width:auto}
 #netRow>.btn{flex:1 1 0;min-width:0;margin:0!important;justify-content:center;white-space:nowrap;padding-left:8px;padding-right:8px;gap:6px}
 #netRow>.btn span{overflow:hidden;text-overflow:ellipsis}
-#netRow>.nphr,#netRow>.nchat,#netRow>div{flex:1 1 100%}}`;document.head.appendChild(st)}
+#netRow>.nphr,#netRow>.nchat,#netRow>div{flex:1 1 100%}}
+.ort-s{gap:10px}
+.ort-ring{position:relative;width:52px;height:52px}
+.ort-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ort-ring circle{fill:none;stroke:#ffffff14;stroke-width:3}
+.ort-ring .fg{stroke:var(--br,#ff6a3d);stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:132}
+.ort-ring.go .fg{stroke-dashoffset:0;transition:stroke-dashoffset var(--d,25s) linear}
+.ort-ring i{position:absolute;inset:0;margin:auto;width:10px;height:10px;border-radius:50%;background:var(--br,#ff6a3d);animation:ortP 1.4s ease-in-out infinite}
+@keyframes ortP{50%{transform:scale(.55);opacity:.5}}
+.ort-h{margin:0;max-width:290px;text-align:center;color:#9097a3;font:500 12.5px/1.45 var(--font)}
+.on2-s.ort-s .ort-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:300px;height:48px;border:0;border-radius:12px;background:var(--br,#ff6a3d);color:#fff;font:750 15px/1 var(--font)}
+.ort-go span{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#00000038;display:grid;place-items:center;font:700 12px/1 var(--font);font-variant-numeric:tabular-nums}
+.on2-s.ort-s #ortMore{width:100%;max-width:300px}
+.on2-s.ort-s .ort-x{border:0;height:auto;padding:4px 10px;color:#9097a3;font-weight:600}
+.ort-bt{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;background:#ffffff12;color:#9aa1ab;font:600 10.5px/1.5 var(--font);vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.ort-ring i{animation:none}.ort-ring.go .fg{transition:none;stroke-dashoffset:66}}`;document.head.appendChild(st)}
 /* ===== /online_rt ===== */
 (function(){const st=document.createElement('style');st.textContent="\n.rxlive{position:fixed;z-index:520;pointer-events:none;width:28px;height:28px;margin:-14px 0 0 -14px;animation:rxUp 3.6s ease-out forwards;will-change:transform,opacity}\n.rxlive.me{width:22px;height:22px;margin:-11px 0 0 -11px;opacity:.9}\n.rxlive img{width:100%;height:100%}\n@keyframes rxUp{0%{transform:translate(0,4px);opacity:0}12%{transform:translate(0,0);opacity:1}75%{transform:translate(calc(var(--dx)*.4),-14px);opacity:1}100%{transform:translate(calc(var(--dx)*.5),-22px);opacity:0}}\n@media (prefers-reduced-motion:reduce){.rxlive{animation:rxF 1.6s forwards}@keyframes rxF{0%,70%{opacity:1}100%{opacity:0}}}\n.emofly{display:none!important}\n#nChatBtn{position:relative}\n#nChatBtn em{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ef4444;color:#fff;font:800 11px/18px var(--font);font-style:normal;box-shadow:0 0 0 2px #0d1015}\n#nSheet{position:fixed;z-index:600;right:16px;bottom:16px;width:min(360px,calc(100vw - 32px));max-height:min(420px,60vh);display:flex;flex-direction:column;background:#12151b;border:1px solid #ffffff14;border-radius:16px;box-shadow:0 20px 50px #000b;animation:muxUp .2s var(--ez,ease) both}\n#nSheet[hidden]{display:none}\n.nsh-hd{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;border-bottom:1px solid #ffffff0d}\n#nSheet .nchat-log{flex:1;max-height:none;min-height:80px}\n@media (max-width:900px){#nSheet{left:0;right:0;bottom:0;width:auto;max-height:46dvh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}\nbody.kbopen .bar{display:none!important}\n";document.head.appendChild(st);
  /* narração sem voz na partida */
@@ -6652,22 +6667,35 @@ window.ghostErr=async(fen,u)=>{if(!G)return null;G.err=0;const c=new Chess(fen),
  const base=await val(uciObj(u));if(base==null||base<-600||base>900)return null;
  for(const [m] of C.slice(0,4)){const v=await val(m);if(v==null)continue;const loss=base-v;if(loss>=lo&&loss<=hi){G.since=0;G.err=1;return m.from+m.to+(m.promotion||'')}}
  return null};
-function startGhost(){ghostOff();const nm=nick(),r=Math.max(250,Math.min(2700,Math.round((S.cr||800)+N(-70,70))));
+function startGhost(r0){ghostOff();const nm=nick(),r=r0||ghostR();
  const sty=['Posicional','Agressivo','Tático','Sólido'];G=mkBot('ghost',nm,r,'_g','',R(sty),'',false,500);Object.assign(G,ghostCurve(r));G.n=nm;G.ghost=1;G.tf=.85+Math.random()*.35;G.since=0;BOTS.push(G);
  try{const u=letterAv(nm);AV.ghost={n:u,h:u,t:u,s:u}}catch(e){}
  if(PL.net)netClose();PL.cup=null;PL.fr=null;PL.bot='ghost';PL.tc=TCV[0];PL.inc=TCV[1];PL.color='r';
  document.body.classList.add('ghost');document.body.classList.remove('phub');startGame(false)}
 {const _pp=plPlayers;plPlayers=function(){const r=_pp.apply(this,arguments);if(PL.bot==='ghost')[document.getElementById('plTop'),document.getElementById('plBot')].forEach(x=>{if(x&&x.dataset.side===PL.you){const sm=x.querySelector('.nm small');if(sm)sm.textContent=S.cr||800}});return r}}
 {const _s=say;say=function(){if(PL.bot==='ghost')return;return _s.apply(this,arguments)}}
+{const _pp=plPlayers;plPlayers=function(){const r=_pp.apply(this,arguments);if(PL.bot==='ghost')[document.getElementById('plTop'),document.getElementById('plBot')].forEach(x=>{if(!x||x.dataset.side===PL.you)return;const nm=x.querySelector('.nm');if(nm&&!nm.querySelector('.ort-bt')){const sm=nm.querySelector('small');const t=document.createElement('span');t.className='ort-bt';t.textContent='bot';t.title='Bot do seu nível (ninguém estava livre)';sm?sm.after(t):nm.appendChild(t)}});return r}}
+{const _go=gameOver;gameOver=function(){const was=PL.over,gh=PL.bot==='ghost';const r=_go.apply(this,arguments);try{if(gh&&!was&&PL.over&&PL.lastGO&&!PL.lastGO.abort){const o=PL.lastGO;let ls=+localStorage.getItem('bc_olls')||0;ls=o.youWin||o.draw?0:ls+1;localStorage.setItem('bc_olls',String(ls))}}catch(e){}return r}}
 /* busca */
 let S2=null;
-function stopSearch(){if(!S2)return;clearTimeout(S2.gt);clearInterval(S2.iv);const x=S2.h&&S2.h.querySelector('#qmX');if(x&&!PL.net)x.click();S2.h&&S2.h.remove();S2=null}
-function search(P){stopSearch();const box=P.querySelector('#on2Box');const h=document.createElement('div');h.hidden=true;document.body.appendChild(h);
- S2={h,t0:Date.now()};NET.qtc=TCV[0]/60;NET.qinc=TCV[1];
- box.innerHTML=`<div class="on2-s"><div class="rg"></div><b>Procurando adversário</b><small id="on2T">${lab(TCV)} · 0:00</small><button id="on2X">Cancelar</button></div>`;
- S2.iv=setInterval(()=>{const e=document.getElementById('on2T');if(!e||!S2)return;const s=Math.floor((Date.now()-S2.t0)/1000);e.textContent=`${lab(TCV)} · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},500);
+function stopSearch(){if(!S2)return;clearTimeout(S2.gt);clearInterval(S2.iv);(S2.T||[]).forEach(t=>clearTimeout(t));const x=S2.h&&S2.h.querySelector('#qmX');if(x&&!PL.net)x.click();S2.h&&S2.h.remove();S2=null}
+/* pessoas reais têm prioridade: RW ms só procurando gente (anel mostra a janela); depois oferece um bot do seu nível com contagem (pausa com a aba oculta) e segue procurando */
+const RW=25000;
+function search(P){stopSearch();const box=P.querySelector('#on2Box');if(!box)return;const h=document.createElement('div');h.hidden=true;document.body.appendChild(h);
+ S2={h,t0:Date.now(),T:[]};NET.qtc=TCV[0]/60;NET.qinc=TCV[1];
  try{quickMatch(h,TCV[0]/60)}catch(e){}
- const wait=N(5500,12500);S2.gt=setTimeout(()=>{if(!S2||PL.net)return;stopSearch();startGhost()},wait)}
+ const clr=()=>{S2.T.forEach(t=>clearTimeout(t));S2.T=[]};
+ const look=()=>{if(!S2)return;clr();box.innerHTML=`<div class="on2-s ort-s" role="status"><div class="ort-ring" style="--d:${RW}ms"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="fg" cx="24" cy="24" r="21"/></svg><i></i></div><b>Procurando jogador</b><small id="on2T">${lab(TCV)} · 0:00</small><p class="ort-h">Pessoas reais têm prioridade. Se ninguém aparecer, sugerimos um bot do seu nível.</p><button id="on2X">Cancelar</button></div>`;
+  tick();requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=box.querySelector('.ort-ring');f&&f.classList.add('go')}));S2.T.push(setTimeout(offer,RW))};
+ const offer=()=>{if(!S2||PL.net)return;clr();const r=S2.r=ghostR();let n=8;
+  box.innerHTML=`<div class="on2-s ort-s" role="status"><b>Nenhum jogador livre agora</b><small id="on2T">${lab(TCV)}</small><p class="ort-h">Seguimos procurando pessoas enquanto isso.</p><button class="ort-go" id="ortBot">Jogar contra bot · ${r}<span id="ortCd">${n}</span></button><button id="ortMore">Continuar procurando</button><button class="ort-x" id="on2X">Cancelar</button></div>`;
+  box.querySelector('#ortBot').onclick=()=>{snd&&snd('click');go()};box.querySelector('#ortMore').onclick=()=>{snd&&snd('click');look()};
+  S2.T.push(setInterval(()=>{if(!S2||PL.net||document.hidden)return;n--;const e=document.getElementById('ortCd');if(e)e.textContent=Math.max(0,n);if(n<=0)go()},1000))};
+ const go=()=>{if(!S2||PL.net)return;const r=S2.r;stopSearch();startGhost(r)};
+ const tick=()=>{const e=document.getElementById('on2T');if(!e||!S2||!e.closest('.ort-s')||!document.querySelector('.ort-ring'))return;const s=Math.floor((Date.now()-S2.t0)/1000);e.textContent=`${lab(TCV)} · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+ S2.iv=setInterval(tick,500);look()}
+/* nível do bot de preenchimento: um pouco abaixo do seu rating e mais fácil depois de derrotas seguidas contra ele */
+const ghostR=()=>{let ls=0;try{ls=+localStorage.getItem('bc_olls')||0}catch(e){}return Math.max(250,Math.min(2700,Math.round(((S.cr||800)-25-Math.min(3,ls)*40+N(-60,40))/5)*5))};
 window.on2Go=v=>{TCV=v;saveTc();renderOn2();search(document.getElementById('onPane'))};
 function renderOn2(){const P=document.getElementById('onPane');if(!P)return;const c=catOf(TCV);
  P.innerHTML=`<div class="on2">
