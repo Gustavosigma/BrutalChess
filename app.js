@@ -475,7 +475,7 @@ let XPP=0,XPW='',XPT=null;
 function gainXP(n,why=''){if(n<=0)return;let _m=1;try{_m=liveMul()}catch(e){}if(_m>1){n=Math.round(n*_m);why=(why?why+' · ':'')+_m+'x XP'}const L0=lvlOf(S.xp);S.xp+=n;if(why!=='Meta semanal')wkAdd(n);save();hdr();XPP+=n;XPW=XPW||why;clearTimeout(XPT);XPT=setTimeout(()=>{toast(`+${XPP} XP`,XPW,'xp');XPP=0;XPW=''},450);
  const L1=lvlOf(S.xp);if(L1>L0){S.lvh=S.lvh||{};for(let q=L0+1;q<=L1;q++)S.lvh[q]=S.lvh[q]||today();const got=Math.max(0,Math.min(L1-L0,3-(S.frz||0)));S.frz=(S.frz||0)+got;save();
   const nt=(()=>{for(let q=L1+1;q<L1+40;q++)if(titleOf(q)!==titleOf(L1))return q;return 0})(),newT=titleOf(L1)!==titleOf(L0);
-  setTimeout(()=>{snd('level');confetti(180);modal(`<div class="lvup"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"/></svg><div class="lvn">${L1}</div></div><div class="big">Nível ${L1}</div><p class="sub">${newT?`Novo título: <b>${titleOf(L1)}</b>.`:`Título: <b>${titleOf(L1)}</b>.`}${nt?` Próximo título, <b>${titleOf(nt)}</b>, no nível ${nt}.`:''}</p><div class="lvrw">${icon(got?'shield':'gift')}<span><b>${got?`+${got} Escudo${got>1?'s':''} de sequência`:'Escudos no máximo (3)'}</b><small>${got?`Salva seus dias seguidos se você faltar um dia. Você tem ${S.frz}/3.`:'Use um faltando um dia para ganhar outro no próximo nível.'}</small></span></div><button class="btn gold wide lg" data-close>Continuar</button>`)},700);setTimeout(checkAch,1200)}}
+  setTimeout(()=>{snd('level');modal(`<div class="gx-hd"><div class="gxl-n">${L1}</div><div class="gx-t">Você chegou ao nível ${L1}</div><div class="gx-r">${newT?'Novo título':'Título'}: <b>${titleOf(L1)}</b></div>${nt?`<div class="gx-r">Próximo título no nível ${nt}: ${titleOf(nt)}</div>`:''}</div><div class="gxl-rw">${icon('shield')}<span><b>${got?`+${got} escudo${got>1?'s':''} de sequência`:'Escudos no máximo'} (${S.frz||0} de 3)</b><small>${got?'Salva seus dias seguidos se você faltar um dia.':'Use um num dia sem treino para ganhar outro no próximo nível.'}</small></span></div><button class="btn pri wide lg gxl-go" data-close>Continuar</button>`,'gom gx gxl')},700);setTimeout(checkAch,1200)}}
 const wkKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dkey(d)};
 function wkGet(){const k=wkKey();if(!S.wk||S.wk.k!==k)S.wk={k,xp:0,g:Math.min(2000,400+60*lvlOf(S.xp)),done:0};return S.wk}
 function wkAdd(n){const W=wkGet();W.xp+=n;if(!W.done&&W.xp>=W.g){W.done=1;setTimeout(()=>{snd('level');confetti(140);toast('Meta da semana batida!','+150 XP de bônus','mission');gainXP(150,'Meta semanal')},1300)}}
@@ -2564,7 +2564,7 @@ function renderCup(){const C=S.cup,el=$('#cupBox');if(!C){el.innerHTML=`<p class
 function cupResult(r){const C=S.cup;if(!C||!PL.cup)return;const m=C.rounds[PL.cup.ri][PL.cup.mi];if(!m||m[2]){PL.cup=null;return}
  if(r==='d'){toast('Empate na copa','Jogue a partida de desempate em Revanche','info');return 'tie'}PL.cup=null;
  const meA=m[0]==='me';m[2]=(r==='w')===meA?'a':'b';cupAdvance();
- if(C.done&&C.champ==='me'){S.cups=(S.cups||0)+1;save();setTimeout(()=>{confetti(260);snd('level');modal(`<div class="res-ic" style="background:var(--gold)">${icon('trophy')}</div><div class="big">Campeão!</div><p class="sub">Você venceu a Copa ${esc(C.name)}. Troféus: <b>${S.cups}</b>.</p><button class="btn gold wide lg" data-close>Erguer a taça</button>`);gainXP(150,'Campeão da copa');checkAch()},1200)}
+ if(C.done&&C.champ==='me'){S.cups=(S.cups||0)+1;save();setTimeout(()=>{confetti(260);snd('level');modal(`<div class="gx-hd"><div class="gxl-n gxc">${icon('trophy')}</div><div class="gx-t">Campeão da Copa ${esc(C.name)}</div><div class="gx-r">Troféus na estante: <b>${S.cups}</b></div></div><button class="btn pri wide lg gxl-go" data-close>Erguer a taça</button>`,'gom gx gxl');gainXP(150,'Campeão da copa');checkAch()},1200)}
  else if(r==='w'&&!C.done)toast('Você avançou!','Próxima fase da copa liberada','mission');save();return 'ok'}
 /* amigos (presencial) */
 function frNew(){const names=[...$$('#frNames input')].map(i=>i.value.trim()).filter(Boolean).slice(0,10);if(names.length<3){toast('Mínimo de 3 jogadores','Adicione mais nomes','info');return}
@@ -2813,16 +2813,14 @@ async function mgStart(){const g0=G.g;if(!g0)return;G.ended=false;mgReset();$('#
  if(g0.t){G.end=Date.now()+g0.t*1000;G.t=setInterval(mgHud,200)}MGRUN[g0.id]();mgHud()}
 function mgEnd(){if(G.ended||!G.g)return;G.ended=true;mgStop();{const sd=$('#mgSide');if(sd){sd.style.pointerEvents='none';sd.style.opacity='.55';setTimeout(()=>{sd.style.pointerEvents='';sd.style.opacity=''},50)}}G.can=()=>false;G.onClick=null;G.onMove=null;
  const g=G.g,id=g.id,prev=S.mg[id]||0,rec=G.score>prev;if(rec)S.mg[id]=G.score;S.mgn++;const X=mgSt();X.p[id]=(X.p[id]||0)+1;const daily=mgDaily().id===id&&X.dd!==today();if(daily)X.dd=today();save();
- const best=S.mg[id]||0,med=mgMedal(id,G.score),pmed=mgMedal(id,prev),newMed=med>pmed;snd(rec&&G.score?'win':'draw');if((rec||newMed)&&G.score)confetti(newMed&&med===3?220:150);prog('mg');
- const tot=G.hits+G.miss,acc=tot?Math.round(G.hits/tot*100):null,nxt=med<3?g.md[med]-G.score:0;
- const LINE=['Aquecimento feito. A próxima sai melhor.','Bronze no peito. Já dá para se gabar um pouco.','Prata! O ouro está logo ali.','Ouro. Isso aqui é nível de mestre.'];
- $('#mgOver').hidden=false;$('#mgOver').innerHTML=`<div class="card mgend" style="--c:${g.c}"><div class="mgend-h"><span>${g.n}</span>${daily?'<span class="tag">Jogo do dia · XP x2</span>':''}</div>
- <div class="mgmedal m${med}${newMed?' new':''}">${icon(med?'medal':'target')}</div>
+ const best=S.mg[id]||0,med=mgMedal(id,G.score);snd(rec&&G.score?'win':'draw');prog('mg');
+ const nxt=med<3?Math.max(1,g.md[med]-G.score):0;
+ $('#mgOver').hidden=false;$('#mgOver').innerHTML=`<div class="card mgend gxe" style="--c:${g.c}"><div class="mgend-h"><span>${g.n}</span>${daily?'<span class="tag">Jogo do dia · XP x2</span>':''}</div>
+ <div class="mgmedal m${med}">${icon(med?'medal':'target')}</div>
  <div class="num mgend-n" id="mgN">0</div>
- <p class="mgend-r">${rec&&G.score?`<b>Novo recorde!</b> <span class="mut">antes: ${prev}</span>`:`Recorde: <b>${best}</b>`} · <span class="m${med}t">${MEDN[med]}</span></p>
- ${tot?`<div class="mgst"><div><b>${G.hits}</b><span>Acertos</span></div><div><b>${acc}%</b><span>Precisão</span></div><div><b>${G.bestStreak}</b><span>Maior sequência</span></div><div><b>${G.lvl}</b><span>Nível</span></div></div>`:''}
- <p class="mgend-l">${LINE[med]}${med<3?` Faltam <b>${Math.max(1,nxt)}</b> pontos para ${MEDN[med+1].toLowerCase()}.`:''}</p>
- <div class="row mgend-b"><button class="btn pri lg" id="mgGo">${icon('rotate-ccw')}Jogar de novo</button><button class="btn lg" id="mgOther">${icon('layout-grid')}Outros jogos</button></div></div>`;
+ <p class="mgend-r">${rec&&G.score?(prev?`<b>Novo recorde</b> · antes ${prev}`:'<b>Primeiro recorde</b>'):`Recorde <b>${best}</b>`}${med?` · ${MEDN[med]}`:''}</p>
+ <p class="mgend-l">${med<3?`Falta${nxt>1?'m':''} <b>${nxt}</b> ponto${nxt>1?'s':''} para ${['o bronze','a prata','o ouro'][med]}.`:'Ouro. Nível de mestre.'}</p>
+ <div class="mgend-b"><button class="btn" id="mgOther">Outros jogos</button><button class="btn pri" id="mgGo">Jogar de novo</button></div></div>`;
  countUp($('#mgN'),G.score);$('#mgGo').onclick=mgStart;$('#mgOther').onclick=()=>$('#mgBack').click();
  gainXP(Math.min(30,5+G.score)*(daily?2:1),g.n+(daily?' · jogo do dia':''));checkAch()}
 const flashSq=(sq,c)=>{bMg.marks[sq]=c;bMg.render();setTimeout(()=>{if(bMg.marks[sq]===c){delete bMg.marks[sq];bMg.render()}},300)};
@@ -5786,6 +5784,8 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  q('#goNew').onclick=()=>{M.close();if(PL.net){netClose();onlineModal()}else{goNew();if(!loc)setTimeout(()=>{const g=mq('#botList');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},120)}};
  if(PL.net&&ga){if(!(PL.net.kind==='p2p'&&PL.net.open&&PL.net.open())){ga.remove();q('.gx-b').classList.add('one')}else ga.onclick=()=>{M.close();PL.net.rematch()}}
  try{vdPaint()}catch(e){}
+ /* se o veredito não chegar (motor indisponível), o Fenrir não fica "pensando" para sempre */
+ if(vd)setTimeout(()=>{const el=M.el.querySelector('#gxSay');if(el&&(!VD.st||VD.st.wait)){el.textContent='Na revisão eu mostro onde a partida virou.';const ch=M.el.querySelector('#gxChips');if(ch)ch.remove()}},30000);
  {const bg=M.el.closest('.modalbg')||M.el;if(bg&&!(S.tips&&S.tips.rev)){const mo=new MutationObserver(()=>{if(bg.isConnected)return;mo.disconnect();setTimeout(()=>{if(curView!=='jogar')return;const t=[...document.querySelectorAll('#v-jogar button')].find(b=>/Revis/.test(b.textContent)&&b.getBoundingClientRect().width>4);if(t)muxTip('rev',t,'<b>Revisão</b>: veja lance a lance onde a partida virou.',{force:1})},450)});mo.observe(document.body,{childList:true})}}return M}
 /* fim de partida: o Fenrir fala uma frase e os 3 números chegam juntos */
 function gxPaint(){const el=document.getElementById('gxSay');if(!el)return false;const v=VD.st;if(!v||v.wait)return true;

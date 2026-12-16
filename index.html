@@ -3195,6 +3195,31 @@ html body #mCta #mCtaGo{flex:1;min-width:0;min-height:48px;justify-content:cente
 .gx .gx-m>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .modal.gx .gx-b .btn{min-width:0;min-height:44px;padding:0 12px;border:0!important;border-radius:10px;background:#ffffff0f!important;box-shadow:none!important;color:#dfe4ea;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .modal.gx .gx-b .btn:hover{background:#ffffff1a!important}
+/* ---- gx: subida de nível e fim de minigame no mesmo padrão ---- */
+.gx .gxl-n{width:64px;height:64px;margin:4px auto 16px;border-radius:50%;display:grid;place-items:center;background:#22262e;box-shadow:inset 0 0 0 2px var(--br);font:700 26px/1 var(--wm);color:#fff;font-variant-numeric:tabular-nums;animation:gxUp .24s .06s var(--ez) both}
+@keyframes gxUp{from{opacity:0;transform:translateY(6px)}}
+.gx.gxl .gx-hd{padding:4px 0 0}.gx.gxl .gx-r{margin-left:0;margin-right:0}
+.gx.gxl .gx-r b{color:#fff;font-weight:700}
+.gx .gxc svg{width:28px;height:28px;color:var(--gold)}
+.gx .gxl-rw{display:flex;align-items:flex-start;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid #ffffff12;text-align:left}
+.gx .gxl-rw svg{width:20px;height:20px;flex:none;margin-top:1px;color:var(--mut)}
+.gx .gxl-rw b{display:block;font-size:15px;line-height:1.3;color:#fff;font-weight:700}
+.gx .gxl-rw small{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--mut)}
+.modal.gx .gxl-go{margin-top:16px;min-height:52px;padding:0 16px;font-size:15px;font-weight:700;border-radius:10px}
+#mgOver .card.mgend.gxe{max-width:340px;padding:16px;text-align:center;border-radius:16px;background:#15181e;border:1px solid #ffffff14;box-shadow:0 24px 64px #000b;animation:gxIn .22s var(--ez) both}
+.gxe .mgend-h{justify-content:center;flex-wrap:wrap;gap:8px;font:600 13px/1.4 var(--font);letter-spacing:0;text-transform:none;color:var(--mut)}
+.gxe .mgmedal{width:48px;height:48px;margin:12px auto 0;background:#22262e;color:var(--mut);box-shadow:none;animation:gxUp .24s .06s var(--ez) both}
+.gxe .mgmedal .i,.gxe .mgmedal svg{width:24px;height:24px}
+.gxe .mgmedal.m1{background:#a8703f;color:#fff}.gxe .mgmedal.m2{background:#b9c1cc;color:#1d2129}.gxe .mgmedal.m3{background:#e3a72a;color:#2a1d00;box-shadow:none}
+.gxe .mgend-n{margin:8px 0 0;font:700 40px/1 var(--wm);color:#fff;font-variant-numeric:tabular-nums}
+.gxe .mgend-r,.gxe .mgend-l{margin:8px 0 0;font-size:13px;line-height:1.4;color:var(--mut);text-align:center}
+.gxe .mgend-l{margin-top:4px}
+.gxe .mgend-r b,.gxe .mgend-r>b,.gxe .mgend-l b{color:#fff;font-weight:700}
+.gxe .mgend-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.gxe .mgend-b .btn{min-width:0;min-height:48px;padding:0 12px;border-radius:10px;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gxe .mgend-b .btn.pri{box-shadow:none!important}
+.gxe .mgend-b #mgOther{background:#ffffff0f!important;border:0!important;box-shadow:none!important;color:#dfe4ea;font-weight:600}
+@media (prefers-reduced-motion:reduce){.gx .gxl-n,#mgOver .card.mgend.gxe,.gxe .mgmedal{animation:none!important}}
 /* com o resultado aberto: a barra de ações da partida some (não duplica botões) e o toast de XP desce para não cobrir o cabeçalho */
 body:has(.modalbg>.modal.gom) #gmBar,body:has(.modalbg>.modal.gom) #playLive>#postRow{visibility:hidden}
 @media (max-width:980px){body:has(.modalbg>.modal.gom) #toasts{top:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
@@ -4440,4 +4465,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=c2ba729c"></script>
+<script src="app.js?v=69b5431e"></script>
