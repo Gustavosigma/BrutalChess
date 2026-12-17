@@ -369,3 +369,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 17/12 SEGURANÇA: dev/firestore.rules — update de usernames só pelo dono (antes qualquer logado sequestrava o @). PRECISA publicar as regras no Firebase Console (o repo não publica sozinho).
 - 17/12 Selos de mate/vitória também no tabuleiro de Jogar (automático pela posição). Animação de lance medida no Brutal: ~201 ms (chess.com 190–200).
 - 17/12 Aulas: botão ↓ 'ir para a aula atual', troféu em losango dourado ao concluir, sem peça sobreposta.
+- 17/12 Aulas (celular): coach com balão branco também no modo travado.
