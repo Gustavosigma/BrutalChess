@@ -91,3 +91,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - 18/12: notificação 2º plano feia (ícone do app) e demora; análise/Raio-X bugam em 2º plano (app e aba oculta no PC)
 - Puzzles: travando ao abrir; otimizar, mais bonito/profissional/maior; bugs ao passar rápido pelas fases
 - [17/12] Dono: aplicar tudo (brilhante em posição ganha, Forçado, erros do perdedor), enviar ao app/site, explorar +1000 melhorias no mesmo estilo.
+- Tirar toda poluição visual (site inteiro)

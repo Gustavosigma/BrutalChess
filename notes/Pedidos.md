@@ -358,3 +358,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 17/12 Selos de fim de partida (coroa verde no vencedor, rei caído + casa rosada no mateado) no tabuleiro da Análise; verificado na Partida da Ópera. Animação do brilhante intacta. Pendente: calibrar brilhante em posição ganha e Forçado (ver Chesscom-Referencia.md).
 - 17/12 Ícone do mate refeito (rei em pé, branco no círculo vermelho); __bc.an() p/ depurar classificação; regra brilhante em posição ganha (best+sac>=3).
 - 17/12 Selos de fim de partida agora com SVG/cores/posição exatos do chess.com (círculo vermelho c/ rei preto, verde c/ coroa, casas tingidas).
+- 18/12: Puzzles visual limpo; aviso do brilhante removido; Raio-X não cobre botão
