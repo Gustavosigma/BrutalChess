@@ -376,3 +376,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 17/12 Vistoria: barra lateral enxuta (secundários em 'Mais'), removido bloco de 4 cards genéricos do Início.
 - 17/12 Lição: sem vazio entre treinador e 'Desafio n/m' (margin auto duplicada), balão com ✕ Incorreto/✓ Correto + tremida/pop, cartão de fim de aula (estrelas escalonadas, XP contando, desafios/erros/tempo, próxima aula; estrelas salvas em S.lstars); medidas de lição/puzzles do chess.com nas notas.
 - 17/12 Puzzles: balão branco igual à lição (✓/✕ + tremida no erro), rating 30px com delta em pílula (+ verde / − vermelho, agora também no erro), barra de nível com transição, chip de nível duplicado oculto no PC, Tema/Próximo automático no rodapé.
+- 18/12: Aulas em capítulos próprios, revisão e marco, 5 bugs corrigidos
