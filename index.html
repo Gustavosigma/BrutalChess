@@ -4866,6 +4866,20 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 }
 @media (min-width:1025px) and (max-width:1300px){.ltmap .lm-g{grid-template-columns:repeat(3,minmax(0,1fr))}.ltmap .lm-c{padding:9px 10px}.ltmap .lm-hd{display:none}}
 @media (prefers-reduced-motion:reduce){.ltmap.lm-in .lm-c{animation:none}.ltmap .lm-c{transition:none}}
+
+/* bots: retratos originais, herói maior, grade viva */
+@media (min-width:901px){
+ .mux-hero{grid-template-columns:96px minmax(0,1fr)!important;gap:16px!important}
+ html body #botStage .mux-hero .ava{width:96px!important;height:96px!important;border-radius:16px!important;box-shadow:0 0 0 2px #ffffff14,0 10px 24px -10px #000c!important}
+}
+#botStage .mux-hero .ava{transition:opacity .18s ease}
+.mux-c{transition:transform .16s ease,box-shadow .16s ease!important}
+.mux-c img{transition:transform .25s ease}
+@media (hover:hover){.mux-c:hover{transform:translateY(-2px)}.mux-c:hover img{transform:scale(1.06)}}
+.mux-c[aria-pressed=true],.mux-c.on{box-shadow:0 0 0 2px var(--br,#ff5a3a),0 6px 16px -6px #ff5a3a88!important}
+#botList .mux-sec.open{padding-bottom:12px!important}
+#botList .mux-sec.open .mux-grid{min-height:0!important}
+@media (prefers-reduced-motion:reduce){.mux-c,.mux-c img{transition:none!important}.mux-c:hover,.mux-c:hover img{transform:none}}
 </style>
 
 <div class="app">
@@ -5149,4 +5163,4 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=81d7db87"></script>
+<script src="app.js?v=626a2ee2"></script>
