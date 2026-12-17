@@ -345,3 +345,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 17/12: revisão da análise no PC (tabuleiro maior, painel largo, lobo 96px) + mapa de curso nas Aulas PC
 - 17/12: bots com retratos originais restaurados + herói 96px; amigos: feed, gaveta, cartões no Início
 - 17/12: painel de análise profissional no PC (abas, lista densa, barra de navegação, PGN)
+- 17/12: fim de partida sem pulo, modal com animação, ícones novos, bolinhas persistem, slider sem piscar + raio na barra, PC sem rolagem
