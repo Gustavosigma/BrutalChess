@@ -351,3 +351,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 18/12: brilhante não vale em posição já ganha (≥80% win, ~+2,7)
 - 18/12: brilhante exige peça (≥3) e não vale para lance único/obrigatório
 - 18/12: Puzzles abre mais rápido (250→~170ms), bugs de clique rápido corrigidos, tabuleiro maior
+- 18/12: Puzzles visual limpo; aviso do brilhante removido; Raio-X não cobre botão

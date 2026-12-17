@@ -85,3 +85,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - 17/12: fim de partida: tabuleiro dá pulo; modal final com animação de 'sorteio/carregando'; ícones de classificação fracos (cores fortes); bolinhas de lance somem quando bot joga segurando peça; foto do bot personalizado pisca no slider; energia/raio NA barra
 - 18/12: notificação 2º plano feia (ícone do app) e demora; análise/Raio-X bugam em 2º plano (app e aba oculta no PC)
 - Puzzles: travando ao abrir; otimizar, mais bonito/profissional/maior; bugs ao passar rápido pelas fases
+- Tirar toda poluição visual (site inteiro)
