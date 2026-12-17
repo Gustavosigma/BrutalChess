@@ -8180,6 +8180,7 @@ let fitR=0;addEventListener('resize',()=>{cancelAnimationFrame(fitR);fitR=reques
 /* histórico (últimos puzzles) */
 function hpush(ok,d,r){S.pzh=(S.pzh||[]).concat([{o:ok?1:0,d:Math.round(d||0),r:r||0}]).slice(-24);try{save()}catch(e){}hist(true)}
 function hist(anim){const el=document.getElementById('pcDots');if(!el)return;const N=12,H=(S.pzh||[]).slice(-N);let h='';
+ if(!H.length){el.innerHTML='<span class="pcHe">Seus acertos e erros aparecem aqui.</span>';el.classList.add('emp');const hn=document.getElementById('pcHn');if(hn)hn.innerHTML='';return}el.classList.remove('emp');
  for(let k=0;k<N;k++){const x=H[k];if(!x){h+='<i></i>';continue}const t=(x.o?'Resolvido':'Errado')+(x.d?` · ${x.d>0?'+':''}${x.d}`:'')+(x.r?` · puzzle ${x.r}`:'');h+=`<i class="${x.o?'ok':'bad'}${anim&&k===H.length-1?' new':''}" title="${t}">${x.o?OKI:BADI}</i>`}
  el.innerHTML=h;const hn=document.getElementById('pcHn');if(hn){const f=PZS.fails.length;hn.innerHTML=PZS.n?(`${PZS.ok}/${PZS.n} de primeira`+(f&&!PZS.done?` · <button type="button" data-vdpz="pz">Treinar ${f===1?'o erro':'os '+f+' erros'}</button>`:'')):''}}
 function stats(anim){const r=document.getElementById('pcR');if(!r)return;if(!anim)r.textContent=Math.round(S.pr||1200);document.getElementById('pcSt').textContent=S.pst||0;

@@ -4947,6 +4947,9 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 @media (max-width:700px){body[data-view=analise] #aiBtn,body[data-view=amigos] #aiBtn,body[data-view=torneios] #aiBtn,body[data-view=perfil] #aiBtn{display:none!important}}
 /* bugs 17/12: jogo no celular sem faixas vazias: tabuleiro colado no topo, barra de ações no rodapé */
 @media (max-width:700px){html body.lock[data-lay=game] .lockplay>:first-child{margin-top:0!important}html body.lock[data-lay=game] .lockplay>:last-child{margin-bottom:0!important}}
+/* bugs 17/12: histórico de puzzles sem caixas vazias; no celular alto ocupa a faixa morta acima da barra */
+#pcHist .dots.emp{display:block}#pcHist .pcHe{font-size:13px;color:var(--mut)}
+@media (max-width:980px) and (min-height:780px){html body #pcStats #pcHist{display:flex}}
 /* bugs 17/12: toasts fora dos controles (topo no celular, canto superior direito no PC) */
 html body #toasts{top:calc(66px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important;width:min(92vw,380px)!important}
 @media (min-width:981px){html body #toasts{top:16px!important;left:auto!important;right:16px!important;transform:none!important;align-items:flex-end!important;width:auto!important}}
@@ -5234,4 +5237,4 @@ html body #toasts .toast{max-width:min(92vw,380px)}
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=a4dae4b0"></script>
+<script src="app.js?v=adc15226"></script>
