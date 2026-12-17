@@ -351,5 +351,12 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 18/12: brilhante não vale em posição já ganha (≥80% win, ~+2,7)
 - 18/12: brilhante exige peça (≥3) e não vale para lance único/obrigatório
 - 18/12: Puzzles abre mais rápido (250→~170ms), bugs de clique rápido corrigidos, tabuleiro maior
+- 16/12 Dono: ver tudo do chess.com no Edge, foco em animações; não abrir/fechar a janela. Entregue: medição de animações e telas (bots, puzzles, análise) em Chesscom-Referencia.md.
+- 17/12 Animação de lance padrão alinhada ao chess.com (med: 200 ms, ease-in-out simétrico) em dev/src.html + index.full.html; build via split.py. Aulas do BrutalChess já têm rastro/brilho na captura; comparação de textos e "+1" ainda pendente. Não commitado.
+- 17/12 QA mobile (Edge, 320/360/390/430 px, 10 telas): sem overflow horizontal e sem erro de JS. Alturas: Início ~2030 px, Assistir ~3500 px (lendas 6 cartões em coluna ≈1420 px; lista de partidas 1130 px), Perfil ~2050, Jogar ~1670. Início/Amigos não tem cartão vazio desperdiçado (são 3 cartões úteis). ACHADO: `dev/src.html` está DESATUALIZADO (não tem sc-side etc.); a fonte única real é `dev/index.full.html` (split.py). Editar só o index.full.html. Pendente: encurtar Assistir no celular; medir análise vs chess.com.
+- 17/12 Análise: Partida da Ópera no BrutalChess = SF18 NNUE completo, prof. média 23, 24,4 s (desktop); Brancas 98,7% / Pretas 82,7%; Qb8+ Brilhante (bate c/ chess.com). Pretas: 3 Imprecisões + 1 Gafe (não confirmado). chess.com analysis usa "Stockfish 19 Lite" depth ~18-19 com 3 linhas. Game Review do chess.com BLOQUEADO: sessão do Edge expirou (login_and_go) — precisa logar de novo para comparar lance a lance. Único 404 no site: perfil de streamer removido do chess.com (inofensivo).
+- 17/12 Selos de fim de partida (coroa verde no vencedor, rei caído + casa rosada no mateado) no tabuleiro da Análise; verificado na Partida da Ópera. Animação do brilhante intacta. Pendente: calibrar brilhante em posição ganha e Forçado (ver Chesscom-Referencia.md).
+- 17/12 Ícone do mate refeito (rei em pé, branco no círculo vermelho); __bc.an() p/ depurar classificação; regra brilhante em posição ganha (best+sac>=3).
+- 17/12 Selos de fim de partida agora com SVG/cores/posição exatos do chess.com (círculo vermelho c/ rei preto, verde c/ coroa, casas tingidas).
 - 18/12: Puzzles visual limpo; aviso do brilhante removido; Raio-X não cobre botão
 - 18/12: poluição visual removida (trilha, Aulas, menu, logo)
