@@ -4946,6 +4946,17 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 }
 /* PC: tela de jogar (escolha de bot) cabe em 100vh, sem rolar a página; só a lista de bots rola */
 @media (min-width:1025px){html:has(#v-jogar.setup:not([hidden])) main,html:has(#v-puzzles:not([hidden])>.play) main,html:has(#learnRun:not([hidden])) main,html:has(#v-aberturas:not([hidden])) main:not(#_a):not(#_b):not(#_c){padding-bottom:0!important}#v-jogar.setup:not([hidden]),#v-puzzles:not([hidden]),.view:has(#learnRun:not([hidden])){padding-bottom:0!important}}
+/* Bot Personalizado: foto cresce aos poucos com o nível (sem piscar); energia elétrica na parte cheia da barra */
+#botStage .mux-hero img[data-av=custom]{transform:scale(calc(.9 + var(--cau,0)/16*.14));transform-origin:50% 60%;transition:transform .35s cubic-bezier(.2,.8,.3,1)!important}
+#botStage .mux-hero .swap[data-av=custom]{animation:none}
+.mux-rg{position:relative}
+.mux-zap{position:absolute;left:0;top:50%;height:12px;margin-top:-6px;width:max(0px,calc(13px + (100% - 26px)*var(--f,0) - 11px));border-radius:8px;pointer-events:none;z-index:1;overflow:hidden;opacity:calc(.28 + .72*var(--en,0));filter:drop-shadow(0 0 calc(1px + 7px*var(--en,0)) var(--tc,#4aa8ff));transition:width .08s linear,opacity .3s}
+.mux-zap::before,.mux-zap::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M0 6 L5 3 L9 8 L14 2 L18 9 L23 4 L27 7 L31 3 L36 6' fill='none' stroke='white' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 50%/36px 12px;animation:muxZap calc(1.5s - .9s*var(--en,0)) linear infinite,muxZf 1.7s steps(6) infinite}
+.mux-zap::after{background-size:52px 12px;transform:scaleY(-1);opacity:calc(var(--en,0)*.85);animation:muxZap calc(2.1s - 1.2s*var(--en,0)) linear infinite reverse}
+.mux-zap{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tc,#4aa8ff) 55%,#fff) 92%,#fff)}
+@keyframes muxZap{to{background-position-x:36px}}
+@keyframes muxZf{0%,100%{opacity:1}30%{opacity:.55}45%{opacity:.95}70%{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.mux-zap::before,.mux-zap::after{animation:none}}
 </style>
 
 <div class="app">
@@ -5229,4 +5240,4 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=c7b81315"></script>
+<script src="app.js?v=ccfabed0"></script>
