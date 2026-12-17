@@ -609,6 +609,9 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.025
 .bot .ava{width:48px!important;height:48px!important;border-radius:8px!important}
 .bot .bn{font-size:12px!important;font-weight:700!important;color:#cfd6e0}.bot small{font-size:12px!important;font-weight:700!important;color:var(--dim)!important;font-variant-numeric:tabular-nums}
 /* escolha de bots */
+.mux-c[data-tip]{overflow:visible}.mux-c[data-tip] img{border-radius:inherit}.mux-c[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);background:#0b0e13f2;color:#fff;font:700 12px/1 var(--font);padding:6px 9px;border-radius:7px;white-space:nowrap;box-shadow:0 0 0 1px #ff7a1a55,0 6px 16px #0008;opacity:0;pointer-events:none;transition:opacity .14s,transform .14s;z-index:5}@media (hover:hover){.mux-c[data-tip]:hover::after{opacity:1;transform:translate(-50%,0)}}
+@keyframes cauP{50%{filter:drop-shadow(0 0 calc(var(--cau,0)*1.6px) rgb(255 122 26 / calc(var(--cau,0)/18)))}}@media (prefers-reduced-motion:reduce){img[data-av=custom]{animation:none}}
+@media(min-width:981px){body[data-view=jogar] .play:has(#playSetup:not([hidden])){grid-template-columns:minmax(0,var(--bw)) minmax(320px,400px);justify-content:center}}
 .bcats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin:-2px 0 12px}.bcats::-webkit-scrollbar{display:none}
 .bcats button{flex:none;border:0;background:none;color:var(--mut);font:700 14px/1 var(--font);padding:9px 12px;border-radius:8px;white-space:nowrap}
 .bcats button:hover{color:#fff;background:#ffffff08}.bcats button.on{color:#fff;background:#ffffff10;box-shadow:inset 0 -2px 0 var(--br)}
@@ -4407,7 +4410,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 .mux-tk.on{background:#0a0c1069}
 .mux-tk.hid{opacity:0}
 .mux-tk:hover{transform:scale(1.6)}
-img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255 / calc(var(--cau,0)/20)))}
+img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255 / calc(var(--cau,0)/20)))}
 
 .bkapp-c{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--s2,#171b24);border:1px solid var(--line,#ffffff14);border-radius:14px;padding:12px 14px}.bkapp-c span{display:flex;flex-direction:column;gap:3px;min-width:0}.bkapp-c small{color:var(--mut);font-size:12px;line-height:1.35}.bkapp-c .btn{flex:none}
 
@@ -5146,4 +5149,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=cf85dc4f"></script>
+<script src="app.js?v=81d7db87"></script>
