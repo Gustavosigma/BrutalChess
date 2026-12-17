@@ -27,7 +27,7 @@ service cloud.firestore {
     match /profiles/{uid} {
       allow read: if signed();
       allow write: if me(uid) && request.resource.size() < 2000
-        && request.resource.data.keys().hasOnly(['u','n','av','pr','lv','ps','pz','t'])
+        && request.resource.data.keys().hasOnly(['u','n','av','pr','lv','ps','pz','cr','sk','g','t'])
         && request.resource.data.n is string && request.resource.data.n.size() <= 24;
     }
 
@@ -60,6 +60,66 @@ service cloud.firestore {
         && exists(/databases/$(db)/documents/fr/$(cid))
         && request.resource.data.x is string && request.resource.data.x.size() <= 500
         && request.resource.data.keys().hasOnly(['f','x','t']);
+    }
+
+    // Limite de escrita por usuário: rl/{uid}.p = último post, .c = último comentário (ms).
+    function rlOk(f, gap) {
+      return !(f in request.resource.data)
+        || (request.resource.data[f] is int && request.resource.data[f] <= request.time.toMillis() + 60000
+          && (resource == null || !(f in resource.data)
+            || request.resource.data[f] == resource.data[f]
+            || request.resource.data[f] >= resource.data[f] + gap));
+    }
+    match /rl/{uid} {
+      allow read: if me(uid);
+      allow create, update: if me(uid) && request.resource.data.keys().hasOnly(['p','c']) && rlOk('p', 20000) && rlOk('c', 5000);
+    }
+
+    // Feed de atividade: posts curtos. Leitura com login; criar 1 a cada 20 s (confere rl); outros só mexem em l (o próprio uid) e nc (+1).
+    function rlNow(f) { return getAfter(/databases/$(db)/documents/rl/$(request.auth.uid)).data[f]; }
+    function nearNow(t) { return t is int && t > request.time.toMillis() - 60000 && t < request.time.toMillis() + 60000; }
+    match /posts/{pid} {
+      allow read: if signed();
+      allow create: if signed() && request.resource.data.a == request.auth.uid
+        && request.resource.data.keys().hasOnly(['a','u','n','av','k','x','f','m','v','fl','t','l','nc'])
+        && request.resource.data.k in ['br','pz','ws','ls','sk','tx']
+        && request.resource.data.n is string && request.resource.data.n.size() <= 24
+        && request.resource.data.get('x','') is string && request.resource.data.get('x','').size() <= 140
+        && request.resource.data.get('f','') is string && request.resource.data.get('f','').size() <= 100
+        && request.resource.data.l.size() == 0 && request.resource.data.nc == 0
+        && nearNow(request.resource.data.t) && rlNow('p') == request.resource.data.t;
+      allow update: if signed() && (
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['l'])
+          && request.resource.data.l.size() <= 500
+          && request.resource.data.l.toSet().difference(resource.data.l.toSet()).hasOnly([request.auth.uid])
+          && resource.data.l.toSet().difference(request.resource.data.l.toSet()).hasOnly([request.auth.uid]))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nc'])
+          && request.resource.data.nc == resource.data.nc + 1));
+      allow delete: if signed() && resource.data.a == request.auth.uid;
+      match /c/{cid} {
+        allow read: if signed();
+        allow create: if signed() && request.resource.data.a == request.auth.uid
+          && request.resource.data.keys().hasOnly(['a','n','x','t'])
+          && request.resource.data.x is string && request.resource.data.x.size() <= 200
+          && request.resource.data.n is string && request.resource.data.n.size() <= 24
+          && nearNow(request.resource.data.t) && rlNow('c') == request.resource.data.t;
+        allow delete: if signed() && (resource.data.a == request.auth.uid
+          || get(/databases/$(db)/documents/posts/$(pid)).data.a == request.auth.uid);
+      }
+    }
+
+    // Avisos (curtida, comentário, mensagem, pedido aceito): só amigos criam; só o dono lê e apaga.
+    function pairOf(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
+    match /nt/{uid}/n/{nid} {
+      allow read, delete: if me(uid);
+      allow create, update: if signed() && uid != request.auth.uid
+        && request.resource.data.f == request.auth.uid
+        && request.resource.data.keys().hasOnly(['k','f','u','n','x','p','t'])
+        && request.resource.data.k in ['l','c','m','a']
+        && request.resource.data.x is string && request.resource.data.x.size() <= 140
+        && nearNow(request.resource.data.t)
+        && (request.resource.data.k != 'm' || nid == 'm_' + request.auth.uid)
+        && exists(/databases/$(db)/documents/fr/$(pairOf(uid, request.auth.uid)));
     }
 
     match /{document=**} { allow read, write: if false; }
