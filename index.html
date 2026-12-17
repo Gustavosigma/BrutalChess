@@ -856,7 +856,7 @@ html::-webkit-scrollbar-thumb:hover{background:#343d4e}
 @media (min-width:1025px){
  .rail .brand{position:relative;padding:4px 8px 30px!important;gap:14px}
  .rail .brand::after{content:'';position:absolute;left:8px;right:8px;bottom:14px;height:1px;background:linear-gradient(90deg,#ff5a3a88,#ffffff14 50%,transparent)}
- .rail .brand .logo{width:60px!important;height:60px!important;border-radius:16px!important;filter:drop-shadow(0 8px 18px #ff5a3a44);animation:logoBreath 5s ease-in-out infinite}
+ .rail .brand .logo{width:60px!important;height:60px!important;border-radius:16px!important;filter:drop-shadow(0 8px 18px #ff5a3a44)}/* perf: sem logoBreath (animava filter = repintura a cada quadro, ~20% de CPU parado) */
  @keyframes logoBreath{50%{filter:drop-shadow(0 8px 26px #ff5a3a77);transform:translateY(-1px)}}
  .rail .brand .wm b{font:900 31px/.9 var(--wm)!important;letter-spacing:-.035em!important;background:linear-gradient(180deg,#ffffff 0%,#c9cfd9 55%,#8e97a6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #0008)}
  .rail .brand .wm i{font:800 12.5px/1 var(--wm)!important;letter-spacing:.04em!important;margin-top:7px!important;background:linear-gradient(90deg,#ff5a3a,#f4b73a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -5292,4 +5292,4 @@ html body #toasts .toast{max-width:min(92vw,380px)}
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=844a218a"></script>
+<script src="app.js?v=d0255e31"></script>
