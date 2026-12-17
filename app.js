@@ -4617,7 +4617,7 @@ function ltPath(L,curI){const n=L.length,H=60,W=340,top=70,h=top+150+(n+1)*H,cx=
  const d=P.map((p,k)=>{if(!k)return`M${p[0]} ${p[1]}`;const q=P[k-1],my=(q[1]+p[1])/2;return`C${q[0]} ${my} ${p[0]} ${my} ${p[0]} ${p[1]}`}).join(' ');
  let e=-1;while(e+1<n&&S.learn[L[e+1][0].id])e++;const all=e===n-1,ci=Math.max(0,L.findIndex(([,i])=>i===curI)),gi=all?n:Math.max(e,S.learn[L[ci][0].id]?e:ci);
  const tr=P[n];
- const DK=['wK','wQ','wB','wN','wR','wP'],dec=P.map(([x,y],k)=>{const pc=(typeof EMBEDPIECES!=='undefined'&&EMBEDPIECES[DK[(k*5+1)%6]])||'';return pc?`<span class="lt-dec" style="left:${2*cx-x}px;top:${y}px"><img alt="" src="${pc}"></span>`:''}).join('');
+ const DK=['wK','wQ','wB','wN','wR','wP'],dec=P.map(([x,y],k)=>{if(k>=n)return '';const pc=(typeof EMBEDPIECES!=='undefined'&&EMBEDPIECES[DK[(k*5+1)%6]])||'';return pc?`<span class="lt-dec" style="left:${2*cx-x}px;top:${y}px"><img alt="" src="${pc}"></span>`:''}).join('');
  return `<div class="ltp" style="height:${h}px;width:${W}px;--uc:${LMC[LTM]||'#2fb89c'};--fy:${(((h-top)%60)+60-30)%60}px" data-gi="${gi}">${dec}<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" aria-hidden="true"><path class="lt-rl" d="${d}"/><path class="lt-hv" d="${d}"/><path class="lt-gl" d="${d}"/></svg>
  ${L.map(([l,i],k)=>{const[x,y]=P[k],dn=!!S.learn[l.id],nx=i===curI&&!dn;return `<button class="ltm${dn?' done':''}${nx?' nx':''} ${x>cx?'l':'r'}" type="button" data-lt="${i}" style="left:${x}px;top:${y}px" aria-label="${esc(l.n)}${dn?' (concluída)':nx?' (próxima aula)':''}"><span class="md"><i data-p="${l.p}"></i></span><span class="lb">${nx?'<small>Próxima aula</small>':''}${esc(l.n)}${nx?`<br><em>+${ltXP(l)} XP</em>`:''}</span></button>`}).join('')}
  <span class="lt-tr${all?' on':''} ${tr[0]>cx?'l':'r'}" style="left:${tr[0]}px;top:${tr[1]}px" title="${all?'Unidade concluída':'Conclua todas as aulas da unidade'}">${icon('trophy')}${all?'<span class="lb">Unidade concluída</span>':''}</span><div class="lt-sec" style="top:${tr[1]-92}px"><small>${window.LTNXT?'Próxima seção':'Fim da trilha'}</small><b>${esc(window.LTNXT||'Você chegou ao topo')}</b></div></div>`}
@@ -4665,6 +4665,10 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if
  const an=ltAnim();ltShow(curI,dir&&an?2:0);LTB&&(LTB._p=curI);
  const w=$('#ltW'),p=w.querySelector('.ltp'),tg=[...p.querySelectorAll('.ltm,.lt-tr')][+p.dataset.gi]||w.querySelector('.nx');
  const pl=()=>{if(tg)w.scrollTop=parseFloat(tg.style.top)*(+p.style.zoom||1)-(tg.classList.contains('lt-tr')?56:w.clientHeight/2)};pl();requestAnimationFrame(pl);
+ {const P_=w.closest('.lt-p');if(P_){let jb=P_.querySelector('.lt-jump');if(!jb){jb=document.createElement('button');jb.type='button';jb.className='lt-jump';jb.hidden=true;jb.setAttribute('aria-label','Ir para a aula atual');jb.innerHTML=icon('chevron-down');P_.appendChild(jb)}
+  const upd=()=>{const t=w.querySelector('.ltm.nx')||tg;if(!t)return jb.hidden=true;const z=+p.style.zoom||1,y=parseFloat(t.style.top)*z,top=w.scrollTop,bot=top+w.clientHeight;jb.hidden=y>top+30&&y<bot-30;jb.classList.toggle('up',y<top+30)};
+  jb.onclick=()=>{const t=w.querySelector('.ltm.nx')||tg;if(!t)return;const z=+p.style.zoom||1;w.scrollTo({top:parseFloat(t.style.top)*z-w.clientHeight/2,behavior:ltAnim()?'smooth':'auto'})};
+  w.onscroll=()=>{clearTimeout(w._jt);w._jt=setTimeout(upd,40)};setTimeout(upd,120)}}
  if(dir&&an){const o={duration:300,easing:'cubic-bezier(.16,1,.3,1)'};
   T._an=[p.animate([{opacity:0,transform:`translateX(${dir*44}px)`},{opacity:1,transform:'none'}],o),...[...T.querySelectorAll('.lt-c p,.lt-mi,.lt-pb')].map(x=>x.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],o))];
   [...p.querySelectorAll('.ltm .md')].forEach((m,k)=>T._an.push(m.animate([{transform:'scale(.82)'},{transform:'none'}],{duration:340,delay:40+k*28,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'})))}
