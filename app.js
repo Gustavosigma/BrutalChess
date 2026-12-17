@@ -2740,6 +2740,17 @@ $('#rvBar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)r
  else if(a==='retry'){snd('click');anRetryFn()}else if(a==='best'){snd('click');rvBest()}else if(a==='explain'){snd('click');rvExplain()}else if(a==='key'){snd('click');rvKey()}};
 document.addEventListener('keydown',e=>{if(curView==='analise'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))RV.started=true},true);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#anRun [data-nav],#anMoves [data-p],#anKey [data-p]'))RV.started=true},true);
+/* Análise v4 (PC): cabeçalho + abertura, abas com ícones, barra de navegação de 4 botões */
+(()=>{const sd=document.querySelector('#anRun .side');if(!sd||$('#anHd'))return;
+ sd.insertAdjacentHTML('afterbegin',`<div id="anHd"><div class="anhd-t">${icon('chart-line')}<b>Revisão da partida</b></div><div class="anhd-o" id="anOpen"></div></div>`);
+ const TI={sum:'sparkles',moves:'list',key:'target',exp:'book-open'};$$('#anTabs button').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',icon(TI[b.dataset.t]||'list'))});
+ const N=[['first','chevrons-left','Início'],['prev','chevron-left','Anterior'],['next','chevron-right','Próximo'],['last','chevrons-right','Fim']];
+ $('#anPanes').insertAdjacentHTML('afterend',`<div id="anNav4">${N.map(([a,i,l])=>`<button type="button" data-n4="${a}" aria-label="${l}" title="${l}">${icon(i)}</button>`).join('')}</div>`);
+ $('#anNav4').onclick=e=>{const b=e.target.closest('[data-n4]');if(!b||!AN.data)return;RV.started=true;if(AN.retry)AN.retry=false;anNav(b.dataset.n4)};
+ const rm=$('#rvMore');if(rm){rm.insertAdjacentHTML('beforeend',`<button type="button" data-pgn aria-label="Baixar PGN" title="Baixar PGN">${icon('download')}PGN</button>`);rm.querySelector('[data-pgn]').onclick=e=>{e.stopPropagation();const D=AN.data;if(!D||!D.moves)return;const c=new Chess();try{D.moves.forEach(m=>c.move(m.san))}catch(x){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c.pgn()+'\n'],{type:'application/x-chess-pgn'}));a.download='brutalchess-analise.pgn';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}}
+ let lastOp='';const op=()=>{const D=AN.data,el=$('#anOpen');if(!el)return;let t='';if(D&&D.moves&&D.moves.length){const n=openNow(D.moves.slice(0,30).map(m=>m.san));t=n||`${Math.ceil(D.moves.length/2)} lances`;if(!n)t='~'+t}if(t!==lastOp){lastOp=t;el.innerHTML=t?(t[0]==='~'?`<span>${esc(t.slice(1))}</span>`:`${icon('book-open')}<span>${esc(t)}</span>`):''}
+  const nv=$('#anNav4');if(nv&&D&&D.fens){const p=AN.ply,e=p>=D.fens.length-1;nv.children[0].disabled=nv.children[1].disabled=p<1;nv.children[2].disabled=nv.children[3].disabled=e}};
+ const _rp=rvPost;rvPost=function(){_rp.apply(this,arguments);op()};})();
 $('#anNew').addEventListener('click',()=>{rvHush();$('#anRun').classList.remove('rvsum')});
 addEventListener('hashchange',()=>{if(!/analise/.test(location.hash))rvHush()});document.addEventListener('visibilitychange',()=>{if(document.hidden)rvHush()});
 RVMOB.addEventListener&&RVMOB.addEventListener('change',()=>{const r=$('#anRun');if(!RVMOB.matches)r.classList.remove('rvsum');rvLay()});

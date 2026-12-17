@@ -4866,6 +4866,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 }
 @media (min-width:1025px) and (max-width:1300px){.ltmap .lm-g{grid-template-columns:repeat(3,minmax(0,1fr))}.ltmap .lm-c{padding:9px 10px}.ltmap .lm-hd{display:none}}
 @media (prefers-reduced-motion:reduce){.ltmap.lm-in .lm-c{animation:none}.ltmap .lm-c{transition:none}}
+<<<<<<< HEAD
 
 /* bots: retratos originais, herói maior, grade viva */
 @media (min-width:901px){
@@ -4880,6 +4881,72 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 #botList .mux-sec.open{padding-bottom:12px!important}
 #botList .mux-sec.open .mux-grid{min-height:0!important}
 @media (prefers-reduced-motion:reduce){.mux-c,.mux-c img{transition:none!important}.mux-c:hover,.mux-c:hover img{transform:none}}
+=======
+/* ===== Análise PC v4: painel profissional (cabeçalho, abas com ícone, lista densa, navegação 4 botões) ===== */
+#anHd,#anNav4{display:none}
+#anTabs button svg{display:none}
+@media (min-width:1025px){
+ html body.cockpit[data-lay=an] #anRun .lockplay>.side{padding:0!important;gap:0!important;display:flex!important;flex-direction:column!important}
+ html body.cockpit[data-lay=an] #anRun .side>#anCoach,html body.cockpit[data-lay=an] #anRun .side>#rvBar,html body.cockpit[data-lay=an] #anRun .side>#anGraph,html body.cockpit[data-lay=an] #anRun .side>#anPanes,html body.cockpit[data-lay=an] #anRun .side>#anNav4,html body.cockpit[data-lay=an] #anRun .side>#anProg,html body.cockpit[data-lay=an] #anRun .side>#anRetryRow{margin-left:14px!important;margin-right:14px!important}
+ html body.cockpit[data-lay=an] #anHd{display:flex;align-items:center;justify-content:space-between;gap:10px;order:-20;margin:0!important;padding:12px 16px;border-bottom:1px solid #ffffff0f;background:#ffffff05;min-width:0}
+ #anHd .anhd-t{display:flex;align-items:center;gap:8px;font:800 15px/1 var(--font);color:#fff;white-space:nowrap}
+ #anHd .anhd-t svg{width:18px;height:18px;color:var(--br)}
+ #anHd .anhd-o{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;color:var(--mut)}
+ #anHd .anhd-o svg{width:14px;height:14px;flex:none;opacity:.8}
+ #anHd .anhd-o span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body.cockpit[data-lay=an] #anRun #anTabs{order:-19;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;margin:0!important;padding:0!important;border-radius:0!important;background:none!important;border-bottom:1px solid #ffffff0f}
+ html body.cockpit[data-lay=an] #anRun #anTabs button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:54px!important;padding:8px 2px 7px!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--mut)!important;font-size:12px!important;font-weight:700;border-bottom:2px solid transparent!important;transition:color .15s,border-color .15s,background-color .15s}
+ html body.cockpit[data-lay=an] #anRun #anTabs button svg{display:block;width:18px;height:18px}
+ html body.cockpit[data-lay=an] #anRun #anTabs button:hover{color:#fff!important;background:#ffffff06!important}
+ html body.cockpit[data-lay=an] #anRun #anTabs button.on{color:#fff!important;border-bottom-color:var(--br)!important}
+ html body.cockpit[data-lay=an] #anRun #anTabs button.on svg{color:var(--br)}
+ html body.cockpit[data-lay=an] #anRun #anProg{order:-18;margin-top:12px!important;padding:8px 12px!important;border-radius:10px}
+ html body.cockpit[data-lay=an] #anRun #anProg .prog{height:4px}
+ html body.cockpit[data-lay=an] #anRun #anCoach{order:-17;margin-top:12px!important;min-height:96px!important}
+ html body.cockpit[data-lay=an] #anRun #anCoach .ava.fen,html body.cockpit[data-lay=an] #anRun #anCoach .frig{width:88px!important;height:88px!important}
+ html body.cockpit[data-lay=an] #anRun #anCoach{grid-template-columns:88px minmax(0,1fr)!important}
+ html body.cockpit[data-lay=an] #rvBar:not([hidden]){order:-13;margin-top:12px!important}
+ html body.cockpit[data-lay=an] #rvBar:not(.rt):not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html body.cockpit[data-lay=an] #rvBar:not(.rt) .rvb[data-a=prev],html body.cockpit[data-lay=an] #rvBar:not(.rt) .rvb[data-a=next],html body.cockpit[data-lay=an] #rvBar:not(.rt) .rvb[data-a=key]{display:none!important}
+ html body.cockpit[data-lay=an] #rvBar:not(.rt) .rvb[data-a=retry]{grid-column:1!important}
+ html body.cockpit[data-lay=an] #rvBar:not(.rt) .rvb[data-a=best]{grid-column:2!important}
+ html body.cockpit[data-lay=an] #rvBar:not(.rt) .rvb[data-a=explain]{grid-column:3!important}
+ html body.cockpit[data-lay=an] #anRun #anRetryRow{order:-15;margin-top:10px!important}
+ html body.cockpit[data-lay=an] #anRun #anGraph{order:-14;margin-top:12px!important}
+ html body.cockpit[data-lay=an] #anRun .side>#anPanes{order:0;margin-top:10px!important;margin-bottom:0!important;padding:0!important}
+ html body.cockpit[data-lay=an] #anRun.anbusy #anNav4{display:none}
+ html body.cockpit[data-lay=an] #anRun #anNav4{order:5;display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr;gap:6px;margin-top:10px!important;flex:none}
+ #anNav4 button{display:flex;align-items:center;justify-content:center;height:46px;border:1px solid #ffffff10;border-radius:10px;background:#ffffff0a;color:#e6e9ef;cursor:pointer;transition:background-color .15s,transform .1s,opacity .15s}
+ #anNav4 button svg{width:22px;height:22px}
+ #anNav4 button:hover:not(:disabled){background:#ffffff16}
+ #anNav4 button:active:not(:disabled){transform:scale(.97)}
+ #anNav4 button[data-n4=next]{background:var(--br);border-color:transparent;color:#fff}
+ #anNav4 button[data-n4=next]:hover:not(:disabled){filter:brightness(1.08);background:var(--br)}
+ #anNav4 button:disabled{opacity:.35;cursor:default}
+ html body.cockpit[data-lay=an] #anRun.rvready .rvmore{order:9;margin:10px 0 0!important;padding:6px 150px 8px 10px!important;background:#ffffff04}
+ html body.cockpit[data-lay=an] #anRun .rvmore button[data-pgn]{width:auto!important;padding:0 10px!important;font-size:12.5px!important;gap:6px!important;font-weight:700}
+ html body.cockpit[data-lay=an] #anRun.rvready #anNew{bottom:8px!important;right:10px!important}
+ html body.cockpit[data-lay=an] #anRun:not(.rvready) #anNew{order:9;margin:12px 14px 14px!important}
+ /* lista de lances densa */
+ html body.cockpit[data-lay=an] #anMoves{grid-template-columns:44px 1fr 1fr!important;padding:0!important;border-radius:10px!important;background:#0c0f14!important;font-size:14px!important;gap:0!important}
+ html body.cockpit[data-lay=an] #anMoves>span{display:flex;align-items:center;gap:0;height:30px;min-height:0!important;margin:0!important;padding:0 10px!important;border-radius:0!important;font-weight:700;color:#d8dce4;cursor:pointer}
+ html body.cockpit[data-lay=an] #anMoves>span.n{color:#6f7787;font-weight:600;font-size:12.5px;cursor:default;padding-left:12px!important}
+ html body.cockpit[data-lay=an] #anMoves>span:nth-child(6n+4),html body.cockpit[data-lay=an] #anMoves>span:nth-child(6n+5),html body.cockpit[data-lay=an] #anMoves>span:nth-child(6n+6){background:#ffffff05}
+ html body.cockpit[data-lay=an] #anMoves>span[data-p]:hover{background:#ffffff10}
+ html body.cockpit[data-lay=an] #anMoves>span.on{background:#ffffff1c!important;color:#fff;box-shadow:inset 2px 0 0 var(--br)}
+ html body.cockpit[data-lay=an] #anMoves>span .ic{order:3;width:16px!important;height:16px!important;margin:0 0 0 6px!important}
+ html body.cockpit[data-lay=an] #anMoves>span .fgi{margin:0 1px 0 0!important;width:15px;height:15px}
+}
+@media (min-width:1025px) and (max-width:1300px){html body.cockpit[data-lay=an] #anRun.rvready .rvmore{padding-right:56px!important;flex-wrap:nowrap!important}html body.cockpit[data-lay=an] #anRun.rvready #anNew{font-size:0!important;width:40px!important;padding:0!important;justify-content:center}html body.cockpit[data-lay=an] #anRun.rvready #anNew svg{width:18px!important;height:18px!important}}
+@media (min-width:1025px) and (max-height:760px){
+ html body.cockpit[data-lay=an] #anRun #anTabs button{min-height:44px!important;gap:2px;padding:5px 2px 4px!important;font-size:11.5px!important}
+ html body.cockpit[data-lay=an] #anRun #anTabs button svg{width:16px;height:16px}
+ html body.cockpit[data-lay=an] #anRun #anCoach .ava.fen,html body.cockpit[data-lay=an] #anRun #anCoach .frig{width:68px!important;height:68px!important}
+ html body.cockpit[data-lay=an] #anRun #anCoach{grid-template-columns:68px minmax(0,1fr)!important;min-height:76px!important}
+ html body.cockpit[data-lay=an] #anHd{padding:9px 14px}
+ #anNav4 button{height:40px}
+}
+>>>>>>> anpro
 </style>
 
 <div class="app">
@@ -5038,7 +5105,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
       <div class="graph" id="anGraph"></div>
       <div class="seg" id="anTabs" style="margin:0"><button data-t="sum">Resumo</button><button class="on" data-t="moves">Lances</button><button data-t="key">Momentos</button><button data-t="exp">Explorador</button></div>
       <div id="anPanes" data-t="moves"><div class="card" id="anSum"></div><div class="card" id="anKey"></div><div class="moves" id="anMoves" style="max-height:360px"></div><div class="card" id="anExp"></div></div>
-      <button class="btn ghost" id="anNew"><svg class="i" data-i="arrow-left"></svg>Analisar outra partida</button>
+      <button class="btn ghost" id="anNew" title="Analisar outra partida"><svg class="i" data-i="arrow-left"></svg>Analisar outra partida</button>
      </div>
     </div>
    </div>
@@ -5163,4 +5230,8 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
+<<<<<<< HEAD
 <script src="app.js?v=2d7b5130"></script>
+=======
+<script src="app.js?v=e54b1ba3"></script>
+>>>>>>> anpro
