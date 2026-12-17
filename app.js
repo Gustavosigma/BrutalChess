@@ -8237,6 +8237,89 @@ body.pzcc #v-puzzles:not(.trail) #pcAct{min-height:0;padding:8px 12px}body.pzcc 
 @media (min-width:981px){body.pzcc main{padding-left:22px;padding-right:22px}}
 @media (min-width:981px) and (max-width:1279px){body.pzcc #v-puzzles #pzModes{padding:0 4px}body.pzcc #v-puzzles #pzModes button{padding:0 4px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.pcTag,.pcBadge,.pcLvUp .lvb,.pcLvUp .lvb .pc,.pcLvUp .lvb .ray,.pcLvUp .lvc,#pcBub.pop,.pcLvUp i.cf{animation-duration:.01s!important}}
+/* ===== pzvis: visual sóbrio (trilha, painel, diálogo) — superfícies planas, sem sombras 3D, tipografia consistente ===== */
+#pzTrail{background:var(--s1)}
+#pzTrail .tr-top{gap:10px;padding:12px 16px;background:var(--s1);box-shadow:0 1px 0 var(--ln)}
+#pzTrail .tr-rk .g{width:40px;height:40px;border-radius:10px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln)}
+#pzTrail .tr-rk small{font:600 11px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+#pzTrail .tr-rk b{font:700 18px/1.15 var(--font);color:var(--ink);letter-spacing:-.01em}
+#pzTrail .tr-rk .lv{font:700 12px/1 var(--font);color:var(--mut);background:var(--s2);border:1px solid var(--ln);padding:7px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
+#pzTrail .tr-tip{gap:8px;padding-top:10px;border-top:1px solid var(--ln)}
+#pzTrail .tr-tip .fx{width:24px;height:24px;background:var(--s2)}
+#pzTrail .tr-tip p{background:none;color:var(--mut);font:500 13.5px/1.3 var(--font);padding:0;border-radius:0}
+#pzTrail .tr-tip p:before{display:none}
+#pzTrail.short .tr-top{gap:8px;padding:10px 16px}
+#pzTrail .tr-me .b{box-shadow:0 0 0 3px var(--br),0 4px 10px #0005}
+#pzTrail .tr-me .b:after{border-top-color:var(--br)}
+#pzTrail .tr-me .b>em{font:700 10.5px/1 var(--font);letter-spacing:.08em;background:var(--br);padding:5px 8px;border-radius:6px;box-shadow:none}
+#pzTrail .tr-me:focus-visible .b{box-shadow:0 0 0 3px var(--br),0 0 0 6px #fff}
+#pzTrail .tr-ft{padding:14px 16px 16px;background:var(--s1);box-shadow:0 -1px 0 var(--ln)}
+#pzTrail .tr-st{gap:10px;margin-bottom:14px}
+#pzTrail .tr-st .r{font:700 24px/1 var(--font);color:var(--ink);letter-spacing:-.01em}
+#pzTrail .tr-st .r small{font:600 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-left:7px}
+#pzTrail .tr-st .k{color:#ff8a3d;background:none;padding:0;font:700 14px/1 var(--font)}
+#pzTrail .tr-st .d{font:500 13px/1.2 var(--font);color:var(--mut)}
+#pzTrail .tr-st .d b{font:700 15px/1 var(--font);color:var(--ink)}
+#pzTrail .tr-st .d.z,#pzTrail .tr-st .d.z b{color:var(--dim);font-weight:500}
+#pzTrail .tr-pr{margin-bottom:14px}#pzTrail .tr-pr .hd{margin-bottom:8px}
+#pzTrail .tr-pr img{width:18px;height:18px;opacity:.9}
+#pzTrail .tr-pr .hd span{font:500 13.5px/1.2 var(--font);color:var(--mut)}
+#pzTrail .tr-pr .hd em{font:700 12.5px/1 var(--font);color:var(--mut)}
+#pzTrail .tr-bar{height:6px;border-radius:3px;background:var(--s3)}
+#pzTrail .tr-bar i{border-radius:3px;background:var(--br)}
+#pzTrail .tr-cta{gap:8px}
+#pzTrail .tr-cta .ls{height:50px;padding:0 16px;border-radius:10px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln);color:var(--ink);font:600 15px/1 var(--font)}
+#pzTrail .tr-cta .ls:hover{background:var(--s3)}
+#pzTrail .tr-go{height:50px;border-radius:10px;background:var(--br);box-shadow:none;font:700 16px/1 var(--font);letter-spacing:0;transition:background .15s,transform .1s}
+#pzTrail .tr-go:hover{background:color-mix(in srgb,var(--br) 88%,#fff)}
+#pzTrail .tr-go:active{transform:translateY(1px);box-shadow:none}
+@media (min-width:981px){#pzTrail{border-radius:12px;box-shadow:0 0 0 1px var(--ln)}
+ #pzTrailPc{border-radius:10px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln)}#pzTrailPc:hover{background:var(--s3)}
+ #pzTrailPc .ic{border-radius:8px;background:var(--s3);color:var(--br)}}
+/* painel de jogo */
+#pcTop .av{width:64px;height:72px}#pcTop .av img{width:72px;height:72px}
+#pcBub{padding:10px 14px 11px;border-radius:10px;background:var(--s2);color:var(--mut);box-shadow:inset 0 0 0 1px var(--ln);font:500 14px/1.4 var(--font)}
+#pcBub::before{left:-6px;bottom:18px;border-width:7px;border-right-color:var(--s2);border-left:0}
+#pcBub::after{content:"";position:absolute;left:-7px;bottom:18px;border:7px solid transparent;border-right-color:var(--ln);border-left:0;z-index:-1}
+#pcBub .hd{font:700 15px/1.2 var(--font);color:var(--ink)}
+#pcBub .pcsw{border-radius:3px;border:1.5px solid #6d7686}
+#pcBub .pcsw.b{background:#0c0e12;border-color:#9aa3b2}#pcBub .pcsw.w{background:#f1f1ee;border-color:#f1f1ee}
+#pcBub .ms{color:var(--mut)}#pcBub .ms b{color:var(--ink)}
+#pcTop.ok #pcBub .ck{background:#3c9a52}#pcTop.bad #pcBub .ck{background:#c9443a}
+#pcTop.ok #pcBub{box-shadow:inset 3px 0 0 #3c9a52,inset 0 0 0 1px var(--ln)}
+#pcTop.bad #pcBub{box-shadow:inset 3px 0 0 #c9443a,inset 0 0 0 1px var(--ln)}
+#pcStats .rt{font:700 22px/1 var(--font);letter-spacing:-.01em}
+#pcStats .rt::after{content:"rating";margin-left:6px;font:600 10.5px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);vertical-align:3px}
+#pcStats .fs{font:700 14px/1 var(--font)}
+#pcStats .tm{font:600 13px/1 var(--font)}
+#pcStats .pcbar{height:4px;border-radius:2px;background:var(--s3)}
+#pcStats .pcbar i{border-radius:2px}
+.pcLv{display:inline-flex;align-items:baseline;gap:4px;min-width:0;height:auto;padding:0;border-radius:0;background:none;color:var(--mut);font:600 12px/1 var(--font);white-space:nowrap}
+.pcLv::before{content:"Nível"}.pcLv b{color:var(--ink);font-weight:700}
+#pcHist .hh{font:600 11px/1 var(--font);color:var(--dim)}
+#pcHist .dots i{border-radius:4px;box-shadow:inset 0 0 0 1px var(--ln)}
+#pcHist .dots i.ok{background:#3c9a52}#pcHist .dots i.bad{background:#c9443a}
+#pcAct button{color:var(--mut);font:600 12px/1 var(--font)}
+#pcAct button:hover{color:var(--ink);background:#ffffff08}
+#pcAct .go{height:46px;border-radius:10px;box-shadow:none;font:700 15px/1 var(--font)}
+#pcAct .go:hover{background:color-mix(in srgb,var(--br) 88%,#fff);color:#fff}
+#pcAct .go:active{transform:translateY(1px);box-shadow:none}
+.pcTag{border-radius:6px;font:700 12px/1 var(--font);box-shadow:0 2px 6px -2px #0009}
+.pcTag.mate{background:#c9443a}.pcTag.ok{background:#3c9a52}
+.pcPts{border-radius:8px;border-color:var(--ln);box-shadow:0 4px 12px -4px #000a}
+/* diálogo de nível concluído */
+.pcLvUp{background:#05070ab8}
+.pcLvUp .lvc{width:min(340px,100%);align-items:stretch;text-align:left;padding:20px;border-radius:12px;background:var(--s2);border:1px solid var(--ln);box-shadow:0 16px 40px #0009}
+.pcLvUp .lvb{width:56px;height:56px;margin:0 0 16px;border-radius:12px;background:var(--s3);box-shadow:none}
+.pcLvUp .lvb img{width:40px;height:40px}
+.pcLvUp h2{font:700 20px/1.25 var(--font)}
+.pcLvUp .lvr{margin:6px 0 0;color:var(--mut);font:500 14px/1.4 var(--font)}
+.pcLvUp .lvr b{color:var(--ink)}
+.pcLvUp .lvn{margin:2px 0 0;color:var(--dim);font:500 13px/1.4 var(--font)}
+.pcLvUp .go{height:48px;margin-top:20px;font-weight:700}
+.pcLvUp .go:hover{background:color-mix(in srgb,var(--br) 88%,#fff)}
+.pcLvUp .lk{height:44px;background:none;box-shadow:inset 0 0 0 1px var(--ln);color:var(--ink)}
+.pcLvUp .lk:hover{background:var(--s3)}
 `;document.head.appendChild(st);
 const ic=n=>`<svg class="i" data-i="${n}"></svg>`;
 const FL=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>`;
