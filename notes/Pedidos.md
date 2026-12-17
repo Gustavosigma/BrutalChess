@@ -364,3 +364,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 17/12 Início: faixa 'Por que o BrutalChess' (4 argumentos; carrossel no celular; some após 3 partidas).
 - 17/12 Início: tilt mais forte + brilho que segue o mouse (também com movimento reduzido, metade). Assistir: 'Sobre os jogadores' recolhido (duplicava info). Aulas: unidades em 1 linha no desktop (mais espaço p/ tabuleiro).
 - 17/12 Aulas: caminho de progresso com peças em losango isométrico (espessura, concluída verde, próxima laranja com selo 'Próxima aula'), desktop e celular.
+- 17/12 Aulas: corrigido painel colapsado em notebooks (1024-1366); cores por unidade, cabeçalho 'Próxima seção', peças decorativas, coach compacto, painel mais alto.
