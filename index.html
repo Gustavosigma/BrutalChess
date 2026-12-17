@@ -910,6 +910,9 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
 /* tabuleiro: 3D leve que segue o mouse (só transform) */
 #v-inicio.hv2 .hm-stage{justify-self:end;width:min(100%,420px);perspective:1300px;margin:0}
 #v-inicio.hv2 .hx-board{transform:rotateX(calc(6deg + var(--rx,0deg))) rotateY(calc(-8deg + var(--ry,0deg)))!important;transition:opacity .35s ease!important;will-change:transform}
+#v-inicio.hv2 .hx-board{position:relative;box-shadow:0 30px 60px -20px #000a,0 0 0 1px #ffffff12}
+#v-inicio.hv2 .hx-board::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffffff2e,#ffffff00 55%);z-index:6}
+#v-inicio.hv2 .hx-board.hot::after{opacity:1}
 #v-inicio.hv2 .hx-cap{margin:24px 4px 0}
 /* por que o BrutalChess (some depois de 3 partidas) */
 #v-inicio.hv2 .hm-why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 30px}
@@ -920,6 +923,8 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
 #v-inicio.hv2 .hm-wy small{font:500 12.5px/1.4 var(--font);color:#97a1b0}
 @media (max-width:900px) and (min-width:641px){#v-inicio.hv2 .hm-why{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media (max-width:640px){#v-inicio.hv2 .hm-why{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px 22px;padding:0 16px;scrollbar-width:none}#v-inicio.hv2 .hm-why::-webkit-scrollbar{display:none}#v-inicio.hv2 .hm-wy{flex:0 0 78%;scroll-snap-align:start}}
+.tvdet{margin:4px 0}.tvdet summary{cursor:pointer;list-style:none;font:600 13px var(--font);color:#97a1b0;padding:8px 2px}.tvdet summary::-webkit-details-marker{display:none}.tvdet summary::after{content:' ▾'}.tvdet[open] summary::after{content:' ▴'}
+@media (min-width:900px){.lm-g{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px}.lm-c{padding:8px 10px!important}.lm-c .lm-t small{display:none}.lm-c .lm-u{transform:scale(.88)}}
 /* atalhos */
 #v-inicio.hv2 .hm-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px}
 #v-inicio.hv2 .hm-paths:empty{display:none}
@@ -5365,4 +5370,4 @@ body{background:#0b0d11!important}
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=8c6f4e43"></script>
+<script src="app.js?v=1ee034c4"></script>

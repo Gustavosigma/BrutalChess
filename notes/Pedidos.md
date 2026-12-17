@@ -362,3 +362,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 17/12 Início: tilt 3D do tabuleiro suavizado (interpolação por quadro, sem transition). Tutorial: +3 passos (objetivos múltiplos, tempo/dia, aparência: tabuleiro/peças/som) e plano personalizado no fim.
 - 18/12: poluição visual removida (trilha, Aulas, menu, logo)
 - 17/12 Início: faixa 'Por que o BrutalChess' (4 argumentos; carrossel no celular; some após 3 partidas).
+- 17/12 Início: tilt mais forte + brilho que segue o mouse (também com movimento reduzido, metade). Assistir: 'Sobre os jogadores' recolhido (duplicava info). Aulas: unidades em 1 linha no desktop (mais espaço p/ tabuleiro).

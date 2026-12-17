@@ -1149,13 +1149,13 @@ function hmRecent(){const el=$('#hmRecent');if(!el)return;const H=(S.botHist||[]
  const R={w:['Vitória','w'],l:['Derrota','l'],d:['Empate','d']};
  el.innerHTML=`<div class="hm-sh"><h2>Últimas partidas</h2><a href="#perfil">Ver todas</a></div>`+H.map((h,i)=>{const B=botById(h.b),r=R[h.r]||R.d;return `<button class="hm-g" type="button" data-hg="${i}">${avImg(B.id,'n','hm-gav')}<span class="hm-gt"><b>${esc(B.n)}<i>${B.e}</i></b><small>${h.n?h.n+' lances · ':''}${hmAgo(h.d)}</small></span><span class="hm-gr ${r[1]}">${r[0]}</span></button>`}).join('');
  el.onclick=e=>{const b=e.target.closest('[data-hg]');if(!b)return;const h=(S.botHist||[])[+b.dataset.hg];if(!h||!h.pgn)return;snd('click');AN.pending={pgn:h.pgn,you:h.c};location.hash='analise'}}
-function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd||st._t)return;st._t=1;if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd||st._t)return;st._t=1;if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches?.5:1;
  /* inclinação suave: alvo segue o mouse, valor atual persegue o alvo a cada quadro (sem transition CSS, sem trancos); limitada ao palco */
- let tx=0,ty=0,cx=0,cy=0,raf=0;const MAX_Y=7,MAX_X=5;
+ let tx=0,ty=0,cx=0,cy=0,raf=0;const MAX_Y=13*RM,MAX_X=10*RM;
  const tick=()=>{raf=0;cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;bd.style.setProperty('--ry',cx.toFixed(2)+'deg');bd.style.setProperty('--rx',cy.toFixed(2)+'deg');if(Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)raf=requestAnimationFrame(tick)};
  const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
- st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5)),y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));tx=x*2*MAX_Y;ty=-y*2*MAX_X;go()});
- st.addEventListener('pointerleave',()=>{tx=0;ty=0;go()});document.addEventListener('visibilitychange',()=>{if(document.hidden){tx=ty=cx=cy=0;bd.style.setProperty('--ry','0deg');bd.style.setProperty('--rx','0deg')}})}
+ st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5)),y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));tx=x*2*MAX_Y;ty=-y*2*MAX_X;bd.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');bd.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%');bd.classList.add('hot');go()});
+ st.addEventListener('pointerleave',()=>{tx=0;ty=0;bd.classList.remove('hot');go()});document.addEventListener('visibilitychange',()=>{if(document.hidden){tx=ty=cx=cy=0;bd.style.setProperty('--ry','0deg');bd.style.setProperty('--rx','0deg')}})}
 function hmRender(){{const w=$('#hmWhy');if(w)w.hidden=(S.botHist||[]).length>=3}const qb=$('#hmQuick');
  if(qb){const N=hmNext(),B=N.B;qb.hidden=false;qb.innerHTML=`${avImg(B.id,'n','')}<span><small>${esc(N.k)}</small><b>${esc(B.n)}<i>${B.e}</i></b></span>`;qb.onclick=()=>hmQuickGo(B.id);qb.title=`${N.k}: jogar contra ${B.n}, rating ${B.e}`}
  const pf=$('#hmProof');if(pf&&!pf.dataset.ok){pf.dataset.ok=1;const F=['lia','carla','duda','fernanda'].filter(id=>BOTS.some(b=>b.id===id));pf.innerHTML=`<span class="hm-faces">${F.map(id=>avImg(id,'n','')).join('')}</span><span><b>${BOTS.length} bots</b>, do iniciante ao mestre</span>`}
@@ -2984,7 +2984,7 @@ async function tvStart(ch){TV.ch=ch||TV.ch;try{TV.ctl&&TV.ctl.abort()}catch(e){}
  <div class="tvgrid"><div class="tvleft"><div id="tvTop"></div><div class="tvboard"><div class="tvbar"><i id="tvBar" style="height:50%"></i><span id="tvEvN">0.0</span></div><div id="tvBoard"></div></div><div id="tvBot"></div></div>
  <div class="tvside"><div class="tvnar"><img src="${MASCOT.full||MASCOT.n}" alt="" class="tvnarimg"><div class="cb" style="flex:1"><span class="who">Fenrir · narrador</span><span class="tx" id="tvSay">Assistindo pela TV do Lichess. Eu comento os momentos importantes.</span></div></div><div class="tvev"><span class="small mut">Avaliação do Stockfish ao vivo</span><div id="tvEvT" class="small" style="margin-top:4px">Calculando…</div></div>
  
- <div class="moves" id="tvMoves" style="max-height:180px"></div><span class="ia-lbl">Quem está jogando</span><div id="tvAbout" class="tvabt"></div><p class="small mut" style="margin:0">Partidas trocam sozinhas quando uma termina.</p></div></div>`;
+ <div class="moves" id="tvMoves" style="max-height:180px"></div><details class="tvdet"><summary>Sobre os jogadores</summary><div id="tvAbout" class="tvabt"></div></details><p class="small mut" style="margin:0">Partidas trocam sozinhas quando uma termina.</p></div></div>`;
  $('#tvCh').onclick=e=>{const b=e.target.closest('[data-c]');if(b){snd('click');tvStart(b.dataset.c)}};
  TV.b=Board($('#tvBoard'),{can:()=>false});TV.tick=setInterval(()=>{if(!TV.P||!TV.turn)return;const p=TV.P.find(x=>x.color[0]===TV.turn);if(p&&p.seconds>0){p.seconds--;const el=document.querySelector(`[data-tvc="${TV.turn}"]`);if(el){el.textContent=tvClk(p.seconds);el.classList.toggle('low',p.seconds<20)}}},1000);
  const ctl=new AbortController();TV.ctl=ctl;
