@@ -4892,6 +4892,10 @@ body:has(#v-aberturas:not([hidden]):not(.lslist) #lrTrail) #aiBtn{display:none!i
  #v-aberturas:not(.lslist) #lrTrail{display:grid;grid-template-columns:var(--ltS,600px) var(--ltP,380px);gap:20px;justify-content:center;align-items:start;margin:0 auto}
  #lrTrail .lt-bd{width:var(--ltS);height:var(--ltS);border-radius:8px;overflow:hidden;box-shadow:0 18px 50px #0007}
  #lrTrail .lq{height:var(--ltS)}
+ /* PC estreito: só a trilha, sem o tabuleiro de prévia */
+ #v-aberturas:not(.lslist) #lrTrail.lq-solo{grid-template-columns:var(--ltP)}
+ #lrTrail.lq-solo .lt-bd{display:none}
+ #lrTrail.lq-solo .lq{height:var(--ltH)}
  main:has(#v-aberturas:not([hidden]):not(.lslist) #lrTrail){padding-bottom:24px!important}
  #v-aberturas:not(.lslist):has(#lrTrail){padding-bottom:0!important}
 }
@@ -4919,9 +4923,11 @@ body:has(#v-aberturas:not([hidden]):not(.lslist) #lrTrail) #aiBtn{display:none!i
 .lq-u button.on{color:#fff;background:color-mix(in srgb,var(--k4) 26%,transparent);border-color:color-mix(in srgb,var(--k3) 70%,transparent)}
 .lq-u button:focus-visible,.lq-ls:focus-visible,.lq-go:focus-visible,.lq-j:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* treinador: avatar + balão branco com rabinho (sobre o topo da trilha) */
-.lq-co{position:absolute;left:10px;right:10px;top:var(--coT,96px);z-index:5;display:flex;align-items:flex-start;gap:10px;pointer-events:none}
+.lq.away .lq-co{opacity:0;transform:translateY(-6px)}
+.lq-co{transition:opacity .25s,transform .25s;position:absolute;left:10px;right:10px;top:var(--coT,96px);z-index:5;display:flex;align-items:flex-start;gap:10px;pointer-events:none}
 .lq-co img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 25%;background:#2a2f38;box-shadow:0 4px 10px #0006;animation:lqBr 4.2s ease-in-out infinite;transform-origin:50% 90%}
-.lq-co p{position:relative;margin:2px 0 0;padding:9px 12px;background:#fff;color:#312E2B;border-radius:12px;font:600 13.5px/1.35 var(--font);box-shadow:0 6px 18px #0006;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.lq-co p{position:relative;margin:2px 0 0;padding:9px 12px;background:#fff;color:#312E2B;border-radius:12px;font:600 13.5px/1.35 var(--font);box-shadow:0 6px 18px #0006}
+.lq-co p span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .lq-co p b{color:#1d1b19}
 .lq-co::before{content:"";position:absolute;left:51px;top:16px;width:12px;height:12px;background:#fff;transform:rotate(45deg);border-radius:2px}
 @keyframes lqBr{0%,100%{transform:scale(1)}50%{transform:scale(1.04,1.025)}}
@@ -4986,21 +4992,48 @@ body:has(#v-aberturas:not([hidden]):not(.lslist) #lrTrail) #aiBtn{display:none!i
 .lq-b button:active{transform:translateY(3px);box-shadow:0 1px 0 #45753C}
 .lq-ls:active{box-shadow:0 1px 0 #1f232a!important}
 @media (prefers-reduced-motion:reduce){.lq-nx,.lq-pu,.lq-co img,.lq-in .lq-c,.lq-in .lq-pc,.lq-j{animation:none!important}.lq-c .lq-ts,.lq-ic{transition:none}}
-/* treinador animado nas aulas: balão branco (estilo chess.com), avatar que respira/pisca e dá um pulinho a cada frase */
-#learnCoach{background:#fff!important;color:#1b1f26!important;box-shadow:0 8px 22px #0005!important;border-radius:16px!important;gap:12px!important;padding:12px 14px!important}
-#learnCoach .who{color:#c4472a!important}
-#learnCoach .tx,#learnCoach .cb{color:#1b1f26!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
-#learnCoach .sn{color:#8b94a3!important}
-#learnCoach .sn.on{color:#14181f!important;background:#ffe3d8!important;box-shadow:0 0 0 2px #ffe3d8!important}
-#learnCoach img{width:46px!important;height:46px!important;border-radius:50%!important;outline:2px solid #ff6a2b!important;outline-offset:-2px;animation:lcBreathe 4.2s ease-in-out infinite;transform-origin:50% 90%}
-#learnCoach img.bump{animation:lcHop .5s cubic-bezier(.3,1.5,.5,1),lcBreathe 4.2s ease-in-out .5s infinite}
+/* ===== lição (estilo chess.com): treinador com balão branco e rabinho, cabeçalho do painel, "Desafio n/m" ===== */
+html body.lock #learnRun #learnCoach,html body #learnRun #learnCoach,#learnCoach{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;display:flex!important;align-items:flex-end!important;gap:12px!important;-webkit-mask-image:none!important;mask-image:none!important}
+#learnRun #learnCoach>img{flex:none;width:56px!important;height:56px!important;border-radius:50%!important;outline:0!important;box-shadow:0 0 0 2px #ffffff14,0 6px 14px #0006!important;animation:lcBreathe 4.2s ease-in-out infinite;transform-origin:50% 90%}
+#learnRun #learnCoach>img.bump{animation:lcHop .5s cubic-bezier(.3,1.5,.5,1),lcBreathe 4.2s ease-in-out .5s infinite}
 @keyframes lcBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045,1.03)}}
 @keyframes lcHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.06,.96)}70%{transform:translateY(0) scale(.97,1.04)}100%{transform:none}}
-#learnCoach::before{content:"";position:absolute;left:-7px;top:22px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px;display:none}
-@media (prefers-reduced-motion:reduce){#learnCoach img,#learnCoach img.bump{animation:none}}
+#learnRun #learnCoach .cb{overflow:visible!important;position:relative;flex:1;min-width:0;background:#fff!important;color:#312E2B!important;border:0!important;border-radius:16px!important;padding:12px 14px!important;box-shadow:0 8px 22px #0005!important;transition:background .25s,box-shadow .25s}
+html body #learnRun #learnCoach .cb::before{content:""!important;display:block!important;position:absolute!important;left:-6px!important;bottom:18px!important;top:auto!important;width:14px!important;height:14px!important;opacity:1!important;box-shadow:none!important;background:inherit!important;transform:rotate(45deg);border-radius:2px;border:0!important}
+#learnRun #learnCoach .cb::after{display:none!important}
+#learnRun #learnCoach .cb.bad{background:#fff3f1!important;box-shadow:0 0 0 2px #e5533f66,0 8px 22px #0005!important}
+#learnRun #learnCoach .cb.ok,#learnRun #learnCoach .cb.good{background:#f3fbe9!important;box-shadow:0 0 0 2px #81B64C77,0 8px 22px #0005!important}
+#learnCoach .who{color:#c4472a!important}
+@media (max-width:980px){html body #learnRun #learnCoach .cb::before{top:18px!important;bottom:auto!important}html body.lock #learnRun #learnCoach>img{width:44px!important;height:44px!important}}
+#learnCoach .tx{color:#312E2B!important;background:none!important;padding:0!important;font-weight:600}
+#learnCoach .sn{color:#8b94a3!important}
+#learnCoach .sn.on{color:#14181f!important;background:#ffe3d8!important;box-shadow:0 0 0 2px #ffe3d8!important}
 #learnCoach .sn b,#learnCoach .sn strong,#learnCoach .sn em,#learnCoach .tx b{color:#14181f!important}
-html body.lock #learnRun #learnCoach,#learnCoach{-webkit-mask-image:none!important;mask-image:none!important}
-html body.lock #learnRun #learnCoach{background:#fff!important;color:#1b1f26!important;box-shadow:0 8px 22px #0005!important;padding:12px 14px!important}
+.lrhd{display:none}
+@media (min-width:981px){
+ #learnRun .hud #learnBack,#learnRun .hud #learnTitle,#learnRun .lshead,#learnRun .lsteps{display:none!important}
+ #learnRun .hud{justify-content:flex-end}
+ .lrhd{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 6px;background:#14171c;border-bottom:1px solid #ffffff0a;border-radius:8px 8px 0 0}
+ .lrhb{width:40px;height:40px;border:0;border-radius:8px;background:none;color:#aab2bf;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
+ .lrhb:hover{background:#ffffff0d;color:#fff}.lrhb:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+ .lrhb svg{width:22px;height:22px}
+ .lrhb.off{color:#6b7280}
+ #lrhT{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;font:800 17px/1.1 var(--font);color:#fff}
+ #lrhT span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .lrhi{flex:none;width:26px;height:26px;display:grid;place-items:center;background:var(--k3,#81B64C);border-radius:6px;transform:rotate(45deg) scale(.82)}
+ .lrhi i{width:20px;height:20px;background:#fff;transform:rotate(-45deg);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+ #learnRun .coach#learnCoach{margin:18px 16px 0!important}
+ #learnRun .xbar{display:flex!important;align-items:center;gap:12px;padding:14px 16px 8px!important}
+ #learnRun #learnN{font:800 14px/1 var(--font)!important;color:#fff!important;min-width:0!important;white-space:nowrap}
+ #learnRun .xbar .prog{flex:1;height:10px!important;border-radius:6px!important;background:#ffffff14!important;overflow:hidden}
+ #learnRun .xbar .prog i{background:linear-gradient(#95c95a,#81B64C)!important;border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+ #learnRun .xbar::after{content:"";flex:none;width:18px;height:18px;margin-left:-4px;border-radius:4px;transform:rotate(45deg) scale(.8);background:#3a3f49;box-shadow:inset 0 -3px 0 #0003;transition:background .4s}
+ #learnRun .xbar.fin::after{background:#81B64C}
+}
+#learnRun #learnBtns .btn.pri{background:linear-gradient(#95c95a,#81B64C)!important;box-shadow:0 4px 0 #45753C!important;color:#fff!important;text-shadow:0 1px 0 #0003}
+#learnRun #learnBtns .btn.pri:hover{filter:brightness(1.07)}
+#learnRun #learnBtns .btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #45753C!important}
+@media (prefers-reduced-motion:reduce){#learnRun #learnCoach>img,#learnRun #learnCoach>img.bump{animation:none}}
 </style>
 
 
@@ -9946,7 +9979,7 @@ function lqPop(b){const w=b.closest('.lq-w');if(!w)return;const i=+b.dataset.lt,
  setTimeout(()=>{const r=d.getBoundingClientRect(),Q=w.getBoundingClientRect();if(r.bottom>Q.bottom-8)w.scrollBy({top:r.bottom-Q.bottom+16,behavior:ltAnim()?'smooth':'auto'});else if(r.top<Q.top+8)w.scrollBy({top:r.top-Q.top-16,behavior:ltAnim()?'smooth':'auto'})},60)}
 addEventListener('keydown',e=>{if(e.key==='Escape')lqPopX()});
 function ltSize(){const T=$('#lrTrail'),V=$('#v-aberturas');if(!T||!V)return;
- if(innerWidth>=981){const W=V.clientWidth,P=Math.round(Math.max(330,Math.min(400,W*.32)));let Sz=Math.floor(Math.min(innerHeight-64,W-P-20,900));if(Sz<360)Sz=360;T.style.setProperty('--ltS',Sz+'px');T.style.setProperty('--ltP',P+'px')}
+ if(innerWidth>=981){const W=V.clientWidth,P=Math.round(Math.max(330,Math.min(400,W*.32)));const Hh=Math.floor(Math.min(innerHeight-64,900)),Sz=Math.floor(Math.min(Hh,W-P-20)),solo=Sz<480;T.classList.toggle('lq-solo',solo);T.style.setProperty('--ltS',Sz+'px');T.style.setProperty('--ltP',(solo?Math.min(520,W):P)+'px');T.style.setProperty('--ltH',Hh+'px')}else T.classList.remove('lq-solo')
  const w=T.querySelector('.lq-w'),t=T.querySelector('.lq-t');if(w&&t)t.style.zoom=Math.max(.85,Math.min(1.3,(w.clientWidth-6)/LQ.W)).toFixed(3)}
 addEventListener('resize',()=>{clearTimeout(ltSize._t);ltSize._t=setTimeout(()=>{ltSize();lqSpy()},80)});
 /* posição de um bloco/cabeçalho em coordenadas do scroll (funciona com zoom) */
@@ -9956,8 +9989,8 @@ function lqSpy(){const w=$('#lqW');if(!w)return;const D=w._D;if(!D)return;const 
  /* seção visível = a mais alta cujo cabeçalho (fica embaixo dela; a trilha sobe) ainda está abaixo do meio */
  let best=0;w.querySelectorAll('.lq-hd[data-u]').forEach(h=>{if(h.getBoundingClientRect().top>mid-40)best=Math.max(best,+h.dataset.u)});
  const s=D.secs[Math.max(0,Math.min(best,D.secs.length-1))];const sb=$('#lqSec');if(sb&&sb.dataset.u!=String(s.u)){sb.dataset.u=s.u;sb.querySelector('b').textContent=s.n;sb.querySelector('small').textContent=`Unidade ${s.u+1} de ${D.secs.length} · ${s.dn}/${s.tot} aulas`;sb.className='lq-sec lq-'+s.pal}
- $$('#lrTrail .lq-u button').forEach(b=>{const on=+b.dataset.u===s.u;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'true':'false')});
- const j=$('#lqJ'),c=w.querySelector('.lq-c.s-cur');if(j){if(!c){j.hidden=true}else{const r=c.getBoundingClientRect();const vis=r.bottom>W.top+20&&r.top<W.bottom-20;j.hidden=vis;j.classList.toggle('up',r.bottom<=W.top+20)}}}
+ $$('#lrTrail .lq-u button').forEach(b=>{const on=+b.dataset.u===s.u;if(on&&!b.classList.contains('on')){const u=b.parentElement;u.scrollTo({left:Math.max(0,b.offsetLeft-(u.clientWidth-b.offsetWidth)/2),behavior:ltAnim()?'smooth':'auto'})}b.classList.toggle('on',on);b.setAttribute('aria-current',on?'true':'false')});
+ const j=$('#lqJ'),c=w.querySelector('.lq-c.s-cur');if(j){if(!c){j.hidden=true}else{const r=c.getBoundingClientRect();const vis=r.bottom>W.top+20&&r.top<W.bottom-20;j.hidden=vis;j.classList.toggle('up',r.bottom<=W.top+20)}w.closest('.lq').classList.toggle('away',!!c&&j.hidden===false)}}
 function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
  if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');window.scrollTo(0,0)}}
  const D=lqData(),cur=D.nxI<0?null:LESSONS[D.nxI],cs=D.secs[D.cu],tD=LESSONS.filter(l=>S.learn[l.id]).length,an=ltAnim(),first=!T.querySelector('.lq')||T._away;
@@ -9966,7 +9999,7 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
  T.innerHTML=`<div class="lt-bd" id="ltBd"></div><section class="lq" aria-label="Trilha de aulas">
  <header class="lq-h"><span class="lq-ti">${icon('graduation-cap')}Aulas</span><span class="lq-tot" title="Aulas concluídas"><i style="--v:${Math.round(tD*100/LESSONS.length)}"></i><b>${tD}</b>/${LESSONS.length}</span></header>
  <nav class="lq-u" aria-label="Ir para a unidade">${D.secs.map(s=>`<button type="button" data-u="${s.u}" class="lq-${s.pal}${s.dn===s.tot?' ok':''}">${s.dn===s.tot?icon('check'):'<i></i>'}${esc(LSHORT[s.k]||s.n)}</button>`).join('')}</nav>
- <div class="lq-co"><img src="av/lumi_n.webp" alt="Profa. Lumi" width="44" height="44"><p>${msg}</p></div>
+ <div class="lq-co"><img src="av/lumi_n.webp" alt="Profa. Lumi" width="44" height="44"><p><span>${msg}</span></p></div>
  <div class="lq-w" id="lqW" tabindex="-1">${lqHTML(D)}</div>
  <button type="button" class="lq-j" id="lqJ" hidden aria-label="Ir para a aula atual" title="Ir para a aula atual">${icon('chevron-down')}</button>
  <footer class="lq-f"><div class="lq-sec lq-${cs.pal}" id="lqSec" data-u="${cs.u}" aria-live="polite"><small>Unidade ${cs.u+1} de ${D.secs.length} · ${cs.dn}/${cs.tot} aulas</small><b>${esc(cs.n)}</b></div>
@@ -10208,6 +10241,14 @@ if(VIEWS.aberturas){const _en=VIEWS.aberturas.enter;VIEWS.aberturas.enter=functi
 function auLay(){const B=document.body,R=$('#learnRun');if(!R||R.hidden||!B.classList.contains('lock')||B.dataset.lay!=='lesson')return;const side=R.querySelector('.lockplay>.side'),col=side&&side.previousElementSibling;if(!col)return;
  const over=side.scrollHeight-side.clientHeight;if(over>2){const w=col.getBoundingClientRect().width;col.style.setProperty('width',Math.max(Math.min(w,Math.round(innerWidth*.62)),Math.floor(w-over-2))+'px','important')}}
 {const _lf=layFit;layFit=function(){const r=_lf.apply(this,arguments);try{auLay()}catch(e){}return r}}
+/* lição (PC): cabeçalho do painel no estilo chess.com (voltar | ícone+título | som) e "Desafio n/m" com barra e losango */
+{const sd=$('#learnRun .side');if(sd&&!$('#lrhT')){const h=document.createElement('div');h.className='lrhd';
+ h.innerHTML=`<button type="button" class="lrhb" id="lrhBack" aria-label="Voltar para a trilha" title="Voltar para a trilha">${icon('arrow-left')}</button><b id="lrhT"><span class="lrhi" aria-hidden="true"><i></i></span><span></span></b><button type="button" class="lrhb" id="lrhSnd" aria-label="Voz da professora" title="Voz da professora">${icon('volume-2')}</button>`;
+ sd.prepend(h);h.querySelector('#lrhBack').onclick=()=>$('#learnBack').click();h.querySelector('#lrhSnd').onclick=()=>{const m=$('#lvM');if(m)m.click()}}}
+function lrhSync(){const L=LESSONS[LR.i],t=$('#lrhT');if(!L||!t)return;t.lastElementChild.textContent=L.n;const ic=t.querySelector('.lrhi'),p=EMBEDPIECES[L.p]?L.p:'wP';ic.className='lrhi lq-'+(LQU[lmod(L)]||'aqua');ic.firstElementChild.className='lq-i'+p;
+ const N=LR.S?LR.S.length:1,d=LR.fin?N:LR.si||0;$('#learnN').textContent=LR.fin?'Aula concluída':`Desafio ${Math.min(N,d+1)}/${N}`;$('#learnBar').style.width=(d*100/N)+'%';const x=$('#learnRun .xbar');x&&x.classList.toggle('fin',!!LR.fin)}
+{const _p=lrProg;lrProg=function(){const r=_p.apply(this,arguments);try{lrhSync()}catch(e){}return r}}
+{const _u=lvUI;lvUI=function(){const r=_u.apply(this,arguments);try{const b=$('#lrhSnd'),on=lvOn();if(b){b.innerHTML=icon(on?'volume-2':'volume-x');b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on?'true':'false')}}catch(e){}return r}}
 /* ===== /aulas_fx ===== */
 
 /* ======================= TUTORIAL INTERATIVO ======================= */
