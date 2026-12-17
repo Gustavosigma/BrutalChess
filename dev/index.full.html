@@ -13534,6 +13534,9 @@ body.pzcc #v-puzzles .pcOpt{margin:8px 16px 6px}body.pzcc #v-puzzles .pcOpt .pcO
 #pcHead{padding:8px 12px 6px 16px}#pcAct button{height:46px}#pcAct .go{height:44px}
 body.pzcc #v-puzzles:not(.trail) #pcAct{min-height:0;padding:8px 12px}body.pzcc #v-puzzles #pzModes button{min-height:38px}#pcHist{margin-top:8px}#pcStats .r1{margin-bottom:6px}#pcBub{padding:9px 12px 10px;font-size:13.5px}
 }
+/* tamanho: tabuleiro maior — no celular vai de borda a borda (como nos apps grandes); no PC menos respiro lateral */
+@media (max-width:600px){body.pzcc #v-puzzles:not(.trail) .boardwrap{width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}body.pzcc #v-puzzles:not(.trail) #bPz,body.pzcc #v-puzzles:not(.trail) .boardwrap{border-radius:0}}
+@media (min-width:981px){body.pzcc main{padding-left:22px;padding-right:22px}}
 @media (min-width:981px) and (max-width:1279px){body.pzcc #v-puzzles #pzModes{padding:0 4px}body.pzcc #v-puzzles #pzModes button{padding:0 4px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.pcTag,.pcBadge,.pcLvUp .lvb,.pcLvUp .lvb .pc,.pcLvUp .lvb .ray,.pcLvUp .lvc,#pcBub.pop,.pcLvUp i.cf{animation-duration:.01s!important}}
 `;document.head.appendChild(st);
@@ -13561,7 +13564,7 @@ function fit(){const v=V();if(!v)return;const play=v.querySelector('.play');if(!
  {const c0=play.firstElementChild;if(c0){if(!DK.matches&&!v.hidden&&!v.classList.contains('trail')&&document.body.classList.contains('pzcc')){const bar=document.getElementById('bar'),bh=bar&&getComputedStyle(bar).display!=='none'?bar.offsetHeight:0;c0.style.minHeight=Math.max(0,Math.floor(innerHeight-(c0.getBoundingClientRect().top+scrollY)-bh-8))+'px'}else c0.style.minHeight=''}}
  if(!DK.matches||v.hidden||v.classList.contains('trail')||!document.body.classList.contains('pzcc')){P.removeProperty('--bw');P.removeProperty('--pcw');P.removeProperty('--sh');return}
  const main=document.querySelector('main');if(!main)return;const cs=getComputedStyle(main),cw=main.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
- const sw=Math.round(Math.max(312,Math.min(372,cw*.34))),col=play.firstElementChild,bwEl=col&&col.querySelector('.boardwrap');if(!bwEl)return;
+ const sw=Math.round(Math.max(300,Math.min(372,cw*.32))),col=play.firstElementChild,bwEl=col&&col.querySelector('.boardwrap');if(!bwEl)return;
  const other=Math.max(0,col.offsetHeight-bwEl.offsetHeight),top=play.getBoundingClientRect().top+scrollY;
  const bs=Math.floor(Math.max(300,Math.min(cw-sw-20,innerHeight-top-24-other,900)));
  P.setProperty('--bw',bs+'px');P.setProperty('--pcw',sw+'px');P.setProperty('--sh',(bs+other)+'px')}
