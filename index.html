@@ -5137,6 +5137,20 @@ body{background:#0b0d11!important}
 @media (min-width:981px) and (max-height:860px){.lt-c{display:none!important}.lt-pb{margin-top:6px}}
 @media (min-width:981px) and (max-height:700px){.lt-pb{display:none}}
 @media (min-width:981px){.lt-p{height:min(calc(100dvh - 48px),880px)!important;align-self:start}}
+
+/* treinador animado nas aulas: balão branco (estilo chess.com), avatar que respira/pisca e dá um pulinho a cada frase */
+#learnCoach{background:#fff!important;color:#1b1f26!important;box-shadow:0 8px 22px #0005!important;border-radius:16px!important;gap:12px!important;padding:12px 14px!important}
+#learnCoach .who{color:#c4472a!important}
+#learnCoach .tx,#learnCoach .cb{color:#1b1f26!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+#learnCoach .sn{color:#8b94a3!important}
+#learnCoach .sn.on{color:#14181f!important;background:#ffe3d8!important;box-shadow:0 0 0 2px #ffe3d8!important}
+#learnCoach img{width:46px!important;height:46px!important;border-radius:50%!important;outline:2px solid #ff6a2b!important;outline-offset:-2px;animation:lcBreathe 4.2s ease-in-out infinite;transform-origin:50% 90%}
+#learnCoach img.bump{animation:lcHop .5s cubic-bezier(.3,1.5,.5,1),lcBreathe 4.2s ease-in-out .5s infinite}
+@keyframes lcBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045,1.03)}}
+@keyframes lcHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.06,.96)}70%{transform:translateY(0) scale(.97,1.04)}100%{transform:none}}
+#learnCoach::before{content:"";position:absolute;left:-7px;top:22px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px;display:none}
+@media (prefers-reduced-motion:reduce){#learnCoach img,#learnCoach img.bump{animation:none}}
+#learnCoach .sn b,#learnCoach .sn strong,#learnCoach .sn em,#learnCoach .tx b{color:#14181f!important}
 </style>
 
 

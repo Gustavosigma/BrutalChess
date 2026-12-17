@@ -96,3 +96,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [17/12] Dono: telas confusas/poluídas (comparar com chess.com e limpar); hover/tilt do tabuleiro da Início não faz nada; fazer tudo que falta (Forçado, precisão, Aulas, app).
 - [17/12] Dono: caminho de progresso das Aulas muito melhor, inspirado no chess.com.
 - [17/12] Dono: fazer todas as aulas do chess.com p/ aprender e igualar/melhorar. Caminho das aulas: chão isométrico + peças decorativas + balão Próxima (em andamento).
+- [17/12 noite] Dono dormindo: trabalhar até 9h melhorando tudo (efeitos/animações). Plano: coach animado nas aulas, micro-interações, Forçado, segurança (rules), mobile.
