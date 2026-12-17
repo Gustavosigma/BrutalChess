@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone da barra de status (notificações): cavalo branco, monocromático -->
+<!-- Ícone da barra de status: cabeça do lobo do logo (óculos e focinho vazados), branco sobre transparente, 24dp -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
@@ -8,5 +8,5 @@
     <path
         android:fillColor="#FFFFFFFF"
         android:fillType="evenOdd"
-        android:pathData="M8,19C8,16.5 9.2,14.8 11,13.6L8.6,13.3C7.4,13.1 6.6,12 7,10.9L9.7,6.5L9.4,3.4L11.8,5C15.7,5.4 17.9,8.6 17.9,13V19Z M5.5,20.2H18.5V22H5.5Z M10.7,8.7a0.85,0.85 0 1,0 1.7,0a0.85,0.85 0 1,0 -1.7,0Z" />
+        android:pathData="M3.6,1.8L8.9,6.6H15.1L20.4,1.8L20.8,9.6C21.2,13.6 18.6,16.9 15.2,18.4L12,22.2L8.8,18.4C5.4,16.9 2.8,13.6 3.2,9.6Z M6.2,10.3H17.8V11.9C17.8,13 16.9,13.7 15.8,13.7H14.3C13.3,13.7 12.6,13 12,12.3C11.4,13 10.7,13.7 9.7,13.7H8.2C7.1,13.7 6.2,13 6.2,11.9Z M10.6,16.4H13.4L12,18.1Z M6.3,4.6L8.2,6.6L6.6,8.4Z M17.7,4.6L15.8,6.6L17.4,8.4Z" />
 </vector>

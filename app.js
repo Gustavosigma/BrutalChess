@@ -2630,7 +2630,7 @@ function rvChomp(auto){const img=$('#anCoach img.fen');if(!img||!img.animate||RV
 /* gráfico de avaliação interativo */
 function rvGx(D,W,H){const n=D.fens.length-1||1;return{X:i=>i*W/n,Y:e=>{const v=e?wp(e):.5;return Math.round((2+(1-v)*(H-4))*10)/10}}}
 /* perf: progresso da análise agrupado por quadro (o motor manda dezenas de atualizações por segundo) */
-const ANPQ={pct:0,ev:false,raf:0};function anProgQ(pct,i){ANPQ.pct=pct;if(i===AN.ply)ANPQ.ev=true;if(ANPQ.raf)return;ANPQ.raf=requestAnimationFrame(()=>{ANPQ.raf=0;const n=$('#anProgN'),b=$('#anProgB');if(n)n.textContent=Math.round(ANPQ.pct)+'%';if(b)b.style.width=ANPQ.pct+'%';if(ANPQ.ev){ANPQ.ev=false;anShowEval()}drawGraph()})}
+const ANPQ={pct:0,ev:false,raf:0};function anProgQ(pct,i){ANPQ.pct=pct;if(i===AN.ply)ANPQ.ev=true;if(document.hidden){const n=$('#anProgN'),b=$('#anProgB');if(n)n.textContent=Math.round(pct)+'%';if(b)b.style.width=pct+'%'}if(ANPQ.raf)return;ANPQ.raf=requestAnimationFrame(()=>{ANPQ.raf=0;const n=$('#anProgN'),b=$('#anProgB');if(n)n.textContent=Math.round(ANPQ.pct)+'%';if(b)b.style.width=ANPQ.pct+'%';if(ANPQ.ev){ANPQ.ev=false;anShowEval()}drawGraph()})}
 function drawGraph(){const D=AN.data,g=$('#anGraph');if(!g)return;if(!D||!D.moves.length){g.hidden=true;return}g.hidden=false;const W=Math.max(120,Math.round(g.clientWidth||300)),H=Math.max(40,Math.round(g.clientHeight||80));
  const filled=D.evs.reduce((a,e)=>a+(e?1:0),0),key=W+'x'+H+':'+filled+':'+(D.done?1:0)+':'+D.fens.length;const{X,Y}=rvGx(D,W,H);
  if(RV.g.key!==key||!g.querySelector('.gc')){RV.g.key=key;const pts=[];D.evs.forEach((ev,i)=>{if(ev)pts.push(X(i).toFixed(1)+' '+Y(ev.e))});
@@ -3577,19 +3577,21 @@ window.DMLES=DMLES;window.__ev=c=>eval(c);
  try{asked=!!localStorage.getItem('bc_ntfask')}catch(e){}
  let qp=Promise.resolve();const q=f=>{qp=qp.then(f).catch(()=>{})};/* chamadas nativas em fila, na ordem */
  const anPct=()=>{try{const D=typeof AN!=='undefined'&&AN.data,pg=$('#anProg');if(!D||D.done||!pg||pg.hidden)return null;
-  const n=parseInt(($('#anProgN')||{}).textContent)||0,now=Date.now();if(n!==sp){sp=n;st=now}return now-st>8*60e3?null:n}catch(e){return null}};/* 8 min parado = travou: não segura o serviço */
+  const n=Math.round(typeof ANPQ!=='undefined'?ANPQ.pct:parseInt(($('#anProgN')||{}).textContent)||0),now=Date.now();if(n!==sp){sp=n;st=now}return now-st>8*60e3?null:n}catch(e){return null}};/* 8 min parado = travou: não segura o serviço */
  const netOn=()=>{try{return typeof PL!=='undefined'&&!!PL.net&&PL.net.kind!=='corr'&&!!PL.c&&!PL.over}catch(e){return false}};
  const task=()=>{const n=anPct();
   if(netOn()){let b='';try{const h=PL.c.history(),lm=h[h.length-1];opp=PL.net.opp||'Adversário';b=PL.c.turn()===PL.you?'Sua vez'+(lm?' · '+opp+' jogou '+lm:''):'Vez de '+opp}catch(e){}
    return{k:'net',title:'Partida online em andamento',body:b+(n!=null?' · análise '+n+'%':'')}}
-  if(n!=null){let vs='';try{const H=AN.data.H||{};if(H.White&&H.Black)vs=H.White+' x '+H.Black+' · '}catch(e){}return{k:'an',title:'Analisando partida… '+n+'%',body:vs+'continua com o app em segundo plano'}}
+  if(n!=null){let vs='';try{const H=AN.data.H||{};if(H.White&&H.Black)vs=H.White+' x '+H.Black+' · '}catch(e){}return{k:'an',title:'Analisando partida · '+n+'%',body:vs+'Stockfish segue trabalhando em segundo plano'}}
+  const x=xrP();if(x)return{k:'an',title:'Raio-X · '+Math.round(x[0]/x[1]*100)+'%',body:x[0]+' de '+x[1]+' partidas analisadas'};
   return null};
+ const xrP=()=>{try{if(!window.__xrRun)return null;const m=(($('#xP')||{}).textContent||'').match(/(\d+)\/(\d+)/);return m&&+m[2]?[+m[1],+m[2]]:null}catch(e){return null}};
  const go=T=>{const k=T.title+'|'+T.body;kind=T.k;
   if(!run){if(noRetry)return;run=true;t0=lastT=Date.now();last=k;
    q(async()=>{const F=PG('ForegroundService');
     if(!chan){chan=true;try{await F.createNotificationChannel({id:CH,name:'Atividade em segundo plano',description:'Análise e partida online seguindo com o app minimizado',importance:2})}catch(e){}}
     if(!run)return;try{await F.startForegroundService({...base,title:T.title,body:T.body})}catch(e){run=false;noRetry=true;try{await F.stopForegroundService()}catch(_){}}});return}
-  if(k===last||fails>2)return;const now=Date.now();if(now-lastT<2500)return;last=k;lastT=now;
+  if(k===last||fails>2)return;const now=Date.now();if(now-lastT<1000)return;last=k;lastT=now;
   q(async()=>{if(!run)return;try{await PG('ForegroundService').updateForegroundService({...base,title:T.title,body:T.body});fails=0}catch(e){fails++}})};
  /* parar só 2,5 s depois de ligar: parar antes do serviço subir derruba o app no Android */
  const end=()=>{if(!run)return;run=false;const w=Math.max(0,2500-(Date.now()-t0));
@@ -3598,11 +3600,13 @@ window.DMLES=DMLES;window.__ev=c=>eval(c);
  const ended=()=>{try{const l=LN();if(!l||typeof PL==='undefined'||!PL.over)return;l.schedule({notifications:[{id:9,title:'Partida encerrada',body:'A partida contra '+(opp||'o adversário')+' terminou. Toque para ver o resultado.',smallIcon:'ic_stat_bc',extra:{go:'jogar'}}]}).catch(()=>{})}catch(e){}};
  const sync=()=>{if(!bg)return;const T=task();if(T){go(T);return}if(run){const was=kind;end();if(was==='net')ended()}try{window.__anTick&&window.__anTick()}catch(e){}};
  /* relógio num worker: timers da página oculta são freados, os do worker não */
- const hbOn=()=>{if(hb)return;try{hbU=URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},1500)'],{type:'text/javascript'}));hb=new Worker(hbU);hb.onmessage=sync}catch(e){hb=setInterval(sync,1500)}};
+ const hbOn=()=>{if(hb)return;try{hbU=URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},1000)'],{type:'text/javascript'}));hb=new Worker(hbU);hb.onmessage=sync}catch(e){hb=setInterval(sync,1000)}};
  const hbOff=()=>{if(!hb)return;try{typeof hb==='number'?clearInterval(hb):hb.terminate()}catch(e){}hb=null;if(hbU){try{URL.revokeObjectURL(hbU)}catch(e){}hbU=''}};
  const setBg=v=>{v=!!v;if(v===bg)return;bg=v;if(v){noRetry=false;fails=0;hbOn();sync()}else{hbOff();end();try{const l=LN();l&&l.removeDeliveredNotifications&&l.removeDeliveredNotifications({notifications:[{id:9,title:'',body:''}]}).catch(()=>{})}catch(e){}}};
  document.addEventListener('visibilitychange',()=>setBg(document.hidden));
  try{const A=PG('App');A&&A.addListener&&A.addListener('appStateChange',s=>setBg(!(s&&s.isActive)))}catch(e){}
+ /* análise/Raio-X: pede a permissão logo no início (Android 13+), para o aviso aparecer na hora ao minimizar */
+ window.__bgPerm=()=>{if(asked)return;asked=true;try{localStorage.setItem('bc_ntfask','1')}catch(e){}try{PG('ForegroundService').requestPermissions().catch(()=>{})}catch(e){}};
  /* partida online: pede a permissão de notificação uma vez, no começo da partida (Android 13+) */
  setInterval(()=>{if(bg||asked||!netOn())return;try{if(PL.c.history().length>1)return}catch(e){return}asked=true;try{localStorage.setItem('bc_ntfask','1')}catch(e){}try{const F=PG('ForegroundService');F.requestPermissions().catch(()=>{})}catch(e){}},4000);
  window.__bgk={get bg(){return bg},get run(){return run},task,sync,setBg};
@@ -3751,6 +3755,7 @@ $('#xAuto').onclick=async(ev)=>{if(ev&&ev.isTrusted)XS.quick=false;const u=$('#x
  catch(e){msg.innerHTML=`<div class="cb info" style="font-size:14px"><b>Não consegui buscar daqui.</b> Dentro do app do Claude a busca automática é bloqueada; no site do GitHub ela funciona. Alternativa: <b>Baixar minhas partidas</b> e depois <b>Enviar arquivo .pgn</b>.</div>`}};
 /* feat_motor: pré-análise da partida seguinte no Raio-X */
 const XPRE=new Map();
+const bcYield=()=>new Promise(r=>{try{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)}catch(e){setTimeout(r,0)}});
 function xPre(list,gi,ul,engs,dead){const mk=j=>{const p=list[j];if(!p)return null;const gid=gidOf(p.hist,p.H);const rec=XC[gid];if(rec&&!(!XS.quick&&(rec.dp||9)<XS.depth))return null;const k=gid+'|'+XS.depth+'|'+XS.tok;if(XPRE.has(k))return XPRE.get(k);
  const you=(p.H.White||'').toLowerCase()===ul?'w':'b';const D={fens:p.fens,moves:p.hist,evs:[],H:p.H,you,cls:[],acc:{},pgn:p.pgn};const[fm,dm]=aTimes(XS.depth);const pr=evalTwo(D,XS.depth,engs,dead,null,fm,dm).then(()=>{if(dead())return null;classify(D);return D});XPRE.set(k,pr);if(XPRE.size>6)XPRE.delete(XPRE.keys().next().value);return pr};
  const cur=mk(gi);for(let j=gi+1;j<list.length&&j<=gi+3;j++){if(mk(j))break}return cur}
@@ -3791,9 +3796,9 @@ function pgnW(){if(PGNW.bad)return null;if(PGNW.w)return PGNW.w;try{const cs=(do
  const w=new Worker(URL.createObjectURL(new Blob([src],{type:'application/javascript'})));
  w.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();PGNW.bad=true;PGNW.w=null;try{w.terminate()}catch(_){}PGNW.q.splice(0).forEach(r=>r.rej())};
  w.onmessage=e=>{const i=PGNW.q.findIndex(r=>r.id===e.data.id);if(i>=0)PGNW.q.splice(i,1)[0].res(e.data.out)};return PGNW.w=w}catch(e){PGNW.bad=true;return null}}
-const pgnBatch=games=>new Promise((res,rej)=>{const w=pgnW();if(!w)return rej();const id=++PGNW.id;const to=setTimeout(()=>{PGNW.bad=true;rej()},20000);PGNW.q.push({id,res:v=>{clearTimeout(to);res(v)},rej:()=>{clearTimeout(to);rej()}});w.postMessage({id,games})});
+const pgnBatch=games=>new Promise((res,rej)=>{const w=pgnW();if(!w)return rej();const id=++PGNW.id;const to=setTimeout(()=>{PGNW.bad=true;rej()},document.hidden?120000:20000);PGNW.q.push({id,res:v=>{clearTimeout(to);res(v)},rej:()=>{clearTimeout(to);rej()}});w.postMessage({id,games})});
 async function pgnParseAll(list,prog){const out=[];let t=performance.now();for(let i=0;i<list.length;){const B=list.slice(i,i+8);let r=null;try{r=await pgnBatch(B.map(x=>x.g))}catch(e){r=null}
- if(!r){r=[];for(const x of B){let o=null;try{o=pgnOne(x.g)}catch(e){}r.push(o);if(performance.now()-t>12){await new Promise(z=>setTimeout(z,0));t=performance.now()}}}
+ if(!r){r=[];for(const x of B){let o=null;try{o=pgnOne(x.g)}catch(e){}r.push(o);if(performance.now()-t>12){await bcYield();t=performance.now()}}}
  B.forEach((x,j)=>{const o=r[j];if(o)out.push({H:o.H,hist:o.hist,fens:o.fens,pgn:x.g.replace(/\{[^}]*\}/g,'')})});i+=B.length;prog&&prog(Math.min(i,list.length),list.length)}return out}
 async function runXray(text,u,fromApi){XS.mine=!!($('#xMine')&&$('#xMine').classList.contains('on')&&(fromApi?isVer(XS.site,u):anyVer(u)));const games=splitPgn(text);const out=$('#xOut');if(!games.length){$('#xMsg').innerHTML='<span style="color:var(--red)">Não achei partidas.</span>';return}
  const parsed=games.map(g=>({g,H:pgnHdr(g)}));
@@ -3810,7 +3815,7 @@ async function runXray(text,u,fromApi){XS.mine=!!($('#xMine')&&$('#xMine').class
  xc.say(`${list.length>300?'Muitas partidas! Pode levar vários minutos; deixe a aba aberta. ':''}Analisando <b>${list.length} partidas</b> de <b>${esc(u)}</b>${cached?` (${cached} já estavam salvas)`:''}. Partidas longas levam alguns segundos cada. <b>Pode deixar rodando e aproveitar o site</b> (jogar, puzzles, aulas): o progresso fica no canto da tela e eu aviso quando terminar.`,'t');out.scrollIntoView({behavior:'smooth',block:'start'});
  const engs=await pool(nEng());if(!engs.length){xc.say('O motor não carregou. Atualize a página.','s','bad');return}
  const G=[];
- for(let gi=0;gi<list.length;gi++){if(dead())return;if(gi%4===3)await new Promise(r=>setTimeout(r,0));const p=list[gi];const hist=p.hist;const gid=gidOf(hist,p.H);const you=(p.H.White||'').toLowerCase()===ul?'w':'b';
+ for(let gi=0;gi<list.length;gi++){if(dead())return;if(gi%4===3)await bcYield();const p=list[gi];const hist=p.hist;const gid=gidOf(hist,p.H);const you=(p.H.White||'').toLowerCase()===ul?'w':'b';
   let rec=XC[gid];
   if(!rec||(!XS.quick&&(rec.dp||9)<XS.depth)){const fens=p.fens,moves=hist;
    const D=await xPre(list,gi,ul,engs,dead);if(dead()||!D)return;
@@ -3828,6 +3833,27 @@ async function runXray(text,u,fromApi){XS.mine=!!($('#xMine')&&$('#xMine').class
   months:Object.values(months).sort((a,b)=>b.k.localeCompare(a.k)).map(m=>({...m,acc:Math.round(m.acc/m.n)})),
   elo:chron.map(g=>g.elo).filter(Boolean),accs:chron.map(g=>g.acc||0),gids:G.map(g=>g.gid)};
  R.mine=false;R.site=XS.site;R.user=u;if(u){S.xs=S.xs||{};const key=XS.site+':'+u.toLowerCase();S.xs[key]={...R,at:Date.now()};const ks=Object.keys(S.xs).sort((a,b)=>S.xs[b].at-S.xs[a].at);ks.slice(8).forEach(k=>delete S.xs[k]);S.myAcc=S.myAcc||{};S.myAcc[XS.site]=u}S.xray=R;xAccs();save();act();snd('win');checkAch();renderXray(R)}
+/* Análise e Raio-X sobrevivem a atualizar/recarregar o app: o trabalho em andamento fica salvo (PGN e ajustes; cada posição já avaliada vai para o
+ cache EVDB/IndexedDB e as partidas prontas do Raio-X para XC) e, ao abrir de novo, retoma sozinho do ponto em que parou, sem refazer posições.
+ Enquanto roda, segura um Web Lock (o Chrome não congela a aba) e conta como "ocupado" (a atualização espera terminar). */
+const BGJ={an:null,xr:null,id:0};
+{const AK='bc_anrun',XK='bc_xrrun',lsG=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},lsS=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}};
+ const lock=p=>{try{navigator.locks&&navigator.locks.request('bc-analysis-'+(++BGJ.id),()=>p.catch(()=>{}))}catch(e){}};
+ const _sa=startAnalysis;startAnalysis=function(pgn,you,startFen,goPly){const id=++BGJ.id,J={id,pgn:pgn||'',you,startFen:startFen||null,depth:AN.depth,t:Date.now()};
+  if(J.pgn&&!startFen){BGJ.an=J;lsS(AK,J);try{window.__bgPerm&&window.__bgPerm()}catch(e){}}
+  const r=Promise.resolve(_sa.apply(this,arguments));lock(r);r.finally(()=>{if(BGJ.an===J){BGJ.an=null;const s=lsG(AK);if(s&&s.id===id)lsS(AK,null)}});return r};
+ const _xr=runXray;runXray=function(text,u,fromApi){const id=++BGJ.id,J={id,u,fromApi:!!fromApi,XS:{site:XS.site,n:XS.n,per:XS.per,depth:XS.depth,quick:!!XS.quick},t:Date.now()};
+  BGJ.xr=J;window.__xrRun=1;lsS(XK,J);EVDB.put('job:xr:'+id,String(text||''));try{window.__bgPerm&&window.__bgPerm()}catch(e){}
+  const r=Promise.resolve(_xr.apply(this,arguments));lock(r);r.finally(()=>{if(BGJ.xr!==J)return;BGJ.xr=null;window.__xrRun=0;try{xcSave()}catch(e){}const s=lsG(XK);if(s&&s.id===id)lsS(XK,null)});return r};
+ /* "Nova análise" ou "Parar" descartam o trabalho salvo */
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#anNew,#xStop');if(!t)return;if(t.id==='anNew'){BGJ.an=null;lsS(AK,null)}else{BGJ.xr=null;window.__xrRun=0;lsS(XK,null)}},true);
+ addEventListener('pagehide',()=>{if(BGJ.xr)try{xcSave()}catch(e){}});
+ const _busy=window.__bcBusy;window.__bcBusy=()=>!!(BGJ.an||BGJ.xr)||_busy();
+ /* retomar ao abrir (até 2 dias depois) */
+ const resume=async()=>{const A=lsG(AK),X=lsG(XK),old=j=>!j||Date.now()-(j.t||0)>2*864e5;
+  if(A&&!old(A)&&A.pgn){lsS(AK,null);if(A.depth)AN.depth=A.depth;if(location.hash!=='#analise')location.hash='#analise';setTimeout(()=>{try{toast('Análise retomada','Continuando de onde parou.','info')}catch(e){}startAnalysis(A.pgn,A.you,null)},300)}else lsS(AK,null);
+  if(X&&!old(X)){const txt=await EVDB.get('job:xr:'+X.id);lsS(XK,null);if(txt){Object.assign(XS,X.XS);try{toast('Raio-X retomado','As partidas já analisadas não serão refeitas.','info')}catch(e){}runXray(txt,X.u,X.fromApi)}}else lsS(XK,null)};
+ window.__bgResume=resume;if(document.readyState==='complete')setTimeout(resume,1200);else addEventListener('load',()=>setTimeout(resume,1200))}
 const XPF={};
 async function xPf(site,u){const k=site+':'+u.toLowerCase();if(XPF[k])return XPF[k];const sv=S.xs&&S.xs[k]&&S.xs[k].pf;if(sv&&Date.now()-(sv.t||0)<864e5)return XPF[k]=sv;
  try{let pf;if(site==='lichess'){const j=await (await fetch('https://lichess.org/api/user/'+encodeURIComponent(u))).json();const pr=j.perfs||{};pf={n:j.username,name:[j.profile&&j.profile.realName].filter(Boolean)[0]||'',title:j.title||'',av:'',url:'https://lichess.org/@/'+j.username,r:[['Blitz',pr.blitz&&pr.blitz.rating],['Rápida',pr.rapid&&pr.rapid.rating],['Bala',pr.bullet&&pr.bullet.rating]].filter(x=>x[1])}}
@@ -8627,7 +8653,7 @@ function bcAppRow(body){const d=document.createElement('div');d.className='bkapp
 
 /* nunca recarrega no meio de uma partida: espera ela acabar */
 function bcBusy(){try{if(window.__bcBusy)return !!window.__bcBusy();if(typeof PL!=='undefined'&&PL.c&&!PL.over)return true;if(typeof G!=='undefined'&&G.g&&!G.ended)return true}catch(e){}return false}
-function bcReloadSafe(){if(!bcBusy()){location.reload();return}if(window.__bcPend)return;window.__bcPend=1;try{toast('Atualização na fila','O app atualiza sozinho quando a partida terminar.','info')}catch(e){}const iv=setInterval(()=>{if(!bcBusy()){clearInterval(iv);setTimeout(()=>location.reload(),2500)}},2000)}
+function bcReloadSafe(){if(!bcBusy()){location.reload();return}if(window.__bcPend)return;window.__bcPend=1;try{toast('Atualização na fila','O app atualiza sozinho quando a partida ou a análise terminar.','info')}catch(e){}const iv=setInterval(()=>{if(!bcBusy()){clearInterval(iv);setTimeout(()=>location.reload(),2500)}},2000)}
 /* conferir atualização (Configurações) */
 window.__bcTagP=fetch(location.pathname,{cache:'no-store'}).then(r=>r.headers.get('etag')||r.headers.get('last-modified')||'').then(t=>window.__bcTag=t).catch(()=>{});
 async function bcHasUpd(){try{const nat=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();if(nat){const AP=Capacitor.Plugins.App,i=await AP.getInfo(),r=await fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json()),v=+((r.body||'').match(/v=(\d+)/)||[])[1];if(v>+i.build)return true}
