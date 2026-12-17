@@ -5032,10 +5032,10 @@ html body #learnRun #learnCoach .cb::before{content:""!important;display:block!i
  #learnRun .xbar .prog i{background:linear-gradient(#95c95a,#81B64C)!important;border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
  #learnRun .xbar::after{content:"";flex:none;width:18px;height:18px;margin-left:-4px;border-radius:4px;transform:rotate(45deg) scale(.8);background:#3a3f49;box-shadow:inset 0 -3px 0 #0003;transition:background .4s}
  #learnRun .xbar.fin::after{background:#81B64C}
- #learnRun .side>.coach#learnCoach{order:1;flex:none!important;min-height:0!important;height:auto!important}#learnRun .side>.xbar{order:2;padding:18px 16px 6px!important}#learnRun .side>#lvBar{order:3;padding:6px 16px!important;gap:6px!important}
+ #learnRun .side>.coach#learnCoach{order:1;flex:none!important;min-height:0!important;height:auto!important}#learnRun .side>.xbar{order:2;margin-top:0!important;border-top:0!important;padding:20px 16px 6px!important}#learnRun .side>#lrQ{order:3}#learnRun .side>#lrEnd{order:2}#learnRun .side>#lvBar{order:8;margin-top:auto!important;padding:6px 16px!important;gap:6px!important}
  #learnRun .side>#lvBar button{background:none!important;border:0!important;box-shadow:none!important;color:#8b94a3!important;padding:6px 10px!important;font-size:12px!important;height:auto!important;min-height:0!important}
  #learnRun .side>#lvBar button:hover{color:#fff!important;background:#ffffff0d!important}
- #learnRun .side>#learnBtns{order:9;margin-top:auto!important;background:#00000024;border-radius:0 0 8px 8px;padding:14px 16px!important}
+ #learnRun .side>#learnBtns{order:9;margin-top:0!important;background:#00000024;border-radius:0 0 8px 8px;padding:14px 16px!important}
  #learnRun .xbar::after{width:26px;height:26px;border-radius:5px;transform:rotate(45deg) scale(.78);background:#81B64C;box-shadow:inset -3px -3px 0 #0003;opacity:.35;transition:opacity .4s}
  #learnRun .xbar.fin::after{opacity:1}
 }
@@ -5043,6 +5043,44 @@ html body #learnRun #learnCoach .cb::before{content:""!important;display:block!i
 #learnRun #learnBtns .btn.pri:hover{filter:brightness(1.07)}
 #learnRun #learnBtns .btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #45753C!important}
 @media (prefers-reduced-motion:reduce){#learnRun #learnCoach>img,#learnRun #learnCoach>img.bump{animation:none}}
+/* Lição: cabeçalho do balão com resultado (estilo chess.com: ✕ Incorreto / ✓ Correto) */
+#learnRun #learnCoach .cb.bad .who,#learnRun #learnCoach .cb.good .who{display:flex!important;align-items:center;gap:6px;font-size:0!important;color:#312E2B!important;margin-bottom:4px}
+#learnRun #learnCoach .cb.bad .who::before,#learnRun #learnCoach .cb.good .who::before{content:"";width:20px;height:20px;border-radius:50%;flex:none;background:#E02828 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 6.5l7 7m0-7l-7 7' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100%}
+#learnRun #learnCoach .cb.good .who::before{background:#5D9948 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+#learnRun #learnCoach .cb.bad .who::after{content:"Incorreto";font:700 15px/1 var(--font)}
+#learnRun #learnCoach .cb.good .who::after{content:"Correto";font:700 15px/1 var(--font)}
+#learnRun #learnCoach .cb.bad{animation:lrNo .36s cubic-bezier(.36,.07,.19,.97)}
+#learnRun #learnCoach .cb.good{animation:lrOk .34s cubic-bezier(.34,1.56,.64,1)}
+@keyframes lrNo{20%{transform:translateX(-5px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}100%{transform:none}}
+@keyframes lrOk{0%{transform:scale(.96)}100%{transform:none}}
+#learnRun .xbar::after{transition:opacity .4s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+#learnRun .xbar.fin::after{transform:rotate(45deg) scale(.92)}
+/* Fim da aula */
+#lrEnd{margin:18px 16px 4px;padding:18px 16px 16px;border-radius:10px;background:#00000026;box-shadow:inset 0 1px 0 #ffffff0a;text-align:center}
+#lrEnd .le-st{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:52px;margin-bottom:10px}
+#lrEnd .le-st svg{width:40px;height:40px;fill:#ffffff14;stroke:none;opacity:0;transform:scale(.4)}
+#lrEnd .le-st svg:nth-child(2){width:52px;height:52px}
+#lrEnd .le-st svg.on{fill:#F7C631;filter:drop-shadow(0 2px 0 #b8860b)}
+#lrEnd.go .le-st svg{animation:leStar .5s cubic-bezier(.34,1.56,.64,1) forwards}
+#lrEnd.go .le-st svg:nth-child(2){animation-delay:.16s}#lrEnd.go .le-st svg:nth-child(3){animation-delay:.32s}
+@keyframes leStar{to{opacity:1;transform:none}}
+#lrEnd h3{margin:0;font:800 19px/1.2 var(--font);color:#fff}
+#lrEnd .le-xp{margin:6px 0 14px;font:800 15px/1 var(--font);color:#81B64C;font-variant-numeric:tabular-nums}
+#lrEnd .le-xp.rv{color:#8b94a3;font-weight:600}
+#lrEnd dl{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid #ffffff0f;padding-top:12px}
+#lrEnd dl div{display:flex;flex-direction:column;gap:4px}
+#lrEnd dt{font:600 11px/1 var(--font);color:#8b94a3;order:2}
+#lrEnd dd{margin:0;font:800 17px/1 var(--font);color:#fff;font-variant-numeric:tabular-nums}
+#lrEnd .le-nx{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:8px;background:#ffffff08;text-align:left;font:600 13px/1.3 var(--font);color:#c3c1bd}
+#lrEnd .le-nx b{display:block;color:#fff;font-size:14px}
+#lrEnd .le-nx .lrhi{width:24px;height:24px}
+#lrEnd>*{opacity:0;transform:translateY(6px)}
+#lrEnd.go>*{animation:leIn .36s cubic-bezier(.2,.7,.2,1) forwards}
+#lrEnd.go>h3{animation-delay:.42s}#lrEnd.go>.le-xp{animation-delay:.5s}#lrEnd.go>dl{animation-delay:.58s}#lrEnd.go>.le-nx{animation-delay:.66s}#lrEnd.go>.le-st{animation-delay:0s}
+@keyframes leIn{to{opacity:1;transform:none}}
+@media (max-width:980px){#lrEnd{margin:0;padding:10px 12px;flex:none}#lrEnd .le-st{height:34px;margin-bottom:4px}#lrEnd .le-st svg{width:26px;height:26px}#lrEnd .le-st svg:nth-child(2){width:34px;height:34px}#lrEnd h3{font-size:16px}#lrEnd .le-xp{margin:4px 0 8px;font-size:13px}#lrEnd dl{padding-top:8px}#lrEnd dd{font-size:15px}#lrEnd .le-nx{display:none}#learnRun .side:has(#lrEnd) #learnCoach{display:none!important}#learnRun .side:has(#lrEnd) #lrEnd{margin:auto 0}}
+#learnRun .side>#lrQ{margin:14px 16px 0}
+@media (prefers-reduced-motion:reduce){#learnRun #learnCoach .cb.bad,#learnRun #learnCoach .cb.good{animation:none}#lrEnd>*,#lrEnd .le-st svg{animation:none!important;opacity:1!important;transform:none!important}}
 
 /* Mais: menos ruído — sem subtítulos, sem caixas nos ícones, sem linhas de grade */
 .mshx .msh-g{border:0!important;gap:2px 8px}
@@ -5343,4 +5381,4 @@ html body #learnRun #learnCoach .cb::before{content:""!important;display:block!i
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=4c080466"></script>
+<script src="app.js?v=6d91c943"></script>

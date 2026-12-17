@@ -5032,10 +5032,10 @@ html body #learnRun #learnCoach .cb::before{content:""!important;display:block!i
  #learnRun .xbar .prog i{background:linear-gradient(#95c95a,#81B64C)!important;border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
  #learnRun .xbar::after{content:"";flex:none;width:18px;height:18px;margin-left:-4px;border-radius:4px;transform:rotate(45deg) scale(.8);background:#3a3f49;box-shadow:inset 0 -3px 0 #0003;transition:background .4s}
  #learnRun .xbar.fin::after{background:#81B64C}
- #learnRun .side>.coach#learnCoach{order:1;flex:none!important;min-height:0!important;height:auto!important}#learnRun .side>.xbar{order:2;padding:18px 16px 6px!important}#learnRun .side>#lvBar{order:3;padding:6px 16px!important;gap:6px!important}
+ #learnRun .side>.coach#learnCoach{order:1;flex:none!important;min-height:0!important;height:auto!important}#learnRun .side>.xbar{order:2;margin-top:0!important;border-top:0!important;padding:20px 16px 6px!important}#learnRun .side>#lrQ{order:3}#learnRun .side>#lrEnd{order:2}#learnRun .side>#lvBar{order:8;margin-top:auto!important;padding:6px 16px!important;gap:6px!important}
  #learnRun .side>#lvBar button{background:none!important;border:0!important;box-shadow:none!important;color:#8b94a3!important;padding:6px 10px!important;font-size:12px!important;height:auto!important;min-height:0!important}
  #learnRun .side>#lvBar button:hover{color:#fff!important;background:#ffffff0d!important}
- #learnRun .side>#learnBtns{order:9;margin-top:auto!important;background:#00000024;border-radius:0 0 8px 8px;padding:14px 16px!important}
+ #learnRun .side>#learnBtns{order:9;margin-top:0!important;background:#00000024;border-radius:0 0 8px 8px;padding:14px 16px!important}
  #learnRun .xbar::after{width:26px;height:26px;border-radius:5px;transform:rotate(45deg) scale(.78);background:#81B64C;box-shadow:inset -3px -3px 0 #0003;opacity:.35;transition:opacity .4s}
  #learnRun .xbar.fin::after{opacity:1}
 }
@@ -5043,6 +5043,44 @@ html body #learnRun #learnCoach .cb::before{content:""!important;display:block!i
 #learnRun #learnBtns .btn.pri:hover{filter:brightness(1.07)}
 #learnRun #learnBtns .btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #45753C!important}
 @media (prefers-reduced-motion:reduce){#learnRun #learnCoach>img,#learnRun #learnCoach>img.bump{animation:none}}
+/* Lição: cabeçalho do balão com resultado (estilo chess.com: ✕ Incorreto / ✓ Correto) */
+#learnRun #learnCoach .cb.bad .who,#learnRun #learnCoach .cb.good .who{display:flex!important;align-items:center;gap:6px;font-size:0!important;color:#312E2B!important;margin-bottom:4px}
+#learnRun #learnCoach .cb.bad .who::before,#learnRun #learnCoach .cb.good .who::before{content:"";width:20px;height:20px;border-radius:50%;flex:none;background:#E02828 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 6.5l7 7m0-7l-7 7' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100%}
+#learnRun #learnCoach .cb.good .who::before{background:#5D9948 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+#learnRun #learnCoach .cb.bad .who::after{content:"Incorreto";font:700 15px/1 var(--font)}
+#learnRun #learnCoach .cb.good .who::after{content:"Correto";font:700 15px/1 var(--font)}
+#learnRun #learnCoach .cb.bad{animation:lrNo .36s cubic-bezier(.36,.07,.19,.97)}
+#learnRun #learnCoach .cb.good{animation:lrOk .34s cubic-bezier(.34,1.56,.64,1)}
+@keyframes lrNo{20%{transform:translateX(-5px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}100%{transform:none}}
+@keyframes lrOk{0%{transform:scale(.96)}100%{transform:none}}
+#learnRun .xbar::after{transition:opacity .4s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+#learnRun .xbar.fin::after{transform:rotate(45deg) scale(.92)}
+/* Fim da aula */
+#lrEnd{margin:18px 16px 4px;padding:18px 16px 16px;border-radius:10px;background:#00000026;box-shadow:inset 0 1px 0 #ffffff0a;text-align:center}
+#lrEnd .le-st{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:52px;margin-bottom:10px}
+#lrEnd .le-st svg{width:40px;height:40px;fill:#ffffff14;stroke:none;opacity:0;transform:scale(.4)}
+#lrEnd .le-st svg:nth-child(2){width:52px;height:52px}
+#lrEnd .le-st svg.on{fill:#F7C631;filter:drop-shadow(0 2px 0 #b8860b)}
+#lrEnd.go .le-st svg{animation:leStar .5s cubic-bezier(.34,1.56,.64,1) forwards}
+#lrEnd.go .le-st svg:nth-child(2){animation-delay:.16s}#lrEnd.go .le-st svg:nth-child(3){animation-delay:.32s}
+@keyframes leStar{to{opacity:1;transform:none}}
+#lrEnd h3{margin:0;font:800 19px/1.2 var(--font);color:#fff}
+#lrEnd .le-xp{margin:6px 0 14px;font:800 15px/1 var(--font);color:#81B64C;font-variant-numeric:tabular-nums}
+#lrEnd .le-xp.rv{color:#8b94a3;font-weight:600}
+#lrEnd dl{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid #ffffff0f;padding-top:12px}
+#lrEnd dl div{display:flex;flex-direction:column;gap:4px}
+#lrEnd dt{font:600 11px/1 var(--font);color:#8b94a3;order:2}
+#lrEnd dd{margin:0;font:800 17px/1 var(--font);color:#fff;font-variant-numeric:tabular-nums}
+#lrEnd .le-nx{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:8px;background:#ffffff08;text-align:left;font:600 13px/1.3 var(--font);color:#c3c1bd}
+#lrEnd .le-nx b{display:block;color:#fff;font-size:14px}
+#lrEnd .le-nx .lrhi{width:24px;height:24px}
+#lrEnd>*{opacity:0;transform:translateY(6px)}
+#lrEnd.go>*{animation:leIn .36s cubic-bezier(.2,.7,.2,1) forwards}
+#lrEnd.go>h3{animation-delay:.42s}#lrEnd.go>.le-xp{animation-delay:.5s}#lrEnd.go>dl{animation-delay:.58s}#lrEnd.go>.le-nx{animation-delay:.66s}#lrEnd.go>.le-st{animation-delay:0s}
+@keyframes leIn{to{opacity:1;transform:none}}
+@media (max-width:980px){#lrEnd{margin:0;padding:10px 12px;flex:none}#lrEnd .le-st{height:34px;margin-bottom:4px}#lrEnd .le-st svg{width:26px;height:26px}#lrEnd .le-st svg:nth-child(2){width:34px;height:34px}#lrEnd h3{font-size:16px}#lrEnd .le-xp{margin:4px 0 8px;font-size:13px}#lrEnd dl{padding-top:8px}#lrEnd dd{font-size:15px}#lrEnd .le-nx{display:none}#learnRun .side:has(#lrEnd) #learnCoach{display:none!important}#learnRun .side:has(#lrEnd) #lrEnd{margin:auto 0}}
+#learnRun .side>#lrQ{margin:14px 16px 0}
+@media (prefers-reduced-motion:reduce){#learnRun #learnCoach .cb.bad,#learnRun #learnCoach .cb.good{animation:none}#lrEnd>*,#lrEnd .le-st svg{animation:none!important;opacity:1!important;transform:none!important}}
 
 /* Mais: menos ruído — sem subtítulos, sem caixas nos ícones, sem linhas de grade */
 .mshx .msh-g{border:0!important;gap:2px 8px}
@@ -10053,7 +10091,7 @@ function lrSteps(L){if(L.steps)return L.steps;const g=L.goal||'stars';const P=L.
  return [s1,{t:ins,ex:{goal:g,sol:L.sol,hint:L.hint},ok:L.ok||(LX[g]&&LX[g].ok)}]}
 const lrKind=s=>s.k||(s.ex?'Exercício':s.mv||s.ar?'Demonstração':s.br?'Respiração':'Explicação');
 function lrOpen(i){LR.i=i;const L=LESSONS[i];$('#opList').hidden=true;$('#opRun').hidden=true;$('#learnBox').hidden=true;$('#endBox').hidden=true;$('#learnRun').hidden=false;$('#learnTitle').textContent=`Lição ${i+1}: ${L.n}`;
- $('#learnN').textContent=`${i+1} de ${LESSONS.length}`;$('#learnBar').style.width=(i/LESSONS.length*100)+'%';LR.S=lrSteps(L);LR.max=0;lvStop&&lvStop();lrStep(0);window.scrollTo(0,0);if(S.set.anim)try{$('#learnRun .side').animate([{opacity:0,transform:'translateX(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});$('#learnTitle').animate([{opacity:0},{opacity:1}],{duration:320})}catch(e){}}
+ $('#learnN').textContent=`${i+1} de ${LESSONS.length}`;$('#learnBar').style.width=(i/LESSONS.length*100)+'%';LR.S=lrSteps(L);LR.max=0;LR.tt=0;LR.t1=Date.now();lvStop&&lvStop();lrStep(0);window.scrollTo(0,0);if(S.set.anim)try{$('#learnRun .side').animate([{opacity:0,transform:'translateX(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});$('#learnTitle').animate([{opacity:0},{opacity:1}],{duration:320})}catch(e){}}
 function lrShow(f,last){const ch=f!==bLearn.fen;bLearn.set(f,last||null,{anim:false});if(ch&&S.set.anim&&bLearn.fen!==EMPTY)try{$('#bLearn').animate([{opacity:.3,transform:'scale(.985)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}catch(e){}}
 function lrPos(st,L){const fen=st.fen||(!st.P&&L.fen);bLearn.hide=false;$('#bLearn').classList.remove('blind');
  if(fen){LR.c=fen==='start'?new Chess():new Chess(fen);(st.pre||[]).forEach(u=>LR.c.move(uciObj(u)));LR.P=null;const h=LR.c.history({verbose:true}),l=h[h.length-1];lrShow(LR.c.fen(),l&&[l.from,l.to])}
@@ -10073,7 +10111,7 @@ function lvSq(sq,from){const q=LV.q||[],re=new RegExp('(?<![a-h])'+sq+'(?!\\d)')
 function lrAnch(list,mv,fix){if(!LV.busy||!(LV.q||[]).length)return list.map(()=>0);if(Array.isArray(fix))return list.map((_,i)=>fix[Math.min(i,fix.length-1)]);if(fix!=null)return list.map(()=>fix);
  let prev=mv?Math.max(0,LV.q.findIndex(x=>/\b(veja|observe|repare|assista|acompanhe)\b/i.test(x))):0;return list.map(([f,t])=>{let j=lvSq(t,prev);if(j<0)j=lvSq(f,prev);if(j>=0)prev=j;return prev})}
 async function lrDemoMoves(list,tk,an){let j=0;for(const u of list){if(an){await lvAt(an[j]);if(tk!==LR.tok)return false;(LR.sync=LR.sync||[]).push(['mv',LV.busy?LV.i:-1,an[j]])}j++;await sleep(an?450:700);if(tk!==LR.tok)return false;const m0=uciObj(u);lrArrow([m0.from,m0.to,'o']);await sleep(650);if(tk!==LR.tok)return false;const m=LR.c.move(m0);if(!m)break;bLearn.arrows=[];bLearn.set(LR.c.fen(),[m.from,m.to]);sndMove(m,LR.c)}return true}
-async function lrStep(si){const L=LESSONS[LR.i],st=LR.S[si];if(!st)return;LR.si=si;LR.max=Math.max(LR.max,si);LR.fin=false;const tk=++LR.tok;LR.can=false;LR.ex=null;LR.solved=false;lrClock(0);lrQ(null);lrBreath(0);
+async function lrStep(si){const L=LESSONS[LR.i],st=LR.S[si];if(!st)return;$('#lrEnd')?.remove();LR.si=si;LR.max=Math.max(LR.max,si);LR.fin=false;const tk=++LR.tok;LR.can=false;LR.ex=null;LR.solved=false;lrClock(0);lrQ(null);lrBreath(0);
  const alive=()=>tk===LR.tok&&!$('#learnRun').hidden;
  bLearn.arrows=[];bLearn.badge=null;bLearn.setFlip(!!(st.flip!=null?st.flip:L.flip));LR.hl={...(st.hl||{})};lrPos(st,L);
  if(st.dots){const ds=LR.c?LR.c.moves({square:st.dots,verbose:true}).map(m=>m.to):lrDests(st.dots);ds.forEach(d=>{if(!LR.hl[d])LR.hl[d]='dst'})}
@@ -10145,18 +10183,24 @@ function lrMove(f,t,p){const ex=LR.ex;if(!ex){bLearn.render();return}
  (async()=>{let n=1;if(pun){await sleep(900);for(const r of pun){if(tk!==LR.tok)return;const rm=LR.c.move(uciObj(r));if(!rm)break;n++;bLearn.badge=null;bLearn.set(LR.c.fen(),[rm.from,rm.to]);sndMove(rm,LR.c);await sleep(950)}await sleep(1300)}else await sleep(1200);
   if(tk!==LR.tok)return;for(let i=0;i<n;i++)LR.c.undo();bLearn.badge=null;const h=LR.c.history({verbose:true}),l=h[h.length-1];bLearn.set(LR.c.fen(),l&&[l.from,l.to]);LR.can=true})()}
 function lrMateIn1(){const c=LR.c;for(const x of c.moves({verbose:true})){c.move(x);const r=c.in_checkmate();c.undo();if(r)return x.from+x.to+(x.promotion||'')}return null}
-async function lrSolved(m){const ex=LR.ex,st=LR.S[LR.si];LR.solved=true;LR.can=false;lrClock(-1);snd('correct');if(m)bLearn.badge={sq:m.to,c:'best'};
+async function lrSolved(m){const ex=LR.ex,st=LR.S[LR.si];LR.solved=true;LR.tt=(LR.tt||0)+(LR.tries||0);LR.can=false;lrClock(-1);snd('correct');if(m)bLearn.badge={sq:m.to,c:'best'};
  const sec=Math.round((Date.now()-LR.t0)/1000);let txt=st.ok||ex.ok||rnd(['<b>Muito bem.</b>','<b>Isso mesmo.</b>','<b>Perfeito.</b>']);
  if(ex.time)txt+=sec<=ex.time?` Você levou ${sec} segundos, dentro do tempo.`:` Você levou ${sec} segundos. Tudo bem: com treino, o olho fica mais rápido.`;
  if(LR.tries===0&&ex.goal!=='stars')confetti(36);
  const sh=ex.show||{};if(sh.unhide||bLearn.hide)lrHide(false);if(sh.hl){LR.hl={...sh.hl};lrMarks()}else bLearn.render();
  const last=LR.si>=LR.S.length-1;if(last)lrDone(txt);else{learnCoach.say(txt,'h','good');lrBtns()}
  const tk=LR.tok;const san=lrAnch((sh.ar||[]).map(a=>[a[0],a[1]]),0,sh.arAt);let si=0;for(const a of sh.ar||[]){await lvAt(san[si++]);await sleep(500);if(tk!==LR.tok)return;lrArrow(a)}if(sh.mv)await lrDemoMoves(sh.mv,tk,lrAnch(sh.mv.map(u=>[u.slice(0,2),u.slice(2,4)]),1,sh.mvAt))}
-function lrDone(txt){LR.can=false;LR.ex=null;LR.fin=true;lrClock(0);const L=LESSONS[LR.i];S.learn=S.learn||{};const first=!S.learn[L.id];S.learn[L.id]=1;save();act();snd('win');lrFinFx();if(first)gainXP(L.m==='foco'?15:10,'Lição: '+L.n);
+function lrDone(txt){LR.can=false;LR.ex=null;LR.fin=true;lrClock(0);const L=LESSONS[LR.i];S.learn=S.learn||{};const first=!S.learn[L.id];S.learn[L.id]=1;save();act();snd('win');lrFinFx();const xp=L.m==='foco'?15:10;if(first)gainXP(xp,'Lição: '+L.n);try{lrEndCard(L,first?xp:0)}catch(e){}
  $('#learnBar').style.width=((LR.i+1)/LESSONS.length*100)+'%';lrProg();const last=LR.i>=LESSONS.length-1;const nx=LESSONS[LR.i+1];
- learnCoach.say((txt?txt+' ':'')+(last?'<b>Você concluiu todas as aulas!</b> Agora leve a rotina para as partidas: comece com um bot do seu nível.':LR.i===8?'<b>Você concluiu o básico!</b> Já dá para jogar uma partida de verdade. Ou siga para a próxima aula.':`<b>Aula concluída.</b> Próxima: ${nx.n}.`),'h','good');
+ learnCoach.say((txt?txt+' ':'')+(last?'<b>Você concluiu todas as aulas!</b> Agora leve a rotina para as partidas: comece com um bot do seu nível.':LR.i===8?'<b>Você concluiu o básico!</b> Já dá para jogar uma partida de verdade. Ou siga para a próxima aula.':rnd(['Você fechou mais uma aula.','Mais uma no bolso.','Aula fechada. Bom ritmo.'])),'h','good');
  $('#learnBtns').innerHTML=last?`<button class="btn pri" id="lrPlay">${icon('swords')}Jogar contra um bot</button>`:`<button class="btn pri" id="lrNext">Próxima aula${icon('chevron-right')}</button><button class="btn sm ghost" id="lrRe">${icon('rotate-ccw')}Repetir</button>${LR.i===8?`<button class="btn sm ghost" id="lrPlay">${icon('swords')}Jogar</button>`:''}`;
  if($('#lrPlay'))$('#lrPlay').onclick=()=>{location.hash='jogar'};if(!last){$('#lrNext').onclick=()=>lrOpen(LR.i+1);$('#lrRe').onclick=()=>lrOpen(LR.i)}}
+function lrEndCard(L,xp){$('#lrEnd')?.remove();const tt=LR.tt||0,n=LR.S.filter(s=>s.ex).length,st=tt===0?3:tt<=2?2:1;S.lstars=S.lstars||{};if(st>(S.lstars[L.id]||0)){S.lstars[L.id]=st;save()}
+ const sec=Math.round((Date.now()-(LR.t1||Date.now()))/1000),nx=LESSONS[LR.i+1],star='<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
+ const e=document.createElement('div');e.id='lrEnd';e.innerHTML=`<div class="le-st">${[0,1,2].map(i=>star.replace('<svg',`<svg class="${i<st?'on':''}"`)).join('')}</div><h3>${st===3?'Aula perfeita':st===2?'Aula concluída':'Concluída, pode melhorar'}</h3><div class="le-xp${xp?'':' rv'}">${xp?'+<span>0</span> XP':'Revisão, sem XP'}</div><dl><div><dd>${n}</dd><dt>Desafios</dt></div><div><dd>${tt}</dd><dt>${tt===1?'Erro':'Erros'}</dt></div><div><dd>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</dd><dt>Tempo</dt></div></dl>${nx?`<div class="le-nx"><span>Próxima aula<b>${esc(nx.n)}</b></span></div>`:''}`;
+ const side=$('#learnRun .side');side.insertBefore(e,side.querySelector('.xbar'));requestAnimationFrame(()=>e.classList.add('go'));
+ if(xp){const sp=e.querySelector('.le-xp span'),t0=performance.now()+500,D=700;const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/D));sp.textContent=Math.round(xp*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ if(st===3)setTimeout(()=>confetti(60,.5,.3),700);[0,1,2].forEach(i=>i<st&&setTimeout(()=>snd('pop'),160*i+250))}
 function slide(sq,dirs,max){const f=FILES.indexOf(sq[0]),r=+sq[1]-1,out=[];for(const[dx,dy]of dirs){let x=f+dx,y=r+dy,n=0;while(x>=0&&x<8&&y>=0&&y<8&&n<max){const t=FILES[x]+(y+1),p=LR.P[t];if(p&&p[0]==='w')break;out.push(t);if(p)break;x+=dx;y+=dy;n++}}return out}
 function lrDests(sq){if(LR.c){try{return LR.c.moves({square:sq,verbose:true}).map(m=>m.to)}catch(e){return[]}}const p=LR.P[sq];if(!p||p[0]!=='w')return[];
  const O=[[1,0],[-1,0],[0,1],[0,-1]],D=[[1,1],[1,-1],[-1,1],[-1,-1]];
