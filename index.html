@@ -5009,6 +5009,14 @@ html body .mux-cus .mux-sht{min-width:0}html body .mux-cus .mux-sht b{white-spac
 html body #toasts{top:calc(66px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important;width:min(92vw,380px)!important}
 @media (min-width:981px){html body #toasts{top:16px!important;left:auto!important;right:16px!important;transform:none!important;align-items:flex-end!important;width:auto!important}}
 html body #toasts .toast{max-width:min(92vw,380px)}
+
+/* jogar (celular): sem peças repetidas de fundo; grade ocupa a altura disponível */
+#playHub .ph-g .ph-c>.gl{display:none!important}
+@media (max-width:899px){
+ body.phub #playHub{display:flex!important;flex-direction:column;min-height:calc(100dvh - var(--hdr,72px) - var(--bnav,64px) - 24px)}
+ body.phub #playHub .ph-g{flex:1;grid-auto-rows:1fr;align-content:stretch}
+ body.phub #playHub .ph-g .ph-c{min-height:clamp(104px,calc((100dvh - 480px)/3),150px)!important;justify-content:space-between}
+}
 </style>
 
 <div class="app">
