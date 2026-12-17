@@ -4546,7 +4546,7 @@ function ltSwitch(d){const T=$('#lrTrail');if(!T)return;T._dir=d;if(T._sx)return
  const o={duration:150,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'};
  T._an=[p.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-d*44}px)`}],o),...[...tx].map(x=>x.animate([{opacity:1},{opacity:0}],o))];
  T._sx=setTimeout(()=>{T._sx=0;lrTrail()},140)}
-function ltSize(){const T=$('#lrTrail'),V=$('#v-aberturas');if(!T||!V)return;if(innerWidth<981){const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(1.1,(lw.clientWidth-4)/(parseFloat(lp.style.width)||340));lp.style.zoom=Math.abs(z-1)>.002?z.toFixed(3):''}return}const W=V.clientWidth,H=innerHeight;let P=Math.round(Math.max(300,Math.min(380,W*.32)));let Sz=Math.floor(Math.min(H-64,W-P-20,900));if(Sz<360)Sz=360;T.style.setProperty('--ltS',Sz+'px');T.style.setProperty('--ltP',P+'px');V.style.setProperty('--ltS',Sz+'px');V.style.setProperty('--ltP',P+'px');T.classList.toggle('ltc',Sz<580);const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(1,(lw.clientWidth-8)/(parseFloat(lp.style.width)||340));lp.style.zoom=z<.999?z.toFixed(3):''}}
+function ltSize(){const T=$('#lrTrail'),V=$('#v-aberturas');if(!T||!V)return;if(innerWidth<981){const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(1.1,(lw.clientWidth-4)/(parseFloat(lp.style.width)||340));lp.style.zoom=Math.abs(z-1)>.002?z.toFixed(3):''}return}const W=V.clientWidth,H=innerHeight;let P=Math.round(Math.max(300,Math.min(380,W*.32)));let Sz=Math.floor(Math.min(H-64-(innerWidth>=1025?152:0),W-P-20,900));if(Sz<360)Sz=360;T.style.setProperty('--ltS',Sz+'px');T.style.setProperty('--ltP',P+'px');V.style.setProperty('--ltS',Sz+'px');V.style.setProperty('--ltP',P+'px');T.classList.toggle('ltc',Sz<580);const lp=T.querySelector('.ltp'),lw=T.querySelector('.lt-w');if(lp&&lw){const z=Math.min(1,(lw.clientWidth-8)/(parseFloat(lp.style.width)||340));lp.style.zoom=z<.999?z.toFixed(3):''}}
 addEventListener('resize',()=>{clearTimeout(ltSize._t);ltSize._t=setTimeout(ltSize,80)});
 function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');window.scrollTo(0,0)}}
  S.learn=S.learn||{};const nxI=LESSONS.findIndex(l=>!S.learn[l.id]),nx=nxI<0?0:nxI;const mods=LMODS.filter(([k])=>LESSONS.some(l=>lmod(l)===k));
@@ -4581,6 +4581,15 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');if
  T.onkeydown=e=>{if(e.target.closest('input,textarea'))return;if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target.closest('.nv')){e.preventDefault();sw(e.key==='ArrowLeft'?-1:1)}};
  T.onclick=e=>{const u=e.target.closest('[data-ltu]');if(u){const c=mods.findIndex(m=>m[0]===LTM),j=mods.findIndex(m=>m[0]===u.dataset.ltu);if(j>=0&&j!==c){snd('click');ltPopX();LTM=mods[j][0];ltSwitch(j>c?1:-1)}return}const g=e.target.closest('[data-lgo]');if(g){snd('click');const k=+g.dataset.lgo;ltPopX();lrOpen(k);return}const b=e.target.closest('[data-lt]');if(b){snd('click');ltPop(b);return}if(!e.target.closest('.lt-pop'))ltPopX();const m=e.target.closest('[data-ltm]');if(m&&!m.disabled){snd('click');sw(+m.dataset.ltm);return}
   if(e.target.closest('#ltGo')){snd('click');if(all&&nm)sw(1);else lrOpen(all?L[0][1]:curI);return}if(e.target.closest('#ltList')){snd('click');V.classList.add('lslist');window.scrollTo(0,0)}}}
+/* PC: mapa do curso (cartões das unidades) acima do tabuleiro e da trilha */
+function ltMap(){const T=$('#lrTrail');if(!T)return;S.learn=S.learn||{};const mods=LMODS.filter(([k])=>LESSONS.some(l=>lmod(l)===k));
+ let m=$('#ltMap');const fresh=!m;if(!m){m=document.createElement('div');m.id='ltMap';m.className='ltmap'}if(T.firstElementChild!==m)T.prepend(m);
+ const tD=LESSONS.filter(l=>S.learn[l.id]).length,pct=Math.round(tD*100/Math.max(1,LESSONS.length));
+ m.innerHTML=`<div class="lm-hd"><div class="lm-ti"><span class="lm-ic">${icon('graduation-cap')}</span><div><small>Seu curso</small><b>Do zero ao xadrez de torneio</b></div></div><div class="lm-tot"><span class="lm-ring" style="--v:${pct}"><b>${pct}%</b></span><span><b>${tD}</b> de ${LESSONS.length} aulas<br><small>${mods.length} unidades</small></span></div></div>
+ <div class="lm-g">${mods.map(([k,n,d],j)=>{const L=LESSONS.filter(l=>lmod(l)===k),dn=L.filter(l=>S.learn[l.id]).length,ok=dn===L.length,on=k===LTM;
+ return `<button type="button" class="lm-c${on?' on':''}${ok?' ok':''}" data-ltu="${k}" style="--uc:${LMC[k]||'#81b64c'};--i:${j}" title="${esc(d||n)}"><span class="lm-u">${icon(LUI[k]||'graduation-cap')}</span><span class="lm-t"><small>Unidade ${j+1}</small><b>${esc(LSHORT[k]||n)}</b><span class="lm-br"><i style="width:${dn*100/L.length}%"></i></span><em>${ok?icon('check')+'Concluída':dn+'/'+L.length+' aulas'}</em></span></button>`}).join('')}</div>`;
+ try{fillIcons&&fillIcons(m)}catch(e){}if(fresh)m.classList.add('lm-in')}
+{const _lt=lrTrail;lrTrail=function(){const r=_lt.apply(this,arguments);try{ltMap()}catch(e){console.warn(e)}return r}}
 {const _ll=lessonList;lessonList=function(){const r=_ll.apply(this,arguments);try{lrTrail()}catch(e){console.warn(e)}return r}}
 {const _o=lrOpen;lrOpen=function(i){const T=$('#lrTrail'),fr=!!(T&&T.offsetParent);const r=_o.apply(this,arguments);if(fr){T._away=1;clearTimeout(T._t);clearTimeout(LTH);if(ltAnim()){const R=$('#learnRun');try{R&&R.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'})}catch(e){}}}return r}}
 
@@ -5682,9 +5691,10 @@ function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.m
  const row=bw.parentElement.classList.contains('evw')?bw.parentElement:null;const ex=row?Math.max(0,row.offsetWidth-bw.offsetWidth):0;
  const vis=s=>{const e=document.querySelector(s);return e&&!e.hidden&&e.offsetParent?e.offsetHeight+6:0};
  const sideMin=!mob?0:m==='game'?vis('#postRow')+vis('#liveRow')+vis('#plNav')+vis('#netRow'):m==='an'?(typeof rvSideMin==='function'?rvSideMin():52):m==='lesson'?Math.round(Math.min(230,Math.max(176,H*.31))):0;
- const availW=main.clientWidth-ph-(desk?Math.min(460,Math.max(380,(main.clientWidth-ph)*.32))+28:0),availH=H-pv-(mob?6:0)-sideMin;
+ const sw=desk&&m==='an'?Math.round(Math.min(460,Math.max(340,(main.clientWidth-ph)*.36))):0;if(sw)lset(play,'--sw',sw+'px');
+ const availW=main.clientWidth-ph-(desk?(sw?sw+24:Math.min(460,Math.max(380,(main.clientWidth-ph)*.32))+28):0),availH=H-pv-(mob?6:0)-sideMin;
  for(let pass=0;pass<2;pass++){const other=col.offsetHeight-bw.offsetHeight;let bs=Math.floor(Math.min(availW-ex,availH-other,desk?980:9999));bs=Math.max(bs,mob?180:320);lset(col,'width',(bs+ex)+'px');lset(col,'max-width','none')}
- if(desk&&side)lset(side,'height',Math.min(H-pv,Math.max(col.offsetHeight,420))+'px')}
+ if(desk&&side)lset(side,'height',(sw?H-pv:Math.min(H-pv,Math.max(col.offsetHeight,420)))+'px')}
 let layRaf=0;function layQ(){if(layRaf)return;layRaf=requestAnimationFrame(()=>{layRaf=0;try{layFit()}catch(e){}})}
 addEventListener('resize',layQ);addEventListener('orientationchange',()=>setTimeout(layQ,250));addEventListener('hashchange',()=>setTimeout(layQ,30));
 if(window.visualViewport)visualViewport.addEventListener('resize',layQ);
