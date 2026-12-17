@@ -911,6 +911,15 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
 #v-inicio.hv2 .hm-stage{justify-self:end;width:min(100%,420px);perspective:1300px;margin:0}
 #v-inicio.hv2 .hx-board{transform:rotateX(calc(6deg + var(--rx,0deg))) rotateY(calc(-8deg + var(--ry,0deg)))!important;transition:opacity .35s ease!important;will-change:transform}
 #v-inicio.hv2 .hx-cap{margin:24px 4px 0}
+/* por que o BrutalChess (some depois de 3 partidas) */
+#v-inicio.hv2 .hm-why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 30px}
+#v-inicio.hv2 .hm-why[hidden]{display:none}
+#v-inicio.hv2 .hm-wy{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);display:grid;gap:4px;align-content:start}
+#v-inicio.hv2 .hm-wy svg{width:20px;height:20px;color:#ff8a4c;margin-bottom:4px}
+#v-inicio.hv2 .hm-wy b{font:700 14.5px/1.25 var(--font);color:#eceff3}
+#v-inicio.hv2 .hm-wy small{font:500 12.5px/1.4 var(--font);color:#97a1b0}
+@media (max-width:900px) and (min-width:641px){#v-inicio.hv2 .hm-why{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media (max-width:640px){#v-inicio.hv2 .hm-why{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px 22px;padding:0 16px;scrollbar-width:none}#v-inicio.hv2 .hm-why::-webkit-scrollbar{display:none}#v-inicio.hv2 .hm-wy{flex:0 0 78%;scroll-snap-align:start}}
 /* atalhos */
 #v-inicio.hv2 .hm-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px}
 #v-inicio.hv2 .hm-paths:empty{display:none}
@@ -5090,6 +5099,12 @@ body{background:#0b0d11!important}
     </div>
    </div>
    <nav class="hm-paths" id="hmPaths" aria-label="Treinar"></nav>
+   <section class="hm-why" id="hmWhy" aria-label="Por que o BrutalChess">
+    <div class="hm-wy"><svg class="i" data-i="activity"></svg><b>Análise de verdade</b><small>Stockfish lance a lance: brilhantes, erros e o que jogar no lugar.</small></div>
+    <div class="hm-wy"><svg class="i" data-i="swords"></svg><b>75 bots, do 200 ao mestre</b><small>Sempre um adversário do seu tamanho, com personalidade.</small></div>
+    <div class="hm-wy"><svg class="i" data-i="graduation-cap"></svg><b>Aulas do zero ao mate</b><small>Curtas, interativas e sem enrolação. Dez minutos já ensinam.</small></div>
+    <div class="hm-wy"><svg class="i" data-i="puzzle"></svg><b>Grátis, sem anúncios</b><small>Roda no navegador e no app. Seu progresso fica com você.</small></div>
+   </section>
    <div class="hm-coach hm-coachm" id="hxCoachM"></div>
    <div class="hx-today" id="hxToday"></div>
    <div class="hm-row">
@@ -6508,7 +6523,7 @@ function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd
  const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
  st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5)),y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));tx=x*2*MAX_Y;ty=-y*2*MAX_X;go()});
  st.addEventListener('pointerleave',()=>{tx=0;ty=0;go()});document.addEventListener('visibilitychange',()=>{if(document.hidden){tx=ty=cx=cy=0;bd.style.setProperty('--ry','0deg');bd.style.setProperty('--rx','0deg')}})}
-function hmRender(){const qb=$('#hmQuick');
+function hmRender(){{const w=$('#hmWhy');if(w)w.hidden=(S.botHist||[]).length>=3}const qb=$('#hmQuick');
  if(qb){const N=hmNext(),B=N.B;qb.hidden=false;qb.innerHTML=`${avImg(B.id,'n','')}<span><small>${esc(N.k)}</small><b>${esc(B.n)}<i>${B.e}</i></b></span>`;qb.onclick=()=>hmQuickGo(B.id);qb.title=`${N.k}: jogar contra ${B.n}, rating ${B.e}`}
  const pf=$('#hmProof');if(pf&&!pf.dataset.ok){pf.dataset.ok=1;const F=['lia','carla','duda','fernanda'].filter(id=>BOTS.some(b=>b.id===id));pf.innerHTML=`<span class="hm-faces">${F.map(id=>avImg(id,'n','')).join('')}</span><span><b>${BOTS.length} bots</b>, do iniciante ao mestre</span>`}
  hmPaths();hmRecent();hmTilt()}

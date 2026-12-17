@@ -361,3 +361,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 18/12: Puzzles visual limpo; aviso do brilhante removido; Raio-X não cobre botão
 - 17/12 Início: tilt 3D do tabuleiro suavizado (interpolação por quadro, sem transition). Tutorial: +3 passos (objetivos múltiplos, tempo/dia, aparência: tabuleiro/peças/som) e plano personalizado no fim.
 - 18/12: poluição visual removida (trilha, Aulas, menu, logo)
+- 17/12 Início: faixa 'Por que o BrutalChess' (4 argumentos; carrossel no celular; some após 3 partidas).

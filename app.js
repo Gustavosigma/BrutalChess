@@ -1156,7 +1156,7 @@ function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd
  const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
  st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5)),y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));tx=x*2*MAX_Y;ty=-y*2*MAX_X;go()});
  st.addEventListener('pointerleave',()=>{tx=0;ty=0;go()});document.addEventListener('visibilitychange',()=>{if(document.hidden){tx=ty=cx=cy=0;bd.style.setProperty('--ry','0deg');bd.style.setProperty('--rx','0deg')}})}
-function hmRender(){const qb=$('#hmQuick');
+function hmRender(){{const w=$('#hmWhy');if(w)w.hidden=(S.botHist||[]).length>=3}const qb=$('#hmQuick');
  if(qb){const N=hmNext(),B=N.B;qb.hidden=false;qb.innerHTML=`${avImg(B.id,'n','')}<span><small>${esc(N.k)}</small><b>${esc(B.n)}<i>${B.e}</i></b></span>`;qb.onclick=()=>hmQuickGo(B.id);qb.title=`${N.k}: jogar contra ${B.n}, rating ${B.e}`}
  const pf=$('#hmProof');if(pf&&!pf.dataset.ok){pf.dataset.ok=1;const F=['lia','carla','duda','fernanda'].filter(id=>BOTS.some(b=>b.id===id));pf.innerHTML=`<span class="hm-faces">${F.map(id=>avImg(id,'n','')).join('')}</span><span><b>${BOTS.length} bots</b>, do iniciante ao mestre</span>`}
  hmPaths();hmRecent();hmTilt()}
