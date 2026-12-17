@@ -37,6 +37,20 @@ const gc=play(['Nf3','Nf6','c4','g6','Nc3','Bg7','d4','O-O','Bf4','d5','Qb3','dx
 
 {const ev=[{e:{cp:996},best:'a1a2',lines:[{e:{cp:996},pv:['a1a2']},{e:{cp:579},pv:['b1b2']}]},{e:{cp:982},lines:[]}];const r=one([f({sac:2})],ev,{w:493,b:493}).cls[0];
  t('B8','rating 493, +9,96: sacrifício com a partida já ganha não é brilhante (bug v4: a curva plana do rating baixo dava PE 0,90 < 0,95 e não via "já ganha")',r!=='brilliant',r)}
+/* ---- Material entregue no texto do coach (bug do dono: 19.e5!! da Imortal dizia "Entrega o peão", mas cai a torre de a1) ---- */
+{const im=play(['e4','e5','f4','exf4','Bc4','Qh4+','Kf1','b5','Bxb5','Nf6','Nf3','Qh6','d3','Nh5','Nh4','Qg5','Nf5','c6','g4','Nf6','Rg1','cxb5','h4','Qg6','h5','Qg5','Qf3','Ng8','Bxf4','Qf6','Nc3','Bc5','Nd5','Qxb2','Bd6','Bxg1']);
+ const fe=im.fens[im.fens.length-1],g=A.sacGiven(fe,['e4e5','b2a1','f1e2','b8a6','f5g7','e8d8','f3f6','g8f6','d6e7'],4);
+ t('S1','19.e5!! (Imortal): entrega a torre de a1 (Dxa1+), não o peão que andou',g.length&&g[0].p==='r'&&g[0].sq==='a1'&&!g.some(x=>x.p==='p'),JSON.stringify(g));
+ const g2=A.sacGiven(fe,['e4e5','b2a1','f1e2','b8a6','f5g7','e8d8','f3f6','g8f6','d6e7'],9);
+ t('S2','Imortal 19.e5 até o mate: torre e dama entregues (22.Df6+ Cxf6)',g2[0].p==='q'&&g2[1].p==='r',JSON.stringify(g2));
+ const f22=play(['e5','Qxa1+','Ke2','Na6','Nxg7+','Kd8'],fe).fens[6],g3=A.sacGiven(f22,['f3f6','g8f6','d6e7'],3);
+ t('S3','22.Df6+!! (Imortal): entrega a dama de f6',g3.length===1&&g3[0].p==='q'&&g3[0].sq==='f6',JSON.stringify(g3))}
+{const o=play(['e4','e5','Nf3','d6','d4','Bg4','dxe5','Bxf3','Qxf3','dxe5','Bc4','Nf6','Qb3','Qe7','Nc3','c6','Bg5','b5']);
+ const fo=o.fens[o.fens.length-1],g=A.sacGiven(fo,['c3b5','c6b5','c4b5'],3);
+ t('S4','10.Cxb5 (Ópera): entrega o cavalo de b5 (o peão recuperado não apaga o cavalo)',g.length===1&&g[0].p==='n'&&g[0].sq==='b5',JSON.stringify(g));
+ const f16=play(['Nxb5','cxb5','Bxb5+','Nbd7','O-O-O','Rd8','Rxd7','Rxd7','Rd1','Qe6','Bxd7+','Nxd7'],fo).fens[12],g2=A.sacGiven(f16,['b3b8','d7b8','d1d8'],3);
+ t('S5','16.Db8+!! (Ópera): entrega a dama de b8',g2.length===1&&g2[0].p==='q'&&g2[0].sq==='b8',JSON.stringify(g2));
+ t('S6','troca de igual por igual não conta como entrega',A.sacGiven('4k3/8/8/3r4/8/8/3R4/4K3 w - - 0 1',['d2d5','e8e7'],2).length===0)}
 /* ---- Complicado (Tricky, aproximação) ---- */
 {const fen='r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1';t('T1','ameaça: Cc7+ garfa rei e torre → fork',A.trkThreat(fen,mv(fen,'Nc7+'))==='fork',A.trkThreat(fen,mv(fen,'Nc7+')))}
 {const p=play(['e4','e5','Bc4','Nc6']);const fen=p.fens[4];t('T2','ameaça: Dh5 ameaça Dxf7# → mate',A.trkThreat(fen,mv(fen,'Qh5'))==='mate',A.trkThreat(fen,mv(fen,'Qh5')))}

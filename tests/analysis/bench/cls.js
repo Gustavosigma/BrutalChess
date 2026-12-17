@@ -13,7 +13,7 @@ function loadCls(o={}){const src=o.git?execSync(`git show ${o.git}:dev/index.ful
  const stub='const VAL={p:1,n:3,b:3,r:5,q:9,k:0},isBook=()=>false,fkey=f=>f,localStorage={getItem:()=>null,setItem(){}};';
  const api=new Function('Chess',stub+code+';return {classifyCore,gameMode,calculateExpectedPoints,epS,WPL,accMv,sacInfo,seeSq,'+
   'CLSV:typeof CLSV!=="undefined"?CLSV:null,clsFeats:typeof clsFeats!=="undefined"?clsFeats:null,anFeats:typeof anFeats!=="undefined"?anFeats:null,'+
-  'leftHang:typeof leftHang!=="undefined"?leftHang:null,trkThreat:typeof trkThreat!=="undefined"?trkThreat:null,sacKeep:typeof sacKeep!=="undefined"?sacKeep:null}')(Chess);
+  'leftHang:typeof leftHang!=="undefined"?leftHang:null,trkThreat:typeof trkThreat!=="undefined"?trkThreat:null,sacKeep:typeof sacKeep!=="undefined"?sacKeep:null,sacGiven:typeof sacGiven!=="undefined"?sacGiven:null}')(Chess);
  /* feats(fens,moves,evs,book): mesma assinatura para as duas versões */
  api.feats=(fens,moves,evs,book)=>{if(api.clsFeats)return api.clsFeats(fens,moves,evs,book);const F=api.anFeats({fens,moves,evs,bkN:null});F.forEach((f,i)=>f.book=book&&book[i]?1:0);return F};
  api.Chess=Chess;return api}
