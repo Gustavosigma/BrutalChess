@@ -97,3 +97,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [17/12] Dono: caminho de progresso das Aulas muito melhor, inspirado no chess.com.
 - [17/12] Dono: fazer todas as aulas do chess.com p/ aprender e igualar/melhorar. Caminho das aulas: chão isométrico + peças decorativas + balão Próxima (em andamento).
 - [17/12 noite] Dono dormindo: trabalhar até 9h melhorando tudo (efeitos/animações). Plano: coach animado nas aulas, micro-interações, Forçado, segurança (rules), mobile.
+- 17/12 Dono: Aulas "muito igual ao chess.com" → melhorar ainda mais, tirar bugs (fim de aula/estrelas/XP/perguntas), e fazer as outras telas que faltam.
+- 17/12 Dono: ir de novo ao chess.com e analisar como cada parte funciona (lição, trilha, resto) e copiar.
+- 17/12 Dono: vistoria em TODAS as telas do Brutal: tirar poluição visual e 'cara de IA' (brilhos, gradientes genéricos, emojis, cards repetidos).

@@ -4930,6 +4930,7 @@ body:has(#v-aberturas:not([hidden]):not(.lslist) #lrTrail) #aiBtn{display:none!i
 .lq-co p span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .lq-co p b{color:#1d1b19}
 .lq-co::before{content:"";position:absolute;left:51px;top:16px;width:12px;height:12px;background:#fff;transform:rotate(45deg);border-radius:2px}
+@media(max-width:640px){.lq-co{display:none}}
 @keyframes lqBr{0%,100%{transform:scale(1)}50%{transform:scale(1.04,1.025)}}
 .lq-w{position:relative;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;outline:0;-webkit-mask-image:linear-gradient(#0000 0,#000 30px,#000 calc(100% - 24px),#0000);mask-image:linear-gradient(#0000 0,#000 30px,#000 calc(100% - 24px),#0000)}
 .lq-w::-webkit-scrollbar{display:none}
@@ -5029,6 +5030,12 @@ html body #learnRun #learnCoach .cb::before{content:""!important;display:block!i
  #learnRun .xbar .prog i{background:linear-gradient(#95c95a,#81B64C)!important;border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
  #learnRun .xbar::after{content:"";flex:none;width:18px;height:18px;margin-left:-4px;border-radius:4px;transform:rotate(45deg) scale(.8);background:#3a3f49;box-shadow:inset 0 -3px 0 #0003;transition:background .4s}
  #learnRun .xbar.fin::after{background:#81B64C}
+ #learnRun .side>.coach#learnCoach{order:1;flex:none!important;min-height:0!important;height:auto!important}#learnRun .side>.xbar{order:2;padding:18px 16px 6px!important}#learnRun .side>#lvBar{order:3;padding:6px 16px!important;gap:6px!important}
+ #learnRun .side>#lvBar button{background:none!important;border:0!important;box-shadow:none!important;color:#8b94a3!important;padding:6px 10px!important;font-size:12px!important;height:auto!important;min-height:0!important}
+ #learnRun .side>#lvBar button:hover{color:#fff!important;background:#ffffff0d!important}
+ #learnRun .side>#learnBtns{order:9;margin-top:auto!important;background:#00000024;border-radius:0 0 8px 8px;padding:14px 16px!important}
+ #learnRun .xbar::after{width:26px;height:26px;border-radius:5px;transform:rotate(45deg) scale(.78);background:#81B64C;box-shadow:inset -3px -3px 0 #0003;opacity:.35;transition:opacity .4s}
+ #learnRun .xbar.fin::after{opacity:1}
 }
 #learnRun #learnBtns .btn.pri{background:linear-gradient(#95c95a,#81B64C)!important;box-shadow:0 4px 0 #45753C!important;color:#fff!important;text-shadow:0 1px 0 #0003}
 #learnRun #learnBtns .btn.pri:hover{filter:brightness(1.07)}
