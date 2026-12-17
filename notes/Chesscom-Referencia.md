@@ -66,3 +66,7 @@ Motor do chess.com na análise: Stockfish 19 Lite, profundidade 18–20, 3 linha
 2. **Perdedor em posição decidida:** chess.com marca Erro em lances do lado perdedor que trocam a melhor recaptura (Pretas 6 erros, 70,4%); o seu motor satura por win% e dá só 82,7%. A precisão do vencedor bate (98,7 vs 98,8).
 3. **Forçado** não existe no seu motor (única opção legal/única que evita perda).
 4. Fim de partida: chess.com mostra coroa verde no rei vencedor e rei caído vermelho (casa rosada) no mateado — **implementado** no tabuleiro (dev/index.full.html: `drawBadge`, `ENDWIN/ENDMATE`, `__endMk`).
+
+### Calibração 17/12 (2ª rodada, Partida da Ópera, motor atual)
+Seu motor: Brancas 99,6 / Pretas 82,1 (chess.com 98,8 / 70,4). Brilhante só em Db8+ (confirmado). Cxb5 (sac=1, sk=0) e Txd7 (sac=0): o detector de sacrifício (`sacInfo`/`pvSac`/`sacKeep`) os trata como troca com recuperação, o chess.com os marca brilhantes. Mudança aplicada: em posição já ganha, brilhante também vale para melhor lance com sac≥3 (antes só mate único). NÃO alterei o detector base de propósito: é conservador (evita brilhantes falsos, ex. Fischer) e ajustar por uma única partida seria overfit. Precisão das Pretas: diferença vem da curva rating-aware (`epS`) e do livro (3...Bg4 é "Livro" no seu motor, "Erro" no chess.com). Próximo: reunir 5+ partidas do chess.com antes de mexer em `epS`/livro.
+Debug: `?bcdbg` → `__bc.an()` devolve cls, acc e det (l, sac, sk, gap) por lance.
