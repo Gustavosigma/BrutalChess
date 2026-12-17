@@ -8843,3 +8843,12 @@ async function bcApkGo(a,say){const P=Capacitor.Plugins||{},FS=P.Filesystem,FO=P
 document.addEventListener('click',e=>{if(e.target.closest('#bcApk'))bcApk()});
 setTimeout(async()=>{try{if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))return;const AP=Capacitor.Plugins&&Capacitor.Plugins.App,info=AP&&await AP.getInfo(),cur=info?+info.build:0;if(!cur)return;const r=await fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json());const v=+((r.body||'').match(/v=(\d+)/)||[])[1];if(v>cur&&typeof toast==='function')toast('Nova versão do app disponível. Veja em Configurações → Baixar o app mais recente.')}catch(e){}},9000);
 ;try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.documentElement.classList.add('bc-native')}catch(e){}
+
+/* barra lateral enxuta: itens secundários atrás de "Mais" */
+(function(){const R=document.getElementById('rail');if(!R)return;let busy=0;
+ const SEC=n=>/^(Arena Arcade|Amigos online|Pergunte ao Fenrir|Tutorial|Música ambiente|Personalizar)$/.test((n.querySelector('.nl')||n).textContent.trim());
+ function fix(){if(busy)return;busy=1;try{const items=[...R.querySelectorAll('a.nav,button.nav')].filter(SEC);if(!items.length)return;
+  let b=R.querySelector('.rmore');if(!b){b=document.createElement('button');b.type='button';b.className='nav rmore';b.setAttribute('aria-expanded','false');b.innerHTML='<span class="ni"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="nl">Mais</span>';
+   b.onclick=()=>{const o=R.classList.toggle('rmo');b.setAttribute('aria-expanded',o);b.querySelector('.nl').textContent=o?'Menos':'Mais'};(R.querySelector('a.nav[data-v="perfil"]')||items[0]).after(b)}
+  items.forEach(n=>n.classList.add('rsec'))}finally{busy=0}}
+ fix();new MutationObserver(fix).observe(R,{childList:true,subtree:true});setTimeout(fix,1500)})();
