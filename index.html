@@ -4944,6 +4944,11 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
  html body.cockpit[data-lay=an] #anHd{padding:9px 14px}
  #anNav4 button{height:40px}
 }
+@media (max-width:700px){body[data-view=analise] #aiBtn,body[data-view=amigos] #aiBtn,body[data-view=torneios] #aiBtn,body[data-view=perfil] #aiBtn{display:none!important}}
+/* bugs 17/12: toasts fora dos controles (topo no celular, canto superior direito no PC) */
+html body #toasts{top:calc(66px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important;width:min(92vw,380px)!important}
+@media (min-width:981px){html body #toasts{top:16px!important;left:auto!important;right:16px!important;transform:none!important;align-items:flex-end!important;width:auto!important}}
+html body #toasts .toast{max-width:min(92vw,380px)}
 </style>
 
 <div class="app">
@@ -5227,4 +5232,4 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=321a1cca"></script>
+<script src="app.js?v=0af51054"></script>
