@@ -853,7 +853,7 @@ html::-webkit-scrollbar-thumb:hover{background:#343d4e}
 @media (min-width:1025px){
  .rail .brand{position:relative;padding:4px 8px 30px!important;gap:14px}
  .rail .brand::after{content:'';position:absolute;left:8px;right:8px;bottom:14px;height:1px;background:linear-gradient(90deg,#ff5a3a88,#ffffff14 50%,transparent)}
- .rail .brand .logo{width:60px!important;height:60px!important;border-radius:16px!important;filter:drop-shadow(0 8px 18px #ff5a3a44);animation:logoBreath 5s ease-in-out infinite}
+ .rail .brand .logo{width:60px!important;height:60px!important;border-radius:16px!important;filter:drop-shadow(0 8px 18px #ff5a3a44)}/* perf: sem logoBreath (animava filter = repintura a cada quadro, ~20% de CPU parado) */
  @keyframes logoBreath{50%{filter:drop-shadow(0 8px 26px #ff5a3a77);transform:translateY(-1px)}}
  .rail .brand .wm b{font:900 31px/.9 var(--wm)!important;letter-spacing:-.035em!important;background:linear-gradient(180deg,#ffffff 0%,#c9cfd9 55%,#8e97a6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #0008)}
  .rail .brand .wm i{font:800 12.5px/1 var(--wm)!important;letter-spacing:.04em!important;margin-top:7px!important;background:linear-gradient(90deg,#ff5a3a,#f4b73a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -7340,7 +7340,7 @@ async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';
  AN._cm=0;anNames();anShow();window.scrollTo(0,0);anCoach.say('Analisando a partida. Leva só alguns segundos.','t');
  let t0=performance.now(),bkP=null;const dead=()=>tok!==AN.token;const offP=null;
  /* análise no servidor (opcional, só com URL configurada): prévia rápida e depois a final; sem servidor ou se ele falhar, segue a análise local de sempre */
- const SV=moves.length&&anSrv()?await anSrvRun(AN.data,tok,(pct,i)=>{$('#anProgN').textContent=Math.round(pct)+'%';$('#anProgB').style.width=pct+'%';if(i===AN.ply)anShowEval();drawGraph()}):null;if(dead())return;
+ const SV=moves.length&&anSrv()?await anSrvRun(AN.data,tok,anProgQ):null;if(dead())return;
  if(SV){bkP=Promise.resolve(SV.bkN)}else{
  let engs=null,ek='sf18';
  if(moves.length){if(!SF18.mod&&!SF18.bad&&!await SF18.cached()){/* o % do download aparece só na área de progresso (anPL), não no balão do Fenrir */await SF18.load();if(tok!==AN.token)return}engs=await apool(nEngA())}
@@ -7349,7 +7349,7 @@ async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';
  if(!engs.length){anCoach.say('O motor Stockfish não carregou neste navegador. Atualize a página.','s','bad');return}
  AN.data.engK=ek;AN.data.eng=ek==='sf18'?'Stockfish 18 · NNUE completo':'Stockfish 19 Lite (motor reduzido)';
  t0=performance.now();const[fm,dm]=aTimes(AN.depth,engs[0].kind);bkP=moves.length?bookNet(fens,dead).catch(()=>new Set()):Promise.resolve(new Set());
- await evalTwo(AN.data,AN.depth,engs,dead,(pct,i)=>{$('#anProgN').textContent=Math.round(pct)+'%';$('#anProgB').style.width=pct+'%';if(i===AN.ply)anShowEval();drawGraph()},fm,dm,true);if(dead())return;}
+ await evalTwo(AN.data,AN.depth,engs,dead,anProgQ,fm,dm,true);if(dead())return;}
  if(offP)await offP;AN.data.bkN=await bkP;AN.data._F=null;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;{const dl=AN.data.evs.filter(x=>x&&x.dp>=8).map(x=>x.dp);AN.data.dpAvg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):0}if(IS_MOB)apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly)AN.ply=Math.min(goPly,fens.length-1);else anTab('sum');anShow();drawGraph();snd('notify');
  if(AN.gdd&&AN.gdd===pgn&&S.gdd!==today()){S.gdd=today();AN.gdd=null;save();setTimeout(()=>{gainXP(25,'Partida do dia');toast('Partida do dia estudada','+25 XP','xp')},900)}if(moves.length&&you!=='n'){if(!AN.noRec)recordGame(AN.data);else{const gid='g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+H.White+H.Black);if(S.games.some(g=>g.id===gid))recordGame(AN.data)}}}
 /* revisão sem interface: mesma busca e classificação da tela, usada pela bateria de testes (tests/analysis) */
@@ -7398,7 +7398,7 @@ const WPL=e=>{if(!e)return 50;const c=e.m!=null?(e.m>0?1000:e.m<0?-1000:0):Math.
  o lance do motor (ou empatado com ele na mesma busca) não perde nada mesmo se a busca seguinte der um pouco menos. O CAPS2 do Chess.com é fechado. */
 const WPS=(e,side)=>side==='w'?WPL(e):100-WPL(e);
 const accMv=d=>Math.max(0,Math.min(100,103.1668100711649*Math.exp(-0.04354415386753951*d)-3.166924740191411+1));
-function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc={w:[],b:[]},det=[];
+function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc={w:[],b:[]},accB={w:[],b:[]},det=[];
  for(let i=0;i<n;i++){const f=F[i],side=f.c,E=evs[i],N=evs[i+1],L=E.lines||[],rt=elo&&elo[side];
   const P=e=>epS(e,side,rt,mode),eb=!!E.best&&E.best===f.u,LL=L.find(l=>l.pv&&l.pv[0]===f.u);
   /* "depois" = avaliação da posição após o lance, já com a melhor resposta do adversário (busca da posição seguinte).
@@ -7421,13 +7421,13 @@ function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc
    if((c==='good'||c==='inaccuracy')&&!f.recap&&!f.mate&&f.p!=='k'&&!(f.x&&f.x>=CVAL[f.p])&&!won&&after>=.15){const NL=N.lines||[];if(NL.length>=2){const o=side==='w'?'b':'w',po=e=>epS(e,o,elo&&elo[o],mode),o0=po(NL[0].e);
     if(o0-po(NL[1].e)>=C.trkGap&&(NL.length<3||o0-po(NL[2].e)>=C.trkGap3)&&f.thr)c='tricky'}}}
   cls[i]=c;
-  const wb=WPS(E.e,side),wN=WPS(N.e,side),wa=isBest?Math.max(wN,wb):wN;if(!f.book)acc[side].push([i,accMv(Math.max(0,wb-wa))]); /* lance de livro não entra na precisão: é teoria decorada, não decisão medida pelo motor */
+  const wb=WPS(E.e,side),wN=WPS(N.e,side),wa=isBest?Math.max(wN,wb):wN;{const am=[i,accMv(Math.max(0,wb-wa))];accB[side].push(am);if(!f.book)acc[side].push(am)} /* lance de livro não entra na precisão: é teoria decorada, não decisão medida pelo motor */
   det[i]={b:before,a:after,l,best:E.best||null,cf:c==='brilliant'?Math.round(cf*100)/100:null,gap,thr:c==='tricky'?f.thr:null}}
  const out={cls,loss,acc:{},det};
  const W=evs.slice(0,n+1).map(x=>WPL(x&&x.e)),ws=Math.max(2,Math.min(8,Math.floor(W.length/10))),wins=[];
  for(let k=0;k<ws-2;k++)wins.push(W.slice(0,ws));for(let k=0;k+ws<=W.length;k++)wins.push(W.slice(k,k+ws));
  const wt=wins.map(a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.max(.5,Math.min(12,Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)))});
- for(const s of ['w','b']){const A=acc[s];if(!A.length){out.acc[s]=null;continue}let sa=0,sw=0,hi=0;for(const[i,a]of A){const w=wt[i]??1;sa+=a*w;sw+=w;hi+=1/Math.max(a,1)}
+ for(const s of ['w','b']){/* partida curta só de teoria: sem lance fora do livro, a precisão usa todos os lances (antes ficava vazia e aparecia 0%) */const A=acc[s].length?acc[s]:accB[s];if(!A.length){out.acc[s]=null;continue}let sa=0,sw=0,hi=0;for(const[i,a]of A){const w=wt[i]??1;sa+=a*w;sw+=w;hi+=1/Math.max(a,1)}
   out.acc[s]=Math.round(((sa/sw)+(A.length/hi))/2*10)/10}
  return out}
 function seeSq(fen,sq){const c=new Chess(fen);const caps=c.moves({verbose:true}).filter(m=>m.to===sq&&m.captured);if(!caps.length)return 0;
@@ -7775,6 +7775,8 @@ function rvChomp(auto){const img=$('#anCoach img.fen');if(!img||!img.animate||RV
  const a=.6+Math.random()*.8;img.animate([{translate:'0 0',scale:'1 1'},{translate:`0 ${-1.2*a}px`,scale:`${1-.008*a} ${1+.02*a}`},{translate:'0 0',scale:'1 1'}],{duration:170,easing:'ease-out',composite:'add'})}
 /* gráfico de avaliação interativo */
 function rvGx(D,W,H){const n=D.fens.length-1||1;return{X:i=>i*W/n,Y:e=>{const v=e?wp(e):.5;return Math.round((2+(1-v)*(H-4))*10)/10}}}
+/* perf: progresso da análise agrupado por quadro (o motor manda dezenas de atualizações por segundo) */
+const ANPQ={pct:0,ev:false,raf:0};function anProgQ(pct,i){ANPQ.pct=pct;if(i===AN.ply)ANPQ.ev=true;if(ANPQ.raf)return;ANPQ.raf=requestAnimationFrame(()=>{ANPQ.raf=0;const n=$('#anProgN'),b=$('#anProgB');if(n)n.textContent=Math.round(ANPQ.pct)+'%';if(b)b.style.width=ANPQ.pct+'%';if(ANPQ.ev){ANPQ.ev=false;anShowEval()}drawGraph()})}
 function drawGraph(){const D=AN.data,g=$('#anGraph');if(!g)return;if(!D||!D.moves.length){g.hidden=true;return}g.hidden=false;const W=Math.max(120,Math.round(g.clientWidth||300)),H=Math.max(40,Math.round(g.clientHeight||80));
  const filled=D.evs.reduce((a,e)=>a+(e?1:0),0),key=W+'x'+H+':'+filled+':'+(D.done?1:0)+':'+D.fens.length;const{X,Y}=rvGx(D,W,H);
  if(RV.g.key!==key||!g.querySelector('.gc')){RV.g.key=key;const pts=[];D.evs.forEach((ev,i)=>{if(ev)pts.push(X(i).toFixed(1)+' '+Y(ev.e))});
@@ -7898,7 +7900,10 @@ $('#bOp').insertAdjacentHTML('beforeend','');const bOp=mkBoard($('#bOp'),{can:()
 const opCoach=Coach($('#opCoach'),'coach','Profa. Lumi',true);
 const mast=(o,li)=>S.op[o.id+':'+li]||0;
 function opGrid(f=''){$('#opGrid').innerHTML=OPENINGS.filter(o=>!f||o.s===f).map(o=>{const m=Math.round(o.L.reduce((s,_,i)=>s+mast(o,i),0)/o.L.length);return `<div class="card opc" data-o="${o.id}"><div class="mini" data-fen="${o.id}"></div><div class="row between"><h3 style="margin:0">${o.n}</h3>${m>=100?`<span style="color:var(--gold)">${icon('medal')}</span>`:''}</div><div class="row"><span class="tag">${o.s==='w'?'Brancas':'Pretas'}</span><span class="tag">${o.lv}</span><span class="tag">${o.L.length} ${o.L.length>1?'linhas':'linha'}</span></div><p class="mut small" style="margin:0">${o.d}</p><div class="row" style="flex-wrap:nowrap;gap:10px"><div class="prog" style="flex:1"><i style="width:${m}%"></i></div><b class="small">${m}%</b></div></div>`}).join('');
- $$('#opGrid .mini').forEach(el=>{const o=OPENINGS.find(x=>x.id===el.dataset.fen);const c=new Chess();const ms=o.L[0].m.split(' ');ms.slice(0,Math.min(8,ms.length)).forEach(m=>c.move(m));const d=document.createElement('div');el.appendChild(d);const b=Board(d,{nocoord:true,nocheck:true,static:true});b.setFlip(o.s==='b');b.set(c.fen(),null,{anim:false})})}
+ /* perf: FEN em cache e um tabuleiro por tarefa (a aba abre na hora) */
+ const els=[...$$('#opGrid .mini')],tk=OPG.t=(OPG.t||0)+1;const one=()=>{if(tk!==OPG.t)return;const el=els.shift();if(!el){opgSave();return}if(!el.isConnected)return setTimeout(one,0);const o=OPENINGS.find(x=>x.id===el.dataset.fen);const ms=o.L[0].m.split(' ').slice(0,8),k=o.id+':'+ms.join(' ');let f=OPG.c[k];if(!f){const c=new Chess();ms.forEach(m=>c.move(m));f=OPG.c[k]=c.fen();OPG.d=1}
+  const d=document.createElement('div');el.appendChild(d);const b=Board(d,{nocoord:true,nocheck:true,static:true});b.setFlip(o.s==='b');b.set(f,null,{anim:false});setTimeout(one,0)};one()}
+const OPG={t:0,d:0,c:(()=>{try{return JSON.parse(localStorage.getItem('bc_opfen')||'{}')}catch(e){return{}}})()};function opgSave(){if(!OPG.d)return;OPG.d=0;try{localStorage.setItem('bc_opfen',JSON.stringify(OPG.c))}catch(e){}}
 seg('#opFilter',d=>opGrid(d.f));
 $('#opGrid').onclick=e=>{const c=e.target.closest('[data-o]');if(c){snd('click');opOpen(OPENINGS.find(o=>o.id===c.dataset.o))}};
 $('#opBack').onclick=()=>{OP.tok++;OP.busy=false;$('#opList').hidden=false;$('#learnBox').hidden=false;$('#endBox').hidden=false;$('#opRun').hidden=true;opGrid()};
@@ -8001,7 +8006,10 @@ const LEGENDS=[
 
 const onWeb=!/claude|anthropic/i.test(location.hostname)&&location.protocol.startsWith('http');
 function legGrid(){$('#legGrid').innerHTML=LEGENDS.map(g=>`<div class="card legend" data-lg="${g.id}"><div class="mini" data-lgb="${g.id}"></div><div><h3 style="margin:0">${g.n}</h3><div class="small mut">${esc(g.w)} × ${esc(g.b)} · ${g.y}</div></div><p class="small mut" style="margin:0">${g.d}</p><span class="btn sm pri" style="align-self:flex-start">${icon('play')}Assistir com comentários</span></div>`).join('');
- $$('#legGrid [data-lgb]').forEach(el=>{const g=LEGENDS.find(x=>x.id===el.dataset.lgb);const c=new Chess();g.m.split(' ').forEach(m=>c.move(m));const d=document.createElement('div');el.appendChild(d);const b=Board(d,{nocoord:true,static:true});b.set(c.fen(),null,{anim:false})})}
+ /* perf: posições finais em cache (localStorage) e tabuleiros montados um por tarefa, sem travar a troca de aba */
+ let FC={};try{FC=JSON.parse(localStorage.getItem('bc_legfen')||'{}')}catch(e){}let dirty=false;const els=[...$$('#legGrid [data-lgb]')];
+ const one=()=>{const el=els.shift();if(!el){if(dirty)try{localStorage.setItem('bc_legfen',JSON.stringify(FC))}catch(e){}return}if(!el.isConnected)return;const g=LEGENDS.find(x=>x.id===el.dataset.lgb);const k=g.id+':'+g.m.length;let f=FC[k];if(!f){const c=new Chess();g.m.split(' ').forEach(m=>c.move(m));f=FC[k]=c.fen();dirty=true}
+  const d=document.createElement('div');el.appendChild(d);const b=Board(d,{nocoord:true,static:true});b.set(f,null,{anim:false});setTimeout(one,0)};one()}
 $('#legGrid').onclick=e=>{const c=e.target.closest('[data-lg]');if(!c)return;const g=LEGENDS.find(x=>x.id===c.dataset.lg);snd('click');const pgn=`[White "${g.w}"]\n[Black "${g.b}"]\n[Event "${g.n}"]\n[Date "${g.y}.??.??"]\n[Result "${g.r}"]\n\n${g.m} ${g.r}`;AN.pending={pgn,you:'n',auto:true};location.hash='analise'};
 async function loadBroadcasts(){const el=$('#bcList');
  try{const r=await fetch('https://lichess.org/api/broadcast/top?page=1');const j=await r.json();const L=[...(j.active||[]),...((j.upcoming||[]).slice(0,4))].slice(0,12);
@@ -12474,6 +12482,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
     if(ring){c.globalAlpha=a*.75;c.beginPath();c.ellipse(x,sy,rr*1.9,rr*.42,-.25,0,Math.PI);c.stroke()}})}
   c.globalAlpha=1}
  function fxLoop(ts){const F=FX;if(!F||!F.on)return;if(document.hidden||!F.fx.isConnected||!view.classList.contains('trail')||view.hidden){F.on=false;return}
+  /* perf: partículas a ~30 fps no celular (metade do custo; o movimento usa dt, fica igual) */if(IS_MOB&&F.ts&&ts-F.ts<30){F.raf=requestAnimationFrame(fxLoop);return}
   const dt=Math.min(.05,F.ts?(ts-F.ts)/1000:0);F.ts=ts;const top=F.sc.scrollTop,ds=top-F.top;F.top=top;const c=F.cf,w=F.w,h=F.h,S2=spr(),ox=(w-G.W)/2;c.setTransform(F.dpr,0,0,F.dpr,0,0);c.clearRect(0,0,w,h);
   for(const el of CK.values()){const em=el._em;if(!em)continue;for(const e of em){const sy=e.y-top;if(sy<-90||sy>h+70)continue;const sx=ox+e.x;
    if(e.t==='sm'){for(let k=0;k<3;k++){const ph=(ts/3800+k/3+e.ph)%1;c.globalAlpha=.4*(1-ph)*Math.min(1,ph*6);c.fillStyle='#eef1f3';c.beginPath();c.arc(sx+ph*9+Math.sin(ph*6+e.ph*9)*1.6,sy-ph*30,2.4+ph*5,0,6.283);c.fill()}}
