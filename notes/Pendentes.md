@@ -82,3 +82,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - 16/12: tela de revisão da análise feia/apertada (lobo pequeno, balão grande, espaço sobrando); Aulas no PC feia; Oracle pede CNPJ
 - 17/12: sem servidor: otimizar app (abas travando, mais leve); amizade estilo chess.com (feed, painel amigos, interações); bots mais bonitos e variados, separados por nível; melhorar tudo
 - 17/12: tela de análise mais fluida/profissional (ref.: abas Análise/Partidas/Explorar, lista de lances com tempo, barra de nav grande, ações Novo/Salvar/Revisar)
+- 17/12: fim de partida: tabuleiro dá pulo; modal final com animação de 'sorteio/carregando'; ícones de classificação fracos (cores fortes); bolinhas de lance somem quando bot joga segurando peça; foto do bot personalizado pisca no slider; energia/raio NA barra
