@@ -1975,7 +1975,7 @@ function pzMove(f,t,p){const exp=PS.sol[PS.step];const c2=new Chess(PS.c.fen());
   if(!PS.failed){PS.failed=true;mascotReact('a');if(PS.mode==='rated'||PS.mode==='mates')pzRate(0);S.pst=0;S.pf++;save();pzStats()}
   if(PS.mode==='rush'){rushStrike();return}
   pzCoach.say(rnd(['Não é esse. Observe as peças do adversário.','Quase. Comece por xeques e capturas.','Não funciona. Tente outra ideia.']),'s','bad');
-  setTimeout(()=>{bPz.badge=null;const h=PS.c.history({verbose:true}),l=h[h.length-1];bPz.set(PS.c.fen(),l&&[l.from,l.to]);PS.busy=false},800)}}
+  {const c0=PS.c;setTimeout(()=>{if(PS.c!==c0)return;bPz.badge=null;const h=PS.c.history({verbose:true}),l=h[h.length-1];bPz.set(PS.c.fen(),l&&[l.from,l.to]);PS.busy=false},800)}}}
 function pzRate(score){const R=PS.p[2],e=1/(1+10**((R-S.pr)/400)),K=S.ps+S.pf<30?40:20,d=K*(score-e);S.pr=Math.max(400,S.pr+d);S.prMax=Math.max(S.prMax||0,S.pr);S.prh.push(Math.round(S.pr));S.prh=S.prh.slice(-200);PS.delta=d;save();pzStats();floatTxt($('#pzRating'),(d>0?'+':'')+Math.round(d),d>0?'var(--g)':'var(--red)')}
 function pzRevFens(){const p=PS.p,own=p[4]==='mine';const c=new Chess(p[0]);const L=[{fen:p[0],last:null}];p[1].split(' ').forEach(u=>{const m=c.move(uciObj(u));if(m)L.push({fen:c.fen(),last:[m.from,m.to],san:m.san})});return L}
 function pzRevShow(){const R=PS.rev;if(!R)return;const x=R.L[R.i];bPz.badge=null;bPz.arrows=[];bPz.marks={};bPz.set(x.fen,x.last);if(x.last&&R.i>0){const c=new Chess(x.fen);if(c.in_check())snd('check');else snd('move')}$('#pzRN').textContent=`${R.i}/${R.L.length-1}`;$('#pzRB').disabled=R.i<=0;$('#pzRF').disabled=R.i>=R.L.length-1}
@@ -8273,7 +8273,7 @@ function hist(anim){const el=document.getElementById('pcDots');if(!el)return;con
 function stats(anim){const r=document.getElementById('pcR');if(!r)return;if(!anim)r.textContent=Math.round(S.pr||1200);document.getElementById('pcSt').textContent=S.pst||0;
  const n=(S.ps||0)%10;document.getElementById('pcBf').style.transform=`scaleX(${n/10})`;document.getElementById('pcN').textContent=n+'/10';const L=lvl();document.getElementById('pcLv').querySelector('b').textContent=L;
  const lb=document.getElementById('pcLvl');if(lb){lb.innerHTML=`Nível <b>${L}</b> · ${RKN[rkI(L)]}${ic('chevron-right')}`;typeof fillIcons==='function'&&fillIcons(lb)}hist()}
-function countTo(to){const r=document.getElementById('pcR');if(!r)return;const from=+r.textContent||to,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);r.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function countTo(to){const r=document.getElementById('pcR');if(!r)return;const from=+r.textContent||to,t0=performance.now(),tk=r._ct=(r._ct||0)+1;const f=t=>{if(r._ct!==tk)return;const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);r.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 let T0=0,TI=null,TS=0;
 function tStart(){T0=Date.now();clearInterval(TI);const e=document.getElementById('pcT');e&&(e.textContent='0:00');TI=setInterval(()=>{if(curView!=='puzzles')return;const e=document.getElementById('pcT');if(!e)return;TS=Math.floor((Date.now()-T0)/1000);e.textContent=Math.floor(TS/60)+':'+String(TS%60).padStart(2,'0')},500)}
 function tStop(){clearInterval(TI);TI=null;if(T0)TS=Math.floor((Date.now()-T0)/1000)}
@@ -8321,7 +8321,7 @@ function lvUp(n){if(document.querySelector('.pcLvUp'))return;const done=n-1,ri=r
  document.addEventListener('keydown',kd);o.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)close(b.dataset.lv);else if(e.target===o)close()});}
 window.__lvUp=lvUp;
 /* ganchos */
-{const _l=pzLoad;pzLoad=function(p,id,review){const r=_l.apply(this,arguments);try{PS.retry=false;build();syncMode();const fxl=V().querySelector('.pcFx');fxl&&(fxl.innerHTML='');stats();if(!review){tStart();bub('',sideTxt(),prompt());act(PS.mode==='rush'?'rush':'play')}}catch(e){}return r}}
+{const _l=pzLoad;pzLoad=function(p,id,review){const r=_l.apply(this,arguments);try{PS.retry=false;const dl=document.getElementById('pcDl');dl&&(dl.className='dl');build();syncMode();const fxl=V().querySelector('.pcFx');fxl&&(fxl.innerHTML='');stats();if(!review){tStart();bub('',sideTxt(),prompt());act(PS.mode==='rush'?'rush':'play')}}catch(e){}return r}}
 {const _m=pzMove;pzMove=function(f,t,p){const st=PS.step;const r=_m.apply(this,arguments);try{if(PS.done)return r;if(PS.step>st)bub('','Correto!','Continue. Qual o próximo?');else if(PS.c&&bPz.badge&&bPz.badge.c==='mistake'){bub('bad','Não é esse',PS.mode==='rush'?'Cuidado com as vidas.':'Tente de novo. Comece por xeques e capturas.');stats()}}catch(e){}return r}}
 {const _s=pzSolved;pzSolved=function(){const lv0=lvl(),mode=PS.mode,p=PS.p,retry=PS.retry,was=PS.done;const h=PS.c&&PS.c.history({verbose:true});const last=h&&h.length?h[h.length-1].to:null;
  const r=_s.apply(this,arguments);try{if(was)return r;tStop();const clean=!PS.failed&&!PS.hint;
@@ -8331,10 +8331,14 @@ window.__lvUp=lvUp;
   const st=S.pst||0;bub(clean?'ok':'',clean?'Resolvido!':'Solução',clean?(st>=7?`${st} seguidos. Brutal.`:st>=3?`${st} em sequência. Continue assim.`:PS.c.in_checkmate()?'Xeque-mate. '+OKP[Math.floor(Math.random()*OKP.length)]:OKP[Math.floor(Math.random()*OKP.length)]):'Agora você viu o caminho. Reinicie para fixar ou siga para o próximo.');
   fx(clean,last);act('done');if(PS.autoT){clearTimeout(PS.autoT);PS.autoT=setTimeout(()=>{if(PS.done&&curView==='puzzles'&&PS.mode!=='rush'&&!document.querySelector('.pcLvUp'))pzNext()},clean?2900:1800)}
   const dl=document.getElementById('pcDl');const d=Math.round(PS.delta||0);
-  if(clean){setTimeout(()=>pts(d>0?[['Rating',d]]:[],()=>{countTo(Math.round(S.pr));if(dl&&d){dl.textContent=(d>0?'+':'')+d;dl.className='dl on'+(d<0?' neg':'')}stats(true);const lv=document.getElementById('pcLv');if(lv){lv.classList.remove('bump');void lv.offsetWidth;lv.classList.add('bump')}if(lvl()>lv0)setTimeout(()=>lvUp(lvl()),450)}),600)}
+  const pz=PS.p,same=()=>PS.p===pz;/* corrida: se o jogador já passou para o próximo, o +rating não pode aparecer no puzzle novo */
+  if(clean){setTimeout(()=>pts(d>0&&same()&&curView==='puzzles'?[['Rating',d]]:[],()=>{countTo(Math.round(S.pr));if(dl&&d&&same()){dl.textContent=(d>0?'+':'')+d;dl.className='dl on'+(d<0?' neg':'')}stats(true);const lv=document.getElementById('pcLv');if(lv){lv.classList.remove('bump');void lv.offsetWidth;lv.classList.add('bump')}if(lvl()>lv0)setTimeout(()=>{if(curView==='puzzles')lvUp(lvl())},450)}),600)}
   else{stats();if(dl&&d){dl.textContent=(d>0?'+':'')+d;dl.className='dl on'+(d<0?' neg':'')}}
  }catch(e){}return r}}
 {const b=document.getElementById('pzNext');if(b){const _n=b.onclick;b.onclick=function(){const wasDone=PS.done,p=PS.p,failed=PS.failed,pr0=S.pr,dl=PS.delta,mode=PS.mode,att=!!p&&PS.step>(p[4]==='mine'?0:1),retry=PS.retry;const r=_n&&_n.apply(this,arguments);try{if(!wasDone&&p&&mode!=='rush'&&!retry&&(failed||S.pr!==pr0||att))hpush(0,failed?dl:S.pr-pr0,p[4]!=='mine'?p[2]:0)}catch(e){}return r}}}
+/* corrida: toques repetidos em "Próximo" enquanto o próximo puzzle carrega contavam vários pulos (várias perdas de rating) */
+{const _pn=pzNext;pzNext=async function(){const tk=PS.nxT=(PS.nxT||0)+1;PS.nxL=1;try{return await _pn.apply(this,arguments)}finally{if(PS.nxT===tk)PS.nxL=0}};
+ const b=document.getElementById('pzNext');if(b){const _o=b.onclick;b.onclick=function(){if(PS.nxL)return;return _o&&_o.apply(this,arguments)}}}
 {const _say=pzCoach.say;pzCoach.say=function(h){const r=_say.apply(this,arguments);try{if(!document.getElementById('pcTop'))return r;
  if(PS.mode==='rush'&&!PS.rush){tStop();if(!PS.rushEnd)bub('','Puzzle Rush',h,'n');act('idle')}
  else if(!PS.c&&PS.mode!=='rush'){tStop();bub('',PS.mode==='mine'?'Meus erros':'Puzzles',h,'n');act('empty')}}catch(e){}return r}}
