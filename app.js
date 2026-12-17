@@ -1149,9 +1149,13 @@ function hmRecent(){const el=$('#hmRecent');if(!el)return;const H=(S.botHist||[]
  const R={w:['Vitória','w'],l:['Derrota','l'],d:['Empate','d']};
  el.innerHTML=`<div class="hm-sh"><h2>Últimas partidas</h2><a href="#perfil">Ver todas</a></div>`+H.map((h,i)=>{const B=botById(h.b),r=R[h.r]||R.d;return `<button class="hm-g" type="button" data-hg="${i}">${avImg(B.id,'n','hm-gav')}<span class="hm-gt"><b>${esc(B.n)}<i>${B.e}</i></b><small>${h.n?h.n+' lances · ':''}${hmAgo(h.d)}</small></span><span class="hm-gr ${r[1]}">${r[0]}</span></button>`}).join('');
  el.onclick=e=>{const b=e.target.closest('[data-hg]');if(!b)return;const h=(S.botHist||[])[+b.dataset.hg];if(!h||!h.pgn)return;snd('click');AN.pending={pgn:h.pgn,you:h.c};location.hash='analise'}}
-function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd||st._t)return;st._t=1;if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let raf=0,x=0,y=0;
- st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();x=(e.clientX-r.left)/r.width-.5;y=(e.clientY-r.top)/r.height-.5;if(!raf)raf=requestAnimationFrame(()=>{raf=0;bd.style.setProperty('--ry',(x*9).toFixed(2)+'deg');bd.style.setProperty('--rx',(-y*7).toFixed(2)+'deg')})});
- st.addEventListener('pointerleave',()=>{bd.style.setProperty('--ry','0deg');bd.style.setProperty('--rx','0deg')})}
+function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd||st._t)return;st._t=1;if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ /* inclinação suave: alvo segue o mouse, valor atual persegue o alvo a cada quadro (sem transition CSS, sem trancos); limitada ao palco */
+ let tx=0,ty=0,cx=0,cy=0,raf=0;const MAX_Y=7,MAX_X=5;
+ const tick=()=>{raf=0;cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;bd.style.setProperty('--ry',cx.toFixed(2)+'deg');bd.style.setProperty('--rx',cy.toFixed(2)+'deg');if(Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)raf=requestAnimationFrame(tick)};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5)),y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));tx=x*2*MAX_Y;ty=-y*2*MAX_X;go()});
+ st.addEventListener('pointerleave',()=>{tx=0;ty=0;go()});document.addEventListener('visibilitychange',()=>{if(document.hidden){tx=ty=cx=cy=0;bd.style.setProperty('--ry','0deg');bd.style.setProperty('--rx','0deg')}})}
 function hmRender(){const qb=$('#hmQuick');
  if(qb){const N=hmNext(),B=N.B;qb.hidden=false;qb.innerHTML=`${avImg(B.id,'n','')}<span><small>${esc(N.k)}</small><b>${esc(B.n)}<i>${B.e}</i></b></span>`;qb.onclick=()=>hmQuickGo(B.id);qb.title=`${N.k}: jogar contra ${B.n}, rating ${B.e}`}
  const pf=$('#hmProof');if(pf&&!pf.dataset.ok){pf.dataset.ok=1;const F=['lia','carla','duda','fernanda'].filter(id=>BOTS.some(b=>b.id===id));pf.innerHTML=`<span class="hm-faces">${F.map(id=>avImg(id,'n','')).join('')}</span><span><b>${BOTS.length} bots</b>, do iniciante ao mestre</span>`}
@@ -1166,7 +1170,7 @@ const HTMV={
  med:{fen:'3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',ar:['d1','d8'],t:'<b>Mate em 1.</b> Brancas jogam. Olhe a última fileira.',good:'<b>Xeque-mate.</b> A troca abriu a fileira e o rei ficou sem saída.'},
  adv:{fen:'6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1',ar:['g5','f7'],t:'<b>Mate em 1.</b> Brancas jogam. O rei preto está cercado pelas próprias peças.',good:'<b>Mate sufocado.</b> O cavalo resolve sozinho.'}};
 const htLv=()=>S.lvlPick||'ini';
-const htSteps=()=>[{k:'level'},{k:'move'},
+const htSteps=()=>[{k:'level'},{k:'goal'},{k:'time'},{k:'look'},{k:'move'},
  {k:'spot',sel:'#hmCta',t:()=>{const B=hmNext().B;return `<b>Jogar</b> abre os bots, as partidas online e os desafios com amigos. Com pressa? Toque em <b>${esc(B.n)}</b> e a partida começa na hora.`}},
  innerWidth<=900?{k:'spot',sel:'#bar',t:'Aqui embaixo: <b>Puzzles</b> afiam a tática, as <b>Aulas</b> ensinam do zero e a <b>Análise</b> mostra onde a partida virou. Torneios e Arena ficam em <b>Mais</b>.'}:{k:'spot',sel:'#hmPaths',t:'<b>Puzzles</b> afiam a tática, as <b>Aulas</b> ensinam do zero e a <b>Análise</b> mostra, lance a lance, onde a partida virou.'},
  {k:'spot',sel:'#hxToday',t:'Todo dia tem missões curtas e uma sequência para manter. É o hábito que faz o rating subir.'},
@@ -1200,12 +1204,33 @@ function htGo(i){const el=HT.el;if(!el)return;const L=HT.st;
   nb.hidden=!S.lvlPick;
   body.onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const Lv=LVL.find(x=>x[0]===b.dataset.lv);if(!Lv)return;if(!S.ps&&!S.pf){S.pr=Lv[3];S.prh=[Lv[3]]}S.sugBot=Lv[4];S.lvlPick=Lv[0];save();try{snd('click')}catch(e){}
    body.querySelectorAll('.ht-opt').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});try{hmRender()}catch(e){}const k=HT.i;setTimeout(()=>{if(HT.on&&HT.i===k)htGo(k+1)},320)}}
+ else if(st.k==='goal'){htSay('<b>O que você quer do BrutalChess?</b> Pode marcar mais de um. Eu monto seu caminho com isso.','h');
+  const G=[['graduation-cap','Aprender do zero','Regras e ideias, passo a passo','learn'],['swords','Jogar partidas','Bots do seu nível e amigos','play'],['puzzle','Treinar tática','Puzzles que sobem com você','pz'],['bar-chart-3','Entender meus erros','Análise lance a lance','an'],['trophy','Competir','Torneios e arena','cmp']],cur=new Set(S.tourGoals||[]);
+  body.innerHTML=`<div class="ht-lv ht-mu" role="group" aria-label="Seus objetivos">${G.map(([ic,n,d,k])=>`<button type="button" role="checkbox" aria-checked="${cur.has(k)}" class="ht-opt${cur.has(k)?' on':''}" data-g="${k}">${icon(ic)}<span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>`;
+  nb.hidden=!cur.size;
+  body.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const k=b.dataset.g;cur.has(k)?cur.delete(k):cur.add(k);S.tourGoals=[...cur];save();try{snd('click')}catch(e){}b.classList.toggle('on',cur.has(k));b.setAttribute('aria-checked',cur.has(k));nb.hidden=!cur.size}}
+ else if(st.k==='time'){htSay('<b>Quanto tempo por dia?</b> Pouco e todo dia vale mais que muito de vez em quando.','h');
+  const T=[[5,'5 minutos','Um puzzle ou uma lição curta'],[15,'15 minutos','Uma partida rápida por dia'],[30,'30 minutos','Treino sério, com análise'],[60,'1 hora ou mais','Quero evoluir de verdade']];
+  body.innerHTML=`<div class="ht-lv" role="radiogroup" aria-label="Tempo por dia">${T.map(([m,n,d])=>`<button type="button" role="radio" aria-checked="${S.tourMin===m}" class="ht-opt${S.tourMin===m?' on':''}" data-m="${m}"><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>`;
+  nb.hidden=!S.tourMin;
+  body.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.tourMin=+b.dataset.m;save();try{snd('click')}catch(e){}body.querySelectorAll('.ht-opt').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});const k=HT.i;setTimeout(()=>{if(HT.on&&HT.i===k)htGo(k+1)},320)}}
+ else if(st.k==='look'){htSay('<b>Deixe com a sua cara.</b> Escolha o tabuleiro e as peças. Dá para mudar depois em Ajustes.','h');
+  const BS=BTH.slice(0,8),PS=PSETS.slice(0,6);
+  body.innerHTML=`<div class="ht-sw" role="radiogroup" aria-label="Tabuleiro">${BS.map(([k,n,lt,dk])=>`<button type="button" role="radio" aria-checked="${S.set.board===k}" aria-label="${esc(n)}" class="ht-bs${S.set.board===k?' on':''}" data-b="${k}" title="${esc(n)}" style="background:conic-gradient(${dk} 25%,${lt} 0 50%,${dk} 0 75%,${lt} 0)"></button>`).join('')}</div>
+   <div class="ht-pc" role="radiogroup" aria-label="Peças">${PS.map(([k,n])=>`<button type="button" role="radio" aria-checked="${S.set.pieces===k}" class="ht-ps${S.set.pieces===k?' on':''}" data-p="${k}">${esc(n)}</button>`).join('')}</div>
+   <div class="ht-sd"><button type="button" class="ht-ps${S.set.sound&&S.set.sound!=='mudo'?' on':''}" data-snd="1">${icon('volume-2')} Sons ${S.set.sound&&S.set.sound!=='mudo'?'ligados':'desligados'}</button></div>`;
+  body.onclick=e=>{const b=e.target.closest('[data-b]'),p=e.target.closest('[data-p]'),sd=e.target.closest('[data-snd]');
+   if(b){S.set.board=b.dataset.b;save();applyBoard();body.querySelectorAll('[data-b]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});try{snd('click')}catch(e){}}
+   else if(p){S.set.pieces=p.dataset.p;save();applyPieces();APD=null;BOARDS.forEach(x=>{try{x.render()}catch(_){}});body.querySelectorAll('[data-p]').forEach(x=>{const on=x===p;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});try{snd('click')}catch(e){}}
+   else if(sd){const off=S.set.sound&&S.set.sound!=='mudo';S.set.sound=off?'mudo':(S.set.soundPrev&&S.set.soundPrev!=='mudo'?S.set.soundPrev:'piano');save();sd.classList.toggle('on',!off);sd.innerHTML=icon('volume-2')+' Sons '+(off?'desligados':'ligados');if(!off)try{snd('click')}catch(e){}}}}
  else if(st.k==='move')htMove(body,nb);
  else if(st.k==='spot'){htSay(typeof st.t==='function'?st.t():st.t);HT.tg=htTarget(st.sel);if(i===L.length-2)nb.textContent='Concluir'}
  else if(st.k==='end'){const lv=htLv(),B=hmNext().B,nm=S.name&&S.name!=='Você'?', '+esc(S.name):'';
   htSay(`<b>Tudo pronto${nm}.</b> `+(lv==='nunca'?`Meu conselho: as regras nas Aulas primeiro, leva uns dez minutos. Depois, uma partida contra a ${esc(B.n)}.`:`Seu adversário ideal agora é <b>${esc(B.n)}</b> (${B.e}). Depois da partida, a análise mostra onde ela virou.`),'h');
   const A=lv==='nunca'?[['graduation-cap','Aprender as regras','learn'],['swords','Jogar contra '+B.n,'play']]:[['swords','Jogar contra '+B.n,'play'],['puzzle','Fazer puzzles','pz']];
-  body.innerHTML=`<div class="ht-end">${A.map(([ic,t,a],j)=>`<button type="button" class="btn ${j?'':'pri lg'}" data-a="${a}">${icon(ic)}${esc(t)}</button>`).join('')}</div>`;
+  const PL={learn:['graduation-cap','Aulas: regras e ideias, uma por dia'],play:['swords','Partidas contra '+B.n+' e outros bots'],pz:['puzzle','Puzzles na trilha, subindo de nível'],an:['bar-chart-3','Análise de cada partida jogada'],cmp:['trophy','Torneios e Arena quando estiver pronto']},G=(S.tourGoals||[]).filter(k=>PL[k]);
+  const plan=G.length?`<div class="ht-plan"><b>Seu plano${S.tourMin?' · '+S.tourMin+' min/dia':''}</b>${G.map(k=>`<div>${icon(PL[k][0])}<span>${PL[k][1]}</span></div>`).join('')}</div>`:'';
+  body.innerHTML=plan+`<div class="ht-end">${A.map(([ic,t,a],j)=>`<button type="button" class="btn ${j?'':'pri lg'}" data-a="${a}">${icon(ic)}${esc(t)}</button>`).join('')}</div>`;
   nb.hidden=true;sk.hidden=true;
   body.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;htEnd();if(a==='play')hmQuickGo(B.id);else if(a==='pz')location.hash='puzzles';else{location.hash='aberturas';setTimeout(()=>{const g=$('#learnGo');if(g&&g.offsetParent)g.click()},320)}}}
  card.classList.remove('anim');void card.offsetWidth;card.classList.add('anim');

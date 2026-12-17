@@ -909,7 +909,7 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
 #v-inicio.hv2 .hm-proof b{color:#d5dae1;font-weight:700}
 /* tabuleiro: 3D leve que segue o mouse (só transform) */
 #v-inicio.hv2 .hm-stage{justify-self:end;width:min(100%,420px);perspective:1300px;margin:0}
-#v-inicio.hv2 .hx-board{transform:rotateX(calc(6deg + var(--rx,0deg))) rotateY(calc(-8deg + var(--ry,0deg)))!important;transition:transform .7s var(--hm-ez),opacity .35s ease!important}
+#v-inicio.hv2 .hx-board{transform:rotateX(calc(6deg + var(--rx,0deg))) rotateY(calc(-8deg + var(--ry,0deg)))!important;transition:opacity .35s ease!important;will-change:transform}
 #v-inicio.hv2 .hx-cap{margin:24px 4px 0}
 /* atalhos */
 #v-inicio.hv2 .hm-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px}
@@ -1051,6 +1051,11 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
 .ht-card.anim .ht-body{animation-delay:.04s}
 @keyframes htIn{from{opacity:0;transform:translateY(6px)}}
 .ht-body:empty{display:none}
+.ht-plan{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:grid;gap:8px}.ht-plan b{font:700 13px var(--font);color:#ff8a4c;letter-spacing:.02em}.ht-plan div{display:flex;align-items:center;gap:10px;font:500 13.5px/1.3 var(--font);color:#dfe4ea}.ht-plan svg{flex:none;width:18px;height:18px;color:#ff8a4c}
+.ht-mu .ht-opt svg{flex:none;width:20px;height:20px;color:#ff8a4c}.ht-opt.on{border-color:#ff6a2b;background:rgba(255,106,43,.1)}
+.ht-sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.ht-bs{aspect-ratio:1;border-radius:12px;border:2px solid transparent;cursor:pointer;background-size:50% 50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);transition:transform .15s,border-color .15s}.ht-bs:hover{transform:translateY(-2px)}.ht-bs.on{border-color:#ff6a2b}
+.ht-pc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.ht-sd{margin-top:10px}
+.ht-ps{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#eceff3;font:600 13px var(--font);cursor:pointer;transition:border-color .15s,background-color .15s}.ht-ps svg{width:16px;height:16px}.ht-ps.on{border-color:#ff6a2b;background:rgba(255,106,43,.12)}
 .ht-lv{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .ht-opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#eceff3;font:inherit;text-align:left;cursor:pointer;transition:border-color .18s,background-color .18s,transform .15s cubic-bezier(.2,.8,.2,1)}
 .ht-opt span{flex:1;min-width:0}
@@ -5329,4 +5334,4 @@ html body #toasts .toast{max-width:min(92vw,380px)}
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=fe2035cb"></script>
+<script src="app.js?v=af7416ec"></script>
