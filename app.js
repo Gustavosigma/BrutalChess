@@ -4614,57 +4614,69 @@ function ltTip(l,M){return ((l.t||(l.steps||[{}])[0].t||M[2])+'').replace(/<[^>]
 const LQPAL={aqua:['#CCFFEC','#ADFBD8','#62F6CA','#26C2A3','#109888','#10777C','#09505F'],green:['#EBFFBD','#D8FA9D','#B2E068','#81B64C','#5D9948','#45753C','#305730'],orange:['#FFE5A8','#FFD591','#FFA459','#FA742C','#DC501D','#A93616','#7A1A0B'],purple:['#D5C6FF','#C9ACFF','#9881F2','#7A66F4','#5E53D9','#303D8A','#212E5D'],blue:['#CFE8FF','#B3D9FF','#7DBBFF','#4A97E8','#2F74C7','#22559A','#173A6B'],rose:['#FFD6E3','#FFBCD2','#FF8DB0','#E85C8A','#C73E6C','#962B52','#661B37'],gold:['#FFF6CF','#FFEDA6','#FFD75E','#F2B53A','#C98A12','#94620A','#5E3D05']};
 const LQU={base:'aqua',mates:'green',tat:'orange',fin:'purple',peoes:'blue',foco:'rose'};
 Object.keys(LQU).forEach(k=>LMC[k]=LQPAL[LQU[k]][3]);
-const LQ_BASE='M88.556 33.472v5.757c.042 1.783-.84 3.575-2.645 4.936L50.69 70.706c-3.528 2.66-9.25 2.66-12.778 0L2.69 44.165c-1.826-1.377-2.707-3.196-2.643-5v-5.63c-.064-1.804.817-3.623 2.643-5l35.222-26.54c3.529-2.66 9.25-2.66 12.778 0l35.222 26.54c1.805 1.361 2.687 3.154 2.645 4.937z';
-const LQ_TILE=`<svg class="lq-ts" viewBox="0 0 130 98" width="130" height="98" aria-hidden="true"><g transform="translate(20.72 12.65)"><path class="b" d="${LQ_BASE}"/><rect class="f" width="60" height="60" x="-30" y="25.4" rx="8" transform="matrix(.8 -.6 .8 .6 0 0)"/></g></svg>`;
-const LQDK=['wK','wQ','wR','wB','wN','wP'];
 /* CSS gerado: cores por paleta e silhueta das peças (máscara) */
 (function(){let c='';for(const p in LQPAL){const k=LQPAL[p];c+=`.lq-${p}{--k75:${k[0]};--k1:${k[1]};--k2:${k[2]};--k3:${k[3]};--k4:${k[4]};--k5:${k[5]};--k6:${k[6]}}`}
  Object.keys(EMBEDPIECES).forEach(p=>{if(EMBEDPIECES[p])c+=`.lq-i${p}{-webkit-mask-image:url(${EMBEDPIECES[p]});mask-image:url(${EMBEDPIECES[p]})}`});
  const s=document.createElement('style');s.id='lqpal';s.textContent=c;document.head.appendChild(s)})();
-let LQPS=null;loadSet('staunty').then(d=>{LQPS=d;document.querySelectorAll('.lq-pc img[data-k]').forEach(i=>{if(d[i.dataset.k])i.src=d[i.dataset.k]})}).catch(()=>{});
-const LQ={PB:28,PT:84,W:290};
+const LQ={RH:86,W:240,X:[0,1,1,0,-1,-1]};
+/* minutos estimados = etapas da aula (≈1 min cada), mínimo 2 */
+function lqMin(l){let n=2;try{n=Math.max(2,lrSteps(l).length)}catch(e){}return n}
 function lqData(){S.learn=S.learn||{};const mods=LMODS.filter(([k])=>LESSONS.some(l=>lmod(l)===k)),nxI=LESSONS.findIndex(l=>!S.learn[l.id]);
- const cells=[],secs=[],dec=[];let r=0,cu=-1;
- mods.forEach(([k,n,d],u)=>{const L=LESSONS.map((l,i)=>[l,i]).filter(([l])=>lmod(l)===k),s={k,n,d,u,tot:L.length,dn:L.filter(([l])=>S.learn[l.id]).length,r0:r,pal:LQU[k]||'aqua'};secs.push(s);r+=3;
-  L.forEach(([l,i])=>{const c=[0,1,0,-1][r%4],st=S.learn[l.id]?'done':i===nxI?'cur':'fut';if(st==='cur')cu=u;cells.push({l,i,r,c,u,st,pal:s.pal});if(c)dec.push({r,c:-c});r++});s.r1=r});
- const all=nxI<0,tr={r,c:[0,1,0,-1][r%4]};r+=2;
- return {mods,secs,cells,dec,tr,rows:r,nxI,all,cu:all?secs.length-1:cu,H:98+LQ.PB+LQ.PT+r*49}}
-const lqY=(D,r)=>D.H-98-LQ.PB-r*49,lqX=c=>80+c*65;
-function lqHTML(D){const Y=r=>lqY(D,r),secOf=r=>D.secs.find(s=>r>=s.r0&&r<s.r1)||D.secs[D.secs.length-1];
- /* chão: losangos 130×98 com a cor 400 da seção a 10% (só nas casas de paridade par, onde ficam blocos e peças) */
- let fl='';for(let r=-2;r<D.rows+2;r++){const s=secOf(Math.max(0,r)),k=LQPAL[s.pal][4];for(let c=-2;c<=2;c++){if((r+c)&1)continue;const x=145+c*65,y=Y(r)+49;fl+=`<path d="M${x} ${y-49}l65 49-65 49-65-49z" fill="${k}"/>`}}
- const z=r=>200+(D.rows-r)*2;
- const hd=D.secs.map(s=>{const lab=s.dn===s.tot?'Concluída':s.u===D.cu?`Unidade ${s.u+1} · ${s.dn}/${s.tot}`:s.u===D.cu+1?'Próxima seção':`Unidade ${s.u+1}`;return `<div class="lq-hd lq-${s.pal}${s.dn===s.tot?' ok':''}" style="top:${Y(s.r0+1)}px" data-u="${s.u}"><small>${lab}</small><b>${esc(s.n)}</b></div>`}).join('');
- const pcs=D.dec.map((d,j)=>{const k=LQDK[(j*5+2)%6],src=(LQPS&&LQPS[k])||EMBEDPIECES[k];return `<span class="lq-pc" style="left:${lqX(d.c)}px;top:${Y(d.r)}px;z-index:${z(d.r)}"><img alt="" data-k="${k}" src="${src}"></span>`}).join('');
- const bl=D.cells.map(o=>{const{l,i,r,c,st}=o,ik=EMBEDPIECES[l.p]?l.p:'wP',lab=`${esc(l.n)}, ${st==='done'?'concluída':st==='cur'?'próxima aula':'ainda não feita'}`;
-  return `<button type="button" class="lq-c s-${st} lq-${o.pal}" data-lt="${i}" data-u="${o.u}" style="left:${lqX(c)}px;top:${Y(r)}px;z-index:${z(r)};--d:${Math.min(14,Math.abs(i-(D.nxI<0?LESSONS.length-1:D.nxI)))}" aria-label="${lab}">${LQ_TILE}<i class="lq-ic lq-i${ik}"></i>${st==='done'?'<em class="lq-ck">'+icon('check')+'</em>':''}</button>`}).join('');
- const cur=D.cells.find(o=>o.st==='cur'),nx=cur?`<span class="lq-pu" style="left:${lqX(cur.c)}px;top:${Y(cur.r)}px;z-index:${z(cur.r)-1}" aria-hidden="true"></span><span class="lq-nx" style="left:${lqX(cur.c)+65}px;top:${Y(cur.r)+10}px" aria-hidden="true">Próxima</span>`:'';
- const t=D.tr,tro=`<span class="lq-c lq-tro lq-gold${D.all?' s-done':''}" style="left:${lqX(t.c)}px;top:${Y(t.r)}px;z-index:${z(t.r)}" title="${D.all?'Trilha concluída':'Conclua todas as aulas'}">${LQ_TILE}<i class="lq-ic lq-tri">${icon('trophy')}</i></span><div class="lq-hd lq-gold lq-end" style="top:${Y(t.r+2)+20}px"><small>${D.all?'Parabéns':'Fim da trilha'}</small><b>${D.all?'Trilha concluída':'Troféu'}</b></div>`;
- return `<div class="lq-t" style="height:${D.H}px"><svg class="lq-fl" width="${LQ.W}" height="${D.H}" viewBox="0 0 ${LQ.W} ${D.H}" aria-hidden="true"><rect width="100%" height="100%" fill="#22252c"/><g opacity=".16">${fl}</g></svg>${hd}${pcs}${bl}${nx}${tro}</div>`}
+ const cells=[],secs=[];let cu=-1;
+ mods.forEach(([k,n,d],u)=>{const L=LESSONS.map((l,i)=>[l,i]).filter(([l])=>lmod(l)===k),s={k,n,d,u,tot:L.length,dn:L.filter(([l])=>S.learn[l.id]).length,pal:LQU[k]||'aqua',min:L.reduce((a,[l])=>a+lqMin(l),0),cells:[]};secs.push(s);
+  L.forEach(([l,i],j)=>{const st=S.learn[l.id]?'done':i===nxI?'cur':'fut';if(st==='cur')cu=u;const o={l,i,u,j,st,pal:s.pal};cells.push(o);s.cells.push(o)})});
+ const all=nxI<0;return {mods,secs,cells,nxI,all,cu:all?secs.length-1:Math.max(0,cu)}}
+const lqX=j=>LQ.W/2+LQ.X[j%6]*62;
+function lqHTML(D){const R=LQ.RH,cur=D.nxI<0?LESSONS.length-1:D.nxI,prev=lrTrail._prev||null;
+ const secH=D.secs.map(s=>{const lock=s.u>D.cu&&!s.dn,ok=s.dn===s.tot,n=s.cells.length+2,H=n*R,pts=[];for(let j=0;j<n;j++)pts.push([lqX(j),R/2+j*R]);
+  const pd=p=>p.map((q,k)=>(k?'L':'M')+q[0]+' '+q[1]).join(''),dn=s.cells.filter(o=>o.st==='done').length,last=ok?n-1:dn;
+  const seg=pts.slice(0,last+1),segL=seg.reduce((a,q,k)=>k?a+Math.hypot(q[0]-seg[k-1][0],q[1]-seg[k-1][1]):0,0);
+  const grew=prev&&s.cells.some(o=>o.st==='done'&&!prev[o.l.id]);
+  const tag=(x,y,cl,t,sm)=>{const l=x>LQ.W/2+10;return `<span class="lq-tag ${cl}${l?' l':''}" style="left:${l?x-46:x+46}px;top:${y}px">${sm?`<small>${sm}</small>`:''}${t}</span>`};
+  const nodes=s.cells.map(o=>{const{l,i,j,st}=o,x=pts[j][0],y=pts[j][1],ik=EMBEDPIECES[l.p]?l.p:'wP',jn=prev&&st==='done'&&!prev[l.id],ju=prev&&st==='cur'&&lrTrail._prevCur!==i;
+   const lab=`${esc(l.n)}, ${st==='done'?'concluída':st==='cur'?'próxima aula':'ainda não feita'}`;
+   return `<button type="button" class="lq-c s-${st}${(j&1)?' lt':''}${jn?' jn':''}${ju?' ju':''}" data-lt="${i}" data-u="${s.u}" style="left:${x}px;top:${y}px;--d:${Math.min(12,Math.abs(i-cur))};--m:url(${EMBEDPIECES[ik]})" aria-label="${lab}"><i class="lq-ic"></i>${st==='done'?'<em class="lq-ck">'+icon('check')+'</em>':st==='fut'?'<em class="lk">'+icon('lock')+'</em>':''}</button>`+tag(x,y,st,esc(l.n),st==='cur'?'Próxima':`Aula ${i+1} · ${lqMin(l)} min`)}).join('');
+  const rj=s.cells.length,rx=pts[rj],cx=pts[rj+1];
+  const rv=`<button type="button" class="lq-c rv${s.dn?' on':''}" data-x="rv:${s.u}" style="left:${rx[0]}px;top:${rx[1]}px" aria-label="Revisão do capítulo">${icon('rotate-ccw')}${s.dn?'':'<em class="lk">'+icon('lock')+'</em>'}</button>`+tag(rx[0],rx[1],s.dn?'':'fut','Revisão','Prática');
+  const ck=`<button type="button" class="lq-c ckp${ok?' s-done':''}" data-x="ck:${s.u}" style="left:${cx[0]}px;top:${cx[1]}px" aria-label="Fim do capítulo">${icon('flag')}${ok?'':'<em class="lk">'+icon('lock')+'</em>'}</button>`+tag(cx[0],cx[1],ok?'':'fut',ok?'Capítulo concluído':'Fim do capítulo','Marco');
+  return `<section class="lq-ch lq-${s.pal}" data-u="${s.u}"><header class="lq-hd lq-${s.pal}${ok?' ok':''}${lock?' lock':''}" data-u="${s.u}"><span class="no">${ok?icon('check'):s.u+1}</span><small>Capítulo ${s.u+1}${s.u===D.cu&&!ok?' · em andamento':''}</small><b>${esc(s.n)}</b><p>${esc(s.d)}</p><div class="pg" style="--p:${Math.round(s.dn*100/s.tot)}"><span>${s.dn}/${s.tot}</span><i></i><span>~${s.min} min</span></div></header>
+  <div class="lq-rt" style="height:${H}px"><svg class="lq-ln" width="${LQ.W}" height="${H}" aria-hidden="true"><path class="r" d="${pd(pts)}"/>${seg.length>1?`<path class="d${grew&&ltAnim()?' dr':''}" style="--L:${Math.ceil(segL)}" d="${pd(seg)}"/>`:''}</svg>${nodes}${rv}${ck}</div></section>`}).join('');
+ return `<div class="lq-t">${secH}<div class="lq-end lq-tro${D.all?' ok':''}"><span>${icon('trophy')}</span>${D.all?'Trilha concluída. Toque numa aula para revisar.':'Fim da trilha'}</div></div>`}
 function lqPopX(){document.querySelectorAll('.lt-pop').forEach(x=>x.remove());document.querySelectorAll('.lq-c.sel').forEach(x=>x.classList.remove('sel'))}
 const ltPopX=lqPopX;
-function lqPop(b){const w=b.closest('.lq-w');if(!w)return;const i=+b.dataset.lt,l=LESSONS[i];if(!l)return;const was=b.classList.contains('sel');lqPopX();if(was)return;b.classList.add('sel');
- const dn=!!S.learn[l.id],nx=b.classList.contains('s-cur'),M=LMODS.find(m=>m[0]===lmod(l))||['','',''],tx=ltTip(l,M).split(/(?<=[.!?])\s/)[0];
- const R=b.getBoundingClientRect(),W=w.getBoundingClientRect(),cx=R.left+R.width/2-W.left,ty=R.top-W.top+w.scrollTop,up=R.top-W.top>210,px=Math.max(124,Math.min(w.clientWidth-124,cx));
- const d=document.createElement('div');d.className='lt-pop'+(up?' up':' dn');d.setAttribute('role','dialog');d.setAttribute('aria-label',l.n);d.style.left=px+'px';d.style.top=(up?ty+R.height*.1:ty+R.height*.85)+'px';d.style.setProperty('--ax',(cx-px)+'px');
- d.innerHTML=`<span class="lt-pc ${dn?'ok':nx?'nx':''}">${dn?icon('check')+'Concluída':nx?'Próxima aula':'Aula '+(i+1)}</span><b>${esc(l.n)}</b><p>${esc(tx)}</p><div class="lt-pf"><span>+${ltXP(l)} XP</span><button type="button" class="lt-pg" data-lgo="${i}">${dn?'Revisar':'Começar'}</button></div>`;
- w.appendChild(d);if(ltAnim())try{d.animate([{opacity:0,transform:`translate(-50%,${up?'-100%':'0'}) translateY(${up?8:-8}px) scale(.96)`},{opacity:1,transform:`translate(-50%,${up?'-100%':'0'})`}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}
+function lqPop(b){const w=b.closest('.lq-w');if(!w)return;const was=b.classList.contains('sel');lqPopX();if(was)return;
+ let pc,ti,tx,ul='',ft;
+ if(b.dataset.x){const[k,u]=b.dataset.x.split(':'),s=(w._D.secs||[])[+u];if(!s)return;const dn=s.cells.filter(o=>o.st==='done');
+  if(k==='rv'){pc=`<span class="lt-pc${dn.length?' nx':''}">Revisão</span>`;ti='Revisão: '+s.n;tx=dn.length?'Refaça uma aula já concluída deste capítulo para fixar o que aprendeu.':'Conclua uma aula deste capítulo para liberar a revisão.';
+   const pick=dn.length?dn[(Date.now()/1000|0)%dn.length]:null;ft=pick?`<span>${dn.length} ${dn.length>1?'aulas':'aula'}</span><button type="button" class="lt-pg" data-lgo="${pick.i}">Revisar</button>`:''}
+  else{const ok=s.dn===s.tot;pc=`<span class="lt-pc${ok?' ok':''}">${ok?icon('check')+'Concluído':'Marco'}</span>`;ti='Fim do capítulo';tx=ok?`Você concluiu as ${s.tot} aulas de ${s.n}.`:`Faltam ${s.tot-s.dn} de ${s.tot} aulas para fechar ${s.n}.`;
+   const nx=s.cells.find(o=>o.st!=='done');ft=nx?`<span>${s.dn}/${s.tot}</span><button type="button" class="lt-pg" data-lgo="${nx.i}">Continuar</button>`:''}}
+ else{const i=+b.dataset.lt,l=LESSONS[i];if(!l)return;const dn=!!S.learn[l.id],nx=b.classList.contains('s-cur'),M=LMODS.find(m=>m[0]===lmod(l))||['','',''];
+  pc=`<span class="lt-pc ${dn?'ok':nx?'nx':''}">${dn?icon('check')+'Concluída':nx?'Próxima aula':'Aula '+(i+1)}</span>`;ti=l.n;tx=ltTip(l,M);
+  let st=[];try{st=lrSteps(l)}catch(e){}const ks=[...new Set(st.map(lrKind))].slice(0,3);
+  ul=ks.length?'<ul>'+`<li>${st.length} etapas</li>`+ks.map(k=>`<li>${esc(k)}</li>`).join('')+'</ul>':'';
+  ft=`<span>~${lqMin(l)} min · +${ltXP(l)} XP</span><button type="button" class="lt-pg" data-lgo="${i}">${dn?'Revisar':nx?'Começar':'Pular para cá'}</button>`}
+ b.classList.add('sel');
+ const R=b.getBoundingClientRect(),W=w.getBoundingClientRect(),cx=R.left+R.width/2-W.left,ty=R.top-W.top+w.scrollTop,up=R.top-W.top>230,px=Math.max(124,Math.min(w.clientWidth-124,cx));
+ const d=document.createElement('div');d.className='lt-pop'+(up?' up':' dn');d.setAttribute('role','dialog');d.setAttribute('aria-label',ti);d.style.left=px+'px';d.style.top=(up?ty-8:ty+R.height+8)+'px';d.style.setProperty('--ax',(cx-px)+'px');
+ d.innerHTML=`${pc}<b>${esc(ti)}</b><p>${esc(tx)}</p>${ul}${ft?`<div class="lt-pf">${ft}</div>`:''}`;
+ w.appendChild(d);if(ltAnim())try{d.animate([{opacity:0,transform:`translate(-50%,${up?'-100%':'0'}) translateY(${up?6:-6}px)`},{opacity:1,transform:`translate(-50%,${up?'-100%':'0'})`}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}
  const g=d.querySelector('.lt-pg');g&&g.focus({preventScroll:true});
- setTimeout(()=>{const r=d.getBoundingClientRect(),Q=w.getBoundingClientRect();if(r.bottom>Q.bottom-8)w.scrollBy({top:r.bottom-Q.bottom+16,behavior:ltAnim()?'smooth':'auto'});else if(r.top<Q.top+8)w.scrollBy({top:r.top-Q.top-16,behavior:ltAnim()?'smooth':'auto'})},60)}
+ requestAnimationFrame(()=>{if(!d.isConnected)return;const r=d.getBoundingClientRect(),Q=w.getBoundingClientRect();if(r.bottom>Q.bottom-8)w.scrollBy({top:r.bottom-Q.bottom+16,behavior:ltAnim()?'smooth':'auto'});else if(r.top<Q.top+8)w.scrollBy({top:r.top-Q.top-16,behavior:ltAnim()?'smooth':'auto'})})}
 addEventListener('keydown',e=>{if(e.key==='Escape')lqPopX()});
 function ltSize(){const T=$('#lrTrail'),V=$('#v-aberturas');if(!T||!V)return;
  if(innerWidth>=981){const W=V.clientWidth,P=Math.round(Math.max(330,Math.min(400,W*.32)));const Hh=Math.floor(Math.min(innerHeight-64,900)),Sz=Math.floor(Math.min(Hh,W-P-20)),solo=Sz<480;T.classList.toggle('lq-solo',solo);T.style.setProperty('--ltS',Sz+'px');T.style.setProperty('--ltP',(solo?Math.min(520,W):P)+'px');T.style.setProperty('--ltH',Hh+'px')}else T.classList.remove('lq-solo')
- const w=T.querySelector('.lq-w'),t=T.querySelector('.lq-t');if(w&&t)t.style.zoom=Math.max(.85,Math.min(1.3,(w.clientWidth-6)/LQ.W)).toFixed(3)}
+}
 addEventListener('resize',()=>{clearTimeout(ltSize._t);ltSize._t=setTimeout(()=>{ltSize();lqSpy()},80)});
 /* posição de um bloco/cabeçalho em coordenadas do scroll (funciona com zoom) */
 const lqTop=(w,el)=>el.getBoundingClientRect().top-w.getBoundingClientRect().top+w.scrollTop;
 function lqGo(el,sm,off){const w=$('#lqW');if(!w||!el)return;w.scrollTo({top:lqTop(w,el)-(off!=null?off:w.clientHeight/2-el.getBoundingClientRect().height/2),behavior:sm&&ltAnim()?'smooth':'auto'})}
 function lqSpy(){const w=$('#lqW');if(!w)return;const D=w._D;if(!D)return;const W=w.getBoundingClientRect(),mid=W.top+w.clientHeight*.55;
- /* seção visível = a mais alta cujo cabeçalho (fica embaixo dela; a trilha sobe) ainda está abaixo do meio */
- let best=0;w.querySelectorAll('.lq-hd[data-u]').forEach(h=>{if(h.getBoundingClientRect().top>mid-40)best=Math.max(best,+h.dataset.u)});
- const s=D.secs[Math.max(0,Math.min(best,D.secs.length-1))];const sb=$('#lqSec');if(sb&&sb.dataset.u!=String(s.u)){sb.dataset.u=s.u;sb.querySelector('b').textContent=s.n;sb.querySelector('small').textContent=`Unidade ${s.u+1} de ${D.secs.length} · ${s.dn}/${s.tot} aulas`;sb.className='lq-sec lq-'+s.pal}
+ /* seção visível = o último capítulo cujo cabeçalho já passou do topo (+40%) */
+ let best=0;w.querySelectorAll('.lq-hd[data-u]').forEach(h=>{if(h.getBoundingClientRect().top<W.top+w.clientHeight*.4)best=Math.max(best,+h.dataset.u)});
+ const s=D.secs[Math.max(0,Math.min(best,D.secs.length-1))];const sb=$('#lqSec');if(sb&&sb.dataset.u!=String(s.u)){sb.dataset.u=s.u;sb.querySelector('b').textContent=s.n;sb.querySelector('small').textContent=`Capítulo ${s.u+1} de ${D.secs.length} · ${s.dn}/${s.tot} aulas`;sb.className='lq-sec lq-'+s.pal}
  $$('#lrTrail .lq-u button').forEach(b=>{const on=+b.dataset.u===s.u;if(on&&!b.classList.contains('on')){const u=b.parentElement;u.scrollTo({left:Math.max(0,b.offsetLeft-(u.clientWidth-b.offsetWidth)/2),behavior:ltAnim()?'smooth':'auto'})}b.classList.toggle('on',on);b.setAttribute('aria-current',on?'true':'false')});
- const j=$('#lqJ'),c=w.querySelector('.lq-c.s-cur');if(j){if(!c){j.hidden=true}else{const r=c.getBoundingClientRect();const vis=r.bottom>W.top+20&&r.top<W.bottom-20;j.hidden=vis;j.classList.toggle('up',r.bottom<=W.top+20)}w.closest('.lq').classList.toggle('away',!!c&&j.hidden===false)}}
+ const j=$('#lqJ'),c=w.querySelector('.lq-c.s-cur');if(j){if(!c){j.hidden=true}else{const r=c.getBoundingClientRect();const vis=r.bottom>W.top+20&&r.top<W.bottom-20;j.hidden=vis;j.classList.toggle('up',r.bottom<=W.top+20)}}}
 function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
  if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');window.scrollTo(0,0)}}
  const D=lqData(),cur=D.nxI<0?null:LESSONS[D.nxI],cs=D.secs[D.cu],tD=LESSONS.filter(l=>S.learn[l.id]).length,an=ltAnim(),first=!T.querySelector('.lq')||T._away;
@@ -4672,15 +4684,15 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
  const goT=!cur?'Revisar aulas':tD?'Próxima aula':'Começar aula';
  T.innerHTML=`<div class="lt-bd" id="ltBd"></div><section class="lq" aria-label="Trilha de aulas">
  <header class="lq-h"><span class="lq-ti">${icon('graduation-cap')}Aulas</span><span class="lq-tot" title="Aulas concluídas"><i style="--v:${Math.round(tD*100/LESSONS.length)}"></i><b>${tD}</b>/${LESSONS.length}</span></header>
- <nav class="lq-u" aria-label="Ir para a unidade">${D.secs.map(s=>`<button type="button" data-u="${s.u}" class="lq-${s.pal}${s.dn===s.tot?' ok':''}">${s.dn===s.tot?icon('check'):'<i></i>'}${esc(LSHORT[s.k]||s.n)}</button>`).join('')}</nav>
+ <nav class="lq-u" aria-label="Ir para a unidade">${D.secs.map(s=>`<button type="button" data-u="${s.u}" class="lq-${s.pal}${s.dn===s.tot?' ok':''}">${s.dn===s.tot?icon('check'):`<em>${s.u+1}</em>`}${esc(LSHORT[s.k]||s.n)}</button>`).join('')}</nav>
  <div class="lq-co"><img src="av/lumi_n.webp" alt="Profa. Lumi" width="44" height="44"><p><span>${msg}</span></p></div>
  <div class="lq-w" id="lqW" tabindex="-1">${lqHTML(D)}</div>
  <button type="button" class="lq-j" id="lqJ" hidden aria-label="Ir para a aula atual" title="Ir para a aula atual">${icon('chevron-down')}</button>
- <footer class="lq-f"><div class="lq-sec lq-${cs.pal}" id="lqSec" data-u="${cs.u}" aria-live="polite"><small>Unidade ${cs.u+1} de ${D.secs.length} · ${cs.dn}/${cs.tot} aulas</small><b>${esc(cs.n)}</b></div>
+ <footer class="lq-f"><div class="lq-sec lq-${cs.pal}" id="lqSec" data-u="${cs.u}" aria-live="polite"><small>Capítulo ${cs.u+1} de ${D.secs.length} · ${cs.dn}/${cs.tot} aulas</small><b>${esc(cs.n)}</b></div>
  <div class="lq-b"><button type="button" class="lq-ls" id="ltList" aria-label="Lista de todas as aulas" title="Lista de todas as aulas">${icon('list')}</button><button type="button" class="lq-go" id="ltGo">${goT}</button></div></footer></section>`;
  try{fillIcons&&fillIcons(T)}catch(e){}
  const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else bd.replaceWith(LTB._h)}catch(e){console.warn(e)}
- const w=$('#lqW');w._D=D;ltSize();const sel=cur?w.querySelector('.lq-c.s-cur'):w.querySelector('.lq-tro');
+ const w=$('#lqW');w._D=D;ltSize();const sel=cur?w.querySelector('.lq-c.s-cur'):w.querySelector('.lq-tro');lrTrail._prev={...S.learn};lrTrail._prevCur=D.nxI;
  const ce=()=>lqGo(sel,false);ce();requestAnimationFrame(ce);
  const show=k=>{if(LTB&&LTB._p!==k){LTB._p=k;ltShow(k,1)}};ltShow(D.nxI<0?0:D.nxI,0);LTB&&(LTB._p=D.nxI<0?0:D.nxI);
  if(first&&an){const t=w.querySelector('.lq-t');t.classList.add('lq-in');setTimeout(()=>t.classList.remove('lq-in'),1400)}T._away=0;
@@ -4688,8 +4700,8 @@ function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
  let ht=0;const hv=e=>{const b=e.target.closest('.lq-c[data-lt]');clearTimeout(ht);ht=setTimeout(()=>show(b?+b.dataset.lt:(D.nxI<0?0:D.nxI)),b?120:260)};
  w.onmouseover=hv;w.onfocusin=hv;w.onmouseleave=hv;
  T.onclick=e=>{const g=e.target.closest('[data-lgo]');if(g){snd('click');lqPopX();lrOpen(+g.dataset.lgo);return}
-  const b=e.target.closest('.lq-c[data-lt]');if(b){snd('click');lqPop(b);return}if(!e.target.closest('.lt-pop'))lqPopX();
-  const u=e.target.closest('.lq-u [data-u]');if(u){snd('click');const s=D.secs[+u.dataset.u],tg=w.querySelector(`.lq-c[data-u="${s.u}"].s-cur`)||w.querySelector(`.lq-hd[data-u="${s.u}"]`);lqGo(tg,true,tg.classList.contains('lq-hd')?w.clientHeight-tg.getBoundingClientRect().height-24:null);return}
+  const b=e.target.closest('.lq-c[data-lt],.lq-c[data-x]');if(b){snd('click');lqPop(b);return}if(!e.target.closest('.lt-pop'))lqPopX();
+  const u=e.target.closest('.lq-u [data-u]');if(u){snd('click');const s=D.secs[+u.dataset.u],tg=w.querySelector(`.lq-c[data-u="${s.u}"].s-cur`)||w.querySelector(`.lq-hd[data-u="${s.u}"]`);lqPopX();lqGo(tg,true,tg.classList.contains('lq-hd')?12:null);return}
   if(e.target.closest('#lqJ')){snd('click');lqGo(sel,true);return}
   if(e.target.closest('#ltGo')){snd('click');lrOpen(cur?D.nxI:0);return}
   if(e.target.closest('#ltList')){snd('click');V.classList.add('lslist');window.scrollTo(0,0)}};
