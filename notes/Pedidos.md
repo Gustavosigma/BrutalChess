@@ -349,3 +349,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 18/12: desempenho (CPU ociosa Jogar 24→5%, Análise 18→1%, abas 2-4x mais rápidas), precisão 0% corrigida
 - 18/12: explicação de sacrifício certa; análise/Raio-X em 2º plano + retomada após atualizar; notificação nova (APK)
 - 18/12: brilhante não vale em posição já ganha (≥80% win, ~+2,7)
+- 18/12: brilhante exige peça (≥3) e não vale para lance único/obrigatório

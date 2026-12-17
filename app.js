@@ -2243,7 +2243,7 @@ function gameMode(H){const t=String((H&&H.TimeControl)||'').trim(),ev=String((H&
  Complicado (Tricky do Chess.com, dez/2026) é APROXIMAÇÃO: a regra deles depende de quantos jogadores do rating achariam o lance, dado que não temos. Lance que entrega mate forçado (antes não havia) é capivarada (erro se já estava perdido, PE<0,05).
  Teoria: posição da base de aberturas do Lichess, perda ≤0,05, não é mate e não vem logo após erro do rival. */
 /* versão do classificador (CLS_VERSION; subir a cada mudança de regra): classes guardadas no Raio-X (XC) só são reaproveitadas se foram feitas por esta versão */
-const CLS_VERSION=6,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
+const CLS_VERSION=7,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
 const CLV2={bestTol:0,exc:.02,good:.05,inacc:.10,mist:.20,greatGap:.15,brConf:.35,missOpp:.10,bookMax:.05,trkGap:.15,trkGap3:.10,brMin:.40};
 const clsLoss=(l,best,C=CLV2)=>best?'best':l<=C.exc?'excellent':l<=C.good?'good':l<=C.inacc?'inaccuracy':l<=C.mist?'mistake':'blunder';
 /* confiança do brilhante (0..1): tamanho do sacrifício, proximidade do melhor lance, se era lance único, e como fica a posição depois */
@@ -2268,7 +2268,7 @@ function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc
   const pl=loss[i-1]||0;let c,cf=0;
   const mA=e=>!!(e&&(e.m!=null?(side==='w'?e.m<0:e.m>0):(side==='w'?e.cp<=-10000:e.cp>=10000))),allowM=!isBest&&!mA(E.e)&&mA(N.e);
   if(f.book&&!f.mate&&l<=C.bookMax&&!['mistake','blunder','miss'].includes(cls[i-1]))c='book';
-  else if(!f.recap&&!f.mate&&f.p!=='k'&&(isBest||l<=tolB)&&after>=C.brMin&&(!won||(mt(E.e)&&!(L[1]&&mt(L[1].e))))&&f.sac>=2&&f.sk&&(cf=brConf(f.sac,isBest,l,tolB,gap,after))>=C.brConf)c='brilliant';
+  else if(!f.recap&&!f.mate&&f.p!=='k'&&(isBest||l<=tolB)&&after>=C.brMin&&(!won||(mt(E.e)&&!(L[1]&&mt(L[1].e))))&&f.sac>=3&&!(gap!=null&&gap>=.2)&&f.sk&&(cf=brConf(f.sac,isBest,l,tolB,gap,after))>=C.brConf)c='brilliant';
   else if(bestC&&gap!=null&&gap>=C.greatGap&&!won&&second<.9&&after>=.3&&!f.recap&&!f.mate&&f.n>1&&(!f.fc||gap>=.25))c='great';
   else{c=clsLoss(l,bestC,C);
    if((c==='inaccuracy'||c==='mistake'||c==='blunder')&&i>0&&pl>C.inacc){const pB=P(evs[i-1].e);if(before-pB>=C.missOpp&&after>=pB-.05&&l>=.5*(before-pB))c='miss'}
