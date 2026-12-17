@@ -777,8 +777,8 @@ document.addEventListener('click',e=>{const st=e.target.closest('[data-settings]
 /* ===== feat_arte: animação das peças, painel Aparência, temas especiais, notação ===== */
 const ARTE={man:0};let APD=null;
 const ATYPES=[['none','Nenhuma'],['slow','Lenta'],['med','Média'],['fast','Rápida'],['natural','Natural'],['arcade','Arcade'],['dyn','Dinâmica']];
-const ASPD={slow:380,med:240,fast:120,natural:320,arcade:210,dyn:260};
-const AEZ={slow:'cubic-bezier(.25,.46,.3,1)',med:'cubic-bezier(.22,.5,.28,1)',fast:'cubic-bezier(.2,.55,.3,1)',natural:'cubic-bezier(.52,.04,.2,1)',arcade:'cubic-bezier(.27,1.34,.5,1)',dyn:'cubic-bezier(.16,1,.3,1)'};
+const ASPD={slow:380,med:200,fast:120,natural:320,arcade:210,dyn:260};
+const AEZ={slow:'cubic-bezier(.25,.46,.3,1)',med:'cubic-bezier(.45,.05,.55,.95)',fast:'cubic-bezier(.2,.55,.3,1)',natural:'cubic-bezier(.52,.04,.2,1)',arcade:'cubic-bezier(.27,1.34,.5,1)',dyn:'cubic-bezier(.16,1,.3,1)'};
 const ARMQ=matchMedia('(prefers-reduced-motion: reduce)');
 const atypeOf=s=>s.anim===false?'none':s.atype&&s.atype!=='none'?s.atype:s.speed<=150?'fast':s.speed>=320?'slow':'med';
 /* transição de um lance: Natural acelera e freia como a mão; Arcade passa um pouco e volta; Dinâmica sai rápido, freia longo e deixa um vulto */

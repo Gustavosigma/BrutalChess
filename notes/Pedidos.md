@@ -351,3 +351,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 18/12: brilhante não vale em posição já ganha (≥80% win, ~+2,7)
 - 18/12: brilhante exige peça (≥3) e não vale para lance único/obrigatório
 - 18/12: Puzzles abre mais rápido (250→~170ms), bugs de clique rápido corrigidos, tabuleiro maior
+- 16/12 Dono: ver tudo do chess.com no Edge, foco em animações; não abrir/fechar a janela. Entregue: medição de animações e telas (bots, puzzles, análise) em Chesscom-Referencia.md.
+- 17/12 Animação de lance padrão alinhada ao chess.com (med: 200 ms, ease-in-out simétrico) em dev/src.html + index.full.html; build via split.py. Aulas do BrutalChess já têm rastro/brilho na captura; comparação de textos e "+1" ainda pendente. Não commitado.
