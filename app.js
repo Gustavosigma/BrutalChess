@@ -2000,7 +2000,7 @@ function pzMove(f,t,p){const exp=PS.sol[PS.step];const c2=new Chess(PS.c.fen());
  if(ok){PS.c.move({from:f,to:t,promotion:p});sndMove(m,PS.c);bPz.badge={sq:t,c:PS.step===PS.sol.length-1?'best':'great'};bPz.set(PS.c.fen(),[f,t]);PS.step++;
   if(PS.step>=PS.sol.length)return pzSolved();PS.busy=true;pzCoach.say(rnd(['Correto. Continue.','Isso. Qual o próximo?','Exato. Continue.']),'h','good');{const c0=PS.c;setTimeout(()=>{if(PS.c!==c0){PS.busy=false;return}bPz.badge=null;pzApply(PS.sol[PS.step]);PS.step++;PS.busy=false},480)}}
  else{bPz.badge={sq:t,c:'mistake'};bPz.set(c2.fen(),[f,t]);setTimeout(()=>snd('wrong'),60);bPz.flash();PS.busy=true;
-  if(!PS.failed){PS.failed=true;mascotReact('a');if(PS.mode==='rated'||PS.mode==='mates')pzRate(0);S.pst=0;S.pf++;save();pzStats()}
+  if(!PS.failed){PS.failed=true;mascotReact('a');if(PS.mode==='rated'||PS.mode==='mates')pzRate(0);S.pst=0;S.pf++;save();pzStats();try{const dl=$('#pcDl'),d=Math.round(PS.delta||0);if(dl&&d<0){dl.textContent=d;dl.className='dl on neg'}}catch(e){}}
   if(PS.mode==='rush'){rushStrike();return}
   pzCoach.say(rnd(['Não é esse. Observe as peças do adversário.','Quase. Comece por xeques e capturas.','Não funciona. Tente outra ideia.']),'s','bad');
   {const c0=PS.c;setTimeout(()=>{if(PS.c!==c0)return;bPz.badge=null;const h=PS.c.history({verbose:true}),l=h[h.length-1];bPz.set(PS.c.fen(),l&&[l.from,l.to]);PS.busy=false},800)}}}

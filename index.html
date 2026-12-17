@@ -5055,6 +5055,20 @@ html body #learnRun #learnCoach .cb::before{content:""!important;display:block!i
 @keyframes lrOk{0%{transform:scale(.96)}100%{transform:none}}
 #learnRun .xbar::after{transition:opacity .4s,transform .35s cubic-bezier(.34,1.56,.64,1)}
 #learnRun .xbar.fin::after{transform:rotate(45deg) scale(.92)}
+/* Puzzles: balão branco igual à lição, rating com delta em pílula, opções no rodapé */
+html body.pzcc #v-puzzles #pcBub{background:#fff;color:#312E2B;box-shadow:0 1px 0 #0000001a,0 6px 16px -8px #000a;border-radius:10px;font:500 15px/1.4 var(--font);padding:11px 14px 12px}
+html body.pzcc #v-puzzles #pcBub::before{border-right-color:#fff}html body.pzcc #v-puzzles #pcBub::after{display:none}
+html body.pzcc #v-puzzles #pcBub .hd{color:#312E2B;font:700 15px/1.2 var(--font)}
+html body.pzcc #v-puzzles #pcBub .ms{color:#5c5955}html body.pzcc #v-puzzles #pcBub .ms b{color:#312E2B}
+html body.pzcc #v-puzzles #pcTop.ok #pcBub,html body.pzcc #v-puzzles #pcTop.bad #pcBub{box-shadow:0 1px 0 #0000001a,0 6px 16px -8px #000a}
+html body.pzcc #v-puzzles #pcTop.bad #pcBub{animation:lrNo .36s cubic-bezier(.36,.07,.19,.97)}
+html body.pzcc #v-puzzles #pcBub .pcsw.w{border-color:#b9b6b0}
+html body.pzcc #v-puzzles #pcStats .rt{font:800 30px/1 var(--font);letter-spacing:-.5px}
+html body.pzcc #v-puzzles #pcStats .dl{padding:4px 7px;border-radius:6px;background:#5D99482e;color:#8fd06a;transform:translateY(4px);transition:opacity .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+html body.pzcc #v-puzzles #pcStats .dl.on{transform:none}html body.pzcc #v-puzzles #pcStats .dl.neg{background:#E028282e;color:#ff8a7e}
+html body.pzcc #v-puzzles #pcBf{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:981px){html body.pzcc #v-puzzles:not(.trail) #pcLvl{display:none}html body.pzcc #v-puzzles .pcOpt{margin-top:auto!important;padding-top:10px;border-top:1px solid #ffffff0a}}
+@media (prefers-reduced-motion:reduce){html body.pzcc #v-puzzles #pcTop.bad #pcBub{animation:none}}
 /* Fim da aula */
 #lrEnd{margin:18px 16px 4px;padding:18px 16px 16px;border-radius:10px;background:#00000026;box-shadow:inset 0 1px 0 #ffffff0a;text-align:center}
 #lrEnd .le-st{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:52px;margin-bottom:10px}
@@ -5381,4 +5395,4 @@ html body #learnRun #learnCoach .cb::before{content:""!important;display:block!i
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=6d91c943"></script>
+<script src="app.js?v=44f7b42d"></script>
