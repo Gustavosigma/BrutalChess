@@ -5682,9 +5682,10 @@ function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.m
  const row=bw.parentElement.classList.contains('evw')?bw.parentElement:null;const ex=row?Math.max(0,row.offsetWidth-bw.offsetWidth):0;
  const vis=s=>{const e=document.querySelector(s);return e&&!e.hidden&&e.offsetParent?e.offsetHeight+6:0};
  const sideMin=!mob?0:m==='game'?vis('#postRow')+vis('#liveRow')+vis('#plNav')+vis('#netRow'):m==='an'?(typeof rvSideMin==='function'?rvSideMin():52):m==='lesson'?Math.round(Math.min(230,Math.max(176,H*.31))):0;
- const availW=main.clientWidth-ph-(desk?Math.min(460,Math.max(380,(main.clientWidth-ph)*.32))+28:0),availH=H-pv-(mob?6:0)-sideMin;
+ const sw=desk&&m==='an'?Math.round(Math.min(460,Math.max(340,(main.clientWidth-ph)*.36))):0;if(sw)lset(play,'--sw',sw+'px');
+ const availW=main.clientWidth-ph-(desk?(sw?sw+24:Math.min(460,Math.max(380,(main.clientWidth-ph)*.32))+28):0),availH=H-pv-(mob?6:0)-sideMin;
  for(let pass=0;pass<2;pass++){const other=col.offsetHeight-bw.offsetHeight;let bs=Math.floor(Math.min(availW-ex,availH-other,desk?980:9999));bs=Math.max(bs,mob?180:320);lset(col,'width',(bs+ex)+'px');lset(col,'max-width','none')}
- if(desk&&side)lset(side,'height',Math.min(H-pv,Math.max(col.offsetHeight,420))+'px')}
+ if(desk&&side)lset(side,'height',(sw?H-pv:Math.min(H-pv,Math.max(col.offsetHeight,420)))+'px')}
 let layRaf=0;function layQ(){if(layRaf)return;layRaf=requestAnimationFrame(()=>{layRaf=0;try{layFit()}catch(e){}})}
 addEventListener('resize',layQ);addEventListener('orientationchange',()=>setTimeout(layQ,250));addEventListener('hashchange',()=>setTimeout(layQ,30));
 if(window.visualViewport)visualViewport.addEventListener('resize',layQ);
