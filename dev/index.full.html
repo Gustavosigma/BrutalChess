@@ -7642,6 +7642,11 @@ function clsFeats(fens,moves,evs,book){return moves.map((mv,i)=>{const f={u:mv.f
  Object.defineProperty(f,'sac',{get:()=>s??(s=new Chess(fens[i]).in_check()?sacInfo(fens[i],mv):Math.max(sacInfo(fens[i],mv),leftHang(fens[i],mv),pv&&pv.length?pvSac(fens[i],mv,pv):pvSac(fens[i],mv,moves.slice(i+1,i+7).map(x=>x.from+x.to+(x.promotion||'')))))});
  Object.defineProperty(f,'sk',{get:()=>sk??(sk=sacKeep(fens[i],mv,pv))});Object.defineProperty(f,'thr',{get:()=>th??(th=trkThreat(fens[i],mv))});
  Object.defineProperty(f,'fc',{get:()=>fc??(fc=mv.captured&&seeSq(fens[i],mv.to)>=2?1:0)});Object.defineProperty(f,'n',{get:()=>nl??(nl=new Chess(fens[i]).moves().length)});return f})}
+/* material que quem joga realmente entrega na linha (lance + resposta do motor, n meios-lances): peças dele capturadas, menos as trocadas de volta pelo mesmo tipo.
+   → [{p,sq}] da mais valiosa para a menos (19.e5 da Imortal: [{p:'r',sq:'a1'}], não o peão que andou) */
+function sacGiven(fen,ucis,n){const c=new Chess(fen),s=c.turn(),lost=[],got={};for(const u of (ucis||[]).slice(0,n)){let m;try{m=c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})}catch(e){m=null}if(!m)break;
+  if(m.captured){if(m.color===s)got[m.captured]=(got[m.captured]||0)+1;else lost.push({p:m.captured,sq:m.to})}}
+ const V={p:1,n:3,b:3,r:5,q:9};lost.sort((a,b)=>V[b.p]-V[a.p]);return lost.filter(x=>{if(got[x.p]){got[x.p]--;return false}return true})}
 /*==CLS:END==*/
 const anElo=D=>{const H=D.H||{},me=+(typeof S!=='undefined'&&S.cr)||0,d=v=>+v||0;let w=d(H.WhiteElo),b=d(H.BlackElo);if(!w&&!b){const x=me||1200;w=b=x}else{if(!w)w=b;if(!b)b=w}return{w,b}};
 /* Livro (16/12): além da base local (aberturas nomeadas do Lichess, ~12 mil posições), conta como teoria a posição que aparece em
@@ -7796,6 +7801,7 @@ function cwDelta(f0,f1,s){const a=cwMat(f0),b=cwMat(f1),o=s==='w'?'b':'w',lost={
 const cwTrade=d=>{const L=cwList(d.lost),G=cwList(d.got);return L?(G?`${L} por ${G}`:L):''};
 function cwWord(e,s){if(!e)return '';if(e.m!=null)return (e.m>0)===(s==='w')?'mate a favor':'mate contra';const c=(s==='w'?1:-1)*(e.cp||0)/100;return c>=3?'vantagem decisiva':c>=1.5?'vantagem clara':c>=.6?'leve vantagem':c>-.6?'igualdade':c>-1.5?'leve desvantagem':c>-3?'desvantagem clara':'posição perdida'}
 const cwLn=(f,pv,n)=>rvLineTxt(f,pv,n).replace(/O-O(-O)?/g,m=>m.replace(/-/g,'\u2011')).replace(/(\d+\.(?:\.\.)?) /g,'$1\u00a0');
+const sacTxt=(gv,pc)=>!gv.length?pcAN(pc):gv.length===1?pcAN(gv[0].p)+' de '+gv[0].sq:gv[0].p===gv[1].p?(pcA(gv[0].p)==='a'?'as duas ':'os dois ')+CWP[gv[0].p][1]:pcAN(gv[0].p)+' e '+pcAN(gv[1].p);
 function cwWhy(D,i){if(!D||!D.moves[i])return null;const C=D._cw||(D._cw={}),key=i+':'+D.cls[i];if(key in C)return C[key];let r=null;try{r=cwCore(D,i)}catch(e){r=null}return C[key]=r}
 function cwCore(D,i){const mv=D.moves[i],k=D.cls[i],s=mv.color;const pre=D.evs[i]||{},post=D.evs[i+1]||{};if(!pre.e||!post.e)return null;
  const f0=D.fens[i],f1=D.fens[i+1];if(new Chess(f1).in_checkmate())return null;const u=mv.from+mv.to+(mv.promotion||'');
@@ -7823,7 +7829,8 @@ function cwCore(D,i){const mv=D.moves[i],k=D.cls[i],s=mv.color;const pre=D.evs[i
   return out(`Único lance que mantém ${wB} (${evTxt(post.e)}). A segunda opção, ${rvB(a2)}, levava a ${w2} (${evTxt(l2.e)}).`,`Único lance: ${a2} dava ${evTxt(l2.e)}`,`Era o único lance. A segunda opção, ${rvSpk(a2)}, levava a ${w2}.`)}
  if(k==='brilliant'){const P=cwRun(f1,ppv,4),dP=cwDelta(f0,P.fen,s),rl=P.e?cwLn(f1,ppv,P.e):'';if(!rl)return null;
   const res=dP.net>0?`${v('ganha','ganham')} ${cwList(dP.got)}`:dP.net>=0?`${v('recupera','recuperam')} o material`:`${v('fica','ficam')} com ${-dP.net} ponto${dP.net<-1?'s':''} de material a menos, mas com ${cwWord(post.e,s)}`;
-  return out(`Entrega ${pcAN(mv.piece)}. Melhor defesa: ${rvB(rl)}; ${who} ${res} (${evTxt(post.e)}).`,`Entrega ${pcAN(mv.piece)} e ${res}`,`Entrega ${pcAN(mv.piece)}, e ${who} ${res}.`)}
+  const gv=sacGiven(f0,[u].concat(ppv),P.e+1).filter((x,j,a)=>j<2&&(j===0||VAL[x.p]>=3)),ent=sacTxt(gv,mv.piece);
+  return out(`Entrega ${ent}. Melhor defesa: ${rvB(rl)}; ${who} ${res} (${evTxt(post.e)}).`,`Entrega ${ent} e ${res}`,`Entrega ${ent}, e ${who} ${res}.`)}
  return null}
 /* fases: abertura / meio-jogo / final */
 function rvPhases(D){if(D._rph)return D._rph;const n=D.moves.length;let lb=-1;D.cls.forEach((k,i)=>{if(k==='book')lb=i});const oe=Math.min(n,Math.max(lb+1,Math.min(16,n)));
