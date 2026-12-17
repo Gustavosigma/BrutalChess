@@ -4956,6 +4956,8 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 @media (min-width:981px){html body #learnRun #learnBtns{flex-wrap:nowrap!important}html body #learnRun #learnBtns .btn:not(.pri){flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px;white-space:nowrap;justify-content:center}}
 /* bugs 17/12: revisão da análise — nada abaixo de 13px */
 html body.cockpit[data-lay=an] #anRun #anTabs button,html body #anRun #anTabs button,html body #anRun #anOpen span,html body #anRun .rvs-ph span,html body #anRun .rvphc small,html body #anRun .rvdp,html body #anRun #rvMore button,html body #anRun .player .nm small{font-size:13px!important}
+/* bugs 17/12: "Bot Personalizado" numa linha só no cabeçalho */
+html body .mux-cus .mux-sht{min-width:0}html body .mux-cus .mux-sht b{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}@media (min-width:701px){html body .mux-cus .mux-sht b{font-size:15px!important}}
 /* bugs 17/12: toasts fora dos controles (topo no celular, canto superior direito no PC) */
 html body #toasts{top:calc(66px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important;width:min(92vw,380px)!important}
 @media (min-width:981px){html body #toasts{top:16px!important;left:auto!important;right:16px!important;transform:none!important;align-items:flex-end!important;width:auto!important}}
