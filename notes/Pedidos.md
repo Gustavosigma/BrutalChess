@@ -378,3 +378,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 17/12 Puzzles: balão branco igual à lição (✓/✕ + tremida no erro), rating 30px com delta em pílula (+ verde / − vermelho, agora também no erro), barra de nível com transição, chip de nível duplicado oculto no PC, Tema/Próximo automático no rodapé.
 - 18/12: Aulas em capítulos próprios, revisão e marco, 5 bugs corrigidos
 - 17/12 Amigos: estado vazio único (ícone, título, texto, Entrar + Adicionar amigo) no lugar de 2 caixas repetidas. Testes 33/33; sweep sem overflow (Edge com 3 abas extras do BrutalChess deu OOM de WASM, ambiente).
+- 17/12 Aura: professora pula no acerto e balança no erro; linhas de amigos com hover/press de mola; Rush ganhou botão Começar no rodapé do painel (antes vazio no PC). Medidas do Rush do chess.com nas notas.

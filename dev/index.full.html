@@ -5087,6 +5087,14 @@ html body.pzcc #v-puzzles #pcStats .dl.on{transform:none}html body.pzcc #v-puzzl
 html body.pzcc #v-puzzles #pcBf{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:981px){html body.pzcc #v-puzzles:not(.trail) #pcLvl{display:none}html body.pzcc #v-puzzles .pcOpt{margin-top:auto!important;padding-top:10px;border-top:1px solid #ffffff0a}}
 @media (prefers-reduced-motion:reduce){html body.pzcc #v-puzzles #pcTop.bad #pcBub{animation:none}}
+/* Professora reage: pulinho no acerto, balanço no erro (só no momento, repouso parado) */
+#learnRun #learnCoach.au-ok>img{animation:auHop .5s cubic-bezier(.3,1.6,.5,1)!important}
+#learnRun #learnCoach.au-no>img{animation:auNo .45s ease-in-out!important}
+@keyframes auHop{0%{transform:none}35%{transform:translateY(-7px) scale(1.04)}70%{transform:translateY(1px) scale(.99)}100%{transform:none}}
+@keyframes auNo{20%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}100%{transform:none}}
+.am-row.click{transition:background .15s,transform .2s cubic-bezier(.34,1.56,.64,1)}.am-row.click:hover{background:#ffffff08}.am-row.click:active{transform:scale(.985)}
+#lrEnd .le-nx{transition:background .15s}
+@media (prefers-reduced-motion:reduce){#learnRun #learnCoach.au-ok>img,#learnRun #learnCoach.au-no>img{animation:none!important}.am-row.click:active{transform:none}}
 /* Fim da aula */
 #lrEnd{margin:18px 16px 4px;padding:18px 16px 16px;border-radius:10px;background:#00000026;box-shadow:inset 0 1px 0 #ffffff0a;text-align:center}
 #lrEnd .le-st{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:52px;margin-bottom:10px}
@@ -13851,7 +13859,7 @@ function act(mode){const a=document.getElementById('pcAct');if(!a)return;const B
  a.className='m-'+mode;
  if(mode==='done'){const r=PS.rev;a.innerHTML=`<button type="button" class="ar" data-pc="back" aria-label="Lance anterior"${r&&r.i>0?'':' disabled'}>${ic('chevron-left')}</button><button type="button" class="ar" data-pc="fwd" aria-label="Próximo lance"${r&&r.i<r.L.length-1?'':' disabled'}>${ic('chevron-right')}</button>`+B('retry','rotate-ccw','Reiniciar')+B('an','search','Análise')+`<button type="button" class="go" data-pc="next">Próximo${ic('chevron-right')}</button>`}
  else if(mode==='rush')a.innerHTML=opt+B('hint','lightbulb','Dica');
- else if(mode==='idle')a.innerHTML=opt;
+ else if(mode==='idle')a.innerHTML=opt+`<button type="button" class="go" data-pc="rush">${ic('play')}Começar</button>`;
  else if(mode==='empty')a.innerHTML=opt+`<button type="button" class="go" data-pc="rated">Resolver puzzles</button>`;
  else a.innerHTML=opt+B('hint','lightbulb','Dica')+B('sol','eye','Solução')+B('next','chevron-right','Próximo');
  typeof fillIcons==='function'&&fillIcons(a)}
@@ -13914,7 +13922,7 @@ window.__lvUp=lvUp;
 {const _t=toast;toast=function(t,s,k){if(k==='xp'&&curView==='puzzles'&&document.body.classList.contains('pzcc')&&/^Puzzle resolvido/.test(s||''))return;return _t.apply(this,arguments)}}
 document.addEventListener('click',e=>{const b=e.target.closest('#pcAct [data-pc]');if(b){const k=b.dataset.pc,q=s=>document.getElementById(s);try{snd('click')}catch(x){}
   if(k==='hint')q('pzHint').click();else if(k==='sol')q('pzSol').click();else if(k==='back'){q('pzRB').click();act('done')}else if(k==='fwd'){q('pzRF').click();act('done')}
-  else if(k==='opt')document.body.classList.add('pcopt');else if(k==='an')q('pzAnalyze').click();else if(k==='next'){const dl=q('pcDl');dl&&(dl.className='dl');q('pzNext').click()}
+  else if(k==='opt')document.body.classList.add('pcopt');else if(k==='rush')startRush();else if(k==='an')q('pzAnalyze').click();else if(k==='next'){const dl=q('pcDl');dl&&(dl.className='dl');q('pzNext').click()}
   else if(k==='rated'){const x=document.querySelector('#pzModes [data-m="rated"]');x&&x.click()}
   else if(k==='retry'&&PS.p){clearTimeout(PS.autoT);pzLoad(PS.p,PS.id,false);PS.failed=true;PS.retry=true;bub('',sideTxt(),'Tente de novo, agora sem ajuda.')}return}
  if(e.target.closest('#pcLvl')){document.body.classList.remove('pcopt');const x=document.getElementById('pzToTrail');x&&x.click();return}
