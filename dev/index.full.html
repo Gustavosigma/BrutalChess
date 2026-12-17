@@ -4954,6 +4954,8 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 #lrTrail .lt-w{-webkit-mask-image:linear-gradient(transparent,#000 26px);mask-image:linear-gradient(transparent,#000 26px)}
 @media (max-width:980px){html body.lock #learnRun #learnCoach{padding-bottom:22px!important}html body #learnCoach .cb .tx,html body #learnCoach .cb .tx .sn{font-size:15px!important;line-height:1.4!important}}
 @media (min-width:981px){html body #learnRun #learnBtns{flex-wrap:nowrap!important}html body #learnRun #learnBtns .btn:not(.pri){flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px;white-space:nowrap;justify-content:center}}
+/* bugs 17/12: revisão da análise — nada abaixo de 13px */
+html body.cockpit[data-lay=an] #anRun #anTabs button,html body #anRun #anTabs button,html body #anRun #anOpen span,html body #anRun .rvs-ph span,html body #anRun .rvphc small,html body #anRun .rvdp,html body #anRun #rvMore button,html body #anRun .player .nm small{font-size:13px!important}
 /* bugs 17/12: toasts fora dos controles (topo no celular, canto superior direito no PC) */
 html body #toasts{top:calc(66px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important;width:min(92vw,380px)!important}
 @media (min-width:981px){html body #toasts{top:16px!important;left:auto!important;right:16px!important;transform:none!important;align-items:flex-end!important;width:auto!important}}
@@ -7667,7 +7669,7 @@ function anAuto(on){clearInterval(AN.autoT);AN.autoT=null;$('#anPlay').innerHTML
 $('#anPlay').onclick=()=>{snd('click');anAuto(!AN.autoT)};
 const anNav=k=>{const D=AN.data;if(!D)return;if(AN.var&&k==='prev'){AN.var.c.undo();AN.var.line.pop();if(!AN.var.line.length){anShow();return}varDraw();return}const n=D.fens.length-1;AN.ply=k==='first'?0:k==='last'?n:k==='prev'?Math.max(0,AN.ply-1):Math.min(n,AN.ply+1);anShow()};
 $$('[data-nav]').forEach(b=>b.onclick=()=>anNav(b.dataset.nav));
-document.addEventListener('keydown',e=>{if(curView!=='analise'||$('#anRun').hidden||$('#anRun').classList.contains('rvsum')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='Home'||e.key==='End'){e.preventDefault();anNav(e.key==='Home'?'first':'last')}if(e.key==='ArrowLeft'){e.preventDefault();anNav('prev')}if(e.key==='ArrowRight'){e.preventDefault();anNav('next')}});
+document.addEventListener('keydown',e=>{if(curView==='analise'&&e.key==='ArrowRight'&&!$('#anRun').hidden&&$('#anRun').classList.contains('rvsum')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){const g=$('#rvGo');if(g&&g.offsetParent){e.preventDefault();g.click()}return}if(curView!=='analise'||$('#anRun').hidden||$('#anRun').classList.contains('rvsum')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='Home'||e.key==='End'){e.preventDefault();anNav(e.key==='Home'?'first':'last')}if(e.key==='ArrowLeft'){e.preventDefault();anNav('prev')}if(e.key==='ArrowRight'){e.preventDefault();anNav('next')}});
 $('#anFlip').onclick=()=>{bAn.setFlip(!bAn.flip);anNames();anShowEval()};
 const anRetryFn=()=>{const D=AN.data;if(!D||AN.ply<1)return;AN.ply--;anShow();AN.retry=true;bAn.arrows=[];bAn.badge=null;bAn.render();anCoach.say(`${AN.drill?`<b>Erro ${AN.drillI+1} de ${AN.drill.length}.</b> `:''}Sua vez: encontre um lance melhor para ${D.moves[AN.ply].color==='w'?'as brancas':'as pretas'}.`,'t','info');rvBarSet()};
 $('#anRetry').onclick=anRetryFn;
