@@ -348,3 +348,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 17/12: fim de partida sem pulo, modal com animação, ícones novos, bolinhas persistem, slider sem piscar + raio na barra, PC sem rolagem
 - 18/12: desempenho (CPU ociosa Jogar 24→5%, Análise 18→1%, abas 2-4x mais rápidas), precisão 0% corrigida
 - 18/12: explicação de sacrifício certa; análise/Raio-X em 2º plano + retomada após atualizar; notificação nova (APK)
+- 18/12: brilhante não vale em posição já ganha (≥80% win, ~+2,7)
