@@ -53,3 +53,16 @@ Revisão de partida (Game Review: brilhante/!!, classificações, linha de avali
 - Ordem: rei → dama → torre → bispo → cavalo → peão (1 casa, 2 casas, captura na diagonal com estrela, promoção: janela vertical branca com Dama/Cavalo/Torre/Bispo + ×) → en passant → capturar peça de graça (dama pega peão desprotegido; "Mas… e se uma torre estiver protegendo?") → escolher qual capturar (3 quizzes) → xeque (bispo, peão).
 - Tom: frases curtas, elogio variado ("Muito bem!", "Isso mesmo", "Boa escolha", "Excelente! Você está aprendendo muito rápido"), pergunta antes de explicar ("Você consegue usar a torre...?"). Ao fim de cada aula abre página de conquistas (`/awards/...`).
 - Estado entre aulas: lembra a próxima ("Próxima Aula").
+
+## Game Review do chess.com — Partida da Ópera (medido 17/12, conta logada)
+Resumo: Brancas **98,8** / Pretas **70,4**. Brancas: Brilhante 3, Excelente 1, Livro 3, Melhor 8, Ótimo 2, Imprecisão/Erro/Gafe 0. Pretas: Livro 2, Melhor 3, Ótimo 4, **Erro 6**, Gafe 0.
+Seu motor (mesma partida): Brancas 98,7 / Pretas 82,7; Brilhante 1 (só Db8+), Pretas 3 imprecisões + 1 gafe.
+Lance a lance (chess.com): 3.d4 Livro · 3...Bg4 Erro · 4...Bxf3 Erro · 6...Nf6 Erro · 7.Qb3 Ótimo(great_find) · 9...b5 Erro · **10.Nxb5 Brilhante (+6,41, "o cavalo foi sacrificado")** · 10...cxb5 Ótimo · 11.Bxb5+ Melhor · 11...Nbd7 Ótimo · 12.O-O-O Melhor · 12...Rd8 Ótimo · **13.Rxd7 Brilhante (+9,84, torre sacrificada)** · 13...Rxd7 Erro (+10,4, "havia maneira melhor de capturar") · 14.Rd1 Melhor · 14...Qe6 Ótimo · 15.Bxd7+ Melhor ("garfo") · 15...Nxd7 Erro (M2) · **16.Qb8+ Brilhante (M1, "dama sacrificada para o xeque-mate")** · 16...Nxb8 **Forçado** · 17.Rd8# Melhor.
+Categorias do chess.com: Brilhante, Excelente(!), Traiçoeiro, Livro, Melhor, Ótimo, Bom, Imprecisão, Erro, Chance Perdida, Capivarada(gafe), **Forçado** (única opção). Só alguns lances ganham ícone na lista (book, mistake, great_find, Brilliant).
+Motor do chess.com na análise: Stockfish 19 Lite, profundidade 18–20, 3 linhas.
+
+### Diferenças a corrigir no seu motor (hipóteses, ainda não aplicadas)
+1. **Brilhante em posição já ganha:** `classifyCore` só aceita brilhante com `won` (≥95%) se for mate único (`mt(E.e)` e 2ª linha sem mate). O chess.com marca Txd7 (+9,8) e Cxb5 como brilhantes mesmo muito à frente. Nxb5 também não saiu: investigar `f.sac`, `f.sk`, `brConf` (mostrar `det[i].cf`).
+2. **Perdedor em posição decidida:** chess.com marca Erro em lances do lado perdedor que trocam a melhor recaptura (Pretas 6 erros, 70,4%); o seu motor satura por win% e dá só 82,7%. A precisão do vencedor bate (98,7 vs 98,8).
+3. **Forçado** não existe no seu motor (única opção legal/única que evita perda).
+4. Fim de partida: chess.com mostra coroa verde no rei vencedor e rei caído vermelho (casa rosada) no mateado — **implementado** no tabuleiro (dev/index.full.html: `drawBadge`, `ENDWIN/ENDMATE`, `__endMk`).
