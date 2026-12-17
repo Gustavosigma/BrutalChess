@@ -5103,6 +5103,18 @@ body{background:#0b0d11!important}
 .lt-rl{opacity:.28}
 .lt-tr{filter:drop-shadow(0 6px 8px #0006)}
 @media (prefers-reduced-motion:reduce){.ltm .md{transition:none}}
+
+/* chão isométrico (losangos), peças decorativas e balão "Próxima" que pula */
+.ltp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='60' viewBox='0 0 104 60'%3E%3Cpath d='M52 1 L103 30 L52 59 L1 30 Z' fill='rgba%28255%2C255%2C255%2C.045%29' stroke='rgba%280%2C0%2C0%2C.32%29' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='60' viewBox='0 0 104 60'%3E%3Cpath d='M52 1 L103 30 L52 59 L1 30 Z' fill='rgba%28255%2C255%2C255%2C.045%29' stroke='rgba%280%2C0%2C0%2C.32%29' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:104px 60px;background-position:66px var(--fy,0px),118px calc(var(--fy,0px) + 30px);background-repeat:repeat}
+.ltp>svg{opacity:0;pointer-events:none}
+.lt-dec{position:absolute;width:0;height:0;pointer-events:none;z-index:1}
+.lt-dec::before{content:"";position:absolute;left:-30px;top:-8px;width:60px;height:22px;border-radius:50%;background:radial-gradient(#0009,#0000 70%)}
+.lt-dec img{position:absolute;left:-30px;bottom:-5px;width:60px;height:60px;filter:grayscale(1) brightness(1.5) contrast(.9) drop-shadow(0 2px 1px #0006);opacity:.88}
+.ltm .lb{display:none}
+.ltm.nx::after{content:"Próxima";position:absolute;left:50%;bottom:calc(50% + 26px);transform:translateX(-50%);padding:5px 13px;border-radius:10px;background:#fff;color:#1b1f26;font:800 13px/1 var(--font);white-space:nowrap;box-shadow:0 5px 14px #0006;animation:ltBob 1s cubic-bezier(.5,0,.5,1) infinite;z-index:4}
+@keyframes ltBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+@media (prefers-reduced-motion:reduce){.ltm.nx::after{animation:none}}
+.lt-w .lt-c,.lt-w .lt-co{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 
 
@@ -5393,4 +5405,4 @@ body{background:#0b0d11!important}
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=1ee034c4"></script>
+<script src="app.js?v=f4eefcb5"></script>
