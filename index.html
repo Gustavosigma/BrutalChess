@@ -4944,6 +4944,8 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
  html body.cockpit[data-lay=an] #anHd{padding:9px 14px}
  #anNav4 button{height:40px}
 }
+/* PC: tela de jogar (escolha de bot) cabe em 100vh, sem rolar a página; só a lista de bots rola */
+@media (min-width:1025px){html:has(#v-jogar.setup:not([hidden])) main,html:has(#v-puzzles:not([hidden])>.play) main,html:has(#learnRun:not([hidden])) main,html:has(#v-aberturas:not([hidden])) main:not(#_a):not(#_b):not(#_c){padding-bottom:0!important}#v-jogar.setup:not([hidden]),#v-puzzles:not([hidden]),.view:has(#learnRun:not([hidden])){padding-bottom:0!important}}
 </style>
 
 <div class="app">
@@ -5227,4 +5229,4 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=321a1cca"></script>
+<script src="app.js?v=c7b81315"></script>

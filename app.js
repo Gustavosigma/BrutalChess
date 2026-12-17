@@ -560,7 +560,9 @@ function Board(el,o={}){
  const drawPre=()=>{const Q=b.preQ&&b.preQ.length?b.preQ:b.pre?[b.pre]:[];const V=Q.length?(b.preQ&&b.preQ.length?b.vState():(()=>{const P=Object.assign({},b.P),org={};for(const k in P)org[k]=k;const[f,t]=b.pre;if(P[f]){P[t]=P[f];org[t]=f;delete P[f];delete org[f]}return {P,org}})()):null;const at={};if(V)for(const t in V.org)at[V.org[t]]=t;
  for(const sq in b.els){const e=b.els[sq];if(!e)continue;const dest=V?at[sq]:sq;if(V&&dest&&dest!==sq){if(!e.classList.contains('pm')){e.classList.add('pm');e.style.transition='transform .12s ease'}place(e,dest)}else if(e.classList.contains('pm')){e.classList.remove('pm');e.style.transition='transform .16s ease';place(e,sq)}e.classList.toggle('pmcap',!!(V&&!dest))}};
  b.render=()=>{drawHL();drawArrows();drawBadge();drawPre()};
- b.set=(fen,last,opt={})=>{if(BRC&&BRC.b===b)brStop();b.mode=null;if(fen!==b.fen){b.ua=[];b.uc={}}const keep=drag&&drag.moved&&b.sel;b.fen=fen;b.P=parseFen(fen);b.last=last||null;b.sel=keep&&b.P[keep]===(drag.pe&&drag.pe.dataset.p)?keep:null;b.check=null;
+ b.set=(fen,last,opt={})=>{if(BRC&&BRC.b===b)brStop();b.mode=null;if(fen!==b.fen){b.ua=[];b.uc={}}const keep=drag&&drag.moved&&b.sel,os=b.sel,op=os&&b.P[os];b.fen=fen;b.P=parseFen(fen);b.last=last||null;b.sel=keep&&b.P[keep]===(drag.pe&&drag.pe.dataset.p)?keep:null;
+  /* peça selecionada continua selecionada quando o adversário joga (pontos recalculados) */
+  if(!b.sel&&os&&op&&!o.static&&b.P[os]===op&&(fen.split(' ')[1]===op[0])&&!(b.preQ&&b.preQ.length)&&(!o.can||o.can())){b.sel=os;if(!b._dests(os).length)b.sel=null}b.check=null;
   if(!o.nocheck)try{const c=new Chess(fen);if(c.in_check()){for(const k in b.P)if(b.P[k]===c.turn()+'K')b.check=k}}catch(e){}
   sync(opt.anim!==false);b.render()};
  b.setFlip=f=>{if(b.flip===f)return;b.flip=f;drawSquares();const D=o.static||!S.set.anim?0:380;for(const sq in b.els){const e=b.els[sq];e.style.transition=D?`transform ${D}ms cubic-bezier(.5,0,.3,1)`:'none';place(e,sq)}bkey='x';b.render()};
@@ -5301,7 +5303,7 @@ function gmStrip(force){const el=$('#gmStrip');if(!el)return;if(!PL.c){el.innerH
 function gmNum(i){const sf=PL.start?+(PL.start.split(' ')[5]||1):1,blk=PL.start&&PL.start.split(' ')[1]==='b';return sf+Math.floor((i+(blk?1:0))/2)}
 
 /* ---------- barra única de controles (celular) ---------- */
-function gmBarPaint(){const el=$('#gmBar');if(!el)return;const live=gmLive();document.body.classList.toggle('gmlive',live&&curView==='jogar');
+function gmBarPaint(){const el=$('#gmBar');if(!el)return;const live=gmLive();document.body.classList.toggle('gmlive',(live||!!(PL.c&&PL.over&&!$('#playLive').hidden))&&curView==='jogar');
  if(!PL.c){el.innerHTML='';return}
  const B=(k,ic,t,dis,cls='')=>`<button type="button" data-gm="${k}" class="${cls}"${dis?' disabled':''} aria-label="${t}">${icon(ic)}<span>${t}</span></button>`;
  const n=PL.c.history().length,cur=plCur();
