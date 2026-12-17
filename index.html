@@ -5017,6 +5017,22 @@ html body #toasts .toast{max-width:min(92vw,380px)}
  body.phub #playHub .ph-g{flex:1;grid-auto-rows:1fr;align-content:stretch}
  body.phub #playHub .ph-g .ph-c{min-height:clamp(104px,calc((100dvh - 480px)/3),150px)!important;justify-content:space-between}
 }
+/* ===== limpeza visual: sem brilhos, pulsos e cores concorrentes ===== */
+body{background:#0b0d11!important}
+.logo,.logo *{filter:none!important}
+.rail .nav.on{background:#ffffff0d!important;box-shadow:inset 2px 0 0 var(--br)!important}.rail .nav.on .ni{filter:none!important}
+.ltmap .lm-ic{background:#ffffff0d;color:var(--br);box-shadow:none}
+.ltmap .lm-ring{display:none}
+.ltmap .lm-c{--uc:#3a414d!important;background:#12151b}.ltmap .lm-c.on{--uc:#e8532f!important;box-shadow:none;background:#12151b}
+.ltmap .lm-c::after{display:none}
+.ltmap .lm-u{background:#ffffff0d;color:#d6dae1;box-shadow:none}.ltmap .lm-c.on .lm-u{color:var(--br)}
+.ltmap .lm-br i{background:#c9ced6}
+.ltm.nx::before{display:none}.ltm .lb em{display:none}
+.aust::before{display:none}.aust>b{animation:none!important}
+.ltm .md i,.ltm I{filter:none!important}
+#pzTrail .tr-me .h:before,#pzTrail .tr-me .h:after{display:none!important}
+#pzTrail .tr-me .b{animation:none!important}
+#pzTrail .tr-tip{display:none!important}#pzTrail .tr-me .b em{display:none!important}
 </style>
 
 <div class="app">
@@ -5300,4 +5316,4 @@ html body #toasts .toast{max-width:min(92vw,380px)}
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=8b9b4acb"></script>
+<script src="app.js?v=93cabb06"></script>
