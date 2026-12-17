@@ -44,3 +44,19 @@ O motor e os resultados são iguais nas duas versões (mesma profundidade e mesm
 - Tarefa longa de parse do app.js (1.85 MB): dividir por rota/carregar sob demanda.
 - Picos de 1.4 s na análise: perfilar o carregamento do SF18 (IndexedDB put/compile) e o `rvSumBuild`.
 - Demonstração do início: pausar quando o tabuleiro sai da tela.
+
+# Rodada 2 (17/12/2026)
+Antes = 0b49f47+main, depois = este commit; 390x844 com UA Android, CPU 4x, execuções em sequência.
+
+| métrica | antes | depois |
+|---|---|---|
+| análise (Exemplo, 90 s): maior tarefa longa | 1593 ms | 504 ms |
+| análise: soma das tarefas longas | 8.1 s | 6.5 s |
+| CPU parado no Início (3 janelas de 10 s, outra execução) | 35-38% | 23-29% |
+| CPU parado no Início (pm.js, 5 s) | 47.5% | 23.1% |
+| resultado da análise (century, anHeadless) | idêntico (cmp) | idêntico |
+
+- Análise: `bookWarm` monta a base de livro em pedaços de ~40 ms (antes era um bloco de ~1 s dentro do isBook). `clsWarm` pré-calcula, também em pedaços (scheduler.yield/setTimeout), os atributos caros e puros (sac/fc) antes do `classify`. O `classify` só lê o cache, então o resultado não muda.
+- Início: as brasas do herói pausam fora da tela (IntersectionObserver), usam um sprite pronto em vez de um gradiente por partícula e rodam a ~20 fps no celular. O loop não pede quadro a 60 Hz para pular. A demonstração do tabuleiro faz um lance a cada ~2 s (antes ~1,1 s); ela já pausava fora da tela e com a aba oculta.
+- sw.js: na instalação, guarda `app.js?v=` e `chess.min.js` no cache, o que permite o code cache do Chrome. Num teste com o SW ativo (host simulado), a tarefa de parse oscilou entre 290 e 510 ms nas duas versões: **ganho não comprovado**.
+- Split preguiçoso do app.js por rota: não foi feito. O arquivo é um script único, com estado global entre as views, e o risco é alto. Fica como próximo passo.

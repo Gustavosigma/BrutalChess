@@ -836,7 +836,7 @@ html::-webkit-scrollbar-thumb:hover{background:#343d4e}
 #v-inicio .hero .hfx::before{content:'';position:absolute;inset:-20%;background:radial-gradient(600px 400px at var(--mx) var(--my),#ff5a3a30,transparent 60%),conic-gradient(from 200deg at 80% 20%,#ff5a3a00,#ff5a3a22,#f4b73a14,#ff5a3a00 40%);filter:blur(30px);animation:aura 14s ease-in-out infinite alternate}
 @keyframes aura{0%{transform:rotate(0) scale(1)}100%{transform:rotate(12deg) scale(1.12)}}
 #v-inicio .hero .hbig{position:absolute;left:-1%;bottom:-11%;font:900 clamp(120px,17vw,300px)/1 var(--wm);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px #ffffff10;background:linear-gradient(180deg,#ffffff0d,transparent 70%);-webkit-background-clip:text;background-clip:text;white-space:nowrap;user-select:none}
-#v-inicio .hero .hemb{position:absolute;inset:0;width:100%;height:100%;opacity:.8;mix-blend-mode:screen}
+#v-inicio .hero .hemb{position:absolute;inset:0;width:100%;height:100%;opacity:.8;mix-blend-mode:screen}@media (max-width:760px),(pointer:coarse){#v-inicio .hero .hemb{mix-blend-mode:normal;opacity:.7}}/* perf: blend no celular recompõe a área toda a cada quadro */
 #v-inicio .hero .hvig{position:absolute;inset:0;background:radial-gradient(120% 100% at 30% 40%,transparent 50%,#0008 100%)}
 #v-inicio .hero::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,#ff5a3a66,#ffffff10 30%,#ffffff05 60%,#f4b73a44);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2}
 #hiTitle{font:800 clamp(40px,5.6vw,84px)/.98 var(--wm)!important;letter-spacing:-.045em!important;margin:6px 0 14px!important;display:flex;flex-direction:column}
@@ -5300,4 +5300,4 @@ html body #toasts .toast{max-width:min(92vw,380px)}
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=d0255e31"></script>
+<script src="app.js?v=d8333d11"></script>
