@@ -5082,6 +5082,29 @@ body{background:#0b0d11!important}
 .endsq{position:absolute;width:12.5%;height:12.5%;z-index:1;pointer-events:none}
 .endsq.mate{background:#e02828cc}.endsq.win{background:#83b84fcc}
 </style>
+<style id="ltiso">
+/* caminho das aulas: losangos isométricos com espessura (estilo chess.com, refinado). Só visual; ids/handlers intactos */
+.ltm{--S:64px;width:96px;height:96px;margin:-48px 0 0 -48px}
+.ltm.nx{--S:76px;width:110px;height:110px;margin:-55px 0 0 -55px}
+.ltm .md{background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.ltm .md::before,.ltm .md::after{content:"";position:absolute;left:50%;top:50%;width:var(--S);height:var(--S);margin:calc(var(--S)/-2) 0 0 calc(var(--S)/-2);inset:auto;left:50%;top:50%;border:0;border-radius:15px;pointer-events:none}
+.ltm .md::before{z-index:1;transform:translateY(-4px) scaleY(.58) rotate(45deg);background:linear-gradient(135deg,color-mix(in srgb,var(--lk) 88%,#fff),var(--lk));box-shadow:inset 0 0 0 2px #ffffff12}
+.ltm .md::after{z-index:0;transform:translateY(7px) scaleY(.58) rotate(45deg);background:var(--lkd);filter:drop-shadow(0 9px 7px #0007)}
+.ltm i{position:relative;z-index:2;width:34%;height:34%;transform:translateY(-6px)}
+.ltm:hover .md{transform:translateY(-4px)}.ltm:focus-visible .md{transform:translateY(-4px)}
+.ltm:active .md{transform:translateY(4px);transition-duration:.08s}
+.ltm:focus-visible .md{outline:none}.ltm:focus-visible .md::before{box-shadow:0 0 0 3px #fff}
+.ltm.done .md::before{background:linear-gradient(135deg,#a6d96d,var(--ok))}.ltm.done .md::after{background:var(--okd)}
+.ltm.nx .md::before{background:linear-gradient(135deg,#ff9277,var(--nx))}.ltm.nx .md::after{background:var(--nxd);filter:drop-shadow(0 12px 14px color-mix(in srgb,var(--br) 35%,transparent))}
+.ltm.nx::before{inset:auto;left:50%;top:50%;width:calc(var(--S) + 22px);height:calc(var(--S) + 22px);margin:calc((var(--S) + 22px)/-2) 0 0 calc((var(--S) + 22px)/-2);border-radius:20px;transform:translateY(2px) scaleY(.58) rotate(45deg);background:color-mix(in srgb,var(--br) 16%,transparent)}
+.ltm.nx i{width:36%;height:36%}
+.ltm.l .lb small{margin-left:auto}.ltm .lb small{display:block;width:max-content;margin-bottom:3px;padding:2px 8px;border-radius:999px;background:#fff;color:#1b1f26;font:800 10.5px/1.5 var(--font);letter-spacing:.04em;text-transform:uppercase}
+.ltm .lb{width:116px}
+.lt-rl{opacity:.28}
+.lt-tr{filter:drop-shadow(0 6px 8px #0006)}
+@media (prefers-reduced-motion:reduce){.ltm .md{transition:none}}
+</style>
+
 
 <div class="app">
  <aside class="rail" id="rail"></aside>

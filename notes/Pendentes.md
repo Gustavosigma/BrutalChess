@@ -94,3 +94,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - Tirar toda poluição visual (site inteiro)
 - [17/12] Dono: bug do efeito 3D (tilt) do tabuleiro da Início ao passar o mouse; tutorial 1000x melhor que chess.com (todas as escolhas); seguir análise; explorar funções; Início/app persuasivos e bonitos; autonomia total.
 - [17/12] Dono: telas confusas/poluídas (comparar com chess.com e limpar); hover/tilt do tabuleiro da Início não faz nada; fazer tudo que falta (Forçado, precisão, Aulas, app).
+- [17/12] Dono: caminho de progresso das Aulas muito melhor, inspirado no chess.com.
