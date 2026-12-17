@@ -1,6 +1,7 @@
 /* BrutalChess: cache offline + atualização em segundo plano */
 const C='bc-v2';
-self.addEventListener('install',e=>{self.skipWaiting()});
+/* perf: guarda os scripts na instalação; o Chrome compila e salva o code cache deles junto, então o app.js (1.8 MB) não é recompilado do zero a cada abertura */
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(fetch('./',{cache:'no-store'}).then(r=>r.text()).then(h=>{const L=[...h.matchAll(/<script src="((?:app|chess\.min)\.js\?v=[^"]+)"/g)].map(m=>m[1]);return caches.open(C).then(c=>c.addAll(L))}).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&!x.startsWith('bc-eng-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
  /* motor Stockfish 18: o app guarda as partes em cache próprio (bc-eng-*); aqui não duplica */
