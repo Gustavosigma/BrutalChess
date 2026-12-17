@@ -8326,6 +8326,8 @@ body.lland .gmbar button{font-size:10.5px!important;letter-spacing:-.01em}
  addEventListener('keydown',e=>{if(e.key==='Escape'&&pseudo&&!D.querySelector('.modalbg'))exit()});
  /* celular deitado: tabuleiro à esquerda, barra e recado à direita (antes ficava minúsculo e com rótulos sobrepostos) */
  try{const _lf=layFit;layFit=function(){const r=_lf.apply(this,arguments);try{landFix()}catch(e){}return r}}catch(e){}
+ /* bugs 17/12: celular em partida: sobra de altura vai para cima da barra de ações (fica no rodapé, sem faixas vazias) */
+ try{const _lf2=layFit;layFit=function(){const g=D.querySelector('#v-jogar #gmBar');if(g)g.style.marginTop='';const r=_lf2.apply(this,arguments);try{if(g&&B.classList.contains('lock')&&B.dataset.lay==='game'&&!B.classList.contains('lland')&&g.offsetParent){const play=g.closest('.lockplay');if(play){const cs=getComputedStyle(play);let used=0;[...play.children].forEach(c=>{if(c.offsetParent)used+=c.offsetHeight});const free=Math.floor(play.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-used-4);if(free>8)g.style.marginTop=free+'px'}}}catch(e){}return r}}catch(e){}
  function landFix(){const land=B.classList.contains('lock')&&B.dataset.lay==='game'&&innerWidth>innerHeight&&innerHeight<=560;B.classList.toggle('lland',land);if(!land)return;
   const play=D.querySelector('#v-jogar .lockplay'),main=D.querySelector('main');if(!play||!main)return;const col=play.firstElementChild;
   const cs=getComputedStyle(main),pv=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),ph=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
