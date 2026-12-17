@@ -5040,6 +5040,13 @@ html body #toasts .toast{max-width:min(92vw,380px)}
 @media (max-width:480px){#onb.acx-on .acx{padding:18px 16px 14px;margin-top:14px}}
 @media (prefers-reduced-motion:reduce){#onb.acx-on .acx-f input,#onb.acx-on .acx-back{transition:none}}
 </style>
+<style id="endmk">
+/* selos de fim de partida (coroa no vencedor, rei caído no mateado) e casa do rei mateado */
+.bdg.end{width:max(26px,4.7cqw);height:max(26px,4.7cqw);transform:translate(-50%,-50%);filter:none;animation:pop .4s var(--ease);display:block;opacity:1!important}
+.bdg.end svg{width:100%;height:100%;display:block}
+.endsq{position:absolute;width:12.5%;height:12.5%;z-index:1;pointer-events:none}
+.endsq.mate{background:#e02828cc}.endsq.win{background:#83b84fcc}
+</style>
 
 <div class="app">
  <aside class="rail" id="rail"></aside>
@@ -5322,4 +5329,4 @@ html body #toasts .toast{max-width:min(92vw,380px)}
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=1294fff7"></script>
+<script src="app.js?v=5643a66a"></script>
