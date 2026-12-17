@@ -8,3 +8,8 @@ Pendente: Firestore criado? regras; integrar no site (Claude link = só dono; Gi
 ## Amigos (aba #amigos) — o que o dono precisa fazer
 1. Firestore ativo (modo produção). 2. Publicar `dev/firestore.rules` (Console > Firestore > Regras), já com saves, usernames, profiles, freq, fr, chats.
 3. Domínio do site em Auth > Authorized domains. Sem login a aba funciona só local (lista salva no aparelho, sem chat).
+
+## Social (Início + gaveta de amigos) — dono precisa
+1. Publicar de novo `dev/firestore.rules` (novas coleções: posts (+/c comentários), rl (limite: 1 post/20 s, 1 comentário/5 s), nt (avisos só entre amigos); perfil ganhou cr, sk, g).
+2. Criar índice composto `posts`: a (Asc) + t (Desc) — o próprio console mostra o link no 1º erro; sem ele o feed cai num modo sem ordenação.
+3. Posts são legíveis por qualquer usuário logado (conteúdo curto: conquistas e notas até 140 caracteres). Listeners só com Início/Amigos/gaveta abertos.
