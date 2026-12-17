@@ -3469,7 +3469,7 @@ function jumpGo(){const imgs={};const pc=k=>{if(imgs[k])return imgs[k];const d=P
  $('#mgSide').innerHTML=`<h3>Rei Saltador</h3><p class="mut small" style="margin:0">${A.pad?'Use <b>◀ ▶</b> para andar e <b>Pular</b> (segure para ir mais alto).':'<b>← →</b> (ou A D) andam, <b>espaço</b> ou <b>↑</b> pula. Segure para pular mais alto. <b>Esc</b> pausa.'} Pise nas peças pretas: cada uma vale o que vale no xadrez. Encostou de lado, perde uma vida. Buraco também.</p>`}
 
 /* m_qa: resumo da Análise no celular — tocar no número pula pro lance (e cicla) */
-function anCycChip(k,c,n){let ch=$('#anCyc');if(!ch){ch=document.createElement('div');ch.id='anCyc';document.body.appendChild(ch);
+function anCycChip(k,c,n){return;let ch=$('#anCyc');if(!ch){ch=document.createElement('div');ch.id='anCyc';document.body.appendChild(ch);
   ch.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const s=ch.dataset;if(a.dataset.a==='nx'){const el=$(`#anSum [data-ck="${s.k}"][data-cc="${s.c}"]`);if(el)el.click()}else{ch.remove();const t=$('#anTabs [data-t="sum"]');if(t)t.click()}})}
  ch.dataset.k=k;ch.dataset.c=c;ch.innerHTML=`<span>${ic(k)}<b>${CN[k]}</b>${n>1?` ${AN.cyc.i+1} de ${n}`:''} · ${c==='w'?'brancas':'pretas'}</span>${n>1?`<button type="button" data-a="nx" aria-label="Próximo lance">${icon('chevron-right')}</button>`:''}<button type="button" data-a="sum" aria-label="Voltar ao resumo">${icon('x')}</button>`;anCycPos()}
 function anCycPos(){const ch=$('#anCyc'),bd=$('#bAn');if(!ch||!bd)return;const r=bd.getBoundingClientRect();if(!r.height)return;ch.style.top=(r.bottom+scrollY-ch.offsetHeight/2)+'px'}
@@ -3479,7 +3479,7 @@ document.addEventListener('click',e=>{const tb=e.target.closest&&e.target.closes
  if($('#anPanes').dataset.t==='sum'){const t=$('#anTabs [data-t="moves"]');if(t)t.click();else anTab('moves')}
  anCycChip(k,c,n);requestAnimationFrame(()=>{const bd=$('#bAn');if(bd){const r=bd.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight-80)bd.scrollIntoView({block:'center'})}anCycPos()})});
 addEventListener('resize',()=>anCycPos());
-addEventListener('hashchange',()=>{const ch=$('#anCyc');if(ch&&curView!=='analise')ch.remove()});
+addEventListener('hashchange',()=>{const ch=$('#anCyc');if(ch)ch.remove();const p=$('#xPill');if(p)p.hidden=/^#(puzzles|jogar)/.test(location.hash)});
 
 
 /* ======================= DAMAS (regras brasileiras) ======================= */
