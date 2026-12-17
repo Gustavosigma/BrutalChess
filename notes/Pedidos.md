@@ -367,3 +367,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 17/12 Aulas: corrigido painel colapsado em notebooks (1024-1366); cores por unidade, cabeçalho 'Próxima seção', peças decorativas, coach compacto, painel mais alto.
 - 17/12 Aulas: treinador com balão branco estilo chess.com e avatar animado (respira, pulinho por frase).
 - 17/12 SEGURANÇA: dev/firestore.rules — update de usernames só pelo dono (antes qualquer logado sequestrava o @). PRECISA publicar as regras no Firebase Console (o repo não publica sozinho).
+- 17/12 Selos de mate/vitória também no tabuleiro de Jogar (automático pela posição). Animação de lance medida no Brutal: ~201 ms (chess.com 190–200).
