@@ -4825,6 +4825,44 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
  html body.cockpit[data-lay=an] #anRun.rvready #anNew svg{width:16px!important;height:16px!important}
 }
 @media (min-width:1025px) and (max-width:1300px){html body.cockpit[data-lay=an] #anRun #anCoach{grid-template-columns:76px minmax(0,1fr)}html body.cockpit[data-lay=an] #anRun #anCoach .ava.fen,html body.cockpit[data-lay=an] #anRun #anCoach .frig{width:76px!important;height:76px!important}html body.cockpit[data-lay=an] #anRun #anCoach{min-height:92px!important}html body.cockpit[data-lay=an] #anRun #anGraph{height:66px!important}html body.cockpit[data-lay=an] #anRun #anTabs button{font-size:12px!important;padding:0 4px!important}}
+/* ===== Aulas PC: mapa do curso + palco ===== */
+.ltmap{display:none}
+@media (min-width:1025px){
+ #v-aberturas:not(.lslist) #lrTrail{align-content:start!important;row-gap:20px!important;padding-top:4px}
+ #lrTrail>.ltmap{display:flex;flex-direction:column;gap:12px;grid-column:1/-1;min-width:0}
+ .ltmap .lm-hd{display:flex;align-items:center;justify-content:space-between;gap:16px}
+ .ltmap .lm-ti{display:flex;align-items:center;gap:12px}
+ .ltmap .lm-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#ff6a45,#d8442a);color:#fff;box-shadow:0 6px 18px #ff5a3a40}
+ .ltmap .lm-ic svg{width:20px;height:20px}
+ .ltmap .lm-ti small{display:block;font:700 11px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:5px}
+ .ltmap .lm-ti b{font:800 22px/1.1 var(--font);color:#fff;letter-spacing:-.01em}
+ .ltmap .lm-tot{display:flex;align-items:center;gap:10px;font-size:13px;color:#d6dae3;line-height:1.3}
+ .ltmap .lm-tot small{color:var(--mut)}
+ .ltmap .lm-ring{--v:0;position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:conic-gradient(#81b64c calc(var(--v)*1%),#ffffff14 0)}
+ .ltmap .lm-ring::before{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--bg,#0a0c10)}
+ .ltmap .lm-ring b{position:relative;font:800 11px var(--font);color:#fff}
+ .ltmap .lm-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+ .ltmap .lm-c{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border-radius:14px;border:1px solid #ffffff10;background:linear-gradient(160deg,#171b23,#0f1218);color:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s}
+ .ltmap .lm-c::after{content:'';position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--uc) 28%,transparent),transparent 70%);opacity:.6;pointer-events:none}
+ .ltmap .lm-c:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--uc) 45%,transparent)}
+ .ltmap .lm-c.on{border-color:var(--uc);box-shadow:0 0 0 1px var(--uc),0 10px 26px color-mix(in srgb,var(--uc) 22%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--uc) 16%,#171b23),#0f1218)}
+ .ltmap .lm-u{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--uc);color:#fff;box-shadow:inset 0 -3px 0 #0003,0 4px 12px color-mix(in srgb,var(--uc) 35%,transparent)}
+ .ltmap .lm-u svg{width:20px;height:20px}
+ .ltmap .lm-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+ .ltmap .lm-t small{font:700 10.5px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+ .ltmap .lm-t b{font:800 15px/1.15 var(--font);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ltmap .lm-br{display:block;height:5px;border-radius:5px;background:#ffffff12;overflow:hidden;margin-top:2px}
+ .ltmap .lm-br i{display:block;height:100%;border-radius:5px;background:var(--uc);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+ .ltmap .lm-t em{display:flex;align-items:center;gap:4px;font:600 11.5px/1 var(--font);font-style:normal;color:var(--mut)}
+ .ltmap .lm-c.ok .lm-t em{color:var(--uc)}.ltmap .lm-t em svg{width:12px;height:12px}
+ .ltmap.lm-in .lm-c{animation:lmIn .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*45ms)}
+ @keyframes lmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+ #v-aberturas:not(.lslist) #lrTrail>.lt-bd{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #ffffff10,0 24px 60px #0008}
+ #v-aberturas:not(.lslist) #lrTrail>.lt-p{box-shadow:0 24px 60px #0006}
+ #v-aberturas:not(.lslist) #lrTrail .lt-u{display:none!important}
+}
+@media (min-width:1025px) and (max-width:1300px){.ltmap .lm-g{grid-template-columns:repeat(3,minmax(0,1fr))}.ltmap .lm-c{padding:9px 10px}.ltmap .lm-hd{display:none}}
+@media (prefers-reduced-motion:reduce){.ltmap.lm-in .lm-c{animation:none}.ltmap .lm-c{transition:none}}
 </style>
 
 <div class="app">
@@ -5108,4 +5146,4 @@ img[data-av=custom]{filter:drop-shadow(0 0 calc(var(--cau,0)*1px) rgb(63 214 255
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=4ea09405"></script>
+<script src="app.js?v=cf85dc4f"></script>
