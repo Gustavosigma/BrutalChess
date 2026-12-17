@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [ ] 17/12 ATENÇÃO: editar só dev/index.full.html (src.html está velho). Próximos do QA: Assistir mobile muito longo (~3500 px); puzzles/aulas/amigos mobile; calibrar classificações do motor com revisões reais do chess.com (não feito).
 - [ ] 16/12 (limite de uso) Retomar: Edge segue aberto (CDP :9222, perfil em scratchpad; scripts h.js/l3.js/mv.js lá). Feito: aulas de peças do chess.com, notas em Chesscom-Referencia.md. Falta: comparar aula do BrutalChess (fechar tour #htour antes de clicar), melhorar tutorial (estrelas +1, mãozinha, botão único), jogar e analisar partidas p/ calibrar motor, Game Review.
 - [ ] 16/12 Conta criada no Edge: fazer o tutorial/Aprender do chess.com e melhorar o tutorial do BrutalChess junto; jogar bastante e analisar partidas p/ deixar o motor/análise fiel ao chess.com; animações e telas o mais parecidas possível.
 - [ ] 16/12 Ver TUDO do chess.com no Edge (mecânicas + principalmente animações), Edge fica aberto (CDP :9222). Feito: tabuleiro, bots, puzzles, análise, CSS → notes/Chesscom-Referencia.md. Falta: Game Review, fim de partida, Aprender, Personalizar, premove/setas.
