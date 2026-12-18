@@ -2049,7 +2049,7 @@ VIEWS.puzzles={enter(){pzStats();if(PS.force!=null&&PS.mode!=='rated'){PS.mode='
 const AN={pending:null,you:'w',depth:20,data:null,ply:0,token:0,site:'chesscom',retry:false};
 const bAn=mkBoard($('#bAn'),{reactSide:()=>null,can:()=>AN.data&&AN.data.done,onMove:(f,t,p)=>AN.retry?anRetryMove(f,t,p):anVarMove(f,t,p)});
 const anCoach=Coach($('#anCoach'),'pipo','Fenrir');
-const anTab=t=>{$('#anPanes').dataset.t=t;setSeg('#anTabs','t',t);if(t==='exp')expShow();if(typeof rvTab==='function')rvTab(t)};seg('#anTabs',d=>anTab(d.t));
+const anTab=t=>{$('#anPanes').dataset.t=t;$('#anRun').classList.toggle('an-show-graph',t==='moves');setSeg('#anTabs','t',t);if(t==='exp')expShow();if(typeof rvTab==='function')rvTab(t)};seg('#anTabs',d=>anTab(d.t));
 seg('#youTabs',d=>AN.you=d.c);seg('#siteTabs',d=>AN.site=d.s);
 const EX1='[White "Paul Morphy"]\n[Black "Duque de Brunswick e Conde Isouard"]\n[Event "Ópera de Paris"]\n[Date "1858.??.??"]\n[Result "1-0"]\n\n1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7 16.Qb8+ Nxb8 17.Rd8# 1-0';
 const EX2='[White "Adolf Anderssen"]\n[Black "Lionel Kieseritzky"]\n[Event "A Imortal, Londres"]\n[Date "1851.06.21"]\n[Result "1-0"]\n\n1.e4 e5 2.f4 exf4 3.Bc4 Qh4+ 4.Kf1 b5 5.Bxb5 Nf6 6.Nf3 Qh6 7.d3 Nh5 8.Nh4 Qg5 9.Nf5 c6 10.g4 Nf6 11.Rg1 cxb5 12.h4 Qg6 13.h5 Qg5 14.Qf3 Ng8 15.Bxf4 Qf6 16.Nc3 Bc5 17.Nd5 Qxb2 18.Bd6 Bxg1 19.e5 Qxa1+ 20.Ke2 Na6 21.Nxg7+ Kd8 22.Qf6+ Nxf6 23.Be7# 1-0';
@@ -2238,7 +2238,7 @@ async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';
  AN.data.engK=ek;AN.data.eng=ek==='sf18'?'Stockfish 18 · NNUE completo':'Stockfish 19 Lite (motor reduzido)';
  t0=performance.now();const[fm,dm]=aTimes(AN.depth,engs[0].kind);bkP=moves.length?bookWarm().then(()=>bookNet(fens,dead)).catch(()=>new Set()):Promise.resolve(new Set());
  await evalTwo(AN.data,AN.depth,engs,dead,anProgQ,fm,dm,true);if(dead())return;}
- if(offP)await offP;AN.data.bkN=await bkP;AN.data._F=null;if(tok!==AN.token)return;await clsWarm(AN.data);if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;{const dl=AN.data.evs.filter(x=>x&&x.dp>=8).map(x=>x.dp);AN.data.dpAvg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):0}if(IS_MOB)apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly)AN.ply=Math.min(goPly,fens.length-1);else anTab('sum');anShow();drawGraph();snd('notify');
+ if(offP)await offP;AN.data.bkN=await bkP;AN.data._F=null;if(tok!==AN.token)return;await clsWarm(AN.data);if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;{const dl=AN.data.evs.filter(x=>x&&x.dp>=8).map(x=>x.dp);AN.data.dpAvg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):0}if(IS_MOB)apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly){AN.ply=Math.min(goPly,fens.length-1);anTab('moves')}else rvSumOpen();anShow();drawGraph();snd('notify');
  if(AN.gdd&&AN.gdd===pgn&&S.gdd!==today()){S.gdd=today();AN.gdd=null;save();setTimeout(()=>{gainXP(25,'Partida do dia');toast('Partida do dia estudada','+25 XP','xp')},900)}if(moves.length&&you!=='n'){if(!AN.noRec)recordGame(AN.data);else{const gid='g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+H.White+H.Black);if(S.games.some(g=>g.id===gid))recordGame(AN.data)}}}
 /* revisão sem interface: mesma busca e classificação da tela, usada pela bateria de testes (tests/analysis) */
 async function anHeadless(pgn,o={}){const c=loadGame(pgn);if(!c)return{err:'pgn'};const H=c.header(),hist=c.history({verbose:true}),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}
@@ -2423,7 +2423,7 @@ const MOOD={brilliant:'r',great:'h',best:'h',excellent:'nst',good:'n',tricky:'h'
 const TONE={brilliant:'good',great:'info',best:'good',excellent:'good',good:'',tricky:'info',book:'gold',inaccuracy:'gold',mistake:'bad',miss:'bad',blunder:'bad'};
 function anSummary(){const D=AN.data;const C={w:{},b:{}};D.moves.forEach((m,i)=>{C[m.color][D.cls[i]]=(C[m.color][D.cls[i]]||0)+1});anNames();
  rvSumBuild(D);
- $('#anSum').onclick=e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck,c=b.dataset.cc;const L=D.moves.map((m,i)=>m.color===c&&D.cls[i]===k?i+1:0).filter(Boolean);if(!L.length)return;const key=k+c;AN.cyc=AN.cyc&&AN.cyc.key===key?{key,i:(AN.cyc.i+1)%L.length}:{key,i:0};AN.ply=L[AN.cyc.i];snd('click');anShow();if(L.length>1&&!RVMOB.matches)toast(`${CN[k]} ${AN.cyc.i+1} de ${L.length}`,'Clique de novo no número para ver o próximo, ou abra a aba Lances','info')};
+ $('#anSum').onclick=e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck,c=b.dataset.cc;const L=D.moves.map((m,i)=>m.color===c&&D.cls[i]===k?i+1:0).filter(Boolean);if(!L.length)return;const key=k+c;AN.cyc=AN.cyc&&AN.cyc.key===key?{key,i:(AN.cyc.i+1)%L.length}:{key,i:0};AN.ply=L[AN.cyc.i];snd('click');anTab('moves');anShow();if(L.length>1)toast(`${CN[k]} ${AN.cyc.i+1} de ${L.length}`,'Abrindo este lance na aba Lances. Clique novamente para ver o próximo.','info')};
  const key=D.moves.map((m,i)=>({m,i,k:D.cls[i]})).filter(x=>['brilliant','great','blunder','mistake','miss'].includes(x.k)&&(D.you==='n'||x.m.color===D.you));const mine=key.filter(x=>['blunder','mistake','miss'].includes(x.k));
  $('#anKey').innerHTML=!key.length?'<p class="mut small" style="margin:0">Nenhum lance de destaque nesta partida.</p>':`<h2>${icon('target')}Momentos-chave</h2><div class="list">${key.slice(0,10).map(x=>`<button class="li" data-p="${x.i+1}"><span class="row" style="flex-wrap:nowrap">${ic(x.k)}<span class="kmt"><b>${Math.floor(x.i/2)+1}${x.m.color==='w'?'.':'...'} ${esc(x.m.san)}</b>${(W=>W?`<small>${esc(W.short)}</small>`:'')(cwWhy(D,x.i))}</span></span><span class="small mut">${CN[x.k]}</span></button>`).join('')}</div>${mine.length&&D.you!=='n'?`<button class="btn pri wide" style="margin-top:10px" id="anDrill">${icon('brain')}Treinar meus ${mine.length} erro${mine.length>1?'s':''} agora</button>`:''}`;
  $('#anKey').onclick=e=>{const p=e.target.closest('[data-p]');if(p){AN.ply=+p.dataset.p;anShow()}};const dr=$('#anDrill');if(dr)dr.onclick=()=>{AN.drill=mine.map(x=>x.i);AN.drillI=0;drillNext()}}
@@ -2652,8 +2652,8 @@ function rvExplain(){const x=RV.cur,D=AN.data;if(!x||AN.ply<1)return;if(RV.exp){
  $('#anCoach').classList.add('rvexp');rvSayRaw(`<span class="rvph">${RV.ph[i]||''}</span><div class="rvx">${parts.join('')}</div>`,'t','info');rvVoice(vo.join(' ')||'Segue a linha principal.');rvBarSet()}
 function rvStart(p){RV.started=true;const D=AN.data;$('#anRun').classList.remove('rvsum');AN.ply=p||RV.resume||1;if(AN.ply>D.fens.length-1)AN.ply=1;snd('click');anTab('moves');anShow();rvLay();
  const col=document.querySelector('#anRun .play>div:first-child');if(col&&col.animate&&!RVRM.matches)col.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.3,1)'})}
-function rvSumOpen(){const D=AN.data;if(!D||!D.done)return;RV.resume=AN.ply||RV.resume;if(RVMOB.matches)$('#anRun').classList.add('rvsum');anTab('sum');rvLay()}
-function rvTab(t){const r=$('#anRun');if(!r)return;if(t==='sum'){const D=AN.data;if(D&&D.done&&RVMOB.matches){if(AN.ply)RV.resume=AN.ply;r.classList.add('rvsum');rvLay()}if(D&&D.done&&performance.now()-(RV.sb||0)>500)rvSumBuild(D)}else if(r.classList.contains('rvsum')){r.classList.remove('rvsum');rvLay()}rvBarSet()}
+function rvSumOpen(){const D=AN.data;if(!D||!D.done)return;RV.resume=AN.ply||RV.resume;$('#anRun').classList.add('rvsum');anTab('sum');rvLay()}
+function rvTab(t){const r=$('#anRun');if(!r)return;if(t==='sum'){const D=AN.data;if(D&&D.done&&performance.now()-(RV.sb||0)>500)rvSumBuild(D)}if(r.classList.contains('rvsum')&&t!=='sum'){r.classList.remove('rvsum');rvLay()}rvBarSet()}
 function rvLay(){clearTimeout(RV.layT);RV.layT=setTimeout(()=>dispatchEvent(new Event('resize')),0)}
 function rvSideMin(){const r=$('#anRun');if(!r||!r.classList.contains('rvready')||r.classList.contains('rvsum'))return 52;return innerHeight>=780?196:132}
 function rvPost(){const D=AN.data;if(!D)return;$('#bAn').classList.toggle('rvc',!!(D.done&&AN.ply>0));if(!AN.retry)RV.alt=false;rvBarSet()}
@@ -2700,32 +2700,86 @@ function drawGraph(){const D=AN.data,g=$('#anGraph');if(!g)return;if(!D||!D.move
  g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();anNav(e.key==='ArrowLeft'?'prev':'next')}});g.tabIndex=0;
  new ResizeObserver(()=>{if(curView==='analise')drawGraph()}).observe(g)})();
 /* resumo animado */
-function rvSumBuild(D){const el=$('#anSum');if(!el||!D||!D.done)return;RV.sb=performance.now();const C={w:{},b:{}};D.moves.forEach((m,i)=>{C[m.color][D.cls[i]]=(C[m.color][D.cls[i]]||0)+1});const you=D.you;
- const P=rvPhases(D),PA={w:[[],[],[]],b:[[],[],[]]},PB={w:[0,0,0],b:[0,0,0]};D.moves.forEach((m,i)=>{const ph=rvPhOf(D,i);PA[m.color][ph].push(rvMA(D,i));if(D.cls[i]==='book')PB[m.color][ph]++});
- const phIc=(c,ph)=>{const A=PA[c][ph];if(!A.length)return '<span class="rvphx">–</span>';const a=A.reduce((x,y)=>x+y,0)/A.length;const k=ph===0&&PB[c][0]>=A.length*.8?'book':a>=92?'best':a>=82?'excellent':a>=68?'good':a>=52?'inaccuracy':a>=38?'mistake':'blunder';return `<span class="rvphc" title="${CN[k]} · ${Math.round(a)}%">${ic(k)}<small>${Math.round(a)}%</small></span>`};
- const ring=c=>{const a=D.acc[c]??0;const nm=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Brancas':'Pretas');const bot=you!==c&&BOTS.find(b=>b.n===nm);const el2=(c==='w'?D.H.WhiteElo:D.H.BlackElo)||(bot?bot.e:'');
-  const av=bot?avImg(bot.id):you===c&&typeof myAvHtml==='function'?myAvHtml():`<span class="rvlt">${esc((nm[0]||'?').toUpperCase())}</span>`;
-  return `<div class="rvp ${c}"><span class="rvav">${av}</span><span class="nm">${esc(nm)}${el2?` <small>(${el2})</small>`:''}</span><b class="rvbox ${c}" data-cu="${a}">0</b></div>`};
- const rvPl=c=>{const nm=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Brancas':'Pretas');const bot=!anMe(D,c)&&BOTS.find(b=>b.n===nm);const el2=(c==='w'?D.H.WhiteElo:D.H.BlackElo)||(bot?bot.e:'');const av=bot?avImg(bot.id):anMe(D,c)&&typeof myAvHtml==='function'?myAvHtml():`<span class="rvlt">${esc((nm[0]||'?').toUpperCase())}</span>`;return `<span class="rvgp ${c}" style="grid-column:${c==='w'?2:4};grid-row:1"><span class="rvav">${av}</span><span class="nm">${esc(nm)}</span>${el2?`<small>${el2}</small>`:''}</span>`};
- const sg=(()=>{const n=D.evs.length;if(n<3)return '';const W=300,H=64,pts=D.evs.map((x,i)=>[i/(n-1)*W,H-(x?wp(x.e):.5)*H]);
-  const dots=D.moves.map((m,i)=>['brilliant','great','mistake','miss','blunder'].includes(D.cls[i])?`<circle cx="${pts[i+1][0].toFixed(1)}" cy="${pts[i+1][1].toFixed(1)}" r="2.6" fill="${CCOL[D.cls[i]]}"/>`:'').join('');
-  return `<svg class="rvsg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="M0 ${H} ${pts.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')} L${W} ${H}Z" fill="#f4f2ee"/><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#8885" stroke-width=".6"/>${dots}</svg>`})();
- const mom=rvMoment(D);let momH='';if(mom){const i=mom.i,m=D.moves[i],k=D.cls[i],pov=you==='n'?'w':you,pc=v=>Math.round((pov==='w'?v:1-v)*100);
-  momH=`<button class="rvmom" data-mp="${i+1}"><span class="rvmb" id="rvMB"></span><span class="rvmt"><span class="rvk2">${icon('sparkles')}Momento da partida</span><b>${Math.floor(i/2)+1}${m.color==='w'?'.':'...'} ${esc(m.san)}</b> <span style="color:${CCOL[k]}">${CN[k]}</span>${pc(wp(D.evs[i].e))!==pc(wp(D.evs[i+1].e))?`<span class="rvmd">${you==='n'?'Chance das brancas':'Sua chance de vencer'}: <b>${pc(wp(D.evs[i].e))}%</b> → <b>${pc(wp(D.evs[i+1].e))}%</b></span>`:''}</span></button>`}
+function rvSumBuild(D){
+ const el=$('#anSum');if(!el||!D||!D.done)return;RV.sb=performance.now();
+ const C={w:{},b:{}};D.moves.forEach((m,i)=>{C[m.color][D.cls[i]]=(C[m.color][D.cls[i]]||0)+1});
+ const you=D.you;
+ const rvCard=c=>{
+  const nm=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Brancas':'Pretas');
+  const bot=!anMe(D,c)&&BOTS.find(b=>b.n===nm);
+  const el2=(c==='w'?D.H.WhiteElo:D.H.BlackElo)||(bot?bot.e:'');
+  const av=bot?avImg(bot.id):anMe(D,c)&&typeof myAvHtml==='function'?myAvHtml():`<span class="rvlt">${esc((nm[0]||'?').toUpperCase())}</span>`;
+  const acc=D.acc[c]??0;
+  return `<section class="rvs-player ${c}">
+   <div class="rvs-player-top"><span class="rvav">${av}</span><span class="rvs-player-name"><b>${esc(nm)}</b><small>${c==='w'?'Brancas':'Pretas'}${D.you===c?' · Você':''}${el2?' · '+esc(String(el2)):''}</small></span></div>
+   <div class="rvs-accuracy"><span>Precisão</span><b class="rvbox ${c}" data-cu="${acc}">0</b></div>
+   <div class="rvs-counts">${CLORD.map(k=>`<button type="button" class="rvs-count" data-ck="${k}" data-cc="${c}" ${C[c][k]?'':'disabled'}><span class="rvs-count-label">${ic(k)}<span>${CN[k]}</span></span><b style="color:${C[c][k]?CCOL[k]:'var(--dim)'}">${C[c][k]||0}</b></button>`).join('')}</div>
+  </section>`
+ };
+ const mom=rvMoment(D);let momH='';
+ if(mom){const i=mom.i,m=D.moves[i],k=D.cls[i],pov=you==='n'?'w':you,pc=v=>Math.round((pov==='w'?v:1-v)*100);
+  momH=`<button class="rvmom" data-mp="${i+1}"><span class="rvmb" id="rvMB"></span><span class="rvmt"><span class="rvk2">${icon('sparkles')}Momento da partida</span><b>${Math.floor(i/2)+1}${m.color==='w'?'.':'...'} ${esc(m.san)}</b><span style="color:${CCOL[k]}">${CN[k]}</span>${pc(wp(D.evs[i].e))!==pc(wp(D.evs[i+1].e))?`<span class="rvmd">${you==='n'?'Chance das brancas':'Sua chance de vencer'}: <b>${pc(wp(D.evs[i].e))}%</b> → <b>${pc(wp(D.evs[i+1].e))}%</b></span>`:''}</span></button>`}
  const mine=D.moves.map((m,i)=>(you==='n'||m.color===you)&&['blunder','mistake','miss'].includes(D.cls[i])?i:-1).filter(i=>i>=0);
- el.innerHTML=`<div class="rvs">${sg}<div class="rvg">${rvPl('w')}<span class="rvgl rvgh">Jogadores</span><span></span>${rvPl('b')}<span class="rvgl">Precisão</span><span class="rvgc"><b class="rvbox w" data-cu="${D.acc.w??0}">0</b></span><span></span><span class="rvgc"><b class="rvbox b" data-cu="${D.acc.b??0}">0</b></span>${CLORD.map((k,j)=>`<span class="rvgl rvn" style="--d:${j}">${CN[k]}</span><span class="rvgc"><b class="cntb${C.w[k]?' has':''}" data-ck="${k}" data-cc="w" style="${C.w[k]?'color:'+CCOL[k]:''}">${C.w[k]||0}</b></span><span class="rvgi">${ic(k)}</span><span class="rvgc"><b class="cntb${C.b[k]?' has':''}" data-ck="${k}" data-cc="b" style="${C.b[k]?'color:'+CCOL[k]:''}">${C.b[k]||0}</b></span>`).join('')}</div>
- <div class="rvs-ph"><span></span><span>Abertura</span><span>Meio-jogo</span><span>Final</span><span class="rvphn"><i class="pip w"></i></span>${[0,1,2].map(p=>phIc('w',p)).join('')}<span class="rvphn"><i class="pip b"></i></span>${[0,1,2].map(p=>phIc('b',p)).join('')}</div>
- ${momH}
- <div class="rvcta"><button class="btn pri lg wide" id="rvGo">${icon('play')}${RV.started?'Continuar revisão':'Começar revisão'}</button><div class="rvcta2"><button class="btn sm ghost" id="rvShare">${icon('share-2')}Compartilhar</button>${mine.length&&you!=='n'?`<button class="btn sm ghost" id="rvDrill">${icon('brain')}Treinar ${mine.length} erro${mine.length>1?'s':''}</button>`:''}</div></div>
- <p class="small rvdp">${esc(D.eng||'Stockfish')}${D.dpAvg?' · profundidade média '+D.dpAvg:''} · ${D.secs}s${D.accSrc?' · precisão do '+D.accSrc:''}</p></div>`;
+ const result=D.H.Result&&D.H.Result!=='*'?D.H.Result:'Partida analisada';
+ el.innerHTML=`<div class="rvs">
+  <header class="rvs-heading"><span class="rvs-eyebrow">${icon('sparkles')} REVISÃO CONCLUÍDA</span><h2>Desempenho da partida</h2><p>${esc(result)} <i></i> ${Math.ceil(D.moves.length/2)} lances analisados</p></header>
+  <div class="rvs-players">${rvCard('w')}${rvCard('b')}</div>
+  <p class="rvs-hint">Toque em qualquer categoria para abrir os lances correspondentes.</p>
+  ${momH}
+  <div class="rvcta"><button class="btn pri lg wide" id="rvGo">${icon('play')}${RV.started?'Continuar revisão':'Ver lances da partida'}</button><div class="rvcta2"><button class="btn sm ghost" id="rvShare">${icon('share-2')}Compartilhar</button>${mine.length&&you!=='n'?`<button class="btn sm ghost" id="rvDrill">${icon('brain')}Treinar ${mine.length} erro${mine.length>1?'s':''}</button>`:''}</div></div>
+  <p class="small rvdp">${esc(D.eng||'Stockfish')}${D.dpAvg?' · profundidade média '+D.dpAvg:''} · ${D.secs}s${D.accSrc?' · precisão do '+D.accSrc:''}</p>
+ </div>`;
  el.querySelectorAll('[data-cu]').forEach(e=>countUp(e,+e.dataset.cu,'%'));
- requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.rvring .v').forEach(c=>c.style.strokeDashoffset=c.dataset.to)));
  if(mom){const box=$('#rvMB');if(box){const d=document.createElement('div');box.appendChild(d);try{const b=Board(d,{nocoord:true,nocheck:true,static:true});b.setFlip(you==='b');const m=D.moves[mom.i];b.badge={sq:m.to,c:D.cls[mom.i]};b.set(D.fens[mom.i+1],[m.from,m.to],{anim:false});b.render()}catch(e){}}}
  $('#rvGo').onclick=()=>rvStart();$('#rvShare').onclick=rvShare;const dr=$('#rvDrill');if(dr)dr.onclick=()=>{RV.started=true;$('#anRun').classList.remove('rvsum');anTab('moves');rvLay();AN.drill=mine;AN.drillI=0;drillNext()};
- const mb=el.querySelector('.rvmom');if(mb)mb.onclick=()=>rvStart(+mb.dataset.mp)}
+ const mb=el.querySelector('.rvmom');if(mb)mb.onclick=()=>rvStart(+mb.dataset.mp)
+}
 function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).filter(i=>i>=0);if(br.length){const bb=typeof brBig==='function'?brBig(D):-1;const mine=br.filter(i=>you==='n'||D.moves[i].color===you);return{i:bb>=0?bb:(mine.length?mine[0]:br[0])}}
  let bi=-1,bs=0;for(let i=0;i<D.moves.length;i++){if(D.cls[i]==='book'||!D.evs[i]||!D.evs[i+1])continue;const s=Math.abs(wp(D.evs[i+1].e)-wp(D.evs[i].e));if(s>bs){bs=s;bi=i}}return bs>=.12?{i:bi}:null}
 (()=>{const st=document.createElement('style');st.textContent=`.rvsg{display:block;width:100%;height:64px;border-radius:6px;background:#3a3835;margin:2px 0 12px}
+.rvs{gap:14px}
+.rvs-heading{padding:4px 0 2px;text-align:left}
+.rvs-heading .rvs-eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--br);font-size:11px;font-weight:900;letter-spacing:.12em}
+.rvs-heading .rvs-eyebrow svg{width:15px;height:15px}
+.rvs-heading h2{margin:6px 0 3px;font:500 25px/1.1 var(--disp);color:var(--ink)}
+.rvs-heading p{display:flex;align-items:center;gap:8px;margin:0;color:var(--mut);font-size:12px}
+.rvs-heading p i{width:4px;height:4px;border-radius:50%;background:var(--br)}
+.rvs-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rvs-player{min-width:0;padding:13px;border:1px solid #ffffff14;border-radius:14px;background:linear-gradient(155deg,#1a202a,#11151c);box-shadow:0 8px 24px #0002;animation:rvin .48s var(--ease) both}
+.rvs-player.b{animation-delay:.1s}
+.rvs-player-top{display:flex;align-items:center;gap:10px;min-width:0}
+.rvs-player .rvav{width:44px;height:44px;flex:none;border-radius:12px;overflow:hidden}
+.rvs-player-name{display:grid;gap:3px;min-width:0}
+.rvs-player-name b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvs-player-name small{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvs-accuracy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 9px;padding:9px 10px;border-radius:10px;background:#ffffff08}
+.rvs-accuracy>span{font-size:11px;color:var(--mut);font-weight:800}
+.rvs-accuracy .rvbox{min-width:0!important;height:auto!important;padding:0!important;background:none!important;box-shadow:none!important;font:700 24px/1 var(--disp)!important;color:var(--ink)!important}
+.rvs-counts{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.rvs-count{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;padding:6px 7px;border:1px solid #ffffff0b;border-radius:8px;background:#ffffff04;color:var(--ink);text-align:left;transition:background .16s,border-color .16s,transform .16s}
+.rvs-count:not(:disabled){cursor:pointer}
+.rvs-count:not(:disabled):hover{background:#ffffff0c;border-color:#ff765b66;transform:translateY(-1px)}
+.rvs-count:disabled{opacity:.52;cursor:default}
+.rvs-count-label{display:flex;align-items:center;gap:5px;min-width:0;font-size:10px;color:#b8c1ce}
+.rvs-count-label .ic,.rvs-count-label img,.rvs-count-label svg{width:16px;height:16px;flex:none}
+.rvs-count-label>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvs-count>b{font:700 14px/1 var(--disp);font-variant-numeric:tabular-nums}
+.rvs-hint{margin:-5px 0 0;color:var(--mut);font-size:11px}
+#anRun.rvsum .play{display:block!important;width:min(100%,900px)!important;max-width:900px!important;margin:0 auto!important}
+#anRun.rvsum .play>div:first-child,#anRun.rvsum #anCoach,#anRun.rvsum #anGraph,#anRun.rvsum #anTabs,#anRun.rvsum #rvBar,#anRun.rvsum .rvmore,#anRun.rvsum #anRetryRow{display:none!important}
+#anRun.rvsum .play>.side{display:flex!important;width:100%!important;max-height:none!important;height:auto!important;overflow:visible!important;gap:12px!important;padding:0!important}
+#anRun.rvsum #anPanes{display:block!important;overflow:visible!important;max-height:none!important;padding:0!important;margin:0!important}
+#anRun.rvsum #anPanes>#anSum{display:block!important;width:100%!important;max-width:none!important}
+#anRun.rvsum #anPanes>:not(#anSum){display:none!important}
+#anRun.rvsum #anSum{padding:clamp(14px,2.5vw,24px)!important;border:1px solid #ffffff12!important;border-radius:18px!important;background:linear-gradient(155deg,#171d27,#10141b 78%)!important;box-shadow:0 16px 44px #0003!important}
+#anRun.rvsum .rvcta{position:static!important;padding:8px 0 0!important;background:none!important}
+#anRun.rvsum .rvcta .btn.lg{min-height:50px!important;border-radius:12px!important}
+#anRun.rvsum #anNew{align-self:flex-end}
+#anRun:not(.an-show-graph) #anGraph{display:none!important}
+#anRun.an-show-graph #anGraph{display:block!important}
+@media(max-width:600px){.rvs-players{gap:8px}.rvs-player{padding:9px}.rvs-player .rvav{width:38px;height:38px;border-radius:10px}.rvs-player-name b{font-size:11.5px}.rvs-player-name small{font-size:9.5px}.rvs-accuracy{margin:9px 0 7px;padding:7px}.rvs-counts{grid-template-columns:1fr;gap:3px}.rvs-count{padding:6px}.rvs-count-label{font-size:10px}.rvs-count>b{font-size:13px}.rvs-heading h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.rvs-player,.rvs-heading,.rvs-count{animation:none!important;transition:none!important}}
+
 .rvs-acc .rvp{gap:7px}.rvav{width:54px;height:54px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:#2c2b29}.rvav img,.rvav>*{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}
 .rvlt{font:700 24px/1 var(--disp);color:#ddd}.rvp .nm small{font-weight:500;opacity:.6}
 .rvbox{min-width:84px;padding:9px 12px;border-radius:6px;font:700 22px/1 var(--disp);font-variant-numeric:tabular-nums;text-align:center}.rvbox.w{background:#f4f2ee;color:#262421}.rvbox.b{background:#3d3a36;color:#f4f2ee;box-shadow:inset 0 0 0 1px #ffffff14}
