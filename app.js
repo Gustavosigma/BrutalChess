@@ -2802,7 +2802,7 @@ function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).f
 /* Tela inicial da análise: resumo puro, sem comandos de reprodução */
 /* Resumo inicial: ocupa somente o painel lateral; o tabuleiro permanece visível. */
 #anRun.rvsum #anCoach,#anRun.rvsum #anProg,#anRun.rvsum #anRetryRow,#anRun.rvsum #anGraph,#anRun.rvsum #anTabs,#anRun.rvsum #anKey,#anRun.rvsum #anMoves,#anRun.rvsum #anExp,#anRun.rvsum #anNav4,#anRun.rvsum #rvBar,#anRun.rvsum #anHd,#anRun.rvsum #anNew{display:none!important}
-#anRun.rvsum #anPanes{display:block!important;width:100%;max-width:none;max-height:none!important;overflow:visible!important;padding:0!important;margin:0!important}
+#anRun.rvsum #anPanes{display:block!important;flex:1 1 0!important;width:100%;min-width:0;min-height:0!important;max-width:none;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;padding:0!important;margin:0!important;scrollbar-width:thin}
 #anRun.rvsum #anPanes>#anSum{display:block!important;width:100%!important;max-width:none!important}
 #anRun.rvsum #anPanes>:not(#anSum){display:none!important}
 #anRun.rvsum #anSum{display:block;width:100%;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
