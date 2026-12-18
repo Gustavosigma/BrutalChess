@@ -5721,7 +5721,16 @@ html body.lock[data-lay=an] #anRun #anPanes #anExp *{
     <div class="play">
      <div>
       <div class="player" id="anTop"></div>
-      <div class="evw"><div class="evb" id="evb"><i></i><b id="evTop" style="top:5px"></b><b id="evBot" style="bottom:5px"></b></div><div class="boardwrap"><div id="bAn"></div></div></div>
+      <div class="evw"><div class="evb" id="evb"><i></i><b id="evTop" style="top:5px"></b><b id="evBot" style="bottom:5px"></b></div><div class="boardwrap"><div id="bAn"></div><div class="an-load" id="anLoad" role="status" aria-live="polite">
+ <div class="an-load-shell">
+  <div class="an-load-head"><span class="an-load-brand">BRUTALCHESS <i>ANÁLISE</i></span><span class="an-load-live"><i></i>EM EXECUÇÃO</span></div>
+  <div class="an-load-board" id="anLoadBoard" aria-hidden="true"></div>
+  <div class="an-load-copy"><span class="an-load-knight">♞</span><span><b id="anLoadTitle">Preparando sua análise</b><small id="anLoadText">Organizando o tabuleiro e iniciando o motor…</small></span></div>
+  <div class="an-load-meta"><span>PROGRESSO DA ANÁLISE</span><b id="anLoadPct">0%</b></div>
+  <div class="an-load-track"><i id="anLoadFill"></i></div>
+  <div class="an-load-foot"><span>STOCKFISH</span><span>POSIÇÃO POR POSIÇÃO</span><span>FENRIR</span></div>
+ </div>
+</div></div></div>
       <div class="player" id="anBot"></div>
       <div class="tools" style="margin-top:0"><button class="btn sm" data-nav="first" aria-label="Início"><svg class="i" data-i="chevrons-left"></svg></button><button class="btn sm" data-nav="prev" aria-label="Anterior"><svg class="i" data-i="chevron-left"></svg></button><button class="btn sm pri" data-nav="next" aria-label="Próximo" style="min-width:92px"><svg class="i" data-i="chevron-right"></svg></button><button class="btn sm" data-nav="last" aria-label="Fim"><svg class="i" data-i="chevrons-right"></svg></button><button class="btn sm" id="anPlay" aria-label="Reproduzir"><svg class="i" data-i="play"></svg></button><button class="btn sm" id="anFlip" aria-label="Virar"><svg class="i" data-i="arrow-up-down"></svg></button><button class="btn sm" data-settings aria-label="Aparência"><svg class="i" data-i="palette"></svg></button></div>
      </div>
@@ -5857,7 +5866,7 @@ html body.lock[data-lay=an] #anRun #anPanes #anExp *{
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=20261218-summary-panel-fix1">(()=>{
+<script src="app.js?v=20261218-brilliant-loader-v2">(()=>{
 const css=`
 /* Brilhante: o halo acompanha o algarismo, nunca o ícone ao lado. */
 html body[data-lay=an] #anRun #anSum .rvg .cntb[data-ck="brilliant"],
