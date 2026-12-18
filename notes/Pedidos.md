@@ -379,3 +379,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 18/12: Aulas em capítulos próprios, revisão e marco, 5 bugs corrigidos
 - 17/12 Amigos: estado vazio único (ícone, título, texto, Entrar + Adicionar amigo) no lugar de 2 caixas repetidas. Testes 33/33; sweep sem overflow (Edge com 3 abas extras do BrutalChess deu OOM de WASM, ambiente).
 - 17/12 Aura: professora pula no acerto e balança no erro; linhas de amigos com hover/press de mola; Rush ganhou botão Começar no rodapé do painel (antes vazio no PC). Medidas do Rush do chess.com nas notas.
+- 17/12 Vídeo do dono (análise): animações secas/prévias sem efeito → 'reduzir movimento' do SO desligava tudo; corrigido com opt-in em Personalizar › Animação (rmos), lance Natural por padrão, 54 blocos CSS reduce neutralizados; ícones de classificação chapados (estilo chess.com); rodapé da análise com rótulos em <span.rl>; painel de revisão mais chapado.

@@ -123,7 +123,7 @@ label.f{display:block;font-size:14px;color:var(--mut);margin:12px 0 6px;font-wei
 .pc.drag{z-index:40;will-change:transform;cursor:grabbing}
 .pc.pin{animation:pin .2s}.pc.pout{animation:pout .14s ease-out forwards;z-index:1}
 @keyframes pin{from{opacity:0}}@keyframes pout{to{opacity:0}}
-.xfx{position:absolute;pointer-events:none}.xfx.trail{height:3.4%;margin-top:-1.7%;transform-origin:0 50%;border-radius:99px;background:linear-gradient(90deg,#fff0,#ffe3a855 35%,#fff4d6d0);z-index:1;opacity:0;animation:xtrail linear forwards}@keyframes xtrail{0%{opacity:.9;clip-path:inset(0 100% 0 0 round 99px)}45%{opacity:.85;clip-path:inset(0 0 0 0 round 99px)}100%{opacity:0;clip-path:inset(0 0 0 0 round 99px)}}.xfx.cglow,.xfx.pglow,.xfx.shard,.xfx.spark2{width:12.5%;height:12.5%;z-index:7;opacity:0}.xfx.cglow{border-radius:50%;background:radial-gradient(circle,#fffbe8 0,#ffb347aa 30%,#ff5a3a33 55%,#fff0 70%);animation:xcg .55s ease-out forwards}@keyframes xcg{0%{opacity:1;transform:scale(.35)}100%{opacity:0;transform:scale(1.7)}}.xfx.shard::before,.xfx.spark2::before{content:'';position:absolute;left:50%;top:47%;width:16%;height:6%;border-radius:99px;background:#ffd27a;box-shadow:0 0 6px #ff9a3a}.xfx.shard{animation:xsh .5s cubic-bezier(.2,.8,.3,1) forwards}@keyframes xsh{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(60%)}}.xfx.pglow{border-radius:50%;box-shadow:0 0 0 .5cqw #ffd24a,0 0 3cqw #ffd24a;animation:xpg .9s ease-out forwards}@keyframes xpg{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(2.1)}}.xfx.spark2::before{width:9%;height:9%;background:#fff3b0;box-shadow:0 0 6px #ffcf3a}.xfx.spark2{animation:xsp .95s cubic-bezier(.15,.7,.3,1) forwards}@keyframes xsp{0%{opacity:1;transform:rotate(var(--a)) translateX(5%) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateX(calc(var(--d)*75%)) scale(.3)}}@media (prefers-reduced-motion:reduce){.xfx{display:none!important}}html.noanim .xfx{display:none!important}
+.xfx{position:absolute;pointer-events:none}.xfx.trail{height:3.4%;margin-top:-1.7%;transform-origin:0 50%;border-radius:99px;background:linear-gradient(90deg,#fff0,#ffe3a855 35%,#fff4d6d0);z-index:1;opacity:0;animation:xtrail linear forwards}@keyframes xtrail{0%{opacity:.9;clip-path:inset(0 100% 0 0 round 99px)}45%{opacity:.85;clip-path:inset(0 0 0 0 round 99px)}100%{opacity:0;clip-path:inset(0 0 0 0 round 99px)}}.xfx.cglow,.xfx.pglow,.xfx.shard,.xfx.spark2{width:12.5%;height:12.5%;z-index:7;opacity:0}.xfx.cglow{border-radius:50%;background:radial-gradient(circle,#fffbe8 0,#ffb347aa 30%,#ff5a3a33 55%,#fff0 70%);animation:xcg .55s ease-out forwards}@keyframes xcg{0%{opacity:1;transform:scale(.35)}100%{opacity:0;transform:scale(1.7)}}.xfx.shard::before,.xfx.spark2::before{content:'';position:absolute;left:50%;top:47%;width:16%;height:6%;border-radius:99px;background:#ffd27a;box-shadow:0 0 6px #ff9a3a}.xfx.shard{animation:xsh .5s cubic-bezier(.2,.8,.3,1) forwards}@keyframes xsh{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(60%)}}.xfx.pglow{border-radius:50%;box-shadow:0 0 0 .5cqw #ffd24a,0 0 3cqw #ffd24a;animation:xpg .9s ease-out forwards}@keyframes xpg{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(2.1)}}.xfx.spark2::before{width:9%;height:9%;background:#fff3b0;box-shadow:0 0 6px #ffcf3a}.xfx.spark2{animation:xsp .95s cubic-bezier(.15,.7,.3,1) forwards}@keyframes xsp{0%{opacity:1;transform:rotate(var(--a)) translateX(5%) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateX(calc(var(--d)*75%)) scale(.3)}}@media not all{.xfx{display:none!important}}html.noanim .xfx{display:none!important}
 .arw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 .arw g.ua{animation:none}.arw g{animation:pin .12s}
 .fxl:has(.mfx) .bdg{opacity:0!important}
@@ -200,7 +200,7 @@ img.ic{width:22px;height:22px;flex:none;display:inline-block;vertical-align:midd
 /* home */
 .hero{position:relative;overflow:hidden;border-radius:14px;border:1px solid #ffffff0b;background:radial-gradient(120% 160% at 100% 0%,#3a140f 0,#1a1218 26%,#10141c 58%,#0b0e13 100%);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;padding:26px;margin-bottom:16px;align-items:center}
 .hero h1{font-size:clamp(36px,4.6vw,60px)}
-.hero::before{content:'';position:absolute;inset:-60%;background:conic-gradient(from 0deg at 60% 40%,#ff5a3a1f,transparent 22%,#f4b73a14 38%,transparent 58%,#ff5a3a1a 78%,transparent);animation:auraSpin 22s linear infinite;pointer-events:none}.hero>*{position:relative;z-index:1}@keyframes auraSpin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
+.hero::before{content:'';position:absolute;inset:-60%;background:conic-gradient(from 0deg at 60% 40%,#ff5a3a1f,transparent 22%,#f4b73a14 38%,transparent 58%,#ff5a3a1a 78%,transparent);animation:auraSpin 22s linear infinite;pointer-events:none}.hero>*{position:relative;z-index:1}@keyframes auraSpin{to{transform:rotate(360deg)}}@media not all{.hero::before{animation:none}}
 .pfhero{grid-template-columns:minmax(0,1fr) minmax(0,360px)}
 .hero .demo{max-width:330px;width:100%;justify-self:end;transform:rotate(2deg)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
@@ -559,7 +559,7 @@ body.talking .bd .lpill{display:flex}.lpill .eq{display:flex;gap:2px;align-items
 .arw g.dw line,.arw g.dw polyline{stroke-dasharray:1;stroke-dashoffset:1;animation:ardw .6s cubic-bezier(.3,.6,.3,1) forwards}
 .arw g.dw polygon{opacity:0;transform-box:fill-box;transform-origin:center;animation:arhd .25s .5s ease-out forwards}
 @keyframes ardw{to{stroke-dashoffset:0}}@keyframes arhd{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.arw g.dw line,.arw g.dw polyline{animation:none;stroke-dasharray:none}.arw g.dw polygon{animation:none;opacity:1}}
+@media not all{.arw g.dw line,.arw g.dw polyline{animation:none;stroke-dasharray:none}.arw g.dw polygon{animation:none;opacity:1}}
 .lbreath{position:absolute;inset:0;z-index:25;display:none;place-items:center;pointer-events:none;background:#0d1117b0}
 .lbreath.on{display:grid}
 .lbreath i{position:absolute;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ff5a3a50,#ff5a3a10 70%);border:2px solid #ff5a3a88;animation:brth 8s ease-in-out infinite}
@@ -610,7 +610,7 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.025
 .bot .bn{font-size:12px!important;font-weight:700!important;color:#cfd6e0}.bot small{font-size:12px!important;font-weight:700!important;color:var(--dim)!important;font-variant-numeric:tabular-nums}
 /* escolha de bots */
 .mux-c[data-tip]{overflow:visible}.mux-c[data-tip] img{border-radius:inherit}.mux-c[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);background:#0b0e13f2;color:#fff;font:700 12px/1 var(--font);padding:6px 9px;border-radius:7px;white-space:nowrap;box-shadow:0 0 0 1px #ff7a1a55,0 6px 16px #0008;opacity:0;pointer-events:none;transition:opacity .14s,transform .14s;z-index:5}@media (hover:hover){.mux-c[data-tip]:hover::after{opacity:1;transform:translate(-50%,0)}}
-@keyframes cauP{50%{filter:drop-shadow(0 0 calc(var(--cau,0)*1.6px) rgb(255 122 26 / calc(var(--cau,0)/18)))}}@media (prefers-reduced-motion:reduce){img[data-av=custom]{animation:none}}
+@keyframes cauP{50%{filter:drop-shadow(0 0 calc(var(--cau,0)*1.6px) rgb(255 122 26 / calc(var(--cau,0)/18)))}}@media not all{img[data-av=custom]{animation:none}}
 @media(min-width:981px){body[data-view=jogar] .play:has(#playSetup:not([hidden])){grid-template-columns:minmax(0,var(--bw)) minmax(320px,400px);justify-content:center}}
 .bcats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin:-2px 0 12px}.bcats::-webkit-scrollbar{display:none}
 .bcats button{flex:none;border:0;background:none;color:var(--mut);font:700 14px/1 var(--font);padding:9px 12px;border-radius:8px;white-space:nowrap}
@@ -739,7 +739,7 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.025
 .bcard:nth-child(3n) .bimg img,.bcard:nth-child(3n) .dmimg img{animation-delay:-1.7s}.bcard:nth-child(3n+1) .bimg img{animation-delay:-3.1s}
 @keyframes avbreath{0%,100%{transform:scale(1.1) translateY(0)}50%{transform:scale(1.12) translateY(-1.5%)}}
 @keyframes avbreath2{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(1.015)}}
-@media (prefers-reduced-motion:reduce){.bcard .bimg img,.botstage .ava,.player .ava,.dmimg img{animation:none}}
+@media not all{.bcard .bimg img,.botstage .ava,.player .ava,.dmimg img{animation:none}}
 *:has(>img.myavimg){background:#0b0e13!important;box-shadow:none!important;overflow:hidden}
 html{scrollbar-color:#2a3140 #0b0e13;scrollbar-width:thin}
 html::-webkit-scrollbar,body::-webkit-scrollbar,.moves::-webkit-scrollbar,.list::-webkit-scrollbar,#aiLog::-webkit-scrollbar{width:9px;height:9px}
@@ -1040,7 +1040,7 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
 }
 @media(max-width:900px) and (max-height:680px){#v-inicio.hv2 .hm-stage{width:min(70vw,32svh)}#v-inicio.hv2 .hx-cap{display:none}}
 @media(max-width:370px){#v-inicio.hv2 .hm-quick small{font-size:12px;letter-spacing:.06em}#v-inicio.hv2 .hm-play{font-size:16px;gap:7px}}
-@media(prefers-reduced-motion:reduce){#v-inicio.hv2 .hx-board,#v-inicio.hv2 .hm-path,#v-inicio.hv2 .hm-quick{transition:none!important}}
+@media not all{#v-inicio.hv2 .hx-board,#v-inicio.hv2 .hm-path,#v-inicio.hv2 .hm-quick{transition:none!important}}
 /* ===== Tutorial v2 ===== */
 .ht{position:fixed;inset:0;z-index:9500;pointer-events:none;font-family:var(--font)}
 .ht-dim{position:absolute;inset:0;background:rgba(6,8,11,.68);opacity:0;transition:opacity .28s ease;pointer-events:auto}
@@ -1098,7 +1098,7 @@ img.fen[data-m="w"],img.fen[data-m="p"]{animation:wSurp 1.8s ease-in-out infinit
 .ht :focus-visible{outline:2px solid #ff8a52;outline-offset:2px}
 @media(max-width:699px){.ht-card{width:calc(100vw - 20px);border-radius:14px;padding:14px 14px 12px}.ht-tx{font-size:14px}.ht-opt{padding:11px 12px}.ht-board{width:min(100%,300px)}}
 @media(max-width:699px) and (max-height:700px){.ht-board{width:min(100%,250px)}.ht-lv{gap:6px}.ht-opt{padding:9px 12px}}
-@media(prefers-reduced-motion:reduce){.ht-dim,.ht-spot,.ht.pos .ht-card{transition:none}.ht-card.anim .ht-tx,.ht-card.anim .ht-body{animation:none}}
+@media not all{.ht-dim,.ht-spot,.ht.pos .ht-card{transition:none}.ht-card.anim .ht-tx,.ht-card.anim .ht-body{animation:none}}
 /* ===== Porta de entrada (primeira visita): sem brilho laranja, convidado visível, tabuleiro no PC ===== */
 html body #onb.mux-in{background:radial-gradient(1000px 520px at 50% -12%,rgba(255,255,255,.045),transparent 70%),#0c0e12!important}
 html body #onb .mux-in-fen{box-shadow:0 18px 40px -12px #000,0 0 0 1px #ffffff12!important}
@@ -1126,7 +1126,7 @@ html body #onb .mux-in-fine{color:#7d8794}
  html body #onb .mux-in-w{margin:auto 0;flex:none}
  #onb .ob-art{display:block;margin:auto 0}
 }
-@media(prefers-reduced-motion:reduce){#onb .ob-b,#onb .ob-cap{animation:none}}
+@media not all{#onb .ob-b,#onb .ob-cap{animation:none}}
 /* hm-v2:css:end */
 /* ia:css:start — Início, tutorial, menu Mais, Arena/Minigames/Torneios/Assistir (tokens da identidade) */
 :root{--t-s:12px;--t-m:14px;--t-l:18px;--t-xl:32px;--r1:8px;--r2:14px;--sh1:0 1px 0 rgba(255,255,255,.05) inset;--sh2:0 8px 24px rgba(0,0,0,.35);--tx:#e8edf3;--tx2:#9aa6b8;--ia-ln:rgba(255,255,255,.08);--ia-ez:cubic-bezier(.2,.8,.2,1);--ia-pri:#d4441f;--ia-prih:#f0623e}
@@ -1276,7 +1276,7 @@ html body #arGrid .art small{font:600 12px/1.3 var(--font)!important;letter-spac
 }
 body[data-view=assistir] #aiBtn,body[data-view=minigames]:has(#mgRun:not([hidden])) #aiBtn{display:none!important}
 @keyframes iaUp{from{opacity:0;transform:translateY(8px)}}
-@media(prefers-reduced-motion:reduce){#mgOver .card.mgin{animation:none!important}}
+@media not all{#mgOver .card.mgin{animation:none!important}}
 @media(max-width:600px){#v-inicio.hv2 .hx-today .ia-sum{gap:4px 14px}#v-inicio.hv2 .hm-cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
 @media(max-width:340px){#v-inicio.hv2 .hm-quick img{display:none}#v-inicio.hv2 .hm-quick{padding:0 12px!important}}
 /* Torneios: ajustes soltos na página (sem cartão dentro de cartão), prévia da copa, chave empilhada no celular */
@@ -1332,13 +1332,13 @@ body[data-view=assistir] #aiBtn,body[data-view=minigames]:has(#mgRun:not([hidden
  #v-assistir #tvCh button svg{display:none}
 }
 @media(max-width:350px){#v-assistir #tvCh button{padding:8px 4px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.ia-pop{animation:none}}
+@media not all{.ia-pop{animation:none}}
 #v-assistir .tvrt{flex:none}
 @media(max-width:1100px){#v-inicio.hv2 .hm-path>svg:last-child{display:none}#cupBox .bracket .bp>.small{display:none}}
 @media(max-width:360px){#v-inicio.hv2 #potdGo{padding:0 12px!important}#v-inicio.hv2 #potdGo .ia-pg-m{flex:none}}
 /* ia:css:end */
 @keyframes wSurp{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-5px) scale(1.03)}40%{transform:translateY(0) scale(.99)}}
-@media (prefers-reduced-motion:reduce){img.fen[data-m]{animation:none!important}}
+@media not all{img.fen[data-m]{animation:none!important}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:380;width:100%;height:100%}
 .bar{display:none}
 .foot-note{color:var(--dim);font-size:12px;margin-top:28px}
@@ -1445,7 +1445,7 @@ body[data-view=assistir] #aiBtn,body[data-view=minigames]:has(#mgRun:not([hidden
 .myav-anim.custom{animation-name:myavIdleC}@keyframes myavIdleC{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 #pfAv:hover .myav-anim,.rail .me:hover .myav-anim{animation:myavHop .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes myavHop{40%{transform:scale(1.18) translateY(-8%) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.myav-anim{animation:none!important}}
+@media not all{.myav-anim{animation:none!important}}
 
 #hiTitle .hn,#hiTitle .hg,.rail .brand .wm b,.stat .num{filter:none!important}
 #hiTitle,.rail .brand .wm b{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
@@ -1533,7 +1533,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{displa
 .tile:active{transform:translateY(-2px) scale(.99);transition-duration:.07s}
 .bcard .bimg{transition:transform .18s var(--ez),box-shadow .18s ease}
 .bcard:active .bimg{transform:translateY(-1px) scale(.95);transition-duration:.07s}
-@media (prefers-reduced-motion:reduce){.view,.view.venter :is(.bcard,.mission,.li),.view .card,.view .stat,.view .tile,.modal,.modal:has(>.res-ava,>.res-ic),.pc.land,.pc.pin{animation:none!important}.pc.pout{animation:pout .12s linear forwards!important}.btn:active,.li:active,.tile:active,.bcard:active .bimg{transform:none}}
+@media not all{.view,.view.venter :is(.bcard,.mission,.li),.view .card,.view .stat,.view .tile,.modal,.modal:has(>.res-ava,>.res-ic),.pc.land,.pc.pin{animation:none!important}.pc.pout{animation:pout .12s linear forwards!important}.btn:active,.li:active,.tile:active,.bcard:active .bimg{transform:none}}
 html.noanim :is(.view,.view.venter .bcard,.view.venter .mission,.view.venter .li,.view .card,.view .stat,.view .tile,.modal,.pc.land,.pc.pin,.pc.pout){animation:none!important}
 .netrow{flex-wrap:wrap;gap:6px;margin-top:8px}.netrow .btn{padding:7px 11px;font-size:14px}#nDraw{margin-left:auto}
 .netbub{position:absolute;left:58px;z-index:40}
@@ -1563,7 +1563,7 @@ html .coach img.fen[data-m],html #tut .tava.fen[data-m]{animation:none!important
 #aiLog .m.fxwait{animation:fxwait 1.1s ease-in-out infinite}
 @keyframes fxwait{50%{opacity:.4}}
 html.noanim #aiLog .m.fxwait,html.noanim .cb::before{animation:none;transition:none}
-@media (prefers-reduced-motion:reduce){#aiLog .m.fxwait{animation:none}.cb::before{transition:none}}
+@media not all{#aiLog .m.fxwait{animation:none}.cb::before{transition:none}}
 /* ===== feat_fenrir: desempenho ===== */
 .mtop{min-height:59px;box-sizing:border-box}
 #v-inicio .home{content-visibility:auto;contain-intrinsic-size:auto 2400px}
@@ -1605,7 +1605,7 @@ html{scrollbar-color:#3a4150 transparent}#aiLog,.moves,#xLive{scrollbar-width:th
 .tld svg{width:14px;height:14px}
 .tli:first-child .tld{background:#ff6a45;color:#fff;border-color:#ff6a45}
 @media (max-width:600px){.recs{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.lvup .fg{animation:none;stroke-dashoffset:0}.lvup .lvn,.lvrw{animation:none}}
+@media not all{.lvup .fg{animation:none;stroke-dashoffset:0}.lvup .lvn,.lvrw{animation:none}}
 html.noanim .lvup .fg{animation:none;stroke-dashoffset:0}html.noanim :is(.lvup .lvn,.lvrw){animation:none}
 
 /* ---- conta (1ª visita) ---- */
@@ -1840,7 +1840,7 @@ body.lvparty::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .rail .brand{position:relative}
 .rfz{position:absolute;right:2px;top:2px;color:var(--gold);font:800 14px/1 var(--wm)}
 .rfz .fz{width:22px;height:24px}
-@media (prefers-reduced-motion:reduce){.fzchip .fz .fo,.fzchip .fz .fi,.fzchip.pulse .fz{animation:none}}
+@media not all{.fzchip .fz .fo,.fzchip .fz .fi,.fzchip.pulse .fz{animation:none}}
 html.noanim .fzchip .fz .fo,html.noanim .fzchip .fz .fi{animation:none}
 /* análise: conta em destaque + opções avançadas */
 #anGame,#anProf>.xhero{max-width:760px}
@@ -2004,7 +2004,7 @@ html.noanim .fzchip .fz .fo,html.noanim .fzchip .fz .fi{animation:none}
 .pc.pout{animation:pcfo .15s linear both!important;z-index:1}
 @keyframes pcfi{from{opacity:0}}@keyframes pcfo{to{opacity:0}}
 html.noanim .pc.pin,html.noanim .pc.pout{animation:none!important}
-@media (prefers-reduced-motion:reduce){.pc.pin{animation:none!important}}
+@media not all{.pc.pin{animation:none!important}}
 
 /* --- nitidez do texto: sem fundo "fixed", sem camada fixa por cima, cards sem animação presa --- */
 html:not(#_) body{background-attachment:scroll!important;background-repeat:no-repeat!important;background-color:var(--bg)!important}
@@ -2337,7 +2337,7 @@ body.cbg .rail{background:rgba(10,12,16,.94)!important}
 @keyframes brseal{0%{opacity:0;scale:3.2;filter:blur(6px)}14%{opacity:1;scale:.88;filter:blur(0)}22%{scale:1.06}30%{scale:1}78%{opacity:1;scale:1}100%{opacity:0;scale:.7}}
 .braura2{animation:braura2 2.8s ease-out}
 @keyframes braura2{0%,100%{filter:none}15%,45%,75%{filter:drop-shadow(0 0 10px #26c2a3) drop-shadow(0 0 22px #26c2a388) brightness(1.12)}30%,60%{filter:drop-shadow(0 0 4px #26c2a3)}}
-@media (prefers-reduced-motion: reduce){.brseal,.mfx.brrays,.mfx.braura,.mfx.brpc,.brshk{animation:none!important;display:none}}
+@media not all{.brseal,.mfx.brrays,.mfx.braura,.mfx.brpc,.brshk{animation:none!important;display:none}}
 /* feat_arte */
 /* destaques: xeque estático (sem loop), pontos e anel de captura mais limpos, cor por tema */
 .hx.lm{background:var(--hl)}
@@ -2366,7 +2366,7 @@ body.cbg .rail{background:rgba(10,12,16,.94)!important}
 .xfx.abur::before{border:.7cqw solid #ffb070;box-shadow:0 0 1.6cqw #ff6a2b}
 .xfx.abur::after{inset:30%;background:radial-gradient(circle,#fff 0,#ffd0a0 40%,transparent 70%)}
 @keyframes abur{0%{opacity:1;transform:scale(.35)}70%{opacity:.8}100%{opacity:0;transform:scale(1.18)}}
-@media (prefers-reduced-motion:reduce){.xfx.abur{display:none}}
+@media not all{.xfx.abur{display:none}}
 /* opções do painel */
 body.nolm .bd:not(.apb) .hx.lm,.apv.nolm .hx.lm{background:none}
 body.cls-soft .bd:not(.apb) .bdg,.apv.cls-soft .bdg{width:max(16px,3.9cqw);height:max(16px,3.9cqw);filter:none;opacity:.92}
@@ -2586,7 +2586,7 @@ html body.cockpit #playLive>#postRow>button.btn:first-of-type{flex:1 1 calc(100%
 .pab .pab-n svg{width:14px;height:14px;color:var(--g)}
 .pab #abAg{margin-bottom:8px}
 .pab #abBk{min-height:44px}
-@media (prefers-reduced-motion:reduce){.modal.gom.mux-go.pgo,.mux-go.pgo .go-p,.mux-go.pgo .go-sc,.mux-go.pgo .mux-stats>div,.modal.gom.pab,#puxFoot .pf-pop,.pux-menu,html body .mux-pan.sheet{animation:none!important}.pux-net{transition:none}.pux-net.on .pux-sp{animation-duration:2.4s}}
+@media not all{.modal.gom.mux-go.pgo,.mux-go.pgo .go-p,.mux-go.pgo .go-sc,.mux-go.pgo .mux-stats>div,.modal.gom.pab,#puxFoot .pf-pop,.pux-menu,html body .mux-pan.sheet{animation:none!important}.pux-net{transition:none}.pux-net.on .pux-sp{animation-duration:2.4s}}
 /* ===== /play_ux css ===== */
 @keyframes hxPeek{0%{opacity:0;transform:translate3d(-10px,30px,30px) rotate(-12deg)}15%{opacity:1;transform:translate3d(0,0,30px) rotate(-4deg)}85%{opacity:1;transform:translate3d(0,0,30px) rotate(-4deg)}100%{opacity:0;transform:translate3d(-10px,30px,30px) rotate(-12deg)}}
 .hx-cap{position:relative;display:flex;align-items:center;gap:12px;margin:26px 6px 0;padding:0 0 10px;min-height:44px}
@@ -2777,7 +2777,7 @@ html.vtx .bar{view-transition-name:hxbar}html.vtx #aiBtn,html.vtx #mCta{view-tra
  .hx-now .hx-nb{display:none}
 }
 @media (max-width:360px){.hx-cta .btn{font-size:14px;gap:6px}.hx-cta .btn svg{width:17px;height:17px}.hx-stage{width:min(80vw,42svh)}.hx-h1{font-size:27px!important}}
-@media (prefers-reduced-motion:reduce){.hx-board{transition:none}.hx-stk.on .hx-fl svg,.hx-now.ready .hx-ni svg,#pzNext.hx-more,.hx-skl,#potdBoard:empty{animation:none}.hx-rain{display:none}}
+@media not all{.hx-board{transition:none}.hx-stk.on .hx-fl svg,.hx-now.ready .hx-ni svg,#pzNext.hx-more,.hx-skl,#potdBoard:empty{animation:none}.hx-rain{display:none}}
 html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
 /* /feat_home */
 
@@ -2892,7 +2892,7 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
 .rvdp{margin:0;color:var(--dim);text-align:center}
 .rvcard{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:10px;border:1px solid #ffffff14}
 .rvmore{display:none}
-@media (prefers-reduced-motion:reduce){.rvp,.rvr,.rvr b.has,.rvs-ph,.rvmom,.rvcta{animation:none!important}.rvring .v{transition:none}#anGraph .gc{transition:none}}
+@media not all{.rvp,.rvr,.rvr b.has,.rvs-ph,.rvmom,.rvcta{animation:none!important}.rvring .v{transition:none}#anGraph .gc{transition:none}}
 /* --- desktop cockpit --- */
 @media (min-width:1025px){
  body.cockpit #anRun .side>#anCoach{order:-3}body.cockpit #anRun .side>#rvBar{order:-2}
@@ -2917,6 +2917,8 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
  body.lock[data-lay=an] #anRun .side>#anCoach{order:-4}body.lock[data-lay=an] #anRun .side>#rvBar{order:-2}body.lock[data-lay=an] #anRun .side>#anGraph{order:-1}
  body.lock[data-lay=an] #anRun.rvready .rvmore{display:flex;gap:6px;flex-wrap:wrap}
  .rvmore button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #ffffff14;background:none;color:var(--mut);font:700 12.5px var(--font);cursor:pointer}.rvmore svg{width:15px;height:15px}
+html body.cockpit[data-lay=an] #anRun .rvmore button:not([data-pgn]) .rl{display:none!important}
+html body.cockpit[data-lay=an] #anRun .rvmore button[data-pgn]{overflow:hidden;white-space:nowrap}
  #anRun{--rvbg:var(--bg,#0a0c10)}
  /* resumo em tela cheia; o tabuleiro entra ao começar a revisão */
  body.lock[data-lay=an] #anRun.rvsum .lockplay>div:first-child{display:none!important}
@@ -3035,7 +3037,7 @@ body #toasts .toast.tgo{animation:anvTout .3s ease forwards!important}
  body #toasts{top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px))}
  body:has(#anRun.rvsum:not([hidden])) #toasts{bottom:calc(196px + env(safe-area-inset-bottom,0px))}
 }
-@media (prefers-reduced-motion:reduce){body #toasts .toast,#anRun.rvsum,#anSum .rvs,#anGame .anv-det{animation-name:anvFade!important}body #toasts .toast.tgo{animation-name:anvFadeOut!important}}
+@media not all{body #toasts .toast,#anRun.rvsum,#anSum .rvs,#anGame .anv-det{animation-name:anvFade!important}body #toasts .toast.tgo{animation-name:anvFadeOut!important}}
 @keyframes anvFade{from{opacity:0}}@keyframes anvFadeOut{to{opacity:0}}
 /* feat_online */
 .modal.onm{text-align:left;width:min(100%,460px)}.modal.onm h2{text-align:center}
@@ -3082,7 +3084,7 @@ body #toasts .toast.tgo{animation:anvTout .3s ease forwards!important}
 .arpod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:4px 0 14px}.arpod .pd{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.1);border-radius:14px 14px 0 0;padding:10px 6px}.arpod .p1{order:2;padding-top:22px;border-color:#f4b73a66}.arpod .p2{order:1}.arpod .p3{order:3;padding-top:6px}
 .arpod .pdn{font-weight:700;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.arpod b{font-size:22px}.arpod i{font-style:normal;font-size:12px;color:var(--mut)}.arpod .p1 i{color:#f4b73a}
 @media (max-width:420px){.arr{grid-template-columns:20px minmax(0,1fr) auto auto 30px}.arr .arwdl{display:none}.ontc{flex-wrap:wrap}.ontc>.small{width:auto}.ontc .seg{flex:1 1 100%}.netrow .nemo .btn{min-width:34px}}
-@media (prefers-reduced-motion:reduce){.specfloat{animation-duration:.01s}}
+@media not all{.specfloat{animation-duration:.01s}}
 /* chess.com */
 .oncard .oi.cc{color:#81b64c}
 .ocf{display:flex;gap:8px}.ocf input{flex:1;min-width:0}
@@ -3354,7 +3356,7 @@ body #toasts .toast.tgo{animation:anvTout .3s ease forwards!important}
 .gom #goAn{margin-top:2px}
 .go-b{display:flex;gap:8px;margin-top:8px}.go-b .btn{flex:1;min-width:0}
 @media (max-height:700px){.modal.gom{padding:14px 14px 12px}.go-vs{margin:10px 0 6px}.go-av{width:52px;height:52px;border-radius:14px}.go-av>img,.go-av>span,.go-av>span>img,.go-av>.myavimg{border-radius:14px}.go-sc{height:52px;font-size:22px}.gom .go-t{font-size:22px}.gom .go-s{margin-top:3px}.go-vd{margin:10px 0 10px;padding-top:10px}.go-tip{display:none}.vd2-f{width:32px;height:32px}.vd2-h{font-size:14px}.vd2-p{font-size:12px;margin-top:6px}.vd2-p+.vd2-p{display:none}.gom .btn.lg{min-height:46px}.go-b .btn{min-height:42px}}
-@media (prefers-reduced-motion:reduce){.modal.gom,.go-p,.go-cr,.gmk>svg,#gmFen{animation:none!important;transition:none!important}}
+@media not all{.modal.gom,.go-p,.go-cr,.gmk>svg,#gmFen{animation:none!important;transition:none!important}}
 /* --- desempenho: nada de animação contínua na tela de jogo --- */
 body.lock .fzchip .fz .fo,body.lock .fzchip .fz .fi,body.cockpit .fzchip .fz .fo,body.cockpit .fzchip .fz .fi{animation:none!important}
 
@@ -3530,12 +3532,12 @@ html body #mCta #mCtaGo{flex:1;min-width:0;min-height:48px;justify-content:cente
 .gxe .mgend-b .btn{min-width:0;min-height:48px;padding:0 12px;border-radius:8px;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gxe .mgend-b .btn.pri{box-shadow:none!important}
 .gxe .mgend-b #mgOther{background:#ffffff0f!important;border:0!important;box-shadow:none!important;color:#dfe4ea;font-weight:600}
-@media (prefers-reduced-motion:reduce){.gx .gxl-n,#mgOver .card.mgend.gxe,.gxe .mgmedal{animation:none!important}}
+@media not all{.gx .gxl-n,#mgOver .card.mgend.gxe,.gxe .mgmedal{animation:none!important}}
 /* com o resultado aberto: a barra de ações da partida some (não duplica botões) e o toast de XP desce para não cobrir o cabeçalho */
 body:has(.modalbg>.modal.gom) #gmBar,body:has(.modalbg>.modal.gom) #playLive>#postRow{visibility:hidden}
 @media (max-width:980px){body:has(.modalbg>.modal.gom) #toasts{top:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
 @media (max-height:640px){.modal.gom.gx{padding:12px 16px}.gx .gx-co,.gx .gx-ch,.modal.gx #goAn{margin-top:12px}}
-@media (prefers-reduced-motion:reduce){.modal.gom.gx,.gx .gx-in{animation:none!important}.gx .gx-sk,.gx .gx-w i{animation:none}}
+@media not all{.modal.gom.gx,.gx .gx-in{animation:none!important}.gx .gx-sk,.gx .gx-w i{animation:none}}
 .modal.gom.mux-go{width:min(100%,380px);padding:18px 18px 14px;text-align:center}
 .mux-go .go-hd{padding:0 26px}
 .mux-go .go-t{font:800 28px/1.05 var(--wm);letter-spacing:-.02em;color:#fff}
@@ -3615,7 +3617,7 @@ body:has(.modalbg>.modal.gom) #gmBar,body:has(.modalbg>.modal.gom) #playLive>#po
 @keyframes muxTipIn{from{opacity:0;transform:translateY(var(--ty,6px))}}
 @keyframes muxTipOut{to{opacity:0}}
 .mux-tip.below{--ty:-6px}
-@media (prefers-reduced-motion:reduce){.mux-tip,.mux-in-fen,#onb.mux-in,.mux-sk{animation:none!important}}
+@media not all{.mux-tip,.mux-in-fen,#onb.mux-in,.mux-sk{animation:none!important}}
 /* /m_ux */
 /* m_qa */
 .mgpad{display:flex;gap:8px;align-items:stretch;margin-top:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -3665,7 +3667,7 @@ body.arcplay{overscroll-behavior:none}
 .frig .fi{fill:#2a0c12;stroke:#0d0709;stroke-width:1;stroke-linejoin:round}
 .frig .ft{fill:#a3404d}
 .frig>.fm{z-index:0}.frig>i{z-index:1}.frig>.fe{z-index:2}
-@media (prefers-reduced-motion:reduce){.frig>i,.frig>.fm{display:none}}
+@media not all{.frig>i,.frig>.fm{display:none}}
 /* /m_voz */
 .fx-anq{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}.fx-anq .btn{min-width:0;justify-content:center;gap:8px;white-space:nowrap;overflow:hidden}.fx-anq .btn svg{flex:none}
 
@@ -3698,7 +3700,7 @@ details.pfd[open]>summary{margin-bottom:12px}
 .btn,.nav,.card.tap,button.pav{transition:transform .15s cubic-bezier(.22,1,.36,1),filter .15s,background-color .2s}
 .btn:active,.bar .nav:active{transform:scale(.96)}
 @media(hover:hover){.btn:hover{filter:brightness(1.08)}}
-@media(prefers-reduced-motion:reduce){.view.venter>*,.view.venter .card,.view.venter .grid>*{animation:none!important}}
+@media not all{.view.venter>*,.view.venter .card,.view.venter .grid>*{animation:none!important}}
 
 /* home mobile: mais limpa */
 @media(max-width:900px){
@@ -4014,7 +4016,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 .lrpop::after{content:"";position:absolute;inset:18%;border-radius:50%;border:3px solid var(--gold);animation:lrRing .55s ease-out forwards}
 @keyframes lrPop{0%{transform:scale(1);opacity:1}40%{transform:scale(1.45);opacity:1}100%{transform:scale(.4) translateY(-60%);opacity:0}}
 @keyframes lrRing{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-@media (prefers-reduced-motion:reduce){#bLearn .hx.tgt,.lt-bd .hx.tgt{animation:none!important}}
+@media not all{#bLearn .hx.tgt,.lt-bd .hx.tgt{animation:none!important}}
 
 
 .lt-pop{position:absolute;z-index:8;width:232px;transform:translate(-50%,-100%);background:#fff;color:#2b2926;border-radius:14px;padding:14px 14px 12px;box-shadow:0 14px 34px #0008,0 2px 0 var(--ink);text-align:left;font-family:var(--font)}
@@ -4085,7 +4087,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 .lqo .btn:disabled:not(.ok):not(.no){opacity:.5}
 @keyframes auPop{50%{transform:scale(1.025)}}
 @keyframes auNo{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
-@media (prefers-reduced-motion:reduce){.aust::before,.aust>b,.aust.in,.aufx u,.autally i.on,.lqo .btn.ok,.lqo .btn.no{animation:none!important}.aufx.bad{animation:auTint 1s ease-out forwards!important}}
+@media not all{.aust::before,.aust>b,.aust.in,.aufx u,.autally i.on,.lqo .btn.ok,.lqo .btn.no{animation:none!important}.aufx.bad{animation:auTint 1s ease-out forwards!important}}
 .noanim .aust::before,.noanim .aust>b{animation:none!important}
 /* rótulos sem caixa alta espaçada */
 .lt-pc,#learnRun .lrl-h span,#learnRun .coach .who,#v-aberturas .lnew{text-transform:none!important;letter-spacing:0!important}
@@ -4247,7 +4249,7 @@ img[data-av="coach"]{border-radius:50%!important;object-fit:cover;object-positio
 @keyframes cnFl{0%{opacity:0}25%{opacity:.75}100%{opacity:0}}
 .mfx.cn-bd{z-index:11;width:6cqw;height:6cqw;margin:-1.5cqw 0 0 8cqw;border-radius:50%;background:#26c2a3;color:#fff;font:900 3.3cqw/6cqw var(--font);text-align:center;box-shadow:0 0 0 .35cqw #fff,0 .6cqw 1.6cqw #0008;opacity:0;animation:cnBd 1.9s cubic-bezier(.3,1.6,.4,1) .18s forwards}
 @keyframes cnBd{0%{opacity:0;transform:scale(0) rotate(-30deg)}20%{opacity:1;transform:scale(1) rotate(0)}85%{opacity:1}100%{opacity:0;transform:scale(.8)}}
-@media (prefers-reduced-motion:reduce){.mfx.cn-dim,.mfx.cn-rg,.mfx.cn-bm,.mfx.cn-pc,.mfx.cn-sp,.mfx.cn-fl{display:none!important}}
+@media not all{.mfx.cn-dim,.mfx.cn-rg,.mfx.cn-bm,.mfx.cn-pc,.mfx.cn-sp,.mfx.cn-fl{display:none!important}}
 .brhide{opacity:0!important;transition:none!important}
 .fxl.brland .bdg{opacity:1!important;z-index:14;animation:brBdgIn .6s cubic-bezier(.25,1.5,.45,1) both!important;filter:drop-shadow(0 .3cqw .5cqw #0008)!important}
 @keyframes brBdgIn{0%{opacity:0;scale:.2;rotate:-25deg}55%{opacity:1;scale:1.2;rotate:5deg}100%{opacity:1;scale:1;rotate:0deg}}
@@ -4329,7 +4331,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 .a2sc{padding:0 4px 24px 2px}
 .a2sc.a2in>*{animation:a2in .25s cubic-bezier(.2,.7,.3,1) both}
 @keyframes a2in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.a2sc.a2in>*{animation:none}}
+@media not all{.a2sc.a2in>*{animation:none}}
 .a2h{margin:24px 0 12px!important;font:800 14px/1.3 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important}
 .a2h::after{display:none!important}
 .a2h:first-child{margin-top:16px!important}
@@ -4363,7 +4365,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 .a2grid button.on .a2th{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important;outline-color:var(--acc)}
 .a2grid button.on .a2th::after{background-color:var(--acc)!important}
 .a2grid button:hover .a2th{transform:translateY(-2px)}
-@media (prefers-reduced-motion:reduce){.a2grid button:hover .a2th{transform:none}}
+@media not all{.a2grid button:hover .a2th{transform:none}}
 .a2col{margin-top:16px!important;gap:16px!important}
 .a2col label{font:600 12px/1 var(--font)!important;color:var(--tx2)!important}
 .a2up{margin-top:12px;cursor:pointer}
@@ -4629,7 +4631,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 #v-analise input:focus-visible,#v-analise textarea:focus-visible{outline:2px solid #ff8a52;outline-offset:1px}
 .modal[tabindex="-1"]:focus,[role=dialog][tabindex="-1"]:focus,.lg-body:focus:not(:focus-visible){outline:none}
 /* movimento reduzido do sistema */
-@media (prefers-reduced-motion:reduce){html.bc-rm *,html.bc-rm *::before,html.bc-rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media all{html.bc-rm *,html.bc-rm *::before,html.bc-rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* PC limpo (estilo chess.com): largura máxima, colunas equilibradas, menos ruído no tabuleiro */
 @media (hover:hover) and (pointer:fine){
  html body #playLive #plNav #pvFirst,html body #playLive #plNav #pvPrev,html body #playLive #plNav #pvNext,html body #playLive #plNav #pvLast,html body #playLive #plNav .kbh{display:none!important}
@@ -4705,7 +4707,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 .mux-c[aria-pressed=true],.mux-c.on{box-shadow:0 0 0 2px var(--br,#ff5a3a),0 6px 16px -6px #ff5a3a88!important}
 #botList .mux-sec.open{padding-bottom:12px!important}
 #botList .mux-sec.open .mux-grid{min-height:0!important}
-@media (prefers-reduced-motion:reduce){.mux-c,.mux-c img{transition:none!important}.mux-c:hover,.mux-c:hover img{transform:none}}
+@media not all{.mux-c,.mux-c img{transition:none!important}.mux-c:hover,.mux-c:hover img{transform:none}}
 /* ===== Análise PC v4: painel profissional (cabeçalho, abas com ícone, lista densa, navegação 4 botões) ===== */
 #anHd,#anNav4{display:none}
 #anTabs button svg{display:none}
@@ -4782,7 +4784,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 .mux-zap{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tc,#4aa8ff) 55%,#fff) 92%,#fff)}
 @keyframes muxZap{to{background-position-x:36px}}
 @keyframes muxZf{0%,100%{opacity:1}30%{opacity:.55}45%{opacity:.95}70%{opacity:.7}}
-@media (prefers-reduced-motion:reduce){.mux-zap::before,.mux-zap::after{animation:none}}
+@media not all{.mux-zap::before,.mux-zap::after{animation:none}}
 /* fim de partida: sequência de carregamento */
 .gx .gx-sk{width:18px!important;height:16px!important;border-radius:4px!important;background:linear-gradient(90deg,#ffffff12 0,#ffffff38 50%,#ffffff12 100%) 0 0/200% 100%!important;animation:gxShim 1s linear infinite!important}
 @keyframes gxShim{from{background-position:100% 0}to{background-position:-100% 0}}
@@ -4816,7 +4818,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 .modal.gx.gx-skip *{animation:none!important}.modal.gx.gx-skip .gx-dr{opacity:1;transform:none}
 .modal.gx.gx-done .gx-dr{opacity:1;transform:none}
 .modal.gx.gx-done .gx-st i{transform:none}
-@media (prefers-reduced-motion:reduce){.modal.gx *{animation:none!important;transform:none!important}.modal.gx .gx-dr{opacity:1!important}}
+@media not all{.modal.gx *{animation:none!important;transform:none!important}.modal.gx .gx-dr{opacity:1!important}}
 @media (max-width:700px){body[data-view=analise] #aiBtn,body[data-view=amigos] #aiBtn,body[data-view=torneios] #aiBtn,body[data-view=perfil] #aiBtn{display:none!important}}
 /* bugs 17/12: jogo no celular sem faixas vazias: tabuleiro colado no topo, barra de ações no rodapé */
 @media (max-width:700px){html body.lock[data-lay=game] .lockplay>:first-child{margin-top:0!important}html body.lock[data-lay=game] .lockplay>:last-child{margin-bottom:0!important}}
@@ -4871,7 +4873,7 @@ body{background:#0b0d11!important}
 #onb.acx-on .acx-hint{font-size:12px;color:#8d97a6}
 #onb.acx-on .acx-or{margin:2px 0;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:480px){#onb.acx-on .acx{padding:18px 16px 14px;margin-top:14px}}
-@media (prefers-reduced-motion:reduce){#onb.acx-on .acx-f input,#onb.acx-on .acx-back{transition:none}}
+@media not all{#onb.acx-on .acx-f input,#onb.acx-on .acx-back{transition:none}}
 </style>
 <style id="endmk">
 /* selos de fim de partida (coroa no vencedor, rei caído no mateado) e casa do rei mateado */
@@ -5010,7 +5012,7 @@ body:has(#v-aberturas:not([hidden]):not(.lslist) #lrTrail) #aiBtn{display:none!i
 .lt-pop li{display:flex;gap:6px;margin-top:3px}.lt-pop li::before{content:"";flex:none;width:5px;height:5px;margin-top:6px;border-radius:1px;background:#c9c4bd}
 .lq-in .lq-c,.lq-in .lq-tag{animation:lqIn .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d,6)*24ms)}
 @keyframes lqIn{from{opacity:0;transform:translateY(8px)}}
-@media (prefers-reduced-motion:reduce){.lq-c,.lq-c::after,.lq-in .lq-c,.lq-in .lq-tag,.lq-c.jn,.lq-c.jn .lq-ck,.lq-c.ju,.lq-ln .d.dr{animation:none!important;transition:none!important}.lq-ln .d.dr{stroke-dashoffset:0}}
+@media not all{.lq-c,.lq-c::after,.lq-in .lq-c,.lq-in .lq-tag,.lq-c.jn,.lq-c.jn .lq-ck,.lq-c.ju,.lq-ln .d.dr{animation:none!important;transition:none!important}.lq-ln .d.dr{stroke-dashoffset:0}}
 @media (max-height:520px){.lq-u,.lq-sec{display:none}.lq-b{margin-top:0}.lq-b button{height:42px}.lq-h{height:42px}.lq-j{bottom:76px}}
 html.noanim .lq-c,html.noanim .lq-c::after,html.noanim .lq-ln .d.dr{animation:none!important}html.noanim .lq-ln .d.dr{stroke-dashoffset:0}
 /* ===== lição (estilo chess.com): treinador com balão branco e rabinho, cabeçalho do painel, "Desafio n/m" ===== */
@@ -5060,7 +5062,7 @@ html body #learnRun #learnCoach .cb::before{content:""!important;display:block!i
 #learnRun #learnBtns .btn.pri{background:linear-gradient(#95c95a,#81B64C)!important;box-shadow:0 4px 0 #45753C!important;color:#fff!important;text-shadow:0 1px 0 #0003}
 #learnRun #learnBtns .btn.pri:hover{filter:brightness(1.07)}
 #learnRun #learnBtns .btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #45753C!important}
-@media (prefers-reduced-motion:reduce){#learnRun #learnCoach>img,#learnRun #learnCoach>img.bump{animation:none}}
+@media not all{#learnRun #learnCoach>img,#learnRun #learnCoach>img.bump{animation:none}}
 /* Lição: cabeçalho do balão com resultado (estilo chess.com: ✕ Incorreto / ✓ Correto) */
 #learnRun #learnCoach .cb.bad .who,#learnRun #learnCoach .cb.good .who{display:flex!important;align-items:center;gap:6px;font-size:0!important;color:#312E2B!important;margin-bottom:4px}
 #learnRun #learnCoach .cb.bad .who::before,#learnRun #learnCoach .cb.good .who::before{content:"";width:20px;height:20px;border-radius:50%;flex:none;background:#E02828 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 6.5l7 7m0-7l-7 7' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100%}
@@ -5086,7 +5088,7 @@ html body.pzcc #v-puzzles #pcStats .dl{padding:4px 7px;border-radius:6px;backgro
 html body.pzcc #v-puzzles #pcStats .dl.on{transform:none}html body.pzcc #v-puzzles #pcStats .dl.neg{background:#E028282e;color:#ff8a7e}
 html body.pzcc #v-puzzles #pcBf{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:981px){html body.pzcc #v-puzzles:not(.trail) #pcLvl{display:none}html body.pzcc #v-puzzles .pcOpt{margin-top:auto!important;padding-top:10px;border-top:1px solid #ffffff0a}}
-@media (prefers-reduced-motion:reduce){html body.pzcc #v-puzzles #pcTop.bad #pcBub{animation:none}}
+@media not all{html body.pzcc #v-puzzles #pcTop.bad #pcBub{animation:none}}
 /* Professora reage: pulinho no acerto, balanço no erro (só no momento, repouso parado) */
 #learnRun #learnCoach.au-ok>img{animation:auHop .5s cubic-bezier(.3,1.6,.5,1)!important}
 #learnRun #learnCoach.au-no>img{animation:auNo .45s ease-in-out!important}
@@ -5094,7 +5096,7 @@ html body.pzcc #v-puzzles #pcBf{transition:transform .6s cubic-bezier(.2,.8,.2,1
 @keyframes auNo{20%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}100%{transform:none}}
 .am-row.click{transition:background .15s,transform .2s cubic-bezier(.34,1.56,.64,1)}.am-row.click:hover{background:#ffffff08}.am-row.click:active{transform:scale(.985)}
 #lrEnd .le-nx{transition:background .15s}
-@media (prefers-reduced-motion:reduce){#learnRun #learnCoach.au-ok>img,#learnRun #learnCoach.au-no>img{animation:none!important}.am-row.click:active{transform:none}}
+@media not all{#learnRun #learnCoach.au-ok>img,#learnRun #learnCoach.au-no>img{animation:none!important}.am-row.click:active{transform:none}}
 /* Fim da aula */
 #lrEnd{margin:18px 16px 4px;padding:18px 16px 16px;border-radius:10px;background:#00000026;box-shadow:inset 0 1px 0 #ffffff0a;text-align:center}
 #lrEnd .le-st{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:52px;margin-bottom:10px}
@@ -5120,7 +5122,7 @@ html body.pzcc #v-puzzles #pcBf{transition:transform .6s cubic-bezier(.2,.8,.2,1
 @keyframes leIn{to{opacity:1;transform:none}}
 @media (max-width:980px){#lrEnd{margin:0;padding:10px 12px;flex:none}#lrEnd .le-st{height:34px;margin-bottom:4px}#lrEnd .le-st svg{width:26px;height:26px}#lrEnd .le-st svg:nth-child(2){width:34px;height:34px}#lrEnd h3{font-size:16px}#lrEnd .le-xp{margin:4px 0 8px;font-size:13px}#lrEnd dl{padding-top:8px}#lrEnd dd{font-size:15px}#lrEnd .le-nx{display:none}#learnRun .side:has(#lrEnd) #learnCoach{display:none!important}#learnRun .side:has(#lrEnd) #lrEnd{margin:auto 0}}
 #learnRun .side>#lrQ{margin:14px 16px 0}
-@media (prefers-reduced-motion:reduce){#learnRun #learnCoach .cb.bad,#learnRun #learnCoach .cb.good{animation:none}#lrEnd>*,#lrEnd .le-st svg{animation:none!important;opacity:1!important;transform:none!important}}
+@media not all{#learnRun #learnCoach .cb.bad,#learnRun #learnCoach .cb.good{animation:none}#lrEnd>*,#lrEnd .le-st svg{animation:none!important;opacity:1!important;transform:none!important}}
 
 /* Mais: menos ruído — sem subtítulos, sem caixas nos ícones, sem linhas de grade */
 .mshx .msh-g{border:0!important;gap:2px 8px}
@@ -5131,6 +5133,10 @@ html body.pzcc #v-puzzles #pcBf{transition:transform .6s cubic-bezier(.2,.8,.2,1
 .mshx .msh-ic svg{stroke:currentColor!important;width:20px;height:20px}
 .mshx .msh-t b{font-weight:600!important;font-size:15px!important}
 .mshx .msh-sec{font-size:12px!important;text-transform:uppercase!important;letter-spacing:.06em!important;color:#6c7687!important;margin:20px 0 4px!important}
+/* revisao calma (chess.com): painel chapado, sem sombra pesada nem brilho */
+html body.cockpit[data-lay=an] #anRun .lockplay>.side{background:#12151b!important;box-shadow:none!important}
+.rvb.pri,html body.cockpit[data-lay=an] #anRun .rvb.pri{box-shadow:none!important;background-image:none!important;text-shadow:none!important}
+html body.cockpit[data-lay=an] #anRun :is(.rvr .ic,.rvi .ic,.mvh img){filter:none!important}
 </style>
 
 
@@ -5421,4 +5427,4 @@ html body.pzcc #v-puzzles #pcBf{transition:transform .6s cubic-bezier(.2,.8,.2,1
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=d02df605"></script>
+<script src="app.js?v=7b00c05d"></script>
