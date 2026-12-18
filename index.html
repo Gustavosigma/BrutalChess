@@ -2920,8 +2920,8 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
 html body.cockpit[data-lay=an] #anRun .rvmore button:not([data-pgn]) .rl{display:none!important}
 html body.cockpit[data-lay=an] #anRun .rvmore button[data-pgn]{overflow:hidden;white-space:nowrap}
  #anRun{--rvbg:var(--bg,#0a0c10)}
- /* resumo em tela cheia; o tabuleiro entra ao começar a revisão */
- body.lock[data-lay=an] #anRun.rvsum .lockplay>div:first-child{display:none!important}
+ /* O resumo inicial permanece no painel lateral; o tabuleiro continua visível. */
+ /* board intentionally remains visible during the initial summary */
  #anRun.rvsum #anGraph,#anRun.rvsum #anTabs,#anRun.rvsum #rvBar,#anRun.rvsum .rvmore,#anRun.rvsum #anRetryRow{display:none!important}
  #anRun.rvsum #anCoach .ava.fen{width:72px!important;height:72px!important}
 }
