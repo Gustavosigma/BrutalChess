@@ -14880,4 +14880,42 @@ setTimeout(async()=>{try{if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capa
    b.onclick=()=>{const o=R.classList.toggle('rmo');b.setAttribute('aria-expanded',o);b.querySelector('.nl').textContent=o?'Menos':'Mais'};(R.querySelector('a.nav[data-v="perfil"]')||items[0]).after(b)}
   items.forEach(n=>n.classList.add('rsec'))}finally{busy=0}}
  fix();new MutationObserver(fix).observe(R,{childList:true,subtree:true});setTimeout(fix,1500)})();
+<style id="bc-analysis-premium-fx">
+/* O destaque fica ancorado no próprio algarismo, inclusive quando a contagem é 1. */
+#anRun #anSum .cntb[data-ck="brilliant"]{
+ position:relative!important;isolation:isolate;display:grid!important;place-items:center;
+ width:44px;min-width:44px;height:44px;padding:0!important;margin:auto;border-radius:12px!important;
+ color:#211708!important;font:900 21px/1 var(--font)!important;font-variant-numeric:tabular-nums;
+ background:radial-gradient(ellipse at 50% 24%,#fff4c8 0%,#ffe18a 17%,#f4bd4d 43%,#bd8129 76%,#694416 100%)!important;
+ border:1px solid #ffe6a3!important;
+ box-shadow:inset 0 1px 0 #fff9,inset 0 -3px 7px #4b2b0b88,0 0 0 1px #eab34b66,0 0 13px 3px #f3bd554d!important;
+ text-shadow:0 1px 0 #fff8!important;transform:none!important;transition:filter .2s ease,box-shadow .2s ease!important;
+}
+#anRun #anSum .cntb[data-ck="brilliant"]::before{content:"";position:absolute;inset:3px;border:1px solid #fff8;border-radius:9px;box-shadow:inset 0 0 8px #fff3;pointer-events:none;z-index:-1}
+#anRun #anSum .cntb[data-ck="brilliant"].has:hover{filter:brightness(1.12);transform:translateY(-2px) scale(1.035)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -3px 7px #4b2b0b88,0 0 0 1px #ffe5a0,0 0 19px 6px #f3bd5577!important}
+#anRun #anSum .cntb[data-ck="brilliant"]:not(.has){opacity:.42;filter:saturate(.45);box-shadow:none!important;background:#343943!important;color:#77808d!important;border-color:#ffffff12!important}
+#anRun.rvsum #anSum .cntb[data-ck="brilliant"]{width:44px;min-width:44px;height:44px;font-size:21px!important}
+@media(max-width:620px){#anRun #anSum .cntb[data-ck="brilliant"],#anRun.rvsum #anSum .cntb[data-ck="brilliant"]{width:38px;min-width:38px;height:38px;font-size:19px!important;border-radius:10px!important}#anRun #anSum .cntb[data-ck="brilliant"]::before{inset:2px;border-radius:7px}}
+/* Carregamento premium: progresso e tabuleiro trabalham juntos. */
+#anRun.anbusy #anProg{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title pct" "detail detail" "bar bar";
+ align-items:center;gap:8px 12px;width:100%;padding:13px 14px!important;margin:2px 0 4px;
+ border:1px solid #d9a84b35;border-radius:13px;background:linear-gradient(145deg,#24232a 0%,#191c23 58%,#171a20 100%);
+ box-shadow:inset 0 1px 0 #ffffff0c,0 8px 22px #0003;position:relative;overflow:hidden;
+}
+#anRun.anbusy #anProg .anpt{grid-area:title;position:relative;z-index:1;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#f3c66c}
+#anRun.anbusy #anProg #anProgN{grid-area:pct;min-width:0!important;font:800 20px/1 var(--disp);color:#fff1c8;text-align:right}
+#anRun.anbusy #anProg .prog{grid-area:bar;width:100%;height:7px;border-radius:99px;background:#090c11;overflow:hidden;box-shadow:inset 0 1px 3px #000a}
+#anRun.anbusy #anProg .prog i{height:100%;border-radius:99px;background:linear-gradient(90deg,#a9782c,#f3c45e 55%,#fff0b0);box-shadow:0 0 12px #f3c45e88;transition:width .35s cubic-bezier(.22,.8,.3,1)}
+#anRun.anbusy #anProg .anpl{grid-area:detail;font-size:11px;line-height:1.35;color:#aeb7c5;min-height:14px}
+#anRun.anbusy #anProg::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;background:linear-gradient(112deg,transparent 0%,#fff0 34%,#ffffff0b 48%,transparent 62%);transform:translateX(-110%);animation:bcProgressSheen 3.8s ease-in-out infinite}
+@keyframes bcProgressSheen{0%,20%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
+#anRun.anbusy .boardwrap{isolation:isolate;position:relative;border-radius:9px;box-shadow:0 0 0 1px #e8bd6c35,0 0 0 5px #e8bd6c0b,0 12px 34px #0007;animation:bcBoardBreath 3.2s ease-in-out infinite}
+#anRun.anbusy .boardwrap::before{content:"ANÁLISE EM CURSO";position:absolute;z-index:30;top:10px;right:10px;padding:6px 9px;border-radius:7px;border:1px solid #f1c66b55;background:#141820e8;color:#ffe0a0;font:800 9px/1 var(--font);letter-spacing:.13em;box-shadow:0 4px 14px #0007,0 0 16px #e7b65322;backdrop-filter:blur(8px);pointer-events:none}
+#anRun.anbusy .boardwrap::after{content:"";position:absolute;inset:0;z-index:25;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,transparent 0%,#f5cf7a08 43%,#ffe3a52b 50%,#f5cf7a08 57%,transparent 100%);background-size:100% 230%;background-position:0 -130%;animation:bcBoardScan 3.6s cubic-bezier(.45,0,.55,1) infinite;mix-blend-mode:screen}
+#anRun.anbusy #bAn{filter:saturate(1.08) contrast(1.015)}
+@keyframes bcBoardBreath{0%,100%{box-shadow:0 0 0 1px #e8bd6c25,0 0 0 5px #e8bd6c08,0 12px 34px #0007}50%{box-shadow:0 0 0 1px #f1c66b88,0 0 0 6px #e8bd6c17,0 12px 38px #0008}}
+@keyframes bcBoardScan{0%,8%{background-position:0 -130%}82%,100%{background-position:0 130%}}
+@media(prefers-reduced-motion:reduce){#anRun.anbusy .boardwrap,#anRun.anbusy .boardwrap::after,#anRun.anbusy #anProg::after{animation:none!important}}
+</style>
 </script>
