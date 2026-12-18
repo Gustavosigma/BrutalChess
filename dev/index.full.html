@@ -8610,21 +8610,36 @@ function drawGraph(){const D=AN.data,g=$('#anGraph');if(!g)return;if(!D||!D.move
 function rvSumBuild(D){
  const el=$('#anSum');if(!el||!D||!D.done)return;RV.sb=performance.now();
  const C={w:{},b:{}};D.moves.forEach((m,i)=>{C[m.color][D.cls[i]]=(C[m.color][D.cls[i]]||0)+1});
- const player=c=>{
+ const you=D.you;
+ const rvCard=c=>{
   const nm=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Brancas':'Pretas');
   const bot=!anMe(D,c)&&BOTS.find(b=>b.n===nm);
-  const elo=(c==='w'?D.H.WhiteElo:D.H.BlackElo)||(bot?bot.e:'');
+  const el2=(c==='w'?D.H.WhiteElo:D.H.BlackElo)||(bot?bot.e:'');
   const av=bot?avImg(bot.id):anMe(D,c)&&typeof myAvHtml==='function'?myAvHtml():`<span class="rvlt">${esc((nm[0]||'?').toUpperCase())}</span>`;
-  return `<div class="rvc-player ${c}"><div class="rvc-ident"><span class="rvav">${av}</span><span class="rvc-name"><b title="${esc(nm)}">${esc(nm)}</b><small>${c==='w'?'Brancas':'Pretas'}${D.you===c?' · Você':''}${elo?' · '+esc(String(elo)):''}</small></span></div><div class="rvc-accuracy"><span>Precisão</span><b data-cu="${D.acc[c]??0}">0%</b></div></div>`
+  const acc=D.acc[c]??0;
+  return `<section class="rvs-player ${c}">
+   <div class="rvs-player-top"><span class="rvav">${av}</span><span class="rvs-player-name"><b>${esc(nm)}</b><small>${c==='w'?'Brancas':'Pretas'}${D.you===c?' · Você':''}${el2?' · '+esc(String(el2)):''}</small></span></div>
+   <div class="rvs-accuracy"><span>Precisão</span><b class="rvbox ${c}" data-cu="${acc}">0</b></div>
+   <div class="rvs-counts">${CLORD.map(k=>`<button type="button" class="rvs-count" data-ck="${k}" data-cc="${c}" ${C[c][k]?'':'disabled'}><span class="rvs-count-label">${ic(k)}<span>${CN[k]}</span></span><b style="color:${C[c][k]?CCOL[k]:'var(--dim)'}">${C[c][k]||0}</b></button>`).join('')}</div>
+  </section>`
  };
- const rows=CLORD.map(k=>{const left=C.w[k]||0,right=C.b[k]||0;return `<div class="rvc-row"><button type="button" class="rvc-count left" data-ck="${k}" data-cc="w" ${left?'':'disabled'} aria-label="Brancas: ${CN[k]} ${left}"><b>${left}</b></button><span class="rvc-move" title="${CN[k]}" aria-label="${CN[k]}">${ic(k)}</span><button type="button" class="rvc-count right" data-ck="${k}" data-cc="b" ${right?'':'disabled'} aria-label="Pretas: ${CN[k]} ${right}"><b>${right}</b></button></div>`}).join('');
- const mom=rvMoment(D);let momH='';if(mom){const i=mom.i,m=D.moves[i],k=D.cls[i];momH=`<button class="rvc-moment" data-mp="${i+1}">${icon('sparkles')}<span><b>Momento-chave</b><small>${Math.floor(i/2)+1}${m.color==='w'?'.':'...'} ${esc(m.san)} · ${CN[k]}</small></span>${icon('chevron-right')}</button>`}
- const mine=D.moves.map((m,i)=>(D.you==='n'||m.color===D.you)&&['blunder','mistake','miss'].includes(D.cls[i])?i:-1).filter(i=>i>=0);
+ const mom=rvMoment(D);let momH='';
+ if(mom){const i=mom.i,m=D.moves[i],k=D.cls[i],pov=you==='n'?'w':you,pc=v=>Math.round((pov==='w'?v:1-v)*100);
+  momH=`<button class="rvmom" data-mp="${i+1}"><span class="rvmb" id="rvMB"></span><span class="rvmt"><span class="rvk2">${icon('sparkles')}Momento da partida</span><b>${Math.floor(i/2)+1}${m.color==='w'?'.':'...'} ${esc(m.san)}</b><span style="color:${CCOL[k]}">${CN[k]}</span>${pc(wp(D.evs[i].e))!==pc(wp(D.evs[i+1].e))?`<span class="rvmd">${you==='n'?'Chance das brancas':'Sua chance de vencer'}: <b>${pc(wp(D.evs[i].e))}%</b> → <b>${pc(wp(D.evs[i+1].e))}%</b></span>`:''}</span></button>`}
+ const mine=D.moves.map((m,i)=>(you==='n'||m.color===you)&&['blunder','mistake','miss'].includes(D.cls[i])?i:-1).filter(i=>i>=0);
  const result=D.H.Result&&D.H.Result!=='*'?D.H.Result:'Partida analisada';
- el.innerHTML=`<div class="rvs rvc-summary"><header class="rvs-heading"><span class="rvs-eyebrow">${icon('sparkles')} REVISÃO CONCLUÍDA</span><h2>${esc(result)}</h2><p>${Math.ceil(D.moves.length/2)} lances analisados</p></header><div class="rvc-players">${player('w')}${player('b')}</div><div class="rvc-grid" role="group" aria-label="Comparação das classificações dos dois jogadores">${rows}</div><p class="rvs-hint">Selecione um número para abrir os lances daquele jogador.</p>${momH}<div class="rvcta"><button class="btn pri lg wide" id="rvGo">${icon('play')}${RV.started?'Continuar revisão':'Ver lances da partida'}</button><div class="rvcta2"><button class="btn sm ghost" id="rvShare">${icon('share-2')}Compartilhar</button>${mine.length&&D.you!=='n'?`<button class="btn sm ghost" id="rvDrill">${icon('brain')}Treinar ${mine.length} erro${mine.length>1?'s':''}</button>`:''}</div></div><p class="small rvdp">${esc(D.eng||'Stockfish')}${D.dpAvg?' · profundidade média '+D.dpAvg:''} · ${D.secs}s${D.accSrc?' · precisão do '+D.accSrc:''}</p></div>`;
+ el.innerHTML=`<div class="rvs">
+  <header class="rvs-heading"><span class="rvs-eyebrow">${icon('sparkles')} REVISÃO CONCLUÍDA</span><h2>Desempenho da partida</h2><p>${esc(result)} <i></i> ${Math.ceil(D.moves.length/2)} lances analisados</p></header>
+  <div class="rvs-players">${rvCard('w')}${rvCard('b')}</div>
+  <p class="rvs-hint">Toque em qualquer categoria para abrir os lances correspondentes.</p>
+  ${momH}
+  <div class="rvcta"><button class="btn pri lg wide" id="rvGo">${icon('play')}${RV.started?'Continuar revisão':'Ver lances da partida'}</button><div class="rvcta2"><button class="btn sm ghost" id="rvShare">${icon('share-2')}Compartilhar</button>${mine.length&&you!=='n'?`<button class="btn sm ghost" id="rvDrill">${icon('brain')}Treinar ${mine.length} erro${mine.length>1?'s':''}</button>`:''}</div></div>
+  <p class="small rvdp">${esc(D.eng||'Stockfish')}${D.dpAvg?' · profundidade média '+D.dpAvg:''} · ${D.secs}s${D.accSrc?' · precisão do '+D.accSrc:''}</p>
+ </div>`;
  el.querySelectorAll('[data-cu]').forEach(e=>countUp(e,+e.dataset.cu,'%'));
+ if(mom){const box=$('#rvMB');if(box){const d=document.createElement('div');box.appendChild(d);try{const b=Board(d,{nocoord:true,nocheck:true,static:true});b.setFlip(you==='b');const m=D.moves[mom.i];b.badge={sq:m.to,c:D.cls[mom.i]};b.set(D.fens[mom.i+1],[m.from,m.to],{anim:false});b.render()}catch(e){}}}
  $('#rvGo').onclick=()=>rvStart();$('#rvShare').onclick=rvShare;const dr=$('#rvDrill');if(dr)dr.onclick=()=>{RV.started=true;$('#anRun').classList.remove('rvsum');anTab('moves');rvLay();AN.drill=mine;AN.drillI=0;drillNext()};
- const mb=el.querySelector('.rvc-moment');if(mb)mb.onclick=()=>rvStart(+mb.dataset.mp)
+ const mb=el.querySelector('.rvmom');if(mb)mb.onclick=()=>rvStart(+mb.dataset.mp)
 }
 function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).filter(i=>i>=0);if(br.length){const bb=typeof brBig==='function'?brBig(D):-1;const mine=br.filter(i=>you==='n'||D.moves[i].color===you);return{i:bb>=0?bb:(mine.length?mine[0]:br[0])}}
  let bi=-1,bs=0;for(let i=0;i<D.moves.length;i++){if(D.cls[i]==='book'||!D.evs[i]||!D.evs[i+1])continue;const s=Math.abs(wp(D.evs[i+1].e)-wp(D.evs[i].e));if(s>bs){bs=s;bi=i}}return bs>=.12?{i:bi}:null}
@@ -8667,24 +8682,24 @@ function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).f
 #anRun.rvsum .rvcta{position:static!important;padding:8px 0 0!important;background:none!important}
 #anRun.rvsum .rvcta .btn.lg{min-height:50px!important;border-radius:12px!important}
 
-/* Resumo dentro da revisão: versão compacta em mosaicos, diferente da tela inicial */
-#anRun:not(.rvsum) #anSum .rvs-heading h2{font-size:18px}
-#anRun:not(.rvsum) #anSum .rvs-player{padding:10px}
-#anRun:not(.rvsum) #anSum .rvs-player .rvav{width:36px;height:36px;border-radius:9px}
-#anRun:not(.rvsum) #anSum .rvs-accuracy{margin:8px 0;padding:6px 8px}
-#anRun:not(.rvsum) #anSum .rvs-accuracy .rvbox{font-size:20px!important}
-#anRun:not(.rvsum) #anSum .rvs-counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-#anRun:not(.rvsum) #anSum .rvs-count{min-height:48px;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:5px}
-#anRun:not(.rvsum) #anSum .rvs-count-label{font-size:9px}
-#anRun:not(.rvsum) #anSum .rvs-count-label .ic,
-#anRun:not(.rvsum) #anSum .rvs-count-label img,
-#anRun:not(.rvsum) #anSum .rvs-count-label svg{width:14px;height:14px}
-#anRun:not(.rvsum) #anSum .rvs-count>b{font-size:15px}
-
- #anRun.rvsum .rvmom{display:none!important}
- #anRun.rvsum .rvs-hint{margin:0;font-size:10px}
- #anRun.rvsum .rvdp{font-size:9px;opacity:.7}
-#anRun.rvsum #anNew{align-self:flex-end}
+/* Resumo no painel lateral: dois cartões completos, com categorias legíveis */
+ #anRun:not(.rvsum) #anSum .rvs{gap:12px}
+ #anRun:not(.rvsum) #anSum .rvs-heading h2{font-size:22px}
+ #anRun:not(.rvsum) #anSum .rvs-players{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #anRun:not(.rvsum) #anSum .rvs-player{padding:12px}
+ #anRun:not(.rvsum) #anSum .rvs-player .rvav{width:40px;height:40px;border-radius:10px}
+ #anRun:not(.rvsum) #anSum .rvs-player-name b{font-size:12px}
+ #anRun:not(.rvsum) #anSum .rvs-player-name small{font-size:10px}
+ #anRun:not(.rvsum) #anSum .rvs-accuracy{margin:10px 0 8px;padding:8px 9px}
+ #anRun:not(.rvsum) #anSum .rvs-accuracy .rvbox{font-size:22px!important}
+ #anRun:not(.rvsum) #anSum .rvs-counts{grid-template-columns:minmax(0,1fr);gap:5px}
+ #anRun:not(.rvsum) #anSum .rvs-count{min-height:34px;padding:6px 8px}
+ #anRun:not(.rvsum) #anSum .rvs-count-label{font-size:10px}
+ #anRun:not(.rvsum) #anSum .rvs-count-label .ic,
+ #anRun:not(.rvsum) #anSum .rvs-count-label img,
+ #anRun:not(.rvsum) #anSum .rvs-count-label svg{width:15px;height:15px}
+ #anRun:not(.rvsum) #anSum .rvs-count>b{font-size:14px}
+ #anRun.rvsum #anNew{align-self:flex-end}
 #anRun:not(.an-show-graph) #anGraph{display:none!important}
 #anRun.an-show-graph #anGraph{display:block!important}
  @media(max-width:600px){.rvs{gap:10px}.rvs-players{gap:7px}.rvs-player{padding:8px;border-radius:11px}.rvs-player .rvav{width:32px;height:32px;border-radius:8px}.rvs-player-top{gap:7px}.rvs-player-name b{font-size:11px}.rvs-player-name small{font-size:9px}.rvs-accuracy{margin:7px 0 6px;padding:6px 7px}.rvs-accuracy>span{font-size:10px}.rvs-accuracy .rvbox{font-size:20px!important}.rvs-counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.rvs-count{min-height:34px;padding:4px 5px;gap:3px}.rvs-count-label{font-size:9px;gap:3px}.rvs-count-label .ic,.rvs-count-label img,.rvs-count-label svg{width:13px;height:13px}.rvs-count>b{font-size:12px}.rvs-heading h2{font-size:21px}.rvs-heading p{font-size:11px}}
@@ -8711,7 +8726,7 @@ function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).f
 .rvg .cntb{font:800 16px/1 var(--font);color:#5d636e;cursor:pointer;min-width:30px;text-align:center}
 .rvg .rvn{animation:pcIn .4s both;animation-delay:calc(var(--d)*30ms)}
 `;document.head.appendChild(st)})();
-(()=>{const st=document.createElement('style');st.textContent="/* Resumo comparativo lateral */\n.rvc-summary{display:flex;flex-direction:column;gap:10px;min-width:0}\n.rvc-summary .rvs-heading{padding:0 0 8px;border-bottom:1px solid #ffffff12}\n.rvc-summary .rvs-heading h2{font-size:18px;margin:4px 0}\n.rvc-summary .rvs-heading p{font-size:11px}\n.rvc-players{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}\n.rvc-player{min-width:0;padding:8px;border:1px solid #ffffff12;border-radius:11px;background:linear-gradient(145deg,#1a202a,#12161e);animation:rvin .42s var(--ease) both}\n.rvc-player.b{animation-delay:.09s}\n.rvc-ident{display:flex;align-items:center;gap:7px;min-width:0}\n.rvc-ident .rvav{width:32px;height:32px;flex:0 0 32px;border-radius:8px;overflow:hidden}\n.rvc-name{display:flex;flex-direction:column;gap:2px;min-width:0}\n.rvc-name b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}\n.rvc-name small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut);font-size:9px}\n.rvc-accuracy{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:7px;padding:5px 7px;border-radius:7px;background:#ffffff08}\n.rvc-accuracy span{font-size:9px;color:var(--mut);font-weight:700}\n.rvc-accuracy b{font:700 17px/1 var(--disp);font-variant-numeric:tabular-nums}\n.rvc-grid{display:flex;flex-direction:column;gap:3px;padding:4px 0}\n.rvc-row{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:6px;min-height:30px}\n.rvc-count{display:flex;align-items:center;min-width:0;min-height:28px;padding:3px 9px;border:1px solid #ffffff0b;border-radius:7px;background:#ffffff05;color:var(--ink);font:700 14px/1 var(--disp);font-variant-numeric:tabular-nums;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}\n.rvc-count.left{justify-content:flex-start;text-align:left}.rvc-count.right{justify-content:flex-end;text-align:right}\n.rvc-count:disabled{opacity:.28;cursor:default}.rvc-count:not(:disabled):hover{background:#ff765b18;border-color:#ff765b77;transform:scale(1.025)}\n.rvc-move{display:grid;place-items:center;width:30px;height:28px;margin:auto;border-radius:8px;background:#ffffff08}\n.rvc-move svg,.rvc-move img{width:18px;height:18px}\n.rvc-moment{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff06;color:var(--ink);text-align:left}\n.rvc-moment>svg:first-child{color:var(--br);flex:none}.rvc-moment>span{display:grid;gap:2px;min-width:0;flex:1}\n.rvc-moment b{font-size:10px}.rvc-moment small{font-size:10px;color:var(--mut)}.rvc-moment>svg:last-child{width:14px;color:var(--mut)}\n#anRun.rvsum #anSum{max-width:100%!important}\n@media(max-width:420px){.rvc-players{gap:5px}.rvc-player{padding:6px}.rvc-ident{gap:5px}.rvc-ident .rvav{width:28px;height:28px;flex-basis:28px}.rvc-name b{font-size:10px}.rvc-name small{font-size:8px}.rvc-accuracy{padding:4px 5px}.rvc-accuracy b{font-size:15px}.rvc-row{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:4px}.rvc-count{padding:3px 7px}.rvc-move{width:26px}}\n@media(prefers-reduced-motion:reduce){.rvc-player{animation:none!important}.rvc-count{transition:none!important}}";document.head.appendChild(st)})();
+
 /* cartão para compartilhar */
 async function rvShare(){const D=AN.data;if(!D||!D.done)return;snd('click');const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
  const ld=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});try{await Promise.race([document.fonts.load('700 40px Oswald'),sleep(800)])}catch(e){}
