@@ -5133,6 +5133,8 @@ html body.pzcc #v-puzzles #pcBf{transition:transform .6s cubic-bezier(.2,.8,.2,1
 .mshx .msh-ic svg{stroke:currentColor!important;width:20px;height:20px}
 .mshx .msh-t b{font-weight:600!important;font-size:15px!important}
 .mshx .msh-sec{font-size:12px!important;text-transform:uppercase!important;letter-spacing:.06em!important;color:#6c7687!important;margin:20px 0 4px!important}
+#xPill,#anPill{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#xPill.pdrag,#anPill.pdrag{cursor:grabbing;box-shadow:0 14px 36px #000b;animation:none}
 /* revisao calma (chess.com): painel chapado, sem sombra pesada nem brilho */
 html body.cockpit[data-lay=an] #anRun .lockplay>.side{background:#12151b!important;box-shadow:none!important}
 .rvb.pri,html body.cockpit[data-lay=an] #anRun .rvb.pri{box-shadow:none!important;background-image:none!important;text-shadow:none!important}
@@ -9022,7 +9024,7 @@ const DMLES=[['Andar','Peças andam uma casa na diagonal, sempre para a frente. 
 window.DMLES=DMLES;window.__ev=c=>eval(c);
 /* Análise em segundo plano: pílula de progresso fora da tela + aviso (sistema/app) quando termina */
 (function(){let el=null,asked=false;
- const mk=()=>{if(el)return el;el=document.createElement('button');el.id='anPill';el.type='button';el.hidden=true;el.onclick=()=>{el.hidden=true;location.hash='#analise'};document.body.appendChild(el);return el};
+ const mk=()=>{if(el)return el;el=document.createElement('button');el.id='anPill';el.type='button';el.hidden=true;el.onclick=()=>{el.hidden=true;location.hash='#analise'};document.body.appendChild(el);pillDrag(el,'an');return el};
  const LN=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;const vis=()=>!document.hidden;
  try{const l=LN();l&&l.addListener&&l.addListener('localNotificationActionPerformed',a=>{const x=a&&a.notification&&a.notification.extra;location.hash='#'+(x&&x.go||'analise')})}catch(e){}
  /* app: pede a permissão de notificação; navegador: só dentro de um toque do usuário */
@@ -9253,7 +9255,32 @@ function xLive(g,G,n){const L=$('#xLive');if(!L)return;if(G.length===1)L.innerHT
  $('#xLS').innerHTML=`<div><b>${br}</b><span>brilhantes</span></div><div><b>${ac}%</b><span>precisão média</span></div><div><b>${w}/${G.length}</b><span>vitórias</span></div><div><b>${bl}</b><span>gafes</span></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('#xLive [data-xg]');if(!b)return;const g=XC[b.dataset.xg];if(!g||!g.pgn)return;const go=()=>{AN.pending={pgn:g.pgn,you:g.you,noRec:true,xg:g.gid};setSeg('#anMode','m','game');$('#anProf').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()};
  const M=modal(`<div class="big" style="font-size:22px">Abrir esta partida?</div><p class="sub">O Raio-X pausa enquanto você vê a partida. Tudo que já foi analisado fica salvo e não é refeito.</p><div class="row"><button class="btn pri" style="flex:1" id="xoY">Abrir</button><button class="btn" style="flex:1" data-close>Continuar analisando</button></div>`);M.el.querySelector('#xoY').onclick=()=>{M.close();XS.tok++;POOL.forEach(x=>x.cancel());xPill(0,0);go()}});
-function xPill(a,n){let p=$('#xPill');if(!n){if(p)p.remove();return}if(curView==='analise'&&!$('#anProf').hidden){if(p)p.hidden=true;return}if(!p){p=document.createElement('div');p.id='xPill';p.innerHTML='<span>Raio-X</span><i><b></b></i><span class="xn"></span>';p.onclick=()=>{location.hash='analise';setTimeout(()=>setSeg('#anMode','m','prof'),60)};document.body.appendChild(p)}p.hidden=false;p.querySelector('b').style.width=(a/n*100)+'%';p.querySelector('.xn').textContent=`${a}/${n}`}
+/* pílulas flutuantes (Raio-X e análise): arrastáveis, posição salva; padrão escolhe o canto que menos tampa botões. Segurar 0,7 s sem mexer restaura */
+function pillDrag(el,key){
+ if(el._pd)return;el._pd=1;const K='bc_pill_'+key;let saved=null;try{saved=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+ const set=(p,v)=>el.style.setProperty(p,v,'important');
+ const put=(x,y)=>{set('right','auto');set('bottom','auto');set('max-width','min(340px,calc(100vw - 24px))');const w=el.offsetWidth,h=el.offsetHeight;x=Math.max(6,Math.min(innerWidth-w-6,x));y=Math.max(6,Math.min(innerHeight-h-6,y));set('left',x+'px');set('top',y+'px');return[x,y,w,h]};
+ const OB='button,a[href],input,select,textarea,[role=button],[role=tab],.sq,.btn,.iconbtn,.rvb,.tools,nav,#rail';
+ const hit=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+ const place=()=>{if(el.hidden||!el.isConnected)return;if(saved){put(saved.x*innerWidth,saved.y*innerHeight);return}
+  const[,,w,h]=put(0,0),vw=innerWidth,vh=innerHeight,mob=vw<=700,m=14,rail=document.querySelector('#rail'),rl=rail&&rail.offsetWidth&&getComputedStyle(rail).position!=='static'&&rail.getBoundingClientRect().right<vw/2?rail.getBoundingClientRect().right+m:m;
+  const bt=vh-h-m-(mob?66:0),tp=m+(mob?58:0);
+  const C=[[vw-w-m,bt],[rl,bt],[vw-w-m,tp],[rl,tp],[(vw-w)/2,bt]];
+  const obs=[...document.querySelectorAll(OB)].filter(o=>o!==el&&!el.contains(o)&&!o.contains(el)&&o.offsetWidth>0&&o.offsetHeight>0&&getComputedStyle(o).visibility!=='hidden').map(o=>o.getBoundingClientRect()).filter(r=>r.right>0&&r.bottom>0&&r.left<vw&&r.top<vh);
+  const other=[...document.querySelectorAll('#xPill,#anPill')].filter(o=>o!==el&&!o.hidden&&o.offsetWidth).map(o=>o.getBoundingClientRect());
+  let best=0,bs=1e9;C.forEach((c,i)=>{const r={left:c[0],top:c[1],right:c[0]+w,bottom:c[1]+h};const sc=obs.filter(o=>hit(r,o)).length+other.filter(o=>hit(r,o)).length*50+i*.01;if(sc<bs){bs=sc;best=i}});
+  put(C[best][0],C[best][1])};
+ el._place=place;
+ let d=null,lp=0;
+ el.addEventListener('pointerdown',e=>{if(e.button)return;const r=el.getBoundingClientRect();d={x:e.clientX,y:e.clientY,l:r.left,t:r.top,mv:false};clearTimeout(lp);lp=setTimeout(()=>{if(d&&!d.mv){d=null;saved=null;try{localStorage.removeItem(K)}catch(_){}el._nc=1;setTimeout(()=>el._nc=0,400);place();try{toast('Posição restaurada','','info')}catch(_){}}},700)});
+ addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.mv&&Math.hypot(dx,dy)<6)return;if(!d.mv){d.mv=true;clearTimeout(lp);el.classList.add('pdrag');try{el.setPointerCapture(e.pointerId)}catch(_){}}put(d.l+dx,d.t+dy);e.preventDefault()},{passive:false});
+ const up=()=>{clearTimeout(lp);if(d&&d.mv){const r=el.getBoundingClientRect();saved={x:r.left/innerWidth,y:r.top/innerHeight};try{localStorage.setItem(K,JSON.stringify(saved))}catch(_){}el._nc=1;setTimeout(()=>el._nc=0,300)}el.classList.remove('pdrag');d=null};
+ addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ el.addEventListener('click',e=>{if(el._nc){e.stopImmediatePropagation();e.preventDefault();el._nc=0}},true);
+ new MutationObserver(()=>{if(!el.hidden)requestAnimationFrame(place)}).observe(el,{attributes:true,attributeFilter:['hidden']});
+ const again=()=>setTimeout(place,260);addEventListener('resize',again);addEventListener('hashchange',again);
+ requestAnimationFrame(place)}
+function xPill(a,n){let p=$('#xPill');if(!n){if(p)p.remove();return}if(curView==='analise'&&!$('#anProf').hidden){if(p)p.hidden=true;return}if(!p){p=document.createElement('div');p.id='xPill';p.innerHTML='<span>Raio-X</span><i><b></b></i><span class="xn"></span>';p.onclick=()=>{location.hash='analise';setTimeout(()=>setSeg('#anMode','m','prof'),60)};document.body.appendChild(p);pillDrag(p,'x')}p.hidden=false;if(p._place)requestAnimationFrame(p._place);p.querySelector('b').style.width=(a/n*100)+'%';p.querySelector('.xn').textContent=`${a}/${n}`}
 const pgnHdr=g=>{const H={},end=g.search(/\n\s*\n/),hd=end>0?g.slice(0,end):g,re=/^\s*\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]/gm;let m;while(m=re.exec(hd))H[m[1]]=m[2].replace(/\\(.)/g,'$1');return H};
 const PGNW={w:null,bad:false,q:[],id:0};
 const pgnFast=(g,fen)=>{const c=new Chess(fen||undefined);const body=g.replace(/^\s*\[[^\]]*\]\s*$/gm,'').replace(/\{[^}]*\}/g,' ').replace(/;[^\n]*/g,' ');let b=body,p;while((p=b.replace(/\([^()]*\)/g,' '))!==b)b=p;
