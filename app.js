@@ -2748,7 +2748,9 @@ function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).f
 .rvg .rvbox.w{background:#f4f2ee;color:#1d2026}.rvg .rvbox.b{background:#2b2f37;color:#fff}
 .rvg .cntb{font:800 16px/1 var(--font);color:#5d636e;cursor:pointer;min-width:30px;text-align:center}
 .rvg .rvn{animation:pcIn .4s both;animation-delay:calc(var(--d)*30ms)}
-`;document.head.appendChild(st)})();
+
+#anRun:not(.an-show-graph) #anGraph{display:none!important}
+#anRun.an-show-graph #anGraph{display:block!important}`;document.head.appendChild(st)})();
 
 /* cartão para compartilhar */
 async function rvShare(){const D=AN.data;if(!D||!D.done)return;snd('click');const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
