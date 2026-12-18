@@ -54,7 +54,7 @@ const fillIcons=(root=document)=>root.querySelectorAll('svg[data-i]').forEach(s=
 /* CL: a ordem é o código de 1 letra guardado no Raio-X (a..k): só acrescentar no fim. tricky (k) entrou na v5 */
 const CL=['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder','tricky'];const CLORD=['brilliant','great','book','best','excellent','good','tricky','inaccuracy','mistake','miss','blunder'];
 /* nomes do Chess.com em português (Brilhante, Ótimo, Melhor, Excelente, Bom, Teórico, Imprecisão, Erro, Perdeu chance, Gafe) + Complicado (Tricky, aproximação) */
-const CN={brilliant:'Brilhante',great:'Ótimo',best:'Melhor',excellent:'Excelente',good:'Bom',book:'Teórico',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Perdeu chance',blunder:'Gafe',tricky:'Complicado'};
+const CN={brilliant:'Brilhante',great:'Ótimo',best:'Melhor',excellent:'Excelente',good:'Bom',book:'Teórico',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Perdeu chance',blunder:'Gafe',tricky:'Traiçoeiro'};
 /* dica (title) das classes que são aproximação nossa */
 const CTIP={tricky:'Complicado (aproximação do "Tricky" do Chess.com): lance bom ou impreciso que cria uma ameaça (sacrifício, garfo ou ameaça de mate) em que só uma ou duas respostas seguram. A regra exata do Chess.com não é pública.'};
 const CCOL={brilliant:'#14d4b0',great:'#4d8dff',best:'#8ad12c',excellent:'#6fc42a',good:'#86c26c',book:'#c99a62',inaccuracy:'#ffc61f',mistake:'#ff9412',miss:'#ff4d3d',blunder:'#e8202b',tricky:'#8c4dff'};
@@ -2224,7 +2224,7 @@ async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';
  else{c=loadGame(pgn||'');if(!c){$('#anErr').textContent='Não consegui ler esse PGN. Confira se copiou a partida inteira.';snd('illegal');return}H=c.header();const hist=c.history({verbose:true});const s=new Chess(H.FEN||undefined);fens.push(s.fen());for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}}
  const tok=++AN.token;const xg=AN.xg,jmp=AN.jump;AN.xg=null;AN.jump=null;window._bseen=new Set();POOL.forEach(e=>e.cancel());APOOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;
  AN.data={fens,moves,H,you,evs:[],cls:[],pgn,done:false,acc:{}};AN.ply=0;
- $('#anInput').hidden=true;$('#anRun').hidden=false;$('#anRetryRow').hidden=true;$('#anSum').innerHTML='';$('#anKey').innerHTML='<p class="mut small" style="margin:0">Os momentos-chave aparecem quando a análise terminar.</p>';$('#anTabs').hidden=!moves.length;anTab('moves');$('#anProg').hidden=false;$('#anProgN').textContent='0%';$('#anProgB').style.width='0';bAn.setFlip(you==='b');
+ $('#anInput').hidden=true;$('#anRun').hidden=false;$('#anRetryRow').hidden=true;const ar=$('#anRun');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ar.classList.remove('an-entering');void ar.offsetWidth;ar.classList.add('an-entering');setTimeout(()=>ar.classList.remove('an-entering'),1500)}$('#anSum').innerHTML='';$('#anKey').innerHTML='<p class="mut small" style="margin:0">Os momentos-chave aparecem quando a análise terminar.</p>';$('#anTabs').hidden=!moves.length;anTab('moves');$('#anProg').hidden=false;$('#anProgN').textContent='0%';$('#anProgB').style.width='0';bAn.setFlip(you==='b');
  AN._cm=0;anNames();anShow();window.scrollTo(0,0);anCoach.say('Analisando a partida lance a lance. Partidas longas levam mais tempo.','t');
  let t0=performance.now(),bkP=null;const dead=()=>tok!==AN.token;const offP=null;
  /* análise no servidor (opcional, só com URL configurada): prévia rápida e depois a final; sem servidor ou se ele falhar, segue a análise local de sempre */
@@ -2750,7 +2750,53 @@ function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).f
 .rvg .rvn{animation:pcIn .4s both;animation-delay:calc(var(--d)*30ms)}
 
 #anRun:not(.an-show-graph) #anGraph{display:none!important}
-#anRun.an-show-graph #anGraph{display:block!important}`;document.head.appendChild(st)})();
+#anRun.an-show-graph #anGraph{display:block!important}
+/* Revisão: painel inspirado no Chess.com, preservando a matriz original */
+#anSum .rvs{gap:16px;padding:2px 0 0}
+#anSum .rvsg{height:76px;margin:0 0 2px;border-radius:9px;background:linear-gradient(180deg,#393939,#303030);overflow:visible}
+#anSum .rvg{grid-template-columns:minmax(0,1fr) minmax(66px,88px) 32px minmax(66px,88px);gap:0;margin:0;padding:10px 12px 12px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#20242b,#191d23);box-shadow:0 10px 26px #0002}
+#anSum .rvgp{padding:2px 3px 12px;gap:5px}
+#anSum .rvgp .rvav{width:52px;height:52px;border:2px solid #ffffff18;border-radius:12px;box-shadow:0 5px 16px #0004}
+#anSum .rvgp.w .rvav{border-color:#e9e9e955}
+#anSum .rvgp.b .rvav{border-color:#8bcf5c99}
+#anSum .rvgp .nm{max-width:100%;font-size:12px}
+#anSum .rvgl{font-size:12px;color:var(--mut);border-top-color:#ffffff12;padding:9px 4px}
+#anSum .rvgh{font-size:12px;align-self:end;padding-bottom:15px}
+#anSum .rvgc,#anSum .rvgi{border-top-color:#ffffff12;padding:8px 2px}
+#anSum .rvg .rvbox{min-width:68px;height:36px;border-radius:8px;font-size:17px}
+#anSum .rvg .cntb{min-width:30px;padding:5px 2px;border-radius:8px;font-size:15px;transition:background .18s,transform .18s}
+#anSum .rvg .cntb.has{background:#ffffff0a}
+#anSum .rvg .cntb.has:hover{background:#ffffff18;transform:translateY(-1px)}
+#anSum .rvs-ph{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#ffffff05}
+#anSum .rvmom{border-radius:12px;overflow:hidden}
+#anSum .rvcta{padding-top:3px}
+#anSum .rvcta .btn.lg{min-height:52px;border-radius:11px;box-shadow:0 8px 22px #0003}
+#anSum .rvcta2{gap:8px}
+@media(max-width:620px){
+ #anSum .rvg{grid-template-columns:minmax(0,1fr) minmax(48px,66px) 25px minmax(48px,66px);padding:8px 7px}
+ #anSum .rvgp .rvav{width:42px;height:42px}
+ #anSum .rvgp .nm{font-size:10px}
+ #anSum .rvg .rvbox{min-width:48px;height:32px;font-size:15px}
+ #anSum .rvgl{font-size:10px}
+ #anSum .rvg .cntb{font-size:13px}
+ #anSum .rvgi img{width:20px;height:20px}
+}
+@keyframes analysisBoardReveal{
+ 0%{opacity:0;transform:translate3d(-24px,18px,0) scale(.94);filter:blur(7px)}
+ 65%{opacity:1;filter:blur(0);transform:translate3d(3px,-2px,0) scale(1.008)}
+ 100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@keyframes analysisPanelReveal{
+ 0%{opacity:0;transform:translate3d(22px,10px,0);filter:blur(5px)}
+ 100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+#anRun.an-entering #bAn{animation:analysisBoardReveal .95s cubic-bezier(.18,.78,.2,1) both;transform-origin:center}
+#anRun.an-entering .play>.side{animation:analysisPanelReveal .82s .12s cubic-bezier(.18,.78,.2,1) both}
+#anRun.an-entering #anTabs{animation:analysisPanelReveal .7s .24s cubic-bezier(.18,.78,.2,1) both}
+@media(prefers-reduced-motion:reduce){
+ #anRun.an-entering #bAn,#anRun.an-entering .play>.side,#anRun.an-entering #anTabs{animation:none!important}
+}
+`;document.head.appendChild(st)})();
 
 /* cartão para compartilhar */
 async function rvShare(){const D=AN.data;if(!D||!D.done)return;snd('click');const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
