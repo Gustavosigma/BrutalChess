@@ -2920,8 +2920,8 @@ html.noanim .hx-rain,html.noanim .hx-cameo,html.noanim .hx-peek{display:none}
 html body.cockpit[data-lay=an] #anRun .rvmore button:not([data-pgn]) .rl{display:none!important}
 html body.cockpit[data-lay=an] #anRun .rvmore button[data-pgn]{overflow:hidden;white-space:nowrap}
  #anRun{--rvbg:var(--bg,#0a0c10)}
- /* resumo em tela cheia; o tabuleiro entra ao começar a revisão */
- body.lock[data-lay=an] #anRun.rvsum .lockplay>div:first-child{display:none!important}
+ /* O resumo inicial permanece no painel lateral; o tabuleiro continua visível. */
+ /* board intentionally remains visible during the initial summary */
  #anRun.rvsum #anGraph,#anRun.rvsum #anTabs,#anRun.rvsum #rvBar,#anRun.rvsum .rvmore,#anRun.rvsum #anRetryRow{display:none!important}
  #anRun.rvsum #anCoach .ava.fen{width:72px!important;height:72px!important}
 }
@@ -8707,7 +8707,7 @@ function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).f
 }
 /* Resumo inicial: ocupa somente o painel lateral; o tabuleiro permanece visível. */
 #anRun.rvsum #anCoach,#anRun.rvsum #anProg,#anRun.rvsum #anRetryRow,#anRun.rvsum #anGraph,#anRun.rvsum #anTabs,#anRun.rvsum #anKey,#anRun.rvsum #anMoves,#anRun.rvsum #anExp,#anRun.rvsum #anNav4,#anRun.rvsum #rvBar,#anRun.rvsum #anHd,#anRun.rvsum #anNew{display:none!important}
-#anRun.rvsum #anPanes{display:block!important;width:100%;max-width:none;max-height:none!important;overflow:visible!important;padding:0!important;margin:0!important}
+#anRun.rvsum #anPanes{display:block!important;flex:1 1 0!important;width:100%;min-width:0;min-height:0!important;max-width:none;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;padding:0!important;margin:0!important;scrollbar-width:thin}
 #anRun.rvsum #anPanes>#anSum{display:block!important;width:100%!important;max-width:none!important}
 #anRun.rvsum #anPanes>:not(#anSum){display:none!important}
 #anRun.rvsum #anSum{display:block;width:100%;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
