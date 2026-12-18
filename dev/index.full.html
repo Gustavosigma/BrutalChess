@@ -8129,7 +8129,7 @@ async function anSrvRun(D,tok,prog){const base=anSrv(),dead=()=>tok!==AN.token,k
 async function startAnalysis(pgn,you,startFen,goPly){$('#anErr').textContent='';let c,fens=[],moves=[],H={};
  if(startFen){fens=[startFen];H={White:'Posição',Black:'',Result:''}}
  else{c=loadGame(pgn||'');if(!c){$('#anErr').textContent='Não consegui ler esse PGN. Confira se copiou a partida inteira.';snd('illegal');return}H=c.header();const hist=c.history({verbose:true});const s=new Chess(H.FEN||undefined);fens.push(s.fen());for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}}
- const tok=++AN.token;const xg=AN.xg,jmp=AN.jump;AN.xg=null;AN.jump=null;window._bseen=new Set();POOL.forEach(e=>e.cancel());APOOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;
+ const tok=++AN.token;RV.started=false;RV.resume=1;RV.said=new Set();const xg=AN.xg,jmp=AN.jump;AN.xg=null;AN.jump=null;window._bseen=new Set();POOL.forEach(e=>e.cancel());APOOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;
  AN.data={fens,moves,H,you,evs:[],cls:[],pgn,done:false,acc:{}};AN.ply=0;
  $('#anInput').hidden=true;$('#anRun').hidden=false;$('#anRetryRow').hidden=true;const ar=$('#anRun');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ar.classList.remove('an-entering');void ar.offsetWidth;ar.classList.add('an-entering');setTimeout(()=>ar.classList.remove('an-entering'),1500)}$('#anSum').innerHTML='';$('#anKey').innerHTML='<p class="mut small" style="margin:0">Os momentos-chave aparecem quando a análise terminar.</p>';$('#anTabs').hidden=!moves.length;anTab('moves');$('#anProg').hidden=false;$('#anProgN').textContent='0%';$('#anProgB').style.width='0';bAn.setFlip(you==='b');
  AN._cm=0;anNames();anShow();window.scrollTo(0,0);anCoach.say('Analisando a partida lance a lance. Partidas longas levam mais tempo.','t');
@@ -8329,7 +8329,8 @@ const COACH={brilliant:['é brilhante. Um sacrifício preciso, lance de alto ní
 const MOOD={brilliant:'r',great:'h',best:'h',excellent:'nst',good:'n',tricky:'h',book:'t',inaccuracy:'c',mistake:'s',miss:'s',blunder:'a'};
 const TONE={brilliant:'good',great:'info',best:'good',excellent:'good',good:'',tricky:'info',book:'gold',inaccuracy:'gold',mistake:'bad',miss:'bad',blunder:'bad'};
 function anSummary(){const D=AN.data;const C={w:{},b:{}};D.moves.forEach((m,i)=>{C[m.color][D.cls[i]]=(C[m.color][D.cls[i]]||0)+1});anNames();
- rvSumBuild(D);
+ const run=$('#anRun');run.classList.add('rvsum');run.classList.remove('an-entering');$('#anPanes').dataset.t='sum';$('#anTabs').hidden=true;rvSumBuild(D);
+ if(!RVRM.matches){void run.offsetWidth;requestAnimationFrame(()=>{run.classList.add('an-entering');clearTimeout(RV.enterT);RV.enterT=setTimeout(()=>run.classList.remove('an-entering'),1500)})}
  $('#anSum').onclick=e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck,c=b.dataset.cc;const L=D.moves.map((m,i)=>m.color===c&&D.cls[i]===k?i+1:0).filter(Boolean);if(!L.length)return;const key=k+c;AN.cyc=AN.cyc&&AN.cyc.key===key?{key,i:(AN.cyc.i+1)%L.length}:{key,i:0};AN.ply=L[AN.cyc.i];snd('click');anTab('moves');anShow();if(L.length>1)toast(`${CN[k]} ${AN.cyc.i+1} de ${L.length}`,'Abrindo este lance na aba Lances. Clique novamente para ver o próximo.','info')};
  const key=D.moves.map((m,i)=>({m,i,k:D.cls[i]})).filter(x=>['brilliant','great','blunder','mistake','miss'].includes(x.k)&&(D.you==='n'||x.m.color===D.you));const mine=key.filter(x=>['blunder','mistake','miss'].includes(x.k));
  $('#anKey').innerHTML=!key.length?'<p class="mut small" style="margin:0">Nenhum lance de destaque nesta partida.</p>':`<h2>${icon('target')}Momentos-chave</h2><div class="list">${key.slice(0,10).map(x=>`<button class="li" data-p="${x.i+1}"><span class="row" style="flex-wrap:nowrap">${ic(x.k)}<span class="kmt"><b>${Math.floor(x.i/2)+1}${x.m.color==='w'?'.':'...'} ${esc(x.m.san)}</b>${(W=>W?`<small>${esc(W.short)}</small>`:'')(cwWhy(D,x.i))}</span></span><span class="small mut">${CN[x.k]}</span></button>`).join('')}</div>${mine.length&&D.you!=='n'?`<button class="btn pri wide" style="margin-top:10px" id="anDrill">${icon('brain')}Treinar meus ${mine.length} erro${mine.length>1?'s':''} agora</button>`:''}`;
@@ -8557,10 +8558,10 @@ function rvExplain(){const x=RV.cur,D=AN.data;if(!x||AN.ply<1)return;if(RV.exp){
  if(x.pre.e&&x.post.e)parts.push(`<div><span class="rvl">Avaliação</span>${evTxt(x.pre.e)} → ${evTxt(x.post.e)} <span class="mut">· ${['abertura','meio-jogo','final'][x.ph]}</span></div>`);
  const A=bAn.arrows.slice();if(pl[0]){const u=pl[0];A.push([u.slice(0,2),u.slice(2,4),RVERR.includes(x.k)?'#e5533f':'#4f8fd6',0,1])}bAn.arrows=A;bAn.render();
  $('#anCoach').classList.add('rvexp');rvSayRaw(`<span class="rvph">${RV.ph[i]||''}</span><div class="rvx">${parts.join('')}</div>`,'t','info');rvVoice(vo.join(' ')||'Segue a linha principal.');rvBarSet()}
-function rvStart(p){RV.started=true;const D=AN.data;$('#anRun').classList.remove('rvsum');AN.ply=p||RV.resume||1;if(AN.ply>D.fens.length-1)AN.ply=1;snd('click');anTab('moves');anShow();rvLay();
- const col=document.querySelector('#anRun .play>div:first-child');if(col&&col.animate&&!RVRM.matches)col.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.3,1)'})}
-function rvSumOpen(){const D=AN.data;if(!D||!D.done)return;RV.resume=AN.ply||RV.resume;if(RVMOB.matches)$('#anRun').classList.add('rvsum');anTab('sum');rvLay()}
-function rvTab(t){const r=$('#anRun');if(!r)return;if(t==='sum'){const D=AN.data;if(D&&D.done&&RVMOB.matches){if(AN.ply)RV.resume=AN.ply;r.classList.add('rvsum');rvLay()}if(D&&D.done&&performance.now()-(RV.sb||0)>500)rvSumBuild(D)}else if(r.classList.contains('rvsum')){r.classList.remove('rvsum');rvLay()}rvBarSet()}
+function rvStart(p){RV.started=true;const D=AN.data;const run=$('#anRun');run.classList.remove('rvsum','an-entering');AN.ply=p||RV.resume||1;if(AN.ply>D.fens.length-1)AN.ply=1;snd('click');anTab('moves');anShow();rvLay();
+ if(!RVRM.matches){void run.offsetWidth;run.classList.add('an-entering');clearTimeout(RV.enterT);RV.enterT=setTimeout(()=>run.classList.remove('an-entering'),1250)}}
+function rvSumOpen(){const D=AN.data;if(!D||!D.done)return;RV.resume=AN.ply||RV.resume;const run=$('#anRun');run.classList.add('rvsum');run.classList.remove('an-entering');anTab('sum');rvLay()}
+function rvTab(t){const r=$('#anRun');if(!r)return;if(t==='sum'){const D=AN.data;if(D&&D.done){if(AN.ply)RV.resume=AN.ply;r.classList.add('rvsum');rvLay()}if(D&&D.done&&performance.now()-(RV.sb||0)>500)rvSumBuild(D)}else if(r.classList.contains('rvsum')){r.classList.remove('rvsum');rvLay()}rvBarSet()}
 function rvLay(){clearTimeout(RV.layT);RV.layT=setTimeout(()=>dispatchEvent(new Event('resize')),0)}
 function rvSideMin(){const r=$('#anRun');if(!r||!r.classList.contains('rvready')||r.classList.contains('rvsum'))return 52;return innerHeight>=780?196:132}
 function rvPost(){const D=AN.data;if(!D)return;$('#bAn').classList.toggle('rvc',!!(D.done&&AN.ply>0));if(!AN.retry)RV.alt=false;rvBarSet()}
@@ -8616,14 +8617,14 @@ function rvSumBuild(D){const el=$('#anSum');if(!el||!D||!D.done)return;RV.sb=per
  const rvPl=c=>{const nm=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Brancas':'Pretas');const bot=!anMe(D,c)&&BOTS.find(b=>b.n===nm);const el2=(c==='w'?D.H.WhiteElo:D.H.BlackElo)||(bot?bot.e:'');const av=bot?avImg(bot.id):anMe(D,c)&&typeof myAvHtml==='function'?myAvHtml():`<span class="rvlt">${esc((nm[0]||'?').toUpperCase())}</span>`;return `<span class="rvgp ${c}" style="grid-column:${c==='w'?2:4};grid-row:1"><span class="rvav">${av}</span><span class="nm">${esc(nm)}</span>${el2?`<small>${el2}</small>`:''}</span>`};
  const sg=(()=>{const n=D.evs.length;if(n<3)return '';const W=300,H=64,pts=D.evs.map((x,i)=>[i/(n-1)*W,H-(x?wp(x.e):.5)*H]);
   const dots=D.moves.map((m,i)=>['brilliant','great','mistake','miss','blunder'].includes(D.cls[i])?`<circle cx="${pts[i+1][0].toFixed(1)}" cy="${pts[i+1][1].toFixed(1)}" r="2.6" fill="${CCOL[D.cls[i]]}"/>`:'').join('');
-  return `<svg class="rvsg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="M0 ${H} ${pts.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')} L${W} ${H}Z" fill="#f4f2ee"/><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#8885" stroke-width=".6"/>${dots}</svg>`})();
+  return `<svg class="rvsg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="M0 ${H} ${pts.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')} L${W} ${H}Z" fill="#303945"/><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#aab4c244" stroke-width=".6"/>${dots}</svg>`})();
  const mom=rvMoment(D);let momH='';if(mom){const i=mom.i,m=D.moves[i],k=D.cls[i],pov=you==='n'?'w':you,pc=v=>Math.round((pov==='w'?v:1-v)*100);
   momH=`<button class="rvmom" data-mp="${i+1}"><span class="rvmb" id="rvMB"></span><span class="rvmt"><span class="rvk2">${icon('sparkles')}Momento da partida</span><b>${Math.floor(i/2)+1}${m.color==='w'?'.':'...'} ${esc(m.san)}</b> <span style="color:${CCOL[k]}">${CN[k]}</span>${pc(wp(D.evs[i].e))!==pc(wp(D.evs[i+1].e))?`<span class="rvmd">${you==='n'?'Chance das brancas':'Sua chance de vencer'}: <b>${pc(wp(D.evs[i].e))}%</b> → <b>${pc(wp(D.evs[i+1].e))}%</b></span>`:''}</span></button>`}
  const mine=D.moves.map((m,i)=>(you==='n'||m.color===you)&&['blunder','mistake','miss'].includes(D.cls[i])?i:-1).filter(i=>i>=0);
  el.innerHTML=`<div class="rvs">${sg}<div class="rvg">${rvPl('w')}<span class="rvgl rvgh">Jogadores</span><span></span>${rvPl('b')}<span class="rvgl">Precisão</span><span class="rvgc"><b class="rvbox w" data-cu="${D.acc.w??0}">0</b></span><span></span><span class="rvgc"><b class="rvbox b" data-cu="${D.acc.b??0}">0</b></span>${CLORD.map((k,j)=>`<span class="rvgl rvn" style="--d:${j}">${CN[k]}</span><span class="rvgc"><b class="cntb${C.w[k]?' has':''}" data-ck="${k}" data-cc="w" style="${C.w[k]?'color:'+CCOL[k]:''}">${C.w[k]||0}</b></span><span class="rvgi">${ic(k)}</span><span class="rvgc"><b class="cntb${C.b[k]?' has':''}" data-ck="${k}" data-cc="b" style="${C.b[k]?'color:'+CCOL[k]:''}">${C.b[k]||0}</b></span>`).join('')}</div>
  <div class="rvs-ph"><span></span><span>Abertura</span><span>Meio-jogo</span><span>Final</span><span class="rvphn"><i class="pip w"></i></span>${[0,1,2].map(p=>phIc('w',p)).join('')}<span class="rvphn"><i class="pip b"></i></span>${[0,1,2].map(p=>phIc('b',p)).join('')}</div>
  ${momH}
- <div class="rvcta"><button class="btn pri lg wide" id="rvGo">${icon('play')}${RV.started?'Continuar revisão':'Começar revisão'}</button><div class="rvcta2"><button class="btn sm ghost" id="rvShare">${icon('share-2')}Compartilhar</button>${mine.length&&you!=='n'?`<button class="btn sm ghost" id="rvDrill">${icon('brain')}Treinar ${mine.length} erro${mine.length>1?'s':''}</button>`:''}</div></div>
+ <div class="rvcta"><button class="btn pri lg wide" id="rvGo">${icon('play')}${RV.started?'Continuar revisão':'Revisar partida'}</button><div class="rvcta2"><button class="btn sm ghost" id="rvShare">${icon('share-2')}Compartilhar</button>${mine.length&&you!=='n'?`<button class="btn sm ghost" id="rvDrill">${icon('brain')}Treinar ${mine.length} erro${mine.length>1?'s':''}</button>`:''}</div></div>
  <p class="small rvdp">${esc(D.eng||'Stockfish')}${D.dpAvg?' · profundidade média '+D.dpAvg:''} · ${D.secs}s${D.accSrc?' · precisão do '+D.accSrc:''}</p></div>`;
  el.querySelectorAll('[data-cu]').forEach(e=>countUp(e,+e.dataset.cu,'%'));
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.rvring .v').forEach(c=>c.style.strokeDashoffset=c.dataset.to)));
@@ -8694,15 +8695,32 @@ function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).f
  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
 }
 @keyframes analysisPanelReveal{
- 0%{opacity:0;transform:translate3d(22px,10px,0);filter:blur(5px)}
- 100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+ 0%{opacity:0;transform:translate3d(0,22px,0) scale(.965);filter:blur(7px)}
+ 68%{opacity:1;transform:translate3d(0,-2px,0) scale(1.006);filter:blur(0)}
+ 100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
 }
-#anRun.an-entering #bAn{animation:analysisBoardReveal .95s cubic-bezier(.18,.78,.2,1) both;transform-origin:center}
-#anRun.an-entering .play>.side{animation:analysisPanelReveal .82s .12s cubic-bezier(.18,.78,.2,1) both}
-#anRun.an-entering #anTabs{animation:analysisPanelReveal .7s .24s cubic-bezier(.18,.78,.2,1) both}
+#anRun.an-entering #bAn{animation:analysisBoardReveal .78s cubic-bezier(.16,.82,.2,1) both;transform-origin:center}
+#anRun.an-entering .play>.side{animation:analysisPanelReveal .68s .08s cubic-bezier(.16,.82,.2,1) both;transform-origin:center}
+#anRun.an-entering #anTabs{animation:analysisPanelReveal .58s .16s cubic-bezier(.16,.82,.2,1) both}
 @media(prefers-reduced-motion:reduce){
  #anRun.an-entering #bAn,#anRun.an-entering .play>.side,#anRun.an-entering #anTabs{animation:none!important}
 }
+#anRun.rvsum .play{display:block!important;width:100%;max-width:1180px;margin:0 auto;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch}
+#anRun.rvsum .play>div:first-child{display:none!important}
+#anRun.rvsum .play>.side{position:static!important;display:flex!important;width:100%;max-width:none;max-height:none!important;height:auto!important;overflow:visible!important;padding:0!important;gap:0!important}
+#anRun.rvsum #anCoach,#anRun.rvsum #anProg,#anRun.rvsum #anRetryRow,#anRun.rvsum #anGraph,#anRun.rvsum #anTabs,#anRun.rvsum #anKey,#anRun.rvsum #anMoves,#anRun.rvsum #anExp,#anRun.rvsum #anNav4,#anRun.rvsum #rvBar,#anRun.rvsum #anHd,#anRun.rvsum #anNew{display:none!important}
+#anRun.rvsum #anPanes{display:block!important;width:100%;max-width:1180px;max-height:none!important;overflow:visible!important;padding:0!important;margin:0 auto!important}
+#anRun.rvsum #anPanes>#anSum{display:block!important;width:100%!important;max-width:none!important}
+#anRun.rvsum #anPanes>:not(#anSum){display:none!important}
+#anRun.rvsum #anSum{width:100%;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#anRun.rvsum #anSum .rvsg{background:transparent!important;box-shadow:none!important}
+#anRun.rvsum #anSum .rvg{grid-template-columns:minmax(0,1fr) minmax(82px,112px) 38px minmax(82px,112px);background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 8px 16px!important}
+#anRun.rvsum #anSum .rvs-ph{background:transparent!important}
+#anRun.rvsum #anSum .rvcta{padding-top:12px}
+#anRun.rvsum #anSum .rvcta .btn.lg{width:100%;min-height:60px;border-radius:12px}
+#anRun.rvsum #anSum .rvcta2,#anRun.rvsum #anSum .rvdp{display:none!important}
+@media(max-width:900px){#anRun.rvsum .play,#anRun.rvsum #anPanes{max-width:100%}#anRun.rvsum #anSum .rvg{grid-template-columns:minmax(0,1fr) minmax(60px,88px) 30px minmax(60px,88px)}}
+@media(max-width:480px){#anRun.rvsum #anSum .rvg{grid-template-columns:minmax(0,1fr) minmax(46px,62px) 24px minmax(46px,62px);padding-left:0!important;padding-right:0!important}}
 `;document.head.appendChild(st)})();
 
 /* cartão para compartilhar */
