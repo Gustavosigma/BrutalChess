@@ -1440,9 +1440,9 @@ body[data-view=assistir] #aiBtn,body[data-view=minigames]:has(#mgRun:not([hidden
 #v-inicio .home .tile.card{background:rgba(255,255,255,.02)!important}
 @media (max-width:900px){#v-inicio .hn-card+.hn-card{border-left:0!important;border-top:1px solid rgba(255,255,255,.08)!important}#v-inicio .stat{padding:14px 10px!important}}
 
-.myav-anim{animation:myavIdle 3.6s ease-in-out infinite;transform-origin:50% 90%}
-@keyframes myavIdle{0%,100%{transform:scale(1.12) translateY(0) rotate(0)}30%{transform:scale(1.13) translateY(-2%) rotate(-1.5deg)}60%{transform:scale(1.12) translateY(0) rotate(1deg)}}
-.myav-anim.custom{animation-name:myavIdleC}@keyframes myavIdleC{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.myav-anim{animation:myavIdle 4.8s ease-in-out infinite;transform-origin:50% 90%;backface-visibility:hidden;will-change:transform}
+@keyframes myavIdle{0%,100%{transform:scale(1.12)}50%{transform:scale(1.125)}}
+.myav-anim.custom{animation-name:myavIdleC}@keyframes myavIdleC{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
 #pfAv:hover .myav-anim,.rail .me:hover .myav-anim{animation:myavHop .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes myavHop{40%{transform:scale(1.18) translateY(-8%) rotate(-4deg)}}
 @media not all{.myav-anim{animation:none!important}}
