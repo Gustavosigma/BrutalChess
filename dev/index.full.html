@@ -8595,7 +8595,17 @@ function rvChomp(auto){const img=$('#anCoach img.fen');if(!img||!img.animate||RV
 /* gráfico de avaliação interativo */
 function rvGx(D,W,H){const n=D.fens.length-1||1;return{X:i=>i*W/n,Y:e=>{const v=e?wp(e):.5;return Math.round((2+(1-v)*(H-4))*10)/10}}}
 /* perf: progresso da análise agrupado por quadro (o motor manda dezenas de atualizações por segundo) */
-function anProgQ(pct,i){ANPQ.pct=pct;anLoadProgress(pct);if(i===AN.ply)ANPQ.ev=true;if(document.hidden){const n=$('#anProgN'),b=$('#anProgB');if(n)n.textContent=Math.round(pct)+'%';if(b)b.style.width=pct+'%'}if(ANPQ.raf)return;ANPQ.raf=requestAnimationFrame(()=>{ANPQ.raf=0;const n=$('#anProgN'),b=$('#anProgB');if(n)n.textContent=Math.round(ANPQ.pct)+'%';if(b)b.style.width=ANPQ.pct+'%';if(ANPQ.ev){ANPQ.ev=false;anShowEval()}drawGraph()})}
+function anLoadBuild(){
+ const board=$('#anLoadBoard');if(!board||board.dataset.ready)return;
+ const rows=['♜♞♝♛♚♝♞♜','♟♟♟♟♟♟♟♟','','','','','♙♙♙♙♙♙♙♙','♖♘♗♕♔♗♘♖'];
+ rows.forEach((row,r)=>{const pcs=Array.from(row);for(let c=0;c<8;c++){const cell=document.createElement('span');cell.className='an-lsq '+((r+c)%2?'dark':'light');cell.style.setProperty('--i',r*8+c);if(pcs[c]){cell.textContent=pcs[c];cell.classList.add('piece',r<2?'black':'white')}board.appendChild(cell)}});
+ board.dataset.ready='1';
+}
+function anLoadProgress(pct){
+ const n=Math.max(0,Math.min(100,Number(pct)||0)),fill=$('#anLoadFill'),label=$('#anLoadPct');
+ if(fill)fill.style.width=n+'%';if(label)label.textContent=Math.round(n)+'%';
+}
+const ANPQ={pct:0,ev:false,raf:0};function anProgQ(pct,i){ANPQ.pct=pct;anLoadProgress(pct);if(i===AN.ply)ANPQ.ev=true;if(document.hidden){const n=$('#anProgN'),b=$('#anProgB');if(n)n.textContent=Math.round(pct)+'%';if(b)b.style.width=pct+'%'}if(ANPQ.raf)return;ANPQ.raf=requestAnimationFrame(()=>{ANPQ.raf=0;const n=$('#anProgN'),b=$('#anProgB');if(n)n.textContent=Math.round(ANPQ.pct)+'%';if(b)b.style.width=ANPQ.pct+'%';if(ANPQ.ev){ANPQ.ev=false;anShowEval()}drawGraph()})}
 function drawGraph(){const D=AN.data,g=$('#anGraph');if(!g)return;if(!D||!D.moves.length){g.hidden=true;return}g.hidden=false;const W=Math.max(120,Math.round(g.clientWidth||300)),H=Math.max(40,Math.round(g.clientHeight||80));
  const filled=D.evs.reduce((a,e)=>a+(e?1:0),0),key=W+'x'+H+':'+filled+':'+(D.done?1:0)+':'+D.fens.length;const{X,Y}=rvGx(D,W,H);
  if(RV.g.key!==key||!g.querySelector('.gc')){RV.g.key=key;const pts=[];D.evs.forEach((ev,i)=>{if(ev)pts.push(X(i).toFixed(1)+' '+Y(ev.e))});
