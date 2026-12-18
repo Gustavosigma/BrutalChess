@@ -5180,6 +5180,42 @@ html body.cockpit[data-lay=an] #anRun :is(.rvr .ic,.rvi .ic,.mvh img){filter:non
   font-size:13px!important;line-height:1.3!important;transform:none!important;
  }
 }
+
+/* FIX REAL: rodape da revisao em grade, sem texto vazando dos botoes */
+@media (min-width:1025px){
+ html body.cockpit[data-lay=an] #anRun.rvready .rvmore{
+  order:9!important;display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(40px,auto)!important;
+  gap:6px!important;width:auto!important;min-width:0!important;
+  margin:10px 14px 0!important;padding:8px 0!important;
+  border-top:1px solid #ffffff0f!important;
+  background:transparent!important;overflow:visible!important;
+ }
+ html body.cockpit[data-lay=an] #anRun.rvready .rvmore button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:initial!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;min-height:40px!important;padding:0 8px!important;
+  gap:7px!important;font-size:12px!important;white-space:nowrap!important;
+  overflow:hidden!important;border:1px solid #ffffff14!important;
+  background:#ffffff05!important;border-radius:9px!important;
+ }
+ html body.cockpit[data-lay=an] #anRun.rvready .rvmore button .rl{
+  display:inline!important;position:static!important;font-size:12px!important;
+  line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;max-width:100%!important;
+ }
+ html body.cockpit[data-lay=an] #anRun.rvready .rvmore button svg{
+  display:block!important;flex:0 0 16px!important;width:16px!important;height:16px!important;
+ }
+ html body.cockpit[data-lay=an] #anRun.rvready #anNew{
+  position:static!important;inset:auto!important;order:10!important;
+  display:flex!important;align-self:stretch!important;justify-content:center!important;
+  box-sizing:border-box!important;width:auto!important;min-width:0!important;
+  height:auto!important;min-height:42px!important;margin:8px 14px 14px!important;
+  padding:0 12px!important;font-size:13px!important;white-space:normal!important;
+ }
+}
 </style>
 
 
