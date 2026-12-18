@@ -5139,6 +5139,38 @@ html body.pzcc #v-puzzles #pcBf{transition:transform .6s cubic-bezier(.2,.8,.2,1
 html body.cockpit[data-lay=an] #anRun .lockplay>.side{background:#12151b!important;box-shadow:none!important}
 .rvb.pri,html body.cockpit[data-lay=an] #anRun .rvb.pri{box-shadow:none!important;background-image:none!important;text-shadow:none!important}
 html body.cockpit[data-lay=an] #anRun :is(.rvr .ic,.rvi .ic,.mvh img){filter:none!important}
+
+/* Rodapé da revisão: manter controles no fluxo para não colidirem em zooms diferentes. */
+@media (min-width:901px) {
+  html body.cockpit[data-lay=an] #anRun.rvready .side>#rvMore {
+    position:static!important; display:flex!important; flex:0 0 auto!important;
+    flex-flow:row wrap!important; align-items:center!important; gap:6px!important;
+    width:100%!important; min-width:0!important; box-sizing:border-box!important;
+    padding:8px 0!important; margin:10px 0 0!important;
+  }
+  html body.cockpit[data-lay=an] #anRun.rvready .side>#anNew {
+    position:static!important; inset:auto!important; align-self:flex-end!important;
+    display:inline-flex!important; flex:0 1 auto!important; max-width:100%!important;
+    min-width:0!important; width:auto!important; height:auto!important; min-height:38px!important; order:10!important;
+    margin:0 0 8px auto!important; padding:0 12px!important; font-size:13px!important;
+    white-space:normal!important; box-sizing:border-box!important;
+  }
+}
+@media (max-width:900px) {
+  html body.lock[data-lay=an] #anRun.rvready .side>#rvMore {
+    position:static!important; display:flex!important; flex:0 0 auto!important;
+    flex-flow:row wrap!important; align-items:center!important; gap:6px!important;
+    width:100%!important; min-width:0!important; padding:0!important; box-sizing:border-box!important;
+  }
+  html body.lock[data-lay=an] #anRun.rvready .side>#anNew {
+    position:static!important; inset:auto!important; align-self:stretch!important; order:10!important;
+    display:flex!important; width:100%!important; max-width:100%!important; min-width:0!important;
+    min-height:40px!important; height:auto!important; justify-content:center!important;
+    margin:4px 0 calc(12px + env(safe-area-inset-bottom,0px))!important;
+    padding:0 12px!important; white-space:normal!important; box-sizing:border-box!important;
+  }
+}
+
 </style>
 
 
@@ -5429,4 +5461,4 @@ html body.cockpit[data-lay=an] #anRun :is(.rvr .ic,.rvi .ic,.mvh img){filter:non
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=a106ba54"></script>
+<script src="app.js?v=20261218-rvfooter2"></script>
