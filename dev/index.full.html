@@ -5171,6 +5171,83 @@ html body.cockpit[data-lay=an] #anRun :is(.rvr .ic,.rvi .ic,.mvh img){filter:non
   }
 }
 
+
+/* Contador de brilhantes: o destaque pertence ao número, não a um halo deslocado. */
+#anSum .rvg .cntb.has[data-ck="brilliant"]{
+ position:relative;isolation:isolate;display:inline-grid;place-items:center;
+ width:48px;min-width:48px;height:43px;margin:2px auto;padding:0;
+ border:1px solid #3ed7b4;border-radius:11px;
+ background:radial-gradient(ellipse at 50% 48%,rgba(63,239,197,.28) 0%,rgba(28,164,133,.16) 48%,rgba(12,39,35,.92) 100%);
+ color:#c1ffef!important;font:800 28px/1 var(--disp);
+ font-variant-numeric:tabular-nums;text-shadow:0 0 9px rgba(111,255,220,.42),0 1px 2px #00140f;
+ box-shadow:inset 0 1px 0 #ffffff38,inset 0 -7px 12px #001c1638,0 0 0 1px #0b2824;
+ animation:brCountReveal .68s cubic-bezier(.18,.85,.25,1.2) both;
+}
+#anSum .rvg .cntb.has[data-ck="brilliant"]::after{
+ content:"";position:absolute;left:25%;right:25%;top:3px;height:1px;border-radius:2px;
+ background:linear-gradient(90deg,transparent,#d7fff4,transparent);opacity:.72;pointer-events:none;
+}
+@keyframes brCountReveal{0%{opacity:0;transform:translateY(5px) scale(.72)}65%{opacity:1;transform:translateY(-1px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:640px){#anSum .rvg .cntb.has[data-ck="brilliant"]{width:42px;min-width:42px;height:39px;font-size:24px;border-radius:10px}}
+
+/* Carregamento integrado ao tabuleiro real: tabuleiro animado + progresso em uma única cena. */
+#anRun .boardwrap{isolation:isolate}
+.an-load[hidden]{display:none!important}
+.an-load{
+ position:absolute;inset:0;z-index:65;display:grid;place-items:center;overflow:hidden;
+ padding:clamp(10px,2.5vw,24px);border-radius:8px;
+ background:radial-gradient(ellipse at 50% 34%,rgba(35,58,55,.94) 0%,rgba(15,22,25,.97) 48%,rgba(7,10,14,.985) 100%);
+ -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+ opacity:0;transition:opacity .28s ease;
+}
+.an-load.is-on{opacity:1}
+.an-load.is-leaving{opacity:0;pointer-events:none}
+.an-load::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#ffffff08,transparent 38%,#35d3ad08 72%,transparent);opacity:.8}
+.an-load-shell{
+ position:relative;width:min(100%,420px);display:flex;flex-direction:column;gap:clamp(12px,2vw,18px);
+ padding:clamp(14px,2.8vw,23px);border:1px solid #ffffff1b;border-radius:22px;
+ background:linear-gradient(145deg,rgba(27,35,39,.96),rgba(13,18,23,.97) 66%,rgba(12,30,28,.96));
+ box-shadow:0 22px 70px #0009,inset 0 1px 0 #ffffff12,0 0 34px #2bcba21a;
+}
+.an-load-head,.an-load-meta,.an-load-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.an-load-brand{font:800 10px/1 var(--font);letter-spacing:.15em;color:#e9f5f1}
+.an-load-brand i{font-style:normal;color:#42d6b1;padding:0 3px}
+.an-load-live{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid #3bd2ac3b;border-radius:99px;background:#2bcba212;color:#8debd3;font:800 9px/1 var(--font);letter-spacing:.1em}
+.an-load-live i{width:6px;height:6px;border-radius:50%;background:#5be4be;box-shadow:0 0 9px #5be4be;animation:anLoadPulse 1.15s ease-in-out infinite}
+.an-load-board{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(8,1fr);width:min(58%,218px);aspect-ratio:1;
+ margin:1px auto 0;overflow:hidden;border:1px solid #e7f4e933;border-radius:10px;
+ box-shadow:0 12px 30px #0008,0 0 0 5px #ffffff05,0 0 24px #43d5b31a;background:#bfc8b8;
+}
+.an-lsq{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1;opacity:0;animation:anLoadSquare .48s cubic-bezier(.2,.8,.25,1) calc(var(--i)*8ms) forwards}
+.an-lsq.light{background:#d6d5c4}.an-lsq.dark{background:#647d68}
+.an-lsq.piece{font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(15px,3.4vw,25px);line-height:1;z-index:1}
+.an-lsq.black{color:#17221e;text-shadow:0 1px 0 #ffffff5c,0 3px 3px #0008}
+.an-lsq.white{color:#f8f5e9;text-shadow:0 1px 1px #0008,0 0 7px #ffffff45}
+.an-lsq.piece{animation:anLoadPiece .58s cubic-bezier(.18,.85,.25,1) calc(var(--i)*8ms + 100ms) both}
+.an-load-board::after{content:"";position:absolute;z-index:2;left:0;right:0;top:-45%;height:35%;pointer-events:none;background:linear-gradient(180deg,transparent,#a8ffe555,transparent);filter:blur(5px);animation:anLoadScan 3.2s ease-in-out infinite}
+.an-load-copy{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0}
+.an-load-knight{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #49d7b344;border-radius:13px;background:linear-gradient(145deg,#2bcba226,#ffffff08);color:#9cf5df;font:32px/1 "Segoe UI Symbol",serif;text-shadow:0 0 14px #42d6b155;animation:anLoadKnight 2.2s ease-in-out infinite}
+.an-load-copy>span:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.an-load-copy b{font:800 clamp(14px,1.5vw,17px)/1.2 var(--font);color:#f2f7f5}
+.an-load-copy small{font:600 11px/1.4 var(--font);color:#9caeb0;overflow-wrap:anywhere}
+.an-load-meta{margin-top:1px;color:#8ea4a2;font:800 9px/1 var(--font);letter-spacing:.13em}
+.an-load-meta b{color:#baf8e8;font:800 15px/1 var(--disp);letter-spacing:.02em}
+.an-load-track{height:7px;overflow:hidden;border-radius:99px;background:#ffffff12;box-shadow:inset 0 1px 2px #0008}
+.an-load-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#238d78,#4be0b8 58%,#c1ffeb);box-shadow:0 0 13px #47e1ba88;transition:width .28s cubic-bezier(.2,.8,.25,1)}
+.an-load-foot{color:#6f8885;font:800 8px/1 var(--font);letter-spacing:.14em}
+@keyframes anLoadSquare{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes anLoadPiece{0%{opacity:0;transform:translateY(7px) scale(.62);filter:blur(2px)}65%{opacity:1;transform:translateY(-1px) scale(1.08);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes anLoadScan{0%{top:-45%;opacity:0}20%{opacity:.85}75%{opacity:.65}100%{top:115%;opacity:0}}
+@keyframes anLoadPulse{50%{opacity:.35;box-shadow:0 0 2px #5be4be}}
+@keyframes anLoadKnight{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+@media(max-width:520px){
+ .an-load{padding:8px}.an-load-shell{gap:11px;padding:13px;border-radius:17px}
+ .an-load-board{width:min(58%,180px)}.an-load-copy{gap:9px}
+ .an-load-knight{width:36px;height:36px;font-size:27px}.an-load-copy small{font-size:10px}
+ .an-load-foot{font-size:7px;letter-spacing:.1em}
+}
+
 </style>
 
 
@@ -5325,7 +5402,16 @@ html body.cockpit[data-lay=an] #anRun :is(.rvr .ic,.rvi .ic,.mvh img){filter:non
     <div class="play">
      <div>
       <div class="player" id="anTop"></div>
-      <div class="evw"><div class="evb" id="evb"><i></i><b id="evTop" style="top:5px"></b><b id="evBot" style="bottom:5px"></b></div><div class="boardwrap"><div id="bAn"></div></div></div>
+      <div class="evw"><div class="evb" id="evb"><i></i><b id="evTop" style="top:5px"></b><b id="evBot" style="bottom:5px"></b></div><div class="boardwrap"><div id="bAn"></div><div class="an-load" id="anLoad" hidden aria-live="polite">
+ <div class="an-load-shell">
+  <div class="an-load-head"><span class="an-load-brand">BRUTALCHESS <i>/</i> ANÁLISE</span><span class="an-load-live"><i></i>MOTOR ATIVO</span></div>
+  <div class="an-load-board" id="anLoadBoard" aria-hidden="true"></div>
+  <div class="an-load-copy"><span class="an-load-knight">♞</span><span><b id="anLoadTitle">Preparando sua análise</b><small id="anLoadText">Preparando o tabuleiro e iniciando o motor…</small></span></div>
+  <div class="an-load-meta"><span>ANÁLISE EM ANDAMENTO</span><b id="anLoadPct">0%</b></div>
+  <div class="an-load-track"><i id="anLoadFill"></i></div>
+  <div class="an-load-foot"><span>STOCKFISH</span><span>POSIÇÃO POR POSIÇÃO</span><span>FENRIR</span></div>
+ </div>
+</div></div></div>
       <div class="player" id="anBot"></div>
       <div class="tools" style="margin-top:0"><button class="btn sm" data-nav="first" aria-label="Início"><svg class="i" data-i="chevrons-left"></svg></button><button class="btn sm" data-nav="prev" aria-label="Anterior"><svg class="i" data-i="chevron-left"></svg></button><button class="btn sm pri" data-nav="next" aria-label="Próximo" style="min-width:92px"><svg class="i" data-i="chevron-right"></svg></button><button class="btn sm" data-nav="last" aria-label="Fim"><svg class="i" data-i="chevrons-right"></svg></button><button class="btn sm" id="anPlay" aria-label="Reproduzir"><svg class="i" data-i="play"></svg></button><button class="btn sm" id="anFlip" aria-label="Virar"><svg class="i" data-i="arrow-up-down"></svg></button><button class="btn sm" data-settings aria-label="Aparência"><svg class="i" data-i="palette"></svg></button></div>
      </div>
