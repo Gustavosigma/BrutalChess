@@ -2422,7 +2422,7 @@ const COACH={brilliant:['é brilhante. Um sacrifício preciso, lance de alto ní
 const MOOD={brilliant:'r',great:'h',best:'h',excellent:'nst',good:'n',tricky:'h',book:'t',inaccuracy:'c',mistake:'s',miss:'s',blunder:'a'};
 const TONE={brilliant:'good',great:'info',best:'good',excellent:'good',good:'',tricky:'info',book:'gold',inaccuracy:'gold',mistake:'bad',miss:'bad',blunder:'bad'};
 function anSummary(){const D=AN.data;const C={w:{},b:{}};D.moves.forEach((m,i)=>{C[m.color][D.cls[i]]=(C[m.color][D.cls[i]]||0)+1});anNames();
- const run=$('#anRun');run.classList.add('rvsum');$('#anPanes').dataset.t='sum';run.classList.remove('an-show-graph');$('#anTabs').hidden=true;rvSumBuild(D);
+ const run=$('#anRun');anTab('sum');run.classList.remove('an-show-graph');$('#anTabs').hidden=true;
  if(!RVRM.matches){run.classList.remove('an-entering');void run.offsetWidth;requestAnimationFrame(()=>{run.classList.add('an-entering');setTimeout(()=>run.classList.remove('an-entering'),1500)})}
  $('#anSum').onclick=e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck,c=b.dataset.cc;const L=D.moves.map((m,i)=>m.color===c&&D.cls[i]===k?i+1:0).filter(Boolean);if(!L.length)return;const key=k+c;AN.cyc=AN.cyc&&AN.cyc.key===key?{key,i:(AN.cyc.i+1)%L.length}:{key,i:0};snd('click');rvStart(L[AN.cyc.i]);if(L.length>1)toast(`${CN[k]} ${AN.cyc.i+1} de ${L.length}`,'Abrindo este lance na aba Lances. Clique novamente para ver o próximo.','info')};
  const key=D.moves.map((m,i)=>({m,i,k:D.cls[i]})).filter(x=>['brilliant','great','blunder','mistake','miss'].includes(x.k)&&(D.you==='n'||x.m.color===D.you));const mine=key.filter(x=>['blunder','mistake','miss'].includes(x.k));
