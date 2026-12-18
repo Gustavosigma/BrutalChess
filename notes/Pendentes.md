@@ -103,4 +103,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - 17/12 Dono: vistoria em TODAS as telas do Brutal: tirar poluição visual e 'cara de IA' (brilhos, gradientes genéricos, emojis, cards repetidos).
 - Aulas: caminho mais profissional, profundo, funcional, identidade própria, sem bugs
 - 17/12 Dono: interfaces profissionais SEMPRE com Opus (agente). Lançado agente Opus: lição (vazio/fim de aula), vistoria Amigos/Perfil/Arena/etc., animações.
-- [ ] 18/12: validar visualmente em PC e celular os novos contadores de Brilhante e o carregamento animado com tabuleiro; ajustar se houver conflito de layout ou animação.
+- [x] 18/12: validação visual em desktop e 390 px dos contadores, carregamento com tabuleiro e resumo no primeiro carregamento; ao abrir um contador, a revisão mostra tabuleiro + abas inferiores, e o resumo retorna ao topo.
+- [ ] 18/12: verificar a inicialização do Stockfish 18 completo (download de 113 MB) em Chrome e aparelhos reais; o navegador de teste caiu para o Stockfish Lite, então a precisão observada não é comparável ao motor completo.
