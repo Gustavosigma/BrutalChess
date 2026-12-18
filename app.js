@@ -2424,7 +2424,7 @@ const TONE={brilliant:'good',great:'info',best:'good',excellent:'good',good:'',t
 function anSummary(){const D=AN.data;const C={w:{},b:{}};D.moves.forEach((m,i)=>{C[m.color][D.cls[i]]=(C[m.color][D.cls[i]]||0)+1});anNames();
  const run=$('#anRun');run.classList.add('rvsum');$('#anPanes').dataset.t='sum';run.classList.remove('an-show-graph');$('#anTabs').hidden=true;rvSumBuild(D);
  if(!RVRM.matches){run.classList.remove('an-entering');void run.offsetWidth;requestAnimationFrame(()=>{run.classList.add('an-entering');setTimeout(()=>run.classList.remove('an-entering'),1500)})}
- $('#anSum').onclick=e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck,c=b.dataset.cc;const L=D.moves.map((m,i)=>m.color===c&&D.cls[i]===k?i+1:0).filter(Boolean);if(!L.length)return;const key=k+c;AN.cyc=AN.cyc&&AN.cyc.key===key?{key,i:(AN.cyc.i+1)%L.length}:{key,i:0};AN.ply=L[AN.cyc.i];snd('click');anTab('moves');anShow();if(L.length>1)toast(`${CN[k]} ${AN.cyc.i+1} de ${L.length}`,'Abrindo este lance na aba Lances. Clique novamente para ver o próximo.','info')};
+ $('#anSum').onclick=e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck,c=b.dataset.cc;const L=D.moves.map((m,i)=>m.color===c&&D.cls[i]===k?i+1:0).filter(Boolean);if(!L.length)return;const key=k+c;AN.cyc=AN.cyc&&AN.cyc.key===key?{key,i:(AN.cyc.i+1)%L.length}:{key,i:0};snd('click');rvStart(L[AN.cyc.i]);if(L.length>1)toast(`${CN[k]} ${AN.cyc.i+1} de ${L.length}`,'Abrindo este lance na aba Lances. Clique novamente para ver o próximo.','info')};
  const key=D.moves.map((m,i)=>({m,i,k:D.cls[i]})).filter(x=>['brilliant','great','blunder','mistake','miss'].includes(x.k)&&(D.you==='n'||x.m.color===D.you));const mine=key.filter(x=>['blunder','mistake','miss'].includes(x.k));
  $('#anKey').innerHTML=!key.length?'<p class="mut small" style="margin:0">Nenhum lance de destaque nesta partida.</p>':`<h2>${icon('target')}Momentos-chave</h2><div class="list">${key.slice(0,10).map(x=>`<button class="li" data-p="${x.i+1}"><span class="row" style="flex-wrap:nowrap">${ic(x.k)}<span class="kmt"><b>${Math.floor(x.i/2)+1}${x.m.color==='w'?'.':'...'} ${esc(x.m.san)}</b>${(W=>W?`<small>${esc(W.short)}</small>`:'')(cwWhy(D,x.i))}</span></span><span class="small mut">${CN[x.k]}</span></button>`).join('')}</div>${mine.length&&D.you!=='n'?`<button class="btn pri wide" style="margin-top:10px" id="anDrill">${icon('brain')}Treinar meus ${mine.length} erro${mine.length>1?'s':''} agora</button>`:''}`;
  $('#anKey').onclick=e=>{const p=e.target.closest('[data-p]');if(p){AN.ply=+p.dataset.p;anShow()}};const dr=$('#anDrill');if(dr)dr.onclick=()=>{AN.drill=mine.map(x=>x.i);AN.drillI=0;drillNext()}}
@@ -2800,30 +2800,25 @@ function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).f
  #anRun.an-entering #bAn,#anRun.an-entering .side,#anRun.an-entering #anSum,#anRun.an-entering #anTop,#anRun.an-entering #anBot{animation:none!important}
 }
 /* Tela inicial da análise: resumo puro, sem comandos de reprodução */
-#anRun.rvsum .play{display:block!important;width:100%;max-width:1180px;margin:0 auto;--bw:100%;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch}
-#anRun.rvsum .play>div:first-child{display:none!important}
-#anRun.rvsum .play>.side{position:static!important;display:flex!important;min-width:0;width:100%;max-width:none;max-height:none!important;height:auto!important;overflow:visible!important;padding:0!important;gap:0!important}
+/* Resumo inicial: ocupa somente o painel lateral; o tabuleiro permanece visível. */
 #anRun.rvsum #anCoach,#anRun.rvsum #anProg,#anRun.rvsum #anRetryRow,#anRun.rvsum #anGraph,#anRun.rvsum #anTabs,#anRun.rvsum #anKey,#anRun.rvsum #anMoves,#anRun.rvsum #anExp,#anRun.rvsum #anNav4,#anRun.rvsum #rvBar,#anRun.rvsum #anHd,#anRun.rvsum #anNew{display:none!important}
-#anRun.rvsum #anPanes{display:block!important;width:100%;max-width:1180px;max-height:none!important;overflow:visible!important;padding:0!important;margin:0 auto!important}
+#anRun.rvsum #anPanes{display:block!important;width:100%;max-width:none;max-height:none!important;overflow:visible!important;padding:0!important;margin:0!important}
 #anRun.rvsum #anPanes>#anSum{display:block!important;width:100%!important;max-width:none!important}
 #anRun.rvsum #anPanes>:not(#anSum){display:none!important}
-#anRun.rvsum #anSum{width:100%;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#anRun.rvsum #anSum .rvs{gap:clamp(14px,1.8vw,24px);width:100%}
+#anRun.rvsum #anSum{display:block;width:100%;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#anRun.rvsum #anSum .rvs{gap:12px;width:100%}
 #anRun.rvsum #anSum .rvsg{background:transparent!important;box-shadow:none!important}
-#anRun.rvsum #anSum .rvg{grid-template-columns:minmax(0,1fr) minmax(82px,112px) 38px minmax(82px,112px);background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:12px 8px 16px!important}
+#anRun.rvsum #anSum .rvg{grid-template-columns:minmax(0,1fr) minmax(42px,64px) 24px minmax(42px,64px);background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:10px 2px 12px!important}
 #anRun.rvsum #anSum .rvg .rvgl,#anRun.rvsum #anSum .rvg .rvgc,#anRun.rvsum #anSum .rvg .rvgi{border-top-color:var(--line)!important}
 #anRun.rvsum #anSum .rvs-ph{background:transparent!important}
-#anRun.rvsum #anSum .rvcta{padding-top:12px}
-#anRun.rvsum #anSum .rvcta .btn.lg{width:100%;min-height:60px;border-radius:12px}
+#anRun.rvsum #anSum .rvcta{padding-top:10px}
+#anRun.rvsum #anSum .rvcta .btn.lg{width:100%;min-height:54px;border-radius:12px}
 #anRun.rvsum #anSum .rvcta2,#anRun.rvsum #anSum .rvdp{display:none!important}
-#anRun.rvsum #anSum [data-ck]{pointer-events:none;cursor:default}
-@media(max-width:900px){
- #anRun.rvsum .play{max-width:100%;gap:0}
- #anRun.rvsum #anPanes{max-width:100%}
- #anRun.rvsum #anSum .rvg{grid-template-columns:minmax(0,1fr) minmax(60px,88px) 30px minmax(60px,88px)}
-}
+#anRun.rvsum #anSum [data-ck]{pointer-events:auto;cursor:pointer}
+#anRun.rvsum #anSum .cntb.has{transition:transform .16s ease,color .16s ease}
+#anRun.rvsum #anSum .cntb.has:hover{transform:scale(1.12)}
 @media(max-width:480px){
- #anRun.rvsum #anSum .rvg{grid-template-columns:minmax(0,1fr) minmax(46px,62px) 24px minmax(46px,62px);padding-left:0!important;padding-right:0!important}
+ #anRun.rvsum #anSum .rvg{grid-template-columns:minmax(0,1fr) minmax(38px,54px) 22px minmax(38px,54px);padding-left:0!important;padding-right:0!important}
 }
 
 `;document.head.appendChild(st)})();
