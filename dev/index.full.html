@@ -5963,7 +5963,7 @@ const CL=['brilliant','great','best','excellent','good','book','inaccuracy','mis
 /* nomes do Chess.com em português (Brilhante, Ótimo, Melhor, Excelente, Bom, Teórico, Imprecisão, Erro, Perdeu chance, Gafe) + Complicado (Tricky, aproximação) */
 const CN={brilliant:'Brilhante',great:'Ótimo',best:'Melhor',excellent:'Excelente',good:'Bom',book:'Teórico',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Perdeu chance',blunder:'Gafe',tricky:'Traiçoeiro'};
 /* dica (title) das classes que são aproximação nossa */
-const CTIP={tricky:'Complicado (aproximação do "Tricky" do Chess.com): lance bom ou impreciso que cria uma ameaça (sacrifício, garfo ou ameaça de mate) em que só uma ou duas respostas seguram. A regra exata do Chess.com não é pública.'};
+const CTIP={tricky:'Traiçoeiro (aproximação do "Tricky" do Chess.com): lance bom ou impreciso que cria uma ameaça (sacrifício, garfo ou ameaça de mate) em que só uma ou duas respostas seguram. A regra exata do Chess.com não é pública.'};
 const CCOL={brilliant:'#14d4b0',great:'#4d8dff',best:'#8ad12c',excellent:'#6fc42a',good:'#86c26c',book:'#c99a62',inaccuracy:'#ffc61f',mistake:'#ff9412',miss:'#ff4d3d',blunder:'#e8202b',tricky:'#8c4dff'};
 const ic=(k,sz)=>`<img class="ic" src="${CLSICONS[k]}" alt="${CN[k]}"${CTIP[k]?` title="${CTIP[k]}"`:''}${sz?` style="width:${sz}px;height:${sz}px"`:''}>`;
 const pcI=p=>`<i data-p="${p}"></i>`;
