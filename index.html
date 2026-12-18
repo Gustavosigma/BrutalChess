@@ -5139,6 +5139,47 @@ html body.pzcc #v-puzzles #pcBf{transition:transform .6s cubic-bezier(.2,.8,.2,1
 html body.cockpit[data-lay=an] #anRun .lockplay>.side{background:#12151b!important;box-shadow:none!important}
 .rvb.pri,html body.cockpit[data-lay=an] #anRun .rvb.pri{box-shadow:none!important;background-image:none!important;text-shadow:none!important}
 html body.cockpit[data-lay=an] #anRun :is(.rvr .ic,.rvi .ic,.mvh img){filter:none!important}
+
+/* correção definitiva do rodapé da análise: controles nunca disputam espaço */
+@media (min-width:901px){
+ html body.cockpit[data-lay=an] #anRun.rvready .rvmore{
+  order:9!important;display:flex!important;flex:0 0 auto!important;
+  flex-wrap:wrap!important;align-items:center!important;gap:6px!important;
+  margin:10px 14px 0!important;padding:8px 10px!important;
+  width:auto!important;min-width:0!important;overflow:visible!important;
+ }
+ html body.cockpit[data-lay=an] #anRun.rvready .rvmore button{
+  flex:0 0 38px!important;width:38px!important;height:38px!important;
+  min-width:38px!important;min-height:38px!important;padding:0!important;
+ }
+ html body.cockpit[data-lay=an] #anRun.rvready #anNew{
+  position:static!important;inset:auto!important;order:10!important;
+  display:flex!important;align-self:stretch!important;box-sizing:border-box!important;
+  width:auto!important;min-width:0!important;height:auto!important;min-height:40px!important;
+  margin:8px 14px 14px!important;padding:0 14px!important;
+  justify-content:center!important;white-space:normal!important;
+  font-size:13px!important;line-height:1.3!important;transform:none!important;
+ }
+}
+@media (max-width:900px){
+ html body.lock[data-lay=an] #anRun.rvready .rvmore{
+  order:9!important;display:flex!important;flex-wrap:wrap!important;
+  align-items:stretch!important;gap:6px!important;width:auto!important;
+  min-width:0!important;margin:8px 0 0!important;padding:8px 0!important;
+ }
+ html body.lock[data-lay=an] #anRun.rvready .rvmore button{
+  flex:1 1 105px!important;min-width:0!important;max-width:100%!important;
+  min-height:40px!important;white-space:normal!important;
+ }
+ html body.lock[data-lay=an] #anRun.rvready #anNew{
+  position:static!important;inset:auto!important;order:10!important;
+  display:flex!important;align-self:stretch!important;box-sizing:border-box!important;
+  width:auto!important;min-width:0!important;height:auto!important;min-height:42px!important;
+  margin:8px 0 12px!important;padding:0 12px!important;
+  justify-content:center!important;white-space:normal!important;
+  font-size:13px!important;line-height:1.3!important;transform:none!important;
+ }
+}
 </style>
 
 
