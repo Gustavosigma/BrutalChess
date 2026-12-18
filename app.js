@@ -2797,7 +2797,7 @@ function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).f
 #anRun.an-entering #anSum{animation:analysisPanelReveal .68s .08s cubic-bezier(.16,.82,.2,1) both;transform-origin:center}
 #anRun.an-entering #anTop,#anRun.an-entering #anBot{animation:analysisPanelReveal .58s .04s cubic-bezier(.16,.82,.2,1) both}
 @media(prefers-reduced-motion:reduce){
- #anRun.an-entering #bAn,#anRun.an-entering #anSum,#anRun.an-entering #anTop,#anRun.an-entering #anBot{animation:none!important}
+ #anRun.an-entering #bAn,#anRun.an-entering .side,#anRun.an-entering #anSum,#anRun.an-entering #anTop,#anRun.an-entering #anBot{animation:none!important}
 }
 /* Tela inicial da análise: resumo puro, sem comandos de reprodução */
 #anRun.rvsum .play{display:block!important;width:100%;max-width:1180px;margin:0 auto;--bw:100%;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch}
