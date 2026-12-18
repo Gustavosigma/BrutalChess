@@ -8620,7 +8620,7 @@ function rvSumBuild(D){
   return `<section class="rvs-player ${c}">
    <div class="rvs-player-top"><span class="rvav">${av}</span><span class="rvs-player-name"><b>${esc(nm)}</b><small>${c==='w'?'Brancas':'Pretas'}${D.you===c?' · Você':''}${el2?' · '+esc(String(el2)):''}</small></span></div>
    <div class="rvs-accuracy"><span>Precisão</span><b class="rvbox ${c}" data-cu="${acc}">0</b></div>
-   <div class="rvs-counts">${CLORD.map(k=>`<button type="button" class="rvs-count" data-ck="${k}" data-cc="${c}" ${C[c][k]?'':'disabled'}><span class="rvs-count-label">${ic(k)}<span>${CN[k]}</span></span><b style="color:${C[c][k]?CCOL[k]:'var(--dim)'}">${C[c][k]||0}</b></button>`).join('')}</div>
+   <div class="rvs-counts">${CLORD.filter(k=>C[c][k]>0).map(k=>`<button type="button" class="rvs-count" data-ck="${k}" data-cc="${c}" ${C[c][k]?'':'disabled'}><span class="rvs-count-label">${ic(k)}<span>${CN[k]}</span></span><b style="color:${C[c][k]?CCOL[k]:'var(--dim)'}">${C[c][k]||0}</b></button>`).join('')}</div>
   </section>`
  };
  const mom=rvMoment(D);let momH='';
@@ -8696,10 +8696,13 @@ function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).f
 #anRun:not(.rvsum) #anSum .rvs-count-label svg{width:14px;height:14px}
 #anRun:not(.rvsum) #anSum .rvs-count>b{font-size:15px}
 
+ #anRun.rvsum .rvmom{display:none!important}
+ #anRun.rvsum .rvs-hint{margin:0;font-size:10px}
+ #anRun.rvsum .rvdp{font-size:9px;opacity:.7}
 #anRun.rvsum #anNew{align-self:flex-end}
 #anRun:not(.an-show-graph) #anGraph{display:none!important}
 #anRun.an-show-graph #anGraph{display:block!important}
-@media(max-width:600px){.rvs-players{gap:8px}.rvs-player{padding:9px}.rvs-player .rvav{width:38px;height:38px;border-radius:10px}.rvs-player-name b{font-size:11.5px}.rvs-player-name small{font-size:9.5px}.rvs-accuracy{margin:9px 0 7px;padding:7px}.rvs-counts{grid-template-columns:1fr;gap:3px}.rvs-count{padding:6px}.rvs-count-label{font-size:10px}.rvs-count>b{font-size:13px}.rvs-heading h2{font-size:23px}}
+ @media(max-width:600px){.rvs{gap:10px}.rvs-players{gap:7px}.rvs-player{padding:8px;border-radius:11px}.rvs-player .rvav{width:32px;height:32px;border-radius:8px}.rvs-player-top{gap:7px}.rvs-player-name b{font-size:11px}.rvs-player-name small{font-size:9px}.rvs-accuracy{margin:7px 0 6px;padding:6px 7px}.rvs-accuracy>span{font-size:10px}.rvs-accuracy .rvbox{font-size:20px!important}.rvs-counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.rvs-count{min-height:34px;padding:4px 5px;gap:3px}.rvs-count-label{font-size:9px;gap:3px}.rvs-count-label .ic,.rvs-count-label img,.rvs-count-label svg{width:13px;height:13px}.rvs-count>b{font-size:12px}.rvs-heading h2{font-size:21px}.rvs-heading p{font-size:11px}}
 .rvs-acc .rvp{gap:7px}.rvav{width:54px;height:54px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:#2c2b29}.rvav img,.rvav>*{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}
 .rvlt{font:700 24px/1 var(--disp);color:#ddd}.rvp .nm small{font-weight:500;opacity:.6}
 .rvbox{min-width:84px;padding:9px 12px;border-radius:6px;font:700 22px/1 var(--disp);font-variant-numeric:tabular-nums;text-align:center}.rvbox.w{background:#f4f2ee;color:#262421}.rvbox.b{background:#3d3a36;color:#f4f2ee;box-shadow:inset 0 0 0 1px #ffffff14}
