@@ -8681,6 +8681,21 @@ function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).f
 #anRun.rvsum #anSum{padding:clamp(14px,2.5vw,24px)!important;border:1px solid #ffffff12!important;border-radius:18px!important;background:linear-gradient(155deg,#171d27,#10141b 78%)!important;box-shadow:0 16px 44px #0003!important}
 #anRun.rvsum .rvcta{position:static!important;padding:8px 0 0!important;background:none!important}
 #anRun.rvsum .rvcta .btn.lg{min-height:50px!important;border-radius:12px!important}
+
+/* Resumo dentro da revisão: versão compacta em mosaicos, diferente da tela inicial */
+#anRun:not(.rvsum) #anSum .rvs-heading h2{font-size:18px}
+#anRun:not(.rvsum) #anSum .rvs-player{padding:10px}
+#anRun:not(.rvsum) #anSum .rvs-player .rvav{width:36px;height:36px;border-radius:9px}
+#anRun:not(.rvsum) #anSum .rvs-accuracy{margin:8px 0;padding:6px 8px}
+#anRun:not(.rvsum) #anSum .rvs-accuracy .rvbox{font-size:20px!important}
+#anRun:not(.rvsum) #anSum .rvs-counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#anRun:not(.rvsum) #anSum .rvs-count{min-height:48px;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:5px}
+#anRun:not(.rvsum) #anSum .rvs-count-label{font-size:9px}
+#anRun:not(.rvsum) #anSum .rvs-count-label .ic,
+#anRun:not(.rvsum) #anSum .rvs-count-label img,
+#anRun:not(.rvsum) #anSum .rvs-count-label svg{width:14px;height:14px}
+#anRun:not(.rvsum) #anSum .rvs-count>b{font-size:15px}
+
 #anRun.rvsum #anNew{align-self:flex-end}
 #anRun:not(.an-show-graph) #anGraph{display:none!important}
 #anRun.an-show-graph #anGraph{display:block!important}
