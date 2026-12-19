@@ -8,14 +8,12 @@
   const current=()=>window.bcCoachCurrent();
   const plain=t=>String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
   const palette={base:'#f57929',mates:'#9675ef',tat:'#f57929',fin:'#43b4a1',peoes:'#83b54e',foco:'#588dd5'};
-const iconNames=['bullseye','crossed_swords','crown','chess_pawn','graduation_cap','shield','compass','brain','books','chart_increasing','castle','gear'];
-    function artIcon(l,j){
-      const n=plain(l.n).toLowerCase();
-      const piece=/torre/.test(n)?'rook':/bispo/.test(n)?'bishop':/cavalo/.test(n)?'knight':/dama/.test(n)?'queen':/\brei\b/.test(n)?'king':/peão|peao/.test(n)?'pawn':null;
-      if(piece)return 'dev/lesson-art/icons/piece-'+piece+'.webp';
-      const k=/torre/.test(n)?10:/dama|\brei\b/.test(n)?2:/peão|peao/.test(n)?3:/mate|xeque/.test(n)?0:/defesa|defender/.test(n)?5:/ataque|tática|garfo/.test(n)?1:/roque/.test(n)?10:/bispo|cavalo/.test(n)?6:j===0?4:(j+4)%iconNames.length;
-      return 'dev/lesson-art/icons/'+iconNames[k]+'-ivory.png';
-    }
+  const artDir='dev/lesson-art/cartoon/';
+  function artIcon(l,j){
+    const n=plain(l.n).toLowerCase();
+    const name=/torre/.test(n)?'rook':/bispo/.test(n)?'bishop':/cavalo/.test(n)?'knight':/dama|promoção/.test(n)?'queen':/\brei\b/.test(n)?'king':/peão|peao/.test(n)?'pawn':/roque/.test(n)?'castle':/mate|xeque|captura/.test(n)?'target':/defesa|defender|empate/.test(n)?'shield':/ataque|tática|garfo/.test(n)?'swords':/plano|abertura/.test(n)?'compass':/cálculo|foco/.test(n)?'brain':(['book','cap','chart','compass','gear'][j%5]);
+    return artDir+name+'.svg';
+  }
   window.bcRenderLearningPath=(el,o)=>{
     const {lessons,modules,lmod,progress,open}=o;
     if(el.id==='lessonList'){
@@ -30,52 +28,62 @@ const iconNames=['bullseye','crossed_swords','crown','chess_pawn','graduation_ca
     }
     const currentLesson=lessons.findIndex(l=>!progress[l.id]);
     const initial=currentLesson<0?0:currentLesson;
-    const art=window.bcLessonArt;
     const coach=current();
     el.className='bc-map-shell';
     const blocks=modules.slice().reverse().map(([k,n])=>{
       const list=lessons.map((l,i)=>({l,i})).filter(x=>lmod(x.l)===k);
-      const a=art?.[k];if(!list.length||!a)return '';
-      const place=r=>'left:'+r[0]+'%;top:'+r[1]+'%;width:'+r[2]+'%;height:'+r[3]+'%';
+      if(!list.length)return '';
+      const lanes=['left','center','right','center'],xs=[23,50,77,50];
       return '<section class="bc-map-unit" style="--course:'+palette[k]+'">'+
         '<div class="bc-map-section"><small>Seção</small><strong>'+esc(n)+'</strong></div>'+
-        '<div class="bc-map-art" style="aspect-ratio:'+a.ratio.join('/')+'">'+
-        '<img class="bc-map-ground" src="dev/lesson-art/board-'+k+'.webp" alt="" loading="lazy">'+
-        a.pieces.map((p,j)=>'<img class="bc-art-piece" src="dev/lesson-art/'+p.name+'" alt="" loading="lazy" style="'+place(p.rect)+';--delay:'+(-j*1.3)+'s">').join('')+
         list.map(({l,i},j)=>{
-          const p=a.plates[l.id];if(!p)return '';
-          return '<button type="button" class="bc-map-step'+(progress[l.id]?' is-done':'')+(i===currentLesson?' is-next':'')+'" data-bc-step="'+i+'" style="'+place(p.rect)+'" aria-label="'+esc(l.n)+(progress[l.id]?', concluída':'')+'">'+
-            '<img class="bc-art-plate" src="dev/lesson-art/'+p.name+'" alt="" loading="lazy">'+
-            '<img class="bc-art-icon" src="'+artIcon(l,j)+'" alt="" loading="lazy"></button>';
-        }).join('')+'</div></section>';
+          const lane=lanes[j%4],x=xs[j%4]*4;
+          const up=j===list.length-1?50:(xs[(j+1)%4]*4+x)/2,down=j===0?50:(xs[(j+3)%4]*4+x)/2;
+          const line=(j===list.length-1?'M'+x+' 50':'M'+up+' 0 C'+up+' 24 '+x+' 25 '+x+' 50')+
+            (j===0?'':' C'+x+' 75 '+down+' 76 '+down+' 100');
+          return '<div class="bc-path-row" data-lane="'+lane+'"><svg class="bc-path-line" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path class="bc-line-edge" d="'+line+'"/><path class="bc-line-fill" d="'+line+'"/><path class="bc-line-dash" d="'+line+'"/></svg><button type="button" class="bc-map-step bc-path-node'+(progress[l.id]?' is-done':'')+(i===currentLesson?' is-next':'')+'" data-bc-step="'+i+'" aria-label="'+esc(l.n)+(progress[l.id]?', concluída':'')+'">'+
+            '<img class="bc-path-art" src="'+artDir+'node-'+k+'.svg" alt="" decoding="async">'+
+            '<img class="bc-path-icon" src="'+artIcon(l,j)+'" alt="" decoding="async"></button></div>';
+        }).reverse().join('')+'</section>';
     }).join('');
     el.innerHTML='<header class="bc-map-head"><span>'+icon('graduation-cap')+'</span> Aprender</header>'+
       '<div class="bc-map-coach"><img src="'+coach.src()+'" alt="'+esc(coach.name)+'"><div class="bc-map-message" aria-live="polite"></div></div>'+
       '<div class="bc-map-scroll" tabindex="0" aria-label="Trilha de aulas"><div class="bc-map-board">'+blocks+'</div></div>'+
       '<footer class="bc-map-footer"><strong class="bc-map-course"></strong><div><button type="button" class="bc-map-list" aria-label="Lista de aulas">'+icon('list')+'</button><button type="button" class="bc-map-start">Próxima aula</button></div></footer>';
     const scroll=el.querySelector('.bc-map-scroll'), msg=el.querySelector('.bc-map-message');
-    let picked=initial;
+    let picked=initial,previewTimer=0;
     function show(i,notify=true){
       if(!lessons[i])return;
       picked=i;
-      el.querySelectorAll('[data-bc-step]').forEach(b=>b.classList.toggle('is-active',+b.dataset.bcStep===i));
+      el.querySelectorAll('[data-bc-step]').forEach(b=>{
+        const active=+b.dataset.bcStep===i;
+        b.classList.toggle('is-active',active);
+        b.setAttribute('aria-pressed',String(active));
+      });
       const tip=plain(lessons[i].t).split(/(?<=[.!?:])\s/)[0].replace(/:$/,'');
       msg.textContent=tip&&tip.length<=82?tip+(tip.endsWith('.')?'':'.'):plain(lessons[i].n);
       el.querySelector('.bc-map-course').textContent=modules.find(m=>m[0]===lmod(lessons[i]))?.[1]||'Aulas';
-      if(notify)o.preview?.(i);
+      if(notify){clearTimeout(previewTimer);previewTimer=setTimeout(()=>o.preview?.(i),120)}
     }
     el.querySelectorAll('[data-bc-step]').forEach(b=>{
       const i=+b.dataset.bcStep;
+      let touch=false;
+      b.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch'||e.pointerType==='pen'});
       b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});
-      b.addEventListener('focus',()=>show(i));
-      b.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches&&picked!==i){show(i);return}show(i);open(i)});
+      b.addEventListener('focus',()=>{if(!touch&&!matchMedia('(hover:none)').matches)show(i)});
+      b.addEventListener('click',e=>{
+        const preview=touch&&e.detail!==0&&picked!==i;
+        touch=false;
+        if(preview){show(i);return}
+        show(i);clearTimeout(previewTimer);open(i);
+      });
     });
     el.querySelector('.bc-map-list').onclick=()=>{
       const list=document.querySelector('#bcTrailList');
       if(list)list.click();
       else document.querySelector('#lessonList [data-lesson]')?.focus();
     };
-    el.querySelector('.bc-map-start').onclick=()=>open(currentLesson<0?picked:currentLesson);
+    el.querySelector('.bc-map-start').onclick=()=>{clearTimeout(previewTimer);open(currentLesson<0?picked:currentLesson)};
     el.querySelector('.bc-map-start').textContent=currentLesson<0?'Revisar aula':'Próxima aula';
     show(initial,false);
     const next=el.querySelector('.bc-map-step.is-next')||el.querySelector('.bc-map-step.is-active');

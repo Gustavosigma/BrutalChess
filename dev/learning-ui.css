@@ -288,3 +288,153 @@
  .bc-art-piece{animation:none}
  .bc-art-plate,.bc-art-icon{transition:none}
 }
+
+/* A wider, quieter game board for the lesson trail. */
+#v-aberturas #lrTrail.bc-trail{max-width:1320px!important}
+#v-aberturas .bc-trail-layout{grid-template-columns:minmax(0,1fr) minmax(350px,440px);gap:clamp(14px,2vw,32px)}
+#v-aberturas .bc-trail-board{align-self:start}
+.bc-map-shell{height:min(830px,calc(100dvh - 90px));min-height:420px;border:1px solid #ffffff12;background:#222622;box-shadow:0 12px 32px #0003}
+.bc-map-head{background:#242a26;border-bottom:1px solid #ffffff0c}
+.bc-map-coach{background:#282e29}
+.bc-map-message{box-shadow:0 2px 0 #0002}
+.bc-map-scroll{background:#282b26;scrollbar-color:#596157 transparent}
+.bc-map-art{background:#292c26}
+.bc-map-art .bc-map-step{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+.bc-art-plate,.bc-art-icon{transition:transform .26s cubic-bezier(.18,.8,.25,1),filter .26s ease}
+.bc-map-step:not(.is-active):not(.is-next) .bc-art-plate{filter:brightness(.78) saturate(.82)}
+.bc-map-step:not(.is-active):not(.is-next) .bc-art-icon{filter:brightness(.9) saturate(.85) drop-shadow(0 2px 1px #0004)}
+.bc-map-art .bc-map-step:is(:hover,:focus-visible,.is-active) .bc-art-plate{transform:translateY(-3%) scale(1.025);filter:drop-shadow(0 3px 3px #0005) brightness(1.08)}
+.bc-map-art .bc-map-step:is(:hover,:focus-visible,.is-active) .bc-art-icon{transform:translate(-50%,-55%) scale(1.025);filter:drop-shadow(0 2px 2px #0005)}
+.bc-art-piece{animation:none;opacity:.88}
+.bc-map-step.is-next:after{top:-10%;box-shadow:0 2px 4px #0004}
+.bc-map-footer{background:linear-gradient(150deg,#30372e,#252b25)}
+@media(min-width:801px) and (max-width:1100px){
+ #v-aberturas .bc-trail-layout{grid-template-columns:minmax(0,1fr) minmax(310px,370px);gap:14px}
+}
+@media(max-width:800px){
+ #v-aberturas .bc-trail-layout{display:flex;flex-direction:column;gap:10px}
+ .bc-map-shell{height:calc(100dvh - 110px);min-height:380px;max-height:none}
+ .bc-map-board{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .bc-art-plate,.bc-art-icon{transition:none}
+}
+
+/* Alternating lanes on the illustrated course board. */
+.bc-map-board:has(.bc-path-row){
+ padding:20px 0 26px;
+ background-color:#292c26;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'%3E%3Cpath fill='%2330392d' d='M0 30 80 0 160 30 80 60Z M-80 90 0 60 80 90 0 120Z M80 90 160 60 240 90 160 120Z'/%3E%3C/svg%3E");
+ background-size:50% auto;
+ background-position:center top;
+}
+.bc-path-row{
+ position:relative;
+ height:clamp(78px,23cqw,112px);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.bc-path-row[data-lane=left]{justify-content:flex-start;padding-left:13%}
+.bc-path-row[data-lane=right]{justify-content:flex-end;padding-right:13%}
+.bc-path-row .bc-path-node{
+ position:relative!important;
+ inset:auto!important;
+ width:clamp(92px,34%,150px)!important;
+ height:auto!important;
+ aspect-ratio:1.42!important;
+ transform:none!important;
+ display:block;
+ padding:0;
+ border:0;
+ background:none;
+ cursor:pointer;
+ overflow:visible;
+ isolation:isolate;
+}
+.bc-path-node .bc-path-art{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ pointer-events:none;
+ transition:transform .25s cubic-bezier(.18,.8,.25,1),filter .25s ease;
+}
+.bc-path-node .bc-path-icon{
+ position:absolute;
+ left:50%;
+ top:44%;
+ width:29%;
+ height:44%;
+ object-fit:contain;
+ transform:translate(-50%,-50%);
+ pointer-events:none;
+ transition:transform .25s cubic-bezier(.18,.8,.25,1);
+}
+.bc-path-node:not(.is-active):not(.is-next) .bc-path-art{filter:brightness(.82) saturate(.78)}
+.bc-path-node:is(:hover,:focus-visible,.is-active) .bc-path-art{
+ transform:translateY(-4%) scale(1.035);
+ filter:brightness(1.1) drop-shadow(0 4px 3px #0005);
+}
+.bc-path-node:is(:hover,:focus-visible,.is-active) .bc-path-icon{
+ transform:translate(-50%,-58%) scale(1.04);
+}
+.bc-path-node:focus-visible{outline:2px solid #b7d68a;outline-offset:3px;border-radius:14px}
+@media(prefers-reduced-motion:reduce){
+ .bc-path-node .bc-path-art,.bc-path-node .bc-path-icon{transition:none}
+}
+
+/* Illustrated mountain trail */
+@media(min-width:1101px){
+ #v-aberturas .bc-trail-layout{grid-template-columns:minmax(0,1fr) clamp(380px,30vw,460px)}
+}
+.bc-map-shell{background:#1c3236;border-color:#49636270}
+.bc-map-head{background:#20383c;color:#f8efdb}
+.bc-map-coach{background:#263e41}
+.bc-map-message{background:#f6ecd7;color:#3d3429}
+.bc-map-message:before{border-right-color:#f6ecd7}
+.bc-map-scroll{background:#1c3236}
+.bc-map-board:has(.bc-path-row){
+ padding:14px 0 24px;
+ background:#1c3236 url("lesson-art/cartoon/trail-landscape.svg") center top / 100% auto repeat-y;
+}
+.bc-map-section{background:linear-gradient(180deg,#1e3438ed,#263e40f2,#1e3438ed);color:#d9d9c6}
+.bc-path-row{height:clamp(92px,26cqw,140px);padding:0!important;display:block}
+.bc-path-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.bc-path-line path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bc-line-edge{stroke:#14292e;stroke-width:14}
+.bc-line-fill{stroke:#516d65;stroke-width:9}
+.bc-line-dash{stroke:#82968a;stroke-width:1.5;stroke-dasharray:3 8;opacity:.75}
+.bc-path-row .bc-path-node{
+ position:absolute!important;top:50%!important;left:50%!important;
+ width:32%!important;max-width:160px;aspect-ratio:160/104!important;
+ transform:translate(-50%,-50%)!important;z-index:2;
+}
+.bc-path-row[data-lane=left] .bc-path-node{left:23%!important}
+.bc-path-row[data-lane=right] .bc-path-node{left:77%!important}
+.bc-path-node .bc-path-art{object-fit:contain;filter:drop-shadow(0 4px 2px #10262b99)}
+.bc-path-node .bc-path-icon{top:44%;width:36%;height:54%;filter:drop-shadow(0 2px 1px #4d331c66)}
+.bc-path-node:not(.is-active):not(.is-next) .bc-path-art{filter:brightness(.86) saturate(.78) drop-shadow(0 3px 2px #10262b88)}
+.bc-path-node:not(.is-active):not(.is-next) .bc-path-icon{filter:brightness(.9) drop-shadow(0 2px 1px #4d331c66)}
+.bc-path-node:is(:hover,:focus-visible,.is-active) .bc-path-art{
+ transform:translateY(-5%) scale(1.055);filter:brightness(1.13) drop-shadow(0 6px 5px #12262ba6)
+}
+.bc-path-node:is(:hover,:focus-visible,.is-active) .bc-path-icon{transform:translate(-50%,-58%) scale(1.07)}
+.bc-path-node:is(:hover,:focus-visible,.is-active) .bc-path-art{
+ transform:translateY(-4%) scale(1.04);filter:brightness(1.08) drop-shadow(0 5px 3px #10262b88)
+}
+.bc-path-node .bc-path-art,.bc-path-node .bc-path-icon{
+ transition:transform .32s cubic-bezier(.2,.75,.25,1),filter .28s ease;
+}
+.bc-path-node.is-next:after{top:-7%;background:#fff0cc;color:#4e3824}
+.bc-map-footer{background:linear-gradient(155deg,#294449,#20373b)}
+#v-aberturas #ltBd .pc,#v-aberturas #bLearn .pc{background-size:88% 88%!important;background-position:center!important;background-repeat:no-repeat!important}
+@media(max-width:480px){
+ .bc-map-shell{height:calc(100dvh - 132px)}
+ .bc-path-row{height:clamp(86px,26cqw,115px)}
+ .bc-path-row .bc-path-node{width:38%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .bc-path-node .bc-path-art,.bc-path-node .bc-path-icon{transition:none!important}
+}
