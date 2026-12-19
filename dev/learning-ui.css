@@ -438,3 +438,113 @@
 @media(prefers-reduced-motion:reduce){
  .bc-path-node .bc-path-art,.bc-path-node .bc-path-icon{transition:none!important}
 }
+
+/* Review controls and shared interaction details */
+.bc-analysis-quality{display:none!important}
+html body .bc-mobile-summary .bc-ms-row img{
+ width:29px!important;height:29px!important;flex:none;
+}
+html body .bc-mobile-summary .bc-ms-row b,
+html body .bc-mobile-summary .bc-ms-row strong{
+ font-size:18px!important;font-variant-numeric:tabular-nums;
+}
+:root{
+ --bc-ui-ease:cubic-bezier(.2,.75,.25,1);
+ --bc-ui-accent:#f07850;
+}
+html body #anRun #anSum .rvg{
+ grid-template-columns:minmax(0,1fr) minmax(64px,88px) 42px minmax(64px,88px)!important;
+ column-gap:5px!important;
+}
+html body #anRun #anSum .rvg .rvgi{
+ min-height:46px!important;padding:4px 0!important;
+}
+html body #anRun.rvready #anSum .rvg .rvgi :is(svg,img.ic){
+ width:32px!important;height:32px!important;
+ transition:transform .25s var(--bc-ui-ease);
+}
+html body #anRun.rvready #anSum .rvg .cntb{
+ font-size:19px!important;line-height:1.15!important;
+ min-width:36px!important;min-height:34px;
+ display:inline-grid;place-items:center;
+ font-variant-numeric:tabular-nums;
+ transition:background .2s var(--bc-ui-ease),transform .2s var(--bc-ui-ease);
+}
+html body #anRun.rvready #anSum .rvg .rvbox{
+ font-size:19px!important;font-variant-numeric:tabular-nums;
+ min-height:38px!important;
+}
+html body #anRun.rvready #anSum .rvg .rvgl{font-size:15px!important}
+@media(hover:hover){
+ html body #anRun #anSum .rvg .rvgi:hover :is(svg,img){transform:scale(1.1)}
+}
+html body :is(.btn,.nav,.bc-map-step,#anTabs button,#liveRow button){
+ transition:background-color .2s var(--bc-ui-ease),border-color .2s var(--bc-ui-ease),color .2s var(--bc-ui-ease),box-shadow .2s var(--bc-ui-ease),transform .2s var(--bc-ui-ease);
+}
+html body :is(.btn,.nav,#anTabs button,#liveRow button):focus-visible{
+ outline:2px solid #f49a72!important;outline-offset:3px;
+}
+@media(hover:hover){
+ html body .btn:hover{box-shadow:0 3px 10px #0003}
+}
+html body .btn:active{transform:scale(.97)}
+html body #anRun #anTabs button{
+ min-height:46px!important;
+ transition:color .2s var(--bc-ui-ease),background-color .2s var(--bc-ui-ease),box-shadow .2s var(--bc-ui-ease);
+}
+html body #anRun #anTabs button.on,
+html body #anRun #anTabs button[aria-selected=true]{
+ color:#ff9976!important;
+}
+html body #anRun #anTabs button svg{width:21px!important;height:21px!important}
+html body #anRun #rvBar .btn,
+html body #playLive #liveRow .btn{
+ border-radius:12px!important;
+ min-height:42px!important;
+}
+html body #anRun #rvBar .btn svg,
+html body #playLive #liveRow .btn svg{width:19px!important;height:19px!important}
+html body.cockpit #playLive #liveRow #pResign{
+ color:#ffab94!important;background:#ef715411!important;
+ border:1px solid #ef71544d!important;border-radius:12px!important;
+ padding:0 15px!important;min-height:42px!important;
+}
+html body.cockpit #playLive #liveRow #pResign:hover{
+ background:#ef71542b!important;border-color:#ef7154a0!important;
+}
+html body .modalbg:has(#rsY){
+ background:#080b10b8!important;backdrop-filter:blur(5px);
+}
+html body .modalbg .modal:has(#rsY){
+ width:min(420px,calc(100vw - 32px))!important;
+ box-sizing:border-box;padding:26px!important;border-radius:20px!important;
+ background:var(--s2,#191e25)!important;border:1px solid #ffffff20!important;
+ box-shadow:0 18px 60px #0006!important;
+}
+html body .modal:has(#rsY) .big{
+ font-family:var(--font,system-ui)!important;font-size:24px!important;
+ line-height:1.25;letter-spacing:-.035em;text-align:left;
+}
+html body .modal:has(#rsY) .big::before{
+ content:"";display:block;width:36px;height:36px;margin-bottom:14px;
+ border-radius:11px;background:#ef715426;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9a7a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0'/%3E%3C/svg%3E");
+ background-size:22px;background-position:center;background-repeat:no-repeat;
+}
+html body .modal:has(#rsY) .sub{margin:8px 0 20px!important;text-align:left}
+html body .modal:has(#rsY) .row{gap:10px!important}
+html body .modal:has(#rsY) .btn{min-height:46px;border-radius:12px!important;font-weight:700}
+html body #rsY{background:#c94d3e!important;color:#fff!important;border-color:#df6754!important}
+html body #rsY:hover{background:#df5b47!important}
+@media(max-width:480px){
+ html body #anRun #anSum .rvg{
+  grid-template-columns:minmax(0,1fr) minmax(48px,62px) 36px minmax(48px,62px)!important;
+  column-gap:3px!important;
+ }
+ html body #anRun #anSum .rvg .rvgi :is(svg,img){width:28px!important;height:28px!important}
+ html body #anRun #anSum .rvg .cntb{font-size:18px!important;min-width:30px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body :is(.btn,.nav,.bc-map-step,#anTabs button,#liveRow button),
+ html body #anRun #anSum .rvg :is(.cntb,.rvgi svg,.rvgi img){transition:none!important;animation:none!important}
+}

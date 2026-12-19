@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
 <link rel="stylesheet" href="dev/experience.css?v=2">
-<link rel="stylesheet" href="dev/learning-ui.css?v=5">
+<link rel="stylesheet" href="dev/learning-ui.css?v=6">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5766,7 +5766,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
      <section class="anv-sec anv-paste">
       <label class="anv-h" for="pgnIn">Colar link ou PGN</label>
       <div class="anv-ta"><textarea id="pgnIn" rows="3" placeholder="Link da partida (Chess.com ou Lichess) ou o PGN" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><span class="anv-det" id="anDet" hidden></span></div>
-      <div class="bc-analysis-quality"><label for="anQuality">Profundidade da análise</label><select id="anQuality"><option value="deep">Profunda</option><option value="free">Livre, até profundidade 99</option></select><small>A busca livre pode levar muito tempo. Você pode concluí-la a qualquer momento.</small></div><div class="anv-acts"><button class="btn pri" id="anGo"><svg class="i" data-i="search"></svg>Analisar</button><label class="btn ghost" for="pgnFile"><svg class="i" data-i="upload"></svg>Arquivo</label><input type="file" id="pgnFile" accept=".pgn,.txt" hidden><button class="btn ghost" type="button" data-fxanq="ex"><svg class="i" data-i="play"></svg>Exemplo</button><button class="btn sm" id="ex1" hidden>Exemplo: Morphy</button><button class="btn sm" id="ex2" hidden>Exemplo: A Imortal</button></div>
+      <div class="bc-analysis-quality" hidden><label for="anQuality">Profundidade da análise</label><select id="anQuality"><option value="deep">Profunda</option><option value="free">Livre, até profundidade 99</option></select><small>A busca livre pode levar muito tempo. Você pode concluí-la a qualquer momento.</small></div><div class="anv-acts"><button class="btn pri" id="anGo"><svg class="i" data-i="search"></svg>Analisar</button><label class="btn ghost" for="pgnFile"><svg class="i" data-i="upload"></svg>Arquivo</label><input type="file" id="pgnFile" accept=".pgn,.txt" hidden><button class="btn ghost" type="button" data-fxanq="ex"><svg class="i" data-i="play"></svg>Exemplo</button><button class="btn sm" id="ex1" hidden>Exemplo: Morphy</button><button class="btn sm" id="ex2" hidden>Exemplo: A Imortal</button></div>
       <p class="small anv-msg" id="anMsg" hidden></p><p class="small" id="anErr" style="color:var(--red);margin:8px 0 0"></p>
       <button class="btn ghost wide" id="anMulti" style="margin-top:8px" hidden><svg class="i" data-i="scan-search"></svg>Fazer Raio-X destas partidas</button>
       <details class="adv" id="anAdv"><summary><span>Lado</span><small id="anAdvS"></small><svg class="i" data-i="chevron-down"></svg></summary>
