@@ -34,6 +34,17 @@ jobs:
         working-directory: apk
         run: |
           npm ci --no-audit --no-fund
+          # Capacitor 6 imports `tar` as a default export. Patched `tar` 8 exposes named exports.
+          # Adapt this one call at build time so the patched tar can safely extract the Android template.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('node_modules/@capacitor/cli/dist/util/template.js')
+          s = p.read_text()
+          old = 'tar_1.default.extract'
+          if s.count(old) != 1:
+              raise SystemExit('Expected Capacitor 6 tar extraction call was not found')
+          p.write_text(s.replace(old, 'tar_1.extract', 1))
+          PY
           npx cap add android
           J=$(find node_modules/@capawesome-team/capacitor-android-foreground-service/android -name AndroidForegroundService.java)
           python3 - "$J" <<'PY'
