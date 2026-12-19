@@ -2,7 +2,8 @@
 <meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
-<link rel="stylesheet" href="dev/experience.css?v=1">
+<link rel="stylesheet" href="dev/experience.css?v=2">
+<link rel="stylesheet" href="dev/learning-ui.css?v=2">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5727,10 +5728,10 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
      <div class="tools"><button class="btn sm" id="pzPrev" aria-label="Puzzle anterior"><svg class="i" data-i="undo-2"></svg>Anterior</button><button class="btn sm" id="pzHint"><svg class="i" data-i="lightbulb"></svg>Dica</button><button class="btn sm" id="pzSol"><svg class="i" data-i="eye"></svg>Solução</button><button class="btn sm" id="pzAnalyze"><svg class="i" data-i="search"></svg>Analisar</button><button class="btn sm" data-settings><svg class="i" data-i="palette"></svg></button><button class="btn sm pri" id="pzNext">Próximo<svg class="i" data-i="chevron-right"></svg></button></div>
     </div>
     <div class="side">
-     <div class="seg" id="pzModes"><button class="on" data-m="rated">Classificado</button><button data-m="rush">Rush</button><button data-m="mates">Mates</button><button data-m="free">Livre</button><button data-m="mine">Meus erros</button></div>
+     <div class="seg" id="pzModes"><button class="on" data-m="rated">Classificado</button><button data-m="rush">Corrida</button><button data-m="mates">Xeques-mates</button><button data-m="free">Livre</button><button data-m="mine">Meus erros</button></div>
      <div class="coach" id="pzCoach"></div>
      <div class="row"><select id="pzTheme" aria-label="Tema" style="flex:1;min-width:170px"></select><button class="toggle" id="pzAuto" style="width:auto;white-space:nowrap;flex:none"><span>Próximo automático</span><span class="sw"></span></button></div>
-     <div class="card"><div class="row between"><div><div class="mut small">Rating de puzzles</div><div class="num" style="font-size:36px" id="pzRating">1200</div></div><div style="text-align:center"><div class="mut small">Sequência</div><div class="num" style="font-size:36px;color:var(--gold)" id="pzStreak">0</div></div><div style="text-align:right"><div class="mut small">Hoje</div><div class="num" style="font-size:36px;color:var(--g)" id="pzToday">0</div></div></div><div class="pz-chart"><svg id="pzSpark" width="100%" height="64" role="img" aria-label="Histórico do rating em puzzles" style="margin-top:10px;display:block"></svg><div class="pz-tooltip" id="pzSparkTip" role="status" hidden></div></div><div class="mut small" id="pzInfo"></div></div>
+     <div class="card"><div class="row between"><div><div class="mut small">Classificação nos puzzles</div><div class="num" style="font-size:36px" id="pzRating">1200</div></div><div style="text-align:center"><div class="mut small">Sequência</div><div class="num" style="font-size:36px;color:var(--gold)" id="pzStreak">0</div></div><div style="text-align:right"><div class="mut small">Hoje</div><div class="num" style="font-size:36px;color:var(--g)" id="pzToday">0</div></div></div><div class="pz-chart"><svg id="pzSpark" width="100%" height="64" role="img" aria-label="Histórico da classificação nos puzzles" style="margin-top:10px;display:block"></svg><div class="pz-tooltip" id="pzSparkTip" role="status" hidden></div></div><div class="mut small" id="pzInfo"></div></div>
     </div>
    </div>
   </section>
@@ -5739,7 +5740,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
   <section class="view" id="v-analise" hidden>
    <div id="anInput">
     <h1>Análise</h1>
-    <p class="sub">O Stockfish revisa cada lance e o Fenrir explica: brilhantes, ótimos, imprecisões, erros e gafes. Seus erros viram puzzles para treinar.</p>
+    <p class="sub">O Stockfish revisa cada lance e o Fenrir explica: brilhantes, ótimos lances, imprecisões e erros. Seus erros viram puzzles para treinar.</p>
     <div class="seg" id="anMode" style="max-width:460px"><button class="on" data-m="game">Uma partida</button><button data-m="prof">Raio-X de conta</button></div>
     <div id="anProf" hidden>
      <div class="card xhero">
@@ -5752,8 +5753,8 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
       <details class="adv" id="xAdv"><summary><span>Opções avançadas</span><small id="xAdvS"></small><svg class="i" data-i="chevron-down"></svg></summary>
        <label class="f">Período</label>
        <div class="seg" id="xPer"><button data-p="1m">Este mês</button><button data-p="3m">3 meses</button><button data-p="6m">6 meses</button><button data-p="12m">1 ano</button><button class="on" data-p="all">Tudo</button></div>
-       <label class="f" style="margin-top:0">Limite de partidas</label>
-       <div class="seg" id="xN"><button class="on" data-n="50">50</button><button data-n="100">100</button><button data-n="500">500</button><button data-n="1500">1500</button><button data-n="99999">Sem limite</button></div>
+       <label class="f" style="margin-top:0">Partidas por etapa</label>
+       <div class="seg" id="xN"><button class="on" data-n="50">50 por etapa</button></div><p class="small mut">Ao terminar, você decide se deseja continuar. Os resultados ficam salvos neste dispositivo.</p>
        <label class="f">Enviar arquivo .pgn</label>
        <p class="small mut" style="margin-top:0">Se a busca automática não funcionar (no app do Claude ela é bloqueada), baixe suas partidas e envie o arquivo.</p>
        <div class="row"><a class="btn blue" id="xDl" href="#" target="_blank" rel="noopener"><svg class="i" data-i="download"></svg>Baixar minhas partidas</a><label class="btn" for="xFile"><svg class="i" data-i="upload"></svg>Enviar arquivo .pgn</label><input type="file" id="xFile" accept=".pgn,.txt" hidden></div>
@@ -5926,5 +5927,6 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=b3c53d13"></script>
-<script src="dev/experience.js?v=1"></script>
+<script src="app.js?v=1a187814"></script>
+<script src="dev/experience.js?v=2"></script>
+<script src="dev/learning-ui.js?v=2"></script>

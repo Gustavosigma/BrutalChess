@@ -54,7 +54,7 @@ const fillIcons=(root=document)=>root.querySelectorAll('svg[data-i]').forEach(s=
 /* CL: a ordem é o código de 1 letra guardado no Raio-X (a..k): só acrescentar no fim. tricky (k) entrou na v5 */
 const CL=['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder','tricky'];const CLORD=['brilliant','great','book','best','excellent','good','tricky','inaccuracy','mistake','miss','blunder'];
 /* nomes do Chess.com em português (Brilhante, Ótimo, Melhor, Excelente, Bom, Teórico, Imprecisão, Erro, Perdeu chance, Gafe) + Complicado (Tricky, aproximação) */
-const CN={brilliant:'Brilhante',great:'Ótimo',best:'Melhor',excellent:'Excelente',good:'Bom',book:'Teórico',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Perdeu chance',blunder:'Gafe',tricky:'Traiçoeiro'};
+const CN={brilliant:'Brilhante',great:'Ótimo',best:'Melhor',excellent:'Excelente',good:'Bom',book:'Abertura',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Oportunidade perdida',blunder:'Erro grave',tricky:'Armadilha'};
 /* dica (title) das classes que são aproximação nossa */
 const CTIP={tricky:'Traiçoeiro (aproximação do "Tricky" do Chess.com): lance bom ou impreciso que cria uma ameaça (sacrifício, garfo ou ameaça de mate) em que só uma ou duas respostas seguram. A regra exata do Chess.com não é pública.'};
 const CCOL={brilliant:'#14d4b0',great:'#4d8dff',best:'#8ad12c',excellent:'#6fc42a',good:'#86c26c',book:'#c99a62',inaccuracy:'#ffc61f',mistake:'#ff9412',miss:'#ff4d3d',blunder:'#e8202b',tricky:'#8c4dff'};
@@ -1109,7 +1109,7 @@ const BOTS=[
 const CATORD=['Iniciantes','Intermediários','Avançados','Mestres','Lendas da história','Campeões do passado','Criaturas','Cultura pop e memes','Máquinas'];['l_vlad','f_orc','f_lobo','f_elfa','f_alien'].forEach(id=>{const b=BOTS.find(x=>x.id===id);if(b)b.cat='Criaturas'});
 const BL={l_streamer:{start:['E aí, chat! Vamos jogar.'],youCap:['NÃO! Ele tomou minha peça!','Isso foi… um sacrifício. Calculado. Totalmente.'],botCap:['A DAMA PENDUROU!','De graça, pessoal, DE GRAÇA!'],win:['Bem jogado, chat aplaude.'],lose:['Like se eu jogo melhor que isso.']},l_speedrun:{start:['Cronômetro rodando.'],botCap:['Peça solta, peça minha.'],lose:['GG. Próximo da fila.']},l_don:{start:['A família está assistindo.','Sente-se. Vamos conversar de negócios.'],botCap:['Nada pessoal. São só negócios.','Essa peça dorme com os peixes.'],youCap:['Você me desrespeitou.'],win:['Respeito. Você ganhou isso.'],lose:['Mande lembranças à família.']},l_prof:{start:['Fase um do plano.'],botCap:['Tudo como planejado.'],youCap:['Imprevisto. Plano B.']},l_ki:{start:['AAAAAH! Carregando…'],botCap:['KAMEHAM… quer dizer, xeque!'],youCap:['Impossível! De onde vem tanto poder?']},l_sigma:{start:['Foco.'],botCap:['Disciplina.'],lose:['Sem emoção. Próxima.'],win:['Mereceu. Respeito.']},l_npc:{start:['Olá, viajante.','Belo dia, não?'],botCap:['Olá, viajante.'],youCap:['Belo dia, não?'],lose:['Olá, viajante.']},e_moai:{start:['🗿'],botCap:['🗿'],youCap:['🗿'],win:['🗿'],lose:['🗿']},l_farmer:{start:['Assiste e aprende.'],botCap:['+1000 de aura.'],youCap:['-500 de aura…']},l_shinobi:{start:['…'],botCap:['Jutsu de captura.']},l_viking:{start:['Bora.'],botCap:['Simples.'],lose:['Final ganho é final ganho.']},l_napoleao:{start:['Avante!'],lose:['Waterloo, de novo não…']},l_sherlock:{start:['Observe, não apenas veja.'],youCap:['Hmm. Não deduzi essa.']},l_vlad:{start:['A noite é jovem.'],botCap:['Delicioso.']},l_musashi:{start:['Silêncio.'],botCap:['Um corte limpo.']},l_tesla:{botCap:['Choque!']},l_einstein:{youCap:['Relativamente inesperado.']},l_capa:{start:['Simples.']},p_napoleao:{start:['Avante!'],botCap:['Mais uma conquista para o império.'],lose:['Waterloo, de novo não…'],win:['Até eu tenho meu Waterloo.']},p_sherlock:{start:['Observe, não apenas veja.'],youCap:['Hmm. Não deduzi essa.'],win:['Brilhante dedução, colega.']},p_vlad:{start:['A noite é jovem.'],botCap:['Delicioso.'],win:['Você sobreviveu à noite.']},p_musashi:{start:['Silêncio. Concentração.'],botCap:['Um corte limpo.']},p_tesla:{start:['Ligando as bobinas.'],botCap:['Choque!']},p_einstein:{youCap:['Relativamente inesperado.'],win:['Genial. Simplesmente genial.']},p_capa:{start:['Simples.'],lose:['Era simples.']},p_tal:{botCap:['Sacrifícios exigem coragem.'],start:['Prepare-se para a imortalidade.']},p_morphy:{start:['Desenvolva suas peças, amigo.']},glitch:{start:['B1P B0P. JOGANDO…?'],botCap:['OPA. ISSO FOI DE PROPÓSITO.'],youCap:['ERRO. ERRO. ERRO.']},skynet:{start:['INICIANDO APRENDIZADO.'],lose:['DERROTA PREVISTA EM 99,7%.']},p_frida:{start:['Vamos no ritmo!'],botCap:['Ô abre alas!']},p_machado:{lose:['Ao vencedor, as batatas.'],win:['Bela vitória. Digna de um romance.']},lia:{win:['Uau, você é muito bom!'],lose:['Eba, ganhei!']},tonho:{start:['Vou partir pra cima!'],botCap:['Toma essa!']},ze:{start:['Na minha época era diferente…'],lose:['Experiência conta, meu jovem.']},caio:{start:['Chat, olha isso!'],youCap:['Chat, eu não vi essa…'],botCap:['CLIP ISSO!']},neide:{start:['Quer um cafezinho antes?'],youCap:['Ora, ora…'],lose:['Volte sempre, querido.']},leo:{start:['Teoria pura.'],youCap:['Isso não estava no livro.']},rafa:{start:['Aceita o gambito?']},hugo:{start:['Mostre o que você sabe.'],lose:['Previsível.'],win:['Impressionante. Você mereceu.']},r2:{},turbo:{}};
 const COACHBOT=mkBot('coach','Profa. Lumi',1300,'','','Didático',[],'Vamos praticar juntos!');
-const botById=id=>BOTS.find(b=>b.id===id)||(id==='coach'?COACHBOT:BOTS[0]);
+const botById=id=>BOTS.find(b=>b.id===id)||window.bcTrainerBot?.(id)||(id==='coach'?COACHBOT:BOTS[0]);
 const CHAT={start:['Boa partida.','Vamos lá.','Boa sorte.','Que vença o melhor.'],botCap:['Essa peça é minha.','Obrigado pelo material.','Não ia deixar passar.'],youCap:['Boa captura.','Não vi essa.','Bem jogado.'],botCheck:['Xeque.','Atenção ao rei.'],youCheck:['Xeque. Vou me defender.','Boa jogada.'],win:['Parabéns, você jogou muito bem.','Vitória merecida.'],lose:['Boa partida. Vale revisar na análise.','Foi por pouco. Revanche?'],draw:['Empate justo.','Partida equilibrada.']};
 const ROBO={start:['INICIANDO PARTIDA.'],botCap:['MATERIAL ADQUIRIDO.'],youCap:['ERRO NÃO PREVISTO.'],botCheck:['XEQUE.'],youCheck:['ANALISANDO AMEAÇA.'],win:['SISTEMA DERROTADO. IMPRESSIONANTE.'],lose:['VITÓRIA CALCULADA.'],draw:['EMPATE ACEITO.']};
 
@@ -1411,7 +1411,7 @@ function plPlayers(){const B=botById(PL.bot);const topSide=bPlay.flip?'w':'b';
 const botRow=()=>{const side=PL.you==='w'?'b':'w';return $('#plTop').dataset.side===side?$('#plTop'):$('#plBot')};
 function setTyping(on){if(PL.local||!PL.c)return;const s=botRow().querySelector('.tyslot');if(!s)return;s.innerHTML=on?'<span class="typing"><i></i><i></i><i></i></span>':'';setMood(botRow().querySelector('.botface'),on?'t':'n')}
 let moodT=null;
-function say(kind,mood){if(PL.local)return;const B=botById(PL.bot),el=botRow();el.querySelectorAll('.bubble').forEach(x=>x.remove());const b=document.createElement('div');b.className='bubble';b.textContent=rnd((BL[B.id]&&BL[B.id][kind])||(B.cat==='Máquinas'?ROBO:CHAT)[kind]);const sl=el.querySelector('.tyslot');(sl||el).before(b);setTimeout(()=>b.remove(),3100);
+function say(kind,mood){if(PL.local)return;const B=botById(PL.bot),el=botRow();el.querySelectorAll('.bubble').forEach(x=>x.remove());const b=document.createElement('div');b.className='bubble';const line=rnd((BL[B.id]&&BL[B.id][kind])||(B.cat==='Máquinas'?ROBO:CHAT)[kind]);b.textContent=window.bcTrainerSpeech?.(B.id,kind,line)||line;const sl=el.querySelector('.tyslot');(sl||el).before(b);setTimeout(()=>b.remove(),3100);
  if(mood){const f=el.querySelector('.botface');setMood(f,mood);clearTimeout(moodT);moodT=setTimeout(()=>{if(!PL.over)setMood(f,'n')},2600)}}
 const TIPBAG=['Antes de mexer, confira o que o adversário está ameaçando.','Tem alguma peça parada? Um lance de desenvolvimento pode resolver.','Torres gostam de colunas abertas.','Em vantagem, troque peças. Atrás no placar, complique o jogo.','Rei seguro primeiro, ataque depois.','Procure xeques, capturas e ameaças, nessa ordem.','Peão passado bom é peão empurrado.','No final, o rei vira peça de ataque. Ative-o.','Cavalo no centro rende muito mais que na borda.','Nos lances críticos, use mais tempo. Nos óbvios, jogue rápido.','Duas peças atacando a mesma casa costumam decidir.','Às vezes o melhor lance é melhorar a pior peça.'];let tipI=0,tipOrder=[];
 function coachPlay(ev='tick'){const c=PL.c;if(!c||PL.over)return;
@@ -1427,7 +1427,7 @@ function startGame(local,fen,botId,youCol){PL.helps=0;bPlay.hide=false;EV.tok++;
  PL.you=local?(PL.net?PL.net.color:'w'):youCol?youCol:fen?PL.c.turn():PL.color==='r'?(Math.random()<.5?'w':'b'):PL.color;bPlay.arrows=[];bPlay.badge=null;bPlay.setFlip(PL.you==='b');bPlay.set(PL.c.fen(),null,{anim:false});
  PL.t={w:PL.tc*1000,b:PL.tc*1000};PL.last=performance.now();clearInterval(PL.tick);if(PL.tc)PL.tick=setInterval(clockTick,100);
  $('#playSetup').hidden=true;$('#playLive').hidden=false;$('#pUndo').hidden=!!PL.tc||!!PL.net;$('#pHint').hidden=!!PL.net;NET.drawP=0;netUI();window.scrollTo({top:0,behavior:'smooth'});
- if(PL.bot==='coach')playCoach.setWho('coach','Profa. Lumi');else playCoach.setWho('pipo','Fenrir');
+ if(['coach','bc-atlas','bc-nox'].includes(PL.bot)){const b=botById(PL.bot);playCoach.setWho(b.id,b.n)}else playCoach.setWho('pipo','Fenrir');
  PL.talkAt=-99;plPlayers();plUpdate();act();snd('start');coachPlay('start');setTimeout(()=>say('start','h'),350);
  if(!local){Eng.start();if(PL.c.turn()!==PL.you)botMove()}}
 let lastSec=-1;
@@ -1942,7 +1942,7 @@ async function botMove(){const myTok=PL.cancelBot||0;PL.thinking=true;plPlayers(
  if(PL.c.game_over())gameOver();else{coachPlay(PL.c.in_check()?'check':mv&&mv.captured&&VAL[mv.captured]>=3?'lost':'tick');if(PL.preQ&&PL.preQ.length)preRun()}}
 const goAn=()=>{AN.pending={pgn:PL.pgn,you:PL.local?'n':PL.you};location.hash='analise'};
 const goAgain=()=>{if(!PL.local&&!PL.start)PL.color=PL.you==='w'?'b':'w';startGame(PL.local,PL.start,PL.bot,PL.start?PL.you:null)};
-const goNew=()=>{$('#playSetup').hidden=false;$('#playLive').hidden=true;if(PL.bot==='coach')PL.bot='lia';PL.c=null;botCards();bPlay.set(new Chess().fen(),null,{anim:false});plPlayers();window.scrollTo({top:0,behavior:'smooth'})};
+const goNew=()=>{$('#playSetup').hidden=false;$('#playLive').hidden=true;PL.c=null;botCards();bPlay.set(new Chess().fen(),null,{anim:false});plPlayers();window.scrollTo({top:0,behavior:'smooth'})};
 function postRow(on){if(on)setTimeout(()=>{const pr=$('#postRow');if(!pr||pr.querySelector('#poCopy'))return;pr.insertAdjacentHTML('beforeend',`<button class="btn" id="poCopy" title="Copiar PGN">${icon('copy')}PGN</button>${navigator.share?`<button class="btn" id="poShare" title="Compartilhar">${icon('share-2')}</button>`:''}`);$('#poCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(PL.pgn||'');toast('PGN copiado','Cole em qualquer site de xadrez','info')};const sh=$('#poShare');if(sh)sh.onclick=()=>navigator.share({title:'BrutalChess',text:`Acabei de jogar no BrutalChess: ${PL.c.header().White} x ${PL.c.header().Black} (${PL.c.header().Result})`,url:location.origin+location.pathname}).catch(()=>{})},0);if(on&&PL.net){$('#liveRow').hidden=true;$('#postRow').hidden=false;$('#postRow').innerHTML=`${PL.net.kind==='p2p'&&serTxt()?`<span class="netser">${icon('trophy')}${serTxt()}</span>`:''}<button class="btn pri" id="poAn">${icon('search')}Analisar</button>${PL.net.kind==='p2p'&&PL.net.open()?`<button class="btn" id="poRe">${icon('rotate-ccw')}Revanche</button>`:''}<button class="btn" id="poOn">${icon('globe')}Nova online</button>`;$('#poAn').onclick=goAn;$('#poOn').onclick=()=>{netClose();onlineModal()};const pr=$('#poRe');if(pr)pr.onclick=()=>PL.net.rematch();netUI();return}$('#liveRow').hidden=on;$('#postRow').hidden=!on;if(on){$('#postRow').innerHTML=`<button class="btn pri" id="poAn">${icon('search')}Analisar</button><button class="btn" id="poAgain">${icon('rotate-ccw')}Revanche</button><button class="btn" id="poNew">${icon('swords')}Novo jogo</button>`;$('#poAn').onclick=goAn;if(PL.trBack){const tie=PL.cupTie;$('#poNew').remove();if(!tie)$('#poAgain').remove();else $('#poAgain').innerHTML=icon('rotate-ccw')+'Desempate';const nx=PL.trKind==='fr'?frNext():(S.cup&&!S.cup.done&&cupMyMatch()&&!tie?1:null);$('#postRow').insertAdjacentHTML('afterbegin',`${nx?`<button class="btn pri" id="poNext">${icon('play')}Próxima partida</button>`:''}<button class="btn gold" id="poTr">${icon('trophy')}Voltar ao torneio</button>`);$('#poTr').onclick=()=>{location.hash='torneios'};const pn=$('#poNext');if(pn)pn.onclick=()=>PL.trKind==='fr'?frPlayNext():cupPlayNext()}if($('#poAgain'))$('#poAgain').onclick=goAgain;if($('#poNew'))$('#poNew').onclick=goNew}}
 function plStarN(){const h=PL.helps||0;return h===0?3:h<=2?2:1}
 const starRow=n=>`<div class="stars3">${[1,2,3].map(i=>`<span class="${i<=n?'on':''}" style="animation-delay:${i*.18}s">${icon('star')}</span>`).join('')}</div>`;
@@ -2828,7 +2828,8 @@ function rvSumBuild(D){const el=$('#anSum');if(!el||!D||!D.done)return;RV.sb=per
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.rvring .v').forEach(c=>c.style.strokeDashoffset=c.dataset.to)));
  if(mom){const box=$('#rvMB');if(box){const d=document.createElement('div');box.appendChild(d);try{const b=Board(d,{nocoord:true,nocheck:true,static:true});b.setFlip(you==='b');const m=D.moves[mom.i];b.badge={sq:m.to,c:D.cls[mom.i]};b.set(D.fens[mom.i+1],[m.from,m.to],{anim:false});b.render()}catch(e){}}}
  $('#rvGo').onclick=()=>rvStart();$('#rvShare').onclick=rvShare;const dr=$('#rvDrill');if(dr)dr.onclick=()=>{RV.started=true;$('#anRun').classList.remove('rvsum');anTab('moves');rvLay();AN.drill=mine;AN.drillI=0;drillNext()};
- const mb=el.querySelector('.rvmom');if(mb)mb.onclick=()=>rvStart(+mb.dataset.mp)}
+ const mb=el.querySelector('.rvmom');if(mb)mb.onclick=()=>rvStart(+mb.dataset.mp);
+ window.bcMobileSummary?.(el,D,{CN,CLORD,CCOL,ic,icon,esc,wp,rvStart,rvShare,rvMoment})}
 function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).filter(i=>i>=0);if(br.length){const bb=typeof brBig==='function'?brBig(D):-1;const mine=br.filter(i=>you==='n'||D.moves[i].color===you);return{i:bb>=0?bb:(mine.length?mine[0]:br[0])}}
  let bi=-1,bs=0;for(let i=0;i<D.moves.length;i++){if(D.cls[i]==='book'||!D.evs[i]||!D.evs[i+1])continue;const s=Math.abs(wp(D.evs[i+1].e)-wp(D.evs[i].e));if(s>bs){bs=s;bi=i}}return bs>=.12?{i:bi}:null}
 (()=>{const st=document.createElement('style');st.textContent=`.rvsg{display:block;width:100%;height:64px;border-radius:6px;background:#3a3835;margin:2px 0 12px}
@@ -3960,7 +3961,7 @@ const XS={site:'chesscom',n:50,per:'all',depth:15,tok:0};
 const XKEY='bc_xcache';let XC={};try{XC=JSON.parse(localStorage.getItem(XKEY)||'{}')}catch(e){XC={}}
 const xcSave=()=>{const ks=Object.keys(XC);if(ks.length>6000){ks.sort((a,b)=>(XC[a].d||'').localeCompare(XC[b].d||''));ks.slice(0,ks.length-6000).forEach(k=>delete XC[k])}const recent=ks.slice().sort((a,b)=>(XC[b].d||'').localeCompare(XC[a].d||''));recent.forEach((k,i)=>{const g=XC[k];if(g&&g.pgn&&i>250&&!(g.cnt&&(g.cnt.brilliant||g.cnt.great)))delete g.pgn});try{localStorage.setItem(XKEY,JSON.stringify(XC))}catch(e){try{for(const k in XC)delete XC[k].pgn;localStorage.setItem(XKEY,JSON.stringify(XC))}catch(_){}}};
 seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m==='prof';if(d.m==='prof'&&S.xray&&!$('#xOut').children.length)renderXray(S.xray);if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xAccs();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
-seg('#xSite',d=>{XS.site=d.s;xLink();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')});seg('#xN',d=>XS.n=IS_MOB?50:+d.n);seg('#xPer',d=>{XS.per=d.p;xLink()});
+seg('#xSite',d=>{XS.site=d.s;xLink();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')});seg('#xN',()=>{XS.n=50;setSeg('#xN','n','50')});seg('#xPer',d=>{XS.per=d.p;xLink()});
 const perStart=()=>{const d=new Date();const m={'1m':0,'3m':2,'6m':5,'12m':11}[XS.per];if(m==null)return null;return new Date(d.getFullYear(),d.getMonth()-m,1)};
 const xLink=()=>{const u=$('#xUser').value.trim();const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0');const st=perStart();
  $('#xDl').href=!u?'#':XS.site==='chesscom'?`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/${y}/${m}/pgn`:`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${XS.n}&clocks=false&evals=false${st?'&since='+st.getTime():''}`};
@@ -3969,14 +3970,93 @@ $('#xDl').onclick=e=>{if(!$('#xUser').value.trim()){e.preventDefault();$('#xMsg'
 $('#xFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const tx=String(r.result);const ms=tx.match(/\[Site "([^"]*)"/);if(ms&&typeof XS!=='undefined'){if(/lichess/i.test(ms[1]))XS.site='lichess';else if(/chess\.com/i.test(ms[1]))XS.site='chesscom'}runXray(tx,$('#xUser').value.trim())};r.readAsText(f);e.target.value=''};
 $('#pgnIn').addEventListener('input',()=>{$('#anMulti').hidden=($('#pgnIn').value.match(/\[Event /g)||[]).length<2});
 $('#anMulti').onclick=()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=true;runXray($('#pgnIn').value,'')};
-$('#xAuto').onclick=async(ev)=>{if(ev&&ev.isTrusted)XS.quick=false;const u=$('#xUser').value.trim();const msg=$('#xMsg');if(!u){msg.innerHTML='<span style="color:var(--red)">Digite seu usuário.</span>';return}msg.innerHTML='<span class="mut">Buscando partidas…</span>';
- try{let txt='';const st=perStart();
-  if(XS.site==='chesscom'){const r=await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/archives`);if(r.status===404){msg.innerHTML='<span style="color:var(--red)">Usuário não encontrado no Chess.com.</span>';return}const a=await r.json();
-   let arcs=a.archives.slice().reverse();if(st)arcs=arcs.filter(url=>{const[,y,m]=url.match(/(\d{4})\/(\d{2})$/)||[];return y&&new Date(+y,+m-1,1)>=st});let n=0;
-   for(const url of arcs){msg.innerHTML=`<span class="mut">Baixando ${esc(url.slice(-7))}…</span>`;const g=await (await fetch(url)).json();const ps=g.games.filter(x=>x.pgn&&x.rules==='chess').map(x=>{if(x.accuracies){window.OFFACC=window.OFFACC||{};OFFACC[x.url]=x.accuracies}return x.pgn}).reverse();txt+=ps.join('\n\n')+'\n\n';n+=ps.length;if(n>=XS.n)break}}
-  else{const r=await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${XS.n}&clocks=false&evals=false${st?'&since='+st.getTime():''}`);if(r.status===404){msg.innerHTML='<span style="color:var(--red)">Usuário não encontrado no Lichess.</span>';return}txt=await r.text()}
-  msg.textContent='';runXray(txt,u,true)}
- catch(e){msg.innerHTML=`<div class="cb info" style="font-size:14px"><b>Não consegui buscar daqui.</b> Dentro do app do Claude a busca automática é bloqueada; no site do GitHub ela funciona. Alternativa: <b>Baixar minhas partidas</b> e depois <b>Enviar arquivo .pgn</b>.</div>`}};
+async function bcFetchXBatch(u,cursor,site){
+ const st=perStart(),since=st?st.getTime():0,ps=[];
+ const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error(r.status===404?'Conta não encontrada.':'Não foi possível consultar o serviço ('+r.status+').');return r};
+ if(site==='chesscom'){
+  const a=await (await get('https://api.chess.com/pub/player/'+encodeURIComponent(u.toLowerCase())+'/games/archives')).json();
+  const arcs=(a.archives||[]).slice().reverse().filter(url=>{if(!since)return true;const m=url.match(/(\d{4})\/(\d{2})$/);return !m||new Date(+m[1],+m[2],1).getTime()>since});
+  let ai=cursor?.url?arcs.indexOf(cursor.url):0;
+  if(ai<0)ai=0;
+  for(;ai<arcs.length;ai++){
+   const url=arcs[ai],j=await (await get(url)).json();
+   const games=(j.games||[]).filter(g=>g.pgn&&g.rules==='chess').sort((a,b)=>(b.end_time||0)-(a.end_time||0));
+   let i=cursor?.url===url?cursor.offset||0:0;
+   for(;i<games.length;i++){
+    const g=games[i];if(since&&g.end_time&&g.end_time*1000<since)continue;
+    if(g.accuracies){window.OFFACC=window.OFFACC||{};OFFACC[g.url]=g.accuracies}
+    ps.push(g.pgn);
+    if(ps.length===50){
+     const next=i+1<games.length?{url,offset:i+1}:ai+1<arcs.length?{url:arcs[ai+1],offset:0}:null;
+     return {text:ps.join('\n\n'),next,more:!!next};
+    }
+   }
+  }
+ }else{
+  const q=new URLSearchParams({max:'51',clocks:'false',evals:'false'});
+  if(since)q.set('since',String(since));if(cursor?.until)q.set('until',String(cursor.until));
+  const t=await (await get('https://lichess.org/api/games/user/'+encodeURIComponent(u)+'?'+q)).text();
+  const all=splitPgn(t),first=all.slice(0,50);
+  if(all.length>50){
+   const h=pgnHdr(first[first.length-1]),d=(h.UTCDate||h.Date||'').replace(/\./g,'-'),time=h.UTCTime||'00:00:00';
+   const stamp=Date.parse(d+'T'+time+'Z');
+   if(!Number.isFinite(stamp))throw Error('Não foi possível identificar a data da próxima etapa.');
+   return {text:first.join('\n\n'),next:{until:stamp-1},more:true};
+  }
+  ps.push(...first);
+ }
+ return {text:ps.join('\n\n'),next:null,more:false};
+}
+let bcXFetching=false;
+async function bcContinueXray(R){
+ if(window.__xrRun||bcXFetching||!R?.next)return;
+ bcXFetching=true;
+ const msg=$('#xMsg');if(msg)msg.textContent='Buscando a próxima etapa…';
+ try{
+  XS.site=R.site;XS.per=R.per||'all';XS.n=50;XS.quick=false;
+  const b=await bcFetchXBatch(R.user,R.next,R.site);
+  if(!b.text){R.more=false;R.next=null;const k=R.site+':'+R.user.toLowerCase();if(S.xs?.[k]){S.xs[k].more=false;S.xs[k].next=null}save();renderXray(R);if(msg)msg.textContent='Nenhuma outra partida disponível.';return}
+  if(msg)msg.textContent='';
+  await runXray(b.text,R.user,true,{next:b.next,more:b.more,priorKey:R.site+':'+R.user.toLowerCase()});
+ }catch(e){if(msg)msg.textContent=e.message||'Não foi possível continuar agora.'}
+ finally{bcXFetching=false}
+}
+function bcMergeXray(R,prior,meta){
+ R.next=meta?.next||null;R.more=!!meta?.more;
+ if(!prior)return R;
+ const sum=(a,b)=>(+a||0)+(+b||0);
+ const cnt={...prior.cnt};for(const k in R.cnt)cnt[k]=sum(cnt[k],R.cnt[k]);
+ const accs=(R.accs||[]).concat(prior.accs||[]);
+ const months={};
+ for(const m of [...(prior.months||[]),...(R.months||[])]){
+  const old=months[m.k]||(months[m.k]={k:m.k,n:0,w:0,d:0,l:0,accSum:0,br:0,gr:0,bl:0});
+  old.accSum+=m.accSum??((m.acc||0)*m.n);
+  for(const k of ['n','w','d','l','br','gr','bl'])old[k]=sum(old[k],m[k]);
+ }
+ const opStats={};
+ const addOps=r=>{
+  const os=r.opStats||Object.fromEntries((r.ops||[]).map(o=>[o.n,{n:o.g,pts:o.g*o.sc/100}]));
+  for(const k in os){const x=opStats[k]||(opStats[k]={n:0,pts:0});x.n+=os[k].n;x.pts+=os[k].pts}
+ };
+ addOps(prior);addOps(R);
+ return {...R,pf:prior.pf,cnt,opStats,accs,n:prior.n+R.n,w:sum(prior.w,R.w),d:sum(prior.d,R.d),l:sum(prior.l,R.l),
+  acc:Math.round(accs.reduce((a,b)=>a+b,0)/Math.max(1,accs.length)),
+  elo:(R.elo||[]).concat(prior.elo||[]),gids:[...new Set([...(prior.gids||[]),...(R.gids||[])])],
+  months:Object.values(months).sort((a,b)=>b.k.localeCompare(a.k)).map(m=>({...m,acc:Math.round(m.accSum/Math.max(1,m.n))})),
+  ops:Object.entries(opStats).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([n,o])=>({n,g:o.n,sc:Math.round(o.pts/o.n*100)}))};
+}
+$('#xAuto').onclick=async()=>{
+ const u=$('#xUser').value.trim(),msg=$('#xMsg');
+ if(!u){msg.textContent='Digite seu usuário.';return}
+ if(window.__xrRun)return;
+ XS.n=50;XS.quick=false;msg.textContent='Buscando as primeiras 50 partidas…';
+ try{
+  const b=await bcFetchXBatch(u,null,XS.site);
+  if(!b.text){msg.textContent='Nenhuma partida encontrada nesse período.';return}
+  msg.textContent='';await runXray(b.text,u,true,{next:b.next,more:b.more});
+ }catch(e){msg.textContent=e.message||'Não foi possível buscar as partidas.'}
+};
+
 /* feat_motor: pré-análise da partida seguinte no Raio-X */
 const XPRE=new Map();
 const bcYield=()=>new Promise(r=>{try{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)}catch(e){setTimeout(r,0)}});
@@ -4054,13 +4134,18 @@ const pgnBatch=games=>new Promise((res,rej)=>{const w=pgnW();if(!w)return rej();
 async function pgnParseAll(list,prog){const out=[];let t=performance.now();for(let i=0;i<list.length;){const B=list.slice(i,i+8);let r=null;try{r=await pgnBatch(B.map(x=>x.g))}catch(e){r=null}
  if(!r){r=[];for(const x of B){let o=null;try{o=pgnOne(x.g)}catch(e){}r.push(o);if(performance.now()-t>12){await bcYield();t=performance.now()}}}
  B.forEach((x,j)=>{const o=r[j];if(o)out.push({H:o.H,hist:o.hist,fens:o.fens,pgn:x.g.replace(/\{[^}]*\}/g,'')})});i+=B.length;prog&&prog(Math.min(i,list.length),list.length)}return out}
-async function runXray(text,u,fromApi){XS.depth=15;if(IS_MOB)XS.n=50;XS.mine=!!($('#xMine')&&$('#xMine').classList.contains('on')&&(fromApi?isVer(XS.site,u):anyVer(u)));const pasted=!u&&!fromApi;const games=splitPgn(text);const out=$('#xOut');if(!games.length){$('#xMsg').innerHTML='<span style="color:var(--red)">Não achei partidas.</span>';return}
+async function runXray(text,u,fromApi,meta){XS.depth=15;const xSite=XS.site,xPer=XS.per;if(IS_MOB)XS.n=50;XS.mine=!!($('#xMine')&&$('#xMine').classList.contains('on')&&(fromApi?isVer(XS.site,u):anyVer(u)));const pasted=!u&&!fromApi;const games=splitPgn(text);const out=$('#xOut');if(!games.length){$('#xMsg').innerHTML='<span style="color:var(--red)">Não achei partidas.</span>';return}
  const parsed=games.map(g=>({g,H:pgnHdr(g)}));
  if(!u){const cnt={};parsed.forEach(p=>[p.H.White,p.H.Black].forEach(n=>{if(n)cnt[n.toLowerCase()]=(cnt[n.toLowerCase()]||0)+1}));u=(Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]||[''])[0]}
  const ul=u.toLowerCase(),st=perStart();
  let list=pasted?parsed:parsed.filter(p=>(p.H.White||'').toLowerCase()===ul||(p.H.Black||'').toLowerCase()===ul);
  if(st&&!fromApi&&!pasted)list=list.filter(p=>{const d=gDate(p.H);return !d||new Date(d)>=st});
  list.sort((a,b)=>gDate(b.H).localeCompare(gDate(a.H)));list=list.slice(0,XS.n+20);{const xm=$('#xMsg'),nn=list.length;list=(await pgnParseAll(list,(a,n)=>{if(xm)xm.innerHTML=`<span class="mut">Lendo partidas… ${a}/${n}</span>`})).slice(0,XS.n);if(xm&&list.length)xm.innerHTML=`<span class="mut">${list.length} partidas lidas. Analisando…</span>`}
+ if(meta?.priorKey){
+  const prior=S.xs?.[meta.priorKey],known=new Set(prior?.gids||[]);
+  list=list.filter(p=>!known.has(gidOf(p.hist,p.H)));
+  if(!list.length&&prior){prior.next=meta.next;prior.more=!!meta.more;save();renderXray(prior);$('#xMsg').textContent='Nenhuma partida nova nesta etapa.';return}
+ }
  if(!list.length){$('#xMsg').innerHTML=`<span style="color:var(--red)">Nenhuma partida de "${esc(u)}" nesse período.</span>`;return}
  const tok=++XS.tok,dead=()=>tok!==XS.tok;POOL.forEach(e=>e.cancel());
  out.innerHTML=`<div class="card"><div class="coach" id="xCoach"></div><div class="xbar" style="margin-top:14px"><span id="xP" style="min-width:70px">0/${list.length}</span><div class="prog"><i id="xBar" style="width:0"></i></div><button class="btn sm ghost" id="xStop">Parar</button></div><div class="xnote">${icon('info')}<span>Varredura na profundidade 15. No celular, ela pausa quando o aplicativo fica em segundo plano. Os brilhantes são candidatos para revisão.</span></div><div class="xlivestats" id="xLS"></div></div><div class="card" style="margin-top:14px"><div class="row between" style="margin-bottom:8px"><h2 style="margin:0">${icon('activity')}Analisadas agora</h2><span class="small mut" id="xLN">0</span></div><div class="list" id="xLive" style="max-height:420px;overflow:auto"><p class="small mut" style="margin:0">As partidas aparecem aqui conforme ficam prontas.</p></div></div>`;const xc=Coach($('#xCoach'),'pipo','Fenrir');
@@ -4082,11 +4167,13 @@ async function runXray(text,u,fromApi){XS.depth=15;if(IS_MOB)XS.n=50;XS.mine=!!(
  const ops={};G.forEach(g=>{const o=ops[g.op]||(ops[g.op]={n:0,pts:0});o.n++;o.pts+=g.res==='w'?1:g.res==='d'?.5:0});
  const months={};G.forEach(g=>{const k=(g.d||'????-??').slice(0,7);const m=months[k]||(months[k]={k,n:0,w:0,d:0,l:0,acc:0,br:0,gr:0,bl:0});m.n++;m[g.res==='w'?'w':g.res==='d'?'d':'l']++;m.acc+=g.acc||0;m.br+=g.cnt.brilliant||0;m.gr+=g.cnt.great||0;m.bl+=g.cnt.blunder||0});
  const chron=G.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||''));
- const R={u,site:XS.site,per:XS.per,date:today(),n:G.length,w:G.filter(g=>g.res==='w').length,d:G.filter(g=>g.res==='d').length,l:G.filter(g=>g.res==='l').length,acc:Math.round(G.reduce((a,g)=>a+(g.acc||0),0)/G.length),cnt,
+ let R={u,site:xSite,per:xPer,date:today(),n:G.length,w:G.filter(g=>g.res==='w').length,d:G.filter(g=>g.res==='d').length,l:G.filter(g=>g.res==='l').length,acc:Math.round(G.reduce((a,g)=>a+(g.acc||0),0)/G.length),cnt,
   ops:Object.entries(ops).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([n,o])=>({n,g:o.n,sc:Math.round(o.pts/o.n*100)})),
-  months:Object.values(months).sort((a,b)=>b.k.localeCompare(a.k)).map(m=>({...m,acc:Math.round(m.acc/m.n)})),
+  months:Object.values(months).sort((a,b)=>b.k.localeCompare(a.k)).map(m=>({...m,accSum:m.acc,acc:Math.round(m.acc/m.n)})),
   elo:chron.map(g=>g.elo).filter(Boolean),accs:chron.map(g=>g.acc||0),gids:G.map(g=>g.gid)};
- R.mine=false;R.site=XS.site;R.user=pasted?'PGNs importados':u;if(u&&!pasted){S.xs=S.xs||{};const key=XS.site+':'+u.toLowerCase();S.xs[key]={...R,at:Date.now()};const ks=Object.keys(S.xs).sort((a,b)=>S.xs[b].at-S.xs[a].at);ks.slice(8).forEach(k=>delete S.xs[k]);S.myAcc=S.myAcc||{};S.myAcc[XS.site]=u}S.xray=R;xAccs();save();act();snd('win');checkAch();renderXray(R)}
+ R.opStats=ops;
+ R=bcMergeXray(R,meta?.priorKey?S.xs?.[meta.priorKey]:null,meta);
+ R.mine=false;R.site=xSite;R.user=pasted?'PGNs importados':u;if(u&&!pasted){S.xs=S.xs||{};const key=xSite+':'+u.toLowerCase();S.xs[key]={...R,at:Date.now()};const ks=Object.keys(S.xs).sort((a,b)=>S.xs[b].at-S.xs[a].at);ks.slice(8).forEach(k=>delete S.xs[k]);S.myAcc=S.myAcc||{};S.myAcc[xSite]=u}S.xray=R;xAccs();save();act();snd('win');checkAch();renderXray(R)}
 /* Análise e Raio-X sobrevivem a atualizar/recarregar o app: o trabalho em andamento fica salvo (PGN e ajustes; cada posição já avaliada vai para o
  cache EVDB/IndexedDB e as partidas prontas do Raio-X para XC) e, ao abrir de novo, retoma sozinho do ponto em que parou, sem refazer posições.
  Enquanto roda, segura um Web Lock (o Chrome não congela a aba) e conta como "ocupado" (a atualização espera terminar). */
@@ -4096,7 +4183,7 @@ const BGJ={an:null,xr:null,id:0};
  const _sa=startAnalysis;startAnalysis=function(pgn,you,startFen,goPly){const id=++BGJ.id,J={id,pgn:pgn||'',you,startFen:startFen||null,depth:AN.depth,t:Date.now()};
   if(J.pgn&&!startFen){BGJ.an=J;lsS(AK,J);try{window.__bgPerm&&window.__bgPerm()}catch(e){}}
   const r=Promise.resolve(_sa.apply(this,arguments));lock(r);r.finally(()=>{if(BGJ.an===J){BGJ.an=null;const s=lsG(AK);if(s&&s.id===id)lsS(AK,null)}});return r};
- const _xr=runXray;runXray=function(text,u,fromApi){const id=++BGJ.id,J={id,u,fromApi:!!fromApi,XS:{site:XS.site,n:XS.n,per:XS.per,depth:XS.depth,quick:!!XS.quick},t:Date.now()};
+ const _xr=runXray;runXray=function(text,u,fromApi,meta){const id=++BGJ.id,J={id,u,meta,fromApi:!!fromApi,XS:{site:XS.site,n:XS.n,per:XS.per,depth:XS.depth,quick:!!XS.quick},t:Date.now()};
   BGJ.xr=J;window.__xrRun=1;lsS(XK,J);EVDB.put('job:xr:'+id,String(text||''));try{window.__bgPerm&&window.__bgPerm()}catch(e){}
   const r=Promise.resolve(_xr.apply(this,arguments));lock(r);r.finally(()=>{if(BGJ.xr!==J)return;BGJ.xr=null;window.__xrRun=0;try{xcSave()}catch(e){}const s=lsG(XK);if(s&&s.id===id)lsS(XK,null)});return r};
  /* "Nova análise" ou "Parar" descartam o trabalho salvo */
@@ -4106,7 +4193,7 @@ const BGJ={an:null,xr:null,id:0};
  /* retomar ao abrir (até 2 dias depois) */
  const resume=async()=>{const A=lsG(AK),X=lsG(XK),old=j=>!j||Date.now()-(j.t||0)>2*864e5;
   if(A&&!old(A)&&A.pgn){lsS(AK,null);if(A.depth)AN.depth=A.depth;if(location.hash!=='#analise')location.hash='#analise';setTimeout(()=>{try{toast('Análise retomada','Continuando de onde parou.','info')}catch(e){}startAnalysis(A.pgn,A.you,null)},300)}else lsS(AK,null);
-  if(X&&!old(X)){const txt=await EVDB.get('job:xr:'+X.id);lsS(XK,null);if(txt){Object.assign(XS,X.XS);try{toast('Raio-X retomado','As partidas já analisadas não serão refeitas.','info')}catch(e){}runXray(txt,X.u,X.fromApi)}}else lsS(XK,null)};
+  if(X&&!old(X)){const txt=await EVDB.get('job:xr:'+X.id);lsS(XK,null);if(txt){Object.assign(XS,X.XS);try{toast('Raio-X retomado','As partidas já analisadas não serão refeitas.','info')}catch(e){}runXray(txt,X.u,X.fromApi,X.meta)}}else lsS(XK,null)};
  window.__bgResume=resume;if(document.readyState==='complete')setTimeout(resume,1200);else addEventListener('load',()=>setTimeout(resume,1200))}
 const XPF={};
 async function xPf(site,u){const k=site+':'+u.toLowerCase();if(XPF[k])return XPF[k];const sv=S.xs&&S.xs[k]&&S.xs[k].pf;if(sv&&Date.now()-(sv.t||0)<864e5)return XPF[k]=sv;
@@ -4132,7 +4219,7 @@ function xAccs(){const el=$('#xAccs');if(!el)return;const L=Object.entries(S.xs|
  el.innerHTML=`<span class="small mut">Contas já analisadas</span><div class="row" style="gap:6px;margin-top:6px">${L.map(([k,r])=>`<button class="xacc" data-xacc="${esc(k)}">${xAvH(r.pf,r.user,'xaccav')}<span class="xacct"><b>${esc(r.pf?r.pf.n:r.user)}</b><span>${r.site==='lichess'?'Lichess':'Chess.com'} · ${r.n} partidas</span></span><span class="xaccbr">${ic('brilliant',16)}<b>${(r.cnt&&r.cnt.brilliant)||0}</b></span><span class="xaccre" data-xre="${esc(k)}" title="Reanalisar (só as partidas novas)">${icon('refresh-cw')}</span></button>`).join('')}</div>`}
 function xRe(k){const r=(S.xs||{})[k];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;xLink();location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=true;XS.quick=true;$('#xAuto').click();toast('Reanalisando '+r.user,'Partidas já analisadas não são refeitas, só as novas','info')},80)}
 document.addEventListener('click',e=>{const re=e.target.closest('[data-xre]');if(re){e.stopPropagation();xRe(re.dataset.xre);return}const b=e.target.closest('[data-xacc]');if(!b)return;const r=(S.xs||{})[b.dataset.xacc];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;xLink();renderXray(r);$('#xOut').scrollIntoView({behavior:'smooth',block:'start'})});
-function renderXray(R){setTimeout(()=>xPfCard(R),0);const out=$('#xOut');const G=(R.gids||[]).map(id=>XC[id]).filter(Boolean);const tot=CL.reduce((a,k)=>a+R.cnt[k],0)||1;const tcK=tc=>{if(!tc||tc==='-')return '';if(tc.includes('/'))return 'daily';const[b,i]=tc.split('+').map(Number);const t=(b||0)+40*(i||0);return t<180?'bullet':t<600?'blitz':'rapid'};const TCN={bullet:'Bala',blitz:'Blitz',rapid:'Rápida',daily:'Diária'};
+function renderXray(R){setTimeout(()=>{xPfCard(R);window.bcXrayPanel?.(R,()=>bcContinueXray(R))},0);const out=$('#xOut');const G=(R.gids||[]).map(id=>XC[id]).filter(Boolean);const tot=CL.reduce((a,k)=>a+R.cnt[k],0)||1;const tcK=tc=>{if(!tc||tc==='-')return '';if(tc.includes('/'))return 'daily';const[b,i]=tc.split('+').map(Number);const t=(b||0)+40*(i||0);return t<180?'bullet':t<600?'blitz':'rapid'};const TCN={bullet:'Bala',blitz:'Blitz',rapid:'Rápida',daily:'Diária'};
  const byTc={};G.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||'')).forEach(g=>{const k=tcK(g.tc);if(!k||!g.elo)return;(byTc[k]=byTc[k]||[]).push(g.elo)});const tcs=Object.entries(byTc).sort((a,b)=>b[1].length-a[1].length);const ES=tcs.length?tcs[0][1]:R.elo,mainTc=tcs.length?TCN[tcs[0][0]]:'';
  const e0=ES[0],e1=ES[ES.length-1];
  const spark=(arr,col,mn,mx)=>{if(arr.length<2)return'';const W=300,H=60;mn=mn??Math.min(...arr)-10;mx=mx??Math.max(...arr)+10;const pts=arr.map((v,i)=>[i*W/(arr.length-1),H-4-(v-mn)/((mx-mn)||1)*(H-8)]);return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:60px;display:block"><path d="M0 ${H} ${pts.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')} L${W} ${H}Z" fill="${col}22"/><polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}" vector-effect="non-scaling-stroke"/></svg>`};
@@ -4672,10 +4759,15 @@ const bLearn=mkBoard($('#bLearn'),{can:()=>LR.can&&!VS.speaking,dests:sq=>lrDest
 const ENDS=[{id:'kq',n:'Dama e rei',p:'wQ',fen:'8/8/8/4k3/8/8/8/3QK3 w - - 0 1',t:'Dama e rei contra rei. Empurre o rei preto para a borda com a dama, traga o seu rei e dê mate. Cuidado com o afogamento!'},{id:'kr',n:'Torre e rei',p:'wR',fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',t:'Torre e rei contra rei. Use a torre para cortar o rei preto, aproxime seu rei e dê mate na borda.'},{id:'rr',n:'Duas torres',p:'wR',fen:'8/8/8/4k3/8/8/8/R6R w - - 0 1',t:'O "mate da escada": as torres se revezam empurrando o rei até a borda.'},{id:'kp',n:'Peão: oposição',p:'wP',fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',t:'Rei e peão contra rei. Use a oposição para escoltar o peão até virar dama e depois dê mate.'}];
 function endList(){S.ends=S.ends||{};$('#endList').innerHTML=ENDS.map((x,i)=>`<button class="lesson" data-end="${i}"><i data-p="${x.p}"></i><span>${x.n}</span>${S.ends[x.id]?`<span class="ok">${icon('check')}</span>`:''}</button>`).join('')}
 $('#endList').onclick=e=>{const b=e.target.closest('[data-end]');if(!b)return;const x=ENDS[+b.dataset.end];snd('click');PL.endId=x.id;location.hash='jogar';setTimeout(()=>{PL.tc=0;setSeg('#tcTabs','t','0');startGame(false,x.fen,'turbo','w');playCoach.say(x.t,'h','info')},80)};
-const LMODS=[['base','Como jogar','As peças, a captura, o xeque-mate e o roque.'],['mates','Mates clássicos','Padrões de mate que aparecem em toda partida.'],['tat','Táticas','Golpes que ganham material.'],['fin','Finais básicos','Oposição, regra do quadrado e afogamento.'],['peoes','Estrutura de peões','Peões passados, isolados, dobrados e cadeias.'],['foco','Raciocínio e foco','Como pensar antes de cada lance: o hábito dos bons jogadores.']];
+const LMODS=[['base','Como jogar','As peças, a captura, o xeque-mate e o roque.'],['mates','Xeques-mates clássicos','Padrões de xeque-mate que aparecem em muitas partidas.'],['tat','Táticas','Golpes que ganham material.'],['fin','Finais básicos','Oposição, regra do quadrado e afogamento.'],['peoes','Estrutura de peões','Peões passados, isolados, dobrados e cadeias.'],['foco','Raciocínio e foco','Como pensar antes de cada lance: o hábito dos bons jogadores.']];
 const lmod=l=>l.m||(/^m_/.test(l.id)?'mates':/^t_/.test(l.id)?'tat':'base');
 const LCOL={g:'#7cb342',r:'#e5533f',b:'#4f8fd6',o:'#f0a02a',y:'#f4b73a'};
 function lessonList(){
+ if(window.bcRenderLearningPath){
+  endList();S.learn=S.learn||{};
+  window.bcRenderLearningPath($('#lessonList'),{lessons:LESSONS,modules:LMODS,lmod,progress:S.learn,open:lrOpen});
+  return;
+ }
  endList();S.learn=S.learn||{};const el=$('#lessonList');el.className='lmods bc-path';
  const next=LESSONS.findIndex(l=>!S.learn[l.id]),total=LESSONS.length,done=LESSONS.filter(l=>S.learn[l.id]).length;
  if(!lessonList._open)lessonList._open=new Set([lmod(LESSONS[Math.max(0,next)])]);
@@ -4897,7 +4989,21 @@ function lqSpy(){const w=$('#lqW');if(!w)return;const D=w._D;if(!D)return;const 
  const s=D.secs[Math.max(0,Math.min(best,D.secs.length-1))];const sb=$('#lqSec');if(sb&&sb.dataset.u!=String(s.u)){sb.dataset.u=s.u;sb.querySelector('b').textContent=s.n;sb.querySelector('small').textContent=`Capítulo ${s.u+1} de ${D.secs.length} · ${s.dn}/${s.tot} aulas`;sb.className='lq-sec lq-'+s.pal}
  $$('#lrTrail .lq-u button').forEach(b=>{const on=+b.dataset.u===s.u;if(on&&!b.classList.contains('on')){const u=b.parentElement;u.scrollTo({left:Math.max(0,b.offsetLeft-(u.clientWidth-b.offsetWidth)/2),behavior:ltAnim()?'smooth':'auto'})}b.classList.toggle('on',on);b.setAttribute('aria-current',on?'true':'false')});
  const j=$('#lqJ'),c=w.querySelector('.lq-c.s-cur');if(j){if(!c){j.hidden=true}else{const r=c.getBoundingClientRect();const vis=r.bottom>W.top+20&&r.top<W.bottom-20;j.hidden=vis;j.classList.toggle('up',r.bottom<=W.top+20)}}}
-function lrTrail(){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
+function lrTrail(){
+ if(window.bcRenderLearningPath){
+  const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
+  if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');window.scrollTo(0,0)}}
+  T.className='bc-trail';
+  T.innerHTML='<div class="bc-trail-layout"><details class="bc-trail-board" '+(innerWidth>700?'open':'')+'><summary>Ver posição da aula</summary><div class="lt-bd" id="ltBd"></div></details><section class="bc-trail-panel"><header class="bc-trail-heading"><div><small>Aprender xadrez</small><h2>Trilha de aulas</h2></div><button type="button" class="btn sm ghost" id="bcTrailList">Lista</button></header><div id="bcTrailPath"></div></section></div>';
+  const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else bd.replaceWith(LTB._h);LTB._h.classList.add('lt-bd')}catch(e){console.warn(e)}
+  T.onclick=null;
+  T.querySelector('details').ontoggle=()=>{if(LTB?.render)LTB.render();dispatchEvent(new Event('resize'))};
+  $('#bcTrailList').onclick=()=>{V.classList.add('lslist');snd('click');window.scrollTo(0,0)};
+  S.learn=S.learn||{};
+  window.bcRenderLearningPath($('#bcTrailPath'),{lessons:LESSONS,modules:LMODS,lmod,progress:S.learn,open:lrOpen,preview:i=>{if(LTB&&LTB._p!==i){LTB._p=i;ltShow(i,1)}}});
+  return;
+ }
+ const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
  if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');window.scrollTo(0,0)}}
  const D=lqData(),cur=D.nxI<0?null:LESSONS[D.nxI],cs=D.secs[D.cu],tD=LESSONS.filter(l=>S.learn[l.id]).length,an=ltAnim(),first=!T.querySelector('.lq')||T._away;
  const msg=cur?`Próxima aula: <b>${esc(cur.n)}</b>. ${esc(ltTip(cur,LMODS.find(m=>m[0]===lmod(cur))||['','','']).split(/(?<=[.!?])\s/)[0])}`:'Você concluiu todas as aulas! Toque numa aula para revisar.';
@@ -6596,7 +6702,7 @@ muxSetup();try{if(PL.bot){muxList();muxHero()}}catch(e){}
 
 /* ---------- 2. Resultado da partida ---------- */
 const muxTc=()=>!PL.tc?'Livre':`${Math.round(PL.tc/60)}+${PL.inc||0}`;
-function bcResultCoach(el,B,o){B=window.bcCoachCurrent?.()||B;if(!el||!B||PL.local||PL.net)return;const root=el.querySelector('.modal'),prior=el.querySelector('.gx-co');if(!root||!prior||root.querySelector('.bc-go-coach'))return;const text=o.draw?'Partida equilibrada. Vamos procurar a chance que passou.':o.youWin?'Boa partida. A revisão mostra os lances que decidiram o resultado.':'Vamos rever a posição crítica e tentar outra vez.';const card=document.createElement('div');card.className='bc-go-coach';card.innerHTML='<span class="bc-go-av"><img class="ava" src="'+(B.src?B.src():avSrc(B.id))+'" alt=""></span><span class="bc-go-name">'+esc(B.name||B.n)+' · Treinador</span><p>'+esc(text)+'</p><button type="button" aria-label="Ouvir voz de '+esc(B.name||B.n)+'" title="Ouvir treinador">'+icon('volume-2')+'</button>';prior.replaceWith(card);let stopped=false;const stop=()=>{stopped=true;window.speechSynthesis?.cancel();card.classList.remove('is-speaking')};card.querySelector('button').onclick=()=>window.bcSpeakTrainer?.(B.id,text);root.addEventListener('click',e=>{if(e.target.closest('[data-close],#goAn,#goAgain,#goNew,#goTr'))stop()});el.addEventListener('click',e=>{if(e.target===el)stop()});if(S.set.voice!==false&&S.set.sound!=='mudo')setTimeout(()=>{if(!stopped&&card.isConnected)window.bcSpeakTrainer?.(B.id,text)},300)}
+function bcResultCoach(el,B,o){if(!['coach','bc-atlas','bc-nox'].includes(PL.bot))return;B=window.bcTrainerBot?.(PL.bot)||B;if(!el||!B||PL.local||PL.net)return;const root=el.querySelector('.modal'),prior=el.querySelector('.gx-co');if(!root||!prior||root.querySelector('.bc-go-coach'))return;const text=o.draw?'Partida equilibrada. Vamos procurar a chance que passou.':o.youWin?'Boa partida. A revisão mostra os lances que decidiram o resultado.':'Vamos rever a posição crítica e tentar outra vez.';const card=document.createElement('div');card.className='bc-go-coach';card.innerHTML='<span class="bc-go-av"><img class="ava" src="'+(B.src?B.src():avSrc(B.id))+'" alt=""></span><span class="bc-go-name">'+esc(B.name||B.n)+' · Treinador</span><p>'+esc(text)+'</p><button type="button" aria-label="Ouvir voz de '+esc(B.name||B.n)+'" title="Ouvir treinador">'+icon('volume-2')+'</button>';prior.replaceWith(card);let stopped=false;const stop=()=>{stopped=true;window.speechSynthesis?.cancel();card.classList.remove('is-speaking')};card.querySelector('button').onclick=()=>window.bcSpeakTrainer?.(B.id,text);root.addEventListener('click',e=>{if(e.target.closest('[data-close],#goAn,#goAgain,#goNew,#goTr'))stop()});el.addEventListener('click',e=>{if(e.target===el)stop()});if(S.set.voice!==false&&S.set.sound!=='mudo')setTimeout(()=>{if(!stopped&&card.isConnected)window.bcSpeakTrainer?.(B.id,text)},300)}
 function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('.bubble,.fxcap').forEach(x=>x.remove());document.querySelectorAll('.modalbg').forEach(m=>{if(m.querySelector('#goAn,#lpAn'))m.remove()});
  const B=botById(PL.bot)||{},loc=PL.local&&!PL.net,res=o.res,n=PL.c.history().length;
  const opp=PL.net?(PL.net.opp||'Adversário'):(B.n||'Adversário');
@@ -7686,6 +7792,14 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   /* fundo (chão, rios, estrada, nuvens) numa camada própria abaixo de TODOS os objetos: nada do bloco de baixo cobre o que pende do bloco de cima */
   const bk=el.cloneNode();bk.style.zIndex='0';bk.innerHTML=`<defs>${defs}<clipPath id="${id0}c"><rect x="-40" y="${f(yTop)}" width="${W+80}" height="${f(hh)}"/></clipPath></defs><g clip-path="url(#${id0}c)">${back.join('')}</g>`;
   el.innerHTML=pre+items.map(x=>x[1]).join('');el._bk=bk;
+  for(let i=i0;i<=i1;i++){
+   const x=g.X(i),y=g.Y(i),hit=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+   hit.setAttribute('points',[[x-42,y],[x,y-22],[x+42,y],[x,y+22]].map(q=>q.map(f).join(',')).join(' '));
+   hit.setAttribute('class','bc-pz-hit');hit.setAttribute('data-pz-step',i);
+   hit.setAttribute('tabindex','0');hit.setAttribute('role','button');
+   hit.setAttribute('aria-label','Etapa '+(i+1)+(i<n?', concluída':i===n?', atual':', bloqueada'));
+   el.appendChild(hit);
+  }
   el._em=DC.em;el._sp=DC.sp;DC=null;return el}
 
  /* ---------- vida: partículas (canvas por cima) e fundo com parallax (canvas por baixo) ---------- */
@@ -7748,7 +7862,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   for(const el of CK.values())for(const e of el._spE||[]){const y=parseFloat(e.style.top),on=y<top+vh+40&&y+parseFloat(e.getAttribute('height'))>top-40;if(e._on!==on){e._on=on;e.style.animationPlayState=on?'running':'paused'}}
   const mb=box.querySelector('.tr-me'),my=mb?parseFloat(mb.style.top):0,mon=my>top-20&&my-90<top+vh;if(mb&&mb._on!==mon){mb._on=mon;mb.querySelector(".b").style.animationPlayState=mon?'running':'paused'}
   bkDraw()}
- const regionOf=n=>BIO[dom(n)].n,prT=t=>`Mais ${t} pro próximo marco`;
+ const regionOf=n=>BIO[dom(n)].n,prT=t=>`Faltam ${t} para o próximo marco`;
  function draw(anim){const n=S.ps||0;
   /* perf: todas as leituras de layout primeiro, depois as escritas (uma única passada de layout em vez de várias forçadas) */
   const tk=++DRAWN,mob=innerWidth<981,bar=$('#bar');if(FX){FX.on=false;cancelAnimationFrame(FX.raf)}clearTimeout(box._hopT);clearTimeout(box._inT);
@@ -7763,7 +7877,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
 <div class="tr-tip"><span class="fx">${avImg('pipo','n','')}</span><p><span>${n===0?'Cada acerto é um passo.':TIPS[(n+new Date().getDate())%TIPS.length]}</span></p></div></div>
 <div class="tr-sc"><div class="tr-w" style="height:${G.Hs}px">
 <div class="tr-fr" aria-label="Amigos na trilha"></div><div class="tr-me" role="button" tabindex="0" aria-label="Resolver o próximo puzzle"><span class="h"></span><span class="s"></span><div class="b"><em>${n===0?'Começar':'Você'}</em><span>${me}</span></div></div></div></div>
-<div class="tr-ft"><div class="tr-st"><div class="r">${esc(rt)}<small>rating</small></div>${S.pst>0?`<span class="k" title="Sequência de acertos">${icon('flame')}${S.pst}</span>`:''}<div class="d${td>0?'':' z'}"><b>${td}</b> ${td===1?'resolvido':'resolvidos'} hoje</div></div>
+<div class="tr-ft"><div class="tr-st"><div class="r">${esc(rt)}<small>classificação</small></div>${S.pst>0?`<span class="k" title="Sequência de acertos">${icon('flame')}${S.pst}</span>`:''}<div class="d${td>0?'':' z'}"><b>${td}</b> ${td===1?'resolvido':'resolvidos'} hoje</div></div>
 <div class="tr-pr"><div class="hd"><img src="${pcI('w',nx[1])}" alt="" title="Próximo marco: ${nx[0]}"><span>${prT(10-p0%10)}</span><em>${p0%10}/10</em></div><span class="tr-bar"><i style="width:${p0%10*10}%"></i></span></div>
 <div class="tr-cta"><button class="ls" id="pztList" aria-label="Modos de puzzles">${icon('list')}<span>Modos</span></button><button class="tr-go" id="pztGo">${icon('play')}${n===0?'Começar a trilha':'Resolver puzzles'}</button></div></div>`;
   const sc=box.querySelector('.tr-sc'),meEl=box.querySelector('.tr-me');
@@ -9083,6 +9197,7 @@ setTimeout(()=>{try{if(localStorage.getItem('bc__wipenote')){localStorage.remove
   try{const ss=window.speechSynthesis,U=window.SpeechSynthesisUtterance;if(!ss||!U)return;const token=++speechToken;ss.cancel();const u=new U(String(text||''));const voices=ss.getVoices(),pt=voices.filter(v=>/^pt([-_]|$)/i.test(v.lang)),seed=String(id||'bc').split('').reduce((a,c)=>a+c.charCodeAt(0),0);if(pt.length)u.voice=pt[seed%pt.length];u.lang=(u.voice&&u.voice.lang)||'pt-BR';u.pitch=.82+(seed%34)/100;u.rate=.92+(seed%15)/100;const mark=on=>{if(token!==speechToken)return;document.querySelectorAll('.bc-go-coach').forEach(el=>el.classList.toggle('is-speaking',on));document.querySelectorAll('.bc-trainer-card').forEach(el=>el.classList.toggle('is-speaking',on&&el.querySelector('[data-trainer-pick]')?.dataset.trainerPick===String(id)))};u.onstart=()=>mark(true);u.onend=()=>mark(false);u.onerror=()=>mark(false);ss.speak(u)}catch(e){}
  }
   window.bcSpeakTrainer=speak;
+  window.__bcUI={BOTS,CATORD,mkBot,PL,showTrail:()=>lrTrail()};
   window.__bcCoachContext={get S(){return S},LUMIAV,learnCoach,esc,icon,modal,save,vol};
 })();
 }

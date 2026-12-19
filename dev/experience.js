@@ -11,14 +11,15 @@
     {id:'bc-nox',name:'Nox',focus:'Táticas e cálculo',src:()=>nox,pitch:1.15,rate:1.04,intro:'Vamos conferir as ameaças e as respostas possíveis.'}
   ];
   const current=()=>coaches.find(c=>c.id===S.trainerId)||coaches[0];
+  window.bcCoaches=coaches;
   window.bcCoachCurrent=current;
   window.bcCoachSrc=id=>coaches.find(c=>c.id===id&&id!=='coach')?.src();
   window.bcApplyCoach=()=>{const c=current();learnCoach.setWho(c.id,c.name)};
   window.bcLessonText=(text,step)=>step===0&&current().id!=='coach'?'<b>'+esc(current().intro)+'</b> '+text:text;
   const systemVoice=()=>{try{return !!(window.speechSynthesis&&window.SpeechSynthesisUtterance)}catch{return false}};
-  window.bcCanSpeakCoach=()=>current().id!=='coach'&&systemVoice();
+  window.bcCanSpeakCoach=()=>systemVoice();
   window.bcLessonVoice=(text,rate,finish,soft,estimate)=>{
-    const c=current();if(c.id==='coach'||!systemVoice())return 0;
+    const c=current();if(!systemVoice())return 0;
     try{
       const ss=window.speechSynthesis,u=new SpeechSynthesisUtterance(text);
       const voices=ss.getVoices().filter(v=>/^pt([-_]|$)/i.test(v.lang));
@@ -28,20 +29,5 @@
       const timer=setTimeout(finish,estimate*2.5+5000);ss.speak(u);return timer;
     }catch{return 0}
   };
-  window.bcCoachMount=el=>{
-    if(!el)return;el.querySelector('.bc-personal-coach')?.remove();
-    const c=current(),box=document.createElement('div');box.className='bc-personal-coach';
-    box.innerHTML='<img src="'+c.src()+'" alt=""><div><small>Seu treinador</small><b>'+esc(c.name)+'</b><span>'+esc(c.focus)+'</span></div><button type="button" class="btn sm" data-bc-coach-open>Trocar</button>';
-    box.querySelector('button').onclick=()=>{
-      const m=modal('<div class="bc-coach-picker"><div class="bc-coach-head"><div><h2>Seu treinador</h2><p>Escolha quem acompanha suas aulas.</p></div><button class="btn sm" data-close aria-label="Fechar">×</button></div><div class="bc-coach-options">'+coaches.map(x=>'<div class="bc-coach-option'+(x.id===current().id?' chosen':'')+'"><button type="button" data-coach-pick="'+x.id+'" aria-pressed="'+(x.id===current().id)+'"><img src="'+x.src()+'" alt=""><span><b>'+esc(x.name)+'</b><small>'+esc(x.focus)+'</small></span></button><button type="button" class="bc-coach-listen" data-coach-listen="'+x.id+'" aria-label="Ouvir '+esc(x.name)+'">'+icon('volume-2')+'</button></div>').join('')+'</div><button type="button" class="btn pri" data-coach-lessons>Ir para as aulas</button></div>','bc-coach-modal');
-      m.el.addEventListener('click',e=>{
-        const pick=e.target.closest('[data-coach-pick]'),listen=e.target.closest('[data-coach-listen]');
-        if(pick){S.trainerId=pick.dataset.coachPick;save();window.bcApplyCoach();window.bcCoachMount(el);m.close()}
-        else if(listen){const x=coaches.find(q=>q.id===listen.dataset.coachListen);if(x)window.bcSpeakTrainer?.(x.id,'Eu sou '+x.name+'. '+x.intro)}
-        else if(e.target.closest('[data-coach-lessons]')){m.close();location.hash='aberturas'}
-      });
-    };
-    el.append(box);
-  };
-  window.bcCoachMount(document.getElementById('botStage'));
+
 })();
