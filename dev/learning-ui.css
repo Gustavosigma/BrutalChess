@@ -954,19 +954,6 @@ html body #v-jogar.setup #botStage img.bc-cutout {
   width:70px!important;
   height:76px!important;
 }
-html body #v-jogar.setup #startBot,
-html body #v-jogar.setup #mCtaGo {
-  background:#82b84c!important;
-  color:#14210e!important;
-  border:1px solid #99c968!important;
-  box-shadow:0 2px 0 #527c31!important;
-  font-weight:750!important;
-  transition:background-color .16s ease,transform .16s ease!important;
-}
-html body #v-jogar.setup #startBot:hover,
-html body #v-jogar.setup #mCtaGo:hover {background:#96ca5d!important}
-html body #v-jogar.setup #startBot:active,
-html body #v-jogar.setup #mCtaGo:active {transform:translateY(1px)!important}
 html body .modal.bc-resign-modal {
   width:min(340px,calc(100vw - 28px))!important;
   padding:16px!important;
@@ -1040,12 +1027,7 @@ html body #v-jogar.setup #botStage > div {
   grid-row:1!important;
   min-width:0!important;
 }
-html body:has(#v-jogar.setup:not([hidden])) #mCtaGo {
-  background:#82b84c!important;
-  color:#14210e!important;
-  border:1px solid #99c968!important;
-  box-shadow:0 2px 0 #527c31!important;
-}
+
 
 html body #v-jogar.setup #botStage > img.bc-cutout {
   outline:0!important;
@@ -1060,4 +1042,50 @@ html body #v-jogar.setup #botStage > img.bc-cutout {
     width:auto!important;
     margin:0 14px!important;
   }
+}
+
+
+/* Apresentação dos bots */
+html body #v-jogar.setup #botStage:has(> .mux-hero) {
+  display:block!important;
+  padding:10px 0 12px!important;
+}
+html body #v-jogar.setup #botStage .mux-hero {
+  display:grid!important;
+  grid-template-columns:68px minmax(0,1fr)!important;
+  gap:12px!important;
+  align-items:center!important;
+  width:100%!important;
+}
+html body #v-jogar.setup #botStage .mux-hero > img.bc-cutout {
+  width:68px!important;
+  height:76px!important;
+  margin:0!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  background-image:none!important;
+}
+html body #v-jogar.setup #botStage .mux-hi {
+  min-width:0!important;
+  position:relative!important;
+}
+html body #v-jogar.setup #botList img.bc-cutout {
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  border-radius:0!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  background-image:none!important;
+}
+html body #v-jogar.setup #botList .mux-c:has(img.bc-cutout) {
+  background:transparent!important;
+}
+html body #v-jogar.setup #botList .mux-c.on {
+  box-shadow:0 0 0 2px var(--br,#ff5a37)!important;
 }
