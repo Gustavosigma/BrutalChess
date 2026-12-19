@@ -5032,7 +5032,7 @@ html body[data-lay=an] #anRun #anTabs button{min-height:34px!important;padding:6
  html body[data-lay=an] #anRun #anTabs button{font-size:11px!important;padding:5px 3px!important}
 }
 
-</style>
+</style><style>.bc-analysis-quality{display:grid;gap:5px;margin:12px 0;color:var(--ink)}.bc-analysis-quality label{font-size:13px;font-weight:700}.bc-analysis-quality select{max-width:330px}.bc-analysis-quality small{color:var(--mut);font-size:12px}#anRun.an-engine-failed .an-load{display:flex!important;pointer-events:auto!important}#anRun .an-load-panel{pointer-events:auto}#anRun .bc-free-stop{margin-top:2px;pointer-events:auto}</style>
 <style id="loginx">
 /* login/cadastro: cartão estilo chess.com, campos com ícone (só visual; ids e handlers intactos) */
 #onb.acx-on .acx{background:#151922;border:1px solid #ffffff14;border-radius:16px;padding:22px 20px 18px;margin-top:20px;gap:14px;box-shadow:0 20px 48px #00000066,inset 0 1px 0 #ffffff0a}
@@ -5764,7 +5764,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
      <section class="anv-sec anv-paste">
       <label class="anv-h" for="pgnIn">Colar link ou PGN</label>
       <div class="anv-ta"><textarea id="pgnIn" rows="3" placeholder="Link da partida (Chess.com ou Lichess) ou o PGN" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><span class="anv-det" id="anDet" hidden></span></div>
-      <div class="anv-acts"><button class="btn pri" id="anGo"><svg class="i" data-i="search"></svg>Analisar</button><label class="btn ghost" for="pgnFile"><svg class="i" data-i="upload"></svg>Arquivo</label><input type="file" id="pgnFile" accept=".pgn,.txt" hidden><button class="btn ghost" type="button" data-fxanq="ex"><svg class="i" data-i="play"></svg>Exemplo</button><button class="btn sm" id="ex1" hidden>Exemplo: Morphy</button><button class="btn sm" id="ex2" hidden>Exemplo: A Imortal</button></div>
+      <div class="bc-analysis-quality"><label for="anQuality">Profundidade da análise</label><select id="anQuality"><option value="deep">Profunda</option><option value="free">Livre, até profundidade 99</option></select><small>A busca livre pode levar muito tempo. Você pode concluí-la a qualquer momento.</small></div><div class="anv-acts"><button class="btn pri" id="anGo"><svg class="i" data-i="search"></svg>Analisar</button><label class="btn ghost" for="pgnFile"><svg class="i" data-i="upload"></svg>Arquivo</label><input type="file" id="pgnFile" accept=".pgn,.txt" hidden><button class="btn ghost" type="button" data-fxanq="ex"><svg class="i" data-i="play"></svg>Exemplo</button><button class="btn sm" id="ex1" hidden>Exemplo: Morphy</button><button class="btn sm" id="ex2" hidden>Exemplo: A Imortal</button></div>
       <p class="small anv-msg" id="anMsg" hidden></p><p class="small" id="anErr" style="color:var(--red);margin:8px 0 0"></p>
       <button class="btn ghost wide" id="anMulti" style="margin-top:8px" hidden><svg class="i" data-i="scan-search"></svg>Fazer Raio-X destas partidas</button>
       <details class="adv" id="anAdv"><summary><span>Lado</span><small id="anAdvS"></small><svg class="i" data-i="chevron-down"></svg></summary>
@@ -5925,4 +5925,4 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=4629b126"></script>
+<script src="app.js?v=2570d74e"></script>
