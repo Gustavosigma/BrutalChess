@@ -548,3 +548,516 @@ html body #rsY:hover{background:#df5b47!important}
  html body :is(.btn,.nav,.bc-map-step,#anTabs button,#liveRow button),
  html body #anRun #anSum .rvg :is(.cntb,.rvgi svg,.rvgi img){transition:none!important;animation:none!important}
 }
+
+/* Lesson selection stays legible while the trail scrolls. */
+.bc-map-footer .bc-map-caption{
+ display:flex;flex-direction:column;gap:3px;margin-bottom:12px;min-width:0;
+}
+.bc-map-section-name{
+ font-size:12px;font-weight:650;color:#b5c8c3;letter-spacing:.035em;
+}
+.bc-map-footer .bc-map-course{
+ margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.25;
+ overflow-wrap:anywhere;
+}
+.bc-map-footer .bc-map-actions{display:flex;gap:9px}
+.bc-map-actions .bc-map-start{flex:1}
+.bc-map-actions .bc-map-list{flex:none;min-width:46px}
+.bc-path-node .bc-path-art,.bc-path-node .bc-path-icon{
+ transition:transform .38s cubic-bezier(.2,.8,.25,1),filter .3s ease;
+}
+.bc-path-node:active .bc-path-icon{transform:translate(-50%,-44%) scale(.96)}
+@media(hover:hover){
+ .bc-path-node:not(.is-active):hover .bc-path-icon{transform:translate(-50%,-59%) scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+ .bc-path-node .bc-path-art,.bc-path-node .bc-path-icon{transition:none!important}
+}
+
+/* First visit and navigation */
+#v-inicio .hm-cta .btn,#rail a.nav,#mtop button{
+ transition:background-color .2s ease,color .2s ease,transform .2s ease;
+}
+#rail a.nav:focus-visible,#v-inicio .hm-cta :focus-visible,#mtop button:focus-visible{
+ outline:2px solid #ff9871;outline-offset:3px;
+}
+#rail a.nav{border-radius:10px}
+#v-inicio .hm-sub{max-width:52ch;line-height:1.55}
+#v-inicio .hm-cta .btn{min-height:46px}
+@media(hover:hover){
+ #rail a.nav:hover{background-color:#ffffff0d}
+ #v-inicio .hm-cta .btn:hover{transform:translateY(-2px)}
+}
+@media(max-width:700px){
+ #v-inicio .hm-cta .btn{min-height:48px}
+ #v-inicio .hm-sub{line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){
+ #rail a.nav,#v-inicio .hm-cta .btn,#mtop button{transition:none}
+ #v-inicio .hm-cta .btn:hover{transform:none}
+}
+
+/* Resign and analysis loading */
+html body.cockpit #playLive #liveRow #pResign,
+html body .gmsheet button[data-gs="resign"]{
+ background:#442a27!important;color:#ffab94!important;
+ border:1px solid #ae5644!important;border-radius:11px!important;
+ min-height:44px!important;font-weight:700!important;
+ transition:background-color .2s ease,border-color .2s ease,transform .2s ease!important;
+}
+html body.cockpit #playLive #liveRow #pResign:hover,
+html body .gmsheet button[data-gs="resign"]:hover{background:#63352a!important;border-color:#ef8060!important}
+html body .modalbg:has(.bc-resign-modal){background:#090b10b8!important;backdrop-filter:none}
+html body .modal.bc-resign-modal{
+ width:min(380px,calc(100vw - 32px))!important;box-sizing:border-box;
+ padding:20px!important;border:1px solid #38414b!important;border-radius:16px!important;
+ background:#1b2027!important;text-align:left!important;box-shadow:0 14px 42px #0006!important;
+ animation:bc-dialog-enter .2s cubic-bezier(.2,.75,.25,1) both!important;
+}
+html body .modal.bc-resign-modal h2{
+ font:700 21px/1.25 var(--font,system-ui)!important;letter-spacing:-.025em;
+ color:#f5f3ef!important;margin:0!important;
+}
+html body .modal.bc-resign-modal .sub{
+ font:500 14px/1.45 var(--font,system-ui)!important;color:#b6c0cc!important;
+ margin:7px 0 18px!important;text-align:left!important;
+}
+.bc-resign-actions{display:flex;gap:8px}
+html body .modal.bc-resign-modal .bc-resign-actions button{
+ flex:1;min-height:44px!important;padding:8px 12px!important;border-radius:10px!important;
+ font-weight:700!important;transition:background-color .18s ease,transform .18s ease!important;
+}
+html body #bcResignNo.btn{background:#2b323b!important;color:#f2f4f6!important;border:1px solid #46515e!important}
+html body #bcResignYes.btn{background:#c84e3b!important;color:#fff!important;border:1px solid #ef7458!important}
+html body #bcResignYes.btn:hover{background:#db5a43!important}
+html body #bcResignNo.btn:focus-visible,html body #bcResignYes.btn:focus-visible,#pResign:focus-visible{
+ outline:2px solid #ffad82!important;outline-offset:3px;
+}
+@keyframes bc-dialog-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){.bc-resign-actions{flex-direction:column}}
+
+#anRun.an-loading .an-load{background:#10141b80!important;backdrop-filter:none!important}
+#anRun .bc-an-loading{
+ width:min(100%,370px)!important;box-sizing:border-box;display:grid!important;gap:12px!important;
+ padding:16px!important;border:1px solid #45403a!important;border-radius:16px!important;
+ background:#191d24!important;box-shadow:0 12px 32px #0005!important;
+ animation:bc-dialog-enter .22s ease-out both;
+}
+.bc-an-scene{
+ aspect-ratio:3/1;position:relative;overflow:hidden;isolation:isolate;
+ border:1px solid #654533;border-radius:10px;background:#30251f;
+}
+.bc-an-board{
+ position:absolute;inset:0;display:grid;
+ grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(4,1fr);
+}
+.bc-an-board .dark{background:#76523f}
+.bc-an-board .light{background:#ac7955}
+.bc-an-scan{
+ position:absolute;inset:0;
+ background:linear-gradient(100deg,transparent 25%,#ffd4a64d 49%,transparent 72%);
+ animation:bc-an-scan 2.5s ease-in-out infinite;
+}
+#anRun .bc-an-loading .an-load-copy{display:flex;flex-direction:column;gap:4px}
+#anRun .bc-an-loading .an-load-copy strong{font:700 19px/1.25 var(--font,system-ui)!important;color:#f5f2ed!important}
+#anRun .bc-an-loading .an-load-copy small{font:500 13px/1.4 var(--font,system-ui)!important;color:#b8c0ca!important}
+#anRun .bc-an-loading .an-load-meta:not([hidden]){display:flex!important;justify-content:space-between;color:#b8c0ca}
+#anRun .bc-an-loading .an-load-meta b{color:#ffad80;font-variant-numeric:tabular-nums}
+#anRun .bc-an-loading .an-load-track:not([hidden]){height:6px;border-radius:8px;background:#37343a;overflow:hidden}
+#anRun .bc-an-loading .an-load-track i{display:block;height:100%;border-radius:inherit;background:#f47c49;transition:width .25s ease-out}
+@keyframes bc-an-scan{0%,12%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){
+ html body .modal.bc-resign-modal,#anRun .bc-an-loading,.bc-an-scan{animation:none!important}
+ #anRun .bc-an-loading .an-load-track i,.bc-resign-actions button{transition:none!important}
+}
+
+
+/* Activity cards and composer */
+.sc-feed .sc-hd,
+#pfActivityList .sc-hd {
+  margin-bottom: 14px;
+}
+.sc-feed .sc-posts,
+#pfActivityList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.sc-feed .sc-p,
+#pfActivityList .sc-p {
+  position: relative;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #ffffff13;
+  border-radius: 18px;
+  background: var(--s1, #161a20);
+  box-shadow: 0 3px 12px #00000012;
+}
+.sc-feed .sc-ph,
+#pfActivityList .sc-ph {
+  gap: 11px;
+}
+.sc-feed .sc-ph .am-av,
+#pfActivityList .sc-ph .am-av {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+.sc-feed .sc-ph .am-nm b,
+#pfActivityList .sc-ph .am-nm b {
+  font-size: 16px;
+}
+.sc-feed .sc-k,
+#pfActivityList .sc-k {
+  padding: 7px 11px;
+  font-size: 12px;
+  gap: 7px;
+}
+.sc-feed .sc-k svg,
+#pfActivityList .sc-k svg {
+  width: 17px;
+  height: 17px;
+}
+.sc-feed .sc-tx,
+#pfActivityList .sc-tx {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.sc-feed .sc-mb,
+#pfActivityList .sc-mb {
+  gap: 18px;
+  padding: 12px;
+  background: #ffffff05;
+  border-radius: 13px;
+}
+.sc-feed .sc-ac,
+#pfActivityList .sc-ac {
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff13;
+}
+.sc-feed .sc-ac button,
+#pfActivityList .sc-ac button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: background-color .2s ease, color .2s ease;
+}
+.sc-feed .sc-ac button svg,
+#pfActivityList .sc-ac button svg {
+  width: 20px;
+  height: 20px;
+}
+.sc-feed .sc-cmp {
+  align-items: stretch;
+  padding: 10px;
+  border: 1px solid #ffffff14;
+  border-radius: 16px;
+  background: var(--s1, #161a20);
+  margin-bottom: 16px;
+}
+.sc-feed .sc-cmp textarea {
+  border: 0;
+  background: transparent;
+  min-height: 44px;
+  resize: vertical;
+}
+.sc-feed .sc-cmp .btn {
+  border-radius: 11px;
+  align-self: center;
+}
+.sc-feed :is(button, textarea):focus-visible,
+#pfActivityList button:focus-visible {
+  outline: 2px solid #f49a72;
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .sc-feed .sc-p, #pfActivityList .sc-p { padding: 14px; gap: 11px; }
+  .sc-feed .sc-mb, #pfActivityList .sc-mb { gap: 10px; padding: 8px; }
+  .sc-feed .sc-mb .fth, #pfActivityList .sc-mb .fth {
+    width: min(32vw, 108px);
+    height: min(32vw, 108px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-feed .sc-ac button, #pfActivityList .sc-ac button { transition: none; }
+}
+
+/* Puzzle controls */
+#v-puzzles #pzModes{display:flex;gap:6px;padding:4px;scrollbar-width:thin;overscroll-behavior-inline:contain}
+#v-puzzles #pzModes button{min-height:42px;border-radius:10px;font-size:14px;transition:background-color .2s ease,color .2s ease,transform .2s ease}
+#v-puzzles #pzModes button:focus-visible,#v-puzzles .btn:focus-visible,#pzTrail .bc-pz-hit:focus-visible{outline:2px solid #ff945f;outline-offset:3px}
+#v-puzzles #pcTop #pcBub{border-radius:14px;line-height:1.45;padding:12px 15px}
+#v-puzzles #pcTop #pcBub .ms{font-size:15px;line-height:1.45}
+#v-puzzles #pcStats{gap:10px}
+#v-puzzles #pcStats .dl{min-height:36px;border-radius:9px;font-variant-numeric:tabular-nums}
+#v-puzzles #pcAct .btn{min-height:44px;border-radius:11px}
+#v-puzzles .side{scrollbar-width:thin;scrollbar-color:#48515a transparent}
+#v-puzzles .btn{transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
+#v-puzzles .btn:active{transform:scale(.98)}
+#pzTrail .bc-pz-history{min-height:38px;border-radius:10px}
+@media(max-width:700px){
+ #v-puzzles #pzModes{overflow-x:auto;flex-wrap:nowrap}
+ #v-puzzles #pzModes button{flex:none;min-height:44px}
+ #v-puzzles #pcTop #pcBub{padding:10px 12px}
+ #v-puzzles #pcStats .dl{min-height:40px}
+ #v-puzzles #pcAct .btn{min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){
+ #v-puzzles #pzModes button,#v-puzzles .btn{transition:none}
+}
+
+/* Keep the lesson trail's hover effects on the compositor. */
+.bc-path-node .bc-path-art,
+.bc-path-node .bc-path-icon {
+  transition: transform .26s cubic-bezier(.2,.75,.25,1) !important;
+}
+.bc-path-node .bc-path-art {
+  filter: none !important;
+}
+.bc-path-node:is(:hover,:focus-visible,.is-active) .bc-path-art {
+  filter: none !important;
+}
+.bc-path-node .bc-path-icon {
+  filter: none !important;
+}
+@media (hover:none), (pointer:coarse) {
+  .bc-path-node:not(.is-active):hover .bc-path-art {
+    transform: none !important;
+  }
+  .bc-path-node:not(.is-active):hover .bc-path-icon {
+    transform: translate(-50%,-50%) !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .bc-path-node .bc-path-art,
+  .bc-path-node .bc-path-icon {
+    transition: none !important;
+  }
+}
+
+
+/* Home hierarchy */
+#v-inicio .hm-hero{isolation:isolate}
+#v-inicio .hm-hi{color:#f58c65;letter-spacing:.045em}
+#v-inicio .hm-h1{letter-spacing:-.045em}
+#v-inicio .hm-paths{gap:12px}
+#v-inicio .hm-wy{border-radius:14px}
+#v-inicio .hm-potd,#v-inicio .hm-recent{border-radius:18px}
+#v-inicio .hx-cap-go,#v-inicio .bc-alien-ref{
+ transition:background-color .2s ease,transform .2s ease;
+}
+@media(max-width:700px){
+ #v-inicio .hm-cta{gap:10px}
+ #v-inicio .hm-paths{gap:8px}
+ #v-inicio .hm-wy{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #v-inicio .hx-cap-go,#v-inicio .bc-alien-ref{transition:none}
+}
+
+/* Seleção de bots e confirmação de saída */
+html body #v-jogar.setup #botList .bgrid {
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:6px!important;
+  justify-content:stretch!important;
+}
+html body #v-jogar.setup #botList .bcard {
+  min-width:0!important;
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  padding:4px 2px 5px!important;
+  border:1px solid transparent!important;
+  border-radius:9px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background-color .16s ease,border-color .16s ease!important;
+}
+html body #v-jogar.setup #botList .bcard[hidden] {display:none!important}
+html body #v-jogar.setup #botList .bcard:hover {background:#ffffff0b!important}
+html body #v-jogar.setup #botList .bcard.on {
+  background:#8bbd4812!important;
+  border-color:#83b64c!important;
+}
+html body #v-jogar.setup #botList .bcard .bimg {
+  display:block!important;
+  width:100%!important;
+  height:clamp(43px,4vw,57px)!important;
+  aspect-ratio:auto!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+}
+html body #v-jogar.setup #botList .bcard .bimg img.bc-cutout,
+html body #v-jogar.setup #botStage img.bc-cutout {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  animation:none!important;
+  transform:none!important;
+}
+html body #v-jogar.setup #botList .bcard .bimg img.bc-cutout {
+  transition:transform .17s ease-out!important;
+}
+@media(hover:hover) {
+  html body #v-jogar.setup #botList .bcard:hover .bimg img.bc-cutout {
+    transform:translateY(-2px)!important;
+  }
+}
+html body #v-jogar.setup #botList .bcard .binfo {
+  display:flex!important;
+  align-items:center!important;
+  gap:0!important;
+  width:100%!important;
+  padding:2px 0 0!important;
+  text-align:center!important;
+}
+html body #v-jogar.setup #botList .bcard .binfo b {
+  max-width:100%!important;
+  font-size:11px!important;
+  line-height:1.3!important;
+  color:#e6ebf0!important;
+}
+html body #v-jogar.setup #botList .bcard .binfo span {
+  font-size:10px!important;
+  line-height:1.25!important;
+  color:#9ba8b7!important;
+}
+html body #v-jogar.setup #botList .bcard .bwin {
+  position:static!important;
+  display:flex!important;
+  gap:1px!important;
+  padding:0!important;
+  background:transparent!important;
+}
+html body #v-jogar.setup #botList .bcard .bwin svg {
+  width:9px!important;
+  height:9px!important;
+}
+html body #v-jogar.setup #botStage .mux-hero {
+  grid-template-columns:70px minmax(0,1fr)!important;
+  gap:12px!important;
+}
+html body #v-jogar.setup #botStage img.bc-cutout {
+  width:70px!important;
+  height:76px!important;
+}
+html body #v-jogar.setup #startBot,
+html body #v-jogar.setup #mCtaGo {
+  background:#82b84c!important;
+  color:#14210e!important;
+  border:1px solid #99c968!important;
+  box-shadow:0 2px 0 #527c31!important;
+  font-weight:750!important;
+  transition:background-color .16s ease,transform .16s ease!important;
+}
+html body #v-jogar.setup #startBot:hover,
+html body #v-jogar.setup #mCtaGo:hover {background:#96ca5d!important}
+html body #v-jogar.setup #startBot:active,
+html body #v-jogar.setup #mCtaGo:active {transform:translateY(1px)!important}
+html body .modal.bc-resign-modal {
+  width:min(340px,calc(100vw - 28px))!important;
+  padding:16px!important;
+  border-radius:14px!important;
+}
+html body .modal.bc-resign-modal h2 {font-size:20px!important}
+html body .modal.bc-resign-modal .sub {margin:5px 0 14px!important}
+html body .modal.bc-resign-modal .bc-resign-actions {
+  display:flex!important;
+  flex-direction:row!important;
+  gap:8px!important;
+}
+html body .modal.bc-resign-modal .bc-resign-actions button {
+  min-width:0!important;
+  min-height:42px!important;
+  padding:7px 8px!important;
+  font-size:14px!important;
+  border-radius:9px!important;
+}
+html body #bcResignYes.btn {
+  background:#bd493f!important;
+  border-color:#d86255!important;
+}
+html body #bcResignYes.btn:hover {background:#d25447!important}
+html body .modal.bc-resign-modal.is-abort #bcResignYes.btn {
+  background:#a66b28!important;
+  border-color:#c68a42!important;
+  color:#fff!important;
+}
+html body .modal.bc-resign-modal.is-abort #bcResignYes.btn:hover {background:#b77930!important}
+html body.cockpit #playLive #liveRow #pResign.pux-ab {
+  background:#392b1b!important;
+  color:#ffd198!important;
+  border-color:#8e6636!important;
+}
+html body .gmsheet button[data-gs="resign"].pux-ab {
+  color:#ffd198!important;
+  border-color:#8e6636!important;
+}
+@media(max-width:340px) {
+  html body #v-jogar.setup #botList .bgrid {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body #v-jogar.setup #botList .bcard,
+  html body #v-jogar.setup #botList .bcard .bimg img.bc-cutout,
+  html body #v-jogar.setup #startBot,
+  html body #v-jogar.setup #mCtaGo {transition:none!important;transform:none!important}
+}
+
+/* Retratos sem aro e apresentação do adversário */
+html body #v-jogar.setup #botList .bcard .bimg {
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html body #v-jogar.setup #botStage {
+  display:grid!important;
+  grid-template-columns:70px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:12px!important;
+  padding:8px 0 12px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body #v-jogar.setup #botStage > img.bc-cutout {
+  grid-column:1!important;
+  grid-row:1!important;
+}
+html body #v-jogar.setup #botStage > div {
+  grid-column:2!important;
+  grid-row:1!important;
+  min-width:0!important;
+}
+html body:has(#v-jogar.setup:not([hidden])) #mCtaGo {
+  background:#82b84c!important;
+  color:#14210e!important;
+  border:1px solid #99c968!important;
+  box-shadow:0 2px 0 #527c31!important;
+}
+
+html body #v-jogar.setup #botStage > img.bc-cutout {
+  outline:0!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  background-image:none!important;
+  clip-path:none!important;
+}
+@media(max-width:700px) {
+  html body #v-jogar.setup #botStage {
+    width:auto!important;
+    margin:0 14px!important;
+  }
+}

@@ -49,23 +49,24 @@
     el.innerHTML='<header class="bc-map-head"><span>'+icon('graduation-cap')+'</span> Aprender</header>'+
       '<div class="bc-map-coach"><img src="'+coach.src()+'" alt="'+esc(coach.name)+'"><div class="bc-map-message" aria-live="polite"></div></div>'+
       '<div class="bc-map-scroll" tabindex="0" aria-label="Trilha de aulas"><div class="bc-map-board">'+blocks+'</div></div>'+
-      '<footer class="bc-map-footer"><strong class="bc-map-course"></strong><div><button type="button" class="bc-map-list" aria-label="Lista de aulas">'+icon('list')+'</button><button type="button" class="bc-map-start">Próxima aula</button></div></footer>';
+      '<footer class="bc-map-footer"><div class="bc-map-caption"><small class="bc-map-section-name"></small><strong class="bc-map-course"></strong></div><div class="bc-map-actions"><button type="button" class="bc-map-list" aria-label="Lista de aulas">'+icon('list')+'</button><button type="button" class="bc-map-start">Próxima aula</button></div></footer>';
     const scroll=el.querySelector('.bc-map-scroll'), msg=el.querySelector('.bc-map-message');
-    let picked=initial,previewTimer=0;
+    const steps=[...el.querySelectorAll('[data-bc-step]')];
+    let picked=-1,previewTimer=0,activeStep=null;
     function show(i,notify=true){
       if(!lessons[i])return;
+      if(picked===i)return;
       picked=i;
-      el.querySelectorAll('[data-bc-step]').forEach(b=>{
-        const active=+b.dataset.bcStep===i;
-        b.classList.toggle('is-active',active);
-        b.setAttribute('aria-pressed',String(active));
-      });
+      if(activeStep){activeStep.classList.remove('is-active');activeStep.setAttribute('aria-pressed','false')}
+      activeStep=steps.find(b=>+b.dataset.bcStep===i);
+      if(activeStep){activeStep.classList.add('is-active');activeStep.setAttribute('aria-pressed','true')}
       const tip=plain(lessons[i].t).split(/(?<=[.!?:])\s/)[0].replace(/:$/,'');
       msg.textContent=tip&&tip.length<=82?tip+(tip.endsWith('.')?'':'.'):plain(lessons[i].n);
-      el.querySelector('.bc-map-course').textContent=modules.find(m=>m[0]===lmod(lessons[i]))?.[1]||'Aulas';
+      el.querySelector('.bc-map-course').textContent=plain(lessons[i].n);
+      el.querySelector('.bc-map-section-name').textContent=modules.find(m=>m[0]===lmod(lessons[i]))?.[1]||'Aulas';
       if(notify){clearTimeout(previewTimer);previewTimer=setTimeout(()=>o.preview?.(i),120)}
     }
-    el.querySelectorAll('[data-bc-step]').forEach(b=>{
+    steps.forEach(b=>{
       const i=+b.dataset.bcStep;
       let touch=false;
       b.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch'||e.pointerType==='pen'});
