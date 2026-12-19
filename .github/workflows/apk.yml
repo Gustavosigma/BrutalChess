@@ -54,7 +54,7 @@ jobs:
                       builder.setColor(0xFFE8532F).setShowWhen(false).setCategory(Notification.CATEGORY_PROGRESS);
                       if (Build.VERSION.SDK_INT >= 31) builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
                       try { int li = getResources().getIdentifier("bc_large", "drawable", getPackageName()); if (li != 0) builder.setLargeIcon(android.graphics.BitmapFactory.decodeResource(getResources(), li)); } catch (Exception e) {}
-                      try { java.util.regex.Matcher pm = java.util.regex.Pattern.compile("(\\d{1,3})%").matcher(String.valueOf(title)); if (pm.find()) builder.setProgress(100, Math.min(100, Integer.parseInt(pm.group(1))), false); } catch (Exception e) {}'''
+                      try { java.util.regex.Matcher pm = java.util.regex.Pattern.compile("(\\\\d{1,3})%").matcher(String.valueOf(title)); if (pm.find()) builder.setProgress(100, Math.min(100, Integer.parseInt(pm.group(1))), false); } catch (Exception e) {}'''
           assert a in s
           open(p,'w').write(s.replace(a,add,1))
           PY
