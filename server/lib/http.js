@@ -2,6 +2,7 @@
 const http = require('http');
 const { HttpError } = require('./jobs');
 const { importGame } = require('./importer');
+const { serveSite } = require('./site');
 
 function rateLimiter(perMin) {
   const B = new Map();
@@ -45,6 +46,7 @@ function createServer({ jobs, cfg, log, pool, store, importFetch }) {
     cors(req, res);
     try {
       if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+      if (cfg.serveSite && serveSite(req, res, p)) return;
       if (req.method === 'GET' && p === '/health') {
         const m = process.memoryUsage();
         return send(res, 200, { ok: !jobs.stopping, engine: pool.id, engines: pool.engines.length, restarts: pool.engines.reduce((a, e) => a + e.restarts, 0),

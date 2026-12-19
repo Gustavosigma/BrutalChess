@@ -2,6 +2,7 @@
 <meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
+<link rel="stylesheet" href="dev/experience.css?v=1">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5752,7 +5753,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
        <label class="f">Período</label>
        <div class="seg" id="xPer"><button data-p="1m">Este mês</button><button data-p="3m">3 meses</button><button data-p="6m">6 meses</button><button data-p="12m">1 ano</button><button class="on" data-p="all">Tudo</button></div>
        <label class="f" style="margin-top:0">Limite de partidas</label>
-       <div class="seg" id="xN"><button data-n="100">100</button><button data-n="500">500</button><button data-n="1500">1500</button><button class="on" data-n="99999">Sem limite</button></div>
+       <div class="seg" id="xN"><button class="on" data-n="50">50</button><button data-n="100">100</button><button data-n="500">500</button><button data-n="1500">1500</button><button data-n="99999">Sem limite</button></div>
        <label class="f">Enviar arquivo .pgn</label>
        <p class="small mut" style="margin-top:0">Se a busca automática não funcionar (no app do Claude ela é bloqueada), baixe suas partidas e envie o arquivo.</p>
        <div class="row"><a class="btn blue" id="xDl" href="#" target="_blank" rel="noopener"><svg class="i" data-i="download"></svg>Baixar minhas partidas</a><label class="btn" for="xFile"><svg class="i" data-i="upload"></svg>Enviar arquivo .pgn</label><input type="file" id="xFile" accept=".pgn,.txt" hidden></div>
@@ -5925,4 +5926,5 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <canvas id="fx"></canvas>
 
 <script>if(window.Capacitor)document.write('<script src="apkver.js" onerror="this.remove()"><\/script>')</script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=2570d74e"></script>
+<script src="app.js?v=b3c53d13"></script>
+<script src="dev/experience.js?v=1"></script>

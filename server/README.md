@@ -1,12 +1,28 @@
 # BrutalChess analysis server
 
-Optional server-side game review. The site keeps working without it: the browser only uses the server when a URL is configured (see *Frontend*). No npm dependencies: Node 22.5+ built-ins (`http`, `node:sqlite`, `vm`, `child_process`) and a native Stockfish.
+## wifi gratis
+
+Para fazer a revisão profunda no computador e acompanhar pelo navegador do celular, use o Wi-Fi da mesma rede.
+
+1. No Windows de 64 bits, instale o Node.js 22.13 ou superior e obtenha uma cópia completa do repositório.
+2. Abra a pasta `server` e execute **Iniciar análise Wi-Fi.cmd**. Na primeira execução, o iniciador baixa o Stockfish 18 oficial no computador.
+3. Abra no navegador do celular um dos endereços exibidos no computador. Mantenha o computador e o iniciador ligados durante a análise.
+
+O computador calcula as posições e o celular recebe o progresso e o resultado. A hospedagem estática do GitHub Pages não executa Stockfish no servidor. O iniciador funciona na rede local e não exige serviço pago. Em outros sistemas, configure `STOCKFISH_PATH` com o executável nativo do Stockfish 18 e execute `node server/lan.js` na raiz do projeto.
+
+O modo econômico do navegador móvel e do APK usa Stockfish 18 lite, uma rede neural menor, uma thread, hash de 16 MB e uma linha principal. A revisão econômica percorre as posições em profundidade 18, com pausa de 100 ms. A rede lite é menos forte que a completa. Para a revisão mais profunda, use o computador na rede.
+
+O Raio-X começa com 50 partidas e usa profundidade 15, uma instância e pausa de 50 ms entre partidas. Os brilhantes encontrados na varredura são candidatos. Abra a partida para conferir com a revisão profunda.
+
+O motor interativo aguarda 500 ms no celular depois de uma mudança de posição e reutiliza avaliações recentes por FEN. A busca interativa tem limite de 250 ms ou profundidade 18. A revisão completa segue seu próprio orçamento de busca.
+
+Optional server-side game review. The LAN launcher serves the site and the analysis API together. For another server, configure its URL as described below. No npm dependencies: Node 22.13+ built-ins (`http`, `node:sqlite`, `vm`, `child_process`) and a native Stockfish.
 
 ## How it works
 
 - **One classifier.** `lib/shared.js` cuts the review code out of `dev/index.full.html` at startup (PGN parsing, opening book, `evalTwo` two-pass search, `classify`/`classifyCore`, expected points, accuracy, the link parser `ANL.of`) and runs it in a `vm` context together with `chess.min.js`. Nothing is copied; changing the frontend changes the server after a restart. If an anchor moves, startup fails loudly (and `test/shared.test.js` catches it).
-- **Engine pool.** `ENGINES` native Stockfish processes (default and max `cpus − 1`), UCI, `Threads`/`Hash` configurable, `ucinewgame` before each position and `go nodes N`, so one thread gives deterministic results. Each search has a timeout (`stop`, then kill and restart). A crashed engine is restarted and the job is retried.
-- **Two stages per game.** QUICK (50k/100k nodes per position, `preliminary: true`) then FULL (300k/1M, the same budget as the browser, authoritative). Both go through the same `evalTwo` + `classify` as the browser.
+- **Motor único.** O servidor usa um processo Stockfish, até duas threads, hash de 64 MB e uma linha principal. As buscas alternativas são feitas em sequência.
+- **Duas etapas.** A prévia usa 50 mil e 100 mil nós. A revisão profunda usa 100 mil e 1 milhão, com busca adicional nos lances críticos.
 - **Jobs.** Each POST gets its own id and secret token. Games are deduplicated by `sha256(start FEN + moves + Elo/time control/rating + budgets + engine + classifier version)`: a second request for the same game attaches to the running work or gets the stored result at once. Limits: global queue size, games analysed at once, active jobs per IP, POSTs per minute per IP. Cancellation stops the work when no job still wants it. Everything is in SQLite; after a crash or restart, unfinished jobs resume (positions already analysed come from the cache). SIGTERM stops accepting requests, stops the work, leaves jobs queued for the next start and exits.
 - **Position cache.** Key: FEN (pieces, side, castling, en passant; move counters ignored) + engine name + NNUE nets + node budget + MultiPV + threads/hash + classifier version. Hits and misses are counted (`/health`, and per stage in each result).
 - **Access.** Results are readable only with the job token (`Authorization: Bearer …`, or `?token=` for EventSource). Tokens are stored hashed. Logs are JSON lines without PGNs, tokens or query strings.
@@ -29,14 +45,14 @@ npm run bench             # real numbers -> BENCH.md
 |---|---|---|
 | `PORT`, `HOST` | `8787`, `0.0.0.0` | |
 | `STOCKFISH_PATH` | `server/bin/stockfish` | |
-| `ENGINES` | `cpus − 1` (min 1) | engine processes; capped at `cpus − 1` |
-| `THREADS`, `HASH_MB` | `1`, `32` | per engine; Threads > 1 is faster but not deterministic |
+| Engine processes | `1` | Uma única instância |
+| `THREADS`, `HASH_MB` | `2`, `64` | Máximo de duas threads e 64 MB |
 | `QUICK_NODES`, `QUICK_DEEP_NODES` | `50000`, `100000` | QUICK budget (pass 1 / critical positions) |
-| `FULL_NODES`, `FULL_DEEP_NODES` | `300000`, `1000000` | FULL budget (same as the browser) |
+| `FULL_NODES`, `FULL_DEEP_NODES` | `100000`, `1000000` | FULL budget (same as the browser) |
 | `SEARCH_TIMEOUT_MS` | `60000` | per position |
 | `DB_PATH` | `server/data/brutal.db` | SQLite file (jobs, results, position cache) |
 | `MAX_PGN_BYTES`, `MAX_PLIES` | `65536`, `600` | input limits |
-| `MAX_CONCURRENT` | `2` | games analysed at once (they share the pool) |
+| Concurrent games | `1` | Uma partida por vez |
 | `MAX_QUEUE` | `100` | waiting games before 503 |
 | `PER_IP_ACTIVE` | `2` | queued + running jobs per IP |
 | `RATE_PER_MIN` | `12` | POST /jobs and /import per IP per minute |

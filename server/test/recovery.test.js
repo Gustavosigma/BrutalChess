@@ -17,7 +17,7 @@ function server(db, sf) {
 const api = (base, m, p, body, token) => fetch(base + p, { method: m, headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: body && JSON.stringify(body) }).then(r => r.json());
 const until = async (f, ms = 20000) => { const t = Date.now(); for (;;) { const v = await f(); if (v) return v; if (Date.now() - t > ms) throw new Error('timeout'); await new Promise(r => setTimeout(r, 50)); } };
 
-test('crash (SIGKILL) mid-analysis: job resumes after restart with the same id and token', async () => {
+test('crash (SIGKILL) mid-analysis: job resumes after restart with the same id and token', { skip: process.platform === 'win32' && 'Requires POSIX signals' }, async () => {
   const db = tmpDb(), sf = fake({ FAKE_SF_DELAY: '30' });
   const a = server(db, sf), base = await a.ready;
   const j = await api(base, 'POST', '/jobs', { pgn: PGN.ruy });
@@ -30,7 +30,7 @@ test('crash (SIGKILL) mid-analysis: job resumes after restart with the same id a
   b.kill('SIGTERM'); assert.strictEqual((await b.done).code, 0);
 });
 
-test('graceful shutdown (SIGTERM): exits 0 fast, unfinished job resumes on next start, no secrets in logs', async () => {
+test('graceful shutdown (SIGTERM): exits 0 fast, unfinished job resumes on next start, no secrets in logs', { skip: process.platform === 'win32' && 'Requires POSIX signals' }, async () => {
   const db = tmpDb(), sf = fake({ FAKE_SF_DELAY: '40' });
   const a = server(db, sf), base = await a.ready;
   const j = await api(base, 'POST', '/jobs', { pgn: PGN.ruy });

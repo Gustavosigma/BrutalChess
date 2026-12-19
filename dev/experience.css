@@ -1,0 +1,67 @@
+/* Personal coaching and the lesson path */
+.bc-personal-coach{display:flex;align-items:center;gap:12px;padding:12px;margin-top:14px;border:1px solid var(--ln);border-radius:16px;background:var(--s2)}
+.bc-personal-coach img,.bc-coach-option img{width:52px;height:52px;object-fit:cover;border-radius:13px;flex:none}
+.bc-personal-coach>div,.bc-coach-option span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bc-personal-coach>div{flex:1}
+.bc-personal-coach small,.bc-personal-coach span,.bc-coach-option small{color:var(--mut);font-size:12px}
+.bc-personal-coach b,.bc-coach-option b{font-size:16px;color:var(--ink)}
+.bc-coach-modal{width:min(460px,calc(100vw - 24px))}
+.bc-coach-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.bc-coach-head h2{margin:0 0 4px}
+.bc-coach-head p{margin:0;color:var(--mut)}
+.bc-coach-options{display:grid;gap:8px;margin:18px 0}
+.bc-coach-option{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:15px;padding:5px;background:var(--s2)}
+.bc-coach-option.chosen{border-color:var(--g)}
+.bc-coach-option button{color:var(--ink);border:0;background:transparent;cursor:pointer}
+.bc-coach-option [data-coach-pick]{display:flex;align-items:center;gap:12px;text-align:left;flex:1;min-width:0;padding:4px}
+.bc-coach-listen{min-width:44px;min-height:44px;border-radius:10px}
+.bc-coach-listen:hover{background:var(--s3)}
+.bc-coach-picker>[data-coach-lessons]{width:100%}
+.bc-path{display:flex!important;flex-direction:column!important;gap:12px!important}
+.bc-path-head{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--ln);border-radius:18px;background:var(--s2)}
+.bc-path-head>div{flex:1;min-width:0}
+.bc-path-head b{display:block;color:var(--ink);font-size:18px}
+.bc-path-head small{display:block;color:var(--mut);margin:3px 0 9px}
+.bc-path-track,.bc-path-meter{height:5px;overflow:hidden;background:var(--s3);border-radius:8px}
+.bc-path-track i,.bc-path-meter i{display:block;height:100%;border-radius:inherit;background:var(--g)}
+.bc-path-module{display:block!important;border:1px solid var(--ln)!important;border-radius:17px!important;background:var(--s2)!important;overflow:hidden;box-shadow:none!important}
+.bc-path-module .lmh{display:flex!important;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px!important;background:transparent!important;border:0!important;color:var(--ink);cursor:pointer}
+.bc-path-module .lmi{display:grid;place-items:center;width:42px;height:42px;flex:none;color:var(--uc);border-radius:13px;background:color-mix(in srgb,var(--uc) 16%,transparent)}
+.bc-path-module .lmt{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.bc-path-module .lmt b{font-size:16px}
+.bc-path-module .lmt small{font-size:12px;color:var(--mut);line-height:1.4}
+.bc-path-module .lmc{font-size:12px;color:var(--mut);white-space:nowrap}
+.bc-path-module .bc-lm-arrow{display:grid;place-items:center;width:24px;color:var(--mut);transition:transform .18s}
+.bc-path-module.open .bc-lm-arrow{transform:rotate(180deg)}
+.bc-path-meter{margin:0 14px 12px;height:3px}
+.bc-path-meter i{background:var(--uc)}
+.bc-path-module:not(.open) .lessons{display:none!important}
+.bc-path-module.open .lessons{display:flex!important;flex-direction:column!important;gap:0!important;padding:2px 14px 13px 25px!important}
+.bc-path-module .lesson{position:relative;display:flex!important;align-items:center;gap:10px;min-height:49px;width:100%;text-align:left;border:0!important;background:transparent!important;color:var(--ink);padding:5px 8px 5px 22px!important;border-radius:10px!important}
+.bc-path-module .lesson::before{content:"";position:absolute;left:2px;top:0;bottom:0;width:2px;background:var(--ln)}
+.bc-path-module .lesson:last-child::before{bottom:50%}
+.bc-path-module .lesson:first-child::before{top:50%}
+.bc-path-module .lesson .bc-step-dot{position:absolute;left:-3px;top:calc(50% - 6px);width:12px;height:12px;border:2px solid var(--mut);background:var(--s2);border-radius:50%;z-index:1}
+.bc-path-module .lesson.dn .bc-step-dot{border-color:var(--g);background:var(--g)}
+.bc-path-module .lesson.nx .bc-step-dot{border-color:var(--uc);background:var(--uc)}
+.bc-path-module .lesson span.bc-step-title{display:flex;flex:1;align-items:center;gap:8px;font-weight:650}
+.bc-step-title small{color:var(--mut);font-size:11px;font-weight:500}
+.bc-path-module .lesson.nx{background:var(--s3)!important}
+.bc-path-module .lesson .go{color:var(--g);font-size:11px}
+.bc-path-module .lesson .ok{color:var(--g)}
+.hx-ufo-flight{position:absolute!important;inset:-10%!important;width:120%!important;height:120%!important;overflow:visible;pointer-events:none;z-index:12}
+@media(max-width:600px){
+ .bc-path-head{padding:12px;gap:8px;flex-wrap:wrap}
+ .bc-path-head .btn{width:100%}
+ .bc-path-module .lmh{padding:11px!important;gap:8px}
+ .bc-path-module .lmi{width:35px;height:35px}
+ .bc-path-module.open .lessons{padding-left:18px!important}
+ .bc-personal-coach{padding:9px;gap:9px}
+ .bc-personal-coach img{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){.bc-path-module .bc-lm-arrow{transition:none}}
+.bc-eco-note{padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--s2);color:var(--mut);font-size:13px;line-height:1.45}
+@media(max-width:700px),(pointer:coarse){
+ #xN button:not([data-n="50"]){display:none!important}
+ .hx-ufo-flight{filter:none!important}
+}

@@ -10,8 +10,8 @@ const PGN = {
   fool: '1. f3 e5 2. g4 Qh4# 0-1',
 };
 /* engine binary = shell wrapper that fixes the fake engine's env, so restarted engines behave the same */
-const fake = env => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'bcsf-')), f = path.join(d, 'sf');
-  fs.writeFileSync(f, '#!/bin/sh\n' + Object.entries(env).map(([k, v]) => `export ${k}=${v}`).join('\n') + `\nexec "${process.execPath}" "${FAKE}"\n`, { mode: 0o755 }); return f; };
+const fake = env => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'bcsf-')), f = path.join(d, 'sf.js');
+  fs.writeFileSync(f, Object.entries(env).map(([k, v]) => 'process.env[' + JSON.stringify(k) + ']=' + JSON.stringify(v) + ';').join('\n') + '\nrequire(' + JSON.stringify(FAKE) + ');\n'); return f; };
 const tmpDb = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'bcsrv-')), 'db.sqlite');
 async function app(over = {}) {
   const a = await start({ port: 0, host: '127.0.0.1', db: ':memory:', stockfish: FAKE, engines: 2, bookNet: false, retryBaseMs: 50, ...over });

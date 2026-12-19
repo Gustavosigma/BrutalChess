@@ -40,6 +40,7 @@ function compile() {
 function context({ rating = 0, evdb = null, net = process.env.BOOK_NET !== '0' } = {}) {
   const g = {
     console, URL, atob, btoa, setTimeout, clearTimeout, AbortController, TextEncoder,
+    performance: require('node:perf_hooks').performance, window: {},
     fetch: net ? fetch : undefined,
     S: { cr: +rating || 0 },
     EVC: new Map(),

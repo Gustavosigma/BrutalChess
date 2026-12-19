@@ -115,7 +115,7 @@ class Jobs extends EventEmitter {
     this.emit('job:' + id, { type: 'status', status: j.status, stage: j.stage, progress: Math.round(j.progress), error: j.error || null });
   }
   progress(w, stage, pct) {
-    const p = stage === 'quick' ? pct * .3 : 30 + pct * .7, now = Date.now();
+    const p = Math.max(1, stage === 'quick' ? pct * .3 : 30 + pct * .7), now = Date.now();
     if (now - (w.lastEmit || 0) < 250 && pct < 100) return; w.lastEmit = now;
     const save = now - (w.lastSave || 0) > 2000; if (save) w.lastSave = now;
     for (const id of w.jobs) { if (save) { const j = this.store.job(id); if (j && ACTIVE.has(j.status)) { j.progress = p; this.store.updateJob(j); } } this.emit('job:' + id, { type: 'progress', stage, progress: Math.round(p) }); }
@@ -124,7 +124,11 @@ class Jobs extends EventEmitter {
   /* ---------- the analysis itself: shared evalTwo + classify, two budgets ---------- */
   evdb(w) {
     const c = this.cfg, eng = this.pool.id, st = this.store, S = this.stats;
-    const k = key => { const [, b, ...f] = key.split('|'); return [fen4(f.join('|')), eng, b, 'mpv' + (b.endsWith('d') ? 3 : 2), 't' + c.threads + 'h' + c.hash, 'c' + this.clsv].join('|'); };
+    const k = key => {
+      const p = key.split('|');
+      if (p[0] === 'bc-eval-v4') { const fen = p.pop(); return [fen, eng, p.join('|'), 't' + c.threads + 'h' + c.hash, 'c' + this.clsv].join('|'); }
+      const [, b, ...f] = p; return [fen4(f.join('|')), eng, b, 'mpv' + (b.endsWith('d') ? 3 : 2), 't' + c.threads + 'h' + c.hash, 'c' + this.clsv].join('|');
+    };
     return {
       get: async key => { const v = st.pos(k(key)); if (v) { S.hits++; w.hits++; } else { S.misses++; w.misses++; } return v; },
       put: async (key, v) => { st.putPos(k(key), v); if (++S.puts % 1000 === 0 && st.posCount() > c.cacheMax) st.trimPos(Math.round(c.cacheMax * .1)); },

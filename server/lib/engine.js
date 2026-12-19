@@ -11,7 +11,8 @@ class Engine {
   start() {
     if (this.ready) return this.ready;
     this.ready = new Promise((res, rej) => {
-      const p = this.proc = spawn(this.bin, [], { stdio: ['pipe', 'pipe', 'ignore'] });
+      const js = /\.js$/i.test(this.bin);
+      const p = this.proc = spawn(js ? process.execPath : this.bin, js ? [this.bin] : [], { stdio: ['pipe', 'pipe', 'ignore'] });
       let boot = 0; const nets = new Set();
       const t = setTimeout(() => { rej(new Error('engine boot timeout')); this.kill(); }, 30000);
       p.on('error', e => { clearTimeout(t); this.ready = null; rej(e); });
@@ -19,7 +20,7 @@ class Engine {
       readline.createInterface({ input: p.stdout }).on('line', l => {
         if (boot < 3) {
           if (l.startsWith('id name ')) this.name = l.slice(8).trim();
-          else if (l === 'uciok') { boot = 1; this.send(`setoption name Threads value ${this.threads}`); this.send(`setoption name Hash value ${this.hash}`); this.send('isready'); }
+          else if (l === 'uciok') { boot = 1; this.send('setoption name Threads value ' + this.threads); this.send('setoption name Hash value ' + this.hash); this.send('setoption name MultiPV value 1'); this.send('setoption name UCI_ShowWDL value true'); this.send('isready'); }
           else if (l === 'readyok' && boot === 1) { boot = 2; this.send('position startpos'); this.send('go depth 1'); }
           else if (boot === 2 && /NNUE evaluation using (\S+)/.test(l)) nets.add(l.match(/NNUE evaluation using (\S+)/)[1]);
           else if (boot === 2 && l.startsWith('bestmove')) { boot = 3; clearTimeout(t); this.nets = [...nets]; res(true); this.pump(); }
@@ -36,10 +37,12 @@ class Engine {
   pump() {
     if (this.cur || !this.q.length || !this.proc) return;
     const j = this.cur = this.q.shift(); j.lines = []; const o = j.o;
-    this.send('setoption name MultiPV value ' + (o.multipv || 1));
+    this.send('stop');
+    this.send('setoption name MultiPV value 1');
     if (o.fresh) this.send('ucinewgame');
     this.send('position fen ' + j.fen);
-    this.send(o.nodes ? 'go nodes ' + o.nodes : o.movetime && !o.depth ? 'go movetime ' + o.movetime : 'go depth ' + (o.depth || 12) + (o.movetime ? ' movetime ' + o.movetime : ''));
+    this.send((o.nodes ? 'go nodes ' + o.nodes : o.movetime && !o.depth ? 'go movetime ' + o.movetime : 'go depth ' + (o.depth || 12) + (o.movetime ? ' movetime ' + o.movetime : '')) +
+      (o.searchmoves?.length ? ' searchmoves ' + o.searchmoves.join(' ') : ''));
     j.timer = setTimeout(() => {
       this.send('stop');
       j.timer = setTimeout(() => { this.log && this.log.warn('engine hung, killing', { fen: j.fen }); this.kill(); }, 2000);

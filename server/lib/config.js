@@ -4,17 +4,18 @@ const E = process.env, num = (k, d) => (E[k] != null && E[k] !== '' && isFinite(
 module.exports = () => ({
   port: num('PORT', 8787),
   host: E.HOST || '0.0.0.0',
+  serveSite: E.SERVE_SITE === '1',
   stockfish: E.STOCKFISH_PATH || path.join(__dirname, '..', 'bin', 'stockfish'),
-  engines: Math.max(1, Math.min(Math.max(1, os.cpus().length - 1), num('ENGINES', 64))),
-  threads: num('THREADS', 1),          /* 1 = deterministic, same result as the browser */
-  hash: num('HASH_MB', 32),            /* browser SF18 uses 32 MB per engine */
+  engines: 1,
+  threads: Math.max(1, Math.min(2, num('THREADS', 2))),
+  hash: Math.max(16, Math.min(64, num('HASH_MB', 64))),
   quick: [num('QUICK_NODES', 50000), num('QUICK_DEEP_NODES', 100000)],
-  full: [num('FULL_NODES', 300000), num('FULL_DEEP_NODES', 1000000)], /* = ANB in dev/index.full.html */
+  full: [num('FULL_NODES', 100000), num('FULL_DEEP_NODES', 1000000)], /* = ANB in dev/index.full.html */
   searchTimeoutMs: num('SEARCH_TIMEOUT_MS', 60000),
   db: E.DB_PATH || path.join(__dirname, '..', 'data', 'brutal.db'),
   maxPgnBytes: num('MAX_PGN_BYTES', 64 * 1024),
   maxPlies: num('MAX_PLIES', 600),
-  maxConcurrent: num('MAX_CONCURRENT', 2),   /* games analysed at the same time (they share the engine pool) */
+  maxConcurrent: 1,
   maxQueue: num('MAX_QUEUE', 100),
   perIpActive: num('PER_IP_ACTIVE', 2),
   ratePerMin: num('RATE_PER_MIN', 12),

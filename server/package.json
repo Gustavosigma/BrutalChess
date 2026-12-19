@@ -4,10 +4,10 @@
   "private": true,
   "description": "Server-side game analysis for BrutalChess (native Stockfish + the frontend's own classifier)",
   "main": "index.js",
-  "engines": { "node": ">=22.5" },
+  "engines": { "node": ">=22.13" },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning index.js",
-    "test": "node --disable-warning=ExperimentalWarning --test 'test/*.test.js'",
+    "test": "node --disable-warning=ExperimentalWarning --test test/shared.test.js test/cache.test.js test/import.test.js test/queue.test.js test/recovery.test.js test/e2e.test.js test/site.test.js",
     "bench": "node --disable-warning=ExperimentalWarning test/bench.js"
   }
 }
