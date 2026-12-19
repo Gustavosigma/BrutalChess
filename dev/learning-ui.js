@@ -6,75 +6,80 @@
   const $=s=>document.querySelector(s);
   const coaches=window.bcCoaches||[];
   const current=()=>window.bcCoachCurrent();
-  const names={base:'Fundamentos',mates:'Xeques-mates',tat:'Táticas',fin:'Finais',peoes:'Peões',foco:'Cálculo'};
-  const colors={base:'#78ad4d',mates:'#d96a5c',tat:'#508bc4',fin:'#d9a344',peoes:'#41aa94',foco:'#9d78c8'};
-  const pieces=[
-    '<circle cx="48" cy="19" r="9"/><path d="M40 28h16l-2 8 5 10H37l5-10z"/>',
-    '<path d="M36 45l4-13-5-6 11-15 9 2 7 8-3 9-9-3-5 5 10 13z"/><circle cx="51" cy="20" r="1.7" fill="#586269" stroke="none"/>',
-    '<path d="M35 13h7v6h4v-6h6v6h4v-6h7l-3 14-4 3 3 15H37l3-15-4-3z"/>',
-    '<path d="M48 9c-9 8-15 15-11 22 2 4 7 5 8 8l-7 7h22l-7-7c1-3 6-4 8-8 4-7-2-14-13-22z"/><path d="M45 16l10 12" fill="none" stroke="#69747a" stroke-width="2"/>',
-    '<path d="M34 19l6 12-2 14h22l-2-14 6-12-11 8-5-13-5 13z"/><circle cx="34" cy="17" r="3"/><circle cx="48" cy="12" r="3"/><circle cx="64" cy="17" r="3"/>',
-    '<path d="M45 8h6v5h5v5h-5v5c10 3 15 8 10 15l-3 7H38l-3-7c-5-7 0-12 10-15v-5h-5v-5h5z"/>'
-  ];
-  let artId=0;
-  function tile(i,k,state,name){
-    const c=colors[k]||colors.base, id=++artId;
-    const word=plain(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-    const match=['peao','cavalo','torre','bispo','dama','rei'].findIndex(w=>new RegExp('\\b'+w+'\\b').test(word));
-    const p=pieces[match>=0?match:(i+Object.keys(names).indexOf(k))%6];
-    return '<svg class="bc-tile-art" viewBox="0 0 96 77" aria-hidden="true"><defs>'+
-      '<linearGradient id="bcTop'+id+'" x2=".8" y2="1"><stop stop-color="'+c+'"/><stop offset="1" stop-color="#394b42"/></linearGradient>'+
-      '<linearGradient id="bcPiece'+id+'" x2=".85" y2="1"><stop stop-color="#fffdf2"/><stop offset="1" stop-color="#a8b0ad"/></linearGradient></defs>'+
-      '<ellipse cx="48" cy="65" rx="39" ry="6" fill="#111a13" opacity=".36"/>'+
-      '<path d="M7 51l41 18 41-18v6L48 76 7 57z" fill="#26392c"/>'+
-      '<path d="M7 51l41-19 41 19-41 19z" fill="url(#bcTop'+id+')" stroke="'+c+'" stroke-width="1.3"/>'+
-      '<g fill="url(#bcPiece'+id+')" stroke="#6e7973" stroke-width="1.25" stroke-linejoin="round">'+p+
-      '<path d="M37 43h22l3 5-2 3H36l-2-3z"/></g>'+
-      (state==='done'?'<circle cx="78" cy="47" r="8" fill="#83bd4e"/><path d="m74 47 3 3 5-6" stroke="#152a14" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+
-      '</svg>';
-  }
   const plain=t=>String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  const palette={base:'#f57929',mates:'#9675ef',tat:'#f57929',fin:'#43b4a1',peoes:'#83b54e',foco:'#588dd5'};
+const iconNames=['bullseye','crossed_swords','crown','chess_pawn','graduation_cap','shield','compass','brain','books','chart_increasing','castle','gear'];
+    function artIcon(l,j){
+      const n=plain(l.n).toLowerCase();
+      const piece=/torre/.test(n)?'rook':/bispo/.test(n)?'bishop':/cavalo/.test(n)?'knight':/dama/.test(n)?'queen':/\brei\b/.test(n)?'king':/peão|peao/.test(n)?'pawn':null;
+      if(piece)return 'dev/lesson-art/icons/piece-'+piece+'.webp';
+      const k=/torre/.test(n)?10:/dama|\brei\b/.test(n)?2:/peão|peao/.test(n)?3:/mate|xeque/.test(n)?0:/defesa|defender/.test(n)?5:/ataque|tática|garfo/.test(n)?1:/roque/.test(n)?10:/bispo|cavalo/.test(n)?6:j===0?4:(j+4)%iconNames.length;
+      return 'dev/lesson-art/icons/'+iconNames[k]+'-ivory.png';
+    }
   window.bcRenderLearningPath=(el,o)=>{
     const {lessons,modules,lmod,progress,open}=o;
-    let key=el.dataset.bcCourse||lmod(lessons.find(l=>!progress[l.id])||lessons[0]);
-    if(!modules.some(m=>m[0]===key))key=modules[0][0];
-    const selected=()=>lessons.map((l,i)=>({l,i})).filter(x=>lmod(x.l)===key);
-    function draw(){
-      const list=selected(),m=modules.find(x=>x[0]===key),done=list.filter(x=>progress[x.l.id]).length;
-      const next=list.find(x=>!progress[x.l.id])||list[0];
-      let picked=next?.i;
-      el.className='bc-learn-path';el.dataset.bcCourse=key;
-      el.innerHTML='<div class="bc-course-tabs" role="tablist" aria-label="Cursos">'+modules.map(([k,n],j)=>
-        '<button type="button" role="tab" aria-selected="'+(k===key)+'" data-bc-course="'+k+'" style="--course:'+colors[k]+'"><span>'+String(j+1).padStart(2,'0')+'</span>'+esc(names[k]||n)+'</button>').join('')+'</div>'+
-        '<div class="bc-learn-layout"><section class="bc-route"><div class="bc-route-title"><div><small>Curso '+(modules.findIndex(x=>x[0]===key)+1)+' de '+modules.length+'</small><h3>'+esc(m[1])+'</h3><p>'+esc(m[2])+'</p></div><b>'+done+'/'+list.length+'</b></div>'+
-        '<div class="bc-route-meter"><i style="width:'+(list.length?100*done/list.length:0)+'%"></i></div>'+
-        '<div class="bc-route-tiles">'+list.map(({l,i},j)=>{
-          const st=progress[l.id]?'done':i===next?.i?'next':'ready';
-          const dx=[0,-57,0,57][j%4];
-          return '<div class="bc-route-row" style="--dx:'+dx+'px;--course:'+colors[key]+'"><button type="button" class="bc-step '+st+(i===picked?' active':'')+'" data-bc-step="'+i+'" aria-label="Aula '+(j+1)+': '+esc(l.n)+(st==='done'?', concluída':'')+'">'+tile(i,key,st,l.n)+'</button><span class="bc-step-name" style="--labeldx:'+dx+'px">'+esc(l.n)+'</span></div>';
-        }).join('')+'</div></section>'+
-        '<aside class="bc-lesson-preview"><div class="bc-preview-person"><img src="'+(current().src())+'" alt=""><span><small>Seu treinador</small><b>'+esc(current().name)+'</b></span></div>'+
-        '<div class="bc-preview-bubble" aria-live="polite"><small class="bc-preview-status"></small><h3 class="bc-preview-name"></h3><p class="bc-preview-text"></p></div>'+
-        '<button type="button" class="btn pri wide bc-start-lesson">'+icon('play')+'<span>Começar aula</span></button></aside></div>';
-      const show=(i,focus=false)=>{
-        if(!lessons[i])return;picked=i;
-        el.querySelectorAll('[data-bc-step]').forEach(b=>{b.classList.toggle('active',+b.dataset.bcStep===i);b.setAttribute('aria-pressed',String(+b.dataset.bcStep===i))});
-        el.querySelector('.bc-preview-status').textContent=progress[lessons[i].id]?'Aula concluída':'Aula '+(list.findIndex(x=>x.i===i)+1)+' de '+list.length;
-        el.querySelector('.bc-preview-name').textContent=lessons[i].n;
-        el.querySelector('.bc-preview-text').textContent=plain(lessons[i].t).slice(0,180)||plain(m[2]);
-        el.querySelector('.bc-start-lesson span').textContent=progress[lessons[i].id]?'Repetir aula':'Começar aula';
-        o.preview?.(i);
-      };
-      el.querySelectorAll('[data-bc-step]').forEach(b=>{
-        b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(+b.dataset.bcStep)});
-        b.addEventListener('focus',()=>show(+b.dataset.bcStep));
-        b.addEventListener('click',()=>{show(+b.dataset.bcStep);if(matchMedia('(hover:none)').matches)el.querySelector('.bc-lesson-preview')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-      });
-      el.querySelectorAll('[data-bc-course]').forEach(b=>b.onclick=()=>{key=b.dataset.bcCourse;draw();el.querySelector('[data-bc-course="'+key+'"]').focus({preventScroll:true})});
-      el.querySelector('.bc-start-lesson').onclick=()=>{if(picked!=null)open(picked)};
-      if(picked!=null)show(picked);
+    if(el.id==='lessonList'){
+      el.className='bc-course-list';
+      el.innerHTML=modules.map(([k,n,d])=>{
+        const list=lessons.map((l,i)=>({l,i})).filter(x=>lmod(x.l)===k);
+        if(!list.length)return '';
+        return '<section style="--course:'+palette[k]+'"><h3>'+esc(n)+'</h3><p>'+esc(d)+'</p>'+list.map(({l,i},j)=>'<button type="button" data-lesson="'+i+'"><span><img src="'+artIcon(l,j)+'" alt=""></span>'+esc(l.n)+(progress[l.id]?'<b>✓</b>':'')+'</button>').join('')+'</section>';
+      }).join('');
+      el.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>open(+b.dataset.lesson));
+      return;
     }
-    draw();
+    const currentLesson=lessons.findIndex(l=>!progress[l.id]);
+    const initial=currentLesson<0?0:currentLesson;
+    const art=window.bcLessonArt;
+    const coach=current();
+    el.className='bc-map-shell';
+    const blocks=modules.slice().reverse().map(([k,n])=>{
+      const list=lessons.map((l,i)=>({l,i})).filter(x=>lmod(x.l)===k);
+      const a=art?.[k];if(!list.length||!a)return '';
+      const place=r=>'left:'+r[0]+'%;top:'+r[1]+'%;width:'+r[2]+'%;height:'+r[3]+'%';
+      return '<section class="bc-map-unit" style="--course:'+palette[k]+'">'+
+        '<div class="bc-map-section"><small>Seção</small><strong>'+esc(n)+'</strong></div>'+
+        '<div class="bc-map-art" style="aspect-ratio:'+a.ratio.join('/')+'">'+
+        '<img class="bc-map-ground" src="dev/lesson-art/board-'+k+'.webp" alt="" loading="lazy">'+
+        a.pieces.map((p,j)=>'<img class="bc-art-piece" src="dev/lesson-art/'+p.name+'" alt="" loading="lazy" style="'+place(p.rect)+';--delay:'+(-j*1.3)+'s">').join('')+
+        list.map(({l,i},j)=>{
+          const p=a.plates[l.id];if(!p)return '';
+          return '<button type="button" class="bc-map-step'+(progress[l.id]?' is-done':'')+(i===currentLesson?' is-next':'')+'" data-bc-step="'+i+'" style="'+place(p.rect)+'" aria-label="'+esc(l.n)+(progress[l.id]?', concluída':'')+'">'+
+            '<img class="bc-art-plate" src="dev/lesson-art/'+p.name+'" alt="" loading="lazy">'+
+            '<img class="bc-art-icon" src="'+artIcon(l,j)+'" alt="" loading="lazy"></button>';
+        }).join('')+'</div></section>';
+    }).join('');
+    el.innerHTML='<header class="bc-map-head"><span>'+icon('graduation-cap')+'</span> Aprender</header>'+
+      '<div class="bc-map-coach"><img src="'+coach.src()+'" alt="'+esc(coach.name)+'"><div class="bc-map-message" aria-live="polite"></div></div>'+
+      '<div class="bc-map-scroll" tabindex="0" aria-label="Trilha de aulas"><div class="bc-map-board">'+blocks+'</div></div>'+
+      '<footer class="bc-map-footer"><strong class="bc-map-course"></strong><div><button type="button" class="bc-map-list" aria-label="Lista de aulas">'+icon('list')+'</button><button type="button" class="bc-map-start">Próxima aula</button></div></footer>';
+    const scroll=el.querySelector('.bc-map-scroll'), msg=el.querySelector('.bc-map-message');
+    let picked=initial;
+    function show(i,notify=true){
+      if(!lessons[i])return;
+      picked=i;
+      el.querySelectorAll('[data-bc-step]').forEach(b=>b.classList.toggle('is-active',+b.dataset.bcStep===i));
+      const tip=plain(lessons[i].t).split(/(?<=[.!?:])\s/)[0].replace(/:$/,'');
+      msg.textContent=tip&&tip.length<=82?tip+(tip.endsWith('.')?'':'.'):plain(lessons[i].n);
+      el.querySelector('.bc-map-course').textContent=modules.find(m=>m[0]===lmod(lessons[i]))?.[1]||'Aulas';
+      if(notify)o.preview?.(i);
+    }
+    el.querySelectorAll('[data-bc-step]').forEach(b=>{
+      const i=+b.dataset.bcStep;
+      b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});
+      b.addEventListener('focus',()=>show(i));
+      b.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches&&picked!==i){show(i);return}show(i);open(i)});
+    });
+    el.querySelector('.bc-map-list').onclick=()=>{
+      const list=document.querySelector('#bcTrailList');
+      if(list)list.click();
+      else document.querySelector('#lessonList [data-lesson]')?.focus();
+    };
+    el.querySelector('.bc-map-start').onclick=()=>open(currentLesson<0?picked:currentLesson);
+    el.querySelector('.bc-map-start').textContent=currentLesson<0?'Revisar aula':'Próxima aula';
+    show(initial,false);
+    const next=el.querySelector('.bc-map-step.is-next')||el.querySelector('.bc-map-step.is-active');
+    requestAnimationFrame(()=>{if(next)scroll.scrollTop+=next.getBoundingClientRect().top-scroll.getBoundingClientRect().top-scroll.clientHeight*.7});
   };
 
   window.bcMobileSummary=(el,D,o)=>{
