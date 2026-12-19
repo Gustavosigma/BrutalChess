@@ -1,5 +1,6 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert');
+const { clientIp } = require('../lib/http');
 const { app, PGN, fake } = require('./helpers');
 
 test('job runs QUICK then FULL; results need the token', async t => {
@@ -128,7 +129,17 @@ test('SSE streams progress, quick and full', async t => {
 test('health and CORS', async t => {
   const a = await app({ origins: ['https://example.github.io'] }); t.after(() => a.stop());
   const h = await fetch(a.base + '/health'); const j = await h.json();
-  assert.strictEqual(j.ok, true); assert.strictEqual(j.engines, 2); assert.match(j.engine, /FakeFish/);
+  assert.deepStrictEqual(j, { ok: true });
+  assert.strictEqual(h.headers.get('x-content-type-options'), 'nosniff');
   const o = await fetch(a.base + '/health', { headers: { origin: 'https://example.github.io' } }); assert.strictEqual(o.headers.get('access-control-allow-origin'), 'https://example.github.io');
+  const same = await fetch(a.base + '/health', { headers: { origin: a.base } }); assert.strictEqual(same.headers.get('access-control-allow-origin'), a.base);
   const e = await fetch(a.base + '/health', { headers: { origin: 'https://evil.example' } }); assert.strictEqual(e.headers.get('access-control-allow-origin'), null);
+  assert.strictEqual(e.status, 403);
+  const preflight = await fetch(a.base + '/jobs', { method: 'OPTIONS', headers: { origin: 'https://evil.example' } }); assert.strictEqual(preflight.status, 403);
+});
+
+test('proxy rate-limit key ignores spoofed leftmost forwarded addresses', () => {
+  const req = { headers: { 'x-forwarded-for': '198.51.100.9, 203.0.113.4' }, socket: { remoteAddress: '127.0.0.1' } };
+  assert.strictEqual(clientIp(req, true), '203.0.113.4');
+  assert.strictEqual(clientIp(req, false), '127.0.0.1');
 });

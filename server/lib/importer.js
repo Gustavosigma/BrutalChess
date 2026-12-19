@@ -28,9 +28,17 @@ async function get(url, accept, fetchImpl) {
     const r = await fetchImpl(url, { signal: ctl.signal, redirect: 'error', headers: { Accept: accept, 'User-Agent': UA } });
     if (r.status === 404) return { nf: 1 };
     if (!r.ok) return { err: r.status };
-    if (+r.headers.get('content-length') > MAX) return { err: 'size' };
-    const txt = await r.text(); if (txt.length > MAX) return { err: 'size' };
-    return { ok: 1, v: txt };
+    const length = Number(r.headers.get('content-length'));
+    if (Number.isFinite(length) && length > MAX) return { err: 'size' };
+    if (!r.body) { const txt = await r.text(); return Buffer.byteLength(txt, 'utf8') > MAX ? { err: 'size' } : { ok: 1, v: txt }; }
+    const reader = r.body.getReader(), chunks = []; let size = 0;
+    for (;;) {
+      const { done, value } = await reader.read(); if (done) break;
+      size += value.byteLength;
+      if (size > MAX) { await reader.cancel().catch(() => {}); return { err: 'size' }; }
+      chunks.push(Buffer.from(value));
+    }
+    return { ok: 1, v: Buffer.concat(chunks, size).toString('utf8') };
   } catch (e) { return { err: 'net' }; } finally { clearTimeout(t); }
 }
 const json = r => { try { return r.ok ? JSON.parse(r.v) : null; } catch (e) { return null; } };

@@ -34,6 +34,13 @@ test('lichess: only the documented export endpoint, no redirects', async () => {
   await assert.rejects(importGame({ url: 'https://lichess.org/q7ZvsdUF' }, mockFetch(() => ({ status: 500, body: '' }))), { code: 'upstream' });
 });
 
+test('import responses are size-capped while streaming even without Content-Length', async () => {
+  const f = async () => new Response(new ReadableStream({
+    start(c) { c.enqueue(new Uint8Array(1024 * 1024)); c.enqueue(new Uint8Array(1024 * 1024)); c.enqueue(new Uint8Array(2)); c.close(); }
+  }), { status: 200 });
+  await assert.rejects(importGame({ url: 'https://lichess.org/q7ZvsdUF' }, f), { code: 'upstream' });
+});
+
 test('chess.com: needs a username; searches the public monthly archives', async () => {
   await assert.rejects(importGame({ url: 'https://www.chess.com/game/live/123456789' }, mockFetch(() => ({}))), { code: 'username_required' });
   await assert.rejects(importGame({ url: 'https://www.chess.com/game/live/123456789', username: '../../x' }, mockFetch(() => ({}))), { code: 'username_required' });

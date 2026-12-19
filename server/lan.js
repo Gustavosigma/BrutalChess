@@ -1,5 +1,6 @@
 'use strict';
 process.env.SERVE_SITE = '1';
+process.env.HOST = process.env.HOST || '0.0.0.0';
 const os = require('node:os'), { start } = require('./index');
 start().then(app => {
   const addresses = Object.values(os.networkInterfaces()).flat().filter(x => x && !x.internal && (x.family === 'IPv4' || x.family === 4));

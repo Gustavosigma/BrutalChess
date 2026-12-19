@@ -1,11 +1,15 @@
 #!/bin/bash
 # Instala o servidor de análise numa VM Oracle Cloud Always Free (Ubuntu 22/24, ARM Ampere ou x86).
-# Uso, dentro da VM:  curl -fsSL https://raw.githubusercontent.com/Gustavosigma/BrutalChess/main/server/deploy/oracle.sh | sudo bash
+# Uso recomendado: revise este arquivo, clone o repositório e execute `sudo bash server/deploy/oracle.sh`.
+# A execução direta por pipe não permite conferir o conteúdo antes da instalação.
 set -euo pipefail
 ORIGIN=${ORIGIN:-https://gustavosigma.github.io}
 IP=$(curl -fsS https://api.ipify.org); HOSTN=${HOSTN:-$(echo "$IP" | tr . -).sslip.io}
-apt-get update -qq && apt-get install -y -qq git build-essential curl debian-keyring debian-archive-keyring apt-transport-https iptables-persistent
-curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && apt-get install -y -qq nodejs
+apt-get update -qq && apt-get install -y -qq git build-essential curl debian-keyring debian-archive-keyring apt-transport-https iptables-persistent gnupg
+install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor --yes -o /etc/apt/keyrings/nodesource.gpg
+printf 'deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_22.x nodistro main\n' > /etc/apt/sources.list.d/nodesource.list
+apt-get update -qq && apt-get install -y -qq nodejs
 curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
 curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt > /etc/apt/sources.list.d/caddy-stable.list
 apt-get update -qq && apt-get install -y -qq caddy
@@ -25,15 +29,32 @@ After=network.target
 [Service]
 User=bc
 WorkingDirectory=/opt/bc/app/server
-Environment=ALLOWED_ORIGINS=$ORIGIN TRUST_PROXY=1 THREADS=1 HASH_MB=64
+Environment=HOST=127.0.0.1 ALLOWED_ORIGINS=$ORIGIN TRUST_PROXY=1 THREADS=1 HASH_MB=64
+StateDirectory=brutalchess
+StateDirectoryMode=0750
+Environment=DB_PATH=/var/lib/brutalchess/brutal.db
 ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning index.js
 Restart=always
 KillSignal=SIGTERM
 MemoryMax=80%
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateDevices=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/brutalchess
 [Install]
 WantedBy=multi-user.target
 U
-printf '%s {\n  reverse_proxy 127.0.0.1:8787 {\n    flush_interval -1\n  }\n}\n' "$HOSTN" > /etc/caddy/Caddyfile
+printf '%s {\n  header {\n    Strict-Transport-Security "max-age=31536000"\n    X-Content-Type-Options "nosniff"\n    Referrer-Policy "strict-origin-when-cross-origin"\n    X-Frame-Options "DENY"\n  }\n  reverse_proxy 127.0.0.1:8787 {\n    flush_interval -1\n  }\n}\n' "$HOSTN" > /etc/caddy/Caddyfile
 iptables -I INPUT 6 -p tcp --dport 80 -j ACCEPT; iptables -I INPUT 6 -p tcp --dport 443 -j ACCEPT; netfilter-persistent save
 systemctl daemon-reload && systemctl enable --now bc-analysis && systemctl restart caddy
 sleep 3; curl -fsS http://127.0.0.1:8787/health && echo && echo "PRONTO: https://$HOSTN"

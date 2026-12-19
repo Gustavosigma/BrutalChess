@@ -11,7 +11,7 @@ COPY dev/index.full.html dev/
 COPY server/ server/
 RUN mkdir -p /data && chown node:node /data
 USER node
-ENV PORT=8787 DB_PATH=/data/brutal.db
+ENV PORT=8787 HOST=0.0.0.0 DB_PATH=/data/brutal.db
 VOLUME /data
 EXPOSE 8787
 HEALTHCHECK --interval=30s --timeout=5s CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"

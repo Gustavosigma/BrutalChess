@@ -32,7 +32,8 @@ Optional server-side game review. The LAN launcher serves the site and the analy
 ```sh
 cd server
 ./get-stockfish.sh        # official GitHub release (best CPU build that runs here); Debian package if GitHub is unreachable
-npm start                 # http://0.0.0.0:8787
+npm start                 # http://127.0.0.1:8787 (loopback only)
+npm run lan               # or `node lan.js` to serve the site to devices on the same Wi-Fi
 npm test                  # node:test; the end-to-end test uses bin/stockfish when present
 npm run bench             # real numbers -> BENCH.md
 ```
@@ -43,7 +44,7 @@ npm run bench             # real numbers -> BENCH.md
 
 | Variable | Default | |
 |---|---|---|
-| `PORT`, `HOST` | `8787`, `0.0.0.0` | |
+| `PORT`, `HOST` | `8787`, `127.0.0.1` | Safe loopback default. The Wi-Fi launcher and Docker set `0.0.0.0` explicitly. |
 | `STOCKFISH_PATH` | `server/bin/stockfish` | |
 | Engine processes | `1` | Uma única instância |
 | `THREADS`, `HASH_MB` | `2`, `64` | Máximo de duas threads e 64 MB |
@@ -60,8 +61,8 @@ npm run bench             # real numbers -> BENCH.md
 | `SHUTDOWN_MS` | `10000` | max wait on SIGTERM |
 | `CACHE_MAX` | `500000` | position cache entries (oldest 10% dropped when over) |
 | `JOB_TTL_DAYS` | `30` | finished jobs older than this are deleted at start |
-| `ALLOWED_ORIGINS` | `*` | CORS, comma separated (e.g. the GitHub Pages origin) |
-| `TRUST_PROXY` | off | `1` = take the client IP from `X-Forwarded-For` (only behind your own proxy) |
+| `ALLOWED_ORIGINS` | empty | CORS is same-origin only by default; add exact origins for a separately hosted frontend. |
+| `TRUST_PROXY` | off | `1` = use the rightmost `X-Forwarded-For` address appended by a single trusted reverse proxy. Enable only when the proxy sanitizes that header. |
 | `BOOK_NET` | on | `0` disables the Lichess masters explorer lookups the frontend also does |
 | `LOG_SILENT` | off | `1` = only errors |
 
@@ -74,7 +75,7 @@ npm run bench             # real numbers -> BENCH.md
 | `GET /jobs/:id/events?token=` | SSE: `snapshot`, `progress`, `quick`, `full`, `status` |
 | `DELETE /jobs/:id` | cancel (token required) |
 | `POST /import` `{url, username?, date?}` | `{site, id, pgn}` |
-| `GET /health` | engine, pool, queue, cache and memory numbers |
+| `GET /health` | `{ok}` only; internal engine, queue and memory details are not exposed publicly |
 
 `status`: `queued`, `running`, `done`, `failed`, `cancelled`. A result has `cls`, `acc`, `loss`, `det`, `evs` (per position: eval, best move, MultiPV lines), `bkN`, `mode`, `elo`, `engine`, `nodes`, `clsv`, `secs`, `cache`.
 

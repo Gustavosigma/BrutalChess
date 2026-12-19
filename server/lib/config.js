@@ -3,7 +3,8 @@ const os = require('os'), path = require('path');
 const E = process.env, num = (k, d) => (E[k] != null && E[k] !== '' && isFinite(+E[k]) ? +E[k] : d);
 module.exports = () => ({
   port: num('PORT', 8787),
-  host: E.HOST || '0.0.0.0',
+  // Public API instances bind loopback unless an operator explicitly exposes them.
+  host: E.HOST || '127.0.0.1',
   serveSite: E.SERVE_SITE === '1',
   stockfish: E.STOCKFISH_PATH || path.join(__dirname, '..', 'bin', 'stockfish'),
   engines: 1,
@@ -25,6 +26,6 @@ module.exports = () => ({
   cacheMax: num('CACHE_MAX', 500000),
   jobTtlDays: num('JOB_TTL_DAYS', 30),
   trustProxy: E.TRUST_PROXY === '1',
-  origins: (E.ALLOWED_ORIGINS || '*').split(',').map(s => s.trim()).filter(Boolean),
+  origins: (E.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean),
   bookNet: E.BOOK_NET !== '0',
 });
