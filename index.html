@@ -3821,7 +3821,7 @@ html,body{overflow-x:clip}
 
 .hx-arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.hx-arr path{stroke:#ff8a52;stroke-width:1.5;stroke-linecap:round;fill:none;opacity:0;animation:hxArr 1s ease-out forwards}.hx-arr .h{fill:#ff8a52;stroke:none}.hx-arr.cap path{stroke:#ff5a3a}.hx-arr.cap .h{fill:#ff5a3a}
 @keyframes hxArr{0%{opacity:0}18%{opacity:.8}70%{opacity:.7}100%{opacity:0}}
-#hxBoard.hcp::after{content:"";position:absolute;inset:0;z-index:4;background:#0b0e1380 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/18% no-repeat;border-radius:inherit;pointer-events:none}
+#hxBoard.hcp::before{content:"";position:absolute;inset:0;z-index:7;background:#0b0e1380 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/18% no-repeat;border-radius:inherit;pointer-events:none}
 /* Personalizar PC: estilo chess.com (tabuleiro grande à esquerda, ajustes à direita) */
 @media (min-width:900px){
  .modal.apwide{width:min(1060px,calc(100vw - 48px));height:min(700px,calc(100dvh - 48px));padding:0;border-radius:14px;background:#1a1d22;border:1px solid #ffffff12;box-shadow:0 30px 80px #000a}
@@ -5621,6 +5621,7 @@ html body.lock[data-lay=an] #anRun #anPanes #anExp *{
 /* Home 3D: aro com volume, sombras de contato e perspectiva realçada */
 #v-inicio.hv2 .hm-stage{perspective:980px!important;perspective-origin:50% 48%}
 #v-inicio.hv2 #hxBoard{transform-style:preserve-3d;transform-origin:50% 63%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))!important;background:linear-gradient(145deg,#3b2b22 0%,#211914 70%,#17110e 100%);border:1px solid rgba(205,164,123,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -3px 3px rgba(0,0,0,.55),0 1px 0 #78553c,0 7px 0 #37251b,0 10px 0 #211710,0 30px 48px -18px rgba(0,0,0,.88),0 0 32px -18px rgba(255,155,88,.28)!important;backface-visibility:hidden}
+#v-inicio.hv2 #hxBoard:focus-visible{outline:3px solid var(--br,#e54c28);outline-offset:5px}
 #v-inicio.hv2 #hxBoard #demoBoard{box-shadow:0 0 0 1px #080a0c,0 2px 7px #0009,inset 0 0 0 1px #ffffff13}
 #v-inicio.hv2 #hxBoard::after{background:radial-gradient(260px 210px at var(--gx,50%) var(--gy,50%),rgba(255,245,218,.22),transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity .22s ease;z-index:6}
 #v-inicio.hv2 #hxBoard.hot::after{opacity:.88}
@@ -5657,8 +5658,8 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
      <div class="hm-proof" id="hmProof"></div>
     </div>
     <div class="hx-stage hm-stage">
-     <div class="hx-board" id="hxBoard"><div id="demoBoard"></div><div class="hx-ovl" id="hxOvl"></div></div>
-     <div class="hx-cap" id="hxCap"><span class="hx-cap-t"><b id="hxCapN">Partidas históricas</b><span id="hxCapP">ao vivo no tabuleiro</span></span><button class="hx-cap-go" id="hxCapGo" type="button" aria-label="Ver partida" hidden><svg class="i" data-i="play"></svg><span>Ver partida</span></button><i class="hx-cap-bar"><i id="hxCapBar"></i></i></div><button class="bc-alien-ref" id="hxAlienRef" type="button">Gambito Alienígena</button>
+     <div class="hx-board" id="hxBoard" role="button" tabindex="0" aria-label="Pausar partida em destaque" aria-pressed="true"><div id="demoBoard"></div><div class="hx-ovl" id="hxOvl"></div></div>
+     <div class="hx-cap" id="hxCap" role="group" aria-label="Partida animada em destaque"><span class="hx-cap-t"><b id="hxCapN">Partidas históricas</b><span id="hxCapP" aria-live="polite" aria-atomic="true">ao vivo no tabuleiro</span></span><button class="hx-cap-go" id="hxCapGo" type="button" aria-label="Ver partida" hidden><svg class="i" data-i="play"></svg><span>Ver partida</span></button><i class="hx-cap-bar"><i id="hxCapBar"></i></i></div>
     </div>
    </div>
    <nav class="hm-paths" id="hmPaths" aria-label="Treinar"></nav>
