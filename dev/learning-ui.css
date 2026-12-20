@@ -1154,3 +1154,68 @@ html body #anRun .an-load-panel .bc-an-cancel{
 }
 html body #anRun .an-load-panel .bc-an-cancel:hover{background:#2a323e!important;border-color:#5a6776!important}
 html body #anRun .an-load-panel .bc-an-cancel:focus-visible{outline:2px solid #f28561!important;outline-offset:3px}
+
+/* Feed stories: compact event hierarchy and motion only for new activity. */
+#socFeed .sc-cmp{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border:1px solid #ffffff14;border-radius:15px;background:linear-gradient(145deg,#181c23,#13161c);box-shadow:0 8px 24px #00000012}
+#socFeed .sc-cmp-avatar{width:38px;height:38px;display:grid;place-items:center;overflow:hidden;border:1px solid #ffffff14;border-radius:12px;background:#222831}
+#socFeed .sc-cmp-avatar .am-av{width:100%;height:100%;border-radius:inherit}
+#socFeed .sc-cmp textarea{min-height:42px;max-height:100px;padding:10px 2px;resize:none;color:var(--ink);font-size:14px}
+#socFeed .sc-cmp .btn{min-height:40px;padding:0 13px;white-space:nowrap}
+#socFeed .sc-p[data-kind="br"]{background:linear-gradient(155deg,#171d23,#13171c 70%);border-color:#43c8b52b}
+#socFeed .sc-p[data-kind="rt"],#socFeed .sc-p[data-kind="lv"]{background:linear-gradient(155deg,#1b1b20,#15171c 74%);border-color:#f0a6532b}
+#socFeed .sc-p[data-kind="ws"],#socFeed .sc-p[data-kind="sk"]{background:linear-gradient(155deg,#1c1b20,#15171c 74%);border-color:#f3bd4c26}
+#socFeed .sc-p.is-arriving{animation:sc-arrive .32s cubic-bezier(.2,.75,.25,1) both}
+@keyframes sc-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sc-event{position:relative;overflow:hidden;padding:13px 14px;border:1px solid #ffffff0b;border-radius:13px;background:#ffffff05}
+.sc-event:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--event-accent,#e98658);opacity:.85}
+.sc-event--br{--event-accent:#42c8b3;background:linear-gradient(120deg,#15322e 0%,#17312f 47%,#17222a 100%)}
+.sc-event--rt,.sc-event--lv{--event-accent:#efa85a;background:linear-gradient(120deg,#33271d 0%,#29231f 52%,#1c2025 100%)}
+.sc-event--pz{--event-accent:#91bd64;background:linear-gradient(120deg,#273322,#1d2520 68%,#1a2024)}
+.sc-event--ws,.sc-event--sk{--event-accent:#f1bd4b;background:linear-gradient(120deg,#332b1c,#27231d 60%,#1b2024)}
+.sc-event--ls{--event-accent:#c68b5a;background:linear-gradient(120deg,#30251f,#1d2025)}
+.sc-event .sc-k{position:relative;z-index:1;margin-bottom:9px;background:#ffffff0c}
+.sc-event-main{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.sc-event-copy{min-width:0}
+.sc-event-eyebrow{display:block;margin-bottom:4px;color:#d5dde0;font-size:11px;font-weight:700;letter-spacing:.045em}
+.sc-event .sc-big{font-size:clamp(25px,4vw,34px);line-height:1.05;letter-spacing:-.035em}
+.sc-event .sc-big small{font-size:14px;letter-spacing:0;color:#d2d9df}
+.sc-event-main p{margin:5px 0 0;color:#c0c9cd;font-size:12px;line-height:1.4}
+.sc-event-mark{width:48px;height:48px;flex:none;display:grid;place-items:center;border:1px solid #ffffff13;border-radius:15px;background:#ffffff0a;color:var(--event-accent)}
+.sc-event-mark svg{width:23px;height:23px}
+.sc-event-board{flex:none;overflow:hidden;border:1px solid #ffffff21;border-radius:10px;background:#12171a;box-shadow:0 5px 16px #0003}
+.sc-event-board .fth{width:clamp(82px,12vw,116px);height:clamp(82px,12vw,116px);display:block}
+.sc-event-board .fth *{max-width:100%}
+.sc-count{font-variant-numeric:tabular-nums}
+@media(max-width:560px){
+ #socFeed .sc-cmp{grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:8px}
+ #socFeed .sc-cmp-avatar{width:34px;height:34px;border-radius:10px}
+ #socFeed .sc-cmp .btn{min-height:38px;padding:0 10px}
+ .sc-event{padding:11px 12px}
+ .sc-event-main{gap:9px}
+ .sc-event-board .fth{width:clamp(76px,25vw,104px);height:clamp(76px,25vw,104px)}
+ .sc-event .sc-big{font-size:27px}
+ .sc-event-mark{width:42px;height:42px;border-radius:13px}
+}
+@media(prefers-reduced-motion:reduce){#socFeed .sc-p.is-arriving{animation:none!important}}
+
+/* Mobile postgame summary. */
+.bc-ms-result{--result-accent:#f08b56;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;border:1px solid #f08b5633;border-radius:15px;background:linear-gradient(125deg,#38271f,#222126 62%,#181c22);box-shadow:0 8px 22px #00000016}
+.bc-ms-result.win{--result-accent:#a9d875;border-color:#a9d87535;background:linear-gradient(125deg,#28351f,#202622 65%,#181c22)}
+.bc-ms-result.draw{--result-accent:#77c9bb;border-color:#77c9bb35;background:linear-gradient(125deg,#1d3432,#20262a 65%,#181c22)}
+.bc-ms-result>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bc-ms-result small{color:var(--result-accent);font-size:10px;font-weight:850;letter-spacing:.14em}
+.bc-ms-result b{font-size:19px;line-height:1.2;color:#f7f7f3}
+.bc-ms-result span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b6c0c8;font-size:12px}
+.bc-ms-result>strong{flex:none;color:#f5f5f2;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.bc-ms-chart-empty{display:grid;min-height:68px;place-items:center;margin-top:12px;padding:12px;border:1px dashed #ffffff19;border-radius:10px;background:#ffffff04;color:var(--mut);font-size:12px;text-align:center}
+.bc-mobile-summary .bc-ms-player strong{font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+ html body #v-analise #anRun.rvsum.rvready:has(.bc-mobile-summary) .lockplay>.side{padding-top:max(14px,env(safe-area-inset-top))!important}
+ .bc-mobile-summary{gap:10px;padding-bottom:0}
+ .bc-mobile-summary header h2{font-size:29px}
+ .bc-ms-result{min-height:76px;padding:13px 14px}
+ .bc-ms-result b{font-size:18px}
+ .bc-mobile-summary footer{position:sticky;bottom:0;z-index:4;margin:0 -16px;padding:14px 16px max(10px,env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent 0,var(--bg,#0d1015) 16px,var(--bg,#0d1015) 100%)}
+ .bc-mobile-summary footer>.bc-ms-review{box-shadow:0 8px 20px #0004}
+}
+@media(prefers-reduced-motion:reduce){.bc-ms-result{transition:none}}

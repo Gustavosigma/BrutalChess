@@ -97,18 +97,24 @@
     const you=D.you, counts={w:{},b:{}};
     D.moves.forEach((m,i)=>{const c=counts[m.color],k=D.cls[i];c[k]=(c[k]||0)+1});
     const n=(c)=>D.H[c==='w'?'White':'Black']||(c==='w'?'Brancas':'Pretas');
-    const rate=c=>Math.round(D.acc[c]||0);
-    const side=c=>'<div class="bc-ms-player"><span class="bc-ms-initial '+c+'">'+esc(n(c)[0].toUpperCase())+'</span><span><small>'+(you===c?'Você':c==='w'?'Brancas':'Pretas')+'</small><b>'+esc(n(c))+'</b></span><strong>'+rate(c)+'<small>%</small></strong></div>';
-    const pts=D.evs.map((e,i)=>[i*300/Math.max(1,D.evs.length-1),60-(e?wp(e.e):.5)*56-2]);
+    const rate=c=>{const v=D.acc?.[c];return v==null||v===''||!Number.isFinite(Number(v))?null:Math.round(Number(v))};
+    const side=c=>'<div class="bc-ms-player"><span class="bc-ms-initial '+c+'">'+esc((n(c)[0]||'?').toUpperCase())+'</span><span><small>'+(you===c?'Você':c==='w'?'Brancas':'Pretas')+'</small><b>'+esc(n(c))+'</b></span><strong>'+(rate(c)==null?'—':rate(c)+'<small>%</small>')+'</strong></div>';
+    const result=String(D.H?.Result||'*');let resultText='Partida analisada',score='—',resultTone='neutral';
+    if(result==='1-0'){score='1–0';resultText=you==='w'?'Você venceu':'Brancas venceram';resultTone=you==='w'?'win':'loss'}
+    else if(result==='0-1'){score='0–1';resultText=you==='b'?'Você venceu':'Pretas venceram';resultTone=you==='b'?'win':'loss'}
+    else if(result==='1/2-1/2'){score='½–½';resultText='Empate';resultTone='draw'}
+    const resultNames=esc(n('w'))+' <span aria-hidden="true">·</span> '+esc(n('b'));
+    const evs=Array.isArray(D.evs)?D.evs:[];
+    const pts=evs.map((e,i)=>{if(!e||typeof e!=='object')return null;let v=null;if(e.m!=null)v=e.m>0?1:0;else if(e.cp!=null&&e.cp!==''&&Number.isFinite(Number(e.cp)))v=wp({cp:Number(e.cp)});return Number.isFinite(v)?[i*300/Math.max(1,evs.length-1),60-v*56-2]:null}).filter(Boolean);
     const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+    const chart=pts.length>1?'<div class="bc-ms-chart"><svg viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Evolução da avaliação da partida"><path d="M0 64 '+line.replace(/^M/,'L')+' L300 64Z" fill="#52665c"/><path d="'+line+'" stroke="#a4d276" stroke-width="1.8" fill="none" vector-effect="non-scaling-stroke"/><path d="M0 32H300" stroke="#9aa9a2" stroke-dasharray="3 3" opacity=".55"/></svg></div><div class="bc-ms-chart-label"><span>Início</span><span>Fim</span></div>':'<div class="bc-ms-chart-empty">Gráfico indisponível para esta partida</div>';
     const rows=CLORD.filter(k=>counts.w[k]||counts.b[k]).map(k=>
       '<button type="button" class="bc-ms-row" data-ck="'+k+'" data-cc="'+(you==='b'?'b':'w')+'"><span>'+ic(k)+'<b>'+esc(CN[k])+'</b></span><strong>'+ (counts.w[k]||0)+'</strong><strong>'+(counts.b[k]||0)+'</strong></button>').join('');
     const mom=rvMoment(D),mm=mom&&D.moves[mom.i];
     const box=document.createElement('div');box.className='bc-mobile-summary';
-    box.innerHTML='<header><div><small>ANÁLISE DA PARTIDA</small><h2>Resumo</h2><p>Precisão e momentos importantes</p></div><button type="button" class="bc-ms-close" aria-label="Sair do resumo">'+icon('x')+'</button></header>'+
-      '<section class="bc-ms-panel"><h3>Precisão</h3>'+side('w')+side('b')+
-      '<div class="bc-ms-chart"><svg viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Evolução da avaliação da partida"><path d="M0 64 '+line.replace(/^M/,'L')+' L300 64Z" fill="#52665c"/><path d="'+line+'" stroke="#a4d276" stroke-width="1.8" fill="none" vector-effect="non-scaling-stroke"/><path d="M0 32H300" stroke="#9aa9a2" stroke-dasharray="3 3" opacity=".55"/></svg></div>'+
-      '<div class="bc-ms-chart-label"><span>Início</span><span>Fim</span></div></section>'+
+    box.innerHTML='<header><div><small>ANÁLISE DA PARTIDA</small><h2>Resumo da partida</h2><p>Resultado, precisão e momentos importantes</p></div><button type="button" class="bc-ms-close" aria-label="Voltar ao início">'+icon('x')+'</button></header>'+
+      '<section class="bc-ms-result '+resultTone+'"><div><small>RESULTADO</small><b>'+resultText+'</b><span>'+resultNames+'</span></div><strong>'+score+'</strong></section>'+
+      '<section class="bc-ms-panel"><h3>Precisão</h3>'+side('w')+side('b')+chart+'</section>'+
       (mm?'<button type="button" class="bc-ms-moment"><small>Momento da partida</small><b>'+ (Math.floor(mom.i/2)+1)+(mm.color==='w'?'. ':'... ')+esc(mm.san)+'</b><span>'+esc(CN[D.cls[mom.i]])+' · Ver lance</span></button>':'')+
       '<section class="bc-ms-panel"><h3>Lances por categoria</h3><div class="bc-ms-col"><span></span><small>Brancas</small><small>Pretas</small></div>'+rows+'</section>'+
       '<footer><button type="button" class="btn pri wide bc-ms-review">'+icon('play')+'Revisar partida</button><div><button type="button" class="btn ghost bc-ms-share">'+icon('share-2')+'Compartilhar</button>'+
