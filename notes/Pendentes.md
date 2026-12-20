@@ -105,3 +105,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - 17/12 Dono: interfaces profissionais SEMPRE com Opus (agente). Lançado agente Opus: lição (vazio/fim de aula), vistoria Amigos/Perfil/Arena/etc., animações.
 - [x] 18/12: validação visual em desktop e 390 px dos contadores, carregamento com tabuleiro e resumo no primeiro carregamento; ao abrir um contador, a revisão mostra tabuleiro + abas inferiores, e o resumo retorna ao topo.
 - [ ] 18/12: verificar a inicialização do Stockfish 18 completo (download de 113 MB) em Chrome e aparelhos reais; o navegador de teste caiu para o Stockfish Lite, então a precisão observada não é comparável ao motor completo.
+- [x] 20/12: primeira revisão de Início, Puzzles, Bots, Aulas e Análise; corrigidos retry de puzzles, timer em segundo plano, seleção de bots e cache do service worker.
+- [ ] 20/12: completar inspeção manual de Torneios, Assistir, Arena, Perfil e Amigos, incluindo aparelhos reais.
