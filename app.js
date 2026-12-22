@@ -717,7 +717,7 @@ function hdr(){const L=lvlOf(S.xp),a=need(L),b=need(L+1),pct=Math.round((S.xp-a)
  const d=new Date(),dow=(d.getDay()+6)%7;$('#wk').innerHTML=['S','T','Q','Q','S','S','D'].map((l,i)=>{const x=new Date(d);x.setDate(d.getDate()-dow+i);return `<span><b class="${S.days.includes(dkey(x))?'on':''}"></b>${l}</span>`}).join('')}
 const VIEWS={};let curView='';
 function route(){const v=location.hash.slice(1)||'inicio';const k=NAV.some(n=>n[0]===v)?v:'inicio';
- if(curView&&curView!==k)snd('nav');if(curView&&curView!==k){VS.typing=null;try{stopVoice()}catch(e){}VS.speaking=false;document.body.classList.remove('talking')}if(curView&&VIEWS[curView]&&VIEWS[curView].leave)VIEWS[curView].leave();curView=k;document.body.dataset.view=k;
+ if(curView&&curView!==k)snd('nav');if(curView&&curView!==k){const chat=$('#aiBox');if(chat)chat.remove();VS.typing=null;try{stopVoice()}catch(e){}VS.speaking=false;document.body.classList.remove('talking')}if(curView&&VIEWS[curView]&&VIEWS[curView].leave)VIEWS[curView].leave();curView=k;document.body.dataset.view=k;
  $$('.view').forEach(s=>{const on=s.id==='v-'+k;if(on&&s.hidden){s.hidden=false;/* perf: sair de display:none já reinicia a animação — sem reflow forçado da página inteira */s.classList.add('venter');clearTimeout(s._ve);s._ve=setTimeout(()=>s.classList.remove('venter'),700)}else if(!on)s.hidden=true});
  $$('.nav[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===k));
  VIEWS[k]&&VIEWS[k].enter&&VIEWS[k].enter();window.scrollTo(0,0);setTimeout(()=>tutEvt('route:'+k),250)}
