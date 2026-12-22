@@ -6102,4 +6102,8 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
  html body #mCta[hidden]{display:none!important}
  html body #mCta:not([hidden]){display:flex!important}
 }
+/* Reserve the fixed mobile game controls so the final bot cards remain reachable. */
+@media(max-width:700px){
+ html body[data-view="jogar"]:has(#playSetup:not([hidden])):not(.phub):not(.pm-on):not(.bc-online-matching):not(:has(#playLive:not([hidden]))) main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
+}
 </style>
