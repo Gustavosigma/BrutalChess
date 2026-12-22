@@ -7921,7 +7921,9 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   if(mob){box.style.boxSizing='border-box';box.style.width=Math.round(dw)+'px';box.style.marginRight='0';const ml=parseFloat(getComputedStyle(box).marginLeft)||0,left=box.getBoundingClientRect().left;box.style.marginLeft=(ml-left)+'px'}else{box.style.width='';box.style.marginLeft='';box.style.marginRight='';box.style.boxSizing=''}
   const bt=mob?Math.max(0,box.getBoundingClientRect().top):0,H=mob?Math.max(0,Math.floor(bottom-bt)):Math.min(880,Math.max(620,innerHeight-110));box.style.height=H+'px';box.classList.toggle('short',H<600);
   const W=Math.round(Math.min(box.clientWidth||dw||400,720));G=geo(W);CK=new Map();
-  const prev=last==null?(+S.trLast>=0?+S.trLast:n):last,from=n>prev&&n-prev<=3&&!RM.matches?prev:n;
+  /* Não reproduz o avanço persistido de uma sessão anterior: o marcador deve
+     abrir sobre a etapa atual. A animação continua para avanços desta sessão. */
+  const prev=last==null?n:last,from=n>prev&&n-prev<=3&&!RM.matches?prev:n;
   const me=typeof myAvHtml==='function'?myAvHtml():esc((S.name||'?')[0].toUpperCase());
   const rt=$('#pzRating')?$('#pzRating').textContent:'—',r=rk(n),nx=RK[(Math.floor(n/10)+1)%6],to=10-n%10,td=S.pzday&&S.pzday.d===today()?S.pzday.n:0,et=Math.floor(n/10)+1,p0=from<n&&Math.floor(from/10)===Math.floor(n/10)?from:n;
   box.innerHTML=`<div class="tr-top"><div class="tr-rk"><span class="g"><img src="${pcI('w',r[1])}" alt=""></span><span class="t"><small>${regionOf(n)}</small><b>${r[0]}</b></span><span class="lv">Etapa ${et}</span></div>
