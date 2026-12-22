@@ -89,11 +89,14 @@ service cloud.firestore {
     match /posts/{pid} {
       allow read: if signed();
       allow create: if signed() && request.resource.data.a == request.auth.uid
-        && request.resource.data.keys().hasOnly(['a','u','n','av','k','x','f','m','v','fl','t','l','nc'])
+        && request.resource.data.keys().hasOnly(['a','u','n','av','k','x','f','m','v','fl','pg','ply','you','t','l','nc'])
         && request.resource.data.k in ['br','pz','ws','ls','sk','tx']
         && request.resource.data.n is string && request.resource.data.n.size() <= 24
         && request.resource.data.get('x','') is string && request.resource.data.get('x','').size() <= 140
         && request.resource.data.get('f','') is string && request.resource.data.get('f','').size() <= 100
+        && request.resource.data.get('pg','') is string && request.resource.data.get('pg','').size() <= 20000
+        && request.resource.data.get('ply',0) is int && request.resource.data.get('ply',0) >= 0 && request.resource.data.get('ply',0) <= 2000
+        && request.resource.data.get('you','') in ['', 'w', 'b']
         && request.resource.data.l.size() == 0 && request.resource.data.nc == 0
         && nearNow(request.resource.data.t) && rlNow('p') == request.resource.data.t;
       allow update: if signed() && (
