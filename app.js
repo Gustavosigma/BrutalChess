@@ -7907,9 +7907,12 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  function draw(anim){const n=S.ps||0;
   /* perf: todas as leituras de layout primeiro, depois as escritas (uma única passada de layout em vez de várias forçadas) */
   const tk=++DRAWN,mob=innerWidth<981,bar=$('#bar');if(FX){FX.on=false;cancelAnimationFrame(FX.raf)}clearTimeout(box._hopT);clearTimeout(box._inT);
-  const dw=document.documentElement.clientWidth,bh=mob&&bar&&bar.offsetParent!==null?bar.offsetHeight:0;
+  const dw=document.documentElement.clientWidth,viewportH=mob?Math.max(0,Math.round(window.visualViewport?.height||innerHeight)):0,
+   br=mob&&bar?bar.getBoundingClientRect():null,bs=mob&&bar?getComputedStyle(bar):null,
+   barVisible=!!(br&&bs&&bs.display!=='none'&&bs.visibility!=='hidden'&&br.height>0&&br.top<viewportH),
+   bottom=barVisible?Math.max(0,Math.min(viewportH,br.top)):viewportH;
   if(mob){box.style.boxSizing='border-box';box.style.width=Math.round(dw)+'px';box.style.marginRight='0';const ml=parseFloat(getComputedStyle(box).marginLeft)||0,left=box.getBoundingClientRect().left;box.style.marginLeft=(ml-left)+'px'}else{box.style.width='';box.style.marginLeft='';box.style.marginRight='';box.style.boxSizing=''}
-  const bt=mob?Math.max(0,box.getBoundingClientRect().top):0,H=mob?Math.max(480,Math.floor(innerHeight-bt-bh)):Math.min(880,Math.max(620,innerHeight-110));box.style.height=H+'px';box.classList.toggle('short',H<600);
+  const bt=mob?Math.max(0,box.getBoundingClientRect().top):0,H=mob?Math.max(0,Math.floor(bottom-bt)):Math.min(880,Math.max(620,innerHeight-110));box.style.height=H+'px';box.classList.toggle('short',H<600);
   const W=Math.round(Math.min(box.clientWidth||dw||400,720));G=geo(W);CK=new Map();
   const prev=last==null?(+S.trLast>=0?+S.trLast:n):last,from=n>prev&&n-prev<=3&&!RM.matches?prev:n;
   const me=typeof myAvHtml==='function'?myAvHtml():esc((S.name||'?')[0].toUpperCase());
@@ -7956,7 +7959,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  const sideP=view.querySelector('.play .side');let pcB=null;if(sideP){pcB=document.createElement('button');pcB.id='pzTrailPc';pcB.type='button';pcB.onclick=()=>{snd('click');show(true);window.scrollTo(0,0)};sideP.insertBefore(pcB,sideP.firstChild)}
  function pcBtn(){if(!pcB)return;const n=S.ps||0;pcB.innerHTML=`<span class="ic">${icon('route')}</span><span class="tx"><b>Trilha</b><small>Etapa ${Math.floor(n/10)+1} · ${regionOf(n)}</small></span><span class="ar">${icon('chevron-right')}</span>`}pcBtn();
  let lh='';const chk=()=>{const h=location.hash.replace('#','');if(h==='puzzles'&&lh!=='puzzles')show(innerWidth<981);lh=h};addEventListener('hashchange',chk);setTimeout(chk,300);
- let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view.classList.contains('trail')&&!view.hidden)draw(false)},120)});
+ let rz=0;const trailResize=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view.classList.contains('trail')&&!view.hidden)draw(false)},120)};addEventListener('resize',trailResize,{passive:true});window.visualViewport?.addEventListener('resize',trailResize,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FX&&view.classList.contains('trail')&&!view.hidden)fxStart()});
 })();
 /* ===== /pz_trail ===== */
