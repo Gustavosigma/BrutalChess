@@ -16,6 +16,7 @@
  "overrides": {
   "glob": "14.0.8",
   "minimatch": "11.0.19",
+  "plist": "5.1.2",
   "rimraf": "6.1.5",
   "tar": "8.1.10"
  }
