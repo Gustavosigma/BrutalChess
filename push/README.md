@@ -7,7 +7,7 @@ O app usa Firebase Cloud Messaging (FCM) para entrega e um Cloudflare Worker + K
 - O FCM não cobra pela entrega de notificações.
 - O Worker Free inclui 100.000 requisições por dia. O KV Free inclui 100.000 leituras e 1.000 gravações por dia. Ao atingir os limites, chamadas podem falhar; não há upgrade automático de plano.
 - Cada desafio valida a conta e a amizade, consulta os tokens e aplica um limite de 20 desafios por remetente por hora. O rate limit é uma proteção básica; o KV não oferece incremento atômico e não serve como controle financeiro.
-- A conta Firebase existente, o login e o Firestore continuam sujeitos aos limites grátis do próprio Firebase. Nenhuma função paga do Firebase é usada.
+- Para manter custo zero, mantenha o projeto Firebase no plano Spark e a Cloudflare no Workers Free. O app não muda os planos nem habilita faturamento; se o Firestore chegar à cota grátis do Spark, as operações param até o limite reiniciar. Nenhuma função paga do Firebase é usada.
 
 ## Configuração uma vez, no plano grátis
 
