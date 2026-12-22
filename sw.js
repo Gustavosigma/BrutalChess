@@ -6,7 +6,7 @@ const PRIVATE=/(?:^|\/)(?:api|jobs?|analysis|analyses|import)(?:\/|$)/i;
 const cacheable=(r,u)=>!!r&&r.status===200&&!/\bno-store\b/i.test(r.headers.get('cache-control')||'')&&!PRIVATE.test(u.pathname);
 const store=(request,response,url)=>{if(!cacheable(response,url))return Promise.resolve();return caches.open(C).then(cache=>cache.put(request,response.clone())).catch(()=>{})};
 /* perf: guarda os scripts na instalação; o Chrome compila e salva o code cache deles junto, então o app.js (1.8 MB) não é recompilado do zero a cada abertura */
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(fetch('./',{cache:'no-store'}).then(r=>r.text()).then(h=>{const L=[...h.matchAll(/<script src="((?:app|chess\.min)\.js\?v=[^"]+)"/g)].map(m=>m[1]);return caches.open(C).then(c=>c.addAll(L))}).catch(()=>{}))});
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(fetch('./',{cache:'no-store'}).then(r=>r.text()).then(h=>{const L=[...h.matchAll(/<script src="((?:app|chess\.min|push-config)\.js\?v=[^"]+|push\/client\.js\?v=[^"]+)"/g)].map(m=>m[1]);return caches.open(C).then(c=>c.addAll(L))}).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&!x.startsWith('bc-eng-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
  /* motor Stockfish 18: o app guarda as partes em cache próprio (bc-eng-*); aqui não duplica */

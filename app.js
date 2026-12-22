@@ -6868,7 +6868,7 @@ try{window.onbOpen=onbOpen}catch(e){}
 (()=>{let p=0;try{p=+localStorage.getItem('bc_gpend')||0}catch(e){}if(!p)return;gaPend(false);if(Date.now()-p>15*60e3)return;GA.busy=true;
  gaLoad().then(fb=>fb.auth().getRedirectResult().then(r=>(r&&r.user)||fb.auth().currentUser)).then(async u=>{GA.busy=false;muxBusy(mq('#muxG'),false);if(u){await gaApply(u);gaDone()}else{S.gaPopup=1;save();muxErr(gaMsg({code:'mux/redirect-empty'}))}})
  .catch(e=>{GA.busy=false;muxBusy(mq('#muxG'),false);S.gaPopup=1;save();const m=gaMsg(e);if(m)muxErr(m)})})();
-function gaOut(){S.g=null;CLD.db=null;CLD.fs=0;save();try{if(gaReady())firebase.auth().signOut().catch(()=>{});else gaLoad().then(fb=>fb.auth().signOut()).catch(()=>{})}catch(e){}renderAcct();toast('Você saiu da conta Google','Seu progresso continua neste aparelho','info')}
+async function gaOut(){try{await Promise.race([Promise.resolve(window.BCPush?.unregister?.()),new Promise(r=>setTimeout(r,1800))])}catch(e){}S.g=null;CLD.db=null;CLD.fs=0;save();try{if(gaReady())await firebase.auth().signOut();else await gaLoad().then(fb=>fb.auth().signOut())}catch(e){}renderAcct();toast('Você saiu da conta Google','Seu progresso continua neste aparelho','info')}
 renderAcct=function(){const el=mq('#acct');if(!el)return;const g=S.g;
  if(g){el.innerHTML=`<h2>${icon('user-check')}Sua conta</h2><div class="mux-acc"><img alt="" referrerpolicy="no-referrer"><div><b></b><small></small></div><button class="btn sm ghost" id="muxOut">${icon('log-out')}Sair</button></div><p class="small mut" style="margin:12px 0 0">Conectado com Google.${CLD&&CLD.id?' Progresso sincronizado.':''}</p>`;
   el.querySelector('img').src=g.photo||S.avImg||BLANK;el.querySelector('.mux-acc b').textContent=g.name||S.name;el.querySelector('.mux-acc small').textContent=g.email||'';el.querySelector('#muxOut').onclick=gaOut}
@@ -7191,7 +7191,7 @@ var FRIG=(()=>{
   try{await cr.user.updateProfile({displayName:u})}catch(e){}S.unameT=Date.now();try{await cr.user.updateProfile({displayName:d||u})}catch(e){}setAcc(u,cr.user.uid,'pw',d)}
  async function login(u,p){const fb=await AC.load();let em=mailOf(u);try{const r=await AC.reg(u);if(r&&r.email)em=r.email}catch(e){}
   const cr=await fb.auth().signInWithEmailAndPassword(em,p);S.tour=1;setAcc(u,cr.user.uid,'pw',cr.user.displayName)}
- window.acSignOut=async()=>{try{(await window.gaLoad()).auth().signOut()}catch(e){}S.acc=null;S.g=null;CLD.db=null;CLD.fs=0;save();renderAcct();toast('Você saiu da conta','Seu progresso continua neste aparelho.','info')};
+ window.acSignOut=async()=>{try{await Promise.race([Promise.resolve(window.BCPush?.unregister?.()),new Promise(r=>setTimeout(r,1800))])}catch(e){}try{await (await window.gaLoad()).auth().signOut()}catch(e){}S.acc=null;S.g=null;CLD.db=null;CLD.fs=0;save();renderAcct();toast('Você saiu da conta','Seu progresso continua neste aparelho.','info')};
  /* ---------- telas ---------- */
  function view(root,kind,done){root.innerHTML='';const W=document.createElement('div');W.className='acx';root.appendChild(W);
   const err=t=>{const e=W.querySelector('#acErr');e.textContent=t||'';e.hidden=!t};
@@ -8091,7 +8091,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   window.socSeen&&socSeen('m_'+id);let off=null;try{off=ref.orderBy('t','desc').limit(60).onSnapshot(sn=>{const a=sn.docs.map(d=>d.data()).reverse();box.innerHTML=a.length?a.map(m=>`<p class="${m.f===c.id?'me':''}">${esc(clip(m.x,500))}</p>`).join(''):'<div class="em">Diga oi para começar a conversa.</div>';box.scrollTop=box.scrollHeight},()=>{box.innerHTML='<div class="em">Mensagens indisponíveis agora.</div>'})}catch(e){}
   const iv=setInterval(()=>{if(!M.el.isConnected){clearInterval(iv);try{off&&off()}catch(e){}}},1000);
   f.onsubmit=async e=>{e.preventDefault();const x=clip(inp.value,500).trim();if(!x)return;inp.value='';try{await ref.add({f:c.id,x,t:Date.now()});snd('click');window.socNotify&&socNotify(id,'m',x)}catch(er){toast('Não enviou','Tente de novo','info')}};setTimeout(()=>inp.focus(),80)}
- VIEWS.amigos={enter(){render();pub(true);load()}};
+ VIEWS.amigos={enter(){render();pub(true);load();setTimeout(()=>window.BCPush?.mountButton?.(),0)}};
  if(typeof curView!=='undefined'&&curView==='amigos')VIEWS.amigos.enter();
  setTimeout(()=>{pub(true);if(cl())load()},9000);
 })();
@@ -8171,7 +8171,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   const t=Date.now(),me=myP(),d={a:c.id,u:clip(me.u,16),n:clip(me.n,24),av:clip(me.av,40),k:e.k,t,l:[],nc:0};if(e.x)d.x=clip(e.x,140);if(e.f)d.f=clip(e.f,100);if(e.m)d.m=clip(e.m,5);if(e.v)d.v=+e.v|0;if(e.fl)d.fl=1;if(e.k==='br'&&e.pg&&+e.ply>0){d.pg=sharePgn(e.pg);d.ply=+e.ply|0;d.you=e.you==='b'?'b':'w'}
   try{const B=c.db.batch();B.set(c.db.collection('rl').doc(c.id),{p:t},{merge:true});B.set(c.db.collection('posts').doc(),d);await B.commit();SO.lp=t;save();return true}catch(er){console.warn(er);if(manual)toast('Não publicou','Tente de novo em instantes','info');return false}}
  async function notify(to,k,x,pid){const c=cl();if(!c||!to||to===c.id||to.indexOf('u:')===0)return;const me=myP(),d={k,f:c.id,u:clip(me.u,16),n:clip(me.n,24),x:clip(x||'',140),t:Date.now()};if(pid)d.p=clip(pid,40);
-  try{const r=c.db.collection('nt').doc(to).collection('n');k==='m'?await r.doc('m_'+c.id).set(d):await r.add(d)}catch(e){}}
+   try{const r=c.db.collection('nt').doc(to).collection('n');k==='m'?await r.doc('m_'+c.id).set(d):await r.add(d);if(k==='m'&&String(x||'').startsWith('!bc-challenge:')){const push=window.BCPush?.sendChallenge?.(to);push?.catch?.(()=>{})}}catch(e){}}
  window.socNotify=notify;
  window.socSeen=id=>{SO.rd=SO.rd||{};SO.rd[id]=Date.now();save();badge()};
  /* ---------- feed ---------- */
@@ -9080,7 +9080,7 @@ function lgPriv(){return `${lgMeta()}
 <h3>1. Resumo</h3>
 <ul><li><b>Sem conta</b>, tudo fica <b>só no seu aparelho</b> (armazenamento local do navegador). Nós não recebemos seu progresso.</li>
 <li>Não há anúncios, rastreadores de publicidade, venda de dados nem pagamentos.</li>
-<li>Alguns recursos opcionais dependem de serviços de terceiros (login com Google, jogo online, Lichess, Chess.com, IA do Fenrir). Eles só recebem dados quando você usa o recurso.</li>
+<li>Alguns recursos opcionais dependem de serviços de terceiros (login com Google, avisos de desafios, jogo online, Lichess, Chess.com, IA do Fenrir). Eles só recebem dados quando você usa o recurso.</li>
 <li>Você pode <b>exportar</b> ou <b>apagar</b> seus dados a qualquer momento na aba <button type="button" class="lg-lnk" data-lgtab="dados">Seus dados</button>.</li></ul>
 <h3>2. Quem é o controlador</h3>
 <p>${LEGAL.resp}, contato ${LEGAL.mail}. Por ser um projeto pequeno, não há encarregado (DPO) nomeado; o contato acima atende os pedidos de titulares (Resolução CD/ANPD nº 2/2022).</p>
@@ -9091,7 +9091,9 @@ ${lgT(['Serviço','Quando','O que recebe'],[
  ['GitHub Pages (GitHub, Inc., EUA)','Sempre: hospeda o site e as atualizações do app','Endereço IP, navegador e arquivos pedidos (registros técnicos do servidor)'],
  ['Google Fonts e emojis Noto (Google, EUA)','Ao abrir o site','Endereço IP e navegador'],
  ['cdnjs (Cloudflare) e jsDelivr','Ao usar jogo online, QR code, login, ou se o motor local falhar','Endereço IP e navegador'],
- ['Google Firebase: Autenticação e Firestore (Google, EUA)','Só se você <b>entrar com Google</b>','Nome, e-mail, foto e ID da conta Google; uma cópia do seu progresso (o mesmo conteúdo do item 3) para sincronizar entre aparelhos'],
+ ['Google Firebase: Autenticação e Firestore (Google, EUA)','Só se você <b>criar uma conta ou entrar</b>, com Google ou e-mail e senha','Dados de autenticação gerenciados pelo Firebase, identificador da conta e dados de perfil fornecidos (nome, e-mail e foto, quando disponíveis); uma cópia do seu progresso (o mesmo conteúdo do item 3) para sincronizar entre aparelhos'],
+ ['Cloudflare Workers e KV (Cloudflare, rede global)','Só se você ativar avisos de desafios no Android pela aba Amigos','ID token Firebase enviado só para validação e descartado; ID da conta e token técnico do aparelho guardado por até 60 dias. O Worker valida a amizade e aplica limites. A chave privada de envio fica no Cloudflare, nunca no app'],
+ ['Firebase Cloud Messaging (Google, EUA)','Só quando um amigo enviar um desafio e você tiver ativado os avisos','Token FCM do aparelho, aviso genérico de desafio e ID do amigo que enviou; mensagens, partidas e outros eventos não são enviados'],
  ['PeerJS (servidor público de conexão) e WebRTC','Só no jogo online entre pessoas, amigos, arena e espectadores','ID temporário da sala ou seu @usuário e seu IP. O adversário recebe, pela conexão direta, seu IP, apelido, foto de perfil, lances e mensagens do chat'],
  ['Lichess (lichess.org, França)','Ao conectar sua conta (OAuth), jogar no Lichess, ver TV, torneios, explorador de aberturas, avaliação na nuvem e Raio-X','Token de acesso (fica guardado só no aparelho), lances, posições do tabuleiro e nomes de usuário pesquisados'],
  ['Chess.com (API pública, EUA)','Raio-X e importação de partidas','Nome de usuário pesquisado e IP'],
@@ -9152,6 +9154,7 @@ ${lgT(['Onde','Para quê'],[
  ['<code>brutalchess2</code>','Seu progresso e configurações (apelido, foto, nível, partidas, puzzles, aulas, amigos, contas vinculadas)'],
  ['<code>bc_*</code> (vários)','Preferências (voz, fundo, notificações), cache do Raio-X, livro de aberturas, partida em andamento, avaliação do motor, registro técnico anônimo (<code>bc_tele</code>, <code>bc_sid</code>: código aleatório, sem nome)'],
  ['<code>bc_lit</code>','Token do Lichess, só se você conectar a conta'],
+  ['<code>bc_push_registration_v1</code>','Token FCM e ID da conta, só se você ativar avisos de desafios no Android; remoção solicitada ao sair, expiração em até 60 dias se estiver offline'],
  ['IndexedDB <code>brutalchess</code> e <code>bc-evc</code>','Músicas que você importou e cache de avaliações do motor'],
  ['Cache do navegador (<code>bc-v2</code>, <code>bc-eng-*</code>)','Arquivos do site e do motor Stockfish para abrir mais rápido e offline']])}
 <p>Se você usar <b>Entrar com Google</b>, o Google e o Firebase podem gravar cookies e dados próprios nos domínios deles para manter o login. O Lichess faz o mesmo no site dele durante a autorização.</p>
@@ -9165,7 +9168,7 @@ function lgLic(){const P=(n,a,l)=>[n,a,l];return `<p>O BrutalChess só existe gr
 <li>Código-fonte do BrutalChess (inclui os arquivos do motor distribuídos aqui): ${lgA(LEGAL.src)}</li></ul>
 <p>Você pode copiar, estudar, modificar e redistribuir o motor nos termos da GPLv3. Ele é fornecido sem garantia.</p>
 <h3>Bibliotecas</h3>
-${lgT(['Componente','Autor','Licença'],[P('chess.js 0.10.3','Jeff Hlywa','BSD 2 cláusulas'),P('PeerJS 1.5.4','Michelle Bu, Eric Zhang e colaboradores','MIT'),P('qrcode-generator 1.4.4','Kazuhiko Arase','MIT'),P('Firebase JS SDK','Google LLC','Apache 2.0'),P('Ícones Lucide','Lucide Contributors','ISC'),P('Fontes Sora, Oswald e Manrope','Jonathan Barnbrook/Julián Moncada, Vernon Adams, Mikhail Sharanda','SIL Open Font License 1.1'),P('Emojis animados Noto','Google','CC BY 4.0'),P('Fluent Emoji 3D','Microsoft','MIT')])}
+${lgT(['Componente','Autor','Licença'],[P('chess.js 0.10.3','Jeff Hlywa','BSD 2 cláusulas'),P('PeerJS 1.5.4','Michelle Bu, Eric Zhang e colaboradores','MIT'),P('qrcode-generator 1.4.4','Kazuhiko Arase','MIT'),P('Firebase JS SDK','Google LLC','Apache 2.0'),P('Capacitor Push Notifications','Ionic','MIT'),P('Ícones Lucide','Lucide Contributors','ISC'),P('Fontes Sora, Oswald e Manrope','Jonathan Barnbrook/Julián Moncada, Vernon Adams, Mikhail Sharanda','SIL Open Font License 1.1'),P('Emojis animados Noto','Google','CC BY 4.0'),P('Fluent Emoji 3D','Microsoft','MIT')])}
 <h3>Dados de xadrez</h3>
 <ul><li>Puzzles: banco aberto do Lichess (${lgA('https://database.lichess.org/','database.lichess.org')}), CC0.</li>
 <li>Explorador de aberturas, TV, torneios e avaliação na nuvem: API do Lichess. Perfis e partidas: API pública do Chess.com. Os dados pertencem a essas plataformas e seguem os termos delas.</li>
@@ -9216,7 +9219,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');i
 /* link direto: ...#privacidade, #termos, #licencas, #cookies, #meus-dados (Play Store/rodapé) */
 {const k=LGHASH[location.hash.slice(1)];if(k){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}setTimeout(()=>legalOpen(k),1400)}}
 addEventListener('hashchange',()=>{const k=LGHASH[location.hash.slice(1)];if(!k)return;location.replace('#'+(curView&&!LGHASH[curView]?curView:'inicio'));setTimeout(()=>legalOpen(k),250)});
-async function lgDump(){const ls={};lgKeys().forEach(k=>{let v=localStorage.getItem(k);if(k==='bc_lit'){ls[k]='[token do Lichess omitido]';return}try{v=JSON.parse(v)}catch(e){}ls[k]=v});
+async function lgDump(){const ls={};lgKeys().forEach(k=>{let v=localStorage.getItem(k);if(k==='bc_lit'){ls[k]='[token do Lichess omitido]';return}if(k==='bc_push_registration_v1'){ls[k]='[token FCM omitido]';return}try{v=JSON.parse(v)}catch(e){}ls[k]=v});
  const ss={};try{for(let i=0;i<sessionStorage.length;i++){const k=sessionStorage.key(i);if(/^(brutalchess|bc)/i.test(k))ss[k]='[dado temporário de login omitido]'}}catch(e){}
  const idb={};for(const db of ['brutalchess','bc-evc']){try{idb[db]=await new Promise(res=>{const r=indexedDB.open(db);r.onupgradeneeded=()=>{try{r.transaction.abort()}catch(e){}res(null)};r.onerror=()=>res(null);r.onsuccess=async()=>{const d=r.result,out={};try{for(const st of d.objectStoreNames){out[st]=await new Promise(ok=>{const q=d.transaction(st,'readonly').objectStore(st).getAll();q.onsuccess=()=>ok((q.result||[]).slice(0,500).map(x=>{if(!x||typeof x!=='object')return x;const o={};for(const[k,v]of Object.entries(x))o[k]=v instanceof Blob?{arquivo:v.type||'binário',bytes:v.size}:v instanceof ArrayBuffer?{binário:v.byteLength}:v;return o}));q.onerror=()=>ok([])})}}catch(e){}d.close();res(out)}})}catch(e){idb[db]=null}}
  let nuvem=null;try{if(typeof CLD!=='undefined'&&CLD.db&&CLD.id){const s=await CLD.db.doc(CLD.pth()).get();if(s&&s.exists){const v=s.data()||{};nuvem={caminho:CLD.pth(),atualizado:v.t?new Date(v.t).toISOString():null,dados:v.json?JSON.parse(v.json):v}}}}catch(e){nuvem={erro:'não foi possível ler a cópia na nuvem agora'}}
@@ -9236,7 +9239,7 @@ function lgWipeAsk(){const cloud=typeof CLD!=='undefined'&&CLD.id;
 async function lgWipe(){const out={cloudFail:false};
  try{if(typeof CLD!=='undefined'&&CLD.db&&CLD.id){try{await CLD.db.doc(CLD.pth()).delete()}catch(e){out.cloudFail=true}if(!CLD.fs){try{await CLD.db.doc('ranking/'+CLD.id).delete()}catch(e){}}}}catch(e){}
  try{const t=typeof liTok==='function'&&liTok();if(t)await fetch('https://lichess.org/api/token',{method:'DELETE',headers:{Authorization:'Bearer '+t}}).catch(()=>{})}catch(e){}
- try{if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth)await firebase.auth().signOut()}catch(e){}
+ try{await window.BCPush?.unregister?.()}catch(e){}try{if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth)await firebase.auth().signOut()}catch(e){}
  try{const SL=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SocialLogin;if(SL)await SL.logout({provider:'google'}).catch(()=>{})}catch(e){}
  try{typeof netClose==='function'&&netClose()}catch(e){}
  /* nada mais grava depois daqui (save, telemetria no pagehide etc.) */

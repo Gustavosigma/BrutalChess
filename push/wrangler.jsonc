@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brutalchess-push",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {
+    "FIREBASE_PROJECT_ID": "brutalchess"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PUSH_TOKENS",
+      "id": "REPLACE_WITH_FREE_KV_NAMESPACE_ID"
+    }
+  ]
+}
