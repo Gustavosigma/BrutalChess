@@ -11,7 +11,7 @@ O app usa Firebase Cloud Messaging (FCM) para entrega e um Cloudflare Worker + K
 
 ## Configuração uma vez, no plano grátis
 
-1. Crie/acesse uma conta gratuita em Cloudflare e instale Node.js 22 ou posterior.
+1. Crie/acesse uma conta no plano Free da Cloudflare, instale Node.js 22 ou posterior e autentique o Wrangler com `npx wrangler@4 login`.
 2. Abra um terminal na pasta `push` e crie um namespace: `npx wrangler@4 kv namespace create PUSH_TOKENS`.
 3. Copie o `id` retornado para `kv_namespaces[0].id` em `wrangler.jsonc`.
 4. No Google Cloud Console do projeto Firebase `brutalchess`, habilite a Firebase Cloud Messaging API e crie uma conta de serviço com a função **Firebase Cloud Messaging API Admin**. Gere a chave JSON e mantenha-a fora do repositório.
