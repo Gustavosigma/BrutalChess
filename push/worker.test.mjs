@@ -100,6 +100,36 @@ test('challenge reaches a registered friend with a generic payload', async () =>
   } finally { globalThis.fetch = oldFetch; }
 });
 
+test('message notifications reach a registered friend without including chat text', async () => {
+  const oldFetch = globalThis.fetch;
+  const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const kv = new FakeKV();
+  kv.values.set('user:bob', JSON.stringify([token]));
+  const env = { ...envWith(kv), FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({
+    client_email: 'push@brutalchess.iam.gserviceaccount.com',
+    private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }),
+    project_id: 'brutalchess',
+  }) };
+  const sent = [];
+  globalThis.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes('identitytoolkit')) return Response.json({ users: [{ localId: 'alice' }] });
+    if (target.includes('/documents/fr/')) return Response.json({ fields: { m: { arrayValue: { values: [{ stringValue: 'alice' }, { stringValue: 'bob' }] } } } });
+    if (target === 'https://oauth2.googleapis.com/token') return Response.json({ access_token: 'test-message-access-token', expires_in: 3600 });
+    if (target.includes('fcm.googleapis.com')) { sent.push(JSON.parse(options.body)); return Response.json({ name: 'projects/brutalchess/messages/test' }); }
+    throw new Error('unexpected URL');
+  };
+  try {
+    const response = await __test.handle(makeRequest('/message', { toUid: 'bob' }), env);
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).delivered, 1);
+    assert.equal(sent[0].message.data.type, 'message');
+    assert.equal(sent[0].message.notification.title, 'Nova mensagem');
+    assert.equal(sent[0].message.notification.body, 'Seu amigo enviou uma mensagem no BrutalChess.');
+    assert.equal(JSON.stringify(sent[0]).includes('conversa privada'), false);
+  } finally { globalThis.fetch = oldFetch; }
+});
+
 test('helpers reject malformed account ids and FCM tokens', () => {
   assert.equal(__test.validUid('alice_123'), true);
   assert.equal(__test.validUid('../alice'), false);

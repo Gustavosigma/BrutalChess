@@ -1,6 +1,6 @@
 /* Android FCM client. Permission is requested only after the player taps the
-   notification control in Amigos. The public Worker URL is intentionally blank
-   by default; no permission or network request happens before it is configured. */
+   notification control in Amigos. No permission or network request happens
+   before that explicit opt-in. */
 (() => {
   const STORE = 'bc_push_registration_v1';
   const CHANNEL = 'brutalchess-social';
@@ -66,7 +66,7 @@
       return false;
     }
   }
-  async function routeChallenge(fromUid) {
+  async function routeFriendActivity(fromUid, type = 'message') {
     if (!fromUid || !/^[A-Za-z0-9_-]{1,128}$/.test(String(fromUid))) return;
     if (location.hash !== '#amigos') location.hash = 'amigos';
     await new Promise(resolve => setTimeout(resolve, 350));
@@ -74,7 +74,7 @@
       try { await window.AMG.load?.(); } catch {}
     }
     if (window.AMG?.list?.().some(([id]) => id === fromUid)) window.AMG.openChat(fromUid);
-    else if (typeof window.toast === 'function') window.toast('Desafio recebido', 'Abra Amigos para encontrar a conversa.', 'info');
+    else if (typeof window.toast === 'function') window.toast(type === 'challenge' ? 'Desafio recebido' : 'Mensagem recebida', 'Abra Amigos para encontrar a conversa.', 'info');
   }
   async function wire(p) {
     if (wired) return;
@@ -83,9 +83,10 @@
       p.addListener('registration', event => { registerToken(event?.value); }),
       p.addListener('registrationError', () => resolveRegistration(false)),
       p.addListener('pushNotificationReceived', event => {
-        if (event?.data?.type === 'challenge' && typeof window.toast === 'function') window.toast('Desafio recebido', 'Abra Amigos para responder.', 'info');
+        const type = event?.data?.type;
+        if ((type === 'challenge' || type === 'message') && typeof window.toast === 'function') window.toast(type === 'challenge' ? 'Desafio recebido' : 'Nova mensagem', type === 'challenge' ? 'Abra Amigos para responder.' : 'Abra Amigos para conversar.', 'info');
       }),
-      p.addListener('pushNotificationActionPerformed', event => routeChallenge(event?.notification?.data?.fromUid)),
+      p.addListener('pushNotificationActionPerformed', event => routeFriendActivity(event?.notification?.data?.fromUid, event?.notification?.data?.type)),
     ]).then(() => { wired = true; }).finally(() => { wireWork = null; });
     return wireWork;
   }
@@ -105,7 +106,7 @@
         try { permission = await p.requestPermissions(); } catch { return false; }
         if (permission?.receive !== 'granted') return false;
       }
-      try { await p.createChannel({ id: CHANNEL, name: 'Desafios de xadrez', description: 'Convites de partida dos seus amigos.', importance: 4 }); } catch {}
+      try { await p.createChannel({ id: CHANNEL, name: 'Amigos do BrutalChess', description: 'Mensagens e convites de partida dos seus amigos.', importance: 4 }); } catch {}
       const record = loadRecord();
       if (record?.uid === user.uid && record.token && Date.now() - (+record.at || 0) < 30 * 86400_000) return true;
       const result = new Promise(resolve => {
@@ -130,6 +131,10 @@
     if (!endpoint() || !plugin() || !authUser() || !/^[A-Za-z0-9_-]{1,128}$/.test(String(toUid || ''))) return false;
     try { return await api('/challenge', { toUid }); } catch { return false; }
   }
+  async function sendMessage(toUid) {
+    if (!endpoint() || !plugin() || !authUser() || !/^[A-Za-z0-9_-]{1,128}$/.test(String(toUid || ''))) return false;
+    try { return await api('/message', { toUid }); } catch { return false; }
+  }
   async function mountButton() {
     if (!endpoint() || !plugin() || !authUser()) return;
     const header = document.querySelector('#v-amigos .am-hd');
@@ -140,7 +145,7 @@
       button.type = 'button';
       button.dataset.bcPush = '1';
       button.className = 'bc-push-cta';
-      button.setAttribute('aria-label', 'Ativar notificações de desafios');
+      button.setAttribute('aria-label', 'Ativar notificações de amigos');
       button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Ativar avisos</span>';
       header.append(button);
       button.onclick = async () => {
@@ -152,7 +157,7 @@
         button.disabled = false;
         if (label) label.textContent = ok ? 'Avisos ativos' : 'Ativar avisos';
         button.classList.toggle('on', ok);
-        if (ok) window.toast?.('Avisos ativados', 'Você receberá desafios de amigos mesmo com o app fechado.', 'info');
+        if (ok) window.toast?.('Avisos ativados', 'Você receberá desafios e mensagens de amigos mesmo com o app fechado.', 'info');
       };
     }
     const record = loadRecord();
@@ -170,7 +175,7 @@
   const style = document.createElement('style');
   style.textContent = '.bc-push-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid #ffffff16;border-radius:10px;background:#161b22;color:#b9c4d1;font:700 11px/1 var(--font,system-ui);white-space:nowrap}.bc-push-cta svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bc-push-cta.on{border-color:#62bb8b55;color:#8ddcae;background:#163026}.bc-push-cta:disabled{opacity:.65;cursor:wait}@media(max-width:380px){.bc-push-cta{padding:0 7px;font-size:10px}.bc-push-cta svg{width:14px;height:14px}}';
   document.head.append(style);
-  window.BCPush = { enable, unregister, sendChallenge, mountButton };
+  window.BCPush = { enable, unregister, sendChallenge, sendMessage, mountButton };
   const startupPlugin = plugin();
   if (startupPlugin) wire(startupPlugin).catch(() => {});
   if (window.location.hash === '#amigos' || document.body?.dataset?.view === 'amigos') setTimeout(mountButton, 80);

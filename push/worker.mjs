@@ -131,15 +131,18 @@ async function accessToken(env) {
   return cachedAccessToken.value;
 }
 
-async function sendChallenge(fromUid, recipientUid, token, env) {
+async function sendActivity(type, fromUid, recipientUid, token, env) {
   const bearer = await accessToken(env);
+  const isMessage = type === 'message';
   const response = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT_ID}/messages:send`, {
     method: 'POST', headers: { authorization: `Bearer ${bearer}`, 'content-type': 'application/json' },
     body: JSON.stringify({ message: {
       token,
-      notification: { title: 'Novo desafio de xadrez', body: 'Seu amigo chamou você para uma partida.' },
-      data: { type: 'challenge', fromUid, route: 'amigos' },
-      android: { priority: 'high', notification: { channel_id: 'brutalchess-social', sound: 'default', tag: `challenge-${fromUid}` } },
+      notification: isMessage
+        ? { title: 'Nova mensagem', body: 'Seu amigo enviou uma mensagem no BrutalChess.' }
+        : { title: 'Novo desafio de xadrez', body: 'Seu amigo chamou você para uma partida.' },
+      data: { type, fromUid, route: 'amigos' },
+      android: { priority: 'high', notification: { channel_id: 'brutalchess-social', sound: 'default', tag: `${type}-${fromUid}` } },
     } }),
   });
   if (response.ok) return true;
@@ -148,6 +151,8 @@ async function sendChallenge(fromUid, recipientUid, token, env) {
   if (response.status === 404 || codes.includes('UNREGISTERED')) await unregister(recipientUid, token, env);
   return false;
 }
+const sendChallenge = (fromUid, recipientUid, token, env) => sendActivity('challenge', fromUid, recipientUid, token, env);
+const sendMessage = (fromUid, recipientUid, token, env) => sendActivity('message', fromUid, recipientUid, token, env);
 
 async function handle(request, env) {
   const origin = request.headers.get('origin');
@@ -178,15 +183,17 @@ async function handle(request, env) {
     }
     return json({ ok: true });
   }
-  if (path !== '/challenge') return json({ error: 'not_found' }, 404);
+  const type = path === '/challenge' ? 'challenge' : path === '/message' ? 'message' : '';
+  if (!type) return json({ error: 'not_found' }, 404);
   const recipientUid = body?.toUid;
   if (!validUid(recipientUid) || recipientUid === auth.uid) return json({ error: 'invalid_recipient' }, 400);
   if (!await isFriend(auth, recipientUid)) return json({ error: 'friendship_required' }, 403);
-  if (!await takeRate(env, auth.uid, 'challenge', 20)) return json({ error: 'rate_limited' }, 429);
+  if (!await takeRate(env, auth.uid, type, type === 'message' ? 40 : 20)) return json({ error: 'rate_limited' }, 429);
   const tokens = await readTokens(env, recipientUid);
   if (!tokens.length) return json({ ok: true, delivered: 0 });
   let delivered = 0;
-  for (const token of tokens) if (await sendChallenge(auth.uid, recipientUid, token, env)) delivered++;
+  const send = type === 'message' ? sendMessage : sendChallenge;
+  for (const token of tokens) if (await send(auth.uid, recipientUid, token, env)) delivered++;
   return json({ ok: true, delivered });
 }
 
