@@ -8415,7 +8415,7 @@ function stack(){try{const ids=[];const p=PL&&PL.bot&&PL.bot.id;if(p)ids.push(p)
 })();
 /* ===== /rest_ui (js) ===== */
 function build(){const S0=document.getElementById('playSetup');if(!S0)return;let h=document.getElementById('playHub');if(!h){h=document.createElement('div');h.id='playHub';S0.prepend(h)}
- const nb=(typeof BOTS!=='undefined'&&BOTS.length)||0,daily=botDay(),dailyDone=S.bdDone===today();let n=1;
+ const nb=(typeof BOTS!=='undefined'&&BOTS.length)||0;let n=1;
  const card=(k,a,top,t,s,g)=>`<button class="ph-c" data-k="${k}" style="--a:${a};--n:${n++}">${top}<span class="tx"><b>${t}</b><small>${s}</small></span><span class="gl">${g}</span></button>`;
  h.innerHTML=`<h2 class="ph-t">Jogar</h2>
  <div class="ph-c ph-hero" style="--n:0"><div class="ph-hd"><span class="ph-live"><i></i>Online</span></div><span class="tx"><b>Jogar online</b><small>Partida rápida contra outra pessoa</small></span>
@@ -8428,8 +8428,7 @@ function build(){const S0=document.getElementById('playSetup');if(!S0)return;let
  ${card('960','#f5b544',`<span class="ic">${ic('shuffle')}</span>`,'Xadrez 960','Posição sorteada','♚')}
  ${card('tor','#e8c25a',`<span class="ic">${ic('trophy')}</span>`,'Torneios','Arenas e eventos','♕')}
  ${card('arena','#f0605a',`<span class="ic">${ic('gamepad-2')}</span>`,'Damas e jogos','Para variar','⛀')}
- </div>
- <section class="ph-daily" aria-label="Bot do dia"><span class="ph-daily-mark">${ic(dailyDone?'check':'sparkles')}</span><span class="ph-daily-copy"><small>BOT DO DIA</small><b>${esc(daily.n)}</b><span>${dailyDone?'Você já venceu hoje':'Vença e ganhe XP em dobro'}</span></span><button type="button" id="phDailyGo" ${dailyDone?'disabled':''}>${dailyDone?'Concluído':'Jogar'}${dailyDone?'':ic('arrow-right')}</button></section>`;
+ </div>`;
  typeof fillIcons==='function'&&fillIcons(h)}
 function show(on){if(on&&live())on=false;if(on&&window.innerWidth>=900){document.body.classList.remove('phub');window.pmSet&&pmSet('on');return}if(on){const qm=document.querySelector('#qmX');if(qm)qm.click();else if(NET.searching){NET.searchToken++;NET.searching=false;netClose()}try{typeof stopSearch==='function'&&stopSearch()}catch(e){}const dlg=document.querySelector('.modalbg:has(.onm)');if(dlg)dlg.querySelector('[data-close]')?.click();matchWait(false);document.body.classList.remove('pm-on');const setup=document.getElementById('playSetup'),playing=document.getElementById('playLive');if(setup)setup.hidden=false;if(playing)playing.hidden=true}document.body.classList.toggle('phub',!!on);if(on){build();window.scrollTo(0,0)}}
 window.playHub=show;
@@ -8438,7 +8437,6 @@ document.addEventListener('click',e=>{
  const nav=e.target.closest('.nav[data-v="jogar"],a[href="#jogar"].nav');
  if(nav){window.__phNext=1;if(location.hash==='#jogar')setTimeout(()=>show(true),0);return}
  const t=e.target.closest('#playHub [data-tc]');if(t){tc=t.dataset.tc.split(',').map(Number);try{localStorage.setItem('bc_phtc',JSON.stringify(tc))}catch(x){}document.querySelectorAll('#playHub [data-tc]').forEach(b=>b.classList.toggle('on',b===t));snd&&snd('click');return}
-  if(e.target.closest('#phDailyGo')){const d=e.target.closest('#phDailyGo');if(d.disabled)return;snd&&snd('click');const B=botDay();PL.bot=B.id;PL.cup=null;PL.fr=null;PL.bd=true;leave();window.scrollTo(0,0);startGame(false);return}
  if(e.target.closest('#phGo')){snd&&snd('click');leave();window.scrollTo(0,0);pmSet('on');if(window.ONLP)ONLP.tc=tc.slice();setTimeout(()=>{window.on2Go&&on2Go([tc[0]*60,tc[1]])},30);return}
  const r=e.target.closest('#playHub .ph-c[data-k]');if(r){snd&&snd('click');const k=r.dataset.k;
   if(k==='tor'){location.hash='#torneios';return}if(k==='arena'){location.hash='#arena';return}
