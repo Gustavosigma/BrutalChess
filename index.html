@@ -5930,7 +5930,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <canvas id="fx"></canvas>
 
 <script src="apkver.js"></script><script src="chess.min.js?v=1"></script>
-<script src="app.js?v=ebe7845e"></script>
+<script src="app.js?v=a2edad24"></script>
 <script src="dev/experience.js?v=2"></script>
 <script src="dev/learning-ui.js?v=6"></script>
 
@@ -6102,8 +6102,9 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
  html body #mCta[hidden]{display:none!important}
  html body #mCta:not([hidden]){display:flex!important}
 }
-/* Reserve the fixed mobile game controls so the final bot cards remain reachable. */
+/* Keep the bot list's own scroll end above the fixed mobile game controls. */
 @media(max-width:700px){
- html body[data-view="jogar"]:has(#playSetup:not([hidden])):not(.phub):not(.pm-on):not(.bc-online-matching):not(:has(#playLive:not([hidden]))) main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
+ html body[data-view="jogar"]:not(.phub):not(.pm-on):not(.bc-online-matching) #v-jogar.setup main{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+ html body[data-view="jogar"]:not(.phub):not(.pm-on):not(.bc-online-matching) #v-jogar.setup #botList{padding-bottom:10px!important;scroll-padding-bottom:10px!important}
 }
 </style>

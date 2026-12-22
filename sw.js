@@ -1,5 +1,5 @@
 /* BrutalChess: cache offline + atualização em segundo plano */
-const C='bc-v17';
+const C='bc-v18';
 /* CacheStorage só deve guardar recursos públicos da interface. */
 const ASSET=/\.(?:html|js|css|wasm|json|webp|png|jpe?g|svg|woff2?|ttf|mp3|ogg|ico|webmanifest)$/i;
 const PRIVATE=/(?:^|\/)(?:api|jobs?|analysis|analyses|import)(?:\/|$)/i;
