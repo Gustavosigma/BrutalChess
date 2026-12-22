@@ -819,8 +819,8 @@ function arteBoard(b,el,o){
   return L.filter(d=>{if(d[1]!==sq[1])return true;const two=Math.abs(d.charCodeAt(0)-101)===2,onR=P[d]===p[0]+'R';return m==='two'?!onR:!two})};
  /* método de movimento */
  const at=(cx,cy)=>{const r=el.getBoundingClientRect(),x=Math.floor((cx-r.left)/r.width*8),y=Math.floor((cy-r.top)/r.height*8);if(x<0||x>7||y<0||y>7)return null;return FILES[b.flip?7-x:x]+((b.flip?y:7-y)+1)};
- el.addEventListener('pointerdown',e=>{if(e.button!==0||o.static||o.onClick||!b.sel||arteSet(el,'mmeth')!=='drag')return;const sq=at(e.clientX,e.clientY);if(!sq||sq===b.sel)return;let ok=false;try{ok=b.dests(b.sel).includes(sq)}catch(_){}if(ok){e.stopImmediatePropagation();b.sel=null;b.mode=null;b.render()}},true);
- el.addEventListener('pointermove',e=>{if((e.buttons&1)&&arteSet(el,'mmeth')==='click')e.stopImmediatePropagation()},true);
+ el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||matchMedia('(pointer:coarse)').matches||e.button!==0||o.static||o.onClick||!b.sel||arteSet(el,'mmeth')!=='drag')return;const sq=at(e.clientX,e.clientY);if(!sq||sq===b.sel)return;let ok=false;try{ok=b.dests(b.sel).includes(sq)}catch(_){}if(ok){e.stopImmediatePropagation();b.sel=null;b.mode=null;b.render()}},true);
+ el.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&!matchMedia('(pointer:coarse)').matches&&(e.buttons&1)&&arteSet(el,'mmeth')==='click')e.stopImmediatePropagation()},true);
  /* brancas sempre embaixo (partida e análise); o botão Virar continua funcionando */
  if(/^b(Play|An)$/.test(el.id)){const of=b.setFlip;b.setFlip=f=>{if(S.set.wbot&&!ARTE.man)f=false;of(f)}}}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pFlip,#anFlip')){ARTE.man=1;setTimeout(()=>{ARTE.man=0},0)}},true);
