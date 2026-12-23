@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [ ] 23/12 "tela inicial parecendo um vídeo": Início refeita (cartaz do duelo sobre tabuleiro ao vivo, abertura da partida); falta a opinião dele no app.
 - [ ] 23/12 "a tela dos bots tá muito feia": refeita no estilo do Perfil novo e do vídeo; falta a opinião dele no app.
 - [ ] 23/12 (vídeo dos bots do chess.com) Tela dos bots refeita e efeitos da revisão: publicado; falta conferir em aparelho real.
 - [ ] 23/12 Caça de bugs das partidas no celular (thread própria): correções no PR da branch claude/project-thread-8bnppt; falta conferir no APK/aparelho real.

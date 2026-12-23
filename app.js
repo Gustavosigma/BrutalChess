@@ -1158,8 +1158,15 @@ const TIPS2={"o": ["Papo reto:", "Anota aí:", "Sem enrolação:", "Escuta o lob
 function hmNext(){const H=(S.botHist||[])[0];const B0=botById(H?H.b:(S.sugBot||'lia'));
  if(H&&H.r==='w'){const nx=BOTS.filter(b=>b.e>B0.e&&b.cat===B0.cat).sort((a,b)=>a.e-b.e)[0];if(nx)return{B:nx,k:'Próximo nível'}}
  return{B:B0,k:!H?'Primeira partida':H.r==='l'?'Revanche':H.r==='d'?'Desempate':'Jogar de novo'}}
+/* abertura da partida: os dois lados entram, se encontram e abrem para o tabuleiro. Só transform/opacity, não bloqueia toques */
+const nmW=n=>Math.max(4,...String(n).split(/\s+/).map(w=>w.length));/* maior palavra: o nome diminui para caber sem quebrar no meio */
+document.addEventListener('click',e=>{if(e.target.closest('#startBot')&&!PL.local&&curView==='jogar')vsIntro(botById(PL.bot))},true);
+function vsIntro(B){if(!B||S.set.anim===false||document.documentElement.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('.vsx').forEach(x=>x.remove());
+ const el=document.createElement('div');el.className='vsx';el.setAttribute('aria-hidden','true');el.style.cssText=catTn(B.cat);
+ el.innerHTML=`<div class="vsx-a"><div class="vsx-p">${bcBotPortrait(B.id,'').replace('loading="lazy"','')}</div><div class="vsx-n" style="--w:${nmW(B.n)}"><b>${esc(B.n)}</b><small>${B.e||''}</small></div></div><div class="vsx-b"><div class="vsx-n" style="--w:${nmW(S.name||'Você')}"><b>${esc(S.name||'Você')}</b><small>Nível ${lvlOf(S.xp)}</small></div><div class="vsx-p"><span class="vsx-me">${myAvHtml()||esc((S.name||'V')[0].toUpperCase())}</span></div></div>`;
+ document.body.append(el);setTimeout(()=>el.remove(),1500)}
 function hmQuickGo(id){try{snd('click')}catch(e){}const lv=$('#playLive');if(PL.c&&!PL.over&&lv&&!lv.hidden){location.hash='jogar';return}
- PL.cup=null;PL.fr=null;PL.bot=id;const was=curView==='jogar';location.hash='jogar';setTimeout(()=>{try{startGame(false)}catch(e){console.warn(e)}},was?0:160)}
+ PL.cup=null;PL.fr=null;PL.bot=id;vsIntro(botById(id));const was=curView==='jogar';location.hash='jogar';setTimeout(()=>{try{startGame(false)}catch(e){console.warn(e)}},was?0:160)}
 const hmAgo=d=>{if(!d)return'';if(d===today())return'hoje';const y=new Date();y.setDate(y.getDate()-1);if(d===dkey(y))return'ontem';const p=String(d).split('-');return p.length===3?`${+p[2]}/${+p[1]}`:String(d)};
 /* Lista única de treino: uma linha por tarefa, sem cartões */
 function hzRow(o){return `<${o.href?`a href="${o.href}"`:`button type="button" data-hz="${o.k}"`} class="hz-row${o.done?' done':''}${o.hot?' hot':''}"><span class="hz-th">${o.th}</span><span class="hz-tx"><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span>${o.done?`<span class="hz-ok" aria-label="Feito">${icon('check')}</span>`:o.x?`<span class="hz-xp">${esc(o.x)}</span>`:icon('chevron-right')}</${o.href?'a':'button'}>`}
@@ -1188,7 +1195,11 @@ function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd
  st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5)),y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));tx=x*2*MAX_Y;ty=-y*2*MAX_X;bd.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');bd.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%');bd.classList.add('hot');go()});
  st.addEventListener('pointerleave',()=>{tx=0;ty=0;bd.classList.remove('hot');go()});document.addEventListener('visibilitychange',()=>{if(document.hidden){tx=ty=cx=cy=0;bd.style.setProperty('--ry','0deg');bd.style.setProperty('--rx','0deg')}})}
 function hmRender(){const v=$('#v-inicio'),fresh=iaFresh();v.classList.toggle('fresh',fresh);
- const c=$('#hmCta');if(c){const N=hmNext(),B=N.B;c.innerHTML=`${avImg(B.id,'n','hz-av')}<span class="hz-op"><small>${esc(N.k)}</small><b>${esc(B.n)}<i>${B.e}</i></b></span><button class="btn pri hz-go" type="button" aria-label="Jogar contra ${esc(B.n)}, rating ${B.e}">Jogar</button>`;c.querySelector('.hz-go').onclick=()=>hmQuickGo(B.id)}
+ const c=$('#hmCta');if(c){const N=hmNext(),B=N.B,H=(S.botHist||[]).find(h=>h.b===B.id),n=H&&H.n?` em ${H.n} lances`:'';
+  const sub=H?{l:`Venceu você${n}. Vai deixar assim?`,w:`Você venceu${n}. De novo?`,d:`Empate${n}. Hora de decidir.`}[H.r]||'':N.k==='Próximo nível'?'Um degrau acima do último que você venceu.':B.bio||'';
+  if(c.dataset.k!==[B.id,sub].join()){c.dataset.k=[B.id,sub].join();c.style.cssText=catTn(B.cat)+`;--w:${nmW(B.n)}`;
+   c.innerHTML=`<div class="hz-pt" aria-hidden="true">${bcBotPortrait(B.id,'')}</div><div class="hz-op"><div class="hz-sy">${esc(B.hi||'Vamos jogar?')}</div><small>${esc(N.k)}</small><b>${esc(B.n)}</b><p><i>${B.e}</i>${esc(sub)}</p></div><div class="hz-act"><button class="btn pri hz-go" type="button" aria-label="Jogar contra ${esc(B.n)}, rating ${B.e}">Jogar</button><a class="hz-alt" href="#jogar">Trocar bot</a></div>`}
+  c.querySelector('.hz-go').onclick=()=>hmQuickGo(B.id)}
  hzDay();hmTilt()}
 setTimeout(()=>{try{const V=VIEWS.inicio;if(V&&!V._hm){V._hm=1;const _e=V.enter;V.enter=function(){const r=_e.apply(this,arguments);try{hmRender()}catch(e){console.warn(e)}return r}}if(curView==='inicio')hmRender()}catch(e){console.warn(e)}},0);
 
@@ -1201,7 +1212,7 @@ const HTMV={
  adv:{fen:'6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1',ar:['g5','f7'],t:'<b>Mate em 1.</b> Brancas jogam. O rei preto está cercado pelas próprias peças.',good:'<b>Mate sufocado.</b> O cavalo resolve sozinho.'}};
 const htLv=()=>S.lvlPick||'ini';
 const htSteps=()=>[{k:'level'},{k:'goal'},{k:'time'},{k:'look'},{k:'move'},
- {k:'spot',sel:'#hmCta',t:()=>{const B=hmNext().B;return `Toque em <b>Jogar</b> e a partida contra <b>${esc(B.n)}</b> começa na hora. Outros bots, online e amigos ficam em <b>Escolher outro adversário</b>.`}},
+ {k:'spot',sel:'#hmCta',t:()=>{const B=hmNext().B;return `Toque em <b>Jogar</b> e a partida contra <b>${esc(B.n)}</b> começa na hora. Para outro adversário, toque em <b>Trocar bot</b>. Online e amigos ficam em <b>Jogar</b>.`}},
  innerWidth<=900?{k:'spot',sel:'#bar',t:'Aqui embaixo: <b>Puzzles</b> afiam a tática, as <b>Aulas</b> ensinam do zero e a <b>Análise</b> mostra onde a partida virou. Torneios e Arena ficam em <b>Mais</b>.'}:{k:'spot',sel:'#rail',t:'<b>Puzzles</b> afiam a tática, as <b>Aulas</b> ensinam do zero e a <b>Análise</b> mostra, lance a lance, onde a partida virou.'},
  {k:'spot',sel:'#hzDay',t:'Todo dia tem um treino curto te esperando aqui. É o hábito que faz o rating subir.'},
  {k:'end'}];
@@ -1415,6 +1426,9 @@ function syncMctaVisibility(){const el=$('#mCta'),setup=$('#playSetup'),live=$('
 function watchMctaVisibility(){if(!mCtaObserver){mCtaObserver=new MutationObserver(syncMctaVisibility);mCtaObserver.observe(document.body,{attributes:true,attributeFilter:['data-view','class']});['#playSetup','#playLive'].forEach(s=>{const el=$(s);if(el)mCtaObserver.observe(el,{attributes:true,attributeFilter:['hidden']})});addEventListener('resize',syncMctaVisibility,{passive:true})}syncMctaVisibility()}
 function mCta(){let el=$('#mCta');if(!el){el=document.createElement('div');el.id='mCta';document.body.appendChild(el);el.onclick=e=>{if(e.target.closest('#mCtaGo')){snd('click');$('#startBot').click()}else if(e.target.closest('#mCtaUp')){$('#playSetup').scrollIntoView({behavior:'smooth',block:'start'})}}}
  const B=botById(PL.bot);if(!B)return;el.innerHTML=`<span id="mCtaUp" class="mcta-who">${avImg(B.id,'n','mcta-av')}<span><b>${esc(B.n)}</b><small>${B.e} · ${esc(B.style||'')}</small></span></span><button class="btn pri" id="mCtaGo">${icon('play')}Jogar</button>`;watchMctaVisibility()}
+/* cor de fundo dos retratos por grupo: ajuda a achar a turma ao rolar a lista */
+const CATTN={'Iniciantes':['#6d9a58','#40663a'],'Intermediários':['#4f8fb3','#2d5b78'],'Avançados':['#837cc6','#4d478a'],'Mestres':['#bd8845','#785123'],'Lendas da história':['#a88a62','#665036'],'Campeões do passado':['#c7a040','#806420'],'Criaturas':['#52988e','#2c5f58'],'Cultura pop e memes':['#bd6788','#783a56'],'Máquinas':['#7189a8','#42546d']};
+const catTn=c=>{const t=CATTN[c]||['#7d8898','#48515f'];return `--c1:${t[0]};--c2:${t[1]}`};
 const BC_BOT_CUTS=new Set(['arthur','bia','bruno','caio','carla','dante','duda','e_moai','edu','f_alien','f_elfa','f_lobo','f_orc','fernanda','glitch','gustavo','helena','hugo','iris','ivan','jade','kenji','l_alekhine','l_beethoven','l_capa','l_darwin','l_davinci','l_don','l_dumont','l_einstein','l_farmer','l_ferro','l_galileu','l_ki','l_mago','l_morphy','l_musashi','l_napoleao','l_npc','l_prodigio','l_prof','l_sherlock','l_shinobi','l_sigma','l_speedrun','l_streamer','l_suntzu','l_tesla','l_tigre','l_viking','l_vlad','leo','lia','lucia','m_atlas','m_byte','m_nano','m_titan','marta','mel','nadia','neide','nina','omar','r2','rafa','raul','skynet','sofia','tonho','turbo','vitor','yuki','ze']);
 function bcBotPortrait(id,cls=''){return BC_BOT_CUTS.has(id)?'<img class="'+cls+' bc-cutout" src="av/'+id+'_cut.webp?v='+(id==='skynet'?'7':'5')+'" alt="" decoding="async" loading="lazy">':avImg(id,'n',cls)}
 let botPreloadT=0,botPreloadGen=0;
@@ -6455,12 +6469,15 @@ function hcShow(anim){const C=HC.s.cache,k=HC.ply-1,x=C[k];HC.fen=x?x.f:'rnbqkbn
 function hcLoad(cb,selected){const S0=selected||hcPick(),swap=!!HC.s,bd=q('#hxBoard');HC.n++;HC.busy=1;scPrep(S0,()=>{HC.busy=0;HC.s=S0;HC.ply=S0.from;hcShow(false);hcCap();hcBar();if(swap&&bd&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){bd.classList.remove('bc-hc-arrive');void bd.offsetWidth;bd.classList.add('bc-hc-arrive');setTimeout(()=>bd.classList.remove('bc-hc-arrive'),600)}cb&&cb()})}
 function hcStep(){HC.t=0;if(!hcLive()||HC.busy)return;const S0=HC.s,end=Math.min(S0.to||S0.mv.length,S0.mv.length);
  if(HC.ply>=end){const bd=q('#hxBoard');if(bd)bd.classList.add('fade');HC.t=setTimeout(()=>{HC.t=0;hcLoad(()=>{if(bd)bd.classList.remove('fade');if(!hcLive())return;if(Math.random()<.12)setTimeout(hcPeek,500);HC.t=setTimeout(hcStep,1500)})},380);return}
+ if(IS_MOB&&HC.left--<=0){HC.mobilePlay=false;hcControlSync();return}
  HC.ply++;const m=hcShow(true);hcBar();try{if(m){const pf=HC.s.cache[HC.ply-2],cnt=f=>(f.split(' ')[0].match(/[a-zA-Z]/g)||[]).length;hcArrow(m.a,m.b,pf&&cnt(pf.f)>cnt(m.f))}}catch(e){}
  const extra=hcEvent(S0.ev[HC.ply-1],m&&{to:m.b});if(!extra&&q('#hxCapP')&&q('#hxCapP').classList.contains('ev')&&!S0.ev[HC.ply-2])hcCap();
  const last=HC.ply>=end;/* perf: cadência menor (um lance a cada ~2 s): metade da CPU parada no início */HC.t=setTimeout(hcStep,(last?3200:HC.ply<S0.from+2?1400:2100)+extra)}
 const hcLive=()=>HC.on&&!HC.hold&&curView==='inicio'&&!document.hidden&&HC.vis&&!!demoB&&(!IS_MOB||!!HC.mobilePlay);
+/* no celular a capa joga sozinha enquanto está na tela; descansa depois de 40 lances para poupar bateria */
+HC.mobilePlay=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData);HC.left=40;
 function hcControlSync(){const bd=q('#hxBoard');if(!bd)return;const playing=!!(HC.on&&!HC.hold&&(!IS_MOB||HC.mobilePlay));bd.classList.toggle('hcp',IS_MOB?!playing:!!HC.hold);bd.setAttribute('aria-pressed',String(playing));bd.setAttribute('aria-label',playing?'Pausar partida em destaque':'Continuar partida em destaque')}
-function hcToggle(){const bd=q('#hxBoard');if(!bd)return;if(IS_MOB){HC.mobilePlay=!HC.mobilePlay;HC.mobilePlay?hcGo():hcStop()}else{HC.hold=!HC.hold;bd.classList.toggle('hcp',HC.hold);HC.hold?hcStop():hcGo()}hcControlSync()}
+function hcToggle(){const bd=q('#hxBoard');if(!bd)return;if(IS_MOB){HC.mobilePlay=!HC.mobilePlay;HC.left=40;HC.mobilePlay?hcGo():hcStop()}else{HC.hold=!HC.hold;bd.classList.toggle('hcp',HC.hold);HC.hold?hcStop():hcGo()}hcControlSync()}
 document.addEventListener('click',e=>{const bd=e.target.closest('#hxBoard');if(!bd||e.target.closest('#hxCapGo'))return;hcToggle()});
 q('#hxBoard')?.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();hcToggle()}});
 function hcGo(){if(HC.t||HC.busy||!HC.s||!hcLive())return;HC.t=setTimeout(hcStep,700);hcControlSync()}
@@ -6897,9 +6914,6 @@ function muxZap(w,v){if(!w)return;w.style.cssText+=';'+muxZapSt(v)}
 /* durante o arraste do slider: só atualiza textos e a escala da foto (o card não é recriado; foto só troca a cada 300 de Elo) */
 function muxHeroCus(v){const h=mq('#botStage .bh');if(!h||h.dataset.id!=='custom')return false;
  const e=h.querySelector('.bh-e'),sy=h.querySelector('.bh-s'),say=h.querySelector('.bh-say:not(.out)'),B=botById('custom');if(e)e.textContent=v;if(sy&&B&&B.style)sy.textContent=B.style;if(say)say.textContent=`Força ${v} Elo. Vamos jogar?`;return true}
-/* cor de fundo dos retratos por grupo: ajuda a achar a turma ao rolar a lista */
-const CATTN={'Iniciantes':['#6d9a58','#40663a'],'Intermediários':['#4f8fb3','#2d5b78'],'Avançados':['#837cc6','#4d478a'],'Mestres':['#bd8845','#785123'],'Lendas da história':['#a88a62','#665036'],'Campeões do passado':['#c7a040','#806420'],'Criaturas':['#52988e','#2c5f58'],'Cultura pop e memes':['#bd6788','#783a56'],'Máquinas':['#7189a8','#42546d']};
-const catTn=c=>{const t=CATTN[c]||['#7d8898','#48515f'];return `--c1:${t[0]};--c2:${t[1]}`};
 /* marca o bot escolhido em todas as listas sem redesenhar nada */
 function muxOn(){document.querySelectorAll('#botList .bpk').forEach(x=>{const on=x.dataset.b===PL.bot;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})}
 function muxList(searchTerm){const el=mq('#botList');if(!el)return;const prior=el.querySelector('#muxSearch'),term=searchTerm==null?(prior?prior.value:''):String(searchTerm),q=term.trim(),norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),query=norm(q),C=cusBot();const cats=CATORD.filter(c=>BOTS.some(b=>b.cat===c));

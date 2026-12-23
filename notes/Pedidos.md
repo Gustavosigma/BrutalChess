@@ -404,3 +404,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Perfis refeitos (código `pv*` antes de `maxRun` e estilo `hz-perfil` em dev/index.full.html). Novo: `S.crh` (histórico do rating contra bots) e `S.pfCv` (capa). Corrigido: botões de Treino e coleções do Perfil não faziam nada.
 - 23/12: chat com UI otimista, digitando, reações, picker de emojis, prévia/não lidas, banner; push em paralelo, Web Push via sw.js, /test /request /accepted; limites no Durable Object. Regras e Worker aguardam deploy manual
 - 23/12 Tela dos bots v2: tela cheia no celular, capa com o tabuleiro na abertura do bot (`muxCover`), abas por grupo (`muxSpy`), retratos coloridos com nome, busca na capa (`muxFind`), rodapé com tempo/cor e Jogar largo.
+- 23/12 Início v2: cartaz do próximo duelo (`hmRender`, `<style id="hz-poster">`), tabuleiro joga sozinho no celular por 40 lances (`HC.left`), abertura da partida com os dois lados (`vsIntro`).
