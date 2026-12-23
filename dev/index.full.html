@@ -4478,8 +4478,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 #pfHSt>div[data-k="2"] span::after{color:var(--br)}
 #v-perfil .pfach small{font-size:12px!important}
 #v-perfil .fx-trempty{background:none!important;padding:0!important;border:0!important;font:400 14px/1.45 var(--font)!important;color:var(--tx2)!important}
-#v-perfil.pfnew .pfcol>.pfsec:not(.pfstart),#v-perfil.pfnew .pfcol>details.pfd:has(#pfBots,#pfTl,#pfNums){display:none!important}
-#v-perfil.pfnew .pfcol:nth-child(2)>.pfsec{display:block!important}
+#v-perfil.pfnew :is(#pvGames,#pvBest,#pvCal,#pfHSt){display:none!important}
 .pfstart[hidden]{display:none!important}
 .pfst-p{margin:0 0 8px;font:400 14px/1.45 var(--font);color:var(--tx2)}
 .pfst-l{display:flex;flex-direction:column}
@@ -5895,19 +5894,28 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
   <!-- PROFILE -->
   <section class="view" id="v-amigos" hidden></section>
   <section class="view" id="v-perfil" hidden>
-   <div class="pfh" id="pfHead"><div class="pfh-id"><button class="pav pfh-av" id="pfAv" type="button" title="Trocar foto" aria-label="Trocar foto">V</button><div class="pfh-txt"><div class="pfh-kick" id="pfLvl">Nível 1</div><h1 id="pfName">Você</h1><div class="pfh-meta" id="pfMeta"></div></div><div class="pfh-act"><button class="btn sm pfcardbtn" id="pfCardBtn" type="button"><svg class="i" data-i="id-card"></svg>Card de jogador</button><button class="btn sm ghost" type="button" data-settings><svg class="i" data-i="palette"></svg><span>Personalizar</span></button></div></div><div class="pfh-xp"><div class="lvl"><span id="pfXpT"></span><span id="pfXpN"></span></div><div class="xpbar"><i id="pfXp"></i></div></div><div class="pfh-st" id="pfHSt"></div></div>
-   
-<div class="pfgrid">
+   <div class="pfh" id="pfHead">
+    <div class="pv-cv" id="pfCover"></div>
+    <div class="pfh-id"><button class="pav pfh-av" id="pfAv" type="button" title="Trocar foto" aria-label="Trocar foto">V</button>
+     <div class="pfh-txt"><h1 id="pfName">Você</h1><div class="pv-u" id="pfLvl"></div></div>
+     <div class="pfh-act"><button class="btn" id="pfShare" type="button"><svg class="i" data-i="share-2"></svg>Compartilhar</button><button class="btn" id="pfEdit" type="button"><svg class="i" data-i="pencil"></svg>Editar perfil</button></div></div>
+    <div class="pfh-meta" id="pfMeta"></div>
+    <div class="pfh-xp"><div class="lvl"><span id="pfXpT"></span><span id="pfXpN"></span></div><div class="xpbar"><i id="pfXp"></i></div></div>
+    <button class="pv-guest" id="pfGuest" type="button" hidden><svg class="i" data-i="cloud-off"></svg><span><b>Você joga sem conta</b><small>Entre para não perder seu progresso e adicionar amigos</small></span><svg class="i" data-i="chevron-right"></svg></button>
+    <div class="pv-rt" id="pfHSt"></div>
+   </div>
+   <div class="pv-ov" id="pfOv"><div class="pv-main"><section class="pv-s" id="pvGames"></section><section class="pv-s" id="pvBest"></section></div><div class="pv-side"><section class="pv-s" id="pvFr"></section><section class="pv-s" id="pvAw"></section><section class="pv-s" id="pvCal"></section></div></div>
+   <div class="pfgrid">
     <div class="pfcol">
      <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="sparkles"></svg>Classificação dos seus lances</h2></div><div class="trophy" id="pfTrophy"></div></section>
      <div class="pfins" id="pfIns"></div>
-     <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="list-checks"></svg>Partidas analisadas</h2></div><div class="list pfgl" id="pfGames"></div></section>
+     <section class="card pfsec" id="pfAll"></section>
      <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="medal"></svg>Recordes pessoais</h2></div><div class="recs" id="pfRec"></div></section>
-     <details class="card pfd"><summary><h2><svg class="i" data-i="swords"></svg>Partidas contra bots</h2></summary><div class="list" id="pfBots" style="max-height:420px;overflow:auto"></div></details>
-     <details class="card pfd"><summary><h2><svg class="i" data-i="history"></svg>Linha do tempo</h2></summary><div id="pfTl"></div></details>
     </div>
     <div class="pfcol">
      <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="award"></svg>Conquistas</h2><span class="tag" id="pfAchN"></span></div><div class="pfach" id="pfAch"></div></section>
+     <details class="card pfd"><summary><h2><svg class="i" data-i="history"></svg>Linha do tempo</h2></summary><div id="pfTl"></div></details>
+     <section class="card pfsec" id="pfLook"><div class="pfsec-h"><h2>Aparência do perfil</h2></div><button class="pv-row" type="button" data-pv="photo"><svg class="i" data-i="user"></svg><span><b>Foto</b><small>Use sua foto ou um avatar</small></span><svg class="i" data-i="chevron-right"></svg></button><button class="pv-row" type="button" data-pv="cover"><svg class="i" data-i="image"></svg><span><b>Capa</b><small>Escolha qual lance seu aparece no topo</small></span><svg class="i" data-i="chevron-right"></svg></button><button class="pv-row" type="button" data-settings><svg class="i" data-i="palette"></svg><span><b>Peças e tabuleiro</b><small>A capa e as miniaturas usam o mesmo tema</small></span><svg class="i" data-i="chevron-right"></svg></button></section>
      <div class="card" id="acct"></div>
      <div class="card"><h2><svg class="i" data-i="trophy"></svg>Ranking</h2><div class="list" id="rankList"><p class="mut small" style="margin:0">Carregando…</p></div></div>
      <details class="card pfd"><summary><h2><svg class="i" data-i="chart-line"></svg>Números</h2></summary><div id="pfNums" class="cnt" style="grid-template-columns:1fr auto"></div></details>
@@ -7922,7 +7930,7 @@ function gameOver(why){if(PL.net&&PL.net.kind==='lichess'){try{localStorage.remo
  const B=botById(PL.bot);let xp=0;const train=PL.bot==='turbo'||!!PL.endId;
  if(!PL.local&&PL.endId&&youWin&&!draw){S.ends=S.ends||{};S.ends[PL.endId]=1;gainXP(15,'Final convertido')}PL.endRe=!PL.local&&!youWin&&PL.endId||null;if(!PL.local&&PL.endId){PL.endId=null}
  const stars=youWin?plStarN():0;let dR=0;if(!PL.local&&B.id!=='coach'){S.wst=youWin?(S.wst||0)+1:draw?(S.wst||0):0;S.wstBest=Math.max(S.wstBest||0,S.wst||0)}if(youWin&&PL.bd&&PL.bot===botDay().id&&S.bdDone!==today()){S.bdDone=today();setTimeout(()=>{gainXP(60,'Bot do dia');toast('Bot do dia vencido!','+60 XP de bônus','xp')},1200)}PL.bdRe=!!PL.bd&&!youWin;PL.bd=false;
- if(!PL.local&&!PL.start&&(PL.helps||0)===0&&B.id!=='coach'){const R0=S.cr||800,E=1/(1+Math.pow(10,(B.e-R0)/400)),cap=B.e+150;dR=Math.round(24*((youWin?1:draw?.5:0)-E));if(dR>0)dR=Math.max(0,Math.min(dR,cap-R0));PL.capped=youWin&&dR===0&&R0>=cap;S.cr=Math.max(100,R0+dR);S.crMax=Math.max(S.crMax||0,S.cr)}PL.lastStars=stars;PL.lastDR=dR;
+ if(!PL.local&&!PL.start&&(PL.helps||0)===0&&B.id!=='coach'){const R0=S.cr||800,E=1/(1+Math.pow(10,(B.e-R0)/400)),cap=B.e+150;dR=Math.round(24*((youWin?1:draw?.5:0)-E));if(dR>0)dR=Math.max(0,Math.min(dR,cap-R0));PL.capped=youWin&&dR===0&&R0>=cap;S.cr=Math.max(100,R0+dR);S.crMax=Math.max(S.crMax||0,S.cr);S.crh=[...(S.crh||[R0]),S.cr].slice(-200)}PL.lastStars=stars;PL.lastDR=dR;
  if(!PL.local){S.bot[draw?'d':youWin?'w':'l']++;prog('game');const X=dcToday(),isDc=!!PL.start&&PL.start===X.fen&&PL.bot===X.B.id,full=youWin&&!train&&!isDc;if(full){const first=!S.beat[B.id]&&B.id!=='coach';if(B.id!=='coach')S.beat[B.id]=1;xp=(stars===3?20:12)+Math.round(B.e/(stars===3?60:120))+(first?40:0);prog('win')}else if(youWin&&isDc){xp=15;prog('win')}else xp=youWin?8:draw?12:6;if(full&&B.id!=='coach'){S.stars=S.stars||{};S.stars[B.id]=Math.max(S.stars[B.id]||0,stars)}if(youWin&&isDc&&S.dcDone!==today()){S.dcDone=today();setTimeout(()=>{gainXP(80,'Desafio do dia');toast('Desafio do dia vencido!','+80 XP de bônus','xp')},1400)}save();say(draw?'draw':youWin?'win':'lose',draw?'n':youWin?'s':'h');setTyping(false)}
  const lost=(!PL.local||!!PL.net)&&!draw&&!youWin&&res!=='*';if(lost)noSignal();else snd(PL.local||draw?'draw':'win');if(youWin)confetti(200);
  c.header('White',PL.local?(PL.fr?PL.fr.w:'Brancas'):PL.you==='w'?S.name:B.n,'Black',PL.local?(PL.fr?PL.fr.b:'Pretas'):PL.you==='b'?S.name:B.n,'Result',res,'Date',today().replace(/-/g,'.'));if(PL.start)c.header('FEN',PL.start,'SetUp','1');
@@ -9885,14 +9893,92 @@ VIEWS.minigames={enter(){if(!G.g)mgGrid()},leave(){if(G.t){mgStop();G.g=null;$('
 
 /* ======================= PROFILE ======================= */
 $('#setName').onchange=e=>{const v=nameClean(e.target.value);if(e.target.value.trim()&&!v)toast('Escolha outro nome','Esse não dá para usar aqui','info');S.name=v||'Você';save();hdr();VIEWS.perfil.enter()};
-document.addEventListener('click',e=>{if(!e.target.closest('#pfAv'))return;snd('click');const M=modal(`<button class="iconbtn x" data-close>${icon('x')}</button><h2 style="justify-content:center">Sua foto de perfil</h2><div id="pfPick"></div><button class="btn pri wide" data-close style="margin-top:12px">Pronto</button>`,'wide');avPicker(M.el.querySelector('#pfPick'),()=>{$('#pfAv').innerHTML=myAvHtml()})});
-VIEWS.perfil={enter(){const L=lvlOf(S.xp),a=need(L),b=need(L+1);$('#pfName').textContent=S.name;$('#setName').value=S.name;$('#pfAv').innerHTML=myAvHtml();$('#pfAv').style.overflow='hidden';$('#pfLvl').textContent=`Nível ${L} · ${titleOf(L)}`;$('#pfXpT').textContent=`${S.xp} XP no total`;$('#pfXpN').textContent=`faltam ${b-S.xp} XP para o nível ${L+1}`;$('#pfXp').style.width=Math.round((S.xp-a)/(b-a)*100)+'%';
+document.addEventListener('click',e=>{if(!e.target.closest('#pfAv,[data-pv=photo]'))return;snd('click');const M=modal(`<button class="iconbtn x" data-close>${icon('x')}</button><h2 style="justify-content:center">Sua foto de perfil</h2><div id="pfPick"></div><button class="btn pri wide" data-close style="margin-top:12px">Pronto</button>`,'wide');avPicker(M.el.querySelector('#pfPick'),()=>{$('#pfAv').innerHTML=myAvHtml()})});
+VIEWS.perfil={enter(){const L=lvlOf(S.xp),a=need(L),b=need(L+1);$('#pfName').textContent=S.name;$('#setName').value=S.name;$('#pfAv').innerHTML=myAvHtml();$('#pfAv').style.overflow='hidden';$('#pfXpT').textContent=`Nível ${L}`;$('#pfXpN').textContent=`${(b-S.xp).toLocaleString('pt-BR')} XP para o nível ${L+1}`;$('#pfXp').style.width=Math.round((S.xp-a)/(b-a)*100)+'%';
  pfPinCard();$('#pfTrophy').innerHTML=trophies();$$('#pfTrophy>div').forEach((d,i)=>{d.style.cursor='pointer';d.onclick=()=>clsGames(CL[i])});
  const A=ACH();$('#pfAchN').textContent=`${A.filter(x=>S.ach[x[0]]||x[3]>=x[4]).length}/${A.length}`;
- $('#pfAch').innerHTML=A.map(x=>[x,S.ach[x[0]]||x[3]>=x[4]]).sort((p,q)=>q[1]-p[1]).map(([[id,n,d,v,g],done])=>`<div class="pa${done?' done':''}" title="${esc(n)}: ${esc(d)}"><div class="pa-m">${done?icon('award'):icon('lock')}</div><b>${n}</b>${done?'<small>Conquistada</small>':`<small>${Math.min(v,g)}/${g}</small><span class="pr" style="--w:${Math.min(100,v/g*100)}%"></span>`}</div>`).join('');
+ $('#pfAch').innerHTML=pvAwards(A);
  const tot=CL.reduce((s,k)=>s+(S.cls[k]||0),0);
  $('#pfNums').innerHTML=[['Rating de puzzles',Math.round(S.pr)],['Puzzles resolvidos',S.ps],['Melhor sequência',S.pbest],['Recorde no Rush',S.rush],['Partidas contra bots',`${S.bot.w}V ${S.bot.d}E ${S.bot.l}D`],['Bots derrotados',`${Object.keys(S.beat).length}/${BOTS.length}`],['Lances analisados',tot],['Erros corrigidos',`${S.mypz.filter(p=>p.ok).length}/${S.mypz.length}`],['Aulas de abertura',`${S.opn}/${opTot()}`],...MG.map(m=>['Recorde · '+m.n,S.mg[m.id]||0])].map(([a,b])=>`<span class="mut">${a}</span><b style="text-align:right">${b}</b>`).join('');
- pfExtra();try{pfIns()}catch(e){console.warn(e)}renderAcct();loadRank();const RT={w:['Vitória','var(--g)'],d:['Empate','var(--mut)'],l:['Derrota','var(--red)']};$('#pfBots').innerHTML=(S.botHist||[]).map((h,i)=>{const B=botById(h.b);return `<button class="li" data-bh="${i}"><span class="row" style="flex-wrap:nowrap">${avImg(B.id,h.r==='w'?'s':h.r==='l'?'h':'n','ava','width:38px;height:38px;border-radius:10px')}<span><b>${esc(B.n)}</b> <span class="small mut">${B.e}</span><br><span class="small mut">${h.d.split('-').reverse().join('/')} · ${h.n} lances · ${h.c==='w'?'brancas':'pretas'}${h.tc?' · '+(h.tc/60)+' min':''}</span></span></span><b style="color:${RT[h.r][1]}">${RT[h.r][0]}</b></button>`}).join('')||'<p class="mut small" style="margin:0">Nenhuma partida ainda. Desafie um bot!</p>';$('#pfBots').onclick=e=>{const b=e.target.closest('[data-bh]');if(!b)return;const h=S.botHist[+b.dataset.bh];if(h){AN.pending={pgn:h.pgn,you:h.c};location.hash='analise'}};$('#pfGames').innerHTML=gameList(40)||'<p class="mut small" style="margin:0">Nenhuma partida analisada.</p>'}};
+ pfExtra();try{pfIns()}catch(e){console.warn(e)}renderAcct();loadRank();pvEnter()}};
+/* ===== Perfil: capa, números com tendência, histórico único, amigos, conquistas e calendário =====
+   Tudo sai dos dados já salvos; o que não existe ainda fica escondido ou explica como aparece. */
+const pvFmt=n=>Math.round(+n||0).toLocaleString('pt-BR');
+const pvDay=t=>t?new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:new Date(t).getFullYear()===new Date().getFullYear()?undefined:'2-digit'}):'';
+const pvHead=(t,b='')=>`<div class="pv-h"><h2>${t}</h2>${b}</div>`;
+/* partidas contra bots e analisadas numa lista só: a mesma partida vira uma linha, com a precisão */
+function pvGames(){const G=S.games||[],H=S.botHist||[],k=[G.length,G.length&&G[G.length-1].id,G.length&&G[G.length-1].acc,H.length,H[0]&&H[0].d,H[0]&&H[0].n].join(':');if(pvGames.k===k)return pvGames.v;
+ const L=[],by={};
+ H.forEach((h,i)=>{const B=botById(h.b),sans=pgnSans(h.pgn),o={bot:B.id,n:B.n,e:B.e,r:h.r,c:h.c,t:new Date(h.d+'T12:00:00').getTime(),ord:-i,mv:h.n,op:opFam(sans),pgn:h.pgn};L.push(o);if(sans.length>5)(by[h.c+sans.join(' ')]=by[h.c+sans.join(' ')]||[]).push(o)});
+ G.forEach((g,i)=>{const sans=pgnSans(g.pgn),x={acc:g.acc,br:(g.cnt&&g.cnt.brilliant)||0,gid:g.id},m=(by[g.you+sans.join(' ')]||[]).find(o=>!o.gid);if(m){Object.assign(m,x);return}
+  const sc=gScore(g);L.push(Object.assign(x,{n:g.you==='w'?g.b:g.you==='b'?g.w:`${g.w} x ${g.b}`,r:sc===1?'w':sc===0?'l':sc===.5?'d':'',c:g.you,t:gTs(g),ord:i,mv:Math.ceil(sans.length/2),op:opFam(sans),pgn:g.pgn}))});
+ const day=t=>Math.floor(t/864e5);L.sort((a,b)=>day(b.t)-day(a.t)||b.ord-a.ord);pvGames.k=k;return pvGames.v=L}
+function pvRow(o,i){const R={w:['Vitória','up','+'],l:['Derrota','dn','−'],d:['Empate','','=']}[o.r];
+ return `<button class="pv-g" type="button" data-pvg="${i}">${o.bot?avImg(o.bot,o.r==='w'?'s':o.r==='l'?'h':'n','pv-a'):`<span class="pv-a">${esc((o.n||'?')[0].toUpperCase())}</span>`}<span class="pv-t"><b>${esc(o.n)}${o.e?`<i>${o.e}</i>`:''}</b><small>${R?`<u class="${R[1]}">${R[0]}</u> · `:''}${[pvDay(o.t),o.op].filter(Boolean).map(esc).join(' · ')}</small></span>${o.br?`<img class="pv-br" src="${CLSICONS.brilliant}" alt="Teve lance brilhante">`:''}${o.acc!=null&&o.acc!==''?`<span class="pv-ac">${Math.round(o.acc)}%<small>precisão</small></span>`:''}${R?`<span class="pv-m ${o.r}" aria-hidden="true">${R[2]}</span>`:''}</button>`}
+function pvOpen(o){if(!o)return;snd('click');AN.pending={pgn:o.pgn,you:o.c};location.hash='analise'}
+const pvBrs=()=>{const L=[];(S.games||[]).slice().reverse().forEach(g=>(g.br||[]).forEach(b=>{if(b&&b.f)L.push({g,b,id:g.id+':'+b.p})}));return L};
+function pvReplay(x){snd('click');AN.pending={pgn:x.g.pgn,you:x.g.you,noRec:true,ply:x.b.p};location.hash='analise'}
+/* capa: três fileiras do tabuleiro em volta do seu lance (ou a posição inicial) */
+function pvCover(){const L=pvBrs(),x=S.pfCv==='start'?null:L.find(q=>q.id===S.pfCv)||L[0],P=parseFen(x?x.b.f:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'),fl=!!x&&x.g.you==='b',to=x?String(x.b.u||'').slice(2,4):'',from=x?String(x.b.u||'').slice(0,2):'';
+ const mid=to?Math.min(7,Math.max(2,+to[1])):2;let h='';for(const r of fl?[mid-1,mid,mid+1]:[mid+1,mid,mid-1])for(let c=0;c<8;c++){const f=fl?7-c:c,sq=FILES[f]+r,p=P[sq];h+=`<span class="${(f+r)%2?'d':''}${sq===to||sq===from?' hl':''}">${p?`<i data-p="${p}"></i>`:''}</span>`}
+ const el=$('#pfCover');el.innerHTML=`<div class="pv-bd" aria-hidden="true">${h}</div>${x?`<button class="pv-cap" type="button"><img src="${CLSICONS.brilliant}" alt=""><span><b>${esc(x.b.san)}</b> contra ${esc(x.g.you==='w'?x.g.b:x.g.w)}</span></button>`:''}<button class="pv-cvb" type="button" data-pv="cover" title="Trocar capa" aria-label="Trocar capa">${icon('image')}</button>`;
+ const b=el.querySelector('.pv-cap');if(b)b.onclick=()=>pvReplay(x)}
+function pvCoverPick(){snd('click');const L=pvBrs().slice(0,20),cur=S.pfCv==='start'||!L.length?'start':(L.find(q=>q.id===S.pfCv)||L[0]).id;
+ const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><h2>Capa do perfil</h2><p class="pv-e">${L.length?'Escolha um dos seus lances brilhantes.':'Quando você fizer um lance brilhante, ele pode virar a sua capa. Analise suas partidas para encontrar um.'}</p><div class="pv-cvs">${L.map(x=>`<button type="button" data-cv="${esc(x.id)}" aria-pressed="${cur===x.id}">${fenThumb(x.b.f,x.b.u,x.g.you==='b')}${esc(x.b.san)}</button>`).join('')}<button type="button" data-cv="start" aria-pressed="${cur==='start'}">${fenThumb('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR')}Posição inicial</button></div>`,'pv-md');
+ M.el.addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!b)return;S.pfCv=b.dataset.cv;save();pvCover();M.close()})}
+/* séries dos três números do topo */
+function pvSeries(){const acc=(S.games||[]).filter(g=>g.acc!=null&&g.acc!==''&&g.you!=='n').map(g=>+g.acc),last=acc.slice(-10),bot=(S.bot.w||0)+(S.bot.d||0)+(S.bot.l||0);
+ return [{t:'Puzzles',s:(S.prh||[]).map(Number),v:S.ps||S.pf?Math.round(S.pr):null,top:Math.max(S.prMax||0,S.pr,...(S.prh||[]).map(Number)),un:'puzzles',no:'Resolva o primeiro',go:'puzzles',x:[[pvFmt(S.ps),'resolvidos'],[pvFmt(S.pbest),'melhor sequência']]},
+  {t:'Contra bots',s:S.crh||[],v:S.cr||null,top:Math.max(S.crMax||0,S.cr||0,...(S.crh||[])),un:'partidas',no:'Vença seu 1º bot',go:'jogar',x:[[`${S.bot.w||0}V ${S.bot.d||0}E ${S.bot.l||0}D`,'resultados'],[bot?Math.round((S.bot.w||0)/bot*100)+'%':'–','de vitórias']]},
+  {t:'Precisão',s:acc,v:last.length?Math.round(last.reduce((a,b)=>a+b,0)/last.length):null,suf:'%',top:Math.max(S.recAcc||0,...acc,0),un:'partidas',avg:1,no:'Analise uma partida',go:'analise',x:[[pvFmt(acc.length),'partidas medidas'],[pvFmt(S.cls&&S.cls.brilliant),'lances brilhantes']]}]}
+const pvDelta=q=>{const s=q.s.slice(-20);if(q.avg){const a=q.s.slice(-10),b=q.s.slice(-20,-10),m=L=>L.reduce((x,y)=>x+y,0)/L.length;return a.length>4&&b.length>4?Math.round(m(a)-m(b)):null}return s.length>1?Math.round(s[s.length-1]-s[0]):null};
+const pvSign=d=>`<span class="${d>0?'up':d<0?'dn':''}">${d>0?'+':d<0?'−':''}${Math.abs(d)}</span>`;
+const pvPts=(s,W,H,lo,hi)=>s.map((v,i)=>`${(i/(s.length-1)*W).toFixed(1)},${(H-(v-lo)/Math.max(1,hi-lo)*H).toFixed(1)}`).join(' ');
+function pvRatings(){const Q=pvSeries(),el=$('#pfHSt');el.innerHTML=Q.map((q,i)=>{const s=q.s.slice(-30),d=pvDelta(q),sp=q.v!=null&&s.length>2;return `<button type="button" data-k="${i}"><em>${q.t}</em><b>${q.v==null?'–':q.v+(q.suf||'')}</b>${sp?`<svg class="pv-sp" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pvPts(s,100,40,Math.min(...s),Math.max(...s))}"/></svg>`:'<span></span>'}<small>${q.v==null?q.no:d==null?`Recorde ${Math.round(q.top)}${q.suf||''}`:d===0?'Estável':`${pvSign(d)} recente`}</small></button>`}).join('');
+ el.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const q=Q[+b.dataset.k];snd('click');if(q.v==null){location.hash=q.go;return}pvChart(q)}}
+function pvChart(q){const s=q.s.slice(-100),d=pvDelta(q),suf=q.suf||'',ok=s.length>2,mn=Math.min(...s),mx=Math.max(...s),pad=Math.max(2,(mx-mn)*.12),lo=mn-pad,hi=mx+pad,Y=v=>(1-(v-lo)/(hi-lo))*100;
+ const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><h2>${q.t}</h2><div class="pv-big"><span>${q.v}${suf}</span><small>${d==null?'':pvSign(d)+(q.avg?' nas últimas 10':` nos últimos ${Math.min(20,q.s.length)}`)}</small></div>
+ ${ok?`<div class="pv-ch" role="img" aria-label="Evolução em ${s.length} ${q.un}: de ${s[0]} a ${s[s.length-1]}"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${[mx,(mx+mn)/2,mn].map(v=>`<line x1="0" x2="100" y1="${Y(v)}" y2="${Y(v)}"/>`).join('')}<polyline points="${pvPts(s,100,100,lo,hi)}"/></svg>${[mx,(mx+mn)/2,mn].map(v=>`<em style="top:${Y(v)}%">${Math.round(v)}</em>`).join('')}<u hidden></u></div><p class="pv-e" data-cap></p>`:'<p class="pv-e">O gráfico aparece depois de mais algumas partidas.</p>'}
+ <div class="pv-3"><div><b>${Math.round(q.top)}${suf}</b><small>recorde</small></div>${q.x.map(([a,b])=>`<div><b>${a}</b><small>${b}</small></div>`).join('')}</div>`,'pv-md');
+ if(!ok)return;const c=M.el.querySelector('.pv-ch'),u=c.querySelector('u'),cap=M.el.querySelector('[data-cap]'),idle=`Últimos ${s.length} resultados. Toque no gráfico para ver cada um.`;cap.textContent=idle;
+ const mv=e=>{const r=c.getBoundingClientRect(),i=Math.max(0,Math.min(s.length-1,Math.round((e.clientX-r.left)/r.width*(s.length-1)))),back=s.length-1-i;u.hidden=false;u.style.left=i/(s.length-1)*100+'%';u.style.setProperty('--y',Y(s[i])+'%');cap.textContent=`${Math.round(s[i])}${suf} · ${back?`${back} resultado${back>1?'s':''} atrás`:'mais recente'}`};
+ c.onpointermove=mv;c.onpointerdown=mv;c.onpointerleave=()=>{u.hidden=true;cap.textContent=idle}}
+/* conquistas */
+const pvAw=([id,n,d,v,g],done)=>`<div class="pv-w${done?' on':''}"><i>${icon(done?'award':'lock')}</i><b>${esc(n)}</b><em>${done?(typeof S.ach[id]==='string'?pvDay(S.ach[id]+'T12:00:00'):''):`${pvFmt(Math.min(v,g))}/${pvFmt(g)}`}</em><small>${esc(d)}</small>${done?'':`<u style="--w:${Math.min(100,v/g*100)}%"></u>`}</div>`;
+const pvSplit=A=>{const ok=x=>!!S.ach[x[0]]||x[3]>=x[4];const pr=x=>/^r\d/.test(x[0])&&!S.ps?0:x[3]/x[4];return [A.filter(ok).sort((a,b)=>String(S.ach[b[0]]||'').localeCompare(String(S.ach[a[0]]||''))),A.filter(x=>!ok(x)).sort((a,b)=>pr(b)-pr(a))]};
+function pvAwards(A){const [on,off]=pvSplit(A);return (off.length?'<p class="pv-sub">Em andamento</p>'+off.map(x=>pvAw(x,0)).join(''):'')+(on.length?'<p class="pv-sub">Conquistadas</p>'+on.map(x=>pvAw(x,1)).join(''):'')}
+/* dias de treino: 16 semanas */
+function pvCal(){const set=new Set(S.days||[]),W=16,now=new Date();now.setHours(12,0,0,0);const st=new Date(now);st.setDate(st.getDate()-st.getDay()-(W-1)*7);let c='',n=0,ml='',pm=-1;
+ for(let w=0;w<W;w++){for(let d=0;d<7;d++){const x=new Date(st);x.setDate(st.getDate()+w*7+d);if(!d){const m=x.getMonth();ml+=`<span>${m!==pm&&(w||x.getDate()<15)?x.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''):''}</span>`;pm=m}const on=set.has(dkey(x));if(on)n++;c+=`<i class="${x>now?'no':on?'on':''}${+x===+now?' now':''}" title="${x.toLocaleDateString('pt-BR')}${on?': treinou':''}"></i>`}}
+ return pvHead('Dias de treino')+`<p class="pv-e" style="margin:0 0 4px">${n} dia${n===1?'':'s'} nas últimas ${W} semanas. Recorde de ${Math.max(maxRun(S.days),streak())} seguidos.</p><div class="pv-ml" aria-hidden="true">${ml}</div><div class="pv-cal" role="img" aria-label="${n} dias com treino nas últimas ${W} semanas">${c}</div>`}
+function pvFriends(){const el=$('#pvFr'),A=window.AMG;if(!el)return;const L=(A&&A.list?A.list():Object.entries(S.frP||{})).filter(([k,p])=>p).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+ el.innerHTML=pvHead(`Amigos${L.length?` (${L.length})`:''}`,L.length?'<a href="#amigos">Ver todos</a>':'')+(L.length&&A?L.slice(0,4).map(([id,p])=>{const loc=id.indexOf('u:')===0,on=!loc&&A.isOn(p);return `<div class="pv-f"><button class="pv-g" type="button" data-fo="${esc(id)}">${A.av(p,loc?undefined:on)}<span class="pv-t"><b>${esc(p.n||'@'+p.u)}</b><small>${loc?'Salvo neste aparelho':on?'Online agora':esc(A.ago(p.t))}</small></span></button>${loc||!p.u?'':`<button class="btn" type="button" data-fc="${esc(id)}">Desafiar</button>`}</div>`}).join(''):`<p class="pv-e">Mande seu link ou QR code e jogue com quem você conhece.</p><button class="btn" type="button" data-fs style="margin-top:12px">${icon('user-plus')}Convidar amigo</button>`);
+ el.onclick=e=>{const o=e.target.closest('[data-fo]'),c=e.target.closest('[data-fc]');if(c){const p=S.frP[c.dataset.fc];if(p)A.chal(p.u,null,c.dataset.fc)}else if(o){snd('click');A.openPf(o.dataset.fo)}else if(e.target.closest('[data-fs]'))pvShare()}}
+/* aba Partidas */
+let pvF='all',pvN=20;
+function pvAll(){const el=$('#pfAll');if(!el)return;const L=pvGames(),c={w:0,d:0,l:0};L.forEach(o=>{if(o.r)c[o.r]++});const t=c.w+c.d+c.l,V=L.map((o,i)=>[o,i]).filter(([o])=>pvF==='all'||(pvF==='br'?o.br:o.r===pvF));
+ el.innerHTML=pvHead('Histórico de partidas')+(L.length?`${t?`<div class="pv-sum" aria-hidden="true">${['w','d','l'].map(k=>c[k]?`<i class="${k}" style="flex:${c[k]}"></i>`:'').join('')}</div><div class="pv-leg"><span><b>${c.w}</b> vitória${c.w===1?'':'s'}</span><span><b>${c.d}</b> empate${c.d===1?'':'s'}</span><span><b>${c.l}</b> derrota${c.l===1?'':'s'}</span><span><b>${Math.round((c.w+c.d/2)/t*100)}%</b> dos pontos</span></div>`:''}<div class="pv-fil">${[['all','Todas'],['w','Vitórias'],['d','Empates'],['l','Derrotas'],['br','Com brilhante']].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${pvF===k}">${n}</button>`).join('')}</div>${V.slice(0,pvN).map(([o,i])=>pvRow(o,i)).join('')||'<p class="pv-e">Nenhuma partida com esse filtro.</p>'}${V.length>pvN?`<button class="btn pv-more" type="button" data-m>Mostrar mais ${Math.min(20,V.length-pvN)}</button>`:''}`:'<p class="pv-e">Suas partidas contra bots e as que você analisar aparecem aqui.</p>');
+ el.onclick=e=>{const f=e.target.closest('[data-f]'),g=e.target.closest('[data-pvg]');if(f){pvF=f.dataset.f;pvN=20;snd('click');pvAll();el.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}else if(e.target.closest('[data-m]')){pvN+=20;pvAll()}else if(g)pvOpen(pvGames()[+g.dataset.pvg])}}
+/* compartilhar: link que adiciona você, QR, WhatsApp e as imagens que já existiam */
+function pvShare(){snd('click');const me=S.uname,link=me?siteLink('?add='+me):'';
+ const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><div class="pv-id"><span>${myAvHtml()}</span><div><h2>${esc(S.name)}</h2><small>${me?'@'+esc(S.unameD||me)+' · ':''}Nível ${lvlOf(S.xp)}</small></div></div>${me?`<div class="pv-qr" hidden></div>${shareRow({link,msg:'Me adiciona no BrutalChess!'})}`:`<p class="pv-e" style="margin-bottom:14px">Crie seu @usuário para ter um link e um QR code que adicionam você na hora.</p><button class="btn pri wide" type="button" data-mk>Criar meu @usuário</button>`}
+ <button class="pv-row" type="button" data-cd>${icon('id-card')}<span><b>Card de jogador</b><small>Imagem com seus números</small></span>${icon('chevron-right')}</button><button class="pv-row" type="button" data-fxdna>${icon('dna')}<span><b>DNA de jogador</b><small>Pôster com o seu estilo de jogo</small></span>${icon('chevron-right')}</button>`,'pv-md');
+ if(me){shareWire(M.el,{link,msg:'Me adiciona no BrutalChess!'});qrInto(M.el.querySelector('.pv-qr'),link)}
+ M.el.addEventListener('click',e=>{if(e.target.closest('[data-mk]')){M.close();window.pfTab&&pfTab('account');setTimeout(()=>$('#acct').scrollIntoView({block:'center'}),60)}else if(e.target.closest('[data-cd]')){M.close();pcOpen()}else if(e.target.closest('[data-fxdna]'))M.close()})}
+/* perfil de um amigo: você contra ele, número a número */
+function pvVersus(p){const R=[['Puzzles',S.pr,p.pr],['Contra bots',S.cr,p.cr],['Nível',lvlOf(S.xp),p.lv||1],['Puzzles resolvidos',S.ps,p.ps],['Etapa da trilha',Math.floor((S.ps||0)/10)+1,Math.floor((+p.ps||0)/10)+1],['Dias seguidos',streak(),p.sk]];
+ return `<div class="pv-vs"><div class="hd"><b>Você</b><span></span><b>${esc(String(p.n||'@'+p.u).split(' ')[0])}</b></div>${R.map(([n,a,b])=>{a=Math.round(+a||0);b=Math.round(+b||0);return `<div><b class="${a>b?'hi':''}">${a?pvFmt(a):'–'}</b><span>${n}</span><b class="${b>a?'hi':''}">${b?pvFmt(b):'–'}</b></div>`}).join('')}</div>`}
+function pvEnter(){const L=lvlOf(S.xp),st=(()=>{try{return playStyle()[0]}catch(e){return ''}})(),first=(S.days||[]).slice().sort()[0],n=streak(),fr=Object.keys(S.frP||{}).length;
+ $('#pfLvl').textContent=[S.uname?'@'+(S.unameD||S.uname):'',S.gTitle||titleOf(L)].filter(Boolean).join(' · ');
+ $('#pfMeta').innerHTML=[st&&st!=='Em formação'?`<span>Estilo <b>${esc(st)}</b></span>`:'',n?`<span><b>${n}</b> ${n===1?'dia seguido':'dias seguidos'}</span>`:'',fr?`<span><b>${fr}</b> ${fr===1?'amigo':'amigos'}</span>`:'',first?`<span>Desde <b>${new Date(first+'T12:00:00').toLocaleDateString('pt-BR',{month:'short',year:'numeric'}).replace('.','')}</b></span>`:''].join('');
+ $('#pfGuest').hidden=!!(S.g||S.acc||CLD.id);$('#pfGuest').onclick=()=>{snd('click');pfTab('account');$('#acct').scrollIntoView({block:'center'})};
+ $('#pfShare').onclick=pvShare;$('#pfEdit').onclick=()=>{snd('click');pfTab('account')};
+ pvCover();pvRatings();pvFriends();pvAll();
+ const G=pvGames(),g=$('#pvGames');g.innerHTML=G.length?pvHead('Partidas recentes','<button type="button" data-all>Ver todas</button>')+G.slice(0,6).map(pvRow).join(''):'';g.onclick=e=>{const b=e.target.closest('[data-pvg]');if(b)pvOpen(G[+b.dataset.pvg]);else if(e.target.closest('[data-all]')){snd('click');pfTab('games')}};
+ const B=pvBrs(),b=$('#pvBest');b.innerHTML=B.length?pvHead('Seus melhores lances','<button type="button" data-all>Ver todos</button>')+`<div class="pv-shelf">${B.slice(0,8).map((x,i)=>`<button type="button" data-b="${i}">${fenThumb(x.b.f,x.b.u,x.g.you==='b')}<b><img src="${CLSICONS.brilliant}" alt="Brilhante">${esc(x.b.san)}</b><small>${esc(x.g.you==='w'?x.g.b:x.g.w)} · ${pvDay(gTs(x.g))}</small></button>`).join('')}</div>`:'';b.onclick=e=>{const q=e.target.closest('[data-b]');if(q)pvReplay(B[+q.dataset.b]);else if(e.target.closest('[data-all]'))brList()};
+ const A=ACH(),[on,off]=pvSplit(A),w=$('#pvAw');w.innerHTML=pvHead(`Conquistas (${on.length} de ${A.length})`,'<button type="button" data-all>Ver todas</button>')+off.slice(0,2).map(x=>pvAw(x,0)).join('')+on.slice(0,2).map(x=>pvAw(x,1)).join('');w.onclick=e=>{if(e.target.closest('[data-all]')){snd('click');pfTab('awards')}};
+ $('#pvCal').innerHTML=pvCal()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-pv=cover]'))pvCoverPick()});
 function maxRun(days){const s=[...new Set(days||[])].sort();let best=0,cur=0,prev=null;for(const d of s){const t=new Date(d+'T12:00:00');cur=prev&&Math.round((t-prev)/864e5)===1?cur+1:1;best=Math.max(best,cur);prev=t}return best}
 function pfExtra(){const G=S.games||[];const acc=Math.max(S.recAcc||0,...G.map(g=>+g.acc||0)),br=Math.max(S.recBr||0,...G.map(g=>(g.cnt&&g.cnt.brilliant)||0)),prM=Math.max(S.prMax||0,Math.round(S.pr),...(S.prh||[]).map(Number));
  const strong=Object.keys(S.beat||{}).map(id=>BOTS.find(b=>b.id===id)).filter(Boolean).sort((a,b)=>b.e-a.e)[0];
@@ -9949,7 +10035,7 @@ function insTrain(){const M=S.mypz||[],pend=M.filter(p=>!p.ok).length,ok=M.lengt
  R.push(row('brilliant'));if(t)R.push(row(t));
  return insCard('piTrain','brain','Treino e coleções','',`<div class="list">${R.join('')}</div>`)}
 function pfIns(){const el=$('#pfIns');if(!el)return;const X=insData();el.innerHTML=insWeek(X)+insTrend(X)+insPhase(X)+insOpen(X)+insTrain();
- el.onclick=e=>{const b=e.target.closest('[data-pit]');if(!b||b.disabled)return;const k=b.dataset.ix-t;if(k==='mine'){snd('click');location.hash='puzzles';setTimeout(()=>{const s=$('#pzModes [data-m=mine]');if(s&&!s.classList.contains('on'))s.click()},360);return}colList(k)}}
+ el.onclick=e=>{const b=e.target.closest('[data-pit]');if(!b||b.disabled)return;const k=b.dataset.pit;if(k==='mine'){snd('click');location.hash='puzzles';setTimeout(()=>{const s=$('#pzModes [data-m=mine]');if(s&&!s.classList.contains('on'))s.click()},360);return}colList(k)}}
 $('#pfReset').onclick=()=>{$('#pfConfirm').hidden=false};$('#pfNo').onclick=()=>{$('#pfConfirm').hidden=true};
 $('#pfYes').onclick=()=>{const set=S.set;S=clone(DEF);S.set=set;S.rst=Date.now();save();$('#pfConfirm').hidden=true;VIEWS.perfil.enter();hdr()};
 
@@ -11943,7 +12029,7 @@ async function bkExport(){const fn='brutalchess-backup.json';const data=JSON.str
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);snd('click');toast('Backup baixado',fn,'info')}
 function bkValid(o){if(!o||typeof o!=='object'||Array.isArray(o))return false;if(o._bc&&o._bc.app!=='BrutalChess')return false;
  if(typeof o.xp!=='number'||!isFinite(o.xp)||o.xp<0)return false;if('pr' in o&&(typeof o.pr!=='number'||!isFinite(o.pr)))return false;
- for(const k of ['games','days','mypz','prh','botHist','gArc'])if(k in o&&!Array.isArray(o[k]))return false;
+ for(const k of ['games','days','mypz','prh','crh','botHist','gArc'])if(k in o&&!Array.isArray(o[k]))return false;
  for(const k of ['cls','mg','op','bot','beat','ach','set','stars'])if(k in o&&(o[k]===null||typeof o[k]!=='object'||Array.isArray(o[k])))return false;
  if(!('games' in o)&&!('cls' in o)&&!('mg' in o))return false;return true}
 function bkClean(o){const c=JSON.parse(JSON.stringify(o));for(const k of Object.keys(c))if(k[0]==='_')delete c[k];
@@ -12352,12 +12438,8 @@ setInterval(()=>{if(curView==='inicio'&&!document.hidden)hxHi()},60000);
  const nb=q('#pzNext');if(nb&&!S.set.autonext&&PS.mode!=='rush'){nb.classList.add('hx-more');nb.innerHTML=`Mais um${icon('chevron-right')}`}}catch(e){}return r}}
 {const _n=pzNext;pzNext=function(){const nb=q('#pzNext');if(nb&&nb.classList.contains('hx-more')){nb.classList.remove('hx-more');nb.innerHTML=`Próximo${icon('chevron-right')}`}return _n.apply(this,arguments)}}
 
-/* ---------- 10. Perfil: cabeçalho ---------- */
-{const P=VIEWS.perfil,_e=P.enter;P.enter=function(){const r=_e.apply(this,arguments);try{const L=lvlOf(S.xp);const lv=q('#pfLvl');if(lv)lv.textContent=`Nível ${L} · ${S.gTitle||titleOf(L)}`;
- const st=sv(playStyle)||['',''];const first=(S.days||[]).slice().sort()[0];const n=streak();
- const meta=q('#pfMeta');if(meta)meta.innerHTML=[st[0]&&st[0]!=='Em formação'?`<span>${icon('swords')}Estilo: ${esc(st[0])}</span>`:'',`<span>${icon('flame')}${n} ${pl(n,'dia seguido','dias seguidos')}</span>`,first?`<span>${icon('calendar-days')}Treina desde ${new Date(first+'T12:00:00').toLocaleDateString('pt-BR',{month:'short',year:'numeric'})}</span>`:''].join('');
- const hs=q('#pfHSt');if(hs){const tot=(S.bot.w||0)+(S.bot.l||0)+(S.bot.d||0);hs.innerHTML=[[Math.round(S.pr),'Rating de puzzles'],[S.cr||'–','Rating contra bots'],[(S.cls&&S.cls.brilliant)||0,'Brilhantes'],[tot?`${S.bot.w}V ${S.bot.l}D`:'0','Partidas vs bots']].map(([v,l],k)=>`<div data-k="${k}"${k===2?' role="button" tabindex="0" title="Ver seus lances brilhantes"':''}><b>${v}</b><span>${l}</span></div>`).join('');hs.onclick=e=>{if(e.target.closest('[data-k="2"]'))brList()};hs.onkeydown=e=>{if(e.key==='Enter'&&e.target.closest('[data-k="2"]'))brList()}}
- const x=q('#pfXp');if(x&&!calm()){const w=x.style.width;x.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>x.style.width=w))}}catch(e){}return r}}
+/* ---------- 10. Perfil: barra de nível entra animada (o resto está em pvEnter) ---------- */
+{const P=VIEWS.perfil,_e=P.enter;P.enter=function(){const r=_e.apply(this,arguments);const x=q('#pfXp');if(x&&!calm()){const w=x.style.width;x.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>x.style.width=w))}return r}}
 
 /* ---------- 11. Card de jogador: prévia reduzida com qualidade (texto sem serrilhado) ---------- */
 {const _o=pcOpen;pcOpen=async function(){const r=await _o.apply(this,arguments);try{const im=[...document.querySelectorAll('.pcwrap img')].pop();if(im&&im.src.startsWith('data:image/png')){const src=new Image();src.src=im.src;await src.decode();const dpr=Math.min(2,devicePixelRatio||1),tw=Math.round(Math.min(448,innerWidth*.86)*dpr);if(src.width>tw){let c=document.createElement('canvas'),w=src.width,h=src.height;c.width=w;c.height=h;c.getContext('2d').drawImage(src,0,0);while(w/2>=tw){const n=document.createElement('canvas');n.width=Math.round(w/2);n.height=Math.round(h/2);const x=n.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(c,0,0,n.width,n.height);c=n;w=n.width;h=n.height}const f=document.createElement('canvas');f.width=tw;f.height=Math.round(tw*src.height/src.width);const x=f.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(c,0,0,f.width,f.height);im.src=f.toDataURL('image/png');im.style.width=(tw/dpr)+'px'}}}catch(e){}return r}}
@@ -12590,11 +12672,9 @@ async function fxCard(kind){snd('click');await fxFonts();const W=1080,H=1350,cv=
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fxcard]');if(b)fxCard(b.dataset.fxcard)});
 
 /* ---------- perfil: metas no lugar de zeros + botão DNA ---------- */
-function fxPf(){try{const hs=$('#pfHSt');if(hs&&!$('#pfHead [data-fxdna]'))hs.insertAdjacentHTML('afterend',`<button class="fx-dnab" type="button" data-fxdna>${icon('dna')}<span><b>Meu DNA de jogador</b><small>Arquétipo, 5 eixos e um pôster para compartilhar</small></span>${icon('chevron-right')}</button>`);
- const G={'Brilhantes':'Analise 1 partida','Partidas vs bots':'Vença seu 1º bot','Rating contra bots':'Jogue 1 partida'};
- $$('#pfHSt>div').forEach(d=>{const b=d.querySelector('b'),l=d.querySelector('span');if(!b||!l||d.querySelector('small'))return;const v=b.textContent.trim(),k=l.textContent.trim();if((v==='0'||v==='–')&&G[k]){d.classList.add('fxgoal');b.textContent='–';l.insertAdjacentHTML('afterend',`<small>${G[k]}</small>`)}});
+function fxPf(){try{
  /* conta nova: um cartão "Comece por aqui" no lugar dos cartões vazios */
- const vp=$('#v-perfil'),isNew=!(S.games||[]).length&&!((S.bot.w||0)+(S.bot.l||0)+(S.bot.d||0))&&!S.ps&&!CL.reduce((s,k)=>s+((S.cls||{})[k]||0),0);if(vp){vp.classList.toggle('pfnew',isNew);const c1=vp.querySelector('.pfcol');let st=vp.querySelector('.pfstart');if(isNew&&c1&&!st){c1.insertAdjacentHTML('afterbegin',`<section class="card pfsec pfstart"><div class="pfsec-h"><h2>${icon('flag')}Comece por aqui</h2></div><p class="pfst-p">Seus números, recordes e lances aparecem depois da primeira partida.</p><div class="pfst-l"><a class="pfst-i" href="#jogar">${icon('swords')}<span><b>Jogue contra um bot</b><small>Ganhe seu primeiro rating</small></span>${icon('chevron-right')}</a><a class="pfst-i" href="#puzzles">${icon('puzzle')}<span><b>Resolva um puzzle</b><small>Treino rápido de tática</small></span>${icon('chevron-right')}</a><a class="pfst-i" href="#analise">${icon('search')}<span><b>Analise uma partida</b><small>Ache seu primeiro brilhante</small></span>${icon('chevron-right')}</a></div></section>`)}else if(!isNew&&st)st.hidden=true}
+ const vp=$('#v-perfil'),isNew=!(S.games||[]).length&&!((S.bot.w||0)+(S.bot.l||0)+(S.bot.d||0))&&!S.ps&&!CL.reduce((s,k)=>s+((S.cls||{})[k]||0),0);if(vp){vp.classList.toggle('pfnew',isNew);const c1=vp.querySelector('.pv-main');let st=vp.querySelector('.pfstart');if(isNew&&c1&&!st){c1.insertAdjacentHTML('afterbegin',`<section class="pv-s pfstart"><div class="pfsec-h"><h2>${icon('flag')}Comece por aqui</h2></div><p class="pfst-p">Seus números, recordes e lances aparecem depois da primeira partida.</p><div class="pfst-l"><a class="pfst-i" href="#jogar">${icon('swords')}<span><b>Jogue contra um bot</b><small>Ganhe seu primeiro rating</small></span>${icon('chevron-right')}</a><a class="pfst-i" href="#puzzles">${icon('puzzle')}<span><b>Resolva um puzzle</b><small>Treino rápido de tática</small></span>${icon('chevron-right')}</a><a class="pfst-i" href="#analise">${icon('search')}<span><b>Analise uma partida</b><small>Ache seu primeiro brilhante</small></span>${icon('chevron-right')}</a></div></section>`)}else if(!isNew&&st)st.hidden=true}
  const nb=$('#pfNums');if(nb&&!nb.querySelector('.fx-goals')){const ch=[...nb.children];let cut=0;for(let i=0;i+1<ch.length;i+=2){const v=ch[i+1].textContent.trim();if(/^0(\/\d+)?$|^0V 0E 0D$/.test(v)){ch[i].remove();ch[i+1].remove();cut++}}
   if(cut){const gl=[];if(!S.ps)gl.push('resolva <b>1 puzzle</b>');if(!(S.bot.w+S.bot.l+S.bot.d))gl.push('jogue <b>1 partida</b> contra um bot');if(!(S.games||[]).length)gl.push('analise <b>1 partida</b>');if(!S.opn)gl.push('faça <b>1 aula</b> de abertura');nb.insertAdjacentHTML('beforeend',`<div class="fx-goals">${gl.length?'Próximas metas: '+gl.join(' · ')+'.':'Os outros números aparecem conforme você joga.'}</div>`)}}
  const tr=$('#pfTrophy'),tot=CL.reduce((s,k)=>s+((S.cls||{})[k]||0),0);if(tr&&!tot)tr.innerHTML=`<div class="fx-trempty"><span>Analise sua primeira partida: aqui aparecem seus brilhantes, ótimos e gafes.</span><a class="btn sm" href="#analise">${icon('search')}Analisar</a></div>`;fillIcons($('#v-perfil'))}catch(e){}}
@@ -14099,7 +14179,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   function openPf(id,provided){const p=S.frP[id]||provided;if(!p)return;const loc=id.indexOf('u:')===0,on=!loc&&isOn(p),friend=!loc&&!!S.frP[id],incoming=!loc&&A.req.find(x=>x.f===id),outgoing=!loc&&A.out.some(x=>x.to===id),connected=!!cl(),state=accountState();
   const localAction=connected?`<button class="btn pri" data-local-add>${icon('users')}Vincular com a conta</button>`:state==='error'?`<button class="btn pri" data-cloud-retry>${icon('refresh-cw')}Tentar conexão</button>`:state==='pending'?`<button class="btn" disabled>Conectando à conta…</button>`:`<button class="btn pri" data-local-login>${icon('log-in')}Entrar para conversar</button>`;
   const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><div class="am-pf">${av(p,loc?undefined:on)}<h2>${esc(p.n||('@'+p.u))}</h2><div class="u">${p.u?'@'+esc(p.u):''}${loc?'':' · '+esc(on?'Online agora':ago(p.t))}</div>
-  ${loc?`<p class="small mut">Este contato foi salvo neste aparelho. Com a conta conectada, vamos conferir se vocês já são amigos; se não forem, o pedido será enviado e sincronizado.</p>`:`<div class="am-st"><div><b>${Math.round(p.pr||0)}</b><small>Rating de puzzles</small></div><div><b>${p.lv||1}</b><small>Nível</small></div><div><b>${stage(p).replace('Etapa ','')}</b><small>Etapa da trilha</small></div><div><b>${p.ps||0}</b><small>Puzzles acertados</small></div></div>`}
+  ${loc?`<p class="small mut">Este contato foi salvo neste aparelho. Com a conta conectada, vamos conferir se vocês já são amigos; se não forem, o pedido será enviado e sincronizado.</p>`:pvVersus(p)}
    <div class="am-pfa">${loc?localAction:friend&&p.u?`<button class="btn pri" data-ch>${icon('swords')}Desafiar</button><button class="btn" data-m>${icon('message-circle')}Mensagem</button>`:incoming?`<button class="btn pri" data-accept-profile>${icon('check')}Aceitar pedido</button>`:outgoing?'<button class="btn" disabled>Pedido enviado</button>':`<button class="btn pri" data-add-profile>${icon('user-plus')}Adicionar amigo</button>`}</div>${friend&&p.g&&on?`<button class="btn wide am-watch" data-w>${icon('tv')}Assistir partida ao vivo</button>`:''}<div class="am-st2" data-ch-st></div>${friend||loc?'<button class="am-rm" data-rm>Remover amizade</button>':''}</div>`);
   const localAdd=M.el.querySelector('[data-local-add]');localAdd&&(localAdd.onclick=async()=>{localAdd.disabled=true;const ok=await addBy(p.u);if(ok)M.close();else localAdd.disabled=false});const login=M.el.querySelector('[data-local-login]');login&&(login.onclick=()=>{M.close();location.hash='perfil'});const retry=M.el.querySelector('[data-cloud-retry]');retry&&(retry.onclick=()=>cloudRe());
   const ch=M.el.querySelector('[data-ch]');ch&&(ch.onclick=()=>chal(p.u,M.el.querySelector('[data-ch-st]'),id));const w=M.el.querySelector('[data-w]');w&&(w.onclick=()=>{M.close();typeof specWatch==='function'&&specWatch(p.g)});
@@ -15339,22 +15419,23 @@ setTimeout(()=>{try{if(localStorage.getItem('bc__wipenote')){localStorage.remove
  /* cada aba mostra só o que é dela; #pfIns tem cartões próprios por id (CSS) */
  function showTab(k){const v=document.getElementById('v-perfil');if(!v)return;v.dataset.tab=k;
   document.querySelectorAll('#pfNav [data-pf]').forEach(x=>x.setAttribute('aria-current',x.dataset.pf===k?'true':'false'));
-  const det={games:'#pfBots',stats:'#pfNums'}[k],d=det&&document.querySelector(det)?.closest('details');if(d)d.open=true;
+  const det={stats:'#pfNums',awards:'#pfTl',account:'#setName'}[k],d=det&&document.querySelector(det)?.closest('details');if(d)d.open=true;{const b=document.querySelector('#pfNav [aria-current=true]'),n=b&&b.parentElement;if(n)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2}
   const n=document.getElementById('pfNav');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:'start'})}
- function tagTabs(){const g={'#pfTrophy':'overview','#acct':'overview','#setName':'overview','#rankList':'stats','#pfGames':'games','#pfBots':'games','#pfTl':'games','#pfRec':'stats','#pfNums':'stats','#pfActivity':'posts','#pfAch':'awards'};
+ function tagTabs(){const g={'#pfTrophy':'stats','#pfPin':'stats','#pfLook':'account','#acct':'account','#setName':'account','#rankList':'stats','#pfAll':'games','#pfTl':'awards','#pfRec':'stats','#pfNums':'stats','#pfActivity':'posts','#pfAch':'awards'};
   for(const q in g){const e=document.querySelector(q),b=e&&(e.closest('.pfgrid .card')||e);if(b)b.dataset.g=g[q]}
   const c=document.getElementById('bcProfileCoach'),w=document.querySelector('#v-perfil .pfgrid');if(c&&w&&w.nextElementSibling!==c)w.after(c)}
  function profileTabs(){
   const view=document.getElementById('v-perfil'),head=document.getElementById('pfHead');if(!view||!head)return;
   let nav=document.getElementById('pfNav');
-  if(!nav){nav=document.createElement('nav');nav.id='pfNav';nav.setAttribute('aria-label','Seções do perfil');nav.innerHTML='<button data-pf="overview" aria-current="true">Visão geral</button><button data-pf="games">Partidas</button><button data-pf="stats">Estatísticas</button><button data-pf="posts">Publicações</button><button data-pf="friends">Amigos</button><button data-pf="awards">Conquistas</button>';head.after(nav)}
+  if(!nav){nav=document.createElement('nav');nav.id='pfNav';nav.setAttribute('aria-label','Seções do perfil');nav.innerHTML='<button data-pf="overview" aria-current="true">Visão geral</button><button data-pf="games">Partidas</button><button data-pf="stats">Estatísticas</button><button data-pf="awards">Conquistas</button><button data-pf="posts">Publicações</button><button data-pf="account">Conta</button>';head.after(nav)}
   let activity=document.getElementById('pfActivity');
-  if(!activity){activity=document.createElement('section');activity.id='pfActivity';activity.className='card pfsec';activity.innerHTML='<div class="pfsec-h"><h2><svg class="i" data-i="activity"></svg>Publicações recentes</h2><a class="sc-lk" href="#inicio">Abrir feed</a></div><form class="sc-cmp" id="pfPostForm"><textarea maxlength="140" rows="2" aria-label="Nova publicação" placeholder="Conte algo para seus amigos…"></textarea><button class="btn pri" type="submit">Publicar</button></form><div id="pfActivityList"></div>';activity.querySelector("form").onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,t=f.querySelector("textarea"),b=f.querySelector("button");if(!t.value.trim()||!window.socProfilePost)return;b.disabled=true;try{if(await window.socProfilePost(t.value))t.value=""}finally{b.disabled=false}};const g=document.getElementById('pfGames');if(g&&g.closest('.card'))g.closest('.card').after(activity);else view.querySelector('.pfgrid')?.append(activity)}
+  if(!activity){activity=document.createElement('section');activity.id='pfActivity';activity.className='card pfsec';activity.innerHTML='<div class="pfsec-h"><h2><svg class="i" data-i="activity"></svg>Publicações recentes</h2><a class="sc-lk" href="#inicio">Abrir feed</a></div><form class="sc-cmp" id="pfPostForm"><textarea maxlength="140" rows="2" aria-label="Nova publicação" placeholder="Conte algo para seus amigos…"></textarea><button class="btn pri" type="submit">Publicar</button></form><div id="pfActivityList"></div>';activity.querySelector("form").onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,t=f.querySelector("textarea"),b=f.querySelector("button");if(!t.value.trim()||!window.socProfilePost)return;b.disabled=true;try{if(await window.socProfilePost(t.value))t.value=""}finally{b.disabled=false}};const g=document.getElementById('pfAll');if(g)g.after(activity);else view.querySelector('.pfgrid')?.append(activity)}
   const fill=()=>{const out=document.getElementById('pfActivityList');if(out)out.innerHTML=window.socProfileHTML?window.socProfileHTML():'<p class="mut small">Suas publicações aparecem aqui.</p>'};
   fill();
-  nav.onclick=e=>{const b=e.target.closest('[data-pf]');if(!b)return;const k=b.dataset.pf;nav.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-current',x===b?'true':'false'));if(k==='friends'){location.hash='amigos';return}if(k==='posts'){window.socProfileOpen?.();fill()}showTab(k)};
+  nav.onclick=e=>{const b=e.target.closest('[data-pf]');if(!b)return;const k=b.dataset.pf;nav.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-current',x===b?'true':'false'));if(k==='posts'){window.socProfileOpen?.();fill()}showTab(k)};
  }
- const openTabs=()=>requestAnimationFrame(()=>{profileTabs();tagTabs();showTab('overview');setTimeout(tagTabs,60)});
+ window.pfTab=k=>{if(k==='posts')window.socProfileOpen?.();showTab(k)};
+ const openTabs=()=>requestAnimationFrame(()=>{profileTabs();tagTabs();showTab('overview');pvFriends();setTimeout(tagTabs,60)});
  const pf=VIEWS&&VIEWS.perfil;if(pf&&!pf._bcTabs){if(curView==='perfil')openTabs();const enter=pf.enter;pf.enter=function(){const r=enter.apply(this,arguments);openTabs();return r};pf._bcTabs=1}
  let trainerMode=false;
  let speechToken=0;
@@ -16106,17 +16187,17 @@ html.noanim .a4-nx{animation:none}
 #v-perfil[data-tab] .pfcol,#v-perfil[data-tab] .pfins{display:contents}
 #v-perfil[data-tab] .pfgrid{display:block;columns:2;column-gap:44px}
 #v-perfil[data-tab] .pfgrid .card{break-inside:avoid;display:none;margin:0 0 26px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
-#v-perfil[data-tab=overview] .pfgrid .card:is([data-g=overview],#piWeek),
 #v-perfil[data-tab=games] .pfgrid .card[data-g=games],
-#v-perfil[data-tab=stats] .pfgrid .card:is([data-g=stats],#piTrend,#piOpen,#piPhase,#piTrain),
+#v-perfil[data-tab=account] .pfgrid .card[data-g=account],
+#v-perfil[data-tab=stats] .pfgrid .card:is([data-g=stats],#piWeek,#piTrend,#piOpen,#piPhase,#piTrain),
 #v-perfil[data-tab=posts] .pfgrid .card[data-g=posts],
 #v-perfil[data-tab=awards] .pfgrid .card[data-g=awards]{display:block}
-#v-perfil:is([data-tab=posts],[data-tab=awards],[data-tab=games]) .pfgrid{columns:1;max-width:760px}
-#v-perfil[data-tab]:not([data-tab=overview]) #bcProfileCoach{display:none}
+#v-perfil:is([data-tab=posts],[data-tab=awards],[data-tab=games]) .pfgrid{columns:1;max-width:820px}
+#v-perfil[data-tab]:not([data-tab=account]) #bcProfileCoach,#v-perfil[data-tab]:not([data-tab=overview]) #pfOv{display:none}
 #v-perfil .pfgrid .card h2>svg{display:none}
 #v-perfil .pfgrid .card h2{font:700 17px/1.3 var(--wm)!important;letter-spacing:-.015em;text-transform:none}
 #v-perfil .pfgrid details.card{border-top:1px solid #ffffff14!important;padding-top:14px!important}
-#v-perfil #pfHead{padding:6px 0 0!important;border:0!important;background:none!important;box-shadow:none!important}
+#v-perfil #pfHead{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 #v-perfil #pfNav{margin:22px 0 24px;padding:0;gap:0;border:0;border-bottom:1px solid #ffffff14;border-radius:0;background:var(--bg);top:0}
 #v-perfil #pfNav button{min-height:46px;padding:0 15px;border-radius:0;background:none;font:600 14px/1 var(--font);color:#9aa5b4}
 #v-perfil #pfNav button[aria-current=true]{background:none;color:#fff;box-shadow:inset 0 -2px 0 #ff8a52}
@@ -16188,6 +16269,123 @@ html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pc
 @media(max-width:900px){#arGrid .arv .fxdt-art{gap:8px}#arGrid .arv .fxdt-art::before,#arGrid .arv .fxdt-art::after{width:32px;height:32px;border-radius:4px;outline-offset:1px;outline-width:2px}}
 @media(min-width:901px){#v-perfil .ix-w{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 #v-perfil #pfTrophy p,#v-perfil #pfTrophy{text-align:left;justify-content:flex-start}
+</style>
+<style id="hz-perfil">
+/* Perfil: capa com um lance seu, números com tendência e seções em linhas finas */
+#v-perfil{--pl:#ffffff14;--pt:#eef1f5;--pm:#9aa5b4;--ok:#8fce4e;--no:#ff7a6b}
+#v-perfil #pfHead{gap:0;margin:0}
+.pv-cv{position:relative;overflow:hidden;aspect-ratio:8/2.1;border-radius:16px;background:#151a21}
+.pv-bd{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(8,1fr)}
+.pv-bd span{aspect-ratio:1;background:var(--lt);position:relative}.pv-bd span.d{background:var(--dk)}
+.pv-bd span.hl::before{content:'';position:absolute;inset:0;background:#26c2a388}
+.pv-bd i{position:absolute;inset:3%;background-size:100% 100%}
+.pv-cv::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0a0d1259 0%,#0a0d1222 38%,#0a0d12d9 100%);pointer-events:none}
+.pv-cap,.pv-cvb{position:absolute;z-index:1;display:flex;align-items:center;gap:8px;min-height:40px;border:0;border-radius:10px;background:#0c1016d1;color:#fff;font:600 13px/1.2 var(--font);cursor:pointer}
+.pv-cap{right:14px;bottom:14px;padding:0 13px 0 9px;max-width:calc(100% - 28px)}.pv-cap img{width:22px;height:22px}.pv-cap b{font-weight:800}
+.pv-cvb{right:14px;top:14px;width:40px;justify-content:center}.pv-cvb svg{width:18px;height:18px}
+#v-perfil .pfh-id{align-items:flex-end;gap:20px;padding:0 24px;margin-top:-52px;position:relative;z-index:2;flex-wrap:nowrap}
+#v-perfil .pfh-av{width:128px!important;height:128px!important;border-radius:22px!important;box-shadow:0 0 0 5px var(--bg)!important;flex:none}
+#v-perfil .pfh-txt{padding-bottom:4px}
+#v-perfil #pfName{font-size:clamp(26px,3vw,36px)!important;line-height:1.15!important}
+.pv-u{margin-top:4px;font:600 15px/1.35 var(--font);color:var(--pm)}
+#v-perfil .pfh-act{align-self:flex-end;flex-direction:row;padding-bottom:4px}
+#v-perfil .pfh-act .btn{height:44px;min-height:44px;padding:0 16px;border-radius:10px!important}
+#v-perfil #pfShare{background:#eef1f5!important;color:#12161c!important;border-color:transparent!important}
+#v-perfil .pfh-meta{margin:20px 0 0;gap:8px 22px;color:var(--pm)}
+#v-perfil .pfh-meta b{color:var(--pt);font-weight:700}
+#v-perfil .pfh-xp{margin-top:18px}
+#v-perfil .pfh-xp .xpbar{height:4px!important}#v-perfil .pfh-xp .xpbar i{background:#f4b73a!important}
+.pv-guest,.pv-row{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 2px;border:0;border-bottom:1px solid #ffffff14;background:none;color:#eef1f5;text-align:left;cursor:pointer;font:inherit}
+.pv-guest[hidden]{display:none}.pv-guest{margin-top:16px;border-top:1px solid #ffffff14}
+:is(.pv-guest,.pv-row)>span{flex:1;min-width:0}:is(.pv-guest,.pv-row) b{display:block;font:700 15px/1.35 var(--font)}:is(.pv-guest,.pv-row) small{display:block;font:500 13px/1.35 var(--font);color:#9aa5b4}
+:is(.pv-guest,.pv-row)>svg{color:#9aa5b4;flex:none}:is(.pv-guest,.pv-row)>svg:last-child{width:17px;height:17px;color:#6f7a89}
+.pv-row:last-child{border-bottom:0}
+/* ratings */
+.pv-rt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+.pv-rt button{display:grid;align-content:start;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:2px 18px;padding:4px 22px;border:0;border-left:1px solid var(--pl);background:none;color:var(--pt);text-align:left;cursor:pointer;min-width:0}
+.pv-rt button:first-child{border-left:0;padding-left:0}
+.pv-rt em{grid-column:1/-1;font:600 14px/1.3 var(--font);color:var(--pm)}
+.pv-rt b{font:800 32px/1.15 var(--wm);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pv-rt small{grid-column:1/-1;font:600 13px/1.35 var(--font);color:var(--pm)}
+.pv-rt svg.pv-sp{width:100%;height:38px;overflow:visible;margin-bottom:4px}
+.pv-sp polyline{fill:none;stroke:#8b97a8;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.up{color:#8fce4e!important}.dn{color:#ff7a6b!important}
+/* seções */
+.pv-ov{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 52px;align-items:start}
+.pv-s{margin:0 0 34px}.pv-s:empty{display:none}
+.pv-h{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:2px}
+#v-perfil .pv-h h2,.pfstart h2{flex:1;margin:0;font:700 17px/1.3 var(--wm)!important;letter-spacing:-.015em;text-transform:none;color:var(--pt)}
+.pfstart h2 svg{display:none}
+.pv-h button,.pv-h a{min-height:44px;padding:0 2px;display:inline-flex;align-items:center;border:0;background:none;color:var(--pm);font:600 14px/1 var(--font);cursor:pointer}
+.pv-g{display:flex;align-items:center;gap:13px;width:100%;min-height:62px;padding:8px 2px;border:0;border-bottom:1px solid #ffffff14;background:none;color:#eef1f5;text-align:left;cursor:pointer}
+.pv-g:last-child{border-bottom:0}
+.pv-a{width:42px;height:42px;border-radius:10px;flex:none;object-fit:cover;display:grid;place-items:center;background:#232a34;color:#c5cdd8;font:700 17px/1 var(--wm)}
+.pv-t{flex:1;min-width:0}.pv-t b,.pv-t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-t b{font:700 15px/1.35 var(--font)}.pv-t b i{font-style:normal;font-weight:600;color:#9aa5b4;margin-left:5px}.pv-t small{font:500 13px/1.4 var(--font);color:#9aa5b4}
+.pv-t small u{text-decoration:none;font-weight:700}
+.pv-g .pv-br{width:20px;height:20px;flex:none}
+.pv-ac{min-width:44px;text-align:right;font:700 15px/1.2 var(--font);font-variant-numeric:tabular-nums}.pv-ac small{display:block;font:500 12px/1.3 var(--font);color:#9aa5b4}
+.pv-m{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;flex:none;font:800 14px/1 var(--font);background:#39424f;color:#dfe5ec}.pv-m.w{background:#7cb342;color:#0d1a05}.pv-m.l{background:#d9483b;color:#fff}
+.pv-e{margin:4px 0 0;font:500 14px/1.5 var(--font);color:#9aa5b4}
+.pv-shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px 0 4px}.pv-shelf::-webkit-scrollbar{display:none}
+.pv-shelf button{flex:none;width:148px;padding:0;border:0;background:none;color:#eef1f5;text-align:left;cursor:pointer;scroll-snap-align:start}
+.pv-shelf .fth{width:148px;height:148px;border-radius:10px}
+.pv-shelf b{display:flex;align-items:center;gap:6px;margin-top:9px;font:700 15px/1.3 var(--font)}.pv-shelf b img{width:18px;height:18px}
+.pv-shelf small{display:block;font:500 13px/1.4 var(--font);color:#9aa5b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-f{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--pl)}.pv-f:last-child{border-bottom:0}.pv-f .pv-g{border:0;flex:1;min-width:0}
+.pv-f .am-av{width:42px;height:42px;flex:none}
+.pv-f>.btn{height:40px;min-height:40px;flex:none;padding:0 13px;border-radius:9px;background:#232a34!important;color:#eef1f5!important;box-shadow:none!important;border:0!important}
+.pv-w{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 13px;align-items:center;padding:11px 2px;border-bottom:1px solid #ffffff14}.pv-w:last-child{border-bottom:0}
+.pv-w>i{grid-row:1/4;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1d232c;color:#7f8a99}.pv-w>i svg{width:19px;height:19px}.pv-w.on>i{background:#f4b73a;color:#2b1d00}
+.pv-w b{font:700 15px/1.35 var(--font);color:#eef1f5}.pv-w small{grid-column:2/4;font:500 13px/1.4 var(--font);color:#9aa5b4}.pv-w em{font:600 13px/1.2 var(--font);color:#9aa5b4;font-variant-numeric:tabular-nums}
+.pv-w u{grid-column:2/4;height:4px;border-radius:4px;background:#232a34;overflow:hidden;margin-top:5px}.pv-w u::before{content:'';display:block;height:100%;width:var(--w);background:#f4b73a;border-radius:4px}
+#v-perfil #pfAch{display:block}.pv-sub{margin:20px 0 2px;font:600 14px/1.3 var(--font);color:#9aa5b4}
+.pv-cal{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin-top:6px}
+.pv-cal i{aspect-ratio:1;border-radius:3px;background:#1a2028}.pv-cal i.on{background:#f4b73a}.pv-cal i.no{background:none}.pv-cal i.now{box-shadow:0 0 0 1.5px #eef1f5}
+.pv-ml{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin-top:8px;font:500 12px/1 var(--font);color:#9aa5b4}.pv-ml span{white-space:nowrap;width:0}
+/* Estatísticas: classificação dos lances em linhas */
+#v-perfil #pfTrophy:not(:has(.fx-trempty)){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 28px!important}
+#v-perfil #pfTrophy>div:not(.fx-trempty){display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;min-height:50px;padding:6px 0!important;border:0!important;border-bottom:1px solid var(--pl)!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important}
+#v-perfil #pfTrophy>div>b{order:3;margin:0 0 0 auto!important;font:700 17px/1.2 var(--wm)!important;font-variant-numeric:tabular-nums}
+#v-perfil #pfTrophy>div>:is(img,svg,.ic){width:24px!important;height:24px!important;margin:0!important;flex:none}
+#v-perfil #pfTrophy>div>span{margin:0!important;font:600 14px/1.25 var(--font)!important;min-width:0}
+/* aba Partidas */
+.pv-sum{display:flex;gap:3px;height:8px;margin:6px 0 10px}.pv-sum i{border-radius:3px;min-width:4px}.pv-sum .w{background:#7cb342}.pv-sum .d{background:#6f7a89}.pv-sum .l{background:#d9483b}
+.pv-leg{display:flex;flex-wrap:wrap;gap:6px 20px;font:500 14px/1.4 var(--font);color:#9aa5b4}.pv-leg b{color:#eef1f5;font-variant-numeric:tabular-nums}
+.pv-fil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px 0 6px}.pv-fil::-webkit-scrollbar{display:none}
+.pv-fil button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:9px;background:none;color:#9aa5b4;font:600 14px/1 var(--font);cursor:pointer}.pv-fil button[aria-pressed=true]{background:#232a34;color:#fff}
+.pv-more{width:100%;margin-top:12px;justify-content:center}
+/* folhas: gráfico, capa, compartilhar, comparação */
+.modal.pv-md{width:min(100%,520px);text-align:left}.modal.pv-md h2{padding:0!important;justify-content:flex-start!important;text-align:left!important;margin:0 44px 4px 0;font:700 20px/1.3 var(--wm);letter-spacing:-.02em;text-transform:none}
+.pv-big{font:800 42px/1.1 var(--wm);letter-spacing:-.035em;color:#eef1f5;font-variant-numeric:tabular-nums}.pv-big small{margin-left:10px;font:600 14px/1 var(--font);letter-spacing:0;color:#9aa5b4}
+.pv-ch{position:relative;height:190px;margin:18px 40px 6px 0;touch-action:pan-y;cursor:crosshair}
+.pv-ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.pv-ch polyline{fill:none;stroke:#ff8a52;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.pv-ch line{stroke:#ffffff14;vector-effect:non-scaling-stroke}
+.pv-ch em{position:absolute;left:calc(100% + 8px);transform:translateY(-50%);font:500 12px/1 var(--font);color:#9aa5b4;font-variant-numeric:tabular-nums}
+.pv-ch u{position:absolute;top:0;bottom:0;width:1px;background:#ffffff40;pointer-events:none}.pv-ch u::after{content:'';position:absolute;left:-4.5px;top:var(--y);width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#ff8a52;box-shadow:0 0 0 2px var(--s1)}
+.pv-3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;padding-top:16px;border-top:1px solid #ffffff14}.pv-3 b{display:block;font:700 20px/1.2 var(--wm);color:#eef1f5}.pv-3 small{font:500 13px/1.4 var(--font);color:#9aa5b4}
+.pv-cvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}.pv-cvs button{padding:0;border:0;background:none;color:#eef1f5;font:600 13px/1.4 var(--font);text-align:left;cursor:pointer}
+.pv-cvs .fth{width:100%;height:auto;aspect-ratio:1;border-radius:10px;margin-bottom:6px}.pv-cvs [aria-pressed=true] .fth{box-shadow:0 0 0 2px var(--s1),0 0 0 4px #ff8a52}
+.pv-id{display:flex;align-items:center;gap:14px;margin:0 44px 18px 0}.pv-id>span:first-child{width:60px;height:60px;border-radius:14px;overflow:hidden;flex:none;display:grid;place-items:center;background:#2a2f37;font:800 24px/1 var(--wm)}.pv-id h2{margin:0!important}.pv-id small{font:500 14px/1.4 var(--font);color:#9aa5b4}
+.pv-qr{width:min(100%,240px);margin:0 auto 18px;border-radius:14px;overflow:hidden}.pv-qr svg{display:block;width:100%}.pv-qr[hidden]{display:none}
+.pv-md .shrow{margin-bottom:8px}
+.pv-vs{margin:18px 0;text-align:center}.pv-vs>div{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;min-height:42px;border-bottom:1px solid #ffffff14;font:500 14px/1.3 var(--font);color:#9aa5b4}.pv-vs>div:last-child{border-bottom:0}
+.pv-vs b{font:600 17px/1.2 var(--wm);color:#9aa5b4;font-variant-numeric:tabular-nums}.pv-vs b.hi{color:#fff;font-weight:800}.pv-vs .hd b{font:600 14px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(hover:hover){.pv-g:hover .pv-t b,.pv-h button:hover,.pv-h a:hover,.pv-rt button:hover em{color:#fff}.pv-rt button:hover polyline{stroke:#ff8a52}}
+.pv-g:active,.pv-row:active,.pv-shelf button:active,.pv-rt button:active{opacity:.7}
+@media(max-width:900px){
+ .pv-cv{aspect-ratio:8/3;border-radius:0;margin-top:-13px;margin-inline:calc(var(--gut,16px)*-1)}
+ #v-perfil .pfh-id{padding:0;margin-top:-34px;gap:14px;flex-wrap:wrap}
+ #v-perfil .pfh-av{width:92px!important;height:92px!important;border-radius:18px!important;box-shadow:0 0 0 4px var(--bg)!important}
+ #v-perfil .pfh-txt{padding:40px 0 0;align-self:flex-end;flex:1 1 0}
+ #v-perfil #pfName{font-size:24px!important}.pv-u{font-size:14px;margin-top:2px}
+ #v-perfil .pfh-act{width:100%;padding:4px 0 0}#v-perfil .pfh-act .btn{flex:1}
+ #v-perfil .pfh-meta{gap:6px 18px;margin-top:16px}
+ .pv-cap{right:10px;bottom:10px;min-height:36px;max-width:calc(100% - 130px)}.pv-cap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pv-cvb{display:none}
+ .pv-rt button{grid-template-columns:1fr;padding:2px 12px;gap:2px}.pv-rt button:last-child{padding-right:0}
+ .pv-rt em{font-size:13px}.pv-rt b{font-size:25px}.pv-rt svg.pv-sp{height:26px;margin:6px 0 4px;order:3}.pv-rt small{order:4}
+ .pv-ov{grid-template-columns:minmax(0,1fr)}
+ .pv-shelf{margin-inline:calc(var(--gut,16px)*-1);padding-inline:var(--gut,16px);scroll-padding-inline:var(--gut,16px)}
+}
 </style>
 <style id="hz-home">
 /* Início: uma decisão principal (jogar), uma lista de treino e o tabuleiro. Cartão só no próximo jogo. */
