@@ -12664,32 +12664,48 @@ function cusXf(x,u){const par=x.parentElement,big=x.offsetWidth>=60;if(!big||!pa
 const muxZapSt=v=>{const f=Math.max(0,Math.min(1,(v-100)/2900));return `--f:${f.toFixed(4)};--en:${Math.pow(f,1.35).toFixed(3)};--tc:${cusTc(v)}`};
 function muxZap(w,v){if(!w)return;w.style.cssText+=';'+muxZapSt(v)}
 /* durante o arraste do slider: só atualiza textos e a escala da foto (o card não é recriado; foto só troca a cada 300 de Elo) */
-function muxHeroCus(v){const st=mq('#botStage'),h=st&&st.querySelector('.mux-hero');const im=h&&h.querySelector('img[data-av=custom]');if(!im)return false;
- const e=h.querySelector('.mux-elo');if(e)e.textContent=v;const B=botById('custom');const sy=h.querySelector('.mux-st'),say=h.querySelector('.mux-say');if(sy&&B){const t=[B.style].filter(Boolean).join(' · ');if(t)sy.textContent=t}if(say)say.textContent=`Força ${v} Elo. Vamos jogar?`;return true}
-function muxList(searchTerm){const el=mq('#botList');if(!el)return;const prior=el.querySelector('#muxSearch'),term=searchTerm==null?(prior?prior.value:''):String(searchTerm),q=term.trim(),norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),query=norm(q),C=cusBot();const cats=CATORD.filter(c=>BOTS.some(b=>b.cat===c));const cur=botById(PL.bot);
- if(!PL.cat||!(cats.includes(PL.cat)||PL.cat==='_c'))PL.cat=cur&&(cats.includes(cur.cat)||cur.cat==='_c')?cur.cat:cats[0];const oc=MUXP.closed?null:PL.cat;
- if(!el._mxc){el._mxc=1;el.addEventListener('click',e=>{const h=e.target.closest('.mux-sh');if(!h)return;if(h.closest('.mux-sec.open')){e.stopPropagation();e.preventDefault();MUXP.closed=true;snd('click');muxList()}else MUXP.closed=false},true);el.addEventListener('input',e=>{if(e.target.id!=='muxSearch')return;const v=e.target.value,pos=e.target.selectionStart;muxList(v);const n=el.querySelector('#muxSearch');if(n){n.focus();n.setSelectionRange(pos,pos)}},true)}
- const r=C.e,pc=(r-100)/29;
- const cus=`<section class="mux-sec mux-cus${oc==='_c'?' open':''}"><button type="button" class="mux-sh" data-cat="_c" aria-expanded="${oc==='_c'}">${avImg('custom','n','mux-sha')}<span class="mux-sht"><b>Bot Personalizado</b><small>Você escolhe a força</small></span><span class="mux-cnt">${oc==='_c'?'':`Elo ${r}`}${icon('chevron-down')}</span></button>${oc==='_c'?`<div class="mux-cb"><div class="mux-cr"><b id="muxCv">${r}</b><span id="muxCl">${cusLvl(r)}</span></div><div class="mux-rg" style="${muxZapSt(r)}"><span class="mux-zap" aria-hidden="true"></span><input type="range" id="muxCr" min="100" max="3000" step="50" value="${r}" aria-label="Força do bot" style="--p:${pc}%;--tc:${cusTc(r)}">${[400,700,1000,1300,1600,1900,2200,2500].map(p=>`<i class="mux-tk${r>=p?' on':''}${Math.abs(r-p)<=60?' hid':''}" data-v="${p}" style="left:calc(12px + (100% - 24px) * ${(p-100)/2900})"></i>`).join('')}</div><div class="mux-ct"><span>100</span><span>1000</span><span>2000</span><span>3000</span></div></div>`:''}</section>`;
- const search=`<label class="mux-search"><span class="mux-search-icon" aria-hidden="true">${icon('search')}</span><input id="muxSearch" type="search" placeholder="Buscar entre os bots" aria-label="Buscar entre os bots" value="${esc(q)}"></label>`;const hits=query?BOTS.filter(b=>norm([b.n,b.e,b.style,b.bio,CATNM[b.cat]||b.cat].join(' ')).includes(query)):[];const results=hits.length?`<div class="mux-search-results">${hits.map(b=>`<button type="button" class="bcard mux-search-card" data-b="${esc(b.id)}" aria-label="${esc(b.n)}${b.e?', Elo '+b.e:''}">${bcBotPortrait(b.id)}<span class="mux-search-info"><b>${esc(b.n)}</b><small>${b.e?`Elo ${b.e}`:'Bot adversário'}${b.style?` · ${esc(b.style)}`:''}</small></span></button>`).join('')}</div>`:'<p class="mux-search-empty">Nenhum bot encontrado.</p>';const catalog=cats.map(c=>{const Lc=BOTS.filter(b=>b.cat===c),d=Lc.filter(b=>S.beat&&S.beat[b.id]).length,open=c===oc,rep=Lc.find(b=>b.id===PL.bot)||Lc[0],es=Lc.map(b=>b.e).filter(Boolean);
-  return `<section class="mux-sec${open?' open':''}"><button type="button" class="mux-sh" data-cat="${esc(c)}" aria-expanded="${open}">${bcBotPortrait(rep.id,'mux-sha')}<span class="mux-sht"><b>${esc(CATNM[c]||c)}</b><small>${es.length?`${Math.min(...es)}–${Math.max(...es)}`:''}</small></span><span class="mux-cnt">${d?`<em>${icon('crown')}${d}</em>`:''}${Lc.length} bots${icon('chevron-down')}</span></button>${open?`<div class="mux-grid">${Lc.map(b=>`<button class="bcard mux-c${b.id===PL.bot?' on':''}" data-b="${b.id}" aria-label="${esc(b.n)}${b.e?', '+b.e:''}" data-tip="${esc(b.n)}${b.e?' · '+b.e:''}">${bcBotPortrait(b.id)}${muxSt(b.id)}</button>`).join('')}</div>`:''}</section>`}).join('')+cus;el.innerHTML=search+(query?results:catalog);
- if(oc==='_c'&&PL.bot!=='custom'){PL.bot='custom';setTimeout(()=>{try{muxHero()}catch(e){}},0)}
- const rg=el.querySelector('#muxCr');if(rg){const snapV=v=>{for(const p of [400,700,1000,1300,1600,1900,2200,2500])if(Math.abs(v-p)<=30)return p;return v};const tkU=v=>el.querySelectorAll('.mux-tk').forEach(t=>{const p=+t.dataset.v;t.classList.toggle('on',v>=p);t.classList.toggle('hid',Math.abs(v-p)<=60)});rg.oninput=()=>{let v=snapV(+rg.value);if(v!==+rg.value){rg.value=v;if(!rg._sn||rg._sn!==v){rg._sn=v;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}snd('hover')}}else rg._sn=0;S.cbr=v;cusAv(v);tkU(v);rg.style.setProperty('--tc',cusTc(v));Object.assign(C,mkBot('custom','Personalizado',v,'_c',C.bio,C.style,[],C.hi));rg.style.setProperty('--p',(v-100)/29+'%');muxZap(rg.parentElement,v);el.querySelector('#muxCv').textContent=v;el.querySelector('#muxCl').textContent=cusLvl(v);const wasC=PL.bot==='custom';PL.bot='custom';try{wasC&&muxHeroCus(v)||muxHero()}catch(e){}};rg.onchange=()=>{save();snd('click')};el.querySelectorAll('.mux-tk').forEach(t=>{t.onclick=()=>{const to=+t.dataset.v,from=+rg.value,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/260),e=1-Math.pow(1-k,3);rg.value=Math.round((from+(to-from)*e)/50)*50;rg.oninput();if(k<1)requestAnimationFrame(st);else{rg.value=to;rg.oninput();rg.onchange()}};requestAnimationFrame(st)}})}
- const op=el.querySelector('.mux-sec.open');if(op&&op.getBoundingClientRect&&el.scrollHeight>el.clientHeight){const t=op.offsetTop-el.offsetTop-6;if(t<el.scrollTop||t>el.scrollTop+el.clientHeight-80)el.scrollTop=t}}
+function muxHeroCus(v){const h=mq('#botStage .bh');if(!h||h.dataset.id!=='custom')return false;
+ const e=h.querySelector('.bh-e'),sy=h.querySelector('.bh-s'),say=h.querySelector('.bh-say:not(.out)'),B=botById('custom');if(e)e.textContent=v;if(sy&&B&&B.style)sy.textContent=B.style;if(say)say.textContent=`Força ${v} Elo. Vamos jogar?`;return true}
+/* tom de fundo dos retratos por grupo (discreto, só para separar as turmas) */
+const CATTN={'Iniciantes':'#6f9a78','Intermediários':'#5b8fae','Avançados':'#8280b8','Mestres':'#b0834f','Lendas da história':'#a5906a','Campeões do passado':'#b89a4a','Criaturas':'#6d8f8a','Cultura pop e memes':'#b06a86','Máquinas':'#7389a6'};
+const catTn=c=>{const t=CATTN[c]||'#8a94a3';return `--t1:${t}5c;--t2:${t}1f;--tn:${t}`};
+/* marca o bot escolhido em todas as listas sem redesenhar nada */
+function muxOn(){document.querySelectorAll('#botList .bpk').forEach(x=>{const on=x.dataset.b===PL.bot;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})}
+function muxList(searchTerm){const el=mq('#botList');if(!el)return;const prior=el.querySelector('#muxSearch'),term=searchTerm==null?(prior?prior.value:''):String(searchTerm),q=term.trim(),norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),query=norm(q),C=cusBot();const cats=CATORD.filter(c=>BOTS.some(b=>b.cat===c));
+ if(!el._mxc){el._mxc=1;el.addEventListener('input',e=>{if(e.target.id!=='muxSearch')return;const v=e.target.value,pos=e.target.selectionStart;muxList(v);const n=el.querySelector('#muxSearch');if(n){n.focus();n.setSelectionRange(pos,pos)}},true)}
+ const r=C.e,pc=(r-100)/29,top=[el.scrollTop,el.parentElement.scrollTop];
+ const tile=b=>`<button type="button" class="bpk bt" data-b="${esc(b.id)}" aria-label="${esc(b.n)}${b.e?', Elo '+b.e:''}" data-tip="${esc(b.n)}${b.e?' · '+b.e:''}"><span class="bt-p">${bcBotPortrait(b.id)}${muxSt(b.id)}</span><small>${b.e||'–'}</small></button>`;
+ const search=`<label class="mux-search"><span class="mux-search-icon" aria-hidden="true">${icon('search')}</span><input id="muxSearch" type="search" placeholder="Buscar bot" aria-label="Buscar bot" value="${esc(term)}"></label>`;
+ let body='';
+ if(query){const hits=[...BOTS,C].filter((b,i,A)=>A.findIndex(x=>x.id===b.id)===i&&norm([b.n,b.e,b.style,b.bio,CATNM[b.cat]||b.cat].join(' ')).includes(query));
+  body=hits.length?`<section class="bs" style="${catTn('')}"><header class="bs-h"><b>Resultados</b><span>${hits.length}</span></header><div class="bs-g">${hits.map(tile).join('')}</div></section>`:'<p class="mux-search-empty">Nenhum bot encontrado.</p>'}
+ else{const nx=window.muxNextBot?window.muxNextBot():null,N=nx&&nx.B,tot=BOTS.filter(b=>b.e&&b.id!=='coach').length;
+  if(N)body+=`<button type="button" class="bpk bnx" data-b="${esc(N.id)}" style="${catTn(N.cat)}"><span class="bt-p">${bcBotPortrait(N.id)}</span><span class="bnx-t"><small>${nx.n?'Próximo desafio':'Comece por aqui'}</small><b>${esc(N.n)} <i>${N.e||''}</i></b><span class="bnx-b" role="img" aria-label="${nx.n} de ${tot} bots vencidos"><i style="width:${Math.min(100,nx.n/tot*100).toFixed(1)}%"></i></span></span><em>${icon('crown')}${nx.n}/${tot}</em></button>`;
+  body+=cats.map(c=>{const L=BOTS.filter(b=>b.cat===c),d=L.filter(b=>S.beat&&S.beat[b.id]).length;return `<section class="bs" style="${catTn(c)}"><header class="bs-h"><b>${esc(CATNM[c]||c)}</b><span>${L.length}</span>${d?`<em>${icon('crown')}${d===L.length?'Completo':d}</em>`:''}</header><div class="bs-g">${L.map(tile).join('')}</div></section>`}).join('');
+  body+=`<section class="bs bs-cus" style="${catTn('')}"><header class="bs-h"><b>Bot personalizado</b></header><div class="bs-cw"><button type="button" class="bpk bt" data-b="custom" aria-label="Bot personalizado"><span class="bt-p">${avImg('custom','n','')}</span></button><div class="mux-cb"><div class="mux-cr"><b id="muxCv">${r}</b><span id="muxCl">${cusLvl(r)}</span></div><div class="mux-rg" style="${muxZapSt(r)}"><span class="mux-zap" aria-hidden="true"></span><input type="range" id="muxCr" min="100" max="3000" step="50" value="${r}" aria-label="Força do bot" style="--p:${pc}%;--tc:${cusTc(r)}">${[400,700,1000,1300,1600,1900,2200,2500].map(p=>`<i class="mux-tk${r>=p?' on':''}${Math.abs(r-p)<=60?' hid':''}" data-v="${p}" style="left:calc(12px + (100% - 24px) * ${(p-100)/2900})"></i>`).join('')}</div><div class="mux-ct"><span>100</span><span>1000</span><span>2000</span><span>3000</span></div></div></div></section>`}
+ el.innerHTML=search+body;muxOn();el.scrollTop=top[0];el.parentElement.scrollTop=top[1];
+ const rg=el.querySelector('#muxCr');if(rg){const snapV=v=>{for(const p of [400,700,1000,1300,1600,1900,2200,2500])if(Math.abs(v-p)<=30)return p;return v};const tkU=v=>el.querySelectorAll('.mux-tk').forEach(t=>{const p=+t.dataset.v;t.classList.toggle('on',v>=p);t.classList.toggle('hid',Math.abs(v-p)<=60)});rg.oninput=()=>{let v=snapV(+rg.value);if(v!==+rg.value){rg.value=v;if(!rg._sn||rg._sn!==v){rg._sn=v;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}snd('hover')}}else rg._sn=0;S.cbr=v;cusAv(v);tkU(v);rg.style.setProperty('--tc',cusTc(v));Object.assign(C,mkBot('custom','Personalizado',v,'_c',C.bio,C.style,[],C.hi));rg.style.setProperty('--p',(v-100)/29+'%');muxZap(rg.parentElement,v);el.querySelector('#muxCv').textContent=v;el.querySelector('#muxCl').textContent=cusLvl(v);const wasC=PL.bot==='custom';PL.bot='custom';if(!wasC)muxOn();try{wasC&&muxHeroCus(v)||muxHero()}catch(e){}};rg.onchange=()=>{save();snd('click')};el.querySelectorAll('.mux-tk').forEach(t=>{t.onclick=()=>{const to=+t.dataset.v,from=+rg.value,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/260),e=1-Math.pow(1-k,3);rg.value=Math.round((from+(to-from)*e)/50)*50;rg.oninput();if(k<1)requestAnimationFrame(st);else{rg.value=to;rg.oninput();rg.onchange()}};requestAnimationFrame(st)}})}
+ /* ao entrar na tela com um bot lá embaixo, leva a lista até ele (uma vez por bot) */
+ if(!query&&el.offsetParent&&el._seen!==PL.bot){el._seen=PL.bot;const t=el.querySelector('.bs .bpk.on'),sc=[el,el.parentElement].find(x=>x.scrollHeight>x.clientHeight+4&&/auto|scroll/.test(getComputedStyle(x).overflowY));if(t&&sc){const a=t.getBoundingClientRect(),b=sc.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom-20)sc.scrollTop+=a.top-b.top-sc.clientHeight/2+a.height/2}}}
 /* #plTop acompanha o bot personalizado (barra do slider) */
 {let q=0;document.addEventListener('input',e=>{if(!e.target||e.target.id!=='muxCr'||q)return;q=requestAnimationFrame(()=>{q=0;try{if(PL.bot==='custom')plPlayers()}catch(_){}})},true)}
 function muxHero(){const B=botById(PL.bot),el=mq('#botStage');if(!B||!el)return;let op=null;try{op=B.op&&B.op.length?OPENINGS.find(o=>o.id===B.op[0]):null}catch(e){}
- const st=[B.style,op&&op.n].filter(Boolean).map(esc).join(' · '),greeting=B.id==='custom'?`Força ${B.e} Elo. Vamos jogar?`:B.hi;
- el.innerHTML=`<div class="mux-hero">${bcBotPortrait(B.id,'ava swap')}<div class="mux-hi"><div class="mux-nm"><b>${esc(B.n)}</b>${B.e?`<span class="mux-elo">${B.e}</span>`:''}${S.beat&&S.beat[B.id]?`<span class="mux-won" title="Você já venceu">${icon('crown')}</span>`:''}</div>${st?`<div class="mux-st">${st}</div>`:''}${greeting?`<div class="mux-say">${esc(greeting)}</div>`:''}</div></div>`;
+ const st=[B.style,op&&op.n].filter(Boolean).map(esc).join(' · '),greeting=(B.id==='custom'?`Força ${B.e} Elo. Vamos jogar?`:B.hi)||'Vamos jogar?';
+ const old=el.querySelector('.bh'),swap=old&&old.dataset.id!==B.id&&el.offsetParent&&!muxCalm(),prev=swap&&old.querySelector('.bh-say');
+ const h=document.createElement('div');h.className='bh'+(swap?' in':'');h.dataset.id=B.id;h.style.cssText=catTn(B.cat);
+ h.innerHTML=`<div class="bh-p">${bcBotPortrait(B.id,'')}</div><div class="bh-i"><div class="bh-b"><div class="bh-say">${esc(greeting)}</div></div><div class="bh-n"><b>${esc(B.n)}</b>${B.e?`<span class="bh-e">${B.e}</span>`:''}${S.beat&&S.beat[B.id]?`<span class="mux-won" title="Você já venceu">${icon('crown')}</span>`:''}</div><div class="bh-s">${st}</div></div>`;
+ if(prev){prev.classList.add('out');h.querySelector('.bh-b').append(prev);setTimeout(()=>prev.remove(),260)}
+ el.replaceChildren(h);
  window.bcCoachMount?.(el);const sb=mq('#startBot');if(sb)sb.innerHTML=`${icon('play')}Jogar contra ${esc(B.n.split(' ')[0])}`;muxFoot()}
+const muxCalm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function muxFoot(){const el=mq('#mCta');if(!el)return;const c=PL.color||'r';
  if(!el.dataset.mux){el.dataset.mux='1';el.addEventListener('click',e=>{const k=e.target.closest('[data-muxc]');if(k){const t=mq(`#colorTabs [data-c="${k.dataset.muxc}"]`);if(t)t.click();snd('click');return}if(e.target.closest('#muxOpt'))muxOpts(true)})}
  el.innerHTML=`<button type="button" id="muxOpt" class="mux-fo" aria-label="Opções">${icon('sliders-horizontal')}<span>Opções</span></button><div class="mux-col" role="radiogroup" aria-label="Cor das peças">${[['w','Brancas'],['r','Aleatório'],['b','Pretas']].map(([k,n])=>`<button type="button" data-muxc="${k}" class="mux-k ${k}${c===k?' on':''}" role="radio" aria-checked="${c===k}" aria-label="${n}" title="${n}"><i></i></button>`).join('')}</div><button class="btn pri" id="mCtaGo">${icon('play')}Jogar</button>`}
 {const _mc=mCta;mCta=function(){const r=_mc.apply(this,arguments);try{muxFoot()}catch(e){}return r}}
 {const _bc=botCards;botCards=function(){const r=_bc.apply(this,arguments);try{muxList();muxHero()}catch(e){}return r};try{window.botCards=botCards}catch(e){}}
 /* tocar num bot só escolhe (sem modal repetindo cor/tempo) */
-mq('#botList').onclick=e=>{const b=e.target.closest('.bcard,.bot');if(!b||!b.dataset.b)return;if(b.dataset.b!==PL.bot){PL.bot=b.dataset.b;snd('click');try{hap&&hap('mv')}catch(x){}}
- document.querySelectorAll('#botList .bcard').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});muxHero();if(!PL.c||PL.over)plPlayers()};
+mq('#botList').onclick=e=>{const b=e.target.closest('.bpk,.bcard,.bot');if(!b||!b.dataset.b)return;if(b.dataset.b!==PL.bot){PL.bot=b.dataset.b;snd('click');try{hap&&hap('mv')}catch(x){}}
+ mq('#botList')._seen=PL.bot;muxOn();muxHero();if(!PL.c||PL.over)plPlayers()};
 /* recomendação real para o tutorial e o Fenrir */
 window.muxNextBot=()=>{const L=BOTS.filter(b=>b.e&&b.id!=='coach'),beat=L.filter(b=>S.beat&&S.beat[b.id]),r=S.cr||((botById(S.sugBot||'lia')||{}).e)||400;const top=beat.reduce((m,b)=>Math.max(m,b.e),0);if(!beat.length)return {B:botById(S.sugBot||'lia')||L[0],n:0};
  const cand=L.filter(b=>!(S.beat&&S.beat[b.id])&&b.e>=Math.min(r,top||r)-50).sort((a,b)=>Math.abs(a.e-r-60)-Math.abs(b.e-r-60));return {B:cand[0]||L.filter(b=>!(S.beat&&S.beat[b.id])).sort((a,b)=>a.e-b.e)[0]||botById('lia'),n:beat.length}};
@@ -16088,6 +16104,62 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 html.noanim .a4-nx{animation:none}
 /* ===== /au4 ===== */
 </style>
+<style id="hz-bots">
+/* Tela dos bots: palco com retrato e fala, catálogo contínuo */
+html body #playSetup>#botStage:has(>.bh){display:block!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;flex:none!important;overflow:visible!important}
+#botStage::before,#botStage::after{display:none!important}
+.bh{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:end;height:148px;padding:0 4px 0 2px;border-bottom:1px solid #ffffff17;text-align:left}
+.bh::before{content:'';position:absolute;left:-18px;right:-18px;bottom:0;height:128px;background:radial-gradient(62% 100% at 22% 100%,var(--t1),transparent);pointer-events:none}
+.bh-p{position:relative;height:138px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+html body #playSetup>#botStage#botStage .bh .bh-p>img{display:block!important;width:118px!important;height:134px!important;max-width:none!important;margin:0!important;object-fit:contain!important;object-position:50% 100%!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none!important;transform:none!important;animation:none!important}
+html body #playSetup>#botStage#botStage .bh .bh-p>img:not(.bc-cutout):not([data-av=custom]){width:108px!important;height:108px!important;object-fit:cover!important;border-radius:14px!important;margin-bottom:14px!important}
+.bh-i{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12px;min-width:0}
+.bh-b{position:relative;flex:1;display:flex;align-items:flex-end;margin:8px 0 10px}
+.bh-say{position:relative;padding:9px 13px;border-radius:14px;background:#f3f4f1;color:#1a1e25;font:600 14.5px/1.32 var(--font);max-width:100%;overflow-wrap:break-word}
+.bh-say::before{content:'';position:absolute;left:-8px;bottom:12px;border:solid transparent;border-width:6px 9px 6px 0;border-right-color:#f3f4f1}
+.bh-say.out{position:absolute;left:0;bottom:0;animation:bhOut .16s ease-in both}
+.bh.in .bh-say:not(.out){transform-origin:-8px 85%;animation:bhIn .3s cubic-bezier(.2,.9,.25,1.12) .15s both}
+.bh.in .bh-p>img{animation:bhP .24s cubic-bezier(.2,.8,.3,1) both!important}
+.bh.in .bh-n,.bh.in .bh-s{animation:bhF .2s ease both}
+@keyframes bhOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes bhIn{from{opacity:0;transform:translateY(6px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes bhP{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bhF{from{opacity:0}to{opacity:1}}
+.bh-n{display:flex;align-items:center;gap:8px;min-width:0;line-height:1.15}
+.bh-n>b{font:800 20px/1.15 var(--font);letter-spacing:-.01em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bh-e{font:700 14px/1 var(--font);color:#aab4c1;font-variant-numeric:tabular-nums}
+.bh-n .mux-won svg{width:16px;height:16px;color:var(--gold)}
+.bh-s{margin-top:4px;min-height:16px;font:500 12.5px/16px var(--font);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #playSetup #botList:not(.bc-trainer-mode){display:block!important;margin-inline:-4px!important;padding:14px 4px 18px!important}
+#botList .mux-search{margin:0 0 16px!important;min-height:42px!important;height:42px!important}
+#botList .bs{margin:0 0 20px}
+#botList .bs-h{display:flex;align-items:baseline;gap:7px;margin:0 2px 9px;font:700 15px/1.2 var(--font);color:#fff}
+#botList .bs-h>span{font-weight:600;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+#botList .bs-h>em{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font:600 12.5px/1 var(--font);color:var(--gold)}
+#botList .bs-h svg,.bnx>em svg{width:14px;height:14px}
+#botList .bs-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px}
+html body #botList .bpk.bt{display:block!important;width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:12px!important;background:none!important;box-shadow:none!important;text-align:center;cursor:pointer;content-visibility:visible!important;transform:none!important;overflow:visible!important;-webkit-tap-highlight-color:transparent}
+.bt-p{position:relative;display:block;aspect-ratio:1;border-radius:12px;background:linear-gradient(180deg,var(--t2),var(--t1));overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff0f;transition:box-shadow .14s ease}
+html body #botList .bpk .bt-p>img{display:block!important;position:absolute!important;inset:6% 4% 0!important;width:92%!important;height:94%!important;max-width:none!important;margin:0!important;object-fit:contain!important;object-position:50% 100%!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;filter:none!important}
+html body #botList .bpk .bt-p>img:not(.bc-cutout):not([data-av=custom]){inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+html body #botList .bpk.bt>small{display:block!important;margin-top:4px!important;font:600 11.5px/1.2 var(--font)!important;color:var(--mut)!important;font-variant-numeric:tabular-nums}
+html body #botList .bpk.on>.bt-p{box-shadow:0 0 0 3px var(--br,#ff5a3a)}
+html body #botList .bpk.bt.on>small{color:#fff!important}
+html body #botList .bpk:focus-visible{outline:0!important}html body #botList .bpk:focus-visible>.bt-p{box-shadow:0 0 0 2px #0a0c10,0 0 0 4px #fff}
+#botList .bpk.bt:active>.bt-p{filter:brightness(1.18)}
+#botList .bt-p .mux-bst{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;padding:9px 0 3px!important;border-radius:0!important;background:linear-gradient(transparent,#0b0d12d9)!important;justify-content:center!important}
+@media(hover:hover){#botList .bpk.bt:hover>.bt-p{box-shadow:inset 0 0 0 1px #ffffff55}html body #botList .bpk.on:hover>.bt-p{box-shadow:0 0 0 3px var(--br,#ff5a3a)}}
+html body #botList .bpk.bnx{display:grid!important;grid-template-columns:52px minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;width:100%!important;height:auto!important;min-height:0!important;margin:0 0 20px!important;padding:0 2px!important;border:0!important;background:none!important;box-shadow:none!important;text-align:left!important;color:#fff;cursor:pointer;transform:none!important;overflow:visible!important;content-visibility:visible!important}
+.bnx-t{display:block;min-width:0}.bnx-t>small{display:block;font:600 12px/1.2 var(--font);color:#ff9064}
+.bnx-t>b{display:block;margin:2px 0 7px;font:700 15px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bnx-t>b i{font-style:normal;font-weight:600;font-size:13px;color:var(--mut)}
+.bnx-b{display:block;height:4px;border-radius:4px;background:#ffffff17;overflow:hidden}.bnx-b i{display:block;height:100%;min-width:4px;border-radius:4px;background:var(--gold)}
+.bnx>em{align-self:end;display:inline-flex;gap:4px;align-items:center;margin-bottom:-4px;font:600 12.5px/1 var(--font);color:var(--gold);font-variant-numeric:tabular-nums}
+#botList .bs-cw{display:grid;grid-template-columns:calc((100% - 32px)/5) minmax(0,1fr);gap:14px;align-items:center}
+#botList .bs-cw .mux-cb{padding:0!important;margin:0!important;min-width:0}
+@media(max-width:700px){html body[data-view=jogar]:not(.phub) #botList:not(.bc-trainer-mode){padding:14px 4px 44px!important}html body #playSetup>.card:has(>#botList){background:none!important}}
+@media(max-width:360px){.bh{grid-template-columns:96px minmax(0,1fr);gap:14px}html body #playSetup>#botStage#botStage .bh .bh-p>img{width:98px!important}.bh-say{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.bh.in *,.bt-p{animation:none!important;transition:none!important}}
+</style>
 <style id="hz-screens">
 /* Mesma linguagem da Início nas outras telas: linhas finas no lugar de cartões, um laranja por tela */
 /* Perfil */
@@ -16156,12 +16228,6 @@ html.noanim .a4-nx{animation:none}
 #v-analise #anInput .hsr-chips button.on{background:var(--s4);color:#fff}
 #v-analise #anInput .acct .btn.pri{background:#232a34!important;color:#eef1f5!important;box-shadow:none!important}
 /* Bots */
-#botList .mux-sec{padding:0!important;background:none!important;border:0!important;border-bottom:1px solid #ffffff14!important;border-radius:0!important;margin:0!important}
-#botList .mux-sec.open{padding-bottom:10px!important}
-#botList .mux-sec>.mux-sh,#botList .mux-sec.open>.mux-sh{height:66px!important;min-height:66px!important;padding:0 6px 0 2px!important;gap:12px}
-#botList .mux-sha{align-self:center!important}
-#botList .mux-sht{flex:1}
-#botList .mux-sec .mux-grid{padding:4px 0 8px!important}
 /* Puzzles */
 html body.pzcc #v-puzzles #pcBub .hd{color:var(--ink)}
 html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pcBub .ms b{color:var(--ink)}
