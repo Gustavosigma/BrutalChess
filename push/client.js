@@ -95,9 +95,10 @@
   /* Foreground push: chat messages already arrive through the Firestore listener, so only the rest is shown. */
   function foreground(data = {}, title = '', body = '') {
     if (!data.type || data.type === 'message') return;
-    const text = { challenge: ['Desafio recebido', 'Abra Amigos para responder.'], accepted: ['Pedido aceito', 'Vocês agora são amigos.'], request: ['Novo pedido de amizade', 'Veja em Amigos › Pedidos.'], test: ['Avisos funcionando', 'Este aparelho recebe avisos dos amigos.'] }[data.type];
+    // Requests and acceptances already show up through their Firestore listeners.
+    const text = { test: ['Avisos funcionando', 'Este aparelho recebe avisos dos amigos.'] }[data.type];
     if (text) window.toast?.(title || text[0], body || text[1], 'info');
-    if (data.type === 'accepted' || data.type === 'request') window.AMG?.load?.();
+    if (data.type === 'challenge') window.AMG?.pollChallenges?.();
   }
   async function wire(p) {
     if (wired) return;
@@ -190,6 +191,36 @@
     const record = loadRecord();
     return permission === 'granted' && record?.uid === user.uid && record.token ? 'on' : 'off';
   }
+  /* granted | denied | default | ios | none. Works signed out, unlike status(). */
+  async function permission() {
+    const k = kind();
+    if (!k) return iosBrowser() ? 'ios' : 'none';
+    if (k === 'web') return Notification.permission;
+    try { const r = (await plugin().checkPermissions()).receive; return r === 'granted' || r === 'denied' ? r : 'default'; } catch { return 'none'; }
+  }
+  /* A stuck service worker or SDK download must never leave the invite spinning. */
+  const within = (work, ms) => Promise.race([Promise.resolve(work).catch(() => false), new Promise(resolve => setTimeout(resolve, ms, false))]);
+  const opted = () => { try { return localStorage.getItem(OPTED) === '1'; } catch { return false; } };
+  async function localTest() {
+    const title = 'Notificações ativadas', body = 'É assim que o BrutalChess avisa você.';
+    try {
+      if (kind() === 'web') { await (await swRegistration()).showNotification(title, { body, icon: 'fenrir.png', tag: 'test-local', data: { type: 'test' } }); return true; }
+      await window.Capacitor.Plugins.LocalNotifications.schedule({ notifications: [{ id: 30, title, body, smallIcon: 'ic_stat_bc', extra: { go: 'amigos' } }] });
+      return true;
+    } catch { return false; }
+  }
+  /* First-visit flow: ask, link to the account when there is one, then prove it with a real notification. */
+  async function activate() {
+    let p = await permission();
+    if (p === 'default') p = kind() === 'web' ? await Notification.requestPermission() : (await plugin().requestPermissions()).receive;
+    if (p !== 'granted') return { ok: false, denied: p === 'denied' };
+    try { localStorage.setItem(OPTED, '1'); } catch {} // signed out: resync() links the device after sign-in
+    const account = authUser() ? await within(enable(true), 20000) : false;
+    let test = '';
+    if (account) { try { if ((await api('/test', {})).delivered) test = 'push'; } catch {} }
+    if (!test && await within(localTest(), 5000)) test = 'local';
+    return { ok: true, account, test };
+  }
   async function unregister() {
     const p = plugin(), record = loadRecord(), user = authUser();
     if (!record?.token || !user) return false;
@@ -232,7 +263,7 @@
     return api('/challenge/cancel', { id: challengeId, toUid });
   }
   window.BCPush = {
-    enable, unregister, status, kind, createChallenge, listChallenges, challengeStatus, acceptChallenge, declineChallenge, cancelChallenge,
+    enable, unregister, status, kind, permission, opted, activate, createChallenge, listChallenges, challengeStatus, acceptChallenge, declineChallenge, cancelChallenge,
     sendMessage: send('/message'), sendChallenge: send('/challenge'), sendAccepted: send('/accepted'), sendRequest: send('/request'),
     test: () => api('/test', {}),
     lastError: () => lastError,
