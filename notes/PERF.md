@@ -100,3 +100,17 @@ Emulação Android 390x844, CPU 4x mais lenta. "Parado" = uso do processador sem
 - Bots: a lista antiga não é mais montada e descartada a cada visita; a nova só é refeita quando muda.
 - Falta: dentro das Aulas e o resto da carga inicial (~0,4 s de script com CPU 4x mais lenta).
 - 2ª leva: bots e aulas escondidos são montados quando o app fica livre (`bcIdle`), não na abertura: maior travada ao abrir 564 → 404 ms (mediana de 6). Início parada: 150 → 27 quadros em 2,5 s (a respiração do Fenrir seguia rodando logo abaixo da tela).
+
+## 23/12: trocas de tela e Personalizar (emulação Android 390x844, CPU 4x mais lenta)
+
+| | antes | depois |
+|---|---|---|
+| Entrar na Início: processamento em 0,7 s | 551 ms (384 de estilos) | 224 ms (63) |
+| Entrar no Perfil | 262 ms (95) | 206 ms (38) |
+| Entrar em Puzzles | 335 ms (125) | 286 ms (72) |
+| Abrir Personalizar: maior travada | 570 a 1031 ms | 52 a 108 ms |
+
+- Causa geral: `html/body/main:has(...)` fazia qualquer mudança no DOM recalcular o estilo do app inteiro. As condições viraram marcadores `data-hz` (bloco antes de `const $=`). **Não criar regra nova com `html/body/main:has()`**: acrescentar a condição lá.
+- Conferido: estilos calculados iguais em 13.592 elementos, 19 situações, celular e computador.
+- Personalizar pintava 27 conjuntos de peças em SVG de uma vez; agora só os cartões perto da tela, um conjunto por quadro.
+- Não ajudou, e ficou de fora: `content-visibility` em Perfil/Minigames e reaproveitar a trilha dos puzzles.
