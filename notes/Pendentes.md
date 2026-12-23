@@ -154,3 +154,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: aulas com muita cara de IA, formato sem simetria, principalmente no celular → tabuleiro simétrico e acabamento sólido.
 - [x] 23/12 Dono: ainda há cara de IA em Puzzles, Bots e Aulas → trilha em tabuleiro, Modos com descrição, Corrida, Bots e Jogar online limpos; Aulas com a thread delas.
 - [x] 23/12 Dono: aulas começam lá em cima, devem começar embaixo; espaço sobrando embaixo; mais detalhe, animação e fluidez.
+- [x] 23/12 Dono: o caminho dos puzzles tinha graça; quer de volta, mais bonito e detalhado → caminho ilustrado refeito (PR da thread cara de IA).
+- [x] 23/12 Dono: tirar o que ainda tiver cara de IA (geral; bots, abertura, análise, aulas e feed estão com outras threads).
