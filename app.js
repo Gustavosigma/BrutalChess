@@ -9787,7 +9787,7 @@ function a4Sync(){const V=$('#v-aberturas'),B=document.body;const inV=typeof cur
    de largura, escaladas por g.K. */
 const A4SC={base:['#f0602f','#b23a13'],mates:['#ef4f66','#a81f3a'],tat:['#f0ab2e','#a86608'],fin:['#4d9bff','#1d55b5'],peoes:['#6fc04a','#37751d'],foco:['#a07bff','#5a37bd']};
 const a4Col=k=>A4SC[k]||A4SC.base;
-const A4RW=124,A4CX=62;/* lado de uma casa do tabuleiro e distância do centro dela ao eixo da tela: as aulas andam em diagonal, sempre na mesma cor de casa */
+const A4RW=124,A4CX=62,A4BZ=30;/* lado de uma casa do tabuleiro e distância do centro dela ao eixo da tela: as aulas andam em diagonal, sempre na mesma cor de casa; A4BZ é a borda de baixo do tabuleiro */
 const A4NAG={3:['!!','Sem erros'],2:['!','Quase perfeita'],1:['','Concluída']};
 const a4Nag=s=>s>=2?`<i class="tv-nag n${s}" title="${A4NAG[s][1]}">${A4NAG[s][0]}</i>`:`<i class="tv-nag n1" title="Concluída">${icon('check')}</i>`;
 /* fala do topo: o nome da aula em destaque, sem repetir quando a frase já começa por ele */
@@ -9850,7 +9850,7 @@ const a4Pz=k=>{const id='a4z'+k+(++A4.zi);return`<svg class="tv-pz" viewBox="0 0
 /* par de peças que ladeia o nome de cada curso */
 const A4EM={base:'N',mates:'K',tat:'B',fin:'R',peoes:'P',foco:'Q'};
 /* posição de cada parada, de baixo para cima; W guarda todas em ordem (entrada do curso, aulas, revisão) */
-function a4Map(C){const N=[],S0=[],W=[];let y=A4RW,s=-1;C.forEach(c=>{const y0=y,add=n=>{n.w=W.length;W.push(n);return n};add({x:0,y:y0+A4RW/2,gt:1,c});y+=A4RW;c.L.forEach((o,q)=>{N.push(add({k:String(o.i),o,c,q,x:s*A4CX,y:y+A4RW/2}));y+=A4RW;s=-s});N.push(add({k:'r'+c.u,c,q:c.L.length,x:s*A4CX,y:y+A4RW/2,rv:1}));y+=A4RW;S0.push({c,y0,y1:y})});return{N,S:S0,W,H:y+A4RW}}
+function a4Map(C){const N=[],S0=[],W=[];let y=A4BZ,s=-1;C.forEach(c=>{const y0=y,add=n=>{n.w=W.length;W.push(n);return n};add({x:0,y:y0+A4RW/2,gt:1,c});y+=A4RW;c.L.forEach((o,q)=>{N.push(add({k:String(o.i),o,c,q,x:s*A4CX,y:y+A4RW/2}));y+=A4RW;s=-s});N.push(add({k:'r'+c.u,c,q:c.L.length,x:s*A4CX,y:y+A4RW/2,rv:1}));y+=A4RW;S0.push({c,y0,y1:y})});return{N,S:S0,W,H:y+A4RW}}
 /* ponto da faixa na posição u (parada + fração), na mesma curva do desenho */
 function a4At(W,u){const i=Math.max(0,Math.min(W.length-2,Math.floor(u))),t=Math.max(0,Math.min(1,u-i)),a=W[i],b=W[i+1],e=t*t*(3-2*t);return[a.x+(b.x-a.x)*e,a.y+(b.y-a.y)*(1.5*t*(1-t)+t*t*t)]}
 function a4Trail(force){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
@@ -9867,8 +9867,10 @@ function a4Trail(force){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail
  {let c=null;try{c=window.bcCoachCurrent&&bcCoachCurrent()}catch(e){}const own=!c||c.id==='coach';$('#tvCo img').src=own?A4T+'lumi.webp':c.src();$('#tvCo').classList.toggle('rd',!own)}
  a4Sync();
  if(T.offsetWidth>=900){const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else bd.replaceWith(LTB._h);LTB._h.classList.add('lt-bd');auStars(LTB,LTB._h);LTB._p=null}catch(e){console.warn(e)}}
- T.onclick=a4Click;T.onpointerdown=a4Drag;const sc=$('#a4Sc');sc.addEventListener('scroll',()=>{if(!A4.sr)A4.sr=requestAnimationFrame(()=>{A4.sr=0;a4Where()})},{passive:true});
+ T.onclick=a4Click;T.onpointerdown=a4Drag;const sc=$('#a4Sc');sc.addEventListener('scroll',()=>{if(!A4.sr)A4.sr=requestAnimationFrame(()=>{A4.sr=0;A4.scT=performance.now();a4Where()})},{passive:true});
  a4Draw(newly.length===1?newly[0]:A4.pj==null?-1:A4.pj,last)}
+const a4Pf=c=>c.L.filter(o=>a4St(o.l.id)>2).length;
+const a4Sum=c=>c.dn<c.L.length?`${c.dn} de ${c.L.length} aulas`:a4Pf(c)?`${c.L.length} aulas, ${a4Pf(c)} sem erros`:`${c.L.length} aulas concluídas`;
 /* desenha a trilha. j: aula recém-concluída, que acende agora; last: última aula aberta */
 function a4Draw(j,last){const P=$('#a4P'),sc=$('#a4Sc');if(!P)return;const tk=A4.tok;
  if(!sc.clientHeight){A4.pj=j;const ro=new ResizeObserver(()=>{if(!sc.isConnected||tk!==A4.tok)return ro.disconnect();if(sc.clientHeight){ro.disconnect();a4Draw(j,last)}});ro.observe(sc);return}
@@ -9883,16 +9885,30 @@ function a4Draw(j,last){const P=$('#a4P'),sc=$('#a4Sc');if(!P)return;const tk=A4
   h+=`<div class="tv-fl" style="top:${top}px;height:${bot-top}px;--c:${a4Col(s.c.k)[0]};background-size:${a*2}px ${a*2}px;background-position:${W/2+(n0.x<0?0:a)}px ${Y(n0.y)-a*1.5-top}px"></div>`});
  const seg=()=>L0.slice(1).map((b,i)=>{const a=L0[i],[c,d]=a4Col((b.gt?a:b).c.k),D=`M${px(a.x)} ${px(M.H-a.y)}${sg(a,b)}`;return`<g class="tv-rd${g.lit(i)?' on':''}" data-rd="${i}" style="--c:${c};--d:${d}"><path class="e" pathLength="1" d="${D}"/><path class="f" pathLength="1" d="${D}"/></g>`}).join('');
  h+=`<svg class="tv-rl" style="--w:${K}" viewBox="${-W/2} 0 ${W} ${M.H*K}" width="${W}" height="${M.H*K}" aria-hidden="true"><path class="e0" d="${all}"/><path class="r0" d="${all}"/>${seg()}<path class="r3" d="${all}"/></svg>`;
- M.S.forEach((s,u)=>{const[c,d]=a4Col(s.c.k);h+=`<div class="tv-st" data-u="${u}" style="top:${Y(s.y0+A4RW*.5)}px;--c:${c};--d:${d}">${a4Pz(A4EM[s.c.k])}<div><h2>${esc(s.c.n)}</h2><small>${s.c.dn} de ${s.c.L.length} aulas</small><u><s style="width:${s.c.dn/s.c.L.length*100}%"></s></u></div>${a4Pz(A4EM[s.c.k])}</div>`});
+ M.S.forEach((s,u)=>{const[c,d]=a4Col(s.c.k);h+=`<div class="tv-st${s.c.dn>=s.c.L.length?' ok':''}" data-u="${u}" style="top:${Y(s.y0+A4RW*.5)}px;--c:${c};--d:${d}">${a4Pz(A4EM[s.c.k])}<div><h2>${esc(s.c.n)}</h2><small>${a4Sum(s.c)}</small><u>${s.c.L.map(o=>`<s class="${S.learn[o.l.id]&&o.i!==(an?j:-1)?'on':''}"></s>`).join('')}</u></div>${a4Pz(A4EM[s.c.k])}</div>`});
  const C0=C;M.N.forEach((n,i)=>{const dn=on(n),isN=!n.rv&&n.o.i===(an?j:nx),[c,d]=a4Col(n.c.k),op=n.rv&&n.c.dn>=2,L=n.x<0,nm=n.rv?'Revisão':n.o.l.n,
    sub=n.rv?(op?'5 desafios':'Após duas aulas'):dn?A4NAG[a4St(n.o.l.id)||1][1]:'';
   h+=`<button type="button" class="tv-n ${L?'lf':'rt'}${dn?' dn':''}${isN?' nx':''}${n.rv?' rv':''}${n.rv&&!op?' lk':''}" data-k="${n.k}" style="left:${X(n.x)}px;top:${Y(n.y)}px;--c:${c};--d:${d};z-index:2" aria-label="${esc(nm)}${n.rv?' do curso '+esc(n.c.n):''}, ${dn?'concluída':isN?'próxima aula':n.rv&&!op?'bloqueada':'ainda não feita'}"${isN?' aria-current="step"':''}><span class="tv-ti"><span class="tv-fa">${n.rv?a4Gf(op||dn?'rv':'lock'):a4Glyph(n.o.l)}</span>${dn?a4Nag(n.rv?S.a4rv[n.c.k]:a4St(n.o.l.id)):''}</span><span class="tv-tx"><b>${esc(nm)}</b>${sub?`<small>${sub}</small>`:''}</span></button>`});
- P.innerHTML=h+'<i class="tv-rg" id="tvRg" hidden></i>';g.h=sc.clientHeight;g.sc=sc;const cur=M.N.find(n=>n.k===String(nx)),jn=M.N.find(n=>n.k===String(j)),ln=last!=null&&M.N.find(n=>n.k===String(last));
- const at=n=>n?Y(n.y)-sc.clientHeight*(n.q===0?.44:.56):0;g.at=at;sc.scrollTop=at(an?jn:(ln&&j<0&&A4.seen?ln:cur)||M.N[M.N.length-1]);
- if(!an&&cur)a4Bubble(cur);a4Ring(an?jn:cur);a4Panel(C0,nx);a4Where(1);
- if(a4An()){if(an)a4Light(jn,cur,tk);else if(!A4.seen){const top=sc.scrollTop,vis=[...P.querySelectorAll('.tv-n')].filter(e=>{const y=e.offsetTop;return y>top-80&&y<top+sc.clientHeight+80}).sort((a,b)=>b.offsetTop-a.offsetTop);
-   vis.forEach((e,i)=>e.animate([{opacity:0,translate:'0 34px'},{opacity:1,translate:'0 0'}],{duration:620,delay:30+i*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))}}
+ M.N.forEach(n=>{if(!n.rv)h+=`<i class="tv-rk" aria-hidden="true" style="left:${X(-A4RW)}px;top:${Y(n.y+A4RW/2)}px;--c:${a4Col(n.c.k)[0]}">${n.q+1}</i>`});
+ {const a=A4RW*K,o=a+Math.min(a,W/2-a)/2;h+=`<div class="tv-bz" aria-hidden="true">${[[-o,'c'],[-a/2,'d'],[a/2,'e'],[o,'f']].map(([x,t])=>`<i style="left:${W/2+x}px">${t}</i>`).join('')}</div>`}
+ P.innerHTML=h+'<i class="tv-rg" id="tvRg" hidden></i>';a4Panel(C0,nx);g.h=sc.clientHeight;g.sc=sc;const cur=M.N.find(n=>n.k===String(nx)),jn=M.N.find(n=>n.k===String(j)),ln=last!=null&&M.N.find(n=>n.k===String(last));
+ const at=n=>{if(!n)return 0;const y=Y(n.y)-sc.clientHeight*(n.q===0?.44:.56),m=P.offsetHeight-sc.clientHeight;return m-y<110?m:y};g.at=at;{const t=an?jn:nx<0?null:ln&&j<0&&A4.seen?ln:cur;sc.scrollTop=t?at(t):A4.sy!=null?P.offsetHeight-A4.sy:P.offsetHeight}
+ if(!an&&cur)a4Bubble(cur);a4Ring(an?jn:cur);a4Where(1);
+ if(a4An()){if(an)a4Light(jn,cur,tk);else if(!A4.seen)a4Intro()}
+ a4Idle();
  A4.seen=1}
+/* primeira abertura: a faixa se desenha de baixo para cima e cada casa pousa quando ela chega */
+function a4Intro(){const g=A4.g,sc=g.sc,P=$('#a4P'),top=sc.scrollTop,see=y=>y>top-60&&y<top+g.h+60,EO='cubic-bezier(.16,1,.3,1)',W=g.M.W.filter(n=>see(g.Y(n.y)));if(!W.length)return;const w0=W[0].w,T=n=>90+(n.w-w0)*105;
+ P.querySelectorAll('.tv-rd').forEach(r=>{const i=+r.dataset.rd,a=g.M.W[i];if(i<w0||i>W[W.length-1].w)return;r.querySelectorAll('path').forEach(p=>p.animate([{strokeDasharray:'0 2'},{strokeDasharray:'1 2'}],{duration:230,delay:T(a),easing:'linear',fill:'backwards'}))});
+ W.forEach(n=>{const e=n.gt?P.querySelector(`.tv-st[data-u="${n.c.u}"]`):P.querySelector(`.tv-n[data-k="${n.k}"]`);if(!e)return;e.animate([{opacity:0,translate:'0 -26px',scale:'1.12'},{opacity:1,offset:.35},{opacity:1,translate:'0 0',scale:'1'}],{duration:520,delay:T(n)+60,easing:EO,fill:'backwards'})});
+ const r=$('#tvRg');if(r&&!r.hidden)r.animate([{opacity:0},{opacity:1}],{duration:260,delay:T(W[W.length-1])+200,fill:'backwards'});
+ $('#tvCo').animate([{opacity:0,translate:'0 -14px'},{opacity:1,translate:'0 0'}],{duration:480,easing:EO,fill:'backwards'})}
+/* de tempos em tempos uma peça visível faz o próprio lance dentro da casa */
+const A4MV={R:[[0,-15],[15,-15],[0,0]],B:[[13,-13],[-6,6],[0,0]],N:[[0,-15],[9,-15],[0,0]],Q:[[12,-12],[12,0],[0,0]],K:[[8,0],[8,-8],[0,0]],P:[[0,-13],[0,-13],[0,0]]};
+function a4Step(e,n){const v=e.querySelector('.tv-fa .tv-ic');if(!v||v.getAnimations().length)return;if(n.rv){v.animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:900,easing:'cubic-bezier(.5,0,.2,1)'});return}
+ const m=A4MV[(n.o.l.p||'wP')[1]]||A4MV.P;v.animate([{translate:'0 0'},...m.map(([x,y])=>({translate:`${x}% ${y}%`}))],{duration:1150,easing:'cubic-bezier(.5,0,.2,1)'})}
+function a4Idle(){clearTimeout(A4.idT);if(!a4An())return;const tk=A4.tok;let last='',c=0;const f=()=>{const g=A4.g;if(tk!==A4.tok||!g||!g.sc.isConnected)return;A4.idT=setTimeout(f,2100);if(document.hidden||!g.sc.offsetParent&&!g.sc.clientHeight||performance.now()-(A4.scT||0)<500)return;
+  const st=g.sc.scrollTop,V=g.M.N.filter(n=>{const y=g.Y(n.y)-st;return y>120&&y<g.h-40&&n.k!==last&&!(n.rv&&n.c.dn<2)});if(!V.length)return;const nx=V.find(n=>n.k===String(g.nx)),n=nx&&c++%2===0?nx:V[Math.random()*V.length|0];last=n.k;const e=document.querySelector(`#a4P .tv-n[data-k="${n.k}"]`);e&&!e.classList.contains('dg')&&a4Step(e,n)};A4.idT=setTimeout(f,2300)}
 /* anel do jogador: k é o tamanho (1 em volta da casa, menor enquanto corre pela faixa) */
 function a4Ring(n,k){const e=$('#tvRg'),g=A4.g;if(!e||!g)return;e.hidden=!n;if(!n)return;g.ru=n.w!=null?n.w:n.u;const[x,y]=a4At(g.M.W,g.ru);e.style.transform=`translate3d(${g.X(x).toFixed(2)}px,${g.Y(y).toFixed(2)}px,0) scale(${(k||1).toFixed(3)})`;e.classList.toggle('rv',!!n.rv);e.classList.toggle('run',k<.62)}
 /* corrida do anel de a até b (paradas), com a tela acompanhando e os trechos acendendo no mesmo quadro */
@@ -9926,15 +9942,17 @@ function a4Panel(C,nx){const T=$('#lrTrail'),done=nx<0,l=done?null:LESSONS[nx],g
  $('#tvNx').innerHTML=done?'':`<div><b>${esc(l.n)}</b><small>${E} ${E>1?'desafios':'desafio'}, ${lqMin(l)} min</small></div>`;if(T.offsetWidth>=900)$('#tvNx').appendChild(fb);
  $('#tvC').innerHTML=C.map(c=>{const r=c.dn/c.L.length;return`<button type="button" class="tv-c" data-u="${c.u}" style="--c:${a4Col(c.k)[0]}"><b>${esc(c.n)}</b><span>${c.dn}/${c.L.length}</span><u><s style="width:${r*100}%"></s></u></button>`}).join('');
  if(T.offsetWidth>=900&&LTB&&LTB._h&&LTB._h.isConnected){const pi=done?0:nx;if(LTB._p!==pi){LTB._p=pi;try{ltShow(pi,2)}catch(e){}}}}
+function a4DoneAt(c,now){const b=$('#tvBb'),q=$('#a4Go');if(!b||!q)return;b.innerHTML=`<b>${esc(c.n)}.</b> ${a4Sum(c)}. A revisão mistura cinco desafios deste curso.`;q.textContent='Revisar '+(q.closest('.tv-d')?'curso':c.n);q.dataset.a4go='r'+c.u;if(!now&&a4An())b.animate([{opacity:.2,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:240,easing:'ease-out'})}
 /* trecho visível: título e cor do rodapé; botão para voltar à próxima aula */
 function a4Where(now){const g=A4.g;if(!g||!g.sc||!g.sc.isConnected)return;if(now)g.h=g.sc.clientHeight;if(!g.h)return;const st=g.sc.scrollTop,v=g.M.H-(st+g.h*.62)/g.K,s=g.M.S.find(s=>v<s.y1)||g.M.S[g.M.S.length-1],u=s.c.u;
- if(g.u!==u||now){g.u=u;const t=$('#tvT');if(t&&t.textContent!==s.c.n){t.textContent=s.c.n;if(!now&&a4An())t.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}document.querySelectorAll('#tvC .tv-c').forEach(b=>b.classList.toggle('on',+b.dataset.u===u))}
+ if(g.u!==u||now){g.u=u;const t=$('#tvT');if(t&&t.textContent!==s.c.n){t.textContent=s.c.n;if(!now&&a4An())t.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}document.querySelectorAll('#tvC .tv-c').forEach(b=>b.classList.toggle('on',+b.dataset.u===u));if(g.nx<0)a4DoneAt(s.c,now)}
+ const end=st+g.h>g.M.H*g.K-6;if(g.end!==end||now){g.end=end;$('#tvD').classList.toggle('end',end)}if(g.nx<0)A4.sy=g.M.H*g.K-st;
  if(g.nn===undefined||now)g.nn=g.M.N.find(n=>n.k===String(g.nx))||null;const off=!g.nn?0:(y=>y<70?-1:y>g.h-20?1:0)(g.Y(g.nn.y)-st);if(g.off!==off||now){g.off=off;const jp=$('#tvJp');jp.hidden=!off;if(off)jp.innerHTML=icon('chevron-down',off<0?'transform:rotate(180deg)':'')}}
 function a4To(y){const sc=$('#a4Sc');sc.scrollTo({top:y,behavior:a4An()?'smooth':'auto'})}
 function a4Go(u){const g=A4.g;if(!g||!g.M.S[u])return;snd('click');a4To(g.Y(g.M.S[u].y0)-$('#a4Sc').clientHeight+40*g.K)}
 const a4W=(a)=>new Promise(r=>{a.onfinish=r;a.oncancel=r});
 /* aula concluída: a casa pulsa, o anel se abre, a nota aparece e o anel corre pela faixa até a próxima */
-async function a4Light(n,cur,tk){const P=$('#a4P'),B=k=>P.querySelector(`.tv-n[data-k="${k}"]`),b=B(n.k),g=A4.g,ok=()=>tk===A4.tok&&b.isConnected,EO='cubic-bezier(.16,1,.3,1)',bar=()=>{const e=P.querySelector(`.tv-st[data-u="${n.c.u}"]`),q=g.C[n.c.u];if(e){e.querySelector('small').textContent=`${q.dn} de ${q.L.length} aulas`}};
+async function a4Light(n,cur,tk){const P=$('#a4P'),B=k=>P.querySelector(`.tv-n[data-k="${k}"]`),b=B(n.k),g=A4.g,ok=()=>tk===A4.tok&&b.isConnected,EO='cubic-bezier(.16,1,.3,1)',bar=()=>{const e=P.querySelector(`.tv-st[data-u="${n.c.u}"]`),q=g.C[n.c.u];if(e){e.querySelector('small').textContent=a4Sum(q);const z=e.querySelectorAll('u s')[n.q];z&&z.classList.add('on');e.classList.toggle('ok',q.dn>=q.L.length)}};
  const wave=(m,z)=>{const c=B(m.k);for(let i=0;i<(z||1);i++){const w=document.createElement('i');w.className='tv-wa'+(m.rv?' rv':'');c.insertBefore(w,c.firstChild);w.animate([{transform:'scale(1)',opacity:.9},{transform:`scale(${1.75+i*.5})`,opacity:0}],{duration:820,delay:i*130,easing:EO,fill:'both'}).onfinish=()=>w.remove()}};
  await sleep(360);if(!ok())return;const ti=b.querySelector('.tv-ti');ti.animate([{transform:'none'},{transform:'scale(.88)',offset:.28,easing:EO},{transform:'none'}],{duration:640,easing:'ease-out'});await sleep(170);if(!ok())return;
  b.classList.add('dn');snd('capture');wave(n,1);bar();const s=a4St(n.o.l.id)||1;ti.insertAdjacentHTML('beforeend',a4Nag(s));ti.lastElementChild.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:420,delay:120,easing:'cubic-bezier(.34,1.5,.64,1)',fill:'backwards'});

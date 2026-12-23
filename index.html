@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="0e25e2a12c"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="913a4bdf15"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -6109,6 +6109,10 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 .tv-sc::-webkit-scrollbar{display:none}.tv-sc:focus{outline:none}
 .tv-pa{position:relative;width:100%;overflow:hidden;overflow:clip}
 .tv-fl{position:absolute;left:0;right:0;pointer-events:none;--t:color-mix(in srgb,var(--c) 9%,#15191f);background-color:#101318;background-image:conic-gradient(var(--t) 25%,#0000 0 50%,var(--t) 0 75%,#0000 0)}
+.tv-fl::after{content:'';position:absolute;inset:0;background:inherit;background-color:#0000;background-image:linear-gradient(#ffffff0d 2px,#0000 0 calc(50% - 3px),#00000047 0 50%,#ffffff0d 0 calc(50% + 2px),#0000 0 calc(100% - 3px),#00000047 0)}
+.tv-rk{position:absolute;translate:-100% 0;margin:calc(8px*var(--k)) 0 0 calc(-9px*var(--k));font:700 13px/1 var(--wm);font-style:normal;color:color-mix(in srgb,var(--c) 55%,#6c7888);pointer-events:none}
+.tv-bz{position:absolute;left:0;right:0;bottom:0;height:calc(30px*var(--k));background:#262c35;box-shadow:inset 0 2px 0 #3a424e,inset 0 -5px 0 #0a0c10;pointer-events:none}
+.tv-bz i{position:absolute;top:calc(12px*var(--k));translate:-50% -50%;font:700 13px/1 var(--wm);color:#9aa5b4}
 /* treinadora */
 .tv-co{position:absolute;z-index:5;left:0;right:0;top:0;padding:12px 14px 30px 6px;display:flex;align-items:flex-end;gap:2px;pointer-events:none;background:linear-gradient(var(--tv-bg) calc(100% - 34px),transparent)}
 .tv-av{flex:none;width:74px;height:74px;overflow:hidden;align-self:flex-end}.tv-av img{width:74px;display:block}
@@ -6122,7 +6126,8 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 .tv-st>div{flex:1;min-width:0;text-align:center}
 .tv-st h2{display:block;width:auto;margin:0;font:800 18px/1.15 var(--wm);letter-spacing:-.02em;color:#fff;text-transform:none;text-wrap:balance}
 .tv-st small{display:block;margin-top:4px;font:500 13.5px/1.1 var(--font);color:#aab3bf}
-.tv-st u{display:block;height:5px;width:calc(var(--k)*120px);margin:8px auto 0;border-radius:3px;background:#11151a;overflow:hidden}.tv-st s{display:block;height:100%;border-radius:3px;background:var(--c)}
+.tv-st u{display:flex;gap:3px;height:6px;width:calc(var(--k)*132px);margin:9px auto 0;text-decoration:none}.tv-st s{flex:1;border-radius:2px;background:#11151a;transition:background-color .4s}.tv-st s.on{background:var(--c)}
+.tv-st.ok{box-shadow:0 8px 0 var(--d)}
 /* faixa */
 .tv-rl{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}.tv-rl path{fill:none}
 .tv-rl .e0,.tv-rd .e{transform:translateY(calc(7px*var(--w)))}
@@ -6145,7 +6150,9 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 .tv-rg{position:absolute;left:calc(-50px*var(--k));top:calc(-51px*var(--k));width:calc(100px*var(--k));height:calc(111px*var(--k));border-radius:30%/27%;border:calc(4px*var(--k)) solid #fff;z-index:1;pointer-events:none;will-change:transform}.tv-rg[hidden]{display:none}.tv-rg::before{content:'';position:absolute;inset:0;border-radius:28%;background:#fff;opacity:0;transition:opacity .16s}.tv-rg.run::before{opacity:1}.tv-rg.run{z-index:3}.tv-rg .tv-ic{position:relative;width:78%;height:78%;margin:11%;color:#11151b}
 .tv-n.nx{touch-action:none}
 .tv-op{position:fixed;z-index:1200;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:radial-gradient(closest-side,#161b23 93%,var(--c) 94%);pointer-events:none;will-change:transform}
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.tv-n .tv-ti{animation:tvsc linear both;animation-timeline:view(block);animation-range:cover 0% cover 100%}}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.tv-n .tv-ti{animation:tvsc linear both;animation-timeline:view(block);animation-range:cover 0% cover 100%}
+ .tv-st .tv-pz{animation:tvpz linear both;animation-timeline:view(block);animation-range:cover 0% cover 13%}}}
+@keyframes tvpz{from{opacity:0;translate:0 34px}}
 @keyframes tvsc{0%{scale:.76}18%,82%{scale:1}100%{scale:.76}}
 .tv-nag{display:grid;place-items:center;font:800 15px/1 var(--wm);font-style:normal;letter-spacing:-.05em}
 .tv-n .tv-nag{position:absolute;right:calc(-7px*var(--k));top:calc(-7px*var(--k));width:28px;height:28px;min-width:0;padding:0;border-radius:50%;color:#fff;box-shadow:0 0 0 3px #101318;font-size:15px}
@@ -6162,8 +6169,8 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 .tv-du{position:absolute;width:0;height:0;pointer-events:none;z-index:9}.tv-du i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:2px;background:currentColor}
 /* rodapé */
 .tv-jp{position:absolute;right:14px;bottom:92px;z-index:6;width:48px;height:48px;border:0;border-radius:12px;background:#2c333d;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 #090b0e}.tv-jp[hidden]{display:none}.tv-jp svg{width:24px;height:24px}
-.tv-ft{position:relative;z-index:5;flex:none;padding:0 14px 14px;background:#101318;transition:background-color .5s}
-.tv-ft::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:104px;pointer-events:none;background:linear-gradient(transparent,#101318 92%)}
+.tv-ft{position:relative;z-index:5;flex:none;padding:12px 14px 14px;background:#101318}
+.tv-ft::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:72px;pointer-events:none;background:linear-gradient(transparent,#101318 96%);transition:opacity .25s}.tv-ft.end::before{opacity:0}
 .tv-ft h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tv-fb{display:flex;gap:10px;position:relative}
 .tv-ls{flex:none;width:54px;height:54px;border:0;border-radius:14px;background:#2c333d;box-shadow:0 5px 0 #090b0e;color:#fff;display:grid;place-items:center;cursor:pointer}.tv-ls:active{transform:translateY(4px);box-shadow:0 1px 0 #090b0e}.tv-ls svg{width:24px;height:24px}
@@ -7432,7 +7439,7 @@ html:not(.noanim) .avmenu{animation:avUp .24s cubic-bezier(.2,.8,.2,1) both}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=690078dd"></script>
+<script src="app.js?v=9b19fd3c"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
