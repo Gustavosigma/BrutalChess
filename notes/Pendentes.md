@@ -108,3 +108,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 20/12: primeira revisão de Início, Puzzles, Bots, Aulas e Análise; corrigidos retry de puzzles, timer em segundo plano, seleção de bots e cache do service worker.
 - [ ] 20/12: completar inspeção manual de Torneios, Assistir, Arena, Perfil e Amigos, incluindo aparelhos reais.
 - Aulas no estilo do vídeo (caminho isométrico com peças, fluxo desafio n/5, conclusão), melhor e mais profundo
+- [x] 23/12 Dono: partidas no app do celular mal otimizadas → lance 10x mais leve (ver PERF.md). Falta confirmar em aparelho real.
