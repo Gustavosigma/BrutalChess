@@ -1,0 +1,2 @@
+const K=require('./kit2d.js');let o='';[['w','#E2D0AE'],['b','#2C3641']].forEach(([c,h],j)=>'KQRBNP'.split('').forEach((k,i)=>{o+=`<svg x="${i*120}" y="${j*144}" width="120" height="144" viewBox="0 0 120 144">${K.peca(k,60,134,{K:126,Q:120,R:108,B:116,N:112,P:98}[k],h)}</svg>`}));
+require('fs').writeFileSync(__dirname+'/../../av/ui/pecas2d.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="288" viewBox="0 0 720 288">${o}</svg>`)

@@ -16,15 +16,15 @@
   const B = [
     { u: 0, t: 0, az: -.5, el: .58, sun: 0xffcf94, si: 1.22, amb: 0x93a7c4, ai: .8, fog: 0xdcb48a, fd: .0112, top: 0x33597f, hz: 0xf3c592, star: 0, aur: 0, pt: 0,
       g1: 0x5d7340, g2: 0x7b8a4b, g3: 0xb0965a, rock: 0x857a69, hi: 0x5c6f4a, side: .15, mt: 17, road: 0xb9a07c, edge: 0x7d6548, stone: 0xcfc6b6, far: 0x5a7590 },
-    { u: 60, t: 10, az: .42, el: .62, sun: 0xa9c4ff, si: .95, amb: 0x6f9fd0, ai: 1.02, fog: 0x2c5b74, fd: .0125, top: 0x0a1838, hz: 0x3c7f92, star: .8, aur: 0, pt: 1,
+    { u: 24, t: 6, az: .42, el: .62, sun: 0xa9c4ff, si: .95, amb: 0x6f9fd0, ai: 1.02, fog: 0x2c5b74, fd: .0125, top: 0x0a1838, hz: 0x3c7f92, star: .8, aur: 0, pt: 1,
       g1: 0x2f6a4c, g2: 0x3d7f55, g3: 0x2a5a52, rock: 0x5d6f7a, hi: 0x27564a, side: .3, mt: 24, road: 0xa08a68, edge: 0x5b4b3c, stone: 0xaab4bb, far: 0x1d4258 },
-    { u: 240, t: 14, az: -.42, el: .85, sun: 0xffc08a, si: 1.12, amb: 0xc59ab8, ai: .84, fog: 0xf6a873, fd: .008, top: 0x4c3a86, hz: 0xffa566, star: .15, aur: 0, pt: 2,
+    { u: 48, t: 6, az: -.42, el: .85, sun: 0xffc08a, si: 1.12, amb: 0xc59ab8, ai: .84, fog: 0xf6a873, fd: .008, top: 0x4c3a86, hz: 0xffa566, star: .15, aur: 0, pt: 2,
       g1: 0xa9683f, g2: 0xbb7f52, g3: 0x935036, rock: 0x94492f, hi: 0xc48d62, side: .1, mt: 30, road: 0xcfa67e, edge: 0x7d472e, stone: 0xd8bf9f, far: 0x8a4a66 },
-    { u: 700, t: 18, az: .5, el: .45, sun: 0xdfe8ff, si: 1, amb: 0x9bb9ee, ai: 1.0, fog: 0x8fb2df, fd: .0105, top: 0x101d49, hz: 0x86b4e6, star: .7, aur: 1, pt: 3,
+    { u: 72, t: 6, az: .5, el: .45, sun: 0xdfe8ff, si: 1, amb: 0x9bb9ee, ai: 1.0, fog: 0x8fb2df, fd: .0105, top: 0x101d49, hz: 0x86b4e6, star: .7, aur: 1, pt: 3,
       g1: 0xe3ecf8, g2: 0xf6faff, g3: 0xc9d8ee, rock: 0x64759a, hi: 0xffffff, side: .42, mt: 44, road: 0xb4c3da, edge: 0x8296b8, stone: 0xc3cedd, far: 0x4a689c },
-    { u: 1600, t: 24, az: -.3, el: .7, sun: 0xfff0d6, si: .5, amb: 0xc4c6f4, ai: .78, fog: 0xf0d8ea, fd: .0085, top: 0x5c80dc, hz: 0xffe0e6, star: 0, aur: 0, pt: 4,
+    { u: 96, t: 6, az: -.3, el: .7, sun: 0xfff0d6, si: .5, amb: 0xc4c6f4, ai: .78, fog: 0xf0d8ea, fd: .0085, top: 0x5c80dc, hz: 0xffe0e6, star: 0, aur: 0, pt: 4,
       g1: 0xf6eef8, g2: 0xffffff, g3: 0xe6d8f0, rock: 0xd8c8b8, hi: 0xffffff, side: .02, mt: 5, road: 0xfbf2e4, edge: 0xcdbba6, stone: 0xe9e2d6, far: 0xb9b4e8 },
-    { u: 5000, t: 40, az: .4, el: .6, sun: 0xcfd8ff, si: .95, amb: 0x7a74dc, ai: .95, fog: 0x1c164e, fd: .0075, top: 0x05061c, hz: 0x35246f, star: 1, aur: .6, pt: 5,
+    { u: 120, t: 6, az: .4, el: .6, sun: 0xcfd8ff, si: .95, amb: 0x7a74dc, ai: .95, fog: 0x1c164e, fd: .0075, top: 0x05061c, hz: 0x35246f, star: 1, aur: .6, pt: 5,
       g1: 0x2a2c66, g2: 0x35387c, g3: 0x23245a, rock: 0x4a4f98, hi: 0x5a5fb0, side: 0, mt: 0, road: 0x9aa6ff, edge: 0x3b3f8a, stone: 0xcdd4ff, far: 0x241a58 }];
   for (const b of B) for (const k of ['sun', 'amb', 'fog', 'top', 'hz', 'g1', 'g2', 'g3', 'rock', 'hi', 'road', 'edge', 'stone', 'far']) b[k] = hx(b[k]);
   function bm(u) { let k = 0; for (let j = 1; j < B.length; j++) if (u >= B[j].u - B[j].t / 2) k = j; if (k && u < B[k].u + B[k].t / 2) return [k - 1, k, sst(0, 1, (u - B[k].u + B[k].t / 2) / B[k].t)]; return [k, k, 0]; }
@@ -34,7 +34,8 @@
   /* ---------- traçado e relevo ---------- */
   const RX = u => Math.sin(u * .62 + .35) * 4.6 + Math.sin(u * .23) * 2.4;
   const RY = u => Math.sin(u * .5) * 1.1 + Math.sin(u * .19 + 1) * 2 + u * .9;
-  const river = i => { if (i < 1 || (i + 1) % 10 === 0 || (i + 2) % 10 === 0) return false; const d = dom(i + .5); return d === 0 ? i % 12 === 3 : d === 1 ? i % 9 === 4 : d === 3 ? i % 14 === 6 : false; };
+  const NF = 24; /* casas por fase */
+  const river = i => { if (i < 1 || (i + 1) % NF === 0 || (i + 2) % NF === 0) return false; const d = dom(i + .5); return d === 0 ? i % 12 === 3 : d === 1 ? i % 9 === 4 : d === 3 ? i % 14 === 6 : false; };
   function dip(u) { let m = 0; for (let i = Math.floor(u) - 1; i <= Math.floor(u) + 1; i++) if (river(i)) { const z = (u - i - .5) * STEP; m = Math.max(m, Math.exp(-z * z / 9)); } return m; }
   function hB(k, s, u) { const b = B[k], d = Math.abs(s), t = Math.max(0, d - 5), n = vn(s / 13 + 40, u * .75 + k * 9), n2 = vn(s / 5 + 9, u * 2 + 3);
     if (k === 2) { const m = sst(9, 26, d + (n - .5) * 20), lv = m * (2.2 + n * 3.4), q = Math.floor(lv) + sst(.72, 1, lv - Math.floor(lv)); return q * 6.2 + t * .05 + n2 * .8 * sst(5, 9, d); }
@@ -97,7 +98,7 @@
     if (k === 'N') { const O = [[-.2, .24], [-.17, .42], [-.06, .58], [-.2, .57], [-.36, .53], [-.43, .6], [-.4, .7], [-.26, .84], [-.12, .97], [-.07, 1.09], [.03, .98], [.17, .86], [.26, .66], [.27, .44], [.24, .24]], w = .13;
       for (const q of [1, -1]) { const ce = [.04, .62, q * .19]; for (let j = 0; j < O.length; j++) { const a = O[j], b = O[(j + 1) % O.length]; m.tri([a[0], a[1], q * w], [b[0], b[1], q * w], ce, c); } m.box(-.17, .78, q * .13, .05, .05, .05, K.dark); }
       for (let j = 0; j < O.length; j++) { const a = O[j], b = O[(j + 1) % O.length]; m.quad([a[0], a[1], w], [b[0], b[1], w], [b[0], b[1], -w], [a[0], a[1], -w], c); } } }
-  const RKS = 'PNBRQK', marks = i => (i + 1) % 10 === 0;
+  const RKS = 'PNBRQK', marks = i => (i + 1) % NF === 0;
 
   /* ---------- bloco do terreno ---------- */
   const COL = [-120, -92, -72, -57, -45, -36, -28.5, -22, -16.5, -12, -8.5, -5.6, -3, 0, 3, 5.6, 8.5, 12, 16.5, 22, 28.5, 36, 45, 57, 72, 92, 120];
@@ -126,8 +127,8 @@
     /* construções e marcos */
     const EX = [], free = (s, u, r) => !EX.some(e => Math.hypot(e[0] - s, (e[1] - u) * STEP) < e[2] + r), put = (s, u) => [wx(s, u), gy(s, u), Z(u)];
     for (let i = Math.max(0, u0); i < u0 + CH && i < T; i++) { const k = i + 1, d = dom(i), b = env(i), sd = RX(i) > 0 ? -1 : 1; EX.push([0, i, 4.5]);
-      if (marks(i)) { const s = sd * (k % 50 ? 7.7 : 9.2), p = put(s, i + .5); EX.push([s, i + .5, 6]); m.at(p[0], p[1] - 1.2, p[2], .3, 1); if (d > 3) isle(m, p[0], p[1] = RY(i) - y0 - 1, p[2], 5.4, i, b.g2, b.rock); m.at(p[0], p[1] - 1, p[2], .3, 1); m.box(0, 0, 0, 6, 1.9, 6, b.stone); m.box(0, 1.9, 0, 5, .7, 5, mixc(b.stone, b.rock, .2)); dyn.push({ t: 'st', p: RKS[(k / 10) % 6], i, x: p[0], y: p[1] + 1.6, z: p[2], r: sd > 0 ? -.5 : .5 }); }
-      if (k % 50 === 0 || (k > 1 && B.some(x => x.u === i))) { const u = i + .62; if (d < 4) { gate(m, RX(u), RY(u) - y0, Z(u), mixc(b.stone, b.rock, .3), d === 0 ? K.roof : d === 1 ? hx(0x2f6f8f) : b.rock); EX.push([-5.4, u, 3.4], [5.4, u, 3.4]); } }
+      if (marks(i)) { const s = sd * 9.2, p = put(s, i + .5); EX.push([s, i + .5, 6]); m.at(p[0], p[1] - 1.2, p[2], .3, 1); if (d > 3) isle(m, p[0], p[1] = RY(i) - y0 - 1, p[2], 5.4, i, b.g2, b.rock); m.at(p[0], p[1] - 1, p[2], .3, 1); m.box(0, 0, 0, 6, 1.9, 6, b.stone); m.box(0, 1.9, 0, 5, .7, 5, mixc(b.stone, b.rock, .2)); dyn.push({ t: 'st', p: RKS[(k / NF - 1) % 6], i, x: p[0], y: p[1] + 1.6, z: p[2], r: sd > 0 ? -.5 : .5 }); }
+      if (k % NF === 0 && k < T) { const u = i + .62; if (d < 4) { gate(m, RX(u), RY(u) - y0, Z(u), mixc(b.stone, b.rock, .3), d === 0 ? K.roof : d === 1 ? hx(0x2f6f8f) : b.rock); EX.push([-5.4, u, 3.4], [5.4, u, 3.4]); } }
       if (river(i)) { const u = i + .5, y = RY(u) - y0 - 1.5; m.m = null; const n = 16; for (let j = 0; j < n; j++) { const a = -80 + j * 10, c = a + 10, x = RX(u); for (const [za, zb] of [[-6, 0], [0, 6]]) m.quad([x + a, y, Z(u) + zb], [x + c, y, Z(u) + zb], [x + c, y, Z(u) + za], [x + a, y, Z(u) + za], d === 3 ? hx(0x9fd0ea) : d === 1 ? hx(0x2f7f9f) : K.water, 200); } bridge(m, u); EX.push([-6, u, 5], [6, u, 5]); for (let j = 0; j < 16; j++) { const s = (R(i, j) - .5) * 50, z = (R(j, i) < .5 ? -1 : 1) * (.36 + R(i, j + 30) * .1); if (Math.abs(s) < 4) continue; const w = put(s, u + z); rock(m, w[0], w[1], w[2], .5 + R(j, 3) * .9, i * 40 + j, b.rock); } }
       else if (d === 0 && (k % 5 === 3 || k % 5 === 1)) { const n = k % 10 === 3 ? 4 : 2; for (let j = 0; j < n; j++) { const s = sd * (10.4 + j * 4.6 + R(i, j) * 2), u = i + (R(i, j + 4) - .5) * .9 + (j % 2) * .3; if (!free(s, u, 2.4)) continue; const p = put(s, u); house(m, p[0], p[1], p[2], (R(i, j + 8) - .5) * 1.4, .95 + R(j, i) * .3, i * 9 + j, K.wall, j % 2 ? K.roof2 : K.roof); EX.push([s, u, 3]); } }
       else if (d === 1 && k % 6 === 2 || d === 3 && k % 7 === 2) { const s = sd * 9.5, p = put(s, i); house(m, p[0], p[1], p[2], .4, 1.1, i, K.wood, d === 3 ? K.roof2 : hx(0x7a4a3a), d === 3); EX.push([s, i, 3.4]); }
@@ -252,7 +253,7 @@ gl_Position=VP*vec4(p,1.);gl_PointSize=min(40.,s*PX/max(gl_Position.w,.1))*step(
       const W = (M, tn, g) => { gl.uniformMatrix4fv(u.M, false, M); tn ? gl.uniform3f(u.TN, tn[0], tn[1], tn[2]) : gl.uniform3f(u.TN, 1, 1, 1); gl.uniform1f(u.GL, g); };
       solids(W, t, false);
       const rp = rel(RX(S.n), RY(S.n), -S.n * STEP); W(mat(rp[0], rp[1] + .75, rp[2], S.calm ? 0 : t * .7, 1 + (S.calm ? 0 : Math.sin(t * 2.6) * .04)), [1, .62, .26], .25); if (S.jump === 0) bind(MD.ring);
-      if (S.c < 4960) { gl.uniform1f(u.FF, .8); W(mat(-Cm.e[0] * .2 - org[0] * .6, -14, -235, 0, 1), e.far, .3); bind(MD.far); }
+      if (S.c < 116) { gl.uniform1f(u.FF, .8); W(mat(-Cm.e[0] * .2 - org[0] * .6, -14, -235, 0, 1), e.far, .3); bind(MD.far); }
       gl.useProgram(PS.p); gl.depthFunc(gl.LEQUAL); gl.bindVertexArray(none); const q = PS.u; v3(q.X, Cm.V.r, Cm.tn * Cm.as); v3(q.Y, Cm.V.u, Cm.tn); v3(q.Z, Cm.V.f); v3(q.L, L); v3(q.SC, e.sun); v3(q.FC, e.fog); v3(q.TP, e.top); v3(q.HZ, e.hz); gl.uniform1f(q.T, t); gl.uniform1f(q.ST, e.star); gl.uniform1f(q.AU, e.aur); gl.uniform1f(q.CX, (S.c * .02) % 50); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthFunc(gl.LESS);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
       gl.useProgram(PB.p); gl.uniformMatrix4fv(PB.u.VP, false, VPm); gl.uniform1f(PB.u.T, t); if (S.jump === 0) { gl.uniformMatrix4fv(PB.u.M, false, mat(rp[0], rp[1] + .9, rp[2], 0, 2.3, 9)); gl.uniform4f(PB.u.U, 1, .56, .24, .15); gl.bindVertexArray(cylA); gl.drawArrays(gl.TRIANGLES, 0, 168); }
