@@ -134,7 +134,9 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 23/12 Dono: avisos com o app fechado. O APK publicado (v86, 17/12) não tem o plugin de push, que entrou em 22/12: falta publicar APK novo (chave de assinatura e SHA-1, ver SECURITY.md), Worker e regras Firestore.
 - [ ] 23/12 Dono: app mais fluido no geral, sem perder detalhe → feito em Jogar, Minigames, Arena, Assistir e lances; falta Início, Aulas e carga inicial (após o redesenho)
 - [x] 23/12 Dono: peças das aulas horrorosas e caminho mais bem feito e detalhado → peças novas e caminho refeito.
+- [x] 23/12 Dono: peças exageradas (rei, dama), quer minimalista; caminho mais fluido e interativo; corrigir ícones.
 - [x] 23/12 Dono: bots sem qualidade, muito grandes e tela cheia de bugs → retratos em círculo no tamanho nítido, bordas limpas, cabeçalho baixo (bots v4)
 - [x] 23/12 Dono: pedidos, amigos, contadores e sinais do chat em tempo real; convite de notificação na primeira entrada → feito e testado com contas simultâneas (`tests/amigos/run.js`).
 - [x] 23/12 Progresso: reinstalar ou entrar em aparelho vazio não pode apagar a nuvem → gravação em transação, conta prevalece em aparelho novo.
 - [ ] 23/12 Dono: notificação com foto, nick e mensagem, ícone melhor, e notificação da análise bonita → num APK só.
+- [x] 23/12 Dono: Início horrorosa, pixelizada, tirar os bots dela → cartaz em vetor, modos em uma linha e puzzle do dia em destaque (Início v5)
