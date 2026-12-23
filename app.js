@@ -1159,13 +1159,25 @@ function hmNext(){const H=(S.botHist||[])[0];const B0=botById(H?H.b:(S.sugBot||'
 function hmQuickGo(id){try{snd('click')}catch(e){}const lv=$('#playLive');if(PL.c&&!PL.over&&lv&&!lv.hidden){location.hash='jogar';return}
  PL.cup=null;PL.fr=null;PL.bot=id;const was=curView==='jogar';location.hash='jogar';setTimeout(()=>{try{startGame(false)}catch(e){console.warn(e)}},was?0:160)}
 const hmAgo=d=>{if(!d)return'';if(d===today())return'hoje';const y=new Date();y.setDate(y.getDate()-1);if(d===dkey(y))return'ontem';const p=String(d).split('-');return p.length===3?`${+p[2]}/${+p[1]}`:String(d)};
-function hmPaths(){const el=$('#hmPaths');if(!el)return;const lt=LESSONS.length,ld=LESSONS.filter(l=>S.learn&&S.learn[l.id]).length,an=(S.games||[]).length;
- const P=[['puzzles','puzzle','Puzzles',`Rating ${Math.round(S.pr||1200)}`,'pz'],['aberturas','graduation-cap','Aulas',ld?`${ld} de ${lt} feitas`:'Do zero ao mate','au'],['analise','scan-search','Análise',an?`${an} analisada${an>1?'s':''}`:'Com Stockfish','an']];
- el.innerHTML=P.map(([h,i,t,m,c])=>`<a class="hm-path ${c}" href="#${h}"><span class="hm-pi">${icon(i)}</span><span class="hm-pt"><b>${t}</b><small>${esc(m)}</small></span>${icon('chevron-right')}</a>`).join('')}
-function hmRecent(){const el=$('#hmRecent');if(!el)return;const H=(S.botHist||[]).slice(0,3);if(!H.length){el.hidden=true;el.innerHTML='';return}el.hidden=false;
- const R={w:['Vitória','w'],l:['Derrota','l'],d:['Empate','d']};
- el.innerHTML=`<div class="hm-sh"><h2>Últimas partidas</h2><a href="#perfil">Ver todas</a></div>`+H.map((h,i)=>{const B=botById(h.b),r=R[h.r]||R.d;return `<button class="hm-g" type="button" data-hg="${i}">${avImg(B.id,'n','hm-gav')}<span class="hm-gt"><b>${esc(B.n)}<i>${B.e}</i></b><small>${h.n?h.n+' lances · ':''}${hmAgo(h.d)}</small></span><span class="hm-gr ${r[1]}">${r[0]}</span></button>`}).join('');
- el.onclick=e=>{const b=e.target.closest('[data-hg]');if(!b)return;const h=(S.botHist||[])[+b.dataset.hg];if(!h||!h.pgn)return;snd('click');AN.pending={pgn:h.pgn,you:h.c};location.hash='analise'}}
+/* Lista única de treino: uma linha por tarefa, sem cartões */
+function hzRow(o){return `<${o.href?`a href="${o.href}"`:`button type="button" data-hz="${o.k}"`} class="hz-row${o.done?' done':''}${o.hot?' hot':''}"><span class="hz-th">${o.th}</span><span class="hz-tx"><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span>${o.done?`<span class="hz-ok" aria-label="Feito">${icon('check')}</span>`:o.x?`<span class="hz-xp">${esc(o.x)}</span>`:icon('chevron-right')}</${o.href?'a':'button'}>`}
+function hzDay(){const el=$('#hzList');if(!el)return;const D=dm(),done=D.ids.filter(id=>D.done[id]).length,tot=D.ids.length,fresh=iaFresh(),chest=!fresh&&S.chest!==today(),rows=[];
+ const pc=PH.c&&PH.p,pd=S.potd===today();
+ rows.push(hzRow({k:'potd',th:pc?fenThumb(PH.c.fen(),null,PH.side==='b'):icon('puzzle'),t:'Puzzle do dia',s:pd?'Resolvido hoje':pc?`Jogam as ${PH.side==='b'?'pretas':'brancas'}`:'Uma posição nova por dia',x:'+30 XP',done:pd}));
+ const n=LESSONS.findIndex(l=>!(S.learn&&S.learn[l.id])),ld=LESSONS.filter(l=>S.learn&&S.learn[l.id]).length;
+ rows.push(hzRow({href:'#aberturas',th:icon('graduation-cap'),t:n<0?'Rever as aulas':`Aula: ${LESSONS[n].n}`,s:`${ld} de ${LESSONS.length} concluídas`}));
+ const h=(S.botHist||[])[0];if(h&&h.pgn){const B=botById(h.b);rows.push(hzRow({k:'last',th:avImg(B.id,'n',''),t:`Rever partida contra ${B.n}`,s:`${{w:'Vitória',l:'Derrota',d:'Empate'}[h.r]||'Empate'}${h.n?` em ${h.n} lances`:''}, ${hmAgo(h.d)}`}))}
+ if(!fresh)rows.push(hzRow({k:'miss',th:icon(chest?'gift':'list-checks'),t:chest?'Baú do dia pronto':'Missões',s:`${done} de ${tot} missões feitas`,hot:chest,done:done===tot&&!chest}));
+ el.innerHTML=rows.join('')}
+function hzSheet(open){const w=$('#hzSheet');if(!w||w.hidden===!open)return;if(open){hzSheet.f=document.activeElement;window.hxToday&&window.hxToday();w.hidden=false;requestAnimationFrame(()=>w.classList.add('in'));w.querySelector('.hz-x').focus({preventScroll:true})}
+ else{w.classList.remove('in');setTimeout(()=>{if(!w.classList.contains('in'))w.hidden=true},200);const f=hzSheet.f;if(f&&f.isConnected)f.focus({preventScroll:true});hzDay()}}
+document.addEventListener('click',e=>{const t=e.target;if(t.id==='hzSheet'||t.closest('[data-hz-close]'))return hzSheet(false);
+ if(t.closest('#hxToday [data-hgo]:not(.done),#hxToday #hxRvT,#hxToday #hxDcGo:not(.done),#hxToday a')||(t.closest('#hxToday [data-now]')&&t.closest('[data-now]').dataset.now!=='chest'))return hzSheet(false);
+ const b=t.closest('#hzList [data-hz]');if(!b)return;snd('click');const k=b.dataset.hz;
+ if(k==='potd')$('#potdGo').click();else if(k==='miss')hzSheet(true);else if(k==='last'){const h=(S.botHist||[])[0];if(h&&h.pgn){AN.pending={pgn:h.pgn,you:h.c};location.hash='analise'}}});
+document.addEventListener('keydown',e=>{const w=$('#hzSheet');if(!w||w.hidden)return;if(e.key==='Escape'){e.preventDefault();return hzSheet(false)}
+ if(e.key==='Tab'){const F=[...w.querySelectorAll('button,a[href]')].filter(x=>x.offsetParent),a=F[0],z=F[F.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+addEventListener('hashchange',()=>hzSheet(false));
 function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd||st._t)return;st._t=1;if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches?.5:1;
  /* inclinação suave: alvo segue o mouse, valor atual persegue o alvo a cada quadro (sem transition CSS, sem trancos); limitada ao palco */
  let tx=0,ty=0,cx=0,cy=0,raf=0;const MAX_Y=21*RM,MAX_X=16*RM;
@@ -1173,10 +1185,9 @@ function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd
  const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
  st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5)),y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));tx=x*2*MAX_Y;ty=-y*2*MAX_X;bd.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');bd.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%');bd.classList.add('hot');go()});
  st.addEventListener('pointerleave',()=>{tx=0;ty=0;bd.classList.remove('hot');go()});document.addEventListener('visibilitychange',()=>{if(document.hidden){tx=ty=cx=cy=0;bd.style.setProperty('--ry','0deg');bd.style.setProperty('--rx','0deg')}})}
-function hmRender(){{const w=$('#hmWhy');if(w)w.hidden=(S.botHist||[]).length>=3}const qb=$('#hmQuick');
- if(qb){const N=hmNext(),B=N.B;qb.hidden=false;qb.innerHTML=`${avImg(B.id,'n','')}<span><small>${esc(N.k)}</small><b>${esc(B.n)}<i>${B.e}</i></b></span>`;qb.onclick=()=>hmQuickGo(B.id);qb.title=`${N.k}: jogar contra ${B.n}, rating ${B.e}`}
- const pf=$('#hmProof');if(pf&&!pf.dataset.ok){pf.dataset.ok=1;const F=['lia','carla','duda','fernanda'].filter(id=>BOTS.some(b=>b.id===id));pf.innerHTML=`<span class="hm-faces">${F.map(id=>avImg(id,'n','')).join('')}</span><span><b>${BOTS.length} bots</b>, do iniciante ao mestre</span>`}
- hmPaths();hmRecent();hmTilt()}
+function hmRender(){const v=$('#v-inicio'),fresh=iaFresh();v.classList.toggle('fresh',fresh);
+ const c=$('#hmCta');if(c){const N=hmNext(),B=N.B;c.innerHTML=`${avImg(B.id,'n','hz-av')}<span class="hz-op"><small>${esc(N.k)}</small><b>${esc(B.n)}<i>${B.e}</i></b></span><button class="btn pri hz-go" type="button" aria-label="Jogar contra ${esc(B.n)}, rating ${B.e}">Jogar</button>`;c.querySelector('.hz-go').onclick=()=>hmQuickGo(B.id)}
+ hzDay();hmTilt()}
 setTimeout(()=>{try{const V=VIEWS.inicio;if(V&&!V._hm){V._hm=1;const _e=V.enter;V.enter=function(){const r=_e.apply(this,arguments);try{hmRender()}catch(e){console.warn(e)}return r}}if(curView==='inicio')hmRender()}catch(e){console.warn(e)}},0);
 
 /* ===== Tutorial: curto, interativo, sempre pulável, só na Início (não depende de outras telas) ===== */
@@ -1188,9 +1199,9 @@ const HTMV={
  adv:{fen:'6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1',ar:['g5','f7'],t:'<b>Mate em 1.</b> Brancas jogam. O rei preto está cercado pelas próprias peças.',good:'<b>Mate sufocado.</b> O cavalo resolve sozinho.'}};
 const htLv=()=>S.lvlPick||'ini';
 const htSteps=()=>[{k:'level'},{k:'goal'},{k:'time'},{k:'look'},{k:'move'},
- {k:'spot',sel:'#hmCta',t:()=>{const B=hmNext().B;return `<b>Jogar</b> abre os bots, as partidas online e os desafios com amigos. Com pressa? Toque em <b>${esc(B.n)}</b> e a partida começa na hora.`}},
- innerWidth<=900?{k:'spot',sel:'#bar',t:'Aqui embaixo: <b>Puzzles</b> afiam a tática, as <b>Aulas</b> ensinam do zero e a <b>Análise</b> mostra onde a partida virou. Torneios e Arena ficam em <b>Mais</b>.'}:{k:'spot',sel:'#hmPaths',t:'<b>Puzzles</b> afiam a tática, as <b>Aulas</b> ensinam do zero e a <b>Análise</b> mostra, lance a lance, onde a partida virou.'},
- {k:'spot',sel:'#hxToday',t:'Todo dia tem missões curtas e uma sequência para manter. É o hábito que faz o rating subir.'},
+ {k:'spot',sel:'#hmCta',t:()=>{const B=hmNext().B;return `Toque em <b>Jogar</b> e a partida contra <b>${esc(B.n)}</b> começa na hora. Outros bots, online e amigos ficam em <b>Escolher outro adversário</b>.`}},
+ innerWidth<=900?{k:'spot',sel:'#bar',t:'Aqui embaixo: <b>Puzzles</b> afiam a tática, as <b>Aulas</b> ensinam do zero e a <b>Análise</b> mostra onde a partida virou. Torneios e Arena ficam em <b>Mais</b>.'}:{k:'spot',sel:'#rail',t:'<b>Puzzles</b> afiam a tática, as <b>Aulas</b> ensinam do zero e a <b>Análise</b> mostra, lance a lance, onde a partida virou.'},
+ {k:'spot',sel:'#hzDay',t:'Todo dia tem um treino curto te esperando aqui. É o hábito que faz o rating subir.'},
  {k:'end'}];
 function htTarget(sel){const e=sel&&document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width>0&&r.height>0?e:null}
 function htBottom(){const b=$('#bar');if(b){const r=b.getBoundingClientRect();if(r.height&&r.top<innerHeight&&getComputedStyle(b).display!=='none')return innerHeight-r.top+10}return 12}
@@ -1285,7 +1296,6 @@ setTimeout(()=>{try{if(typeof onbOpen==='function'&&!onbOpen._hm){const _o=onbOp
 function iaFresh(){const b=S.bot||{};return !(S.botHist||[]).length&&!(S.games||[]).length&&!((b.w||0)+(b.l||0)+(b.d||0))}
 function iaTip(t){t=String(t||'').replace(/^(Iniciante|Intermediário|Avançado|Mentalidade|Treino):\s*/,'');const S0=t.split(/(?<=[.!?])\s+/);let o=S0[0].trim();if(o.length<30&&S0[1])o+=' '+S0[1].trim();return o.charAt(0).toUpperCase()+o.slice(1)}
 /* Início no celular: o puzzle do dia é um card; tocar no tabuleiro abre o puzzle */
-document.addEventListener('click',e=>{const p=e.target.closest('#hxPotd .potd');if(!p||!MOB.matches||e.target.closest('.potdi'))return;const g=$('#potdGo');if(g&&!g.hidden)g.click()});
 /* Torneios: sem copa, mostra a prévia da chave, o prêmio e quem pode cair; copa em andamento esconde os ajustes */
 const _iaRc=renderCup;renderCup=function(){_iaRc.apply(this,arguments);try{iaCupPv()}catch(e){}};
 function iaCupPv(){const C=S.cup,box=$('#cupBox'),tc=$('#tr_cup');if(!box||!tc)return;
@@ -5591,7 +5601,7 @@ async function potdHome(){let id;try{id=await potdId()}catch(e){const t=$('#potd
  if(!PH.b){PH.b=mkBoard($('#potdBoard'),{nocoord:true,can:()=>!!PH.c&&!PH.done&&!PH.busy&&PH.c.turn()===PH.side,onMove:(f,t,pr)=>potdMove(f,t,pr)});VIEWS.inicio.b=PH.b}
  if(PH.id===id&&PH.c){potdTxt();return}
  PH.id=id;PH.p=p;PH.sol=p[1].split(' ');PH.c=new Chess(p[0]);const m=PH.c.move(uciObj(PH.sol[0]));PH.k=1;PH.side=PH.c.turn();PH.fail=0;PH.hint=0;PH.busy=false;PH.done=S.potd===today();
- PH.b.setFlip(PH.side==='b');PH.b.badge=null;PH.b.marks={};PH.b.arrows=[];
+ hzDay();PH.b.setFlip(PH.side==='b');PH.b.badge=null;PH.b.marks={};PH.b.arrows=[];
  if(PH.done){let l=m;for(let i=1;i<PH.sol.length;i++){const r=PH.c.move(uciObj(PH.sol[i]));if(r)l=r}PH.b.set(PH.c.fen(),l&&[l.from,l.to],{anim:false})}else PH.b.set(PH.c.fen(),m&&[m.from,m.to],{anim:false});potdTxt()}
 function potdTxt(msg,k){const el=$('#potdTxt');if(!el||!PH.p)return;const solved=S.potd===today();
  el.innerHTML=msg?`<span class="${k==='bad'?'pbad':'pgood'}">${msg}</span>`:solved?`<b style="color:var(--g)">Resolvido hoje!</b> Volte amanhã para um novo desafio.`:PH.done?`Resolvido com ajuda. Tente de novo sem errar para ganhar <b style="color:var(--gold)">+30 XP</b>.`:`Jogam as <b>${PH.side==='w'?'brancas':'pretas'}</b>. Rating ${PH.p[2]}. Vale <b style="color:var(--gold)">+30 XP</b>.<br><span class="small mut">Faça o lance direto no tabuleiro.</span>`;
@@ -6325,7 +6335,7 @@ function wmProg(k,v=1,isMax){const D=wm();for(const id of D.ids){const m=wmAll()
 /* ---------- 4. Hoje: sequência, meta, nível, próximo passo ---------- */
 const MGO={pz:'#puzzles',streak:'#puzzles',potd:'potd',win:'#jogar',game:'#jogar',mg:'#arena',op:'#aberturas',an:'#analise',rush:'rush',mine:'mine',rival:'rival'};
 function hxGo(k){if(k==='first'){const B=hmNext().B;return hmQuickGo(B.id)}snd('click');const g=MGO[k]||k;
- if(g==='potd'){const e=q('#hxPotd');if(e)e.scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'});return}
+ if(g==='potd'){q('#potdGo').click();return}
  if(g==='rival')return rvPlay();
  if(g==='rush'||g==='mine'){location.hash='puzzles';setTimeout(()=>{const b=q(`#pzModes [data-m=${g}]`);if(b&&!b.classList.contains('on'))b.click()},360);return}
  if(g==='dc'){const b=q('#hxDcGo');if(b)b.click();return}
@@ -6359,6 +6369,7 @@ function hxToday(){const el=q('#hxToday');if(!el)return;const td=today(),n=strea
 document.addEventListener('click',e=>{const n=e.target.closest('#hxToday [data-now]');if(n){const k=n.dataset.now;if(k==='chest')return hxChest(n);return hxGo(k)}const m=e.target.closest('#hxToday [data-hgo],#hxWeek [data-hgo]');if(m&&!m.classList.contains('done'))hxGo(m.dataset.hgo)});
 
 /* ---------- 5. Continuar + Rival ---------- */
+window.hxToday=hxToday;
 function hxDuo(){const el=q('#hxDuo');if(!el)return;const H=(S.botHist||[])[0],R=rvGet(),RB=botById(R.id);const B=H?botById(H.b):botById(S.sugBot||'lia');
  const cont=H?{t:H.r==='l'?`Revanche contra ${B.n}`:H.r==='w'?`Próximo nível depois de ${B.n}`:`Desempate contra ${B.n}`,s:H.r==='l'?'Última partida: derrota. Dá para virar.':H.r==='w'?'Última partida: vitória.':'Última partida: empate.'}:{t:`Primeira partida: ${B.n}`,s:'Adversária ideal para começar. Pega leve.'};
  const nx=H&&H.r==='w'?(BOTS.filter(b=>b.e>B.e&&b.cat===B.cat).sort((a,b)=>a.e-b.e)[0]||B):B;
@@ -6377,7 +6388,7 @@ function hxWeek(){const el=q('#hxWeek');if(!el)return;const W=wkGet(),D=wm(),pct
 
 /* ---------- 7. Saudação, coach, histórico ---------- */
 function hxHi(){const el=q('#hxHi');if(!el)return;const h=new Date().getHours(),g=h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite',nm=S.name&&S.name!=='Você'?S.name:'';el.innerHTML=nm?`${g}, <b>${esc(nm)}</b>.`:`${g}.`}
-function hxCoachPlace(){const c=q('#homeCoach'),t=MOB.matches?q('#hxCoachM'):q('#hxCoachD');if(c&&t&&c.parentNode!==t)t.appendChild(c)}
+function hxCoachPlace(){const c=q('#homeCoach'),t=q('#hxCoachM');if(c&&t&&c.parentNode!==t)t.appendChild(c)}
 MOB.addEventListener&&MOB.addEventListener('change',hxCoachPlace);
 function hxHist(){const el=q('#hxHist');if(!el)return;const has=(S.games||[]).length>0;el.querySelector('.hx-hcol').hidden=!has&&MOB.matches;el.hidden=!has&&MOB.matches;const tr=q('#homeTrophy');if(tr)tr.hidden=!has;if(!has){const g=q('#homeGames');if(g)g.innerHTML='<p class="mut small" style="margin:0">Jogue contra um bot ou cole um PGN em Análise. Suas partidas analisadas aparecem aqui.</p>'}}
 {const _ln=loadNews;loadNews=function(){if(MOB.matches)return;return _ln.apply(this,arguments)}}
