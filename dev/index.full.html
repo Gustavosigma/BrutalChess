@@ -730,7 +730,7 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.025
 .tvnar{display:flex;gap:10px;align-items:flex-start}.tvnarimg{width:76px;height:76px;object-fit:contain;flex:none;transform-origin:50% 90%}.tvnarimg.nar{animation:narbob .5s ease 3}
 @keyframes narbob{50%{transform:translateY(-3px) rotate(-2deg)}}@keyframes avbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
 #tvSay{transition:opacity .4s}#tvSay.old{opacity:.4}
-.tvside{display:flex;flex-direction:column;gap:12px}.tvev{background:var(--s2);border-radius:14px;padding:12px}
+.tvside{display:flex;flex-direction:column;gap:12px}.tvev{background:var(--s2);border-radius:10px;padding:10px 12px;display:flex;align-items:baseline;gap:10px}.tvevl{font:600 12px/1 var(--font);color:var(--mut);flex:none}#tvEvT{font:600 14px/1.35 var(--font);color:var(--ink);min-width:0}
 .plstars{display:inline-flex;gap:2px;margin-left:auto;margin-right:6px;align-items:center}.plstars i{color:#ffffff22;display:inline-flex}.plstars i.on{color:var(--gold)}.plstars svg{width:16px;height:16px;fill:currentColor}
 .stars3{display:flex;justify-content:center;gap:10px;margin:4px 0 6px}.stars3 span{color:#ffffff1f;display:inline-flex;animation:stIn .45s cubic-bezier(.3,1.6,.5,1) both}.stars3 span.on{color:var(--gold);filter:drop-shadow(0 0 8px #f4b73a88)}.stars3 svg{width:38px;height:38px;fill:currentColor}
 @keyframes stIn{from{opacity:0;transform:scale(.3) rotate(-30deg)}}
@@ -9143,9 +9143,9 @@ async function tvStart(ch){TV.ch=ch||TV.ch;try{TV.ctl&&TV.ctl.abort()}catch(e){}
  box.innerHTML=`<div class="tvhead"><div class="row" style="gap:10px;align-items:center"><span class="livedot"></span><h2 style="margin:0">Ao vivo agora</h2><span class="small mut" id="tvMeta"></span></div>
  <div class="tvtabs" id="tvCh">${Object.entries(TVSP).map(([k,[n,ic]])=>`<button data-c="${k}" class="${TV.ch===k?'on':''}">${icon(ic)}${n}</button>`).join('')}</div></div>
  <div class="tvgrid"><div class="tvleft"><div id="tvTop"></div><div class="tvboard"><div class="tvbar"><i id="tvBar" style="height:50%"></i><span id="tvEvN">0.0</span></div><div id="tvBoard"></div></div><div id="tvBot"></div></div>
- <div class="tvside"><div class="tvnar"><img src="${MASCOT.full||MASCOT.n}" alt="" class="tvnarimg"><div class="cb" style="flex:1"><span class="who">Fenrir · narrador</span><span class="tx" id="tvSay">Assistindo pela TV do Lichess. Eu comento os momentos importantes.</span></div></div><div class="tvev"><span class="small mut">Avaliação do Stockfish ao vivo</span><div id="tvEvT" class="small" style="margin-top:4px">Calculando…</div></div>
+ <div class="tvside"><div class="tvnar"><img src="${MASCOT.full||MASCOT.n}" alt="" class="tvnarimg"><div class="cb" style="flex:1"><span class="who">Fenrir</span><span class="tx" id="tvSay">Assistindo pela TV do Lichess. Eu comento os momentos importantes.</span></div></div><div class="tvev"><span class="tvevl">Stockfish</span><div id="tvEvT">Calculando…</div></div>
  
- <div class="moves" id="tvMoves" style="max-height:180px"></div><details class="tvdet"><summary>Sobre os jogadores</summary><div id="tvAbout" class="tvabt"></div></details><p class="small mut" style="margin:0">Partidas trocam sozinhas quando uma termina.</p></div></div>`;
+ <div class="moves" id="tvMoves" style="max-height:180px"></div><details class="tvdet"><summary>Sobre os jogadores</summary><div id="tvAbout" class="tvabt"></div></details></div></div>`;
  $('#tvCh').onclick=e=>{const b=e.target.closest('[data-c]');if(b){snd('click');tvStart(b.dataset.c)}};
  TV.b=Board($('#tvBoard'),{can:()=>false});TV.tick=setInterval(()=>{if(!TV.P||!TV.turn)return;const p=TV.P.find(x=>x.color[0]===TV.turn);if(p&&p.seconds>0){p.seconds--;const el=document.querySelector(`[data-tvc="${TV.turn}"]`);if(el){el.textContent=tvClk(p.seconds);el.classList.toggle('low',p.seconds<20)}}},1000);
  const ctl=new AbortController();TV.ctl=ctl;
