@@ -142,3 +142,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: Início horrorosa, pixelizada, tirar os bots dela → cartaz em vetor, modos em uma linha e puzzle do dia em destaque (Início v5)
 - [x] 23/12 Dono: barra do Personalizado mais bonita como antes e transição estranha → barra elétrica de volta, troca de pose sem sobreposição
 - [ ] 23/12 Dono: não mexer nos bots que já eram sem fundo, corrigir só os que tinham fundo → thread "Corrigir as fotos de perfil dos bots"
+- [x] 23/12 Dono: tirar a cara de IA das telas → laranja único, fundo liso, balões sem borda lateral, textos enxutos; Damas, Torneios, Assistir, Minigames, Arena, Puzzles e menu Mais (bloco `hz-acabamento`). Pontos de Início, Aulas, Análise, Bots e Amigos foram para as threads delas.

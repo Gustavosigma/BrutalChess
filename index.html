@@ -5724,7 +5724,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
      <div class="tools"><button class="btn sm" id="pzPrev" aria-label="Puzzle anterior"><svg class="i" data-i="undo-2"></svg>Anterior</button><button class="btn sm" id="pzHint"><svg class="i" data-i="lightbulb"></svg>Dica</button><button class="btn sm" id="pzSol"><svg class="i" data-i="eye"></svg>Solução</button><button class="btn sm" id="pzAnalyze"><svg class="i" data-i="search"></svg>Analisar</button><button class="btn sm" data-settings><svg class="i" data-i="palette"></svg></button><button class="btn sm pri" id="pzNext">Próximo<svg class="i" data-i="chevron-right"></svg></button></div>
     </div>
     <div class="side">
-     <div class="seg" id="pzModes"><button class="on" data-m="rated">Classificado</button><button data-m="rush">Corrida</button><button data-m="mates">Xeques-mates</button><button data-m="free">Livre</button><button data-m="mine">Meus erros</button></div>
+     <div class="seg" id="pzModes"><button class="on" data-m="rated">Classificado</button><button data-m="rush">Corrida</button><button data-m="mates">Mates</button><button data-m="free">Livre</button><button data-m="mine">Meus erros</button></div>
       <div class="coach" id="pzCoach"></div>
       <div class="card" id="pzLoadErr" role="alert" hidden><p style="margin:0 0 10px">Não foi possível carregar os puzzles agora.</p><button type="button" class="btn pri sm" id="pzRetry">Tentar novamente</button></div>
      <div class="row"><select id="pzTheme" aria-label="Tema" style="flex:1;min-width:170px"></select><button class="toggle" id="pzAuto" style="width:auto;white-space:nowrap;flex:none"><span>Próximo automático</span><span class="sw"></span></button></div>
@@ -5828,11 +5828,11 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 
   <!-- TORNEIOS -->
   <section class="view" id="v-torneios" hidden>
-   <h1>Torneios</h1><p class="sub">Copas contra bots, com amigos e online.</p>
+   <h1>Torneios</h1><p class="sub">Mata-mata contra bots, todos contra todos com amigos ou eventos online.</p>
    <div class="seg" id="trTabs" style="max-width:560px"><button class="on" data-t="cup">Copa contra bots</button><button data-t="fr">Com amigos</button><button data-t="on">Online</button></div>
    <div id="tr_cup"><div class="card" style="margin-bottom:14px"><div class="row" style="gap:16px;align-items:flex-end"><div style="flex:1;min-width:220px"><label class="f" style="margin-top:0">Divisão</label><div class="seg" id="cupTier" style="margin:0"><button class="on" data-t="ini">Iniciante</button><button data-t="int">Intermediário</button><button data-t="adv">Avançado</button><button data-t="mes">Mestres</button></div></div><div style="min-width:220px"><label class="f" style="margin-top:0">Tempo</label><div class="seg" id="cupTc" style="margin:0"><button class="on" data-t="0">Livre</button><button data-t="180">3 min</button><button data-t="600">10 min</button></div></div><button class="btn pri" id="cupNewBtn"><svg class="i" data-i="trophy"></svg>Criar copa</button></div></div><div class="card" id="cupBox"></div></div>
    <div id="tr_fr" hidden><div class="card" id="frBox"></div></div>
-   <div id="tr_on" hidden><div class="grid g2"><div class="card"><h2><svg class="i" data-i="tv" style="color:#2f9e8f"></svg>Torneios no Lichess agora</h2><div class="list" id="trOnList"></div></div><div class="card"><h2><svg class="i" data-i="swords"></svg>Jogue com pessoas</h2><p class="small mut" style="margin-top:0">Partidas e torneios com jogadores de verdade acontecem nas plataformas abaixo. Depois traga o PGN para analisar aqui.</p><div class="list"><a class="li" href="https://lichess.org/tournament" target="_blank" rel="noopener"><b>Arenas e torneios suíços do Lichess</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://lichess.org/tournament/new" target="_blank" rel="noopener"><b>Criar um torneio para seus amigos</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://lichess.org/setup/friend" target="_blank" rel="noopener"><b>Desafiar um amigo pelo link</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/events" target="_blank" rel="noopener"><b>Eventos ao vivo do Chess.com (mundiais, Titled Tuesday)</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/tv" target="_blank" rel="noopener"><b>ChessTV, transmissões oficiais</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/tournaments" target="_blank" rel="noopener"><b>Torneios do Chess.com</b><svg class="i" data-i="chevron-right"></svg></a></div></div></div></div>
+   <div id="tr_on" hidden><div class="grid g2"><div class="card"><h2><svg class="i" data-i="tv" style="color:#2f9e8f"></svg>Torneios no Lichess agora</h2><div class="list" id="trOnList"></div></div><div class="card"><h2><svg class="i" data-i="swords"></svg>Jogue com pessoas</h2><p class="small mut" style="margin-top:0">Estes links abrem o Lichess e o Chess.com. Depois, traga o PGN para analisar aqui.</p><div class="list"><a class="li" href="https://lichess.org/tournament" target="_blank" rel="noopener"><b>Arenas e torneios suíços do Lichess</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://lichess.org/tournament/new" target="_blank" rel="noopener"><b>Criar um torneio para seus amigos</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://lichess.org/setup/friend" target="_blank" rel="noopener"><b>Desafiar um amigo pelo link</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/events" target="_blank" rel="noopener"><b>Eventos ao vivo do Chess.com (mundiais, Titled Tuesday)</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/tv" target="_blank" rel="noopener"><b>ChessTV, transmissões oficiais</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/tournaments" target="_blank" rel="noopener"><b>Torneios do Chess.com</b><svg class="i" data-i="chevron-right"></svg></a></div></div></div></div>
   </section>
 
   <!-- ASSISTIR -->
@@ -5861,7 +5861,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
       <div class="card">
        <label class="f" style="margin-top:0">Variante</label><div class="seg" id="dmVar"><button data-v="br">Brasileira</button><button data-v="intl">Internacional</button><button data-v="am">Americana</button><button data-v="ru">Russa</button></div><p class="small mut" id="dmVarD" style="margin:6px 0 0"></p><label class="f">Adversário</label><div class="bgrid" id="dmOpp"></div>
        <label class="f">Suas peças</label><div class="seg" id="dmCol"><button class="on" data-c="w">Brancas</button><button data-c="b">Pretas</button></div>
-       <button class="btn pri lg wide" id="dmGo"><svg class="i" data-i="play"></svg>Jogar</button>
+       <button class="btn pri lg wide" id="dmGo">Jogar</button>
       </div>
       <div class="card"><div class="row between" style="margin-bottom:8px"><h2 style="margin:0"><svg class="i" data-i="graduation-cap"></svg>Aulas de damas</h2><span class="small mut" id="dmLesN"></span></div><div class="list" id="dmLes"></div></div>
       <div class="card"><h2>Regras rápidas</h2><p class="small mut" style="margin:0">Peças andam uma casa na diagonal para a frente e capturam para frente e para trás. Chegou na última fileira, vira dama e anda quantas casas quiser. Se puder capturar, é obrigatório. <b>Lei da maioria:</b> se mais de uma captura for possível, vale a que come mais peças.</p></div>
@@ -5878,12 +5878,12 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
   </section>
 
   <section class="view" id="v-arena" hidden>
-   <div class="arhead"><small>Fora do xadrez tradicional</small><h1>Arena Arcade</h1><p class="sub">Modos rápidos para variar o treino. Nada aqui mexe no seu rating de xadrez.</p></div>
+   <div class="arhead"><h1>Arena Arcade</h1><p class="sub">Outros jogos de tabuleiro. Nada aqui muda seu rating de xadrez.</p></div>
    <div class="argrid" id="arGrid"></div>
   </section>
 
   <section class="view" id="v-minigames" hidden>
-   <div id="mgList"><h1>Minigames</h1><p class="sub">Treinos rápidos de visão de tabuleiro. Bata o seu recorde.</p><div class="grid g3" id="mgGrid"></div></div>
+   <div id="mgList"><h1>Minigames</h1><p class="sub">Jogos curtos para treinar visão, memória e tática.</p><div class="grid g3" id="mgGrid"></div></div>
    <div id="mgRun" hidden>
     <div class="play">
      <div><div class="hud" id="mgHud"></div><div class="timebar" id="mgBar"><i></i></div><div class="boardwrap"><div id="bMg"></div><div class="overlay" id="mgOver" hidden></div></div></div>
@@ -5938,10 +5938,10 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="app.js?v=9a491245"></script>
+<script src="app.js?v=a643060c"></script>
 <script src="push/client.js?v=c4fd4b24555e"></script>
 <script src="dev/experience.js?v=2"></script>
-<script src="dev/learning-ui.js?v=7"></script>
+<script src="dev/learning-ui.js?v=8"></script>
 
 <style id="bc-online-search-wait">.bc-match-wait{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#080a0dd9;backdrop-filter:blur(8px)}.bc-match-wait-card{width:min(360px,100%);display:grid;justify-items:center;gap:12px;padding:24px;border:1px solid #ffffff18;border-radius:20px;background:linear-gradient(145deg,#1a1e25,#11141a);box-shadow:0 22px 70px #0009;text-align:center}.bc-match-wait-card .livedot{width:12px;height:12px;border-radius:50%;background:#70c994;box-shadow:0 0 0 7px #70c99420;animation:bcWaitPulse 1.2s ease-in-out infinite}.bc-match-wait-card b{font-size:20px}.bc-match-wait-card small{color:var(--mut);font-size:14px}.bc-match-wait-card .btn{margin-top:4px}@keyframes bcWaitPulse{50%{opacity:.55;transform:scale(.82)}}@media(prefers-reduced-motion:reduce){.bc-match-wait-card .livedot{animation:none}}</style>
 <style id="bc-recap-brilliant">.vd2-p.vd2-brilliant{border-color:#46c7b34d;background:linear-gradient(120deg,#15332f,#171c23)}.vd2-p.vd2-brilliant svg{color:#46c7b3}.vd2-p+.vd2-p{display:flex!important}</style>
@@ -7003,4 +7003,83 @@ html body #v-inicio .hp .hp-go.hp-go:active{transform:scale(.98)}
 .vsx .vsx-a .vsx-n{padding-bottom:0}
 .vsx .vsx-me{width:100%;height:100%;margin:0;border-radius:50%;font-size:46px}
 .vsx .vsx-me>img.bc-cutout{left:0;top:0;width:100%;height:100%}
+</style>
+<style id="hz-acabamento">
+/* Acabamento geral: um laranja só nos botões, fundo liso, sem brilho, degradê ou borda lateral de enfeite.
+   Não estilizar aqui #v-inicio, #v-analise, #v-aberturas nem a lista de bots: têm bloco próprio. */
+:root{--ac-pri:#d4441f;--ac-pri-h:#e04e28;--ac-ln:#ffffff14;--ac-mu:#9aa5b4}
+html:not(#_) body:not(.cbg){background:var(--bg)!important}
+#pzTrail .tr-go,.modal .btn.pri:not(:disabled),html body .acx-pri{background:var(--ac-pri)!important;box-shadow:none!important}
+#pzTrail .tr-go:hover,.modal .btn.pri:not(:disabled):hover,html body .acx-pri:hover{background:var(--ac-pri-h)!important}
+/* Balões */
+.cb{border-left:0!important}
+.cb::before{content:none!important}
+/* Avisos: no celular cobrem a barra do topo inteira, em vez de cortar o logo */
+@media(max-width:980px){html body #toasts#toasts{width:calc(100vw - 16px)!important;max-width:460px}html body #toasts#toasts .toast{width:100%!important;max-width:none;min-height:48px}}
+/* Barra lateral */
+.rail .brand::after{background:var(--ac-ln)!important}
+.rail .brand .logo{filter:none!important}
+.rail .nav.on{box-shadow:none!important}
+.rail .brand .rfz{top:39px!important;right:6px!important;background:none!important;border:0!important;padding:0!important}
+/* Menu Mais */
+.mshx .msh-sec{font:600 13px/1.2 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ac-mu)!important}
+.mshx .msh-l>button>.msh-st{flex:1;min-width:0;text-align:left}
+.mshx .msh-l>button>.msh-st b{font-weight:600!important}
+.mshx .msh-l>button>svg:last-child{margin-left:auto;color:#6c7583}
+/* Rótulos em caixa normal */
+#pzTrail .tr-rk small,#pzTrail .tr-st .r small,#pcStats .rt::after,#pcHist .hh,.pvh,.fxm .fxk,.am-sec,.acx-or{text-transform:none!important;letter-spacing:0!important}
+#pzTrail .tr-rk small,#pzTrail .tr-st .r small{font-size:13px!important}
+/* Puzzles */
+@media(min-width:901px){html body.pzcc #v-puzzles .side #pzModes#pzModes{justify-content:space-between;gap:0;padding:0 10px}html body.pzcc #v-puzzles .side #pzModes#pzModes button{padding:0 3px!important;font-size:13px!important}}
+/* Damas */
+#v-damas #dmStage,#v-damas #dmSetup>.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+#v-damas #dmStage{grid-template-columns:72px minmax(0,1fr);gap:14px;margin-bottom:20px}
+#v-damas #dmStage .ava{width:72px!important;height:72px!important;box-shadow:none!important;animation:none!important}
+#v-damas #dmStage .cb{background:none!important;padding:0!important;margin-top:2px!important;color:var(--ac-mu);font-weight:500}
+#v-damas #dmSetup>.card+.card{margin-top:24px;padding-top:20px!important;border-top:1px solid var(--ac-ln)!important}
+#v-damas #dmSetup h2>svg{display:none}
+#v-damas #dmOpp .bcard.on .bimg,#v-damas #dmOpp .bcard.on .bimg *{box-shadow:none!important;filter:none!important}
+#v-damas #dmOpp .bcard.on .bimg{outline:2px solid var(--ac-pri);outline-offset:2px;border-radius:50%}
+#v-damas #dmQuit{background:none!important;border:1px solid #ffffff1f!important;color:#f0a093!important;box-shadow:none!important}
+/* Minigames */
+#v-minigames .mgday{background:none!important;border-color:var(--ac-ln)!important}
+#v-minigames .mgday:hover .mgd{transform:none}
+#v-minigames .mgk-f:empty{display:none}
+#v-minigames .mghow li::before{background:#262d38!important;color:#dfe4ea}
+#v-minigames .mgsh .mgi{background:#262d38!important}
+@media(min-width:901px){#v-minigames .mgcards{gap:30px 24px!important;border:0!important}#v-minigames .mgk{border:0!important;padding:0!important;background:none!important}}
+/* Arena */
+.dmart{transform:none}
+.fxdt-art::before,.fxdt-art::after{animation:none;box-shadow:none}
+.fxdt-art::after{outline-color:var(--ac-pri)}
+/* Torneios */
+#v-torneios .ia-pv .bm{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+#v-torneios .ia-pv .bp{min-height:36px;border:0;border-bottom:1px solid #ffffff1c;border-radius:0;background:none}
+#v-torneios .ia-pv .bp.ia-e :is(i,s){display:none}
+#v-torneios .ia-pv .bme .bp:first-child{border-bottom-color:var(--ac-pri)}
+#v-torneios h2>svg{display:none}
+#v-torneios #tr_on .card,#v-torneios #tr_fr .card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+#v-torneios #tr_on .list{gap:0}
+#v-torneios #tr_on a.li{background:none!important;border:0!important;border-bottom:1px solid var(--ac-ln)!important;border-radius:0!important;padding:14px 0!important;box-shadow:none!important}
+#v-torneios #tr_on a.li b{font-weight:600;font-size:15px}
+/* Assistir */
+#v-assistir .tvev:has(#tvEvT:empty),#v-assistir #tvMoves:empty,#v-assistir .tvdet:has(#tvAbout:empty){display:none!important}
+#v-assistir .tvoff :is(.livedot,.tvbar,.tvev,#tvMoves,.tvdet){display:none!important}
+#v-assistir .tvoff .tvleft{display:none}
+#v-assistir .tvoff .tvgrid{grid-template-columns:minmax(0,560px)}
+#v-assistir #tvRe{margin-top:10px}
+/* Detector */
+.modal.fxm :is(.fxk,h2,.fxp){text-align:left!important;letter-spacing:0!important}
+.modal.fxm .fxk{font-weight:600;font-size:13px;color:var(--ac-mu)}
+/* Perfil: inicial proporcional ao quadro */
+#v-perfil .pfh-av{background:#262d38!important;font-size:48px!important}
+@media(max-width:900px){#v-perfil .pfh-av{font-size:36px!important}}
+#v-perfil .pfh-av>span{background:none!important;font-size:inherit!important}
+#v-puzzles .side small{letter-spacing:0!important}
+#v-torneios #tr_on .card{overflow:visible!important}
+#v-torneios :is(#tr_on,#tr_fr){margin-top:20px}
+#v-torneios .ia-pv .bms{gap:26px}
+#v-damas #dmLive .cb{background:none!important;padding:0!important;min-height:0;font-weight:500}
+#v-torneios :is(#tr_on,#tr_fr) .card{border-radius:0!important;content-visibility:visible!important;contain:none!important}
+#v-perfil #bcProfileCoach .chosen{border-color:var(--ac-pri)!important;box-shadow:none!important}
 </style>
