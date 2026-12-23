@@ -114,3 +114,9 @@ Emulação Android 390x844, CPU 4x mais lenta. "Parado" = uso do processador sem
 - Conferido: estilos calculados iguais em 13.592 elementos, 19 situações, celular e computador.
 - Personalizar pintava 27 conjuntos de peças em SVG de uma vez; agora só os cartões perto da tela, um conjunto por quadro.
 - Não ajudou, e ficou de fora: `content-visibility` em Perfil/Minigames e reaproveitar a trilha dos puzzles.
+
+## 23/12, 2ª rodada: telas novas (mesma emulação)
+
+- Entrar em Puzzles com a tela nova (PR 40): 351 → 151 ms de processamento.
+- Aulas, 1ª abertura: 428 → 328 ms; maior travada 274 → 192 ms (medianas de 6). Os tabuleiros da lista de aberturas, escondidos atrás da trilha, esperam o app ficar livre; o motor de áudio é criado depois de a tela responder ao primeiro toque.
+- Jogar, 1ª abertura: cerca de 0,3 s, sem ganho medido nesta rodada.

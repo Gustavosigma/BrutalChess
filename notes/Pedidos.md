@@ -430,4 +430,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Início no PC (`hz-pc`, só a partir de 901px): cartaz `--ph`, dois tabuleiros iguais `--bs` e lista `.hz-rs`; véu quando há imagem de fundo (`body.cbg`).
 - 23/12 Aulas sem brilhos: tabuleiro de frente com casas de 124 (`A4RW`), aula e nome centrados em casas vizinhas, cor sólida com espessura, placa do curso com par de peças espelhadas.
 - 23/12 Puzzles e Bots sem cara de IA: trilha `.tb` (10 casas por nível, cores do tabuleiro do jogador) no lugar da fazenda; Modos em folha; Bots abre no grupo do bot escolhido; Puzzle Rush agora é "Corrida".
+- 23/12 Fluidez: 1ª abertura de Aulas mais leve (tabuleiros escondidos em tempo livre, áudio depois do 1º toque).
 - 23/12: fim de partida, desistir e abortar refeitos num painel único (`geHead`, `geDock`, `quitSheet`, estilo `hz-fim`); marcas do mate e da vitória redesenhadas; primeiro lance com contagem e aborto automático (`fmLimit`: 15/20/60 s no pareamento, 5 min por link). Teste: `tests/partida/aborto.js`
