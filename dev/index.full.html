@@ -7210,7 +7210,7 @@ function hzDay(){const el=$('#hzList');if(!el)return;const D=dm(),done=D.ids.fil
  const w=$('#hzWeek');if(w)w.innerHTML=wk;
  if(!fresh)rows.push(wk,hmChest());
  rows.push(hmFilmRow());
- rows.push(hzRow({href:'#aberturas',cl:'hz-ic',th:`<img src="av/ui/p/w${n<0?'Q':hmLp(LESSONS[n].n)}.svg" alt="" draggable="false">`,pg:ld/LESSONS.length,t:n<0?'Rever as aulas':`Aula: ${LESSONS[n].n}`,s:`${ld} de ${LESSONS.length} concluídas`}));
+ rows.push(hzRow({href:'#aberturas',cl:'hz-ic',th:`<img src="av/ui/p3/${n<0?'q':hmLp(LESSONS[n].n).toLowerCase()}.webp?v=1" alt="" draggable="false">`,pg:ld/LESSONS.length,t:n<0?'Rever as aulas':`Aula: ${LESSONS[n].n}`,s:`${ld} de ${LESSONS.length} concluídas`}));
  /* no PC a terceira coluna não fica vazia para quem está começando */if(fresh&&matchMedia('(min-width:901px)').matches)rows.push(hzRow({href:'#torneios',th:icon('trophy'),t:'Primeira copa',s:'8 jogadores, mata-mata'}),hzRow({href:'#arena',th:icon('gamepad-2'),t:'Arena Arcade',s:'Jogos rápidos para variar'}));
  el.innerHTML=rows[0]+`<div class="hz-rs">${rows.slice(1).join('')}</div>`}
 function hzSheet(open){const w=$('#hzSheet');if(!w||w.hidden===!open)return;if(open){hzSheet.f=document.activeElement;window.hxToday&&window.hxToday();w.hidden=false;requestAnimationFrame(()=>w.classList.add('in'));w.querySelector('.hz-x').focus({preventScroll:true})}
@@ -7236,10 +7236,6 @@ function bcPoke(B){const L=BL[B.id]||{},G=B.cat==='Máquinas'?ROBO:CHAT,g=(k,i)=
 const hmYou=()=>S.avatar!=='custom'&&BCHD[S.avatar]?bcBotPortrait(S.avatar):S.avatar&&myAvHtml()||`<span class="hd-i">${esc((S.name||'V')[0].toUpperCase())}</span>`;
 /* [título, linha de baixo, peça] por momento. {b} bot, {e} rating do bot, {n} número do momento */
 const HMSG={"loss":[["Hora da revanche","Contra {b}, {e}","n"],["Isso não fica assim","{b} espera do outro lado","r"],["Volta lá e cobra","{b} está com o seu ponto","r"],["Agora é o segundo round","{b}, {e}, mesmas peças","q"],["Placar pede ajuste","Falta um ponto seu contra {b}","p"],["Conta em aberto","{b} levou a última","b"],["A desforra tem botão","Fica logo aqui embaixo","p"],["Alguém anda confiante","{b} venceu a última","q"],["Peças de volta ao lugar","As 32, contra {b}","p"],["Quem perde pede outra","{b} aceita sem discutir","n"],["Rancor esportivo","Do tipo saudável, contra {b}","b"],["O troco está pronto","Entregar para {b}, {e}","r"],["Outro plano, mesma mesa","{b}, {e}, outra vez","b"],["A última não valeu","Valeu, mas {b} topa outra","n"],["Derrota tem prazo","Vence quando você vencer {b}","k"],["Cara a cara outra vez","Você e {b}, {e}","k"],["O rei quer satisfação","E já sabe com quem: {b}","k"],["Ajuste de contas","Com {b}, em 64 casas","q"],["Tabuleiro limpo","A dívida com {b}, nem tanto","r"]],"loss_fast":[["Foi só o aquecimento","{n} lances mal contam","p"],["Essa acabou cedo","{n} lances, {b} nem suou","n"],["Piscou, acabou","{n} lances. Esta promete mais","b"],["Versão estendida","A última teve só {n} lances","r"],["Rumo ao meio-jogo","A última parou no lance {n}","n"],["Mal deu para sentar","{n} lances. Puxe a cadeira de novo","r"],["O café nem esfriou","{n} lances e {b} já venceu","q"],["Roque primeiro","Depois, a conversa com {b}","k"],["Faltou a parte dois","A parte um durou {n} lances","b"]],"loss_long":[["Quase virou novela","{n} lances. Hoje, outro final","r"],["Maratona tem volta","{n} lances e {b} venceu no fim","p"],["O detalhe mora no final","Foram {n} lances contra {b}","k"],["Briga boa merece bis","{n} lances contra {b}","r"],["Fôlego você tem","Foram {n} lances contra a máquina","n"],["Resolva mais cedo","A última levou {n} lances","q"],["Ninguém saiu ileso","{n} lances, e {b} sentiu","b"]],"loss_streak":[["Hora de mudar o assunto","Basta uma, contra {b}","n"],["Mude a abertura","{n} seguidas pedem ideia nova","p"],["Um lance por vez","As últimas {n} já passaram","p"],["Jogue mais devagar","{b} não tem pressa","k"],["A série termina aqui","Parou em {n}, contra {b}","r"],["O gráfico aceita subida","{n} quedas, {b} pela frente","r"],["Sem pressa e sem drama","Uma partida contra {b}, {e}","b"],["Confira as ameaças","Antes de cada lance, contra {b}","b"],["O tabuleiro zera tudo","Inclusive as últimas {n}","q"]],"mate":[["O rei pediu outra","{b} deu mate na última","k"],["Guarde o rei melhor","{b} já sabe o caminho","k"],["Agora o mate é seu","{b} assinou o anterior","q"],["Abra uma janela","O rei agradece a rota de fuga","p"],["O rei já levantou","E quer falar com {b}","k"],["Mate se devolve","Endereço: {b}, {e}","r"],["Corredor vigiado","Uma torre em casa evita sustos","r"]],"time":[["O relógio venceu","{b} só assistiu","k"],["Pense, mas mexa","Contra {b} e contra o relógio","n"],["Levante a bandeira","Ela caiu contra {b}","r"],["Tempo também é peça","E costuma cair primeiro","b"],["Decida mais cedo","O relógio joga por {b}","q"],["Acerte o relógio","{b} ganhou por tempo","n"],["Poupe segundos","Abertura é lugar de economia","p"]],"win":[["A fila andou","Agora é {b}, {e}","p"],["Suba o sarrafo","{b} joga mais forte, {e}","r"],["Gostou? Tem mais","{b}, {e}","n"],["A vitória já esfriou","{b}, {e}, quer testar você","k"],["Cresceu o problema","Atende por {b}, {e}","q"],["A notícia correu","{b} já ouviu falar de você","n"],["O degrau seguinte","Tem nome: {b}, {e}","p"],["Ficou fácil demais","{b}, {e}, resolve isso","q"],["Aceita algo mais forte","{b}, {e}, sem gelo","b"],["Agora vem a conta","{b}, {e}, cobra mais caro","r"],["Mire mais alto","{b} fica em {e}","b"],["Tem gente acima","{b}, {e}, por exemplo","r"],["Quem ganha fica na mesa","{b}, {e}, puxou a cadeira","k"],["O rei pegou gosto","{b}, {e}, vem a seguir","k"],["Promoção merecida","Peão que avança encontra {b}","p"],["Boa. Agora a difícil","Contra {b}, {e}","q"],["Vaga aberta no topo","{b}, {e}, guarda a entrada","r"],["Prove que foi método","{b}, {e}, tem dúvidas","b"],["Comemore depois","{b}, {e}, já armou as peças","n"]],"win_fast":[["Nem deu para suar","{n} lances. {b} promete mais","n"],["Economia de lances","Bastaram {n}. {b} pedirá mais","q"],["Pressa com razão","{n} lances e fim. Agora, {b}","n"],["Saiu antes do café","Só {n} lances. Cabe {b} agora","b"],["Sobrou tabuleiro","{n} lances. O resto é com {b}","r"],["Agenda folgada","{n} lances. Dá tempo de {b}","k"]],"win_streak":[["Embalo não se guarda","{n} seguidas, e agora {b}","n"],["Alguém pare isso","{n} vitórias. {b} vai tentar","r"],["Isso já virou hábito","{n} seguidas. {b} discorda","k"],["A fila está com medo","{n} seguidas. {b} disfarça","p"],["Com a mão quente","{n} vitórias, {b} na sequência","q"],["Série em cartaz","Próximo episódio: {b}, {e}","b"],["Coincidência tem limite","{n} seguidas já é método","b"],["O alvo agora é você","{n} vitórias chamam atenção","k"],["Mais uma para a conta","São {n} seguidas até {b}","r"],["Sem sinal de freio","{n} seguidas, {b} à frente","r"],["Quem segura você","{n} seguidas. {b} se ofereceu","n"]],"draw":[["Meio ponto é pouco","{b} ficou com a outra metade","k"],["Falta desempatar","{b}, {e}, segue na mesa","r"],["Ninguém saiu feliz","{b} também quer outra","b"],["Empate é intervalo","O segundo tempo é com {b}","n"],["Resta uma dúvida","Você ou {b}","q"],["Vale um tira-teima","Contra {b}, {e}","n"],["Metade já é sua","Busque o resto com {b}","p"],["Dividir foi gentil","Agora, o ponto inteiro","q"],["Trégua encerrada","{b} já voltou às peças","r"],["Ponto inteiro, por favor","Meio já veio, contra {b}","b"],["Dois reis, uma vaga","Contra {b}, {e}","k"]],"resigned":[["Desta vez até o fim","{b} espera sem pressa","r"],["Talvez desse jogo","{b} também ficou na dúvida","b"],["Levante o rei","Tem partida nova contra {b}","k"],["Exija o mate","Faça {b} mostrar o caminho","q"],["Quase ninguém viu","Só {b}, que topa outra","n"],["Abandono tem conserto","Começa no lance um, contra {b}","p"],["Volte para a mesa","Seu lugar contra {b} está livre","r"]],"first":[["A casa é sua","São 64, na verdade","k"],["Comece pelo peão","Ele já está acostumado","p"],["Estreia no tabuleiro","Contra {b}, {e}","q"],["As peças já sabem","Falta você mandar","n"],["O rei procura alguém","Vaga de comando, início imediato","k"],["Puxe uma cadeira","{b}, {e}, faz companhia","r"],["Seu placar está zerado","{b}, {e}, ajuda a mudar isso","b"]],"back":[["As peças criaram pó","{n} dias paradas. Sopre e jogue","r"],["Cavalo inquieto","{n} dias na mesma casa","n"],["Seu lugar continua aqui","{b} guardou por {n} dias","k"],["Fim das férias do rei","{n} dias de descanso bastam","k"],["Onde a gente parou","{n} dias atrás. {b} anotou","b"],["Perguntaram de você","{b}, {e}, depois de {n} dias","q"],["Olha quem voltou","{b} fingiu que nem notou","n"],["Peão não enferruja","{n} dias parado e segue pronto","p"]],"streak_risk":[["Sequência em xeque","{n} dias. Uma partida defende","k"],["Está por um fio","São {n} dias de sequência","r"],["Só falta hoje","Os outros {n} dias estão feitos","p"],["Antes da meia-noite","Salve {n} dias com uma partida","n"],["Uma partida resolve","A sequência de {n} dias agradece","b"],["O dia ainda conta","E {n} dias dependem dele","r"],["Não deixe zerar","{n} dias, e {b} à disposição","p"],["Tem coisa pendurada","A sua sequência de {n} dias","q"]],"streak_mile":[["Data para anotar","{n} dias seguidos de xadrez","k"],["Constância de peão","{n} dias, sempre em frente","p"],["Isso já é rotina","{n} dias, e ninguém obrigou","b"],["O tabuleiro notou","{n} dias sem faltar","r"],["Marca batida, mesa posta","{n} dias. Comemore contra {b}","q"],["Carteira assinada","{n} dias seguidos já dão vínculo","n"]],"early":[["Antes do despertador","{b} também madrugou","n"],["Peão levanta cedo","E já quer ir para e4","p"],["Café e uma abertura","{b}, {e}, aceita sem açúcar","b"],["A cidade ainda dorme","{b}, {e}, nem tanto","r"],["Primeiro o centro","Depois, o trânsito","p"],["Acordou com vantagem","Um tempo a mais que todo mundo","k"]],"late":[["Só mais uma mesmo","{b} já ouviu essa antes","n"],["O sono que espere","{b}, {e}, segue de pé","k"],["Silêncio de torneio","Só você e {b}","b"],["A dama não dorme","{b}, {e}, também não","q"],["Hora de lance ousado","De manhã você analisa","n"],["A casa já dormiu","As outras 64 estão acordadas","r"],["Partida sem barulho","Nem {b} vai reclamar","p"],["Luz baixa, rei seguro","Roque e depois travesseiro","k"]],"friday":[["Sextou em e4","{b}, {e}, já chegou","p"],["Programa de sexta","Mesa para dois, com {b}","q"],["Sexta sem fila","A mesa com {b} está pronta","r"],["O expediente acabou","O do cavalo começa agora","n"],["Sexta pede gambito","O peão vai, a noite começa","p"]],"weekend":[["Folga para pensar","{b}, {e}, sem hora marcada","b"],["Sem pressa hoje","Fim de semana aceita final longo","k"],["Cavalo não tira folga","Nem {b}, {e}","n"],["Enquanto a brasa pega","Cabe uma contra {b}","r"],["Fim de semana com a dama","E com {b} do outro lado","q"],["Passeio no centro","d4, e4 e arredores","p"]],"monday":[["Segunda tem salvação","Uma partida contra {b}","b"],["Reunião com a dama","Pauta única: {b}, {e}","q"],["Abra a semana em e4","{b}, {e}, aguarda","p"],["Desconte no tabuleiro","{b} aguenta a sua segunda","r"]],"morning":[["Acorde o cavalo","Antes do resto do dia","n"],["Xeque antes do almoço","{b}, {e}, topa","r"],["Desenvolva a manhã","Peças menores primeiro","b"],["Cabeça descansada","Azar de {b}, {e}","q"],["Saia da casa inicial","Conselho que vale para o cavalo","n"],["O dia abre com peão","{b}, {e}, responde","p"]],"afternoon":[["Pausa com xeque","{b}, {e}, cobre seu intervalo","b"],["O almoço já desceu","Hora de mover algo maior","r"],["Tarde em coluna aberta","Boa para a torre e para você","r"],["Reunião cancelada","Ou devia ser. {b} espera","n"],["O café pede companhia","{b}, {e}, senta em frente","q"],["Meio da tarde, meio-jogo","Comece pela abertura mesmo","k"]],"night":[["Desempate o dia","Contra {b}, {e}","q"],["O jantar pode esperar","{b}, {e}, está com fome","r"],["Encerre com xeque","{b}, {e}, ainda está na mesa","b"],["A série pausa sozinha","{b}, {e}, nem pisca","k"],["Noite boa para atacar","O rei de {b} que o diga","n"],["O dia ainda tem lance","Vários, contra {b}","p"]],"open":[["Paramos na melhor parte","Lance {n}, contra {b}","q"],["Nada saiu do lugar","{n} lances feitos, {b} à espera","k"],["Tem partida esperando","{b}, depois de {n} lances","r"],["Termine o que começou","{n} lances já foram","p"],["A cadeira está quente","{b} segue do outro lado","r"],["Onde mesmo estávamos","No lance {n}, contra {b}","b"],["Um cavalo no ar","A partida parou no lance {n}","n"],["Suspense demais","{b} espera desde o lance {n}","q"]],"any":[["O peão não volta","Pense antes, depois avance","p"],["Cavalo na borda","Alcança menos casas. O centro chama","n"],["Dama cedo, susto cedo","Saia antes com as peças menores","b"],["Ameace primeiro","Executar pode esperar","q"],["Tire o rei do centro","{b}, {e}, está de olho","k"],["Sétima fileira é endereço","Torre boa mora lá","r"],["Dois bispos, um plano","Contra {b}, {e}","b"],["Todo peão sonha alto","Faltam no máximo seis casas","p"],["Ninguém captura o rei","Mas {b} vai chegar perto","k"],["Torre atrás do peão","Regra antiga, ponto novo","r"],["O bispo olha de lado","Sempre na mesma cor","b"],["O cavalo fura a fila","É a única peça que salta","n"],["São 64 casas de opinião","{b}, {e}, tem a sua","q"],["Existe um lance melhor","Ache antes de {b}","q"],["Garfo à mesa","Cortesia do cavalo para {b}","n"],["O centro tem dono","Falta decidir entre você e {b}","p"],["Xeque é pergunta","Veja se {b} sabe responder","q"],["Roque antes do drama","{b}, {e}, vem com tudo","k"],["Sua pior peça quer jogar","Dê um bom posto a ela","b"],["Cravada boa incomoda","Especialidade do bispo","b"],["Quem tem mais simplifica","Quem tem menos, complica","r"],["En passant existe mesmo","{b}, {e}, conhece a regra","p"],["A torre gosta de espaço","Abra uma coluna para ela","r"],["Blefe aqui não cola","{b} enxerga todas as peças","k"],["Gambito é convite","{b}, {e}, pode aceitar","p"]]};
-/* cor chapada por momento; o branco fica acima de 4,5:1 em todas */
-const HMCOR={loss:'#c2410c',first:'#c2410c',any:'#c2410c',afternoon:'#c2410c',win:'#1f6b4f',streak_mile:'#80580a',streak_risk:'#93283a',draw:'#2456a6',open:'#2456a6',late:'#2f3678',night:'#2f3678',early:'#0f6872',morning:'#0f6872',back:'#0f6872',monday:'#0f6872',friday:'#7a2b4f',weekend:'#7a2b4f'};
-/* coadjuvantes: [peça, tamanho, deitada]. Ficam no chão, à esquerda da peça principal */
-const HMSUP={loss:[[['bK',76]],[['bQ',76]],[['bP',58],['bK',76]],[['bN',76]]],mate:[[['bQ',76]],[['bR',78],['bP',56]]],time:[[['bN',76]],[['bP',58],['bP',58]]],win:[[['bK',76,1]],[['bQ',76,1]],[['bN',76,1]]],draw:[[['bK',76]],[['bQ',76]]],open:[[['bB',76]],[['bR',76]],[['bN',76]]],back:[[['wP',58],['wP',58]]],first:[[['wP',60],['wP',60]],[['wP',62]]],risk:[[['bR',76]],[['bQ',76]]],any:[[['wP',62]],[['bP',62]],[['bN',76]],[['wP',58],['bP',58]],[['bB',76]],[['bR',76]]]};
 const HM={i:0,at:0,sig:'',cur:null};
 function hmLostRun(r){let n=0;for(const h of S.botHist||[]){if(h.r!==r)break;n++}return n}
 /* grupos que valem agora: resultado da última partida, hora do dia e reserva */
@@ -7262,25 +7258,22 @@ function hmPick(on,B){const P=hmPools(on),q=k=>P[k]&&P[k].length?P[k]:null;
  let L=[];G.forEach(([k,n])=>HMSG[k].forEach((m,i)=>{if(B.e||!/\{e\}/.test(m[1]))L.push({k,n,m,id:k+i})}));
  const F=L.filter(x=>!seen.includes(x.id));if(!F.length){const ids=L.map(x=>x.id),lk=seen[seen.length-1];seen=seen.filter(x=>!ids.includes(x));if(L.length>1)L=L.filter(x=>x.id!==lk)}else L=F;
  const x=L[Math.random()*L.length|0];seen.push(x.id);try{localStorage.bc_hm=JSON.stringify(seen.slice(-140))}catch(e){}
- const fam=/^loss|resigned/.test(x.k)?'loss':/^win/.test(x.k)?'win':x.k==='streak_risk'?'risk':HMSUP[x.k]?x.k:'any',U=HMSUP[fam];
- x.sup=x.k==='win_streak'?[0,1,2].slice(0,Math.min(3,x.n)).map(()=>['bP',50]):U[Math.random()*U.length|0];
- if(fam==='any'&&Math.random()<.35)x.sup=[];
- x.cor=HMCOR[x.k]||HMCOR[/^(loss|mate|time|resigned)/.test(x.k)?'loss':fam]||HMCOR.any;return x}
+ /* luz da cena: vitória tem o rei preto deitado; à noite, luar; no resto, luz de torneio */
+ const h=new Date().getHours();x.src=`av/ui/cena/${/^win/.test(x.k)?'ouro':h>=19||h<5||x.k==='late'?'luar':'torneio'}_${x.m[2]}.webp?v=1`;return x}
 const hmFill=(s,x,B)=>esc(s.replace(/\{b\}/g,B.n).replace(/\{e\}/g,B.e||'').replace(/\{n\}/g,x.n));
 const HMP={k:'Rei',q:'Dama',r:'Torre',b:'Bispo',n:'Cavalo',p:'Peão'};
-function hmSky(){const h=new Date().getHours();return h>=19||h<5?'lua':h<18&&h>=5?'sol':''}
-function hmPoster(x,B,on){const hi=$('#hxHi')?.textContent||'',p=x.m[2],go=on?'Continuar':'Jogar',sky=hmSky();
- return`<div class="hp" style="--hc:${x.cor}"><div class="hp-t"><p>${esc(hi)}</p><h2>${esc(x.m[0])}</h2><small>${hmFill(x.m[1],x,B)}</small></div>${sky?`<i class="hp-sky ${sky}" aria-hidden="true"></i>`:''}<div class="hp-s" aria-hidden="true">${x.sup.map(([c,z,d],i)=>`<img class="${d?'dn':''}" src="av/ui/p/${c}.svg" alt="" style="--z:${z}px;--i:${i}" draggable="false">`).join('')}</div><button type="button" class="hp-n hp-${p}" aria-label="${HMP[p]}: trocar a mensagem"><img src="av/ui/p/w${p.toUpperCase()}.svg" alt="" width="240" height="240" draggable="false"></button><button class="btn hz-go hp-go" type="button">${go}</button></div>`}
+function hmPoster(x,B,on){const hi=$('#hxHi')?.textContent||'';
+ return`<div class="hp"><button type="button" class="hp-n" aria-label="${HMP[x.m[2]]} em cena. Trocar a mensagem"><img src="${x.src}" alt="" width="1230" height="820" decoding="async" draggable="false"></button><div class="hp-t"><p>${esc(hi)}</p><h2>${esc(x.m[0])}</h2><small>${hmFill(x.m[1],x,B)}</small></div></div><button class="btn hz-go hp-go" type="button">${on?'Continuar':'Jogar'}</button>`}
 /* semana em casas de tabuleiro: o peão fica na casa de hoje; semana cheia promove a dama */
 const hmLp=t=>/torre/i.test(t)?'R':/bispo/i.test(t)?'B':/cavalo|garfo/i.test(t)?'N':/dama|rainha/i.test(t)?'Q':/rei|roque|mate|xeque/i.test(t)?'K':'P';
 function hmWeek(){const d=new Date(),dow=(d.getDay()+6)%7,D=new Set(S.days||[]),n=streak(),td=D.has(today());let on=0;
  const c=['S','T','Q','Q','S','S','D'].map((l,i)=>{const x=new Date(d);x.setDate(d.getDate()-dow+i);const y=D.has(dkey(x));if(y)on++;return{l,y,t:i===dow}});
  const t=!n?'Treine hoje para começar':n===1?(td?'1 dia. Volte amanhã':'1 dia de sequência'):`${n} dias seguidos`,s=on===7?'Semana completa':n&&!td?'Falta o treino de hoje':`${on} de 7 nesta semana`;
- return`<button type="button" class="hw" data-hz="miss" aria-label="${t}. ${s}. Ver missões"><span class="hw-h"><b>${t}</b><small>${s}</small></span><span class="hw-r" aria-hidden="true">${c.map(x=>`<i class="${x.y?'on':''}${x.t?' td':''}">${x.t?`<img src="av/ui/p/w${on===7?'Q':'P'}.svg" alt="" draggable="false">`:x.y?icon('check'):''}<u>${x.l}</u></i>`).join('')}</span></button>`}
+ return`<button type="button" class="hw" data-hz="miss" aria-label="${t}. ${s}. Ver missões"><span class="hw-h"><b>${t}</b><small>${s}</small></span><span class="hw-r" aria-hidden="true">${c.map((x,i)=>`<i class="${x.y?'on':''}${x.t?' td':''}" style="--i:${i}"><s></s>${x.t?`<img src="av/ui/p3/${on===7?'q':'p'}.webp?v=1" alt="" draggable="false">`:x.y?icon('check'):''}<u>${x.l}</u></i>`).join('')}</span></button>`}
 /* baú: fechado e pronto, ou aberto */
-const hmChestSvg=o=>`<svg viewBox="0 0 104 92" aria-hidden="true"><g stroke="#000" stroke-width="3" stroke-linejoin="round">${o?`<path d="M14 40 20 10h64l6 30z" fill="#6d3517"/><path d="M27 16h50l4 18H23z" fill="#3b1c0c"/><path d="M12 40h80v8H12z" fill="#2a1409"/><path d="M12 48h80v36H12z" fill="#a5552a"/><path d="M22 48h12v36H22zM70 48h12v36H70z" fill="#f4b73a"/>`:`<path d="M12 46h80v38H12z" fill="#a5552a"/><path d="M22 46h12v38H22zM70 46h12v38H70z" fill="#f4b73a"/><g class="ch-l"><path d="M12 46V32c0-14 10-22 22-22h36c12 0 22 8 22 22v14z" fill="#c4683a"/><path d="M22 46V14c3-3 7-4 12-4v36zM82 46V14c-3-3-7-4-12-4v36z" fill="#ffd05c"/></g><path d="M42 38h20v18l-10 8-10-8z" fill="#ffd05c"/><path d="M52 45v8" stroke-linecap="round" stroke-width="4"/>`}</g></svg>`;
+const hmChestImg=o=>`<img src="av/ui/bau${o?1:0}.webp?v=1" alt="" width="420" height="360" draggable="false">`;
 function hmChest(){const D=dm(),o=S.chest===today(),xp=20*Math.min(7,Math.max(1,streak())),done=D.ids.filter(id=>D.done[id]).length;
- return`<div class="hc${o?' open':''}"><button type="button" class="hc-b" data-hz="${o?'miss':'chest'}"><span class="hc-i">${hmChestSvg(o)}</span><span class="hz-tx"><b>${o?'Baú aberto':'Baú do dia'}</b><small>${o?`${done} de ${D.ids.length} missões feitas`:`+${xp} XP hoje`}</small></span>${o?icon('chevron-right'):`<em>Abrir</em>`}</button><div class="hc-m">${D.ids.map(id=>{const m=MISS.find(x=>x.id===id);if(!m)return'';const ok=!!D.done[id],p=Math.min(m.n,D.p[id]||0);return`<button type="button" data-hz="go" data-g="${m.k}"${ok?' class="ok" disabled':''}><i>${ok?icon('check'):''}</i><span>${esc(m.t)}</span><small>${ok?'Feito':m.n>1&&p?`${p} de ${m.n}`:'+50 XP'}</small></button>`}).join('')}</div></div>`}
+ return`<div class="hc${o?' open':''}"><button type="button" class="hc-b" data-hz="${o?'miss':'chest'}"><span class="hc-i">${hmChestImg(o)}</span><span class="hz-tx"><b>${o?'Baú aberto':'Baú do dia'}</b><small>${o?`${done} de ${D.ids.length} missões feitas`:`+${xp} XP hoje`}</small></span>${o?icon('chevron-right'):`<em>Abrir</em>`}</button><div class="hc-m">${D.ids.map(id=>{const m=MISS.find(x=>x.id===id);if(!m)return'';const ok=!!D.done[id],p=Math.min(m.n,D.p[id]||0);return`<button type="button" data-hz="go" data-g="${m.k}"${ok?' class="ok" disabled':''}><i>${ok?icon('check'):''}</i><span>${esc(m.t)}</span><small>${ok?'Feito':m.n>1&&p?`${p} de ${m.n}`:'+50 XP'}</small></button>`}).join('')}</div></div>`}
 /* última partida: saldo de material lance a lance e a maior virada */
 const hmFilmC={};
 function hmFilm(h){const K=h.pgn;if(hmFilmC.k===K)return hmFilmC.v;hmFilmC.k=K;hmFilmC.v=null;try{const c=new Chess();if(!c.load_pgn(K))return null;const V={p:1,n:3,b:3,r:5,q:9},M=c.history({verbose:true}),me=h.c||'w',b=[0];
@@ -7294,15 +7287,15 @@ function hmFilmRow(){const h=(S.botHist||[])[0];if(!h||!h.pgn)return'';const B=b
  if(!F)return hzRow({k:'last',th:icon('chart-line'),t:`Rever partida contra ${B.n}`,s});
  const X=100/(F.b.length-1),mx=Math.max(4,...F.b.map(Math.abs)),y=v=>20-v/mx*17,pt=F.b.map((v,i)=>i?`H${(i*X).toFixed(2)}V${y(v).toFixed(2)}`:`M0 ${y(v)}`).join('');
  return`<button type="button" class="hf" data-hz="last" data-ply="${F.at}"><span class="hf-h"><span class="hz-tx"><b>Contra ${esc(B.n)}</b><small>${s}</small></span>${icon('chevron-right')}</span><span class="hf-g" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="${pt}V20H0z" class="a"/><path d="M0 20H100" class="z"/><path d="${pt}" class="l"/></svg>${F.at?`<i class="${F.b[Math.min(F.b.length-1,F.at+2)]>F.b[F.at-1]?'up':'dw'}" style="left:${(F.at*X).toFixed(2)}%;top:${(y(F.b[F.at])/40*100).toFixed(1)}%"></i>`:''}</span><small class="hf-t">${F.t}</small></button>`}
+function hmDraw(c,B,on){c.innerHTML=hmPoster(HM.cur,B,on)+`<nav class="hp-m" aria-label="Modos de jogo"><button type="button" data-hm="bots">${icon('bot')}Bots</button><button type="button" data-hm="on">${icon('globe')}Online</button><button type="button" data-hm="fr">${icon('swords')}Com amigo</button></nav>`}
 function hmRender(next){const v=$('#v-inicio'),fresh=iaFresh();v.classList.toggle('fresh',fresh);
  const c=$('#hmCta');if(c){const{B}=hmNext(),H=(S.botHist||[])[0],lv=$('#playLive'),on=!!(PL.c&&!PL.over&&lv&&!lv.hidden),bn=on&&PL.bot&&botById(PL.bot)||B,sig=[on,bn.id,H?H.d+H.r+H.n+(S.botHist||[]).length:'',$('#hxHi')?.textContent].join('|');
   if(sig!==HM.sig||!HM.cur||next){if(sig!==HM.sig&&HM.cur)HM.i=0;else if(HM.cur)HM.i++;HM.sig=sig;HM.at=Date.now();HM.cur=hmPick(on,bn);
-   c.innerHTML=hmPoster(HM.cur,bn,on)+`<nav class="hp-m" aria-label="Modos de jogo"><button type="button" data-hm="bots">${icon('bot')}Bots</button><button type="button" data-hm="on">${icon('globe')}Online</button><button type="button" data-hm="fr">${icon('swords')}Com amigo</button></nav>`}
+   hmDraw(c,bn,on)}
   c.onclick=e=>{const x=e.target,m=x.closest('[data-hm]');if(m){snd('click');location.hash='jogar';setTimeout(()=>document.querySelector(`#pMode [data-m="${m.dataset.hm}"]`)?.click(),60);return}
    if(x.closest('.hz-go'))return hmQuickGo(B.id);
-   /* toque na peça: ela salta e a cena muda */
-   const n=x.closest('.hp-n');if(n&&!n._b){n._b=1;snd('move');const g=n.firstElementChild,go=()=>{hmRender(true);c.querySelector('.hp-n')?.focus({preventScroll:true})};if(S.set.anim===false||matchMedia('(prefers-reduced-motion:reduce)').matches)return go();
-    g.animate([{transform:'none',easing:'cubic-bezier(.2,.7,.4,1)'},{transform:'translate(-14px,-30px) rotate(-7deg)',offset:.42,easing:'cubic-bezier(.5,0,.8,.4)'},{transform:'none',offset:.86},{transform:'scale(1.03,.97)',offset:.92},{transform:'none'}],{duration:400}).onfinish=go}}}
+   /* toque na cena: a próxima só entra depois de carregada, sem piscar */
+   const n=x.closest('.hp-n');if(n&&!n._b){n._b=1;snd('move');HM.i++;const nx=hmPick(on,bn),im=new Image(),go=()=>{if(!n.isConnected)return;HM.cur=nx;HM.at=Date.now();hmDraw(c,bn,on);c.querySelector('.hp-n')?.focus({preventScroll:true})};im.src=nx.src;(im.decode?im.decode():Promise.resolve()).then(go,go)}}}
  hzDay();hmTilt()}
 setTimeout(()=>{try{const V=VIEWS.inicio;if(V&&!V._hm){V._hm=1;const _e=V.enter;V.enter=function(){const r=_e.apply(this,arguments);try{hmRender(HM.cur&&Date.now()-HM.at>2e4)}catch(e){console.warn(e)}return r}}if(curView==='inicio')hmRender()}catch(e){console.warn(e)}},0);
 
@@ -17739,96 +17732,89 @@ html body #playSetup>#botStage#botStage.fly{position:relative!important;z-index:
 @media(min-width:901px){body.cbg[data-view=inicio]::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a0c10b8;pointer-events:none}body.cbg[data-view=inicio]{isolation:isolate}}
 </style>
 <style id="hz-home6">
+/* Início v7: cena de tabuleiro renderizada em 3D (dev/blender/cena.py), texto na parte escura, botão fora da imagem */
 @media(max-width:900px){#v-inicio.hz{padding-bottom:12px}}
-/* Início v6: o cartaz é um palco. Texto em cima, peças no chão, botão embaixo; nada se cruza. Cor chapada por momento (--hc) */
-#v-inicio .hz-next{margin-bottom:26px}#v-inicio .hz-copy>#hzWeek{order:1}
-.hp{height:330px;background:var(--hc,#c2410c)}
-.hp::before{inset:auto 0 0;height:88px;background:#0000002e;-webkit-mask:none;mask:none;z-index:0}
-.hp::after{content:'';position:absolute;left:0;right:0;bottom:80px;height:8px;background:repeating-linear-gradient(90deg,#fff3 0 41px,#0003 41px 82px)}
-.hp-t{z-index:2;width:auto;right:20px}
-.hp-t h2{max-width:202px;font-size:27px!important}
-.hp-t small{max-width:154px;color:#fff;text-wrap:balance}.hp-t p{color:#fff}
-.hp-n{right:0;bottom:70px;width:174px;height:174px;z-index:1}
-.hp-n.hp-k,.hp-n.hp-q{width:158px;height:158px;bottom:72px}.hp-n.hp-b{width:172px;height:172px}.hp-n.hp-r{width:168px;height:168px;bottom:71px}.hp-n.hp-p{width:182px;height:182px}
-.hp-n:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:16px}
-.hp-s{position:absolute;left:10px;bottom:88px;display:flex;align-items:flex-end;pointer-events:none}
-.hp-s img{display:block;width:var(--z);height:var(--z);margin:0 calc(var(--z)*-.04) calc(var(--z)*-.1)}
-.hp-s img.dn{rotate:-90deg;margin-bottom:calc(var(--z)*-.08)}
-.hp-sky{position:absolute;right:22px;top:20px;width:30px;height:30px;border-radius:50%;background:#ffd98a}
-.hp-sky.lua{background:none;box-shadow:inset -9px -3px 0 0 #ffe7b8;rotate:-20deg}
-.hp-go svg{display:none}
-html body #v-inicio .hp .hp-go.hp-go{z-index:2}
+#v-inicio .hz-next{margin-bottom:30px}#v-inicio .hz-copy>#hzWeek{order:1}
+.hp{height:auto;aspect-ratio:328/380;max-height:440px;width:100%;border-radius:18px;background:#070708;box-shadow:inset 0 0 0 1px #ffffff14}
+.hp::before{display:none}
+.hp::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff17;pointer-events:none}
+.hp-n{inset:0;right:0;bottom:0;width:100%;height:100%;overflow:hidden}
+.hp-n img{position:absolute;right:0;bottom:0;width:auto;height:86.4%;max-width:none;object-fit:cover;transform-origin:78% 90%;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}
+.hp-n:focus-visible{outline:2px solid #fff;outline-offset:-5px;border-radius:18px}
+.hp-t{left:20px;right:20px;top:20px;width:auto}
+.hp-t p{color:#c9c4bd}.hp-t h2{margin-top:7px!important;font-size:30px!important;line-height:1.08!important}
+.hp-t small{margin-top:8px;font-size:15px;color:#d9d4cc;text-wrap:balance}
+html body #v-inicio .hp-go.hp-go{position:static;display:flex;align-items:center;justify-content:center;width:100%;min-height:56px!important;margin:12px 0 0;border:0!important;border-radius:14px!important;background:#d4441f!important;color:#fff!important;box-shadow:none!important;font:700 18px/1 var(--font)!important;transition:transform .12s ease}
+html body #v-inicio .hp-go.hp-go:active{transform:scale(.98)}
+html body #v-inicio .hp-go.hp-go:focus-visible{outline:2px solid #fff!important;outline-offset:3px}
 .hp-m{grid-template-columns:auto auto auto;justify-content:space-between;margin-top:6px}
-.hp-m button{padding:0 10px}.hp-m button+button::before{left:-6px}
-/* semana */
-.hw{display:block;width:100%;margin:0 0 32px;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hw-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.hp-m button{padding:0 10px}.hp-m button+button::before{left:-6px}.hp-m svg{color:#aeb7c4}
+/* semana: sete casas de madeira; o dia treinado é madeira clara e o peão fica em hoje */
+.hw{display:block;width:100%;margin:0 0 34px;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hw-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px}
 .hw-h b{font:700 18px/1.2 var(--wm);letter-spacing:-.02em}.hw-h small{font:500 13.5px/1.3 var(--font);color:#9aa5b4;text-align:right}
-.hw-r{display:grid;grid-template-columns:repeat(7,1fr);border-radius:12px;overflow:hidden}
-.hw-r i{position:relative;display:grid;place-items:center;height:64px;padding-bottom:18px;background:#232a34;font-style:normal;color:#fff}
-.hw-r i:nth-child(even){background:#1a2029}
-.hw-r i.on{background:#d4441f}.hw-r i.on:nth-child(even){background:#b93814}
-.hw-r u{position:absolute;left:0;right:0;bottom:7px;text-align:center;text-decoration:none;font:600 12px/1 var(--font);color:#9aa5b4}.hw-r .on u,.hw-r .td u{color:#fff}
-.hw-r svg{width:18px;height:18px;stroke-width:3}
-.hw-r img{width:44px;height:44px;margin:-2px 0 -4px}
+.hw-r{--th:46px;display:grid;grid-template-columns:repeat(7,1fr)}
+.hw-r i{position:relative;display:grid;place-items:center;height:var(--th);margin-bottom:22px;font-style:normal;color:#2a160a}
+.hw-r s{position:absolute;inset:0;background:url(av/ui/casas0.webp?v=1) calc(var(--i)*100%/6) 50%/700% 100%}
+.hw-r .on s{background-image:url(av/ui/casas1.webp?v=1)}
+.hw-r u{position:absolute;left:0;right:0;bottom:-21px;text-align:center;text-decoration:none;font:600 12.5px/1 var(--font);color:#8d98a8}.hw-r .td u{color:#fff}
+.hw-r svg{position:relative;width:18px;height:18px;stroke-width:3}
+.hw-r img{position:absolute;left:50%;bottom:8px;width:28px;height:auto;margin-left:-14px;filter:drop-shadow(0 3px 2px #0009)}
 .hw:focus-visible,.hf:focus-visible,.hc button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:10px}
 .hz-rs>.hw{display:none}
 /* baú e missões */
 .hc{padding:18px 0;border-bottom:1px solid #ffffff14}
 .hc button{border:0;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hc-b{display:flex;align-items:center;gap:16px;width:100%;padding:0}
-.hc-i{flex:none;width:88px}.hc-i svg{display:block;width:100%;overflow:visible}
+.hc-b{display:flex;align-items:center;gap:14px;width:100%;padding:0}
+.hc-i{flex:none;width:112px;margin:-4px 0 -4px -6px}.hc-i img{display:block;width:100%;height:auto}
 .hc .hz-tx{flex:1;min-width:0}.hc .hz-tx b{font:700 18px/1.2 var(--wm)!important;letter-spacing:-.02em}
-.hc-b em{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 22px;border-radius:10px;background:#f4b73a;color:#1d1405;font:700 14px/1 var(--font);font-style:normal}
+.hc-b em{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:10px;background:#252d38;color:#fff;font:700 14px/1 var(--font);font-style:normal}
 .hc-b>svg{flex:none;width:20px;height:20px;color:#7d8896}
-.hc-b:active .hc-i{transform:scale(.96)}
-.hc-m{margin-top:12px}
+.hc-b:active .hc-i{transform:scale(.97)}
+.hc-m{margin-top:10px}
 .hc-m button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 2px;font:500 15px/1.3 var(--font)}
-.hc-m i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 2px #46505f}
-.hc-m .ok i{background:#4f9a3a;box-shadow:none}.hc-m i svg{width:15px;height:15px;stroke-width:3;color:#fff}
-.hc-m span{flex:1}.hc-m small{font:600 13px/1 var(--font);color:#f4b73a}.hc-m .ok{color:#9aa5b4;cursor:default;opacity:1}.hc-m .ok small{color:#9aa5b4}
+.hc-m i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #566173}
+.hc-m .ok i{background:#eef1f5;box-shadow:none}.hc-m i svg{width:13px;height:13px;stroke-width:3.2;color:#14181f}
+.hc-m span{flex:1}.hc-m small{font:600 13px/1 var(--font);color:#9aa5b4}.hc-m .ok{color:#7d8896;cursor:default;opacity:1}
 /* última partida */
 .hf{display:block;width:100%;padding:18px 0;border:0;border-bottom:1px solid #ffffff14;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hf-h{display:flex;align-items:center;gap:12px}.hf-h .hz-tx{flex:1;min-width:0}#v-inicio .hf .hz-tx b{font:700 18px/1.2 var(--wm);letter-spacing:-.02em}
 .hf-h>svg{flex:none;width:20px;height:20px;color:#7d8896}
 .hf-g{position:relative;display:block;height:64px;margin:14px 6px 10px 0}.hf-g svg{display:block;width:100%;height:100%}
-.hf-g path{fill:none;vector-effect:non-scaling-stroke}.hf-g .a{fill:#262e39}.hf-g .z{stroke:#ffffff2e;stroke-width:1}.hf-g .l{stroke:#eef1f5;stroke-width:2;stroke-linejoin:round}
+.hf-g path{fill:none;vector-effect:non-scaling-stroke}.hf-g .a{fill:#262e39}.hf-g .z{stroke:#ffffff2e;stroke-width:1}.hf-g .l{stroke:#dcc09a;stroke-width:2;stroke-linejoin:round}
 .hf-g i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#e2553f;box-shadow:0 0 0 3px #0a0c10}.hf-g i.up{background:#7cc04b}
 .hf-t{display:block;font:500 14px/1.35 var(--font);color:#c5cdd8}
-#v-inicio .hz-th.hz-ic{background:#2b3440}.hz-th.hz-ic img{object-fit:contain!important;width:88%!important;height:88%!important}
-@media(max-width:350px){.hp-t h2{font-size:25px!important}.hp-n,.hp-n.hp-p,.hp-n.hp-b,.hp-n.hp-r{width:154px;height:154px;right:-4px;bottom:72px}.hp-n.hp-k,.hp-n.hp-q{width:138px;height:138px;right:0}.hp-t small{max-width:140px}.hp-s{left:4px;zoom:.9}.hc-i{width:68px}.hp-m button{padding:0 4px}}
+#v-inicio .hz-th.hz-ic{background:none;overflow:visible}.hz-th.hz-ic img{object-fit:contain!important;width:56px!important;height:56px!important}
+#v-inicio .hz-pg{background:linear-gradient(90deg,#dcc09a var(--v),#2a323e var(--v))}
+@media(max-width:350px){.hp-t h2{font-size:26px!important}.hc-i{width:92px}.hp-m button{padding:0 4px}.hw-h b{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){
- html:not(.noanim) .hp-s img{animation:hpS .36s cubic-bezier(.2,.85,.25,1) calc(.12s + var(--i)*.07s) both}
- html:not(.noanim) .hp-s img.dn{animation:hpD .55s cubic-bezier(.5,0,.7,1) .3s both}
- html:not(.noanim) .hc:not(.open) .hc-i{animation:hcW .6s ease .7s 1 both;transform-origin:50% 90%}
- html:not(.noanim) .hc.pop .hc-i{animation:hcP .42s cubic-bezier(.2,.9,.3,1.3) both;transform-origin:50% 90%}
+ html:not(.noanim) .hp-n{animation:hpF .5s ease both}
+ html:not(.noanim) .hp-n img{animation:hpZ 1.6s cubic-bezier(.16,.8,.25,1) both}
+ html:not(.noanim) .hc.pop .hc-i{animation:hcP .42s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:50% 90%}
 }
-@keyframes hpS{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
-@keyframes hpD{0%{rotate:0deg}70%{rotate:-90deg}82%{rotate:-83deg}100%{rotate:-90deg}}
-@keyframes hcW{0%,100%{transform:none}20%{transform:rotate(-4deg)}45%{transform:rotate(4deg)}70%{transform:rotate(-2deg)}}
-@keyframes hcP{from{transform:scale(.88,1.06)}to{transform:none}}
+@keyframes hpF{from{opacity:0}to{opacity:1}}
+@keyframes hpZ{from{transform:scale(1.07)}to{transform:none}}
+@keyframes hcP{from{transform:scale(.92)}to{transform:none}}
 @media(min-width:901px){
- #v-inicio .hp::before{display:none}
- #v-inicio .hp::after{bottom:0;height:8px;background-size:auto}
- #v-inicio .hp-t{width:56%;right:auto}#v-inicio .hp-t h2{max-width:none}#v-inicio .hp-t small{max-width:none;font-size:16px}
- #v-inicio .hp-n.hp-n{right:clamp(20px,4vw,76px);bottom:calc(8px - var(--ph)*.092);width:calc(var(--ph)*.92);height:calc(var(--ph)*.92)}
- #v-inicio .hp-s{left:auto;right:calc(clamp(20px,4vw,76px) + var(--ph)*.96);bottom:8px;zoom:1.2}
- #v-inicio .hp-sky{right:18px;top:18px}
+ #v-inicio .hp{height:var(--ph);max-height:none;aspect-ratio:auto;border-radius:18px;background:#0a0a0c}
+ #v-inicio .hp-n.hp-n{inset:0 0 0 auto;right:0;bottom:0;width:72%;height:100%}
+ #v-inicio .hp-n img{height:auto;width:calc(var(--ph)*1.98);-webkit-mask:linear-gradient(90deg,#0000 4%,#000 42%);mask:linear-gradient(90deg,#0000 4%,#000 42%)}
+ #v-inicio .hp-t{width:58%;right:auto}#v-inicio .hp-t h2{max-width:none}#v-inicio .hp-t small{max-width:none;font-size:16px}
+ html body #v-inicio .hp-go.hp-go{position:absolute;margin:0;left:clamp(24px,2.4vw,40px);bottom:clamp(20px,3.2dvh,36px);width:clamp(170px,15vw,230px);min-height:52px!important;border-radius:12px!important}
  #v-inicio #hzWeek{display:none}
- .hz-rs>.hw{display:block;flex:none;margin:0;padding:0 0 14px;border-bottom:1px solid #ffffff14}
- .hz-rs>.hw .hw-h{margin-bottom:8px}.hz-rs .hw-h b,#v-inicio .hz-rs .hf .hz-tx b,#v-inicio .hz-rs .hc .hz-tx b{font-size:16px!important}
- .hz-rs .hw-r i{height:44px;padding-bottom:14px}.hz-rs .hw-r u{bottom:4px;font-size:11px}.hz-rs .hw-r img{width:32px;height:32px}.hz-rs .hw-r svg{width:15px;height:15px}
+ .hz-rs>.hw{display:block;flex:none;margin:0;padding:0 0 10px;border-bottom:1px solid #ffffff14}
+ .hz-rs>.hw .hw-h{margin-bottom:12px}.hz-rs .hw-h b,#v-inicio .hz-rs .hf .hz-tx b,#v-inicio .hz-rs .hc .hz-tx b{font-size:16px!important}
+ .hz-rs .hw-r{--th:28px}.hz-rs .hw-r i{margin-bottom:18px}.hz-rs .hw-r u{bottom:-16px;font-size:11px}.hz-rs .hw-r img{width:17px;margin-left:-8.5px;bottom:4px}.hz-rs .hw-r svg{width:15px;height:15px}
  #v-inicio .hz-rs{border-top:0}
  .hz-rs .hf{flex:1;min-height:0;max-height:112px;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 38%;align-items:center;gap:16px}
  .hz-rs .hf-h>svg,.hz-rs .hf-t{display:none}.hz-rs .hf-g{height:44px;margin:0 8px 0 0}
- .hz-rs .hc{flex:1;min-height:0;max-height:112px;padding:0;display:flex;align-items:center}.hz-rs .hc-m{display:none}.hz-rs .hc-i{width:56px}.hz-rs .hc-b em{min-height:38px}
+ .hz-rs .hc{flex:1;min-height:0;max-height:112px;padding:0;display:flex;align-items:center}.hz-rs .hc-m{display:none}.hz-rs .hc-i{width:68px}.hz-rs .hc-b em{min-height:38px}
 }
-@media(min-width:901px) and (max-width:1400px){.hp-s img:nth-child(n+2){display:none}}
-@media(min-width:901px) and (max-width:1240px){.hp-s,#v-inicio .hz-rs .hw-h small{display:none}}
-@media(min-width:901px) and (max-width:1120px){.hz-rs>.hf{display:none}}
+@media(min-width:901px) and (max-width:1120px){.hz-rs>.hf{display:none}#v-inicio .hp-n.hp-n{width:40%;-webkit-mask:linear-gradient(90deg,#0000 6%,#000 48%);mask:linear-gradient(90deg,#0000 6%,#000 48%)}}
 @media(min-width:901px) and (max-width:1300px){.hz-rs .hw-h small{display:none}}
-@media(min-width:901px) and (min-height:860px){.hz-rs .hw-r i{height:60px;padding-bottom:18px}.hz-rs .hw-r img{width:42px;height:42px}.hz-rs .hc{max-height:none;flex:none;display:block;padding:14px 0}.hz-rs .hc-m{display:block;margin-top:6px}.hz-rs .hc-m button{min-height:34px;font-size:14px}}
+@media(min-width:901px) and (min-height:860px){.hz-rs>.hw .hw-h{margin-bottom:20px}.hz-rs .hw-r{--th:42px}.hz-rs .hw-r img{width:25px;margin-left:-12.5px}.hz-rs .hf{max-height:150px}.hz-rs .hc{max-height:none;flex:none;display:block;padding:12px 0}.hz-rs .hc-m{display:block;margin-top:6px}.hz-rs .hc-m button{min-height:34px;font-size:14px}}
 </style>
+
 <style id="hz-jogar">
 /* Jogar no celular: mesa com uma partida acontecendo e uma cena para cada modo */
 @media(max-width:899px){
