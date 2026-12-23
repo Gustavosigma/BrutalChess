@@ -4478,8 +4478,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 #pfHSt>div[data-k="2"] span::after{color:var(--br)}
 #v-perfil .pfach small{font-size:12px!important}
 #v-perfil .fx-trempty{background:none!important;padding:0!important;border:0!important;font:400 14px/1.45 var(--font)!important;color:var(--tx2)!important}
-#v-perfil.pfnew .pfcol>.pfsec:not(.pfstart),#v-perfil.pfnew .pfcol>details.pfd:has(#pfBots,#pfTl,#pfNums){display:none!important}
-#v-perfil.pfnew .pfcol:nth-child(2)>.pfsec{display:block!important}
+#v-perfil.pfnew :is(#pvGames,#pvBest,#pvCal,#pfHSt){display:none!important}
 .pfstart[hidden]{display:none!important}
 .pfst-p{margin:0 0 8px;font:400 14px/1.45 var(--font);color:var(--tx2)}
 .pfst-l{display:flex;flex-direction:column}
@@ -5895,19 +5894,28 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
   <!-- PROFILE -->
   <section class="view" id="v-amigos" hidden></section>
   <section class="view" id="v-perfil" hidden>
-   <div class="pfh" id="pfHead"><div class="pfh-id"><button class="pav pfh-av" id="pfAv" type="button" title="Trocar foto" aria-label="Trocar foto">V</button><div class="pfh-txt"><div class="pfh-kick" id="pfLvl">Nível 1</div><h1 id="pfName">Você</h1><div class="pfh-meta" id="pfMeta"></div></div><div class="pfh-act"><button class="btn sm pfcardbtn" id="pfCardBtn" type="button"><svg class="i" data-i="id-card"></svg>Card de jogador</button><button class="btn sm ghost" type="button" data-settings><svg class="i" data-i="palette"></svg><span>Personalizar</span></button></div></div><div class="pfh-xp"><div class="lvl"><span id="pfXpT"></span><span id="pfXpN"></span></div><div class="xpbar"><i id="pfXp"></i></div></div><div class="pfh-st" id="pfHSt"></div></div>
-   
-<div class="pfgrid">
+   <div class="pfh" id="pfHead">
+    <div class="pv-cv" id="pfCover"></div>
+    <div class="pfh-id"><button class="pav pfh-av" id="pfAv" type="button" title="Trocar foto" aria-label="Trocar foto">V</button>
+     <div class="pfh-txt"><h1 id="pfName">Você</h1><div class="pv-u" id="pfLvl"></div></div>
+     <div class="pfh-act"><button class="btn" id="pfShare" type="button"><svg class="i" data-i="share-2"></svg>Compartilhar</button><button class="btn" id="pfEdit" type="button"><svg class="i" data-i="pencil"></svg>Editar perfil</button></div></div>
+    <div class="pfh-meta" id="pfMeta"></div>
+    <div class="pfh-xp"><div class="lvl"><span id="pfXpT"></span><span id="pfXpN"></span></div><div class="xpbar"><i id="pfXp"></i></div></div>
+    <button class="pv-guest" id="pfGuest" type="button" hidden><svg class="i" data-i="cloud-off"></svg><span><b>Você joga sem conta</b><small>Entre para não perder seu progresso e adicionar amigos</small></span><svg class="i" data-i="chevron-right"></svg></button>
+    <div class="pv-rt" id="pfHSt"></div>
+   </div>
+   <div class="pv-ov" id="pfOv"><div class="pv-main"><section class="pv-s" id="pvGames"></section><section class="pv-s" id="pvBest"></section></div><div class="pv-side"><section class="pv-s" id="pvFr"></section><section class="pv-s" id="pvAw"></section><section class="pv-s" id="pvCal"></section></div></div>
+   <div class="pfgrid">
     <div class="pfcol">
      <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="sparkles"></svg>Classificação dos seus lances</h2></div><div class="trophy" id="pfTrophy"></div></section>
      <div class="pfins" id="pfIns"></div>
-     <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="list-checks"></svg>Partidas analisadas</h2></div><div class="list pfgl" id="pfGames"></div></section>
+     <section class="card pfsec" id="pfAll"></section>
      <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="medal"></svg>Recordes pessoais</h2></div><div class="recs" id="pfRec"></div></section>
-     <details class="card pfd"><summary><h2><svg class="i" data-i="swords"></svg>Partidas contra bots</h2></summary><div class="list" id="pfBots" style="max-height:420px;overflow:auto"></div></details>
-     <details class="card pfd"><summary><h2><svg class="i" data-i="history"></svg>Linha do tempo</h2></summary><div id="pfTl"></div></details>
     </div>
     <div class="pfcol">
      <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="award"></svg>Conquistas</h2><span class="tag" id="pfAchN"></span></div><div class="pfach" id="pfAch"></div></section>
+     <details class="card pfd"><summary><h2><svg class="i" data-i="history"></svg>Linha do tempo</h2></summary><div id="pfTl"></div></details>
+     <section class="card pfsec" id="pfLook"><div class="pfsec-h"><h2>Aparência do perfil</h2></div><button class="pv-row" type="button" data-pv="photo"><svg class="i" data-i="user"></svg><span><b>Foto</b><small>Use sua foto ou um avatar</small></span><svg class="i" data-i="chevron-right"></svg></button><button class="pv-row" type="button" data-pv="cover"><svg class="i" data-i="image"></svg><span><b>Capa</b><small>Escolha qual lance seu aparece no topo</small></span><svg class="i" data-i="chevron-right"></svg></button><button class="pv-row" type="button" data-settings><svg class="i" data-i="palette"></svg><span><b>Peças e tabuleiro</b><small>A capa e as miniaturas usam o mesmo tema</small></span><svg class="i" data-i="chevron-right"></svg></button></section>
      <div class="card" id="acct"></div>
      <div class="card"><h2><svg class="i" data-i="trophy"></svg>Ranking</h2><div class="list" id="rankList"><p class="mut small" style="margin:0">Carregando…</p></div></div>
      <details class="card pfd"><summary><h2><svg class="i" data-i="chart-line"></svg>Números</h2></summary><div id="pfNums" class="cnt" style="grid-template-columns:1fr auto"></div></details>
@@ -5929,7 +5937,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="app.js?v=6fbec280"></script>
+<script src="app.js?v=df12184c"></script>
 <script src="push/client.js?v=7d39c2e164af"></script>
 <script src="dev/experience.js?v=2"></script>
 <script src="dev/learning-ui.js?v=7"></script>
@@ -6405,17 +6413,17 @@ html body #botList .bpk.bnx{display:grid!important;grid-template-columns:52px mi
 #v-perfil[data-tab] .pfcol,#v-perfil[data-tab] .pfins{display:contents}
 #v-perfil[data-tab] .pfgrid{display:block;columns:2;column-gap:44px}
 #v-perfil[data-tab] .pfgrid .card{break-inside:avoid;display:none;margin:0 0 26px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
-#v-perfil[data-tab=overview] .pfgrid .card:is([data-g=overview],#piWeek),
 #v-perfil[data-tab=games] .pfgrid .card[data-g=games],
-#v-perfil[data-tab=stats] .pfgrid .card:is([data-g=stats],#piTrend,#piOpen,#piPhase,#piTrain),
+#v-perfil[data-tab=account] .pfgrid .card[data-g=account],
+#v-perfil[data-tab=stats] .pfgrid .card:is([data-g=stats],#piWeek,#piTrend,#piOpen,#piPhase,#piTrain),
 #v-perfil[data-tab=posts] .pfgrid .card[data-g=posts],
 #v-perfil[data-tab=awards] .pfgrid .card[data-g=awards]{display:block}
-#v-perfil:is([data-tab=posts],[data-tab=awards],[data-tab=games]) .pfgrid{columns:1;max-width:760px}
-#v-perfil[data-tab]:not([data-tab=overview]) #bcProfileCoach{display:none}
+#v-perfil:is([data-tab=posts],[data-tab=awards],[data-tab=games]) .pfgrid{columns:1;max-width:820px}
+#v-perfil[data-tab]:not([data-tab=account]) #bcProfileCoach,#v-perfil[data-tab]:not([data-tab=overview]) #pfOv{display:none}
 #v-perfil .pfgrid .card h2>svg{display:none}
 #v-perfil .pfgrid .card h2{font:700 17px/1.3 var(--wm)!important;letter-spacing:-.015em;text-transform:none}
 #v-perfil .pfgrid details.card{border-top:1px solid #ffffff14!important;padding-top:14px!important}
-#v-perfil #pfHead{padding:6px 0 0!important;border:0!important;background:none!important;box-shadow:none!important}
+#v-perfil #pfHead{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 #v-perfil #pfNav{margin:22px 0 24px;padding:0;gap:0;border:0;border-bottom:1px solid #ffffff14;border-radius:0;background:var(--bg);top:0}
 #v-perfil #pfNav button{min-height:46px;padding:0 15px;border-radius:0;background:none;font:600 14px/1 var(--font);color:#9aa5b4}
 #v-perfil #pfNav button[aria-current=true]{background:none;color:#fff;box-shadow:inset 0 -2px 0 #ff8a52}
@@ -6481,6 +6489,123 @@ html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pc
 @media(max-width:900px){#arGrid .arv .fxdt-art{gap:8px}#arGrid .arv .fxdt-art::before,#arGrid .arv .fxdt-art::after{width:32px;height:32px;border-radius:4px;outline-offset:1px;outline-width:2px}}
 @media(min-width:901px){#v-perfil .ix-w{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 #v-perfil #pfTrophy p,#v-perfil #pfTrophy{text-align:left;justify-content:flex-start}
+</style>
+<style id="hz-perfil">
+/* Perfil: capa com um lance seu, números com tendência e seções em linhas finas */
+#v-perfil{--pl:#ffffff14;--pt:#eef1f5;--pm:#9aa5b4;--ok:#8fce4e;--no:#ff7a6b}
+#v-perfil #pfHead{gap:0;margin:0}
+.pv-cv{position:relative;overflow:hidden;aspect-ratio:8/2.1;border-radius:16px;background:#151a21}
+.pv-bd{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(8,1fr)}
+.pv-bd span{aspect-ratio:1;background:var(--lt);position:relative}.pv-bd span.d{background:var(--dk)}
+.pv-bd span.hl::before{content:'';position:absolute;inset:0;background:#26c2a388}
+.pv-bd i{position:absolute;inset:3%;background-size:100% 100%}
+.pv-cv::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0a0d1259 0%,#0a0d1222 38%,#0a0d12d9 100%);pointer-events:none}
+.pv-cap,.pv-cvb{position:absolute;z-index:1;display:flex;align-items:center;gap:8px;min-height:40px;border:0;border-radius:10px;background:#0c1016d1;color:#fff;font:600 13px/1.2 var(--font);cursor:pointer}
+.pv-cap{right:14px;bottom:14px;padding:0 13px 0 9px;max-width:calc(100% - 28px)}.pv-cap img{width:22px;height:22px}.pv-cap b{font-weight:800}
+.pv-cvb{right:14px;top:14px;width:40px;justify-content:center}.pv-cvb svg{width:18px;height:18px}
+#v-perfil .pfh-id{align-items:flex-end;gap:20px;padding:0 24px;margin-top:-52px;position:relative;z-index:2;flex-wrap:nowrap}
+#v-perfil .pfh-av{width:128px!important;height:128px!important;border-radius:22px!important;box-shadow:0 0 0 5px var(--bg)!important;flex:none}
+#v-perfil .pfh-txt{padding-bottom:4px}
+#v-perfil #pfName{font-size:clamp(26px,3vw,36px)!important;line-height:1.15!important}
+.pv-u{margin-top:4px;font:600 15px/1.35 var(--font);color:var(--pm)}
+#v-perfil .pfh-act{align-self:flex-end;flex-direction:row;padding-bottom:4px}
+#v-perfil .pfh-act .btn{height:44px;min-height:44px;padding:0 16px;border-radius:10px!important}
+#v-perfil #pfShare{background:#eef1f5!important;color:#12161c!important;border-color:transparent!important}
+#v-perfil .pfh-meta{margin:20px 0 0;gap:8px 22px;color:var(--pm)}
+#v-perfil .pfh-meta b{color:var(--pt);font-weight:700}
+#v-perfil .pfh-xp{margin-top:18px}
+#v-perfil .pfh-xp .xpbar{height:4px!important}#v-perfil .pfh-xp .xpbar i{background:#f4b73a!important}
+.pv-guest,.pv-row{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 2px;border:0;border-bottom:1px solid #ffffff14;background:none;color:#eef1f5;text-align:left;cursor:pointer;font:inherit}
+.pv-guest[hidden]{display:none}.pv-guest{margin-top:16px;border-top:1px solid #ffffff14}
+:is(.pv-guest,.pv-row)>span{flex:1;min-width:0}:is(.pv-guest,.pv-row) b{display:block;font:700 15px/1.35 var(--font)}:is(.pv-guest,.pv-row) small{display:block;font:500 13px/1.35 var(--font);color:#9aa5b4}
+:is(.pv-guest,.pv-row)>svg{color:#9aa5b4;flex:none}:is(.pv-guest,.pv-row)>svg:last-child{width:17px;height:17px;color:#6f7a89}
+.pv-row:last-child{border-bottom:0}
+/* ratings */
+.pv-rt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+.pv-rt button{display:grid;align-content:start;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:2px 18px;padding:4px 22px;border:0;border-left:1px solid var(--pl);background:none;color:var(--pt);text-align:left;cursor:pointer;min-width:0}
+.pv-rt button:first-child{border-left:0;padding-left:0}
+.pv-rt em{grid-column:1/-1;font:600 14px/1.3 var(--font);color:var(--pm)}
+.pv-rt b{font:800 32px/1.15 var(--wm);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pv-rt small{grid-column:1/-1;font:600 13px/1.35 var(--font);color:var(--pm)}
+.pv-rt svg.pv-sp{width:100%;height:38px;overflow:visible;margin-bottom:4px}
+.pv-sp polyline{fill:none;stroke:#8b97a8;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.up{color:#8fce4e!important}.dn{color:#ff7a6b!important}
+/* seções */
+.pv-ov{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 52px;align-items:start}
+.pv-s{margin:0 0 34px}.pv-s:empty{display:none}
+.pv-h{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:2px}
+#v-perfil .pv-h h2,.pfstart h2{flex:1;margin:0;font:700 17px/1.3 var(--wm)!important;letter-spacing:-.015em;text-transform:none;color:var(--pt)}
+.pfstart h2 svg{display:none}
+.pv-h button,.pv-h a{min-height:44px;padding:0 2px;display:inline-flex;align-items:center;border:0;background:none;color:var(--pm);font:600 14px/1 var(--font);cursor:pointer}
+.pv-g{display:flex;align-items:center;gap:13px;width:100%;min-height:62px;padding:8px 2px;border:0;border-bottom:1px solid #ffffff14;background:none;color:#eef1f5;text-align:left;cursor:pointer}
+.pv-g:last-child{border-bottom:0}
+.pv-a{width:42px;height:42px;border-radius:10px;flex:none;object-fit:cover;display:grid;place-items:center;background:#232a34;color:#c5cdd8;font:700 17px/1 var(--wm)}
+.pv-t{flex:1;min-width:0}.pv-t b,.pv-t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-t b{font:700 15px/1.35 var(--font)}.pv-t b i{font-style:normal;font-weight:600;color:#9aa5b4;margin-left:5px}.pv-t small{font:500 13px/1.4 var(--font);color:#9aa5b4}
+.pv-t small u{text-decoration:none;font-weight:700}
+.pv-g .pv-br{width:20px;height:20px;flex:none}
+.pv-ac{min-width:44px;text-align:right;font:700 15px/1.2 var(--font);font-variant-numeric:tabular-nums}.pv-ac small{display:block;font:500 12px/1.3 var(--font);color:#9aa5b4}
+.pv-m{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;flex:none;font:800 14px/1 var(--font);background:#39424f;color:#dfe5ec}.pv-m.w{background:#7cb342;color:#0d1a05}.pv-m.l{background:#d9483b;color:#fff}
+.pv-e{margin:4px 0 0;font:500 14px/1.5 var(--font);color:#9aa5b4}
+.pv-shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px 0 4px}.pv-shelf::-webkit-scrollbar{display:none}
+.pv-shelf button{flex:none;width:148px;padding:0;border:0;background:none;color:#eef1f5;text-align:left;cursor:pointer;scroll-snap-align:start}
+.pv-shelf .fth{width:148px;height:148px;border-radius:10px}
+.pv-shelf b{display:flex;align-items:center;gap:6px;margin-top:9px;font:700 15px/1.3 var(--font)}.pv-shelf b img{width:18px;height:18px}
+.pv-shelf small{display:block;font:500 13px/1.4 var(--font);color:#9aa5b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-f{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--pl)}.pv-f:last-child{border-bottom:0}.pv-f .pv-g{border:0;flex:1;min-width:0}
+.pv-f .am-av{width:42px;height:42px;flex:none}
+.pv-f>.btn{height:40px;min-height:40px;flex:none;padding:0 13px;border-radius:9px;background:#232a34!important;color:#eef1f5!important;box-shadow:none!important;border:0!important}
+.pv-w{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 13px;align-items:center;padding:11px 2px;border-bottom:1px solid #ffffff14}.pv-w:last-child{border-bottom:0}
+.pv-w>i{grid-row:1/4;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1d232c;color:#7f8a99}.pv-w>i svg{width:19px;height:19px}.pv-w.on>i{background:#f4b73a;color:#2b1d00}
+.pv-w b{font:700 15px/1.35 var(--font);color:#eef1f5}.pv-w small{grid-column:2/4;font:500 13px/1.4 var(--font);color:#9aa5b4}.pv-w em{font:600 13px/1.2 var(--font);color:#9aa5b4;font-variant-numeric:tabular-nums}
+.pv-w u{grid-column:2/4;height:4px;border-radius:4px;background:#232a34;overflow:hidden;margin-top:5px}.pv-w u::before{content:'';display:block;height:100%;width:var(--w);background:#f4b73a;border-radius:4px}
+#v-perfil #pfAch{display:block}.pv-sub{margin:20px 0 2px;font:600 14px/1.3 var(--font);color:#9aa5b4}
+.pv-cal{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin-top:6px}
+.pv-cal i{aspect-ratio:1;border-radius:3px;background:#1a2028}.pv-cal i.on{background:#f4b73a}.pv-cal i.no{background:none}.pv-cal i.now{box-shadow:0 0 0 1.5px #eef1f5}
+.pv-ml{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin-top:8px;font:500 12px/1 var(--font);color:#9aa5b4}.pv-ml span{white-space:nowrap;width:0}
+/* Estatísticas: classificação dos lances em linhas */
+#v-perfil #pfTrophy:not(:has(.fx-trempty)){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 28px!important}
+#v-perfil #pfTrophy>div:not(.fx-trempty){display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;min-height:50px;padding:6px 0!important;border:0!important;border-bottom:1px solid var(--pl)!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important}
+#v-perfil #pfTrophy>div>b{order:3;margin:0 0 0 auto!important;font:700 17px/1.2 var(--wm)!important;font-variant-numeric:tabular-nums}
+#v-perfil #pfTrophy>div>:is(img,svg,.ic){width:24px!important;height:24px!important;margin:0!important;flex:none}
+#v-perfil #pfTrophy>div>span{margin:0!important;font:600 14px/1.25 var(--font)!important;min-width:0}
+/* aba Partidas */
+.pv-sum{display:flex;gap:3px;height:8px;margin:6px 0 10px}.pv-sum i{border-radius:3px;min-width:4px}.pv-sum .w{background:#7cb342}.pv-sum .d{background:#6f7a89}.pv-sum .l{background:#d9483b}
+.pv-leg{display:flex;flex-wrap:wrap;gap:6px 20px;font:500 14px/1.4 var(--font);color:#9aa5b4}.pv-leg b{color:#eef1f5;font-variant-numeric:tabular-nums}
+.pv-fil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px 0 6px}.pv-fil::-webkit-scrollbar{display:none}
+.pv-fil button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:9px;background:none;color:#9aa5b4;font:600 14px/1 var(--font);cursor:pointer}.pv-fil button[aria-pressed=true]{background:#232a34;color:#fff}
+.pv-more{width:100%;margin-top:12px;justify-content:center}
+/* folhas: gráfico, capa, compartilhar, comparação */
+.modal.pv-md{width:min(100%,520px);text-align:left}.modal.pv-md h2{padding:0!important;justify-content:flex-start!important;text-align:left!important;margin:0 44px 4px 0;font:700 20px/1.3 var(--wm);letter-spacing:-.02em;text-transform:none}
+.pv-big{font:800 42px/1.1 var(--wm);letter-spacing:-.035em;color:#eef1f5;font-variant-numeric:tabular-nums}.pv-big small{margin-left:10px;font:600 14px/1 var(--font);letter-spacing:0;color:#9aa5b4}
+.pv-ch{position:relative;height:190px;margin:18px 40px 6px 0;touch-action:pan-y;cursor:crosshair}
+.pv-ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.pv-ch polyline{fill:none;stroke:#ff8a52;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.pv-ch line{stroke:#ffffff14;vector-effect:non-scaling-stroke}
+.pv-ch em{position:absolute;left:calc(100% + 8px);transform:translateY(-50%);font:500 12px/1 var(--font);color:#9aa5b4;font-variant-numeric:tabular-nums}
+.pv-ch u{position:absolute;top:0;bottom:0;width:1px;background:#ffffff40;pointer-events:none}.pv-ch u::after{content:'';position:absolute;left:-4.5px;top:var(--y);width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#ff8a52;box-shadow:0 0 0 2px var(--s1)}
+.pv-3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;padding-top:16px;border-top:1px solid #ffffff14}.pv-3 b{display:block;font:700 20px/1.2 var(--wm);color:#eef1f5}.pv-3 small{font:500 13px/1.4 var(--font);color:#9aa5b4}
+.pv-cvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}.pv-cvs button{padding:0;border:0;background:none;color:#eef1f5;font:600 13px/1.4 var(--font);text-align:left;cursor:pointer}
+.pv-cvs .fth{width:100%;height:auto;aspect-ratio:1;border-radius:10px;margin-bottom:6px}.pv-cvs [aria-pressed=true] .fth{box-shadow:0 0 0 2px var(--s1),0 0 0 4px #ff8a52}
+.pv-id{display:flex;align-items:center;gap:14px;margin:0 44px 18px 0}.pv-id>span:first-child{width:60px;height:60px;border-radius:14px;overflow:hidden;flex:none;display:grid;place-items:center;background:#2a2f37;font:800 24px/1 var(--wm)}.pv-id h2{margin:0!important}.pv-id small{font:500 14px/1.4 var(--font);color:#9aa5b4}
+.pv-qr{width:min(100%,240px);margin:0 auto 18px;border-radius:14px;overflow:hidden}.pv-qr svg{display:block;width:100%}.pv-qr[hidden]{display:none}
+.pv-md .shrow{margin-bottom:8px}
+.pv-vs{margin:18px 0;text-align:center}.pv-vs>div{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;min-height:42px;border-bottom:1px solid #ffffff14;font:500 14px/1.3 var(--font);color:#9aa5b4}.pv-vs>div:last-child{border-bottom:0}
+.pv-vs b{font:600 17px/1.2 var(--wm);color:#9aa5b4;font-variant-numeric:tabular-nums}.pv-vs b.hi{color:#fff;font-weight:800}.pv-vs .hd b{font:600 14px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(hover:hover){.pv-g:hover .pv-t b,.pv-h button:hover,.pv-h a:hover,.pv-rt button:hover em{color:#fff}.pv-rt button:hover polyline{stroke:#ff8a52}}
+.pv-g:active,.pv-row:active,.pv-shelf button:active,.pv-rt button:active{opacity:.7}
+@media(max-width:900px){
+ .pv-cv{aspect-ratio:8/3;border-radius:0;margin-top:-13px;margin-inline:calc(var(--gut,16px)*-1)}
+ #v-perfil .pfh-id{padding:0;margin-top:-34px;gap:14px;flex-wrap:wrap}
+ #v-perfil .pfh-av{width:92px!important;height:92px!important;border-radius:18px!important;box-shadow:0 0 0 4px var(--bg)!important}
+ #v-perfil .pfh-txt{padding:40px 0 0;align-self:flex-end;flex:1 1 0}
+ #v-perfil #pfName{font-size:24px!important}.pv-u{font-size:14px;margin-top:2px}
+ #v-perfil .pfh-act{width:100%;padding:4px 0 0}#v-perfil .pfh-act .btn{flex:1}
+ #v-perfil .pfh-meta{gap:6px 18px;margin-top:16px}
+ .pv-cap{right:10px;bottom:10px;min-height:36px;max-width:calc(100% - 130px)}.pv-cap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pv-cvb{display:none}
+ .pv-rt button{grid-template-columns:1fr;padding:2px 12px;gap:2px}.pv-rt button:last-child{padding-right:0}
+ .pv-rt em{font-size:13px}.pv-rt b{font-size:25px}.pv-rt svg.pv-sp{height:26px;margin:6px 0 4px;order:3}.pv-rt small{order:4}
+ .pv-ov{grid-template-columns:minmax(0,1fr)}
+ .pv-shelf{margin-inline:calc(var(--gut,16px)*-1);padding-inline:var(--gut,16px);scroll-padding-inline:var(--gut,16px)}
+}
 </style>
 <style id="hz-home">
 /* Início: uma decisão principal (jogar), uma lista de treino e o tabuleiro. Cartão só no próximo jogo. */
