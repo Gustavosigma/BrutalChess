@@ -8229,7 +8229,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  const sideP=view.querySelector('.play .side');let pcB=null;if(sideP){pcB=document.createElement('button');pcB.id='pzTrailPc';pcB.type='button';pcB.onclick=()=>{snd('click');show(true);window.scrollTo(0,0)};sideP.insertBefore(pcB,sideP.firstChild)}
  function pcBtn(){if(!pcB)return;const n=S.ps||0;pcB.innerHTML=`<span class="ic">${icon('route')}</span><span class="tx"><b>Trilha</b><small>${pzFase(n).txt}</small></span><span class="ar">${icon('chevron-right')}</span>`}pcBtn();
  let lh='';const chk=()=>{const h=location.hash.replace('#','');if(h==='puzzles'&&lh!=='puzzles')show(innerWidth<981);lh=h};addEventListener('hashchange',chk);setTimeout(chk,300);
- let rz=0;const trailResize=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view.classList.contains('trail')&&!view.hidden)draw()},120)};addEventListener('resize',trailResize,{passive:true});window.visualViewport?.addEventListener('resize',trailResize,{passive:true});
+ let rz=0;const trailResize=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view.classList.contains('trail')&&!view.hidden){if(HOP)HOP=2;else draw()}},120)};addEventListener('resize',trailResize,{passive:true});window.visualViewport?.addEventListener('resize',trailResize,{passive:true});/* a barra de baixo muda de altura depois do primeiro desenho */const br0=$('#bar');if(br0&&window.ResizeObserver)new ResizeObserver(trailResize).observe(br0);
 })();
 /* ===== /pz_trail ===== */
 /* ===== m_amg: aba Amigos (estilo chess.com) — Firestore com login; sem login, lista local por @usuário =====
