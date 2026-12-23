@@ -414,6 +414,7 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Início v3: placar do duelo (`hmRender`, `hmRivals`), sem tabuleiro no celular. Retratos HD com expressões em `av/hd` (`BCHD`), movimento e piscar por `bcActor`/`BCRIG`, reação por `bcReact`. Bots novos `c_*` e Viking novo.
 - 23/12 Aulas: peças próprias (`dev/pecas.py` gera `dev/lesson-art/path/`), casas chanfradas, trilho com marcos e placas de curso; a peça cai na casa ao concluir a aula.
 - 23/12 Bots v3: palco limpo sem quadrados (`hz-bots3`), Personalizado na capa (`cusPanel`/`cusSet`), toque e deslize na capa, expressões por contexto (`avMood`, `bcHiM`, `bcPoke`).
+- 23/12 Aulas minimalistas: peças e ícones vetoriais próprios em `A4PZ`/`A4GF` (saíram `dev/pecas.py` e `dev/lesson-art/path/`), faixa em curva contínua, anel que corre e pode ser arrastado, abertura e fim de aula refeitos.
 - 23/12 Bots v4 (`hz-bots4`): retrato de 96px em círculo grafite, nome e Elo no topo, miniaturas em `av/hd/s` (`bcThumb`), zoom por arte (`BCZ`), troca só com o retrato pronto. As fontes têm 192px: não ampliar retrato acima de ~100px CSS.
 - 23/12 APK novo com chave nova (ambiente `android-release` no GitHub). Até a v86 a chave era outra: o app abre `bcApkSwap` e explica a reinstalação única.
 - 23/12 Início v5 (`hz-home5`): cartaz `.hp` com `av/ui/cavalo.svg`, sem retrato nem foto; modos `.hp-m`; puzzle `.hz-pz`. Abertura da partida com retratos de 112px.
