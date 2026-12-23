@@ -53,16 +53,30 @@ jobs:
           add=a+'''
                       builder.setColor(0xFFE8532F).setShowWhen(false).setCategory(Notification.CATEGORY_PROGRESS);
                       if (Build.VERSION.SDK_INT >= 31) builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
-                      try { int li = getResources().getIdentifier("bc_large", "drawable", getPackageName()); if (li != 0) builder.setLargeIcon(android.graphics.BitmapFactory.decodeResource(getResources(), li)); } catch (Exception e) {}
-                      try { java.util.regex.Matcher pm = java.util.regex.Pattern.compile("(\\\\d{1,3})%").matcher(String.valueOf(title)); if (pm.find()) builder.setProgress(100, Math.min(100, Integer.parseInt(pm.group(1))), false); } catch (Exception e) {}'''
+                      try { java.util.regex.Matcher pm = java.util.regex.Pattern.compile("^(.*?)\\\\s*·\\\\s*(\\\\d{1,3})%$").matcher(String.valueOf(title)); if (Build.VERSION.SDK_INT >= 24 && pm.find()) {
+                          int pct = Math.min(100, Integer.parseInt(pm.group(2))); android.content.res.Resources rs = getResources(); String pk = getPackageName();
+                          for (String nm : new String[] { "bc_progress", "bc_progress_big" }) {
+                              android.widget.RemoteViews v = new android.widget.RemoteViews(pk, rs.getIdentifier(nm, "layout", pk));
+                              v.setTextViewText(rs.getIdentifier("bc_title", "id", pk), pm.group(1)); v.setTextViewText(rs.getIdentifier("bc_pct", "id", pk), pct + "%");
+                              v.setProgressBar(rs.getIdentifier("bc_bar", "id", pk), 100, pct, false);
+                              if (nm.endsWith("big")) { v.setTextViewText(rs.getIdentifier("bc_body", "id", pk), body); builder.setCustomBigContentView(v); } else builder.setCustomContentView(v);
+                          }
+                          builder.setStyle(new Notification.DecoratedCustomViewStyle());
+                      } } catch (Exception e) {}'''
           assert a in s
           open(p,'w').write(s.replace(a,add,1))
           PY
           grep -q FOREGROUND_SERVICE_IMMEDIATE "$J"
           cp google-services.json android/app/google-services.json
+          # notificação de amigos com foto e conversa: nosso serviço no lugar do serviço do plugin
+          cp java/BcMessagingService.java android/app/src/main/java/app/brutalchess/game/
+          sed -i '0,/^dependencies {/s//dependencies {\n    implementation "com.google.firebase:firebase-messaging:23.3.1"/' android/app/build.gradle
+          grep -q 'firebase-messaging:23.3.1' android/app/build.gradle
+          sed -i 's#<manifest xmlns:android="http://schemas.android.com/apk/res/android"#& xmlns:tools="http://schemas.android.com/tools"#' android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <application#' android/app/src/main/AndroidManifest.xml
-          sed -i 's#</application>#    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_bc" />\n        <service android:name="io.capawesome.capacitorjs.plugins.foregroundservice.AndroidForegroundService" android:foregroundServiceType="dataSync" android:stopWithTask="true" android:exported="false" />\n        <receiver android:name="io.capawesome.capacitorjs.plugins.foregroundservice.NotificationActionBroadcastReceiver" android:exported="false" />\n    </application>#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#</application>#    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_bc" />\n        <service android:name="io.capawesome.capacitorjs.plugins.foregroundservice.AndroidForegroundService" android:foregroundServiceType="dataSync" android:stopWithTask="true" android:exported="false" />\n        <receiver android:name="io.capawesome.capacitorjs.plugins.foregroundservice.NotificationActionBroadcastReceiver" android:exported="false" />\n        <service android:name="com.capacitorjs.plugins.pushnotifications.MessagingService" tools:node="remove" />\n        <service android:name=".BcMessagingService" android:exported="false"><intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter></service>\n    </application>#' android/app/src/main/AndroidManifest.xml
           grep -q 'com.google.firebase.messaging.default_notification_icon' android/app/src/main/AndroidManifest.xml
+          grep -q 'BcMessagingService' android/app/src/main/AndroidManifest.xml && grep -q 'xmlns:tools' android/app/src/main/AndroidManifest.xml
           grep -q 'foregroundServiceType="dataSync"' android/app/src/main/AndroidManifest.xml
           R=android/app/src/main/res; rm -rf "$R/mipmap-anydpi-v26" "$R"/mipmap-*/ic_launcher*; cp -r icons/res/* "$R/"
           npx cap sync android

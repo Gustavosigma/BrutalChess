@@ -8449,6 +8449,8 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  async function pub(force){const c=cl();if(!c||(!force&&Date.now()-lastPub<55e3))return;/* antes de o progresso da conta baixar, este aparelho ainda não sabe o nível real */if(typeof CLD!=='undefined'&&CLD.id===c.id&&CLD.fs&&!CLD.loaded)return;lastPub=Date.now();
   try{await c.db.collection('profiles').doc(c.id).set({u:clip(S.uname||'',16),n:clip(S.name||'',24),av:clip(S.avatar&&S.avatar!=='custom'?S.avatar:'',40),pr:Math.round(+S.pr||0),lv:typeof lvlOf==='function'?lvlOf(S.xp||0):1,ps:+S.ps||0,pz:(+S.ps||0)+(+S.pf||0),cr:Math.round(+S.cr||0),sk:typeof streak==='function'?streak():0,g:clip((typeof PL!=='undefined'&&PL.net&&!PL.over&&typeof NETX!=='undefined'&&NETX.code)||'',8),t:Date.now()})}catch(e){}}
  window.frPub=pub;
+ /* foto do perfil para a notificação dos amigos */
+ const pubPic=()=>{const c=cl();if(!c||(CLD.id===c.id&&CLD.fs&&!CLD.loaded))return;try{window.BCPush?.photo?.(S.avatar==='custom'?S.avImg||'':S.avatar?avSrc(S.avatar,'n'):'')}catch(e){}};setInterval(()=>{if(!document.hidden)pubPic()},20e3);
  setInterval(()=>{if(!document.hidden)pub()},60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pub()});
  /* lista para a trilha */
  window.FRT=()=>Object.entries(S.frP||{}).filter(([k,p])=>p&&p.ps!=null&&k.indexOf('u:')!==0).map(([id,p])=>({id,n:p.n||p.u,u:p.u,av:p.av,ps:p.ps}));
@@ -8682,7 +8684,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   g.addEventListener('scroll',()=>{if(!q.value)mark()},{passive:true});
   g.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){recent(b.dataset.e);onPick(b.dataset.e)}});
   full();return el}
- function openChat(id){const c=cl(),p=S.frP[id];if(!c){toast(accountState()==='error'?'Conexão indisponível':hasAccount()?'Conectando à sua conta':'Entre na conta para conversar',hasAccount()?accountHint():'', 'info');return}if(!p){toast('Conversa indisponível','Atualize a lista de amigos e tente de novo.','info');return}
+ function openChat(id){const c=cl(),p=S.frP[id];if(!c){toast(accountState()==='error'?'Conexão indisponível':hasAccount()?'Conectando à sua conta':'Entre na conta para conversar',hasAccount()?accountHint():'', 'info');return}if(!p){toast('Conversa indisponível','Atualize a lista de amigos e tente de novo.','info');return}window.BCPush?.clear?.(id);
   if(A.chatClose)A.chatClose();
   const cid=pair(id,c.id),chat=c.db.collection('chats').doc(cid),ref=chat.collection('m'),sref=chat.collection('s'),nm=esc(p.n||p.u),FV=window.firebase?.firestore?.FieldValue;
   const M=modal(`<div class="am-chat"><div class="am-chd"><button class="am-avb" type="button" data-pf aria-label="Ver perfil de ${nm}">${av(p,isOn(p))}</button><div class="am-nm"><b>${nm}</b><small aria-live="polite"></small></div>${p.u?`<button class="am-hb" type="button" data-ch aria-label="Desafiar ${nm}" title="Desafiar">${icon('swords')}</button>`:''}<button class="am-hb" type="button" data-close aria-label="Fechar conversa">${icon('x')}</button></div><div class="am-mw"><div class="am-msgs" role="log" aria-label="Mensagens com ${nm}" tabindex="0"><div class="em">Carregando conversa…</div></div><button class="am-jump" type="button" hidden>${icon('chevron-down')}Novas<b></b></button></div><div class="am-qr" aria-label="Respostas rápidas">${QR.map(x=>`<button type="button">${esc(x)}</button>`).join('')}</div><form class="am-send"><button class="am-hb" type="button" data-emo aria-label="Emojis" aria-expanded="false">${icon('smile')}</button><textarea rows="1" maxlength="500" placeholder="Mensagem para ${nm}" aria-label="Mensagem" autocomplete="off" enterkeyhint="send"></textarea><button class="am-sb" type="submit" aria-label="Enviar" disabled>${icon('send')}</button></form></div>`,'am-chatm');
@@ -8849,7 +8851,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   try{const B=c.db.batch();B.set(c.db.collection('rl').doc(c.id),{p:t},{merge:true});B.set(c.db.collection('posts').doc(),d);await B.commit();SO.lp=t;save();return true}catch(er){console.warn(er);if(manual)toast('Não publicou','Tente de novo em instantes','info');return false}}
  async function notify(to,k,x,pid,noPush){const c=cl();if(!c||!to||to===c.id||to.indexOf('u:')===0)return;const me=myP(),d={k,f:c.id,u:clip(me.u,16),n:clip(me.n,24),x:clip(x||'',140),t:Date.now()};if(pid)d.p=clip(pid,40);
    // push sai já, em paralelo com o aviso no Firestore (antes: esperava 2 gravações em série)
-   const P=window.BCPush,push=noPush?null:k==='m'?(String(x||'').startsWith('!bc-challenge:')?P?.sendChallenge:P?.sendMessage):k==='a'?P?.sendAccepted:null;if(push)Promise.resolve(push(to)).catch(()=>{});
+   const P=window.BCPush,push=noPush?null:k==='m'?(String(x||'').startsWith('!bc-challenge:')?P?.sendChallenge:P?.sendMessage):k==='a'?P?.sendAccepted:null;if(push)Promise.resolve(push(to,k==='m'&&push===P.sendMessage?x:'')).catch(()=>{});
    try{const r=c.db.collection('nt').doc(to).collection('n');k==='m'?await r.doc('m_'+c.id).set(d):await r.add(d)}catch(e){console.warn('[avisos]',e&&e.code||e)}}
  window.socNotify=notify;window.socBadge=()=>badge();window.socFeedRestart=()=>{if(L.off){feedOff();if(curView==='inicio')feedOn()}};
  window.socSeen=id=>{SO.rd=SO.rd||{};SO.rd[id]=Date.now();saveLocal();badge()};
@@ -9826,8 +9828,8 @@ ${lgT(['Serviço','Quando','O que recebe'],[
  ['Google Fonts e emojis Noto (Google, EUA)','Ao abrir o site','Endereço IP e navegador'],
  ['cdnjs (Cloudflare) e jsDelivr','Ao usar jogo online, QR code, login, ou se o motor local falhar','Endereço IP e navegador'],
  ['Google Firebase: Autenticação e Firestore (Google, EUA)','Só se você <b>criar uma conta ou entrar</b>, com Google ou e-mail e senha','Dados de autenticação gerenciados pelo Firebase, identificador da conta e dados de perfil fornecidos (nome, e-mail e foto, quando disponíveis); uma cópia do seu progresso (o mesmo conteúdo do item 3) para sincronizar entre aparelhos'],
- ['Cloudflare Workers e KV (Cloudflare, rede global)','Só se você ativar avisos de amigos no Android pela aba Amigos','ID token Firebase enviado só para validação e descartado; ID da conta e token técnico do aparelho guardado por até 60 dias. O Worker valida a amizade e aplica limites. A chave privada de envio fica no Cloudflare, nunca no app'],
- ['Firebase Cloud Messaging (Google, EUA)','Quando um amigo envia um desafio ou mensagem e você ativou os avisos no Android','Token FCM do aparelho, aviso genérico e ID do amigo; o texto das mensagens não é enviado'],
+ ['Cloudflare Workers e KV (Cloudflare, rede global)','Se você entrar na conta e usar Amigos','ID token Firebase enviado só para validação e descartado; ID da conta; foto pequena do perfil, mostrada aos seus amigos na notificação, por até 120 dias; token técnico do aparelho por até 60 dias, se ativar as notificações; trecho da mensagem só de passagem, sem guardar. O Worker valida a amizade e aplica limites. A chave privada de envio fica no Cloudflare, nunca no app'],
+ ['Firebase Cloud Messaging (Google, EUA)','Quando um amigo envia um desafio, pedido ou mensagem e você ativou as notificações, no Android ou no navegador','Token FCM do aparelho, nome, foto pequena e ID do amigo e um trecho da mensagem, para mostrar a notificação'],
  ['PeerJS (servidor público de conexão) e WebRTC','Só no jogo online entre pessoas, amigos, arena e espectadores','ID temporário da sala ou seu @usuário e seu IP. O adversário recebe, pela conexão direta, seu IP, apelido, foto de perfil, lances e mensagens do chat'],
  ['Lichess (lichess.org, França)','Ao conectar sua conta (OAuth), jogar no Lichess, ver TV, torneios, explorador de aberturas, avaliação na nuvem e Raio-X','Token de acesso (fica guardado só no aparelho), lances, posições do tabuleiro e nomes de usuário pesquisados'],
  ['Chess.com (API pública, EUA)','Raio-X e importação de partidas','Nome de usuário pesquisado e IP'],
@@ -9888,7 +9890,8 @@ ${lgT(['Onde','Para quê'],[
  ['<code>brutalchess2</code>','Seu progresso e configurações (apelido, foto, nível, partidas, puzzles, aulas, amigos, contas vinculadas)'],
  ['<code>bc_*</code> (vários)','Preferências (voz, fundo, notificações), cache do Raio-X, livro de aberturas, partida em andamento, avaliação do motor, registro técnico anônimo (<code>bc_tele</code>, <code>bc_sid</code>: código aleatório, sem nome)'],
  ['<code>bc_lit</code>','Token do Lichess, só se você conectar a conta'],
-  ['<code>bc_push_registration_v1</code>','Token FCM e ID da conta, só se você ativar avisos de amigos no Android; remoção solicitada ao sair, expiração em até 60 dias se estiver offline'],
+  ['<code>bc_push_registration_v1</code>','Token FCM e ID da conta, só se você ativar as notificações; remoção solicitada ao sair, expiração em até 60 dias se estiver offline'],
+  ['<code>bc_push_photo</code>','Marca de que a foto do perfil já foi enviada para as notificações dos amigos'],
  ['IndexedDB <code>brutalchess</code> e <code>bc-evc</code>','Músicas que você importou e cache de avaliações do motor'],
  ['Cache do navegador (<code>bc-v2</code>, <code>bc-eng-*</code>)','Arquivos do site e do motor Stockfish para abrir mais rápido e offline']])}
 <p>Se você usar <b>Entrar com Google</b>, o Google e o Firebase podem gravar cookies e dados próprios nos domínios deles para manter o login. O Lichess faz o mesmo no site dele durante a autorização.</p>
@@ -9973,7 +9976,7 @@ function lgWipeAsk(){const cloud=typeof CLD!=='undefined'&&CLD.id;
 async function lgWipe(){const out={cloudFail:false};
  try{if(typeof CLD!=='undefined'&&CLD.db&&CLD.id){try{await CLD.db.doc(CLD.pth()).delete()}catch(e){out.cloudFail=true}if(!CLD.fs){try{await CLD.db.doc('ranking/'+CLD.id).delete()}catch(e){}}}}catch(e){}
  try{const t=typeof liTok==='function'&&liTok();if(t)await fetch('https://lichess.org/api/token',{method:'DELETE',headers:{Authorization:'Bearer '+t}}).catch(()=>{})}catch(e){}
- try{await window.BCPush?.unregister?.()}catch(e){}try{if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth)await firebase.auth().signOut()}catch(e){}
+ try{await window.BCPush?.photo?.('')}catch(e){}try{await window.BCPush?.unregister?.()}catch(e){}try{if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth)await firebase.auth().signOut()}catch(e){}
  try{const SL=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SocialLogin;if(SL)await SL.logout({provider:'google'}).catch(()=>{})}catch(e){}
  try{typeof netClose==='function'&&netClose()}catch(e){}
  /* nada mais grava depois daqui (save, telemetria no pagehide etc.) */

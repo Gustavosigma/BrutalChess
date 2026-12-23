@@ -5,6 +5,7 @@
   const STORE = 'bc_push_registration_v1';
   const CHANNEL = 'brutalchess-social';
   const OPTED = 'bc_push_opt';
+  const PHOTO = 'bc_push_photo';
   const REFRESH_MS = 7 * 86400_000;
   const UID_RE = /^[A-Za-z0-9_-]{1,128}$/;
   const CH_RE = /^[a-f0-9-]{36}$/;
@@ -35,7 +36,9 @@
     try { return JSON.parse(localStorage.getItem(STORE) || 'null'); } catch { return null; }
   };
   const saveRecord = value => { try { localStorage.setItem(STORE, JSON.stringify(value)); } catch {} };
-  const fresh = (record, user) => !!(user && record?.uid === user.uid && record.token && Date.now() - (+record.at || 0) < REFRESH_MS);
+  /* APKs from this version on draw the notification themselves (photo, name, conversation). */
+  const rich = () => native() && /\bBrutalChessRich\b/.test(navigator.userAgent);
+  const fresh = (record, user) => !!(user && !!record?.rich === rich() && record?.uid === user.uid && record.token && Date.now() - (+record.at || 0) < REFRESH_MS);
   async function api(path, body, user = authUser()) {
     const base = endpoint();
     if (!base || !user) throw new Error('push_not_configured');
@@ -67,8 +70,8 @@
     const record = loadRecord();
     if (record?.token === value && fresh(record, user)) { resolveRegistration(true); return true; }
     try {
-      await api('/register', { token: value }, user);
-      saveRecord({ token: value, uid: user.uid, at: Date.now(), kind: kind() });
+      await api('/register', rich() ? { token: value, rich: 1 } : { token: value }, user);
+      saveRecord({ token: value, uid: user.uid, at: Date.now(), kind: kind(), rich: rich() });
       resolveRegistration(true);
       return true;
     } catch (error) {
@@ -232,9 +235,9 @@
       return true;
     } catch { return false; }
   }
-  const send = path => async toUid => {
+  const send = path => async (toUid, text) => {
     if (!endpoint() || !authUser() || !UID_RE.test(String(toUid || ''))) return false;
-    try { return await api(path, { toUid }); } catch { return false; }
+    try { return await api(path, text ? { toUid, text: String(text).slice(0, 500) } : { toUid }); } catch { return false; }
   };
   const validPeerId = value => /^brutalchess-u-[a-z0-9_]{3,16}-[a-z0-9]{8,16}$/.test(String(value || ''));
   async function createChallenge(toUid, peerId, tc = 0, inc = 0, fromName = '') {
@@ -262,7 +265,50 @@
     if (!endpoint() || !authUser() || !CH_RE.test(String(challengeId || '')) || !UID_RE.test(String(toUid || ''))) throw new Error('invalid_challenge');
     return api('/challenge/cancel', { id: challengeId, toUid });
   }
+  /* Small copy of the profile picture, shown to friends inside the notification. Uploaded only when it
+     changes, or every 60 days so that it does not expire. An empty source removes it. */
+  let photoWork = null, photoWait = 0;
+  async function photo(src) {
+    const user = authUser();
+    if (!endpoint() || !user || photoWork || Date.now() < photoWait) return false;
+    const key = src ? src.length + ':' + src.slice(-80) : '';
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(PHOTO) || 'null'); } catch {}
+    if (saved?.uid === user.uid && saved.key === key && Date.now() - saved.at < 60 * 86400_000) return true;
+    if (!src && saved?.uid !== user.uid) return true;
+    photoWork = (async () => {
+      let data = '';
+      if (src) {
+        const image = new Image();
+        image.crossOrigin = 'anonymous';
+        image.referrerPolicy = 'no-referrer';
+        await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; setTimeout(reject, 8000); image.src = src; });
+        const canvas = document.createElement('canvas'), side = Math.min(image.naturalWidth, image.naturalHeight);
+        canvas.width = canvas.height = 192;
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#1b2028';
+        context.fillRect(0, 0, 192, 192);
+        context.drawImage(image, (image.naturalWidth - side) / 2, 0, side, side, 0, 0, 192, 192);
+        data = canvas.toDataURL('image/jpeg', .85).split(',')[1] || '';
+        if (!data) return false;
+      }
+      await api('/photo', { data }, user);
+      try { localStorage.setItem(PHOTO, JSON.stringify({ uid: user.uid, key, at: Date.now() })); } catch {}
+      return true;
+    })().catch(() => { photoWait = Date.now() + 600_000; return false; }).finally(() => { photoWork = null; });
+    return photoWork;
+  }
+  /* Reading the conversation in the app also clears its notification. */
+  function clear(uid) {
+    if (!UID_RE.test(String(uid || ''))) return;
+    const tag = 'message-' + uid;
+    try {
+      if (native()) plugin()?.removeDeliveredNotifications({ notifications: [{ id: 0, tag }] }).catch(() => {});
+      else navigator.serviceWorker?.getRegistration().then(reg => reg?.getNotifications({ tag })).then(list => (list || []).forEach(item => item.close())).catch(() => {});
+    } catch {}
+  }
   window.BCPush = {
+    photo, clear,
     enable, unregister, status, kind, permission, opted, activate, createChallenge, listChallenges, challengeStatus, acceptChallenge, declineChallenge, cancelChallenge,
     sendMessage: send('/message'), sendChallenge: send('/challenge'), sendAccepted: send('/accepted'), sendRequest: send('/request'),
     test: () => api('/test', {}),
