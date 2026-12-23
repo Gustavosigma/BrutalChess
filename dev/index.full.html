@@ -13288,7 +13288,7 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  const mt=[];
  if(PL.net){const z=NET.ser;if(z&&(z.w+z.l+z.d))mt.push(`Série <b>${serN(z.w+z.d/2)}–${serN(z.l+z.d/2)}</b>`)}
  else if(!loc){if(o.youWin&&PL.lastStars)mt.push(`<span class="gx-st" aria-label="${PL.lastStars} de 3 estrelas">${[1,2,3].map(i=>`<i class="${i<=PL.lastStars?'on':''}">${icon('star')}</i>`).join('')}</span>`);
-  if(PL.lastDR)mt.push(`Rating <b class="gx-cu" data-to="${S.cr}" data-from="${S.cr-PL.lastDR}">${S.cr}</b> <span class="gx-dr ${PL.lastDR>0?'up':'dn'}">${PL.lastDR>0?'+':'−'}${Math.abs(PL.lastDR)}</span>`);else if(o.youWin&&PL.capped)mt.push(`Rating <b>${S.cr}</b> · máximo neste bot`);else if((PL.helps||0)>0&&!PL.start)mt.push('Sem rating: você usou ajuda')}
+  if(PL.lastDR)mt.push(`Rating <b class="gx-cu" data-to="${S.cr}" data-from="${S.cr-PL.lastDR}">${S.cr}</b> <span class="gx-dr ${PL.lastDR>0?'up':'dn'}">${PL.lastDR>0?'+':'−'}${Math.abs(PL.lastDR)}</span>`);else if(o.youWin&&PL.capped)mt.push(`Rating <b>${S.cr}</b> · máximo`);else if((PL.helps||0)>0&&!PL.start)mt.push('Sem rating: você usou ajuda')}
  const meta=mt.map(x=>`<span>${x}</span>`).join('');
  const vd=!loc&&n>=6,nl=Math.ceil(n/2),chip=(k,t)=>`<div data-k="${k}"><b>–</b><small>${ic(k,14)}${t}</small></div>`;
  const share=n>=4?`<button class="iconbtn ge-ib" type="button" data-fxcard="go" aria-label="Compartilhar" title="Compartilhar">${icon('share-2')}</button>`:'';
@@ -13297,7 +13297,7 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
   <div class="gx-co"><img src="${MASCOT.full||MASCOT.h}" alt=""><p id="gxSay">${vd?'<span class="ge-w">Revendo a partida…</span>':n<6&&!loc?'Partida curta. Na revisão você vê cada lance.':'Na revisão eu mostro onde a partida virou.'}</p></div>
   ${vd?`<div class="ge-n" id="gxChips">${chip('book','De livro')}${chip('inaccuracy','Imprecisões')}${chip('miss','Chances perdidas')}</div>`:''}
   <button class="btn pri wide" id="goAn">Revisão da partida</button>
-  <div class="gx-b"><button class="btn" id="goNew">${loc?'Novo jogo':PL.net?'Nova online':'Novo bot'}</button>${sec}</div>`,'gom ge');geDock(M);document.body.classList.remove('ge-wait');gmKings({res,how:gmHow(o)[0]});
+  <div class="gx-b"><button class="btn" id="goNew">${loc?'Novo jogo':PL.net?'Nova online':'Novo bot'}</button>${sec}</div>`,'gom ge');{const e=M.el.querySelector('.gx-st'),t=M.el.querySelector('.ge-t');if(e&&t){const w=e.parentNode;t.append(e);if(w&&!w.textContent)w.remove()}}geDock(M);document.body.classList.remove('ge-wait');gmKings({res,how:gmHow(o)[0]});
  bcResultCoach(M.el,B,o);
  const q=s=>M.el.querySelector(s);q('#goAn').onclick=()=>{M.close();goAn()};const ga=q('#goAgain');if(ga)ga.onclick=()=>{M.close();goAgain()};const gt=q('#goTr');if(gt)gt.onclick=()=>{M.close();location.hash='torneios'};
  q('#goNew').onclick=()=>{M.close();if(PL.net){netClose();onlineModal()}else{goNew();if(!loc)setTimeout(()=>{const g=mq('#botList');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},120)}};
@@ -16299,7 +16299,7 @@ try{a4Init()}catch(e){console.warn('au4',e)}
  const chk=()=>{if(shown||document.hidden)return;bcBuildNow().then(t=>{if(shown||!t||!bcBuild()||t===bcBuild())return;shown=1;
   /* só recarrega sozinho se a pessoa acabou de abrir ou voltar e ainda não tocou em nada; e uma vez por versão */
   let again=false;try{again=sessionStorage.bcReload===t}catch(e){}
-  try{if(!again&&touched<seen&&document.body.dataset.view!=='jogar'&&!bcBusy()){sessionStorage.bcReload=t;location.reload();return}}catch(e){}const d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#151922;border:1px solid #ff6a3d;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font:600 14px system-ui;color:#fff;box-shadow:0 10px 30px #000a';d.innerHTML='<span style="flex:1">Atualização pronta</span><button style="background:#ff6a3d;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 13px system-ui">Atualizar</button><button style="background:none;border:0;color:#8b95a6;font-size:18px">×</button>';const[b,x]=d.querySelectorAll('button');b.onclick=()=>{d.remove();bcReloadSafe()};x.onclick=()=>d.remove();document.body.appendChild(d)}).catch(()=>{})};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden){seen=Date.now();chk()}});setInterval(chk,10*60e3)})();
+  try{if(!again&&touched<seen&&bcCalm()){sessionStorage.bcReload=t;location.reload();return}}catch(e){}const d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#151922;border:1px solid #ff6a3d;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font:600 14px system-ui;color:#fff;box-shadow:0 10px 30px #000a';d.innerHTML='<span style="flex:1">Atualização pronta</span><button style="background:#ff6a3d;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 13px system-ui">Atualizar</button><button style="background:none;border:0;color:#8b95a6;font-size:18px">×</button>';const[b,x]=d.querySelectorAll('button');b.onclick=()=>{d.remove();bcReloadSafe()};x.onclick=()=>d.remove();document.body.appendChild(d)}).catch(()=>{})};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden){seen=Date.now();chk()}});setInterval(chk,10*60e3)})();
 (()=>{if(!window.Capacitor||!window.BC_APK_VER)return;fetch('https://api.github.com/repos/Gustavosigma/BrutalChess/releases/tags/apk-latest').then(r=>r.json()).then(r=>{const v=+((r.body||'').match(/v=(\d+)/)||[])[1];const a=(r.assets||[])[0];if(!v||!a||v<=window.BC_APK_VER)return;const d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#151922;border:1px solid #ff6a3d;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font:600 14px system-ui;color:#fff;box-shadow:0 10px 30px #000a';d.innerHTML='<span style="flex:1">Nova versão disponível</span><button style="background:#ff6a3d;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 13px system-ui">Atualizar</button><button style="background:none;border:0;color:#8b95a6;font-size:18px">×</button>';const[b,x]=d.querySelectorAll('button');b.onclick=()=>{location.href=a.browser_download_url};x.onclick=()=>d.remove();document.body.appendChild(d)}).catch(()=>{})})();
 
 
@@ -16314,7 +16314,9 @@ function bcAppRow(body){const d=document.createElement('div');d.className='bkapp
 
 /* nunca recarrega no meio de uma partida: espera ela acabar */
 function bcBusy(){try{if(window.__bcBusy)return !!window.__bcBusy();if(typeof PL!=='undefined'&&PL.c&&!PL.over)return true;if(typeof G!=='undefined'&&G.g&&!G.ended)return true}catch(e){}return false}
-function bcReloadSafe(){if(!bcBusy()){location.reload();return}if(window.__bcPend)return;window.__bcPend=1;try{toast('Atualização na fila','O app atualiza sozinho quando a partida ou a análise terminar.','info')}catch(e){}const iv=setInterval(()=>{if(!bcBusy()){clearInterval(iv);setTimeout(()=>location.reload(),2500)}},2000)}
+function bcReloadSafe(){if(!bcBusy()){location.reload();return}if(window.__bcPend)return;window.__bcPend=1;try{toast('Atualização na fila','O app atualiza quando você voltar ao Início.','info')}catch(e){}const go=()=>{if(bcCalm())location.reload()};addEventListener('hashchange',()=>setTimeout(go,450));document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
+/* momento livre: só na tela inicial, sem janela aberta. Resultado, revisão, aula e puzzle nunca somem sozinhos */
+function bcCalm(){return !bcBusy()&&document.body.dataset.view==='inicio'&&!document.querySelector('.modalbg')}
 /* conferir atualização (Configurações) */
 /* versão da página aberta e da publicada: carimbo gravado pelo dev/split.py */
 function bcBuild(){return document.querySelector('meta[name="bc-build"]')?.content||''}
@@ -17877,10 +17879,10 @@ html body .modal.ge{box-sizing:border-box;width:min(100%,400px);max-height:calc(
 .ge .ge-ib{flex:none;width:40px;height:40px;min-height:0;margin:-6px -6px 0 0;padding:0;display:grid;place-items:center;border:0;border-radius:8px;background:none;box-shadow:none;color:#9aa5b4}
 .ge .ge-ib:hover{background:#ffffff0d;color:#fff}.ge .ge-ib svg{width:20px;height:20px}
 .ge .ge-p{margin:8px 0 0;font:500 15px/1.45 var(--font);color:#b9c2ce}.ge .ge-p b{color:#fff;font-weight:700}
-.ge .ge-m{display:inline-flex;flex-wrap:wrap;gap:2px 12px;margin-left:12px}
+.ge .ge-m{display:inline-flex;gap:12px;margin-left:12px}.ge .ge-r:has(.ge-m){white-space:nowrap}
 .ge .ge-m>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .ge .ge-m b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}.ge .ge-m .up{color:#8fc355;font-weight:700}.ge .ge-m .dn{color:#ff7a66;font-weight:700}
-.ge .gx-st{display:inline-flex;gap:2px}.ge .gx-st i{display:inline-flex;color:#3a4150}.ge .gx-st i.on{color:var(--gold)}.ge .gx-st svg{width:16px;height:16px;fill:currentColor}
+.ge .gx-st{display:inline-flex;gap:2px}.ge .ge-t .gx-st{margin-left:9px;vertical-align:-1px}.ge .gx-st i{display:inline-flex;color:#3a4150}.ge .gx-st i.on{color:var(--gold)}.ge .gx-st svg{width:16px;height:16px;fill:currentColor}
 .ge .gx-co{display:flex;align-items:center;gap:10px;margin-top:9px}
 .ge .gx-co>img{width:44px;height:44px;flex:none;object-fit:contain}
 .ge .gx-co>p{flex:1;min-width:0;min-height:44px;display:grid;align-content:center;margin:0;font:500 14px/19px var(--font);color:#dfe4ea}
