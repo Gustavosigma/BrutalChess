@@ -403,3 +403,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12: desempenho 2ª rodada: tela não é mais remedida a cada lance; bot escolhe lance com metade do custo (PERF.md)
 - 23/12 Perfis refeitos (código `pv*` antes de `maxRun` e estilo `hz-perfil` em dev/index.full.html). Novo: `S.crh` (histórico do rating contra bots) e `S.pfCv` (capa). Corrigido: botões de Treino e coleções do Perfil não faziam nada.
 - 23/12: chat com UI otimista, digitando, reações, picker de emojis, prévia/não lidas, banner; push em paralelo, Web Push via sw.js, /test /request /accepted; limites no Durable Object. Regras e Worker aguardam deploy manual
+- 23/12 Rodada 3 de bugs: `loadGame` (0-0, variações, resultado, aviso de corte), botões do Raio-X, Enter em buscar conta, mensagem de falha da busca, editor de posição.
