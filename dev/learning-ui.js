@@ -213,7 +213,7 @@
     function update(){
       const solved=+S.ps||0,level=Math.floor(solved/10)+1,part=solved%10;
       const rank=['Peão','Cavalo','Bispo','Torre','Dama','Rei'][Math.min(5,level-1)];
-      box.innerHTML='<div class="bc-puzzle-level"><span class="bc-level-piece" aria-hidden="true">♞</span><div><small>TRILHA DE PUZZLES</small><h3>Nível '+level+' · '+rank+'</h3><p>'+part+' de 10 puzzles para o próximo nível</p></div></div>'+
+      box.innerHTML='<div class="bc-puzzle-level"><span class="bc-level-piece" aria-hidden="true">♞</span><div><small>Trilha de puzzles</small><h3>Nível '+level+' · '+rank+'</h3><p>'+part+' de 10 puzzles para o próximo nível</p></div></div>'+
         '<div class="bc-route-meter" role="progressbar" aria-label="Progresso do nível" aria-valuemin="0" aria-valuemax="10" aria-valuenow="'+part+'"><i style="width:'+part*10+'%"></i></div>'+
         '<button type="button" class="btn sm ghost bc-puzzle-trail">Ver trilha '+icon('chevron-right')+'</button>';
       box.querySelector('button').onclick=()=>($('#pzTrailPc')||$('#pzToTrail')||$('#pcLvl'))?.click();
