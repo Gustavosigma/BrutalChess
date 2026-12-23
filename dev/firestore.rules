@@ -82,6 +82,27 @@ service cloud.firestore {
         && exists(/databases/$(db)/documents/fr/$(cid))
         && request.resource.data.x is string && request.resource.data.x.size() <= 500
         && request.resource.data.keys().hasOnly(['f','x','t']);
+      // Reações: os dois membros só mexem no próprio emoji em r.{uid}; texto, autor e hora não mudam.
+      allow update: if signed() && request.auth.uid in cid.split('_')
+        && exists(/databases/$(db)/documents/fr/$(cid))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['r'])
+        && request.resource.data.get('r', {}) is map
+        && request.resource.data.get('r', {}).keys().hasOnly(cid.split('_'))
+        && request.resource.data.get('r', {}).diff(resource.data.get('r', {})).affectedKeys().hasOnly([request.auth.uid])
+        && (!(request.auth.uid in request.resource.data.get('r', {}))
+          || (request.resource.data.r[request.auth.uid] is string && request.resource.data.r[request.auth.uid].size() <= 16));
+    }
+
+    // Estado da conversa por membro: rd = última mensagem lida, ty = digitando (ms). Só os dois leem; cada um grava o seu.
+    match /chats/{cid}/s/{uid} {
+      allow read: if signed() && request.auth.uid in cid.split('_')
+        && exists(/databases/$(db)/documents/fr/$(cid));
+      allow create, update: if me(uid) && uid in cid.split('_')
+        && exists(/databases/$(db)/documents/fr/$(cid))
+        && request.resource.data.keys().hasOnly(['rd','ty'])
+        && request.resource.data.get('rd', 0) is int
+        && request.resource.data.get('ty', 0) is int
+        && request.resource.data.get('ty', 0) <= request.time.toMillis() + 60000;
     }
 
     // Limite de escrita por usuário: rl/{uid}.p = último post, .c = último comentário (ms).

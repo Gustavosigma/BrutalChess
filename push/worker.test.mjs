@@ -90,16 +90,19 @@ test('registration has a per-account hourly limit', async () => {
 
 test('challenge refuses non-friends before reading recipient tokens', async () => {
   const oldFetch = globalThis.fetch;
-  let calls = 0;
+  const urls = [];
   globalThis.fetch = async url => {
-    calls++;
+    urls.push(String(url));
     if (String(url).includes('identitytoolkit')) return Response.json({ users: [{ localId: 'alice' }] });
     return new Response('', { status: 404 });
   };
   try {
-    const response = await __test.handle(makeRequest('/challenge', { toUid: 'bob' }), envWith(new FakeKV()));
+    const kv = new FakeKV();
+    kv.values.set('user:bob', JSON.stringify([token]));
+    const response = await __test.handle(makeRequest('/challenge', { toUid: 'bob' }), envWith(kv));
     assert.equal(response.status, 403);
-    assert.equal(calls, 2);
+    assert.equal(urls.some(url => /fcm|oauth2/.test(url)), false);
+    assert.equal(kv.values.has('rate:challenge:alice'), false);
   } finally { globalThis.fetch = oldFetch; }
 });
 
@@ -201,9 +204,118 @@ test('message notifications reach a registered friend without including chat tex
   } finally { globalThis.fetch = oldFetch; }
 });
 
+const serviceEnv = kv => {
+  const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+  return { ...envWith(kv), FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({
+    client_email: 'push@brutalchess.iam.gserviceaccount.com',
+    private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }),
+    project_id: 'brutalchess',
+  }) };
+};
+const fakeGoogle = (sent, docs = {}) => async (url, options = {}) => {
+  const target = String(url);
+  if (target.includes('identitytoolkit')) {
+    const { idToken = '' } = JSON.parse(options.body || '{}');
+    return Response.json({ users: [{ localId: idToken.replace('id-token-for-user-', '') }] });
+  }
+  for (const [part, fields] of Object.entries(docs)) if (target.includes(part)) return fields ? Response.json({ fields }) : new Response('', { status: 404 });
+  if (target.includes('/documents/')) return new Response('', { status: 404 });
+  if (target === 'https://oauth2.googleapis.com/token') return Response.json({ access_token: 'test-access-token', expires_in: 3600 });
+  if (target.includes('fcm.googleapis.com')) { sent.push(JSON.parse(options.body)); return Response.json({ name: 'projects/brutalchess/messages/test' }); }
+  throw new Error(`unexpected URL ${target}`);
+};
+const friends = { fields: { m: { arrayValue: { values: [{ stringValue: 'alice' }, { stringValue: 'bob' }] } } } }.fields;
+
+test('message push names the sender from the profile and carries a web push block', async () => {
+  const oldFetch = globalThis.fetch;
+  const kv = new FakeKV();
+  kv.values.set('user:bob', JSON.stringify([token, token + 'web']));
+  const sent = [];
+  globalThis.fetch = fakeGoogle(sent, { '/documents/fr/': friends, '/documents/profiles/alice': { n: { stringValue: 'Alice <b>' }, u: { stringValue: 'alice' } } });
+  try {
+    const response = await __test.handle(makeRequest('/message', { toUid: 'bob', fromName: 'Spoofed' }), serviceEnv(kv));
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).delivered, 2);
+    assert.equal(sent[0].message.notification.title, 'Alice b');
+    assert.equal(sent[0].message.webpush.headers.Urgency, 'high');
+    assert.match(sent[0].message.webpush.fcm_options.link, /^https:\/\/gustavosigma\.github\.io\/BrutalChess\//);
+    assert.equal(JSON.stringify(sent).includes('Spoofed'), false);
+  } finally { globalThis.fetch = oldFetch; }
+});
+
+test('friend request push requires the pending request from the sender', async () => {
+  const oldFetch = globalThis.fetch;
+  const kv = new FakeKV();
+  kv.values.set('user:bob', JSON.stringify([token]));
+  const sent = [];
+  try {
+    globalThis.fetch = fakeGoogle(sent, { '/documents/freq/': null });
+    assert.equal((await __test.handle(makeRequest('/request', { toUid: 'bob' }), serviceEnv(kv))).status, 403);
+    globalThis.fetch = fakeGoogle(sent, { '/documents/freq/bob_alice': { f: { stringValue: 'alice' }, to: { stringValue: 'bob' } } });
+    const response = await __test.handle(makeRequest('/request', { toUid: 'bob' }), serviceEnv(kv));
+    assert.equal(response.status, 200);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].message.data.type, 'request');
+  } finally { globalThis.fetch = oldFetch; }
+});
+
+test('test push goes only to the caller own devices and is rate limited', async () => {
+  const oldFetch = globalThis.fetch;
+  const kv = new FakeKV();
+  kv.values.set('user:alice', JSON.stringify([token]));
+  kv.values.set('user:bob', JSON.stringify([token + 'bob']));
+  const sent = [];
+  globalThis.fetch = fakeGoogle(sent);
+  try {
+    const env = serviceEnv(kv);
+    const first = await (await __test.handle(makeRequest('/test', {}), env)).json();
+    assert.deepEqual([first.delivered, first.devices], [1, 1]);
+    assert.equal(sent[0].message.token, token);
+    for (let i = 1; i < 6; i++) await __test.handle(makeRequest('/test', {}), env);
+    assert.equal((await __test.handle(makeRequest('/test', {}), env)).status, 429);
+  } finally { globalThis.fetch = oldFetch; }
+});
+
+test('rate limits use the Durable Object when it answers', async () => {
+  const oldFetch = globalThis.fetch;
+  const kv = new FakeKV();
+  const scopes = [];
+  const env = { ...envWith(kv), CHALLENGES: { idFromName: name => name, get: () => ({ async fetch(url, init) {
+    const body = JSON.parse(init.body);
+    scopes.push([new URL(url).pathname, body.ownerUid, body.scope]);
+    return Response.json({ ok: false });
+  } }) } };
+  globalThis.fetch = fakeGoogle([], { '/documents/fr/': friends });
+  try {
+    assert.equal((await __test.handle(makeRequest('/message', { toUid: 'bob' }), env)).status, 429);
+    assert.deepEqual(scopes, [['/rate', 'alice', 'message']]);
+    assert.equal([...kv.values.keys()].some(key => key.startsWith('rate:')), false);
+  } finally { globalThis.fetch = oldFetch; }
+});
+
 test('helpers reject malformed account ids and FCM tokens', () => {
   assert.equal(__test.validUid('alice_123'), true);
   assert.equal(__test.validUid('../alice'), false);
   assert.equal(__test.validToken(token), true);
   assert.equal(__test.validToken('short'), false);
+});
+
+test('ChallengeHub rate counter is atomic per scope and resets after an hour', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { ChallengeHub } = await import('./worker.mjs');
+  const db = new DatabaseSync(':memory:');
+  const kvStore = new Map();
+  const ctx = { storage: {
+    sql: { exec: (query, ...args) => { const stmt = db.prepare(query); const rows = /^\s*SELECT/i.test(query) ? stmt.all(...args) : (stmt.run(...args), []); return { toArray: () => rows }; } },
+    get: async key => kvStore.get(key), put: async (key, value) => { kvStore.set(key, value); },
+  } };
+  const hub = new ChallengeHub(ctx);
+  const call = body => hub.fetch(new Request('https://challenge.internal/rate', { method: 'POST', body: JSON.stringify({ ownerUid: 'alice', actorUid: 'alice', limit: 3, ...body }) })).then(r => r.json());
+  const results = [];
+  for (let i = 0; i < 4; i++) results.push((await call({ scope: 'message' })).ok);
+  assert.deepEqual(results, [true, true, true, false]);
+  assert.equal((await call({ scope: 'challenge' })).ok, true);
+  db.prepare('UPDATE rates SET start = start - 3600000 WHERE scope = ?').run('message');
+  assert.equal((await call({ scope: 'message' })).ok, true);
+  assert.equal((await call({ scope: 'message', actorUid: 'mallory' })).error, 'invalid_rate');
 });

@@ -1,4 +1,4 @@
-# Avisos grátis de amigos no Android
+# Avisos grátis de amigos (Android e navegador)
 
 O app usa Firebase Cloud Messaging (FCM) para entrega e um Cloudflare Worker + KV no plano Free para autenticar o remetente e guardar os tokens dos aparelhos. Não usa Cloud Functions, cartão ou plano pago. O Worker e a URL pública estão configurados em produção. O usuário ativa os avisos pelo botão da aba Amigos no APK.
 
@@ -6,7 +6,8 @@ O app usa Firebase Cloud Messaging (FCM) para entrega e um Cloudflare Worker + K
 
 - O FCM não cobra pela entrega de notificações.
 - O Worker Free inclui 100.000 requisições por dia. O KV Free inclui 100.000 leituras e 1.000 gravações por dia. Ao atingir os limites, chamadas podem falhar; não há upgrade automático de plano.
-- Cada desafio valida a conta e a amizade, consulta os tokens e aplica um limite de 20 desafios por remetente por hora. Mensagens têm limite de 40 avisos por remetente por hora. O rate limit é uma proteção básica; o KV não oferece incremento atômico e não serve como controle financeiro.
+- Cada aviso valida a conta e a amizade (ou o pedido pendente, no caso de pedido de amizade) e aplica limites por remetente por hora: 120 mensagens, 20 desafios, 20 pedidos aceitos, 20 pedidos de amizade e 6 testes. Os contadores ficam no Durable Object do remetente (atômico e sem gastar as 1.000 gravações/dia do KV Free); o KV só é usado como reserva.
+- Endpoints: `/register`, `/unregister`, `/message`, `/challenge`, `/challenge/*`, `/accepted`, `/request` e `/test` (manda um aviso só para os aparelhos da própria conta).
 - Para manter custo zero, mantenha o projeto Firebase no plano Spark e a Cloudflare no Workers Free. O app não muda os planos nem habilita faturamento; se o Firestore chegar à cota grátis do Spark, as operações param até o limite reiniciar. Nenhuma função paga do Firebase é usada.
 
 ## Configuração uma vez, no plano grátis
@@ -32,10 +33,15 @@ O app usa Firebase Cloud Messaging (FCM) para entrega e um Cloudflare Worker + K
 
 8. Publique o site. O APK precisa ter o plugin Android de FCM e `google-services.json` do projeto `brutalchess`; o build Android mais recente já inclui ambos.
 
+## Web Push (site/PWA)
+
+- No navegador, o botão **Ativar avisos** (aba Amigos ou barra da conversa) pede a permissão, registra o `sw.js` e obtém um token FCM com `firebase-messaging-compat` (chave VAPID padrão do FCM; para usar a do projeto, defina `window.BC_PUSH_VAPID_KEY` em `push-config.js` com a chave pública de Firebase Console › Configurações do projeto › Cloud Messaging › Certificados push da Web). O `sw.js` mostra a notificação e, ao tocar, abre a conversa.
+- iPhone só recebe Web Push com o site instalado na Tela de Início (iOS 16.4+).
+
 ## Privacidade e comportamento
 
-- O app só pede a permissão Android quando a pessoa toca em **Ativar avisos**, na aba Amigos. Não pede permissão ao abrir o app nem ao iniciar uma partida.
-- O Worker exige uma sessão válida do Firebase, verifica a amizade no Firestore com as regras existentes e só então envia aviso de desafio ou mensagem. Mensagens comuns têm texto genérico no push: o conteúdo da conversa não é enviado ao FCM. Curtidas e comentários não geram push.
+- O app só pede a permissão quando a pessoa toca em **Ativar avisos** (aba Amigos ou barra da conversa). Não pede permissão ao abrir o app nem ao iniciar uma partida.
+- O Worker exige uma sessão válida do Firebase, verifica a amizade no Firestore com as regras existentes e só então envia aviso de desafio ou mensagem. O push leva só o nome público do remetente (lido do perfil dele pelo Worker): o conteúdo da conversa não é enviado ao FCM. Curtidas e comentários não geram push.
 - O token FCM fica no KV por até 60 dias. O app pede a remoção ao sair; se estiver offline, o token expira em até 60 dias. Tokens que o FCM invalidar são removidos. Se a permissão for negada ou o endpoint ficar vazio, o desafio dentro do app continua funcionando.
 - Ao tocar na notificação, o app abre Amigos e a conversa de quem enviou o desafio ou a mensagem.
 - O Worker permite chamadas apenas a partir de `https://gustavosigma.github.io`. Para trocar o domínio público do app, altere `ORIGIN` em `worker.mjs` e publique de novo.

@@ -1,22 +1,31 @@
-/* Android FCM client. Permission is requested only after the player taps the
-   notification control in Amigos. No permission or network request happens
-   before that explicit opt-in. */
+/* Friend notifications: FCM on the Android APK (Capacitor) and Web Push (FCM) on the site/PWA.
+   Permission is requested only after an explicit tap ("Ativar avisos"). Once granted, the token
+   is re-synced silently on start so it survives SW updates and token rotation. */
 (() => {
   const STORE = 'bc_push_registration_v1';
   const CHANNEL = 'brutalchess-social';
+  const REFRESH_MS = 7 * 86400_000;
+  const UID_RE = /^[A-Za-z0-9_-]{1,128}$/;
+  const CH_RE = /^[a-f0-9-]{36}$/;
   let wired = false;
   let wireWork = null;
   let enableWork = null;
   let registrationWait = null;
+  let lastError = '';
 
   const endpoint = () => String(window.BC_PUSH_ENDPOINT || '').trim().replace(/\/$/, '');
+  const native = () => { try { return !!window.Capacitor?.isNativePlatform?.(); } catch { return false; } };
   const plugin = () => {
     try {
-      if (!window.Capacitor?.isNativePlatform?.()) return null;
+      if (!native()) return null;
       if (window.Capacitor.isPluginAvailable && !window.Capacitor.isPluginAvailable('PushNotifications')) return null;
       return window.Capacitor.Plugins?.PushNotifications || window.Capacitor.registerPlugin?.('PushNotifications') || null;
     } catch { return null; }
   };
+  const webCapable = () => !native() && window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const kind = () => plugin() ? 'native' : webCapable() ? 'web' : '';
+  // iOS Safari only delivers Web Push to a PWA added to the home screen.
+  const iosBrowser = () => /iP(hone|ad|od)/.test(navigator.userAgent) && !(matchMedia('(display-mode: standalone)').matches || navigator.standalone);
   const authUser = () => {
     try { return window.firebase?.apps?.length && window.firebase.auth ? window.firebase.auth().currentUser : null; }
     catch { return null; }
@@ -25,14 +34,11 @@
     try { return JSON.parse(localStorage.getItem(STORE) || 'null'); } catch { return null; }
   };
   const saveRecord = value => { try { localStorage.setItem(STORE, JSON.stringify(value)); } catch {} };
-  const getToken = async user => {
-    if (!user) throw new Error('not_signed_in');
-    return user.getIdToken();
-  };
+  const fresh = (record, user) => !!(user && record?.uid === user.uid && record.token && Date.now() - (+record.at || 0) < REFRESH_MS);
   async function api(path, body, user = authUser()) {
     const base = endpoint();
     if (!base || !user) throw new Error('push_not_configured');
-    const token = await getToken(user);
+    const token = await user.getIdToken();
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
@@ -53,73 +59,133 @@
     registrationWait = null;
     resolve(!!ok);
   }
+  /* KV Free has 1,000 writes/day: only POST when the token changed or the record is a week old. */
   async function registerToken(value) {
     const user = authUser();
-    if (!user || typeof value !== 'string' || value.length < 32) { resolveRegistration(false); return false; }
+    if (!user || typeof value !== 'string' || value.length < 32) { lastError = 'token'; resolveRegistration(false); return false; }
+    const record = loadRecord();
+    if (record?.token === value && fresh(record, user)) { resolveRegistration(true); return true; }
     try {
       await api('/register', { token: value }, user);
-      saveRecord({ token: value, uid: user.uid, at: Date.now() });
+      saveRecord({ token: value, uid: user.uid, at: Date.now(), kind: kind() });
       resolveRegistration(true);
       return true;
-    } catch {
+    } catch (error) {
+      lastError = String(error?.message || 'register');
       resolveRegistration(false);
       return false;
     }
   }
   async function routeFriendActivity(fromUid, type = 'message', challengeId = '') {
-    if (!fromUid || !/^[A-Za-z0-9_-]{1,128}$/.test(String(fromUid))) return;
     if (location.hash !== '#amigos') location.hash = 'amigos';
     await new Promise(resolve => setTimeout(resolve, 350));
-    if (type === 'challenge' && /^[a-f0-9-]{36}$/.test(String(challengeId || ''))) {
-      await window.AMG?.openChallenge?.(challengeId);
+    const amg = window.AMG;
+    if (type === 'request') { if (amg) { amg.A.tab = 'req'; await amg.load?.(); } return; }
+    if (!fromUid || !UID_RE.test(String(fromUid))) return;
+    if (type === 'challenge' && CH_RE.test(String(challengeId || ''))) {
+      await amg?.openChallenge?.(challengeId);
       return;
     }
-    if (window.AMG && !window.AMG.list?.().some(([id]) => id === fromUid)) {
-      try { await window.AMG.load?.(); } catch {}
+    if (amg && !amg.list?.().some(([id]) => id === fromUid)) {
+      try { await amg.load?.(); } catch {}
     }
-    if (type === 'message' && window.AMG?.list?.().some(([id]) => id === fromUid)) window.AMG.openChat(fromUid);
-    else if (typeof window.toast === 'function') window.toast(type === 'challenge' ? 'Desafio recebido' : 'Mensagem recebida', type === 'challenge' ? 'Abra Amigos para ver o convite.' : 'Abra Amigos para encontrar a conversa.', 'info');
+    if (type === 'message' && amg?.list?.().some(([id]) => id === fromUid)) amg.openChat(fromUid);
+  }
+  /* Foreground push: chat messages already arrive through the Firestore listener, so only the rest is shown. */
+  function foreground(data = {}, title = '', body = '') {
+    if (!data.type || data.type === 'message') return;
+    const text = { challenge: ['Desafio recebido', 'Abra Amigos para responder.'], accepted: ['Pedido aceito', 'Vocês agora são amigos.'], request: ['Novo pedido de amizade', 'Veja em Amigos › Pedidos.'], test: ['Avisos funcionando', 'Este aparelho recebe avisos dos amigos.'] }[data.type];
+    if (text) window.toast?.(title || text[0], body || text[1], 'info');
+    if (data.type === 'accepted' || data.type === 'request') window.AMG?.load?.();
   }
   async function wire(p) {
     if (wired) return;
     if (wireWork) return wireWork;
     wireWork = Promise.all([
       p.addListener('registration', event => { registerToken(event?.value); }),
-      p.addListener('registrationError', () => resolveRegistration(false)),
-      p.addListener('pushNotificationReceived', event => {
-        const type = event?.data?.type;
-        if ((type === 'challenge' || type === 'message') && typeof window.toast === 'function') window.toast(type === 'challenge' ? 'Desafio recebido' : 'Nova mensagem', type === 'challenge' ? 'Abra Amigos para responder.' : 'Abra Amigos para conversar.', 'info');
-      }),
-      p.addListener('pushNotificationActionPerformed', event => routeFriendActivity(event?.notification?.data?.fromUid, event?.notification?.data?.type, event?.notification?.data?.challengeId)),
+      p.addListener('registrationError', () => { lastError = 'registration'; resolveRegistration(false); }),
+      p.addListener('pushNotificationReceived', event => foreground(event?.data, event?.title, event?.body)),
+      p.addListener('pushNotificationActionPerformed', event => { const d = event?.notification?.data || {}; routeFriendActivity(d.fromUid, d.type, d.challengeId); }),
     ]).then(() => { wired = true; }).finally(() => { wireWork = null; });
     return wireWork;
   }
-  async function enable() {
+  async function swRegistration() {
+    const reg = await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    return reg;
+  }
+  async function messaging() {
+    const fb = await (window.gaLoad ? window.gaLoad() : Promise.resolve(window.firebase));
+    if (!fb?.messaging) {
+      const version = window.GA?.ver || '10.14.1';
+      await new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = `https://www.gstatic.com/firebasejs/${version}/firebase-messaging-compat.js`;
+        s.async = true; s.onload = resolve; s.onerror = () => { s.remove(); reject(new Error('messaging_sdk')); };
+        document.head.append(s);
+      });
+    }
+    if (!window.firebase?.messaging || (window.firebase.messaging.isSupported && !await window.firebase.messaging.isSupported())) throw new Error('unsupported');
+    return window.firebase.messaging();
+  }
+  async function enableWeb(prompt) {
+    let permission = Notification.permission;
+    if (permission === 'default' && prompt) permission = await Notification.requestPermission();
+    if (permission !== 'granted') { lastError = permission === 'denied' ? 'denied' : 'permission'; return false; }
+    const reg = await swRegistration();
+    const m = await messaging();
+    // Without a project VAPID key the SDK uses FCM's default public key.
+    const options = { serviceWorkerRegistration: reg };
+    if (window.BC_PUSH_VAPID_KEY) options.vapidKey = window.BC_PUSH_VAPID_KEY;
+    const token = await m.getToken(options);
+    return registerToken(token);
+  }
+  async function enableNative(p, prompt) {
+    await wire(p);
+    let permission;
+    try { permission = await p.checkPermissions(); } catch { lastError = 'permission'; return false; }
+    if (permission?.receive !== 'granted') {
+      if (permission?.receive === 'denied' || !prompt) { lastError = permission?.receive === 'denied' ? 'denied' : 'permission'; return false; }
+      try { permission = await p.requestPermissions(); } catch { lastError = 'permission'; return false; }
+      if (permission?.receive !== 'granted') { lastError = 'denied'; return false; }
+    }
+    try { await p.createChannel({ id: CHANNEL, name: 'Amigos do BrutalChess', description: 'Mensagens e convites de partida dos seus amigos.', importance: 4, visibility: 1, vibration: true }); } catch {}
+    const result = new Promise(resolve => {
+      registrationWait = { resolve, timer: setTimeout(() => resolveRegistration(false), 15000) };
+    });
+    // register() is local; registerToken skips the network when the token is unchanged.
+    try { await p.register(); } catch { lastError = 'registration'; resolveRegistration(false); }
+    return result;
+  }
+  async function enable(prompt = true) {
     if (enableWork) return enableWork;
     enableWork = (async () => {
-      const p = plugin(), user = authUser();
-      if (!endpoint() || !p || !user) return false;
-      await wire(p);
-      let permission;
-      try { permission = await p.checkPermissions(); } catch { return false; }
-      if (permission?.receive !== 'granted') {
-        if (permission?.receive === 'denied') {
-          window.toast?.('Notificações bloqueadas', 'Ative as notificações do BrutalChess nas configurações do Android.', 'info');
-          return false;
-        }
-        try { permission = await p.requestPermissions(); } catch { return false; }
-        if (permission?.receive !== 'granted') return false;
-      }
-      try { await p.createChannel({ id: CHANNEL, name: 'Amigos do BrutalChess', description: 'Mensagens e convites de partida dos seus amigos.', importance: 4 }); } catch {}
-      const record = loadRecord();
-      if (record?.uid === user.uid && record.token && Date.now() - (+record.at || 0) < 30 * 86400_000) return true;
-      const result = new Promise(resolve => {
-        registrationWait = { resolve, timer: setTimeout(() => resolveRegistration(false), 15000) };
-      });
-      try { await p.register(); } catch { resolveRegistration(false); }
-      return result;
+      lastError = '';
+      if (!endpoint()) { lastError = 'unconfigured'; return false; }
+      if (!authUser()) { lastError = 'signed_out'; return false; }
+      const p = plugin();
+      try {
+        if (p) return await enableNative(p, prompt);
+        if (webCapable()) return await enableWeb(prompt);
+      } catch (error) { lastError = String(error?.message || 'push_unavailable'); return false; }
+      lastError = 'unsupported';
+      return false;
     })().finally(() => { enableWork = null; });
     return enableWork;
+  }
+  /* on | off | denied | unsupported | ios_install | unconfigured | signed_out */
+  async function status() {
+    const k = kind();
+    if (!endpoint()) return 'unconfigured';
+    if (!k) return iosBrowser() ? 'ios_install' : 'unsupported';
+    const user = authUser();
+    if (!user) return 'signed_out';
+    let permission = 'default';
+    if (k === 'web') permission = Notification.permission;
+    else { try { const r = (await plugin().checkPermissions()).receive; permission = r === 'granted' ? 'granted' : r === 'denied' ? 'denied' : 'default'; } catch {} }
+    if (permission === 'denied') return 'denied';
+    const record = loadRecord();
+    return permission === 'granted' && record?.uid === user.uid && record.token ? 'on' : 'off';
   }
   async function unregister() {
     const p = plugin(), record = loadRecord(), user = authUser();
@@ -128,17 +194,17 @@
       await api('/unregister', { token: record.token }, user);
       try { localStorage.removeItem(STORE); } catch {}
       try { await p?.unregister?.(); } catch {}
+      try { if (!p && window.firebase?.messaging) await window.firebase.messaging().deleteToken(); } catch {}
       return true;
     } catch { return false; }
   }
-  async function sendChallenge(toUid) {
-    if (!endpoint() || !authUser() || !/^[A-Za-z0-9_-]{1,128}$/.test(String(toUid || ''))) return false;
-    try { return await api('/challenge', { toUid }); } catch { return false; }
-  }
-  const validAccountId = value => /^[A-Za-z0-9_-]{1,128}$/.test(String(value || ''));
+  const send = path => async toUid => {
+    if (!endpoint() || !authUser() || !UID_RE.test(String(toUid || ''))) return false;
+    try { return await api(path, { toUid }); } catch { return false; }
+  };
   const validPeerId = value => /^brutalchess-u-[a-z0-9_]{3,16}-[a-z0-9]{8,16}$/.test(String(value || ''));
   async function createChallenge(toUid, peerId, tc = 0, inc = 0, fromName = '') {
-    if (!endpoint() || !authUser() || !validAccountId(toUid) || !validPeerId(peerId)) throw new Error('challenge_unavailable');
+    if (!endpoint() || !authUser() || !UID_RE.test(String(toUid || '')) || !validPeerId(peerId)) throw new Error('challenge_unavailable');
     return api('/challenge/create', { toUid, peerId, tc: Math.max(0, Math.min(5400, Math.round(+tc || 0))), inc: Math.max(0, Math.min(60, Math.round(+inc || 0))), fromName: String(fromName || '').slice(0, 24) });
   }
   async function listChallenges() {
@@ -147,84 +213,53 @@
     return Array.isArray(result.challenges) ? result.challenges : [];
   }
   async function challengeStatus(challengeId, toUid) {
-    if (!endpoint() || !authUser() || !/^[a-f0-9-]{36}$/.test(String(challengeId || '')) || !validAccountId(toUid)) throw new Error('invalid_challenge');
+    if (!endpoint() || !authUser() || !CH_RE.test(String(challengeId || '')) || !UID_RE.test(String(toUid || ''))) throw new Error('invalid_challenge');
     return api('/challenge/status', { id: challengeId, toUid });
   }
   async function acceptChallenge(challengeId, peerId, deviceId) {
-    if (!endpoint() || !authUser() || !/^[a-f0-9-]{36}$/.test(String(challengeId || '')) || !validPeerId(peerId) || !/^[a-z0-9]{8,16}$/.test(String(deviceId || ''))) throw new Error('invalid_challenge');
+    if (!endpoint() || !authUser() || !CH_RE.test(String(challengeId || '')) || !validPeerId(peerId) || !/^[a-z0-9]{8,16}$/.test(String(deviceId || ''))) throw new Error('invalid_challenge');
     return api('/challenge/accept', { id: challengeId, peerId, deviceId });
   }
   async function declineChallenge(challengeId) {
-    if (!endpoint() || !authUser() || !/^[a-f0-9-]{36}$/.test(String(challengeId || ''))) throw new Error('invalid_challenge');
+    if (!endpoint() || !authUser() || !CH_RE.test(String(challengeId || ''))) throw new Error('invalid_challenge');
     return api('/challenge/decline', { id: challengeId });
   }
   async function cancelChallenge(challengeId, toUid) {
-    if (!endpoint() || !authUser() || !/^[a-f0-9-]{36}$/.test(String(challengeId || '')) || !validAccountId(toUid)) throw new Error('invalid_challenge');
+    if (!endpoint() || !authUser() || !CH_RE.test(String(challengeId || '')) || !UID_RE.test(String(toUid || ''))) throw new Error('invalid_challenge');
     return api('/challenge/cancel', { id: challengeId, toUid });
   }
-  async function sendMessage(toUid) {
-    if (!endpoint() || !authUser() || !/^[A-Za-z0-9_-]{1,128}$/.test(String(toUid || ''))) return false;
-    try { return await api('/message', { toUid }); } catch { return false; }
-  }
-  async function mountButton() {
-    if (!endpoint() || !plugin()) return;
-    const header = document.querySelector('#v-amigos .am-hd');
-    if (!header) return;
-    let button = header.querySelector('[data-bc-push]');
-    if (!button) {
-      button = document.createElement('button');
-      button.type = 'button';
-      button.dataset.bcPush = '1';
-      button.className = 'bc-push-cta';
-      button.setAttribute('aria-label', 'Ativar notificações de amigos');
-      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Ativar avisos</span>';
-      header.append(button);
-      button.onclick = async () => {
-        if (!authUser()) {
-          window.toast?.('Entre na conta', 'Entre para ativar avisos de mensagens e desafios.', 'info');
-          window.location.hash = 'perfil';
-          return;
-        }
-        button.disabled = true;
-        const label = button.querySelector('span');
-        if (label) label.textContent = 'Ativando…';
-        let ok = false;
-        try { ok = await enable(); } catch {}
-        button.disabled = false;
-        if (label) label.textContent = ok ? 'Avisos ativos' : 'Ativar avisos';
-        button.classList.toggle('on', ok);
-        if (ok) window.toast?.('Avisos ativados', 'Você receberá desafios e mensagens de amigos mesmo com o app fechado.', 'info');
-      };
-    }
-    if (!authUser()) {
-      button.querySelector('span').textContent = 'Entrar para avisos';
-      button.classList.remove('on');
-      return;
-    }
-    const record = loadRecord();
-    let permitted = false;
-    try { permitted = (await plugin().checkPermissions()).receive === 'granted'; } catch {}
-    if (permitted && record?.uid === authUser()?.uid && record.token) {
-      button.querySelector('span').textContent = 'Avisos ativos';
-      button.classList.add('on');
-      if (Date.now() - (+record.at || 0) > 30 * 86400_000) enable().catch(() => {});
-    } else {
-      button.querySelector('span').textContent = 'Ativar avisos';
-      button.classList.remove('on');
-    }
-  }
-  const style = document.createElement('style');
-  style.textContent = '.bc-push-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid #ffffff16;border-radius:10px;background:#161b22;color:#b9c4d1;font:700 11px/1 var(--font,system-ui);white-space:nowrap}.bc-push-cta svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bc-push-cta.on{border-color:#62bb8b55;color:#8ddcae;background:#163026}.bc-push-cta:disabled{opacity:.65;cursor:wait}@media(max-width:380px){.bc-push-cta{padding:0 7px;font-size:10px}.bc-push-cta svg{width:14px;height:14px}}';
-  document.head.append(style);
   window.BCPush = {
-    enable, unregister, sendChallenge, sendMessage, createChallenge, listChallenges, challengeStatus, acceptChallenge, declineChallenge, cancelChallenge, mountButton,
-    available: () => !!(endpoint() && plugin() && authUser()),
-    registered: () => {
-      const user = authUser(), record = loadRecord();
-      return !!(user && record?.uid === user.uid && record.token && Date.now() - (+record.at || 0) < 30 * 86400_000);
-    },
+    enable, unregister, status, kind, createChallenge, listChallenges, challengeStatus, acceptChallenge, declineChallenge, cancelChallenge,
+    sendMessage: send('/message'), sendChallenge: send('/challenge'), sendAccepted: send('/accepted'), sendRequest: send('/request'),
+    test: () => api('/test', {}),
+    lastError: () => lastError,
+    available: () => !!(endpoint() && kind() && authUser()),
+    registered: () => fresh(loadRecord(), authUser()),
   };
   const startupPlugin = plugin();
   if (startupPlugin) wire(startupPlugin).catch(() => {});
-  if (window.location.hash === '#amigos' || document.body?.dataset?.view === 'amigos') setTimeout(mountButton, 80);
+  if (webCapable()) {
+    navigator.serviceWorker.addEventListener('message', event => {
+      const d = event.data || {};
+      if (d.bcPush) foreground(d.bcPush);
+      if (d.bcOpen) routeFriendActivity(d.bcOpen.fromUid, d.bcOpen.type, d.bcOpen.challengeId);
+    });
+  }
+  // Opened from a web notification while the site was closed.
+  try {
+    const q = new URLSearchParams(location.search), from = q.get('bcFrom'), type = q.get('bcType') || '';
+    if (from || type) {
+      history.replaceState(null, '', location.pathname + location.hash);
+      setTimeout(() => routeFriendActivity(from, type, q.get('bcCh') || ''), 2500);
+    }
+  } catch {}
+  /* Silent re-sync when permission is already granted (no prompt ever happens here). */
+  let resynced = false;
+  const resync = () => {
+    if (resynced || !authUser() || !endpoint()) return;
+    resynced = true;
+    status().then(state => { if (state === 'on') return enable(false); }).catch(() => {});
+  };
+  addEventListener('bc-cloud-state', () => setTimeout(resync, 1500));
+  setTimeout(resync, 8000);
 })();

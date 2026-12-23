@@ -402,3 +402,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Tela dos bots: catálogo contínuo com retratos, palco com fala, próximo desafio (`muxList`/`muxHero`, `<style id="hz-bots">`). Revisão: balão troca com `rvSwap`, selo chega com a peça, rastro no toque, gráfico desenha, carregamento sem estourar (`<style id="hz-review">`).
 - 23/12: desempenho 2ª rodada: tela não é mais remedida a cada lance; bot escolhe lance com metade do custo (PERF.md)
 - 23/12 Perfis refeitos (código `pv*` antes de `maxRun` e estilo `hz-perfil` em dev/index.full.html). Novo: `S.crh` (histórico do rating contra bots) e `S.pfCv` (capa). Corrigido: botões de Treino e coleções do Perfil não faziam nada.
+- 23/12: chat com UI otimista, digitando, reações, picker de emojis, prévia/não lidas, banner; push em paralelo, Web Push via sw.js, /test /request /accepted; limites no Durable Object. Regras e Worker aguardam deploy manual

@@ -85,7 +85,15 @@ async function unregister(uid, token, env) {
   await env.PUSH_TOKENS.delete(index);
 }
 
+/* Rate limits live in the sender's Durable Object: atomic, and they no longer spend the
+   KV Free quota (1,000 writes/day) that every chat message used to consume. KV is the fallback. */
 async function takeRate(env, uid, scope, limit) {
+  if (env.CHALLENGES) {
+    try {
+      const response = await challengeHub(env, uid, '/rate', { actorUid: uid, scope, limit });
+      if (response.ok) return !!(await response.json()).ok;
+    } catch {}
+  }
   const key = `rate:${scope}:${uid}`;
   let current = null;
   try { current = JSON.parse(await env.PUSH_TOKENS.get(key) || 'null'); } catch {}
@@ -108,6 +116,38 @@ async function isFriend(auth, recipientUid) {
   const members = doc?.fields?.m?.arrayValue?.values?.map(item => item.stringValue) || [];
   return members.includes(auth.uid) && members.includes(recipientUid);
 }
+
+async function readDoc(auth, path) {
+  const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/${path}`;
+  const response = await fetch(url, { headers: { authorization: `Bearer ${auth.token}` } });
+  if (!response.ok) return null;
+  return (await response.json().catch(() => null))?.fields || null;
+}
+
+/* Display name comes from the sender's own public profile, never from the request body. */
+async function senderName(auth) {
+  try {
+    const fields = await readDoc(auth, `profiles/${encodeURIComponent(auth.uid)}`);
+    const name = String(fields?.n?.stringValue || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 24);
+    const user = String(fields?.u?.stringValue || '').replace(/[^a-z0-9_]/g, '').slice(0, 16);
+    return name || (user ? '@' + user : '');
+  } catch { return ''; }
+}
+
+/* A friend-request push is allowed only while freq/{to}_{from} exists and belongs to the sender. */
+async function hasRequest(auth, recipientUid) {
+  const fields = await readDoc(auth, `freq/${encodeURIComponent(recipientUid + '_' + auth.uid)}`);
+  return fields?.f?.stringValue === auth.uid && fields?.to?.stringValue === recipientUid;
+}
+
+/* Chat text never goes to FCM: only the sender's public name. */
+const TEXT = {
+  message: name => ({ title: name || 'Nova mensagem', body: name ? 'Mandou uma mensagem para você.' : 'Seu amigo enviou uma mensagem no BrutalChess.' }),
+  challenge: name => ({ title: name ? `${name} desafiou você` : 'Novo desafio de xadrez', body: 'Toque para ver o convite de partida.' }),
+  accepted: name => ({ title: 'Pedido aceito', body: name ? `${name} agora é seu amigo no BrutalChess.` : 'Vocês agora são amigos no BrutalChess.' }),
+  request: name => ({ title: 'Novo pedido de amizade', body: name ? `${name} quer ser seu amigo no BrutalChess.` : 'Alguém quer ser seu amigo no BrutalChess.' }),
+  test: () => ({ title: 'Avisos funcionando', body: 'Este aparelho vai receber mensagens e desafios dos amigos.' }),
+};
 
 async function accessToken(env) {
   if (cachedAccessToken && cachedAccessToken.expires > Date.now() + 30_000) return cachedAccessToken.value;
@@ -135,16 +175,15 @@ async function accessToken(env) {
 
 async function sendActivity(type, fromUid, recipientUid, token, env, extra = {}) {
   const bearer = await accessToken(env);
-  const isMessage = type === 'message';
+  const text = (TEXT[type] || TEXT.message)(extra.name || '');
   const response = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT_ID}/messages:send`, {
     method: 'POST', headers: { authorization: `Bearer ${bearer}`, 'content-type': 'application/json' },
     body: JSON.stringify({ message: {
       token,
-      notification: isMessage
-        ? { title: 'Nova mensagem', body: 'Seu amigo enviou uma mensagem no BrutalChess.' }
-        : { title: 'Novo desafio de xadrez', body: 'Seu amigo chamou você para uma partida.' },
+      notification: text,
       data: { type, fromUid, route: 'amigos', ...(validChallengeId(extra.challengeId) ? { challengeId: extra.challengeId } : {}) },
-      android: { priority: 'high', notification: { channel_id: 'brutalchess-social', sound: 'default', tag: `${type}-${fromUid}` } },
+      android: { priority: 'high', notification: { channel_id: 'brutalchess-social', sound: 'default', color: '#ff5a3a', tag: `${type}-${fromUid}` } },
+      webpush: { headers: { Urgency: 'high', TTL: '86400' }, fcm_options: { link: `${ORIGIN}/BrutalChess/#amigos` } },
     } }),
   });
   if (response.ok) return true;
@@ -153,8 +192,11 @@ async function sendActivity(type, fromUid, recipientUid, token, env, extra = {})
   if (response.status === 404 || codes.includes('UNREGISTERED')) await unregister(recipientUid, token, env);
   return false;
 }
-const sendChallenge = (fromUid, recipientUid, token, env) => sendActivity('challenge', fromUid, recipientUid, token, env);
-const sendMessage = (fromUid, recipientUid, token, env) => sendActivity('message', fromUid, recipientUid, token, env);
+async function sendAll(type, fromUid, recipientUid, tokens, env, extra = {}) {
+  if (!tokens.length) return 0;
+  const results = await Promise.all(tokens.map(token => sendActivity(type, fromUid, recipientUid, token, env, extra).catch(() => false)));
+  return results.filter(Boolean).length;
+}
 
 async function challengeHub(env, ownerUid, path, body) {
   if (!env.CHALLENGES) throw new Error('challenges_not_configured');
@@ -176,6 +218,7 @@ export class ChallengeHub {
       accepted_peer TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
       expires_at INTEGER NOT NULL
     )`);
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS rates (scope TEXT PRIMARY KEY, start INTEGER NOT NULL, count INTEGER NOT NULL)');
   }
   async fetch(request) {
     let data;
@@ -188,6 +231,14 @@ export class ChallengeHub {
     const actor = data.actorUid;
     const path = new URL(request.url).pathname;
     const now = Date.now();
+    if (path === '/rate') {
+      if (actor !== ownerUid || !/^[a-z]{1,16}$/.test(data.scope || '') || !Number.isInteger(data.limit) || data.limit < 1) return json({ error: 'invalid_rate' }, 400);
+      const row = this.ctx.storage.sql.exec('SELECT start,count FROM rates WHERE scope = ?', data.scope).toArray()[0];
+      const fresh = !row || now - row.start >= 3600_000;
+      if (!fresh && row.count >= data.limit) return json({ ok: false });
+      this.ctx.storage.sql.exec('INSERT OR REPLACE INTO rates (scope,start,count) VALUES (?,?,?)', data.scope, fresh ? now : row.start, fresh ? 1 : row.count + 1);
+      return json({ ok: true });
+    }
     if (path === '/offer') {
       if (data.toUid !== ownerUid || !validUid(actor) || actor === ownerUid || !validChallengeId(data.id) || !validPeerId(data.peerId)
         || !Number.isInteger(data.tc) || data.tc < 0 || data.tc > 5400 || !Number.isInteger(data.inc) || data.inc < 0 || data.inc > 60) return json({ error: 'invalid_challenge' }, 400);
@@ -269,8 +320,8 @@ async function handle(request, env) {
       if (!made.ok) return json({ error: 'challenge_unavailable' }, 503);
       let delivered = 0;
       try {
-        const tokens = await readTokens(env, toUid);
-        for (const token of tokens) if (await sendActivity('challenge', auth.uid, toUid, token, env, { challengeId })) delivered++;
+        const [tokens, name] = await Promise.all([readTokens(env, toUid), senderName(auth)]);
+        delivered = await sendAll('challenge', auth.uid, toUid, tokens, env, { challengeId, name: name || String(body.fromName || '').slice(0, 24) });
       } catch {}
       return json({ ok: true, challengeId, delivered });
     }
@@ -287,18 +338,21 @@ async function handle(request, env) {
     if (op === '/cancel') return challengeHub(env, toUid, '/cancel', { actorUid: auth.uid, id: body.id });
     return json({ error: 'not_found' }, 404);
   }
-  const type = path === '/challenge' ? 'challenge' : path === '/message' ? 'message' : '';
+  if (path === '/test') {
+    if (!await takeRate(env, auth.uid, 'test', 6)) return json({ error: 'rate_limited' }, 429);
+    const tokens = await readTokens(env, auth.uid);
+    return json({ ok: true, delivered: await sendAll('test', auth.uid, auth.uid, tokens, env), devices: tokens.length });
+  }
+  const type = { '/challenge': 'challenge', '/message': 'message', '/accepted': 'accepted', '/request': 'request' }[path] || '';
   if (!type) return json({ error: 'not_found' }, 404);
   const recipientUid = body?.toUid;
   if (!validUid(recipientUid) || recipientUid === auth.uid) return json({ error: 'invalid_recipient' }, 400);
-  if (!await isFriend(auth, recipientUid)) return json({ error: 'friendship_required' }, 403);
-  if (!await takeRate(env, auth.uid, type, type === 'message' ? 40 : 20)) return json({ error: 'rate_limited' }, 429);
+  // Permission check and sender name run in parallel: one round trip less per push.
+  const [allowed, name] = await Promise.all([type === 'request' ? hasRequest(auth, recipientUid) : isFriend(auth, recipientUid), senderName(auth)]);
+  if (!allowed) return json({ error: type === 'request' ? 'request_required' : 'friendship_required' }, 403);
+  if (!await takeRate(env, auth.uid, type, { message: 120, challenge: 20, accepted: 20, request: 20 }[type])) return json({ error: 'rate_limited' }, 429);
   const tokens = await readTokens(env, recipientUid);
-  if (!tokens.length) return json({ ok: true, delivered: 0 });
-  let delivered = 0;
-  const send = type === 'message' ? sendMessage : sendChallenge;
-  for (const token of tokens) if (await send(auth.uid, recipientUid, token, env)) delivered++;
-  return json({ ok: true, delivered });
+  return json({ ok: true, delivered: await sendAll(type, auth.uid, recipientUid, tokens, env, { name }) });
 }
 
 export default {

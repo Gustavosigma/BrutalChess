@@ -1,5 +1,5 @@
 /* BrutalChess: cache offline + atualização em segundo plano */
-const C='bc-v18';
+const C='bc-v19';
 /* CacheStorage só deve guardar recursos públicos da interface. */
 const ASSET=/\.(?:html|js|css|wasm|json|webp|png|jpe?g|svg|woff2?|ttf|mp3|ogg|ico|webmanifest)$/i;
 const PRIVATE=/(?:^|\/)(?:api|jobs?|analysis|analyses|import)(?:\/|$)/i;
@@ -15,5 +15,15 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   e.respondWith(fetch(r,{cache:'no-store'}).then(x=>{void store(r,x,u);return x}).catch(()=>caches.match(r).then(x=>x||caches.match('index.html'))));return}
  if(!ASSET.test(u.pathname)||PRIVATE.test(u.pathname))return;
  e.respondWith(caches.match(r).then(hit=>{const net=fetch(r).then(x=>{void store(r,x,u);return x}).catch(()=>hit);return hit||net}))});
+/* Web Push (FCM): avisos de amigos com o site fechado. O texto da conversa nunca vem no push. */
+const APP=new URL('./',self.registration.scope).href;
+self.addEventListener('push',e=>{let p={};try{p=e.data?e.data.json():{}}catch(x){}const d=p.data||{},n=p.notification||{};
+ if(!/^(message|challenge|accepted|request|test)$/.test(d.type||''))return;
+ e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{
+  /* com o app visível, ele mesmo mostra o aviso (sem duplicar) */
+  const live=list.find(c=>c.visibilityState==='visible'&&c.url.startsWith(APP));if(live&&d.type!=='test'){live.postMessage({bcPush:d});return}
+  return self.registration.showNotification(String(n.title||'BrutalChess').slice(0,80),{body:String(n.body||'').slice(0,160),icon:APP+'fenrir.png',tag:d.type+'-'+(d.fromUid||''),renotify:true,data:d})}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const d=e.notification.data||{},q=/^[A-Za-z0-9_-]{1,128}$/.test(d.fromUid||'')?'?bcFrom='+encodeURIComponent(d.fromUid)+'&bcType='+encodeURIComponent(d.type||'')+(/^[a-f0-9-]{36}$/.test(d.challengeId||'')?'&bcCh='+d.challengeId:''):'',url=APP+q+'#amigos';
+ e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{const c=list.find(x=>x.url.startsWith(APP));if(c){c.postMessage({bcOpen:d});return c.focus()}return self.clients.openWindow(url)}))});
 
 
