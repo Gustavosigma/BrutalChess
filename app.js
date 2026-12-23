@@ -8198,7 +8198,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
    br=mob&&bar?bar.getBoundingClientRect():null,bs=mob&&bar?getComputedStyle(bar):null,
    barVisible=!!(br&&bs&&bs.display!=='none'&&bs.visibility!=='hidden'&&br.height>0&&br.top<viewportH),bottom=barVisible?Math.max(0,Math.min(viewportH,bs.position==='fixed'?viewportH-br.height:br.top)):viewportH;
   if(mob){box.style.boxSizing='border-box';box.style.width=Math.round(dw)+'px';box.style.marginRight='0';const ml=parseFloat(getComputedStyle(box).marginLeft)||0,left=box.getBoundingClientRect().left;box.style.marginLeft=(ml-left)+'px'}else{box.style.width='';box.style.marginLeft='';box.style.marginRight='';box.style.boxSizing=''}
-  const bt=mob?Math.max(0,box.getBoundingClientRect().top):0,H=mob?Math.max(0,Math.floor(bottom-bt)):Math.min(980,Math.max(560,innerHeight-48));box.style.height=H+'px';box.classList.toggle('short',H<600);
+  /* offsetTop ignora a animação de entrada da tela, que desloca a caixa */let ot=-scrollY;for(let e=box;e;e=e.offsetParent)ot+=e.offsetTop;const bt=mob?Math.max(0,ot):0,H=mob?Math.max(0,Math.floor(bottom-bt)):Math.min(980,Math.max(560,innerHeight-48));box.style.height=H+'px';box.classList.toggle('short',H<600);
   /* só anima o avanço feito nesta sessão */
   const prev=last==null?n:last,from=n>prev&&n-prev<=3?prev:n,F0=pzFase(Math.min(from,n)),rt=$('#pzRating')?$('#pzRating').textContent:'',keep=W2&&W2._n===n&&W2._w===box.clientWidth?W2.y():null;
   if(W2){W2.para();W2=null}
@@ -8229,7 +8229,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  const sideP=view.querySelector('.play .side');let pcB=null;if(sideP){pcB=document.createElement('button');pcB.id='pzTrailPc';pcB.type='button';pcB.onclick=()=>{snd('click');show(true);window.scrollTo(0,0)};sideP.insertBefore(pcB,sideP.firstChild)}
  function pcBtn(){if(!pcB)return;const n=S.ps||0;pcB.innerHTML=`<span class="ic">${icon('route')}</span><span class="tx"><b>Trilha</b><small>${pzFase(n).txt}</small></span><span class="ar">${icon('chevron-right')}</span>`}pcBtn();
  let lh='';const chk=()=>{const h=location.hash.replace('#','');if(h==='puzzles'&&lh!=='puzzles')show(innerWidth<981);lh=h};addEventListener('hashchange',chk);setTimeout(chk,300);
- let rz=0;const trailResize=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view.classList.contains('trail')&&!view.hidden){if(HOP)HOP=2;else draw()}},120)};addEventListener('resize',trailResize,{passive:true});window.visualViewport?.addEventListener('resize',trailResize,{passive:true});/* a barra de baixo muda de altura depois do primeiro desenho */const br0=$('#bar');if(br0&&window.ResizeObserver)new ResizeObserver(trailResize).observe(br0);
+ let rz=0;const trailResize=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view.classList.contains('trail')&&!view.hidden){if(HOP)HOP=2;else draw()}},120)};addEventListener('resize',trailResize,{passive:true});window.visualViewport?.addEventListener('resize',trailResize,{passive:true});/* o topo e a barra de baixo mudam de altura depois do primeiro desenho */if(window.ResizeObserver){const ro=new ResizeObserver(trailResize);document.querySelectorAll('#bar,header').forEach(e=>ro.observe(e))}
 })();
 /* ===== /pz_trail ===== */
 /* ===== m_amg: aba Amigos (estilo chess.com) — Firestore com login; sem login, lista local por @usuário =====
