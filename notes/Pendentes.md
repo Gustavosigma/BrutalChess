@@ -161,7 +161,10 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 23/12 Dono: tirar o que ainda tiver cara de IA (geral; bots, abertura, análise, aulas e feed estão com outras threads).
 - [x] 23/12 Dono: artes novas do Musashi e do Moai (igualar roupa e fundo) e interação com os bots mais bonita e fluida.
 - [x] 23/12 Dono: tirar o que ainda tiver cara de IA (geral; bots, abertura, análise, aulas e feed estão com outras threads).
+- [x] 23/12 Dono: tela Jogar "feia e sem graça" → cenário ilustrado com partida animada e um desenho por modo. Falta ele avaliar.
+- [ ] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
 - [ ] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
 - [x] 23/12 Dono: mais animações nas aulas e ao avançar no caminho; mais detalhado e profissional.
 - [x] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
 - [x] 23/12 Dono: "Não gostei dessa tela de iniciando a partida… tem que ser algo muito foda" → abertura em 3D: bot do outro lado da mesa, peças 3D caindo, câmera sobe até o tabuleiro
+- [x] 23/12 Dono: Início mais interessante, com agentes estudando, e muitas variações do "Hora da revanche" → Início v6: cartaz com cenas de peças e 221 mensagens por momento, semana em casas, baú com missões e saldo de material da última partida. Notificações com a outra thread.
