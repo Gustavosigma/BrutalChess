@@ -427,3 +427,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Fluidez geral: marcadores `data-hz` no lugar de `html/body/main:has()`, miniaturas do Personalizar sob demanda.
 - 23/12 Cara de IA: bloco `hz-acabamento` no fim de `dev/index.full.html` (laranja `--ac-pri`, `.cb` sem borda lateral, avisos cobrindo o topo, Damas/Torneios/Assistir/Minigames/Arena). `tvOff()` trata a TV sem conexão.
 - 23/12 Início no PC (`hz-pc`, só a partir de 901px): cartaz `--ph`, dois tabuleiros iguais `--bs` e lista `.hz-rs`; véu quando há imagem de fundo (`body.cbg`).
+
+- 23/12: fim de partida, desistir e abortar refeitos num painel único (`geHead`, `geDock`, `quitSheet`, estilo `hz-fim`); marcas do mate e da vitória redesenhadas; primeiro lance com contagem e aborto automático (`fmLimit`: 15/20/60 s no pareamento, 5 min por link). Teste: `tests/partida/aborto.js`

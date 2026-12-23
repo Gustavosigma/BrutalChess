@@ -5153,7 +5153,7 @@ function fmTick(){const T=fmLimit(),n=T?PL.c.history().length:0,now=Date.now();i
  if(PL.net||mine){if(left<=(mine?0:-FM_GRACE)&&(mine||now-(PUX.fmW||0)>5000)){puxAbort('time');return}}
  const s=Math.max(0,Math.ceil(left/1000)),row=$('#plTop').dataset.side===side?$('#plTop'):$('#plBot');document.querySelectorAll('.pux-fm').forEach(x=>{if(x.parentElement!==row)x.remove()});if(!row||!PL.net&&!mine)return;
  let e=row.querySelector('.pux-fm');if(!e){e=document.createElement('span');e.className='pux-fm';e.setAttribute('role','timer');e.innerHTML='<small></small><b></b>';const c=row.querySelector('.clock');c?row.insertBefore(e,c):row.appendChild(e)}
- const a=mine?'Faça seu lance':'Esperando o lance',b=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),A=e.firstChild,Bt=e.lastChild;if(A.textContent!==a)A.textContent=a;if(Bt.textContent!==b)Bt.textContent=b;e.title='Sem o primeiro lance, a partida é abortada';e.classList.toggle('low',mine&&s<=10);
+ const a=mine?'Sua vez':'Aguardando',b=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),A=e.firstChild,Bt=e.lastChild;if(A.textContent!==a)A.textContent=a;if(Bt.textContent!==b)Bt.textContent=b;e.title='Sem o primeiro lance, a partida é abortada';e.classList.toggle('low',mine&&s<=10);
  if(mine&&s<=5&&s>0&&!PUX.fmS){PUX.fmS=1;snd('notify')}}
 /* avisa o outro lado; versões antigas entendem como desistência antes do 1º lance, que também aborta */
 function puxTell(who,side){const m={t:'resign',ab:who,s:side},C=NET.conn;if(C&&C.open)try{C.send(m)}catch(e){}NET.term=m}
@@ -7141,7 +7141,7 @@ try{gxSeq(M.el)}catch(e){}
  try{vdPaint()}catch(e){}
  /* se o veredito não chegar (motor indisponível), o Fenrir não fica "pensando" para sempre */
  if(vd)setTimeout(()=>{const el=M.el.querySelector('#gxSay');if(el&&(!VD.st||VD.st.wait)){el.textContent='Na revisão eu mostro onde a partida virou.'}},30000);
- {const bg=M.el.closest('.modalbg')||M.el;if(bg&&!(S.tips&&S.tips.rev)){const mo=new MutationObserver(()=>{if(bg.isConnected)return;mo.disconnect();setTimeout(()=>{if(curView!=='jogar')return;const t=[...document.querySelectorAll('#v-jogar button')].find(b=>/Revis/.test(b.textContent)&&b.getBoundingClientRect().width>4);if(t)muxTip('rev',t,'<b>Revisão</b>: veja lance a lance onde a partida virou.',{force:1})},450)});mo.observe(document.body,{childList:true})}}return M}
+ {const bg=M.el.closest('.modalbg')||M.el;if(bg&&!(S.tips&&S.tips.rev)){const mo=new MutationObserver(()=>{if(bg.isConnected)return;mo.disconnect();setTimeout(()=>{if(curView!=='jogar'||!PL.over||document.querySelector('.modalbg'))return;const t=[...document.querySelectorAll('#v-jogar button')].find(b=>/Revis/.test(b.textContent)&&b.getBoundingClientRect().width>4);if(t)muxTip('rev',t,'<b>Revisão</b>: veja lance a lance onde a partida virou.',{force:1})},450)});mo.observe(document.body,{childList:true})}}return M}
 /* fim de partida: o Fenrir fala uma frase e os 3 números chegam juntos */
 /* a janela já abre no tamanho final; só o rating conta, e os números entram no lugar reservado */
 function gxSeq(m){const cu=m.querySelector('.gx-cu');if(!cu||muxCalm())return;const a=+cu.dataset.from,b=+cu.dataset.to,t0=performance.now()+320,D=700;cu.textContent=a;

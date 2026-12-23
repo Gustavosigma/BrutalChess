@@ -25,10 +25,11 @@ const falso=()=>{const bc=new BroadcastChannel('peer');window.Peer=class{constru
  const cor=async s=>await s.A.ev('PL.you')==='w'?[s.A,s.B]:[s.B,s.A];
  const T=[
  async()=>{const s=await sala();await fila(s,1);const [W,N]=await cor(s);ok('pareamento 1+0: 15 s',await W.ev('fmLimit()')===15&&await N.ev('fmLimit()')===15,await W.ev('fmLimit()'));
-  await espera(300);ok('contagem aparece dos dois lados',/^Faça seu lance0:1\d/.test(await marca(W))&&/^Esperando o lance0:1\d/.test(await marca(N)),await marca(W)+' / '+await marca(N));
+  await espera(300);ok('contagem aparece dos dois lados',/^Sua vez0:1\d/.test(await marca(W))&&/^Aguardando0:1\d/.test(await marca(N)),await marca(W)+' / '+await marca(N));
+  if(process.env.SHOT)await W.screenshot({path:process.env.SHOT});
   const t=await ate(W,'PL.over',16000);await espera(500);const a=await fim(W),d=await fim(N);ok('sem lance, aborta sozinha',t>12000&&/Você não fez/.test(a),t+' '+a);ok('o outro lado vê o mesmo',/^aborted\|\S+ não fez/.test(d),d);await s.c.close()},
  async()=>{const s=await sala();await fila(s,3);const [W,N]=await cor(s);ok('pareamento 3+0: 20 s',await W.ev('fmLimit()')===20);
-  await W.ev("playMove({from:'e2',to:'e4'})");await espera(500);ok('depois do lance das brancas, conta para as pretas',/^Faça seu lance0:(20|19)/.test(await marca(N)),await marca(N));
+  await W.ev("playMove({from:'e2',to:'e4'})");await espera(500);ok('depois do lance das brancas, conta para as pretas',/^Sua vez0:(20|19)/.test(await marca(N)),await marca(N));
   await N.ev("playMove({from:'e7',to:'e5'})");await espera(500);ok('contagem some depois dos dois lances',!await marca(W)&&!await marca(N)&&!await W.ev('PL.over'));
   await N.ev("document.querySelector('#pResign').onclick()");await espera(400);ok('vira desistir',/Desistir da partida/.test(await N.evaluate(()=>document.querySelector('.bc-quit').innerText)));
   await N.evaluate(()=>document.querySelector('.bc-quit [data-q-yes]').click());await espera(500);ok('desistência chega ao outro',/^oresign/.test(await fim(W)),await fim(W));await s.c.close()},
