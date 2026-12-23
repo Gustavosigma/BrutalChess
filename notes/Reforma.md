@@ -11,7 +11,7 @@ Especificação do dono em 5 partes. CSS novo em `<style id="hz-reforma">`, no f
 | E Refinamento | Lance Natural até 320 ms; xeque com uma inclinação, sem tremor; mesmo som não repete em 60 ms; ambiente abaixa 3 s no resultado; filtros e barra do celular maiores | `MVT`, `pecaXeque`, `SNDT`, `sndBaixa` | Movimento validado; som não ouvido |
 
 ## Mantido de propósito
-- "Reduzir movimento" do sistema só vale com a opção ligada em Personalizar › Animação (decisão de 17/12, depois de queixa do dono).
+- "Reduzir movimento" do sistema só vale com a opção ligada em Personalizar › Animação (decisão de 17/12, depois de queixa do dono). Essa opção não tinha efeito, porque o estado `S` não é visível fora do `app.js`; corrigida com `window.__rmos`.
 - Trilha 3D continua no repositório até o dono validar a 2D. Serena é opção.
 
 ## Pendente

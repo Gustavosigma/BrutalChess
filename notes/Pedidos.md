@@ -464,6 +464,7 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Sons calmos: `dev/sons/` gera `sounds/{feltro,bambu,gota,seixo,natureza}`. Natureza em `NAT`/`natSync` (Web Audio); ajustes `S.set.nat/natk/natv`; `calmMig` migra o padrão antigo uma vez. Teste: `tests/partida/sons.js`. Corrigido: os temas Cristal e Cartoon voltavam para Piano ao recarregar.
 - 23/12: Início v8: cartaz, baú, semana e peças no kit 2D (`K2D` em dev/index.full.html); no PC só o puzzle do dia como tabuleiro; contorno branco do cartaz corrigido; cenas 3D removidas.
 
+- 23/12 Voz da Lumi com ElevenLabs, reaproveitando frases repetidas: 201 frases em `voice/lumi-nova/`, 11 aulas completas (`LVN`, `lvNova`), textos parecidos igualados, crédito elevenlabs.io na lição e nas licenças. Plano grátis: só uso sem fins comerciais.
 - 23/12: mais modelos de peças e animações das peças (thread "Criar mais peças e animações"): entregue.
 - 23/12 Ambiente musical: `dev/sons/musica.py` gera `sounds/ambiente` (laço de 64 s, fá maior, mesma escala do tema `sereno`). Riacho e chuva sem pios nem estalos. Com música ligada, o ambiente musical pausa. Mudou um mp3 em `sounds/`: subir o `?v=` nos dois fetch.
 - 23/12 Início v9: 70 frases fortes em 7 cenas (`HMC`), cartaz maior que o puzzle, quatro blocos iguais; baú virou bônus nas missões.

@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="81b4d0d7fd"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="80cb00aab7"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -547,6 +547,7 @@ body.talking .bd .lpill{display:flex}.lpill .eq{display:flex;gap:2px;align-items
 .lsteps i.on{background:#ffffff22}
 .lsteps i.on::after{content:"";position:absolute;inset:0;background:var(--br);transform-origin:left;animation:lsfill 1.8s ease-in-out infinite alternate}
 @keyframes lsfill{from{transform:scaleX(.2);opacity:.7}to{transform:scaleX(1);opacity:1}}
+#learnCoach.vnova .a4-tk>span::after{content:" · voz elevenlabs.io";font-weight:500;font-size:11px;color:#6d6860}
 .lvbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .lvbar button{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid #ffffff1c;color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s}
 .lvbar button:hover{background:#ffffff0d;border-color:#ffffff33}
@@ -5912,7 +5913,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
      <details class="card pfd"><summary><h2><svg class="i" data-i="settings"></svg>Ajustes e dados</h2></summary><label class="f" for="setName">Seu nome</label><input type="text" id="setName" maxlength="20"><div class="row" style="margin:12px 0 16px"><button class="btn" style="flex:1" data-settings>Personalizar</button><button class="btn" style="flex:1" data-tour>Ver tutorial</button></div><p class="mut small" style="margin-top:0">O progresso fica salvo neste navegador. Faça um backup para não perder nada.</p><div class="row bk-b" style="margin-bottom:10px"><button class="btn sm" data-bkx>Exportar backup (.json)</button><button class="btn sm" data-bki>Importar backup</button></div><div class="row"><button class="btn sm red" id="pfReset">Apagar progresso</button><span id="pfConfirm" hidden class="row"><span class="small">Tem certeza?</span><button class="btn sm red" id="pfYes">Sim, apagar</button><button class="btn sm" id="pfNo">Cancelar</button></span></div><p class="small mut" style="margin:12px 0 0">Para exportar ou apagar tudo, inclusive a cópia na nuvem: <a href="#meus-dados" data-legal="dados" style="color:#ff9e73">Seus dados</a>.</p></details>
     </div>
    </div>
-   <details class="pfabout"><summary>Sobre e créditos</summary><p class="foot-note">Motor: Stockfish (GPLv3). Puzzles: banco aberto do Lichess (CC0). Peças e sons: coleção do Lichess e autores citados nas licenças. Músicas: Kevin MacLeod (CC BY 4.0). Sons de natureza: gravações do Pixabay e CC0. O BrutalChess não é afiliado ao Chess.com nem ao Lichess.</p><p class="pf-legal"><a href="#privacidade" data-legal="priv">Política de Privacidade</a><a href="#termos" data-legal="termos">Termos de Uso</a><a href="#cookies" data-legal="local">Armazenamento e cookies</a><a href="#licencas" data-legal="lic">Licenças e créditos</a><a href="#meus-dados" data-legal="dados">Seus dados</a></p></details>
+   <details class="pfabout"><summary>Sobre e créditos</summary><p class="foot-note">Motor: Stockfish (GPLv3). Puzzles: banco aberto do Lichess (CC0). Peças e sons: coleção do Lichess e autores citados nas licenças. Músicas: Kevin MacLeod (CC BY 4.0). Sons de natureza: gravações do Pixabay e CC0. Voz das primeiras aulas: elevenlabs.io. O BrutalChess não é afiliado ao Chess.com nem ao Lichess.</p><p class="pf-legal"><a href="#privacidade" data-legal="priv">Política de Privacidade</a><a href="#termos" data-legal="termos">Termos de Uso</a><a href="#cookies" data-legal="local">Armazenamento e cookies</a><a href="#licencas" data-legal="lic">Licenças e créditos</a><a href="#meus-dados" data-legal="dados">Seus dados</a></p></details>
   </section>
  </main>
  </div>
@@ -7921,7 +7922,7 @@ html.noanim :is(.ge-rw>*,.gr-x s){animation:none}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=26a60142"></script>
+<script src="app.js?v=ad71ea51"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
-<script src="dev/learning-ui.js?v=e5b64d4d"></script>
+<script src="dev/learning-ui.js?v=e53c2841"></script>

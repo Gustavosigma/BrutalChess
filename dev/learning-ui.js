@@ -174,7 +174,7 @@
       new MutationObserver(()=>update()).observe(rating,{childList:true,characterData:true,subtree:true});
     }
     function update(){
-      const fase=pzFase(S.ps);
+      const fase=pzFase(ctx.S.ps);
       box.innerHTML='<span><b>'+fase.nome+'</b> '+(fase.fim?'Modo livre':fase.i+' de '+PZF.N)+'</span><button type="button" class="btn sm ghost bc-puzzle-trail">Ver trilha</button>';
       box.querySelector('button').onclick=()=>($('#pzTrailPc')||$('#pzToTrail')||$('#pcLvl'))?.click();
     }
