@@ -83,3 +83,19 @@ Partida real contra bot de 1550 (emulação, CPU 4x mais lenta; número de lance
 - `layFit` (remedir a tela inteira, ~55 ms) rodava a cada lance: reescrever `hidden` com o mesmo valor na caixa de promoção disparava o MutationObserver. Agora só roda quando algo aparece ou some de verdade. Posições na tela idênticas em 6 situações (início, capturas, deitado, tela pequena, fim, revanche).
 - `botLossAfter` sem SAN: 4,5 → 2,1 ms por chamada, mesmo resultado em 268 casos.
 - Travadas acima de 50 ms: 24 em 16 lances → 4 em 11 lances.
+
+# App inteiro (23/12/2026, madrugada)
+Emulação Android 390x844, CPU 4x mais lenta. "Parado" = uso do processador sem tocar em nada.
+
+| tela | antes | depois |
+|---|---|---|
+| Assistir, 1ª abertura | 609 ms (travadas somam 1,16 s) | 173 ms (0,2 s) |
+| Jogar (bots) parado | 45-52% | 1% |
+| Minigames parado | 43-51% | 11-13% |
+| Arena parado | 24-26% | 10-13% |
+
+- `chess.min.js`: ler um lance em texto só calcula a notação dos lances que chegam na casa citada (~5x mais rápido; igual em 16 mil casos). Vale para Assistir, aberturas, análise e importação de PGN.
+- Animações infinitas que repintam pausam fora da tela e voltam ao aparecer (IntersectionObserver, antes de `MGDT`). As que movem o elemento não entram.
+- Miniaturas dos minigames: `transform` em vez de `left/top`, e só as visíveis animam. Posições finais iguais.
+- Bots: a lista antiga não é mais montada e descartada a cada visita; a nova só é refeita quando muda.
+- Falta: Início, Aulas e carga inicial (~0,5 s de script), depois do redesenho das outras threads.
