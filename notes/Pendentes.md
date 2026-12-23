@@ -136,6 +136,9 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: peças das aulas horrorosas e caminho mais bem feito e detalhado → peças novas e caminho refeito.
 - [x] 23/12 Dono: peças exageradas (rei, dama), quer minimalista; caminho mais fluido e interativo; corrigir ícones.
 - [x] 23/12 Dono: bots sem qualidade, muito grandes e tela cheia de bugs → retratos em círculo no tamanho nítido, bordas limpas, cabeçalho baixo (bots v4)
+- [x] 23/12 Dono: pedidos, amigos, contadores e sinais do chat em tempo real; convite de notificação na primeira entrada → feito e testado com contas simultâneas (`tests/amigos/run.js`).
+- [x] 23/12 Progresso: reinstalar ou entrar em aparelho vazio não pode apagar a nuvem → gravação em transação, conta prevalece em aparelho novo.
+- [ ] 23/12 Dono: notificação com foto, nick e mensagem, ícone melhor, e notificação da análise bonita → num APK só.
 - [x] 23/12 Dono: Início horrorosa, pixelizada, tirar os bots dela → cartaz em vetor, modos em uma linha e puzzle do dia em destaque (Início v5)
 - [x] 23/12 Dono: barra do Personalizado mais bonita como antes e transição estranha → barra elétrica de volta, troca de pose sem sobreposição
 - [ ] 23/12 Dono: não mexer nos bots que já eram sem fundo, corrigir só os que tinham fundo → thread "Corrigir as fotos de perfil dos bots"
