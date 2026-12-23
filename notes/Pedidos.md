@@ -463,3 +463,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Rodada 5: capa dos minigames em tela cheia no celular, Damas com os botões à vista, aviso de conquistas curto de novo, erro no dedo-guia das aulas e ajuda do instalador do APK.
 - 23/12 Sons calmos: `dev/sons/` gera `sounds/{feltro,bambu,gota,seixo,natureza}`. Natureza em `NAT`/`natSync` (Web Audio); ajustes `S.set.nat/natk/natv`; `calmMig` migra o padrão antigo uma vez. Teste: `tests/partida/sons.js`. Corrigido: os temas Cristal e Cartoon voltavam para Piano ao recarregar.
 - 23/12: Início v8: cartaz, baú, semana e peças no kit 2D (`K2D` em dev/index.full.html); no PC só o puzzle do dia como tabuleiro; contorno branco do cartaz corrigido; cenas 3D removidas.
+
+- 23/12: mais modelos de peças e animações das peças (thread "Criar mais peças e animações"): entregue.

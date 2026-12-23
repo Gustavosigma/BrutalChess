@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="f688664d4c"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="d0acea1c66"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -2387,6 +2387,9 @@ body.cbg .rail{background:rgba(10,12,16,.94)!important}
 .xfx.abur::after{inset:30%;background:radial-gradient(circle,#fff 0,#ffd0a0 40%,transparent 70%)}
 @keyframes abur{0%{opacity:1;transform:scale(.35)}70%{opacity:.8}100%{opacity:0;transform:scale(1.18)}}
 @media not all{.xfx.abur{display:none}}
+/* sombra da peça no ar e baque do Impacto */
+.pcsh{position:absolute;left:0;top:0;width:12.5%;height:12.5%;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(ellipse 36% 13% at 50% 86%,#0009 0 45%,#0000 100%)}
+.xfx.pbaq{width:12.5%;height:12.5%;z-index:1;opacity:0;border-radius:12%;box-shadow:inset 0 0 0 .5cqw #fff9;animation:pbaq .38s cubic-bezier(.15,.7,.3,1) forwards}@keyframes pbaq{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.35)}}
 /* opções do painel */
 body.nolm .bd:not(.apb) .hx.lm,.apv.nolm .hx.lm{background:none}
 body.cls-soft .bd:not(.apb) .bdg,.apv.cls-soft .bdg{width:max(16px,3.9cqw);height:max(16px,3.9cqw);filter:none;opacity:.92}
@@ -7795,7 +7798,7 @@ html.noanim #anCoach.trbot.rvtalk>img.cobot{animation:none}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=9db6af8b"></script>
+<script src="app.js?v=24676cc9"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
