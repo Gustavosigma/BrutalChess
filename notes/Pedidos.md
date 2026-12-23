@@ -465,3 +465,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12: Início v8: cartaz, baú, semana e peças no kit 2D (`K2D` em dev/index.full.html); no PC só o puzzle do dia como tabuleiro; contorno branco do cartaz corrigido; cenas 3D removidas.
 
 - 23/12: mais modelos de peças e animações das peças (thread "Criar mais peças e animações"): entregue.
+- 23/12: caminho dos Puzzles em 2D (direção Anoitecer, escolhida por ele): `dev/trilha2d.js`, seis fases, torre, fotos dos amigos nas casas; o 3D saiu.

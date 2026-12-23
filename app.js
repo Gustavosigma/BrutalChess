@@ -8169,72 +8169,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  const st=document.createElement('style');st.textContent=`
 #v-puzzles.trail .play{display:none!important}
 #pzTrail{display:none}#v-puzzles.trail #pzTrail{display:flex}
-#pzTrail{position:relative;flex-direction:column;margin:-8px -16px 0;overflow:hidden;background:#0f151c;isolation:isolate;color:#e9eef5;-webkit-user-select:none;user-select:none}
-#pzTrail .tr-top{position:relative;z-index:3;flex:none;display:flex;flex-direction:column;gap:12px;padding:12px 14px;background:#10161e;box-shadow:0 1px 0 #ffffff0d,0 10px 24px #0007}
-#pzTrail .tr-rk{display:flex;align-items:center;gap:11px;min-width:0}
-#pzTrail .tr-rk .g{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;background:#1b2430;box-shadow:inset 0 0 0 1px #ffffff14}
-#pzTrail .tr-rk .g img{width:30px;height:30px}
-#pzTrail .tr-rk .t{min-width:0;flex:1}
-#pzTrail .tr-rk small{display:block;font:600 12px/1.2 var(--font);color:#8d97a5;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#pzTrail .tr-rk b{display:block;font:800 19px/1.1 var(--font);color:#fff;white-space:nowrap}
-#pzTrail .tr-rk .lv{flex:none;font:700 12.5px/1 var(--font);color:#ffb37a;background:#ff7a3d14;border:1px solid #ff7a3d33;padding:7px 11px;border-radius:999px;white-space:nowrap}
-#pzTrail .tr-tip{display:flex;align-items:center;gap:10px}
-#pzTrail .tr-tip .fx{width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;background:#1b2430}
-#pzTrail .tr-tip .fx img{width:100%;height:100%;object-fit:cover}
-#pzTrail .tr-tip p{position:relative;margin:0;flex:1;min-width:0;background:#f4f1ea;color:#1f242b;font:600 15px/1.3 var(--font);padding:8px 12px;border-radius:12px}
-#pzTrail .tr-tip p span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#pzTrail .tr-tip p:before{content:"";position:absolute;left:-6px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#f4f1ea}
-#pzTrail.short .tr-top{gap:9px;padding:10px 14px}#pzTrail.short .tr-rk .g{width:34px;height:34px}#pzTrail.short .tr-rk .g img{width:26px;height:26px}
-#pzTrail .tr-sc{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:transparent}
-#pzTrail .tr-sc::-webkit-scrollbar{display:none}
-#pzTrail .tr-w{position:relative;width:100%}
-#pzTrail .tr-bk{z-index:0}#pzTrail .tr-fx{z-index:2}
-#pzTrail .tr-me{position:absolute;left:50%;top:0;z-index:99990;width:0;height:0;cursor:pointer}
-#pzTrail .tr-me .b{position:absolute;left:-29px;top:-84px;width:58px;height:58px;border-radius:50%;padding:3px;background:#fff;box-shadow:0 0 0 3px #ff6a3d,0 5px 0 #00000030}
-#pzTrail .tr-me .b:after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top:9px solid #ff6a3d}
-#pzTrail .tr-me .b>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#1b2430;font:800 22px/1 var(--font);color:#fff}
-#pzTrail .tr-me .b>span img,#pzTrail .tr-me .b>span>*{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%!important}
-#pzTrail .tr-me .s{position:absolute;left:-15px;top:-5px;width:30px;height:9px;border-radius:50%;background:#00000047}
-#pzTrail .tr-me .h{position:absolute;left:-46px;top:-24px;width:92px;height:46px;border-radius:50%;pointer-events:none}
-#pzTrail .tr-me .h:before,#pzTrail .tr-me .h:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #ffd38a;box-shadow:0 0 14px #ffb45a88;opacity:0}
-#pzTrail .tr-me .b>em{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font:800 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#ff6a3d;padding:5px 8px;border-radius:999px;box-shadow:0 2px 0 #b8401f;white-space:nowrap;font-style:normal}
-#pzTrail .tr-me:focus-visible{outline:none}#pzTrail .tr-me:focus-visible .b{box-shadow:0 0 0 3px #ff6a3d,0 0 0 6px #fff}
-#pzTrail .tr-fr{position:absolute;left:50%;top:0;z-index:99980;width:0;height:0}
-#pzTrail .tr-fr button{position:absolute;top:-58px;display:flex;align-items:center;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#pzTrail .tr-fr button>span{width:30px;height:30px;border-radius:50%;margin-left:-10px;display:grid;place-items:center;overflow:hidden;background:#3a8fd8;color:#fff;font:800 13px/1 var(--font);box-shadow:0 0 0 2.5px #fff,0 3px 0 #0003}
-#pzTrail .tr-fr button>span:first-child{margin-left:0}
-#pzTrail .tr-fr button>span img{width:100%;height:100%;object-fit:cover}
-#pzTrail .tr-fr button>span.m{background:#1b2430;font-size:11px}
-#pzTrail .tr-fr button:hover>span,#pzTrail .tr-fr button:focus-visible>span{box-shadow:0 0 0 2.5px #ffd38a,0 3px 0 #0003}
-#pzTrail .tr-fr button:focus-visible{outline:none}
-#pzTrail .tr-ft{position:relative;z-index:3;flex:none;padding:12px 14px 14px;background:#10161e;box-shadow:0 -1px 0 #ffffff0d,0 -10px 24px #0007}
-#pzTrail .tr-st{display:flex;align-items:center;gap:12px;margin-bottom:12px;min-height:28px}
-#pzTrail .tr-st .r{font:800 24px/1 var(--font);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-#pzTrail .tr-st .r small{font:600 13px/1 var(--font);color:#8d97a5;margin-left:6px}
-#pzTrail .tr-st .k{display:flex;align-items:center;gap:5px;font:800 14px/1 var(--font);color:#ff9a52;background:#ff7a3d17;border-radius:999px;padding:6px 10px 6px 8px;white-space:nowrap}
-#pzTrail .tr-st .k svg{width:16px;height:16px}
-#pzTrail .tr-st .d{margin-left:auto;text-align:right;font:600 14px/1.2 var(--font);color:#aab3bf;white-space:nowrap}
-#pzTrail .tr-st .d b{font:800 16px/1 var(--font);color:#fff;font-variant-numeric:tabular-nums}
-#pzTrail .tr-st .d.z,#pzTrail .tr-st .d.z b{color:#8d97a5;font-weight:600}
-#pzTrail .tr-pr{margin-bottom:12px}#pzTrail .tr-pr .hd{display:flex;align-items:center;gap:8px;margin-bottom:7px;min-width:0}
-#pzTrail .tr-pr img{width:20px;height:20px;flex:none}
-#pzTrail .tr-bar{position:relative;display:block;height:8px;border-radius:5px;background:#232b35;overflow:hidden}
-#pzTrail .tr-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#ff6a3d;transition:width .7s cubic-bezier(.2,.8,.2,1)}
-#pzTrail .tr-pr .hd span{flex:1;min-width:0;font:600 14px/1.2 var(--font);color:#d3d9e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pzTrail .tr-pr .hd em{flex:none;font:700 13px/1 var(--font);font-style:normal;color:#8d97a5;font-variant-numeric:tabular-nums}
-#pzTrail .tr-cta{display:flex;gap:10px}
-#pzTrail .tr-cta .ls{flex:none;height:54px;padding:0 15px;border-radius:12px;border:0;background:#1b2430;box-shadow:inset 0 0 0 1px #ffffff14;color:#e9eef5;display:flex;align-items:center;gap:7px;font:700 15px/1 var(--font);cursor:pointer}#pzTrail .tr-cta .ls svg{width:18px;height:18px}#pzTrail .tr-cta .ls:hover{background:#222d3b}
-#pzTrail .tr-go{flex:1;height:54px;border:0;border-radius:12px;background:#ff6a3d;box-shadow:0 3px 0 #b8401f;color:#fff;font:800 17px/1 var(--font);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .1s,box-shadow .1s,background .15s}
-#pzTrail .tr-go:hover{background:#ff7a50}
-#pzTrail .tr-go:active{transform:translateY(2px);box-shadow:0 1px 0 #b8401f}
-#pzTrail .tr-go svg{width:19px;height:19px}
-@media all{
- #pzTrail .tr-me .b{animation:trBob 2.4s ease-in-out infinite}
- #pzTrail .tr-me .h:before{animation:trHalo 2.2s cubic-bezier(.2,.6,.3,1) infinite}
- #pzTrail .tr-me .h:after{animation:trHalo 2.2s cubic-bezier(.2,.6,.3,1) 1.1s infinite}
-}
-@media not all{#pzTrail .tr-me .h:before{opacity:.8;transform:scale(.9)}}
-@keyframes trHalo{0%{transform:scale(.55);opacity:0}15%{opacity:.95}100%{transform:scale(1.2);opacity:0}}
-@keyframes trBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#pzTrail{position:relative;flex-direction:column;margin:-8px -16px 0;overflow:hidden;isolation:isolate;color:#fff;-webkit-user-select:none;user-select:none}
 #pzTrailPc{display:none}
 @media (min-width:981px){#pzTrail{margin:0 auto;max-width:720px;border-radius:16px;box-shadow:0 0 0 1px #ffffff12,0 30px 60px #0008}
  #pzTrailPc{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:11px 14px;border-radius:12px;border:0;background:#1b2430;box-shadow:inset 0 0 0 1px #ffffff14;color:#e9eef5;cursor:pointer;text-align:left;font:inherit;transition:background .15s}
@@ -8247,86 +8182,54 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  #pzTrailPc .ar{flex:none;color:#8d97a5}
  #pzTrailPc .ar svg{width:18px;height:18px}}`;document.head.appendChild(st);
  const pvN=v=>(+v||0).toLocaleString('pt-BR');
- const pcI=(c,p)=>{try{return PC.cburnett[c+p]}catch(e){return ''}};
  const view=$('#v-puzzles');if(!view)return;const box=document.createElement('div');box.id='pzTrail';view.insertBefore(box,view.firstChild);
-  const RM=matchMedia('(prefers-reduced-motion: reduce)');const f=v=>(+v).toFixed(1);
+ const RM=matchMedia('(prefers-reduced-motion: reduce)');
  let last=null;
-
- /* ---------- caminho em 3D: o mundo fica em dev/trilha3d.js e só é baixado quando a tela abre ----------
-    A rolagem é nativa: cada casa vale GAP px. Números, pino e amigos são HTML posicionado pela projeção da câmera. */
- const TOT=PZF.T;let DRAWN=0,HOP=0;
- const GAP=104;
- const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
- let W3=null,cv=null,G=null,LB=new Map(),FR=[],lost=0,ld=null,seen=0;
- const load=()=>ld||(ld=new Promise(ok=>{if(window.Trilha3D)return ok(1);const s=document.createElement('script');s.src=(document.getElementById('tr3dSrc')||{}).href||'dev/trilha3d.js';s.onload=()=>ok(1);s.onerror=()=>{ld=null;ok(0)};document.head.appendChild(s)}));
- function world(){if(W3||lost>1||!window.Trilha3D)return W3;cv=document.createElement('canvas');cv.className='tr-gl';cv.setAttribute('aria-hidden','true');W3=window.Trilha3D(cv,{T:G.T,mob:innerWidth<981,maxDpr:innerWidth<981?1.75:1.5,calm:RM.matches,onframe:labels,onlost:()=>{lost++;if(cv)cv.remove();W3=null;if(view.classList.contains('trail')&&!view.hidden)draw(false)}});if(!W3){cv=null;lost=9}return W3}
- /* sem WebGL: o mesmo caminho, plano */
- const flat=(u,dy,dx)=>[G.w/2+Math.sin(u*.9+.35)*G.w*.24+(dx||0)*12,G.h*.74-(u-G.c)*92-(dy||0)*10,1,1];
- const pj=(u,dy,dx)=>W3?W3.proj(u,dy,dx):flat(u,dy,dx);
- const at=(e,p,k)=>{const on=p[3]&&p[1]>-90&&p[1]<G.h+90&&p[2]>.24;if(!on){if(!e.hidden)e.hidden=true;return}if(e.hidden)e.hidden=false;e.style.transform=`translate3d(${f(p[0])}px,${f(p[1])}px,0) scale(${(p[2]*(k||1)).toFixed(3)})`};
- const CKS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg>';
- function labels(){const L=box.querySelector('.tr-lb');if(!L||!G)return;const n=G.n,a=Math.max(0,Math.floor(G.c-1.4)),b=Math.min(G.T-1,Math.floor(G.c+4));
-  for(const[i,e]of LB)if(i<a||i>b){e.remove();LB.delete(i)}
-  for(let i=a;i<=b;i++){let e=LB.get(i);const st=i<n?'ok':i===n?'cur':'fut';
-   if(!e){e=document.createElement('i');LB.set(i,e);L.appendChild(e);}
-   if(e._s!==st){e._s=st;e.className='tr-n '+st;e.innerHTML=st==='ok'?CKS:st==='fut'?String(i+1):''}
-   const p=pj(i,(i+1)%PZF.N===0?1.9:1.45);at(e,p);e.style.zIndex=String(100-(i-a));
-   if(HOP&&i<G.lit&&Math.abs(i-G.pin)<.5)e.hidden=true}
-  const me=box.querySelector('.tr-me');if(me)at(me,pj(G.pin,1.5+G.jump));for(const x of FR){if(x.i<a||x.i>b){if(!x.e.hidden)x.e.hidden=true}else at(x.e,pj(x.i,1.6,x.d),.95)}}
- const ctop=c=>(G.T-1-c)*GAP;
- function go2(c,scroll){G.c=c;if(scroll){G.own=ctop(c);const s=box.querySelector('.tr-sc');if(s)s.scrollTop=G.own}if(W3){W3.S.pin=G.pin;W3.S.jump=G.jump;W3.S.n=G.lit;W3.move(c);W3.live(60)}else labels()}
- const run=(ms,fn)=>new Promise(ok=>{const tk=DRAWN,t0=performance.now(),k=t=>{if(tk!==DRAWN)return ok(0);const q=Math.min(1,Math.max(0,(t-t0)/ms));fn(q);q<1?requestAnimationFrame(k):ok(1)};requestAnimationFrame(k)});
- function draw(anim){const n=Math.min(TOT,S.ps||0),tk=++DRAWN,mob=innerWidth<981,bar=$('#bar');HOP=0;
+ /* ---------- caminho em 2D: o cenário fica em dev/trilha2d.js e só é baixado quando a tela abre ---------- */
+ const TOT=PZF.T;let DRAWN=0,HOP=0,W2=null,ld=null;
+ const load=()=>ld||(ld=new Promise(ok=>{if(window.Trilha2D)return ok(1);const s=document.createElement('script');s.src=(document.getElementById('tr2dSrc')||{}).href||'dev/trilha2d.js';s.onload=()=>ok(1);s.onerror=()=>{ld=null;s.remove();ok(0)};document.head.appendChild(s)}));
+ /* amigos: foto na casa em que cada um parou (dados de window.FRT, módulo Amigos) */
+ function amigos(){let F=[];const m=new Map();try{F=window.FRT?window.FRT():[]}catch(e){}
+  F.forEach(x=>{const i=Math.max(0,Math.min(TOT-1,+x.ps||0)),a=m.get(i),nm=x.n||x.u||'?';if(a){a.q++;a.n+=', '+nm}else m.set(i,{id:x.id,n:nm,q:1,h:x.av&&typeof avImg==='function'?avImg(x.av,'n',''):`<b>${esc((nm+'')[0].toUpperCase())}</b>`})});return m}
+ const conta=(q,d)=>{const e=box.querySelector('.tr-st .d'),b=box.querySelector('.tr-bar i');if(e)e.textContent=q+' de '+PZF.N;if(b)b.style.width=q/PZF.N*100+'%'};
+ function draw(){const n=Math.min(TOT,S.ps||0),tk=++DRAWN,mob=innerWidth<981,bar=$('#bar');HOP=0;
   /* leituras de layout primeiro, escritas depois */
   const dw=document.documentElement.clientWidth,viewportH=mob?Math.max(0,Math.round(window.visualViewport?.height||innerHeight)):0,
    br=mob&&bar?bar.getBoundingClientRect():null,bs=mob&&bar?getComputedStyle(bar):null,
-   barVisible=!!(br&&bs&&bs.display!=='none'&&bs.visibility!=='hidden'&&br.height>0&&br.top<viewportH),bottom=barVisible?Math.max(0,Math.min(viewportH,br.top)):viewportH;
+   barVisible=!!(br&&bs&&bs.display!=='none'&&bs.visibility!=='hidden'&&br.height>0&&br.top<viewportH),bottom=barVisible?Math.max(0,Math.min(viewportH,bs.position==='fixed'?viewportH-br.height:br.top)):viewportH;
   if(mob){box.style.boxSizing='border-box';box.style.width=Math.round(dw)+'px';box.style.marginRight='0';const ml=parseFloat(getComputedStyle(box).marginLeft)||0,left=box.getBoundingClientRect().left;box.style.marginLeft=(ml-left)+'px'}else{box.style.width='';box.style.marginLeft='';box.style.marginRight='';box.style.boxSizing=''}
   const bt=mob?Math.max(0,box.getBoundingClientRect().top):0,H=mob?Math.max(0,Math.floor(bottom-bt)):Math.min(980,Math.max(560,innerHeight-48));box.style.height=H+'px';box.classList.toggle('short',H<600);
   /* só anima o avanço feito nesta sessão */
-  const prev=last==null?n:last,from=n>prev&&n-prev<=3&&!RM.matches?prev:n,T=TOT,home=Math.min(T-1,n),keep=!anim&&G&&G.n===n?G.c:null;
-  const me=typeof myAvHtml==='function'?myAvHtml():esc((S.name||'?')[0].toUpperCase()),rt=$('#pzRating')?$('#pzRating').textContent:'',td=S.pzday&&S.pzday.d===today()?S.pzday.n:0,F0=pzFase(Math.min(from,n));
-  LB.clear();FR=[];
-  box.innerHTML=`<div class="tr-top"><div class="tr-rk"><span class="g"><img src="${pcI('w',F0.peca)}" alt=""></span><span class="t"><b>${F0.fim?'Modo livre':F0.nome}</b><small>${F0.fim?'Caminho completo':F0.txt}</small></span><span class="lv">${F0.fim?pvN(S.ps)+' resolvidos':F0.i+' de '+PZF.N}</span></div><span class="tr-bar"><i style="width:${F0.i/PZF.N*100}%"></i></span></div>
-<div class="tr-vp"><div class="tr-sc"><div class="tr-w"><div class="tr-lb"><div class="tr-me" role="button" tabindex="0" aria-label="Resolver o próximo puzzle"><div class="b"><span>${me}</span></div></div></div></div></div><button type="button" class="tr-bk2" hidden>Voltar para a sua casa</button></div>
-<div class="tr-ft"><div class="tr-st"><div class="r">${esc(rt)}<small>rating</small></div>${S.pst>0?`<span class="k" title="Sequência de acertos">${icon('flame')}${S.pst}</span>`:''}<div class="d${td>0?'':' z'}"><b>${td}</b> ${td===1?'resolvido':'resolvidos'} hoje</div></div>
-<div class="tr-cta"><button class="ls" id="pztList" type="button">Modos</button><button class="tr-go" id="pztGo" type="button">${n>=T?'Continuar no modo livre':n===0?'Resolver o primeiro':'Resolver o '+(n+1)}</button></div></div>`;
-  const vp=box.querySelector('.tr-vp'),sc=box.querySelector('.tr-sc'),meEl=box.querySelector('.tr-me'),bk=box.querySelector('.tr-bk2'),w=vp.clientWidth,h=vp.clientHeight;
-  const f0=Math.min(home,from);G={T,w,h,n:from,lit:from,c:keep==null?f0:keep,pin:f0,jump:0,own:-1};
-  box.querySelector('.tr-w').style.height=(T-1)*GAP+h+'px';box.querySelector('.tr-lb').style.height=h+'px';
-  frDots();G.own=ctop(G.c);sc.scrollTop=G.own;bk.hidden=Math.abs(G.c-home)<3;
-  sc.addEventListener('scroll',()=>{const y=sc.scrollTop;if(HOP||Math.abs(y-G.own)<1.5)return;G.own=-1;go2(Math.max(0,Math.min(G.T-1,G.T-1-y/GAP)));const far=Math.abs(G.c-home)>=3;if(bk.hidden===far)bk.hidden=!far},{passive:true});
-  bk.onclick=()=>{snd('click');const a=G.c,b=G.pin,d=Math.max(b-9,Math.min(b+9,a));bk.hidden=true;run(RM.matches?1:700,q=>go2(d+(b-d)*ease(q),1))};
-  const go=()=>{snd('click');show(false)};box.querySelector('#pztGo').onclick=go;meEl.onclick=go;meEl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
-  last=n;S.trLast=n;try{save()}catch(e){}pcBtn();
-  load().then(()=>{if(tk!==DRAWN||!vp.isConnected||!view.classList.contains('trail'))return;const fresh=!W3;world();box.classList.toggle('nogl',!W3);
-   if(W3){W3.S.T=T;W3.S.pin=G.pin;W3.S.n=G.lit;W3.S.jump=0;W3.S.c=G.c;W3.S.kick=0;vp.insertBefore(cv,sc);W3.S.intro=0;W3.size(w,h,devicePixelRatio||1);
-    if(anim&&!RM.matches&&from===n){const k=seen?.3:1;seen=1;W3.S.intro=k;W3.start();run(k<1?700:1900,q=>{if(W3){W3.S.intro=k*Math.pow(1-q,3);W3.live(80)}})}else W3.start();
-    if(fresh)cv.animate([{opacity:0},{opacity:1}],{duration:350,easing:'ease-out'})}else labels();
-   if(from<n)hop(from,n,tk)})}
- /* avanço: a casa resolvida acende, o pino salta para a próxima e a câmera vai junto; no 10º puzzle a peça do nível é celebrada */
- async function hop(from,n,tk){HOP=1;const ok=()=>tk===DRAWN&&view.classList.contains('trail')&&!view.hidden,lv=box.querySelector('.tr-rk .lv'),bi=box.querySelector('.tr-bar i'),nap=ms=>new Promise(r=>setTimeout(r,ms));await nap(420);
-  for(let i=from;i<n&&ok();i++){const big=(i+1)%PZF.N===0,F=pzFase(i+1);G.lit=i+1;G.n=i+1;if(bi)bi.style.width=(big?100:F.i/PZF.N*100)+'%';if(lv)lv.textContent=(big?PZF.N:F.i)+' de '+PZF.N;if(W3){W3.S.n=i+1;W3.S.jump=.01;W3.hit(i,big)}go2(i);try{hap&&hap(big?'win':'tap')}catch(e){}
-   if(big){const s=document.createElement('div');s.className='tr-win';s.setAttribute('role','status');const l=(i+1)/PZF.N;s.innerHTML=`<b>${F.fim?'Caminho completo':`Fase ${l} completa`}</b><span>${F.fim?'O modo livre está aberto':'Agora: '+F.nome}</span>`;box.querySelector('.tr-vp').appendChild(s);const sd=Math.sin(i*.62+.35)*4.6+Math.sin(i*.23)*2.4>0?-1:1,lk=(a,b,ms)=>run(ms,q=>{if(W3){W3.S.look=sd*(a+(b-a)*ease(q));W3.live(80)}go2(i,1)});await lk(0,1,700);await nap(1500);await lk(1,0,420);if(W3)W3.S.look=0;s.classList.add('out');setTimeout(()=>s.remove(),400);if(!ok())break;if(F.fim)break;if(bi)bi.style.width='0%';if(lv)lv.textContent='0 de '+PZF.N;const hd=box.querySelector('.tr-rk');if(hd){hd.querySelector('b').textContent=F.nome;hd.querySelector('small').textContent=F.txt;hd.querySelector('img').src=pcI('w',F.peca)}}else await nap(260);
-   const y=await run(820,q=>{const e=ease(q);G.pin=i+e;G.jump=Math.max(.01,Math.sin(Math.PI*q)*6.5);if(W3)W3.S.kick=Math.sin(Math.PI*q);go2(i+ease(Math.min(1,q*1.08)),1)});if(!y)break;
-   G.pin=i+1;G.jump=0;if(W3){W3.S.kick=0;W3.hit(i+1,false)}go2(i+1,1);const b=box.querySelector('.tr-me .b');b&&b.animate([{transform:'scale(1.16,.84)'},{transform:'scale(.95,1.07)',offset:.45},{transform:'none'}],{duration:320,easing:'ease-out'});try{snd('move')}catch(e){}await nap(180)}
-  const r=HOP===2;HOP=0;if((r||n>=TOT)&&ok())draw(false)}
- /* amigos na trilha: foto na casa em que cada um parou (dados de window.FRT, módulo Amigos) */
- function frDots(){const L=box.querySelector('.tr-lb');if(!L||!G)return;FR.forEach(x=>x.e.remove());FR=[];let F=[];try{F=window.FRT?window.FRT():[]}catch(e){}const by=new Map();
-  F.forEach(x=>{const i=Math.max(0,Math.min(G.T-1,+x.ps||0));if(!by.has(i))by.set(i,[]);by.get(i).push(x)});
-  for(const[i,a]of by){const e=document.createElement('button'),nm=a.map(q=>q.n||q.u).join(', ');e.type='button';e.className='tr-f';e.title=nm;e.setAttribute('aria-label',nm+' na casa '+(i+1));
-   e.innerHTML=a.slice(0,3).map(q=>`<span>${q.av&&typeof avImg==='function'?avImg(q.av,'n',''):esc(((q.n||q.u||'?')+'')[0].toUpperCase())}</span>`).join('')+(a.length>3?`<span>+${a.length-3}</span>`:'');
-   e.onclick=v=>{v.stopPropagation();try{snd('click')}catch(_){}window.frOpen&&window.frOpen(a[0].id)};L.appendChild(e);FR.push({e,i,d:3.6})}}
- window.trFr=()=>{if(view.classList.contains('trail')&&!view.hidden){frDots();W3?W3.live(60):labels()}};
- function show(on){view.classList.toggle('trail',on);window.scrollTo(0,0);if(on)requestAnimationFrame(()=>{if(view.classList.contains('trail')&&!view.hidden)draw(true)});else{DRAWN++;HOP=0;if(W3)W3.stop();pcBtn()}}
- /* saiu da aba com a trilha aberta: o mundo para; ao voltar, continua */
- new MutationObserver(()=>{if(W3&&view.classList.contains('trail'))view.hidden?W3.stop():W3.start()}).observe(view,{attributes:true,attributeFilter:['hidden']});
+  const prev=last==null?n:last,from=n>prev&&n-prev<=3?prev:n,F0=pzFase(Math.min(from,n)),rt=$('#pzRating')?$('#pzRating').textContent:'',keep=W2&&W2._n===n&&W2._w===box.clientWidth?W2.y():null;
+  if(W2){W2.para();W2=null}
+  box.innerHTML=`<div class="tr-top"><b>${F0.nome||'Mar de Estrelas'}</b><span></span></div>
+<div class="tr-vp"><div class="tr-sc"></div><button type="button" class="tr-bk2" hidden>Voltar para a sua casa</button></div>
+<div class="tr-ft"><div class="tr-st"><span class="r">Rating <b>${esc(rt)}</b></span><span class="d">${F0.fim?pvN(S.ps)+' resolvidos':F0.i+' de '+PZF.N}</span></div><div class="tr-bar"><i style="width:${F0.fim?100:F0.i/PZF.N*100}%"></i></div>
+<div class="tr-cta"><button class="ls" id="pztList" type="button">Modos</button><button class="tr-go" id="pztGo" type="button">${n>=TOT?'Modo livre':'Resolver'}</button></div></div>`;
+  const vp=box.querySelector('.tr-vp'),sc=box.querySelector('.tr-sc'),bk=box.querySelector('.tr-bk2'),go=()=>{snd('click');show(false)};
+  box.querySelector('#pztGo').onclick=go;last=n;S.trLast=n;try{save()}catch(e){}pcBtn();
+  const cor=(k,c)=>{box.style.setProperty('--fb',c.b);box.style.setProperty('--fg',c.g);const t=box.querySelector('.tr-top');t.firstChild.textContent=c.n;t.lastChild.textContent='Fase '+(k+1)+' de 6'};
+  load().then(r=>{if(tk!==DRAWN||!vp.isConnected||!view.classList.contains('trail'))return;
+   if(!r){sc.innerHTML='<p class="tr-off">O caminho não carregou. Você pode resolver normalmente.</p>';return}
+   W2=window.Trilha2D(sc,{n:from,pin:Math.min(TOT-1,from),w:vp.clientWidth,h:vp.clientHeight,calm:RM.matches,amigos:amigos(),fase:cor,tocar:go,amigo:id=>{try{snd('click')}catch(_){}window.frOpen&&window.frOpen(id)}});
+   W2._n=n;W2._w=box.clientWidth;if(keep!=null)W2.poeY(keep);
+   const lg=()=>{if(HOP||!W2)return;const v=!W2.longe();if(bk.hidden!==v)bk.hidden=v};sc.addEventListener('scroll',lg,{passive:true});lg();
+   bk.onclick=()=>{snd('click');bk.hidden=true;W2.vai()};
+   if(from<n)avanca(from,n,tk,W2)})}
+ /* avanço: a casa afunda e ganha o visto, a torre salta; no fim da fase as 24 casas fazem uma onda */
+ async function avanca(from,n,tk,w){HOP=1;const ok=()=>tk===DRAWN&&w===W2&&view.classList.contains('trail')&&!view.hidden,nap=ms=>new Promise(r=>setTimeout(r,ms));await nap(420);
+  for(let i=from;i<n&&ok();i++){const big=(i+1)%PZF.N===0,F=pzFase(i+1);conta(big?PZF.N:F.i);try{hap&&hap(big?'win':'tap')}catch(e){}
+   if(big){const s=document.createElement('div');s.className='tr-win';s.setAttribute('role','status');s.innerHTML=`<b>${F.fim?'Caminho completo':`Fase ${(i+1)/PZF.N} completa`}</b><span>${F.fim?'O modo livre está aberto':'Agora<br>'+F.nome}</span>`;box.querySelector('.tr-top').appendChild(s);await w.festa(Math.floor(i/PZF.N));s.classList.add('out');setTimeout(()=>s.remove(),300);if(!ok())break;if(F.fim)break;conta(0)}
+   await w.passo(i,()=>{try{snd('move')}catch(e){}});await nap(120)}
+  const r=HOP===2;HOP=0;if((r||n>=TOT)&&ok())draw()}
+ window.trFr=()=>{if(W2&&!HOP&&view.classList.contains('trail')&&!view.hidden)W2.amigos(amigos())};
+ function show(on){view.classList.toggle('trail',on);window.scrollTo(0,0);if(on)requestAnimationFrame(()=>{if(view.classList.contains('trail')&&!view.hidden)draw()});else{DRAWN++;HOP=0;if(W2){W2.para();W2=null}pcBtn()}}
  const tl=view.querySelector('.play .tools:not([id])');if(tl){const b=document.createElement('button');b.className='btn sm';b.id='pzToTrail';b.setAttribute('aria-label','Trilha');b.innerHTML=icon('route')+'<span>Trilha</span>';b.onclick=()=>{snd('click');show(true)};tl.insertBefore(b,tl.firstChild)}
  /* acesso no PC: cartão no topo do painel lateral (a barra .tools fica oculta no desktop) */
  const sideP=view.querySelector('.play .side');let pcB=null;if(sideP){pcB=document.createElement('button');pcB.id='pzTrailPc';pcB.type='button';pcB.onclick=()=>{snd('click');show(true);window.scrollTo(0,0)};sideP.insertBefore(pcB,sideP.firstChild)}
  function pcBtn(){if(!pcB)return;const n=S.ps||0;pcB.innerHTML=`<span class="ic">${icon('route')}</span><span class="tx"><b>Trilha</b><small>${pzFase(n).txt}</small></span><span class="ar">${icon('chevron-right')}</span>`}pcBtn();
  let lh='';const chk=()=>{const h=location.hash.replace('#','');if(h==='puzzles'&&lh!=='puzzles')show(innerWidth<981);lh=h};addEventListener('hashchange',chk);setTimeout(chk,300);
- let rz=0;const trailResize=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view.classList.contains('trail')&&!view.hidden)draw(false)},120)};addEventListener('resize',trailResize,{passive:true});window.visualViewport?.addEventListener('resize',trailResize,{passive:true});
+ let rz=0;const trailResize=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view.classList.contains('trail')&&!view.hidden)draw()},120)};addEventListener('resize',trailResize,{passive:true});window.visualViewport?.addEventListener('resize',trailResize,{passive:true});
 })();
 /* ===== /pz_trail ===== */
 /* ===== m_amg: aba Amigos (estilo chess.com) — Firestore com login; sem login, lista local por @usuário =====
@@ -9545,40 +9448,6 @@ body.pzcc #v-puzzles:not(.trail) #pcAct{min-height:0;padding:8px 12px}body.pzcc 
 @media not all{.pcTag,.pcBadge,.pcLvUp .lvb,.pcLvUp .lvb .pc,.pcLvUp .lvb .ray,.pcLvUp .lvc,#pcBub.pop,.pcLvUp i.cf{animation-duration:.01s!important}}
 /* ===== pzvis: visual sóbrio (trilha, painel, diálogo) — superfícies planas, sem sombras 3D, tipografia consistente ===== */
 #pzTrail{background:var(--s1)}
-#pzTrail .tr-top{gap:10px;padding:12px 16px;background:var(--s1);box-shadow:0 1px 0 var(--ln)}
-#pzTrail .tr-rk .g{width:40px;height:40px;border-radius:10px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln)}
-#pzTrail .tr-rk small{font:600 11px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-#pzTrail .tr-rk b{font:700 18px/1.15 var(--font);color:var(--ink);letter-spacing:-.01em}
-#pzTrail .tr-rk .lv{font:700 12px/1 var(--font);color:var(--mut);background:var(--s2);border:1px solid var(--ln);padding:7px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
-#pzTrail .tr-tip{gap:8px;padding-top:10px;border-top:1px solid var(--ln)}
-#pzTrail .tr-tip .fx{width:24px;height:24px;background:var(--s2)}
-#pzTrail .tr-tip p{background:none;color:var(--mut);font:500 13.5px/1.3 var(--font);padding:0;border-radius:0}
-#pzTrail .tr-tip p:before{display:none}
-#pzTrail.short .tr-top{gap:8px;padding:10px 16px}
-#pzTrail .tr-me .b{box-shadow:0 0 0 3px var(--br),0 4px 10px #0005}
-#pzTrail .tr-me .b:after{border-top-color:var(--br)}
-#pzTrail .tr-me .b>em{font:700 10.5px/1 var(--font);letter-spacing:.08em;background:var(--br);padding:5px 8px;border-radius:6px;box-shadow:none}
-#pzTrail .tr-me:focus-visible .b{box-shadow:0 0 0 3px var(--br),0 0 0 6px #fff}
-#pzTrail .tr-ft{padding:14px 16px 16px;background:var(--s1);box-shadow:0 -1px 0 var(--ln)}
-#pzTrail .tr-st{gap:10px;margin-bottom:14px}
-#pzTrail .tr-st .r{font:700 24px/1 var(--font);color:var(--ink);letter-spacing:-.01em}
-#pzTrail .tr-st .r small{font:600 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-left:7px}
-#pzTrail .tr-st .k{color:#ff8a3d;background:none;padding:0;font:700 14px/1 var(--font)}
-#pzTrail .tr-st .d{font:500 13px/1.2 var(--font);color:var(--mut)}
-#pzTrail .tr-st .d b{font:700 15px/1 var(--font);color:var(--ink)}
-#pzTrail .tr-st .d.z,#pzTrail .tr-st .d.z b{color:var(--dim);font-weight:500}
-#pzTrail .tr-pr{margin-bottom:14px}#pzTrail .tr-pr .hd{margin-bottom:8px}
-#pzTrail .tr-pr img{width:18px;height:18px;opacity:.9}
-#pzTrail .tr-pr .hd span{font:500 13.5px/1.2 var(--font);color:var(--mut)}
-#pzTrail .tr-pr .hd em{font:700 12.5px/1 var(--font);color:var(--mut)}
-#pzTrail .tr-bar{height:6px;border-radius:3px;background:var(--s3)}
-#pzTrail .tr-bar i{border-radius:3px;background:var(--br)}
-#pzTrail .tr-cta{gap:8px}
-#pzTrail .tr-cta .ls{height:50px;padding:0 16px;border-radius:10px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln);color:var(--ink);font:600 15px/1 var(--font)}
-#pzTrail .tr-cta .ls:hover{background:var(--s3)}
-#pzTrail .tr-go{height:50px;border-radius:10px;background:var(--br);box-shadow:none;font:700 16px/1 var(--font);letter-spacing:0;transition:background .15s,transform .1s}
-#pzTrail .tr-go:hover{background:color-mix(in srgb,var(--br) 88%,#fff)}
-#pzTrail .tr-go:active{transform:translateY(1px);box-shadow:none}
 @media (min-width:981px){#pzTrail{border-radius:12px;box-shadow:0 0 0 1px var(--ln)}
  #pzTrailPc{border-radius:10px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln)}#pzTrailPc:hover{background:var(--s3)}
  #pzTrailPc .ic{border-radius:8px;background:var(--s3);color:var(--br)}}
