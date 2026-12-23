@@ -1186,13 +1186,13 @@ function hmQuickGo(id){try{snd('click')}catch(e){}const lv=$('#playLive');if(PL.
  PL.cup=null;PL.fr=null;PL.bot=id;vsIntro(botById(id));const was=curView==='jogar';location.hash='jogar';setTimeout(()=>{try{startGame(false)}catch(e){console.warn(e)}},was?0:160)}
 const hmAgo=d=>{if(!d)return'';if(d===today())return'hoje';const y=new Date();y.setDate(y.getDate()-1);if(d===dkey(y))return'ontem';const p=String(d).split('-');return p.length===3?`${+p[2]}/${+p[1]}`:String(d)};
 /* Lista única de treino: uma linha por tarefa, sem cartões */
-function hzRow(o){return `<${o.href?`a href="${o.href}"`:`button type="button" data-hz="${o.k}"`} class="hz-row${o.done?' done':''}${o.hot?' hot':''}"><span class="hz-th">${o.th}</span><span class="hz-tx"><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span>${o.done?`<span class="hz-ok" aria-label="Feito">${icon('check')}</span>`:o.x?`<span class="hz-xp">${esc(o.x)}</span>`:icon('chevron-right')}</${o.href?'a':'button'}>`}
+function hzRow(o){return `<${o.href?`a href="${o.href}"`:`button type="button" data-hz="${o.k}"`} class="hz-row${o.done?' done':''}${o.hot?' hot':''}"><span class="hz-th">${o.th}</span><span class="hz-tx"><b>${esc(o.t)}</b><small>${esc(o.s)}</small>${o.pg!=null?`<i class="hz-pg" style="--v:${Math.round(o.pg*100)}%"></i>`:''}</span>${o.done?`<span class="hz-ok" aria-label="Feito">${icon('check')}</span>`:o.x?`<span class="hz-xp">${esc(o.x)}</span>`:icon('chevron-right')}</${o.href?'a':'button'}>`}
 function hzDay(){const el=$('#hzList');if(!el)return;const D=dm(),done=D.ids.filter(id=>D.done[id]).length,tot=D.ids.length,fresh=iaFresh(),chest=!fresh&&S.chest!==today(),rows=[];
  const pc=PH.c&&PH.p,pd=S.potd===today();
- rows.push(hzRow({k:'potd',th:pc?fenThumb(PH.c.fen(),null,PH.side==='b'):icon('puzzle'),t:'Puzzle do dia',s:pd?'Resolvido hoje':pc?`Jogam as ${PH.side==='b'?'pretas':'brancas'}`:'Uma posição nova por dia',x:'+30 XP',done:pd}));
+ rows.push(`<button type="button" data-hz="potd" class="hz-pz${pd?' done':''}"><span class="hz-pb">${pc?fenThumb(PH.c.fen(),null,PH.side==='b'):icon('puzzle')}</span><span class="hz-pt"><b>Puzzle do dia</b><small>${pd?'Resolvido hoje.':pc?`Jogam as ${PH.side==='b'?'pretas':'brancas'}. Ache o melhor lance.`:'Uma posição nova por dia.'}</small><em>${pd?icon('check')+'Feito':'Resolver'}</em>${pd?'':'<i>+30 XP</i>'}</span></button>`);
  const n=LESSONS.findIndex(l=>!(S.learn&&S.learn[l.id])),ld=LESSONS.filter(l=>S.learn&&S.learn[l.id]).length;
- rows.push(hzRow({href:'#aberturas',th:icon('graduation-cap'),t:n<0?'Rever as aulas':`Aula: ${LESSONS[n].n}`,s:`${ld} de ${LESSONS.length} concluídas`}));
- const h=(S.botHist||[])[0];if(h&&h.pgn){const B=botById(h.b);rows.push(hzRow({k:'last',th:avImg(B.id,'n',''),t:`Rever partida contra ${B.n}`,s:`${{w:'Vitória',l:'Derrota',d:'Empate'}[h.r]||'Empate'}${h.n?` em ${h.n} lances`:''}, ${hmAgo(h.d)}`}))}
+ rows.push(hzRow({href:'#aberturas',th:icon('graduation-cap'),pg:ld/LESSONS.length,t:n<0?'Rever as aulas':`Aula: ${LESSONS[n].n}`,s:`${ld} de ${LESSONS.length} concluídas`}));
+ const h=(S.botHist||[])[0];if(h&&h.pgn){const B=botById(h.b);rows.push(hzRow({k:'last',th:icon('chart-line'),t:`Rever partida contra ${B.n}`,s:`${{w:'Vitória',l:'Derrota',d:'Empate'}[h.r]||'Empate'}${h.n?` em ${h.n} lances`:''}, ${hmAgo(h.d)}`}))}
  if(!fresh)rows.push(hzRow({k:'miss',th:icon(chest?'gift':'list-checks'),t:chest?'Baú do dia pronto':'Missões',s:`${done} de ${tot} missões feitas`,hot:chest,done:done===tot&&!chest}));
  el.innerHTML=rows.join('')}
 function hzSheet(open){const w=$('#hzSheet');if(!w||w.hidden===!open)return;if(open){hzSheet.f=document.activeElement;window.hxToday&&window.hxToday();w.hidden=false;requestAnimationFrame(()=>w.classList.add('in'));w.querySelector('.hz-x').focus({preventScroll:true})}
@@ -1214,23 +1214,16 @@ function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd
 /* toque no bot: a expressão combina com a fala */
 const bcPokeI={};
 function bcPoke(B){const L=BL[B.id]||{},G=B.cat==='Máquinas'?ROBO:CHAT,g=(k,i)=>{const a=L[k]||G[k]||[];return a[i%a.length]||B.hi},i=bcPokeI[B.id]=(bcPokeI[B.id]||0)+1,q=[['f',B.hi||'Vamos jogar?'],['c',g('botCheck',i)],['w',g('youCap',i)],['f',g('start',i)],['t',B.id==='kenji'?'…':'Estou pensando no meu primeiro lance.'],['h',g('lose',i)],['s',g('win',i)]];return q[(i-1)%q.length]}
-/* Início v4: placar do duelo. Você e o bot em molduras iguais, retrospecto no meio e os próximos adversários embaixo */
-let HMSEL=null;
-const hmShort=n=>{const w=n.replace(/,.*/,'').split(' ');return w[0].length<4&&w[1]?w[0]+' '+w[1]:w[0]};
-function hmPick(){const N=hmNext(),B=HMSEL&&botById(HMSEL)||N.B,R=(S.botHist||[]).filter(h=>h.b===B.id),H=R[0];
- return{B,R,H,k:!H?(B===N.B?N.k:'Primeiro duelo'):{l:'Revanche',d:'Desempate',w:'Jogar de novo'}[H.r]||'Jogar de novo'}}
-function hmRivals(){const N=hmNext().B,r=S.cr||N.e||600,L=BOTS.filter(b=>b.e&&b.id!=='custom'&&b.id!=='coach'&&BCHD[b.id]&&BCHD[b.id].length>2&&b.id!==N.id).sort((a,b)=>Math.abs(a.e-r)-Math.abs(b.e-r)).slice(0,8).sort((a,b)=>a.e-b.e);return[N,...L]}
+/* Início v5: cartaz em vetor (nada de retrato nem foto), modos de jogo e treino do dia */
 const hmYou=()=>S.avatar!=='custom'&&BCHD[S.avatar]?bcBotPortrait(S.avatar):S.avatar&&myAvHtml()||`<span class="hd-i">${esc((S.name||'V')[0].toUpperCase())}</span>`;
 function hmRender(){const v=$('#v-inicio'),fresh=iaFresh();v.classList.toggle('fresh',fresh);
- const c=$('#hmCta');if(c){const{B,R,H,k}=hmPick(),w=R.filter(h=>h.r==='w').length,l=R.filter(h=>h.r==='l').length,n=H&&H.n?` em ${H.n} lances`:'',f=esc(hmShort(B.n));
-  const sub=H?{l:`${f} venceu você${n}. Vai deixar assim?`,w:`Você venceu${n}. Consegue repetir?`,d:`Empate${n}. Hora de decidir.`}[H.r]||'':esc(B.bio||''),key=[B.id,sub,w,l,S.avatar,S.name,(S.avImg||'').length].join();
-  if(c.dataset.k!==key){const sw=c.dataset.b&&c.dataset.b!==B.id;c.dataset.k=key;c.dataset.b=B.id;const sx=c.querySelector('.hd-nx'),sl=sx?sx.scrollLeft:-1;
-   c.innerHTML=`<div class="hd"><div class="hd-s"><span class="hd-f">${hmYou()}</span><b>${esc(S.name||'Você')}</b><small>Nível ${lvlOf(S.xp)}</small></div><div class="hd-m"><small>${esc(k)}</small>${R.length?`<b>${w}<i></i>${l}</b>`:'<b class="vs">VS</b>'}</div><div class="hd-s hd-o${sw?' in':''}"><button type="button" class="hd-f" aria-label="Falar com ${esc(B.n)}">${bcActor(B.id)}</button><b>${esc(B.n)}</b><small>${B.e}</small></div></div><p class="hd-l" aria-live="polite">${sub}</p><button class="btn pri hz-go" type="button" aria-label="Jogar contra ${esc(B.n)}, rating ${B.e}">Jogar</button><div class="hd-h"><h2>Trocar adversário</h2><a href="#jogar">Todos os bots</a></div><div class="hd-nx" role="group" aria-label="Adversários do seu nível">${hmRivals().map(b=>`<button type="button" data-hb="${esc(b.id)}" aria-pressed="${b.id===B.id}" aria-label="${esc(b.n)}, rating ${b.e}"><span>${bcBotPortrait(b.id)}</span><b>${esc(hmShort(b.n))}</b><small>${b.e}</small></button>`).join('')}</div>`;
-   const nx=c.querySelector('.hd-nx');if(sl>=0)nx.scrollLeft=sl;
-   if(sw)setTimeout(()=>bcReact(c.querySelector('.ac'),'f',1500),220)}
-  c.onclick=e=>{const t=e.target,p=t.closest('[data-hb]');if(p){if(p.dataset.hb===hmPick().B.id)return;HMSEL=p.dataset.hb;snd('click');hmRender();return}
-   if(t.closest('.hz-go'))return hmQuickGo(B.id);
-   if(t.closest('.hd-f')&&t.closest('.hd-o')){snd('pop');const[m,x]=bcPoke(B),q=c.querySelector('.hd-l');bcReact(c.querySelector('.ac'),m);q.textContent=x;if(q.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)q.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})}}}
+ const c=$('#hmCta');if(c){const{B}=hmNext(),H=(S.botHist||[])[0],lv=$('#playLive'),on=!!(PL.c&&!PL.over&&lv&&!lv.hidden),hi=$('#hxHi')?.textContent||'',bn=on&&PL.bot?botById(PL.bot):B;
+  const t=on?'Sua partida está aberta.':!H?'Primeira partida.':{l:'Hora da revanche.',d:'Hora do desempate.',w:'Próximo desafio.'}[H.r]||'Sua vez de jogar.',go=on?'Continuar':'Jogar',sub=bn?`Contra ${bn.n}${bn.e?`, ${bn.e}`:''}`:'',key=[hi,t,go,sub].join('|');
+  if(c.dataset.k!==key){c.dataset.k=key;
+   c.innerHTML=`<div class="hp"><button type="button" class="hp-n" aria-label="Cavalo" tabindex="-1"><img src="av/ui/cavalo.svg?v=1" alt="" width="240" height="240" draggable="false"></button><div class="hp-t"><p>${esc(hi)}</p><h2>${t}</h2><small>${esc(sub)}</small></div><button class="btn hz-go hp-go" type="button">${icon('play')}${go}</button></div><nav class="hp-m" aria-label="Modos de jogo"><button type="button" data-hm="bots">${icon('bot')}Bots</button><button type="button" data-hm="on">${icon('globe')}Online</button><button type="button" data-hm="fr">${icon('users')}Amigos</button></nav>`}
+  c.onclick=e=>{const x=e.target,m=x.closest('[data-hm]');if(m){snd('click');location.hash='jogar';setTimeout(()=>document.querySelector(`#pMode [data-m="${m.dataset.hm}"]`)?.click(),60);return}
+   if(x.closest('.hz-go'))return hmQuickGo(B.id);
+   const n=x.closest('.hp-n');if(n&&!matchMedia('(prefers-reduced-motion:reduce)').matches){snd('move');const g=n.firstElementChild;g.getAnimations().forEach(a=>a.cancel());g.animate([{transform:'none',easing:'cubic-bezier(.2,.7,.4,1)'},{transform:'translate(-14px,-30px) rotate(-7deg)',offset:.42,easing:'cubic-bezier(.5,0,.8,.4)'},{transform:'none',offset:.86},{transform:'scale(1.03,.97)',offset:.92},{transform:'none'}],{duration:460})}}}
  hzDay();hmTilt()}
 setTimeout(()=>{try{const V=VIEWS.inicio;if(V&&!V._hm){V._hm=1;const _e=V.enter;V.enter=function(){const r=_e.apply(this,arguments);try{hmRender()}catch(e){console.warn(e)}return r}}if(curView==='inicio')hmRender()}catch(e){console.warn(e)}},0);
 
