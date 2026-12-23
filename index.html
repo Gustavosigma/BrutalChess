@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="af8ef8f44e"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="9bc1e793fe"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -7173,10 +7173,9 @@ html body #playSetup>#botStage#botStage.fly{position:relative!important;z-index:
 .vsx.lg .vsx-l.b .vsx-si.x{left:-6vh;top:8vh}.vsx.lg .vsx-l.b .vsx-si.y{right:auto;left:calc(var(--s) - 26vh);top:auto;bottom:-6vh}
 </style>
 <style id="hz-pc">
-/* Início no PC: um tabuleiro só, à direita; à esquerda o cartaz e o treino, terminando na mesma linha */
+/* Início no PC: cartaz grande, puzzle do dia ao lado e uma fileira de blocos iguais embaixo */
 @media(min-width:901px){
- #v-inicio.hz:not([hidden]){--g:clamp(24px,2.6vw,44px);--bs:clamp(260px,min(calc(100dvh - 142px),44cqw),680px);gap:48px var(--g)}
- #v-inicio .hm-row{width:calc(100cqw - var(--bs) - var(--g))!important}#v-inicio .hm-side{width:100%!important;max-width:none!important}
+ #v-inicio.hz:not([hidden]){--g:clamp(24px,2.6vw,44px);--bs:clamp(236px,min(calc(100dvh - 366px),31cqw),470px);gap:48px var(--g)}
  #rail .rfz{translate:4px 5px}
  #v-inicio.hz{container-type:inline-size}
  #v-inicio .hz-stage{display:none!important}
@@ -7185,20 +7184,21 @@ html body #playSetup>#botStage#botStage.fly{position:relative!important;z-index:
  #v-inicio #hzDayT{position:absolute;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%)}
  #v-inicio .hz-hd,#v-inicio #hzWeek,#v-inicio .hz-coach{display:none}
  #v-inicio .hz-next{grid-column:1;grid-row:1;max-width:none;margin:0;display:flex;flex-direction:column;min-height:0}
- #v-inicio .hz-pz{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--bs) auto;gap:16px;align-items:start;align-self:start;margin:0;padding:0;border:0}
+ #v-inicio .hz-pz{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--bs) auto;gap:16px;align-items:start;align-self:start;margin:0;padding:0;border:0}
  #v-inicio .hz-pb,#v-inicio .hz-pb .fth{width:var(--bs);height:var(--bs)}
  #v-inicio .hz-pb{padding:0!important;border:0!important;border-radius:12px!important;background:#1b2028!important;box-shadow:0 0 0 1px #ffffff14,0 6px 0 #20262f!important}
- #v-inicio .hz-pt{position:relative;min-height:44px;padding-right:116px}
+ #v-inicio .hz-pt{position:relative;min-height:44px;padding-right:112px}
+ #v-inicio .hz-pz.done .hz-pt{padding-right:92px}
  #v-inicio .hz-pt b{font:700 18px/1.3 var(--wm)}#v-inicio .hz-pt small{margin-top:1px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- #v-inicio .hz-pt em{position:absolute;right:0;top:2px;margin:0;min-height:42px}#v-inicio .hz-pt i{display:none}
- #v-inicio .hz-rs{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin:0;border:0}
+ #v-inicio .hz-pt em{position:absolute;right:0;top:2px;margin:0;min-height:42px}#v-inicio .hz-pt i,#v-inicio .hz-pt small span{display:none}
+ #v-inicio .hz-rs{grid-column:1/-1;grid-row:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;margin:0;border:0}
 }
 /* com imagem de fundo escolhida pelo jogador: um véu parelho deixa a imagem discreta e o texto legível */
 @media(min-width:901px){body.cbg[data-view=inicio]::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a0c10b8;pointer-events:none}body.cbg[data-view=inicio]{isolation:isolate}}
 </style>
 <style id="hz-home6">
-/* Início v8: cartaz com a mesa e as peças do kit 2D (K2D), cor sólida com espessura */
-@media(max-width:900px){#v-inicio.hz{padding-bottom:12px}}
+/* Início v9: cartaz com a mesa e as peças do kit 2D (K2D), cor sólida com espessura */
+@media(max-width:900px){#v-inicio.hz{padding-bottom:12px}#v-inicio .hz-pz{box-sizing:border-box;margin:0 0 12px;padding:14px;border:0;border-radius:16px;background:#141a21}#v-inicio .hz-pt i{display:none}}
 #v-inicio .hz-next{margin-bottom:30px}#v-inicio .hz-copy>#hzWeek{order:1}
 .hp{height:auto;aspect-ratio:328/380;max-height:440px;width:100%;border-radius:18px;background:linear-gradient(112deg,#18222b 58%,#1e2a34 58.1%)}
 .hp::before{display:none}
@@ -7208,7 +7208,8 @@ html body #playSetup>#botStage#botStage.fly{position:relative!important;z-index:
 .hs-s{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hs-p{position:absolute;display:block;translate:-50% 0;transform-origin:50% 100%}
 .hs-p svg{position:relative;display:block;width:100%;height:auto;transform-origin:50% 92%}
-.hs-p i{position:absolute;left:8%;right:0;bottom:-3%;height:12%;border-radius:4px;background:#0000004d}
+.hs-p i{position:absolute;left:8%;right:2%;bottom:1.5%;height:9%;border-radius:4px;background:#0000004d}
+.hs-x::before{content:'';position:absolute;inset:-1200px -40px 0 -1600px;background:var(--sc,#18222b)}.hs-x{--e:1}.hs-x .hs-s{overflow:visible}.hs-v svg{transform:scaleX(-1)}
 .hs-f svg{transform-origin:12% 92%;transform:rotate(-84deg)}.hs-f i{left:-105%;right:30%}
 .hp-t{left:20px;right:20px;top:20px;width:auto}
 .hp-t p{color:#c9c4bd}.hp-t h2{margin-top:7px!important;font-size:30px!important;line-height:1.08!important}
@@ -7218,52 +7219,50 @@ html body #v-inicio .hp-go.hp-go:active{transform:translateY(5px);box-shadow:0 1
 html body #v-inicio .hp-go.hp-go:focus-visible{outline:2px solid #fff!important;outline-offset:3px}
 .hp-m{grid-template-columns:auto auto auto;justify-content:space-between;margin-top:12px}
 .hp-m button{padding:0 10px}.hp-m button+button::before{left:-6px}.hp-m svg{color:#aeb7c4}
-/* semana: sete casas com espessura; o peão fica na de hoje */
-.hw{display:block;width:100%;margin:0 0 34px;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hw-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px}
-.hw-h b{font:700 18px/1.2 var(--wm);letter-spacing:-.02em}.hw-h small{font:500 13.5px/1.3 var(--font);color:#9aa5b4;text-align:right}
-.hw-r{--th:40px;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.hw-r i{position:relative;display:grid;place-items:center;height:var(--th);margin-bottom:26px;font-style:normal;color:#fff}
-.hw-r s{position:absolute;inset:0;border-radius:9px;background:#2a343e;box-shadow:inset 2px 2px 0 #3b4854,0 6px 0 #151b21}
-.hw-r .td s{background:#4a5966;box-shadow:inset 2px 2px 0 #61717f,0 6px 0 #28323b}
-.hw-r .on s{background:#f0602f;box-shadow:inset 2px 2px 0 #f5865f,0 6px 0 #a83610}
-.hw-r u{position:absolute;left:0;right:0;bottom:-24px;text-align:center;text-decoration:none;font:600 12.5px/1 var(--font);color:#8d98a8}.hw-r .td u{color:#fff}
-.hw-r svg{position:relative;width:18px;height:18px;stroke-width:3}
-.hw-r .td svg{position:absolute;left:50%;bottom:7px;width:32px;height:auto;margin-left:-16px}
-.hw:focus-visible,.hf:focus-visible,.hc button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:10px}
+/* blocos do treino: mesma caixa, mesmo cabeçalho e o desenho sempre encostado embaixo */
+.hw,.hc,.hf,.hl,#v-inicio .hz-rs .hz-row{box-sizing:border-box;display:flex;flex-direction:column;width:100%;margin:0 0 12px;padding:18px;border:0;border-radius:16px;background:#141a21;color:#fff;text-align:left;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s}
+#v-inicio .hz-rs .hz-row{flex-direction:row;align-items:center}
+.hc{cursor:default}
+.hw-h,.hf-h,.hc-b{display:flex;align-items:center;gap:12px;width:100%}
+.hw-h{flex-direction:column;align-items:flex-start;gap:0}.hf-h .hz-tx,.hc-b .hz-tx{flex:1;min-width:0}
+#v-inicio .hw-h b,#v-inicio .hf-h b,#v-inicio .hc-b b,#v-inicio .hz-rs .hz-row b{display:block;font:700 17px/1.25 var(--wm)!important;letter-spacing:-.015em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-inicio .hw-h small,#v-inicio .hf-h small,#v-inicio .hc-b small{display:block;margin-top:3px;font:500 14px/1.3 var(--font);color:#9aa5b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hf-h>svg,.hc-b>svg{flex:none;align-self:flex-start;width:20px;height:20px;color:#7d8896}
+.hw-r,.hc-m,.hf-g,.hl-g{margin-top:16px}
+/* semana */
+.hw-r{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.hw-r i{position:relative;display:grid;justify-items:center;gap:9px;font-style:normal;color:#fff}
+.hw-r s{display:block;width:100%;height:36px;border-radius:9px;background:#252e39}
+.hw-r .on s{background:#f0602f}.hw-r .td:not(.on) s{background:none;box-shadow:inset 0 0 0 2px #f0602f}
+.hw-r svg{position:absolute;left:50%;top:9px;width:18px;height:18px;margin-left:-9px;stroke-width:3}
+.hw-r u{text-decoration:none;font:600 12.5px/1 var(--font);color:#8d98a8}.hw-r .td u{color:#fff}
+.hw:focus-visible,.hf:focus-visible,.hl:focus-visible,.hc button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .hz-rs>.hw{display:none}
-/* baú e missões */
-.hc{padding:18px 0;border-bottom:1px solid #ffffff14}
-.hc button{border:0;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hc-b{display:flex;align-items:center;gap:14px;width:100%;padding:0}
-.hc-i{flex:none;width:84px}.hc-i svg{display:block;width:100%;height:auto}
-.hc .hz-tx{flex:1;min-width:0}.hc .hz-tx b{font:700 18px/1.2 var(--wm)!important;letter-spacing:-.02em}
-.hc-b em{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:10px;background:#252d38;color:#fff;font:700 14px/1 var(--font);font-style:normal}
-.hc-b>svg{flex:none;width:20px;height:20px;color:#7d8896}
-.hc-b:active .hc-i{transform:scale(.97)}
-.hc-m{margin-top:10px}
-.hc-m button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 2px;font:500 15px/1.3 var(--font)}
-.hc-m i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #566173}
-.hc-m .ok i{background:#eef1f5;box-shadow:none}.hc-m i svg{width:13px;height:13px;stroke-width:3.2;color:#14181f}
-.hc-m span{flex:1}.hc-m small{font:600 13px/1 var(--font);color:#9aa5b4}.hc-m .ok{color:#7d8896;cursor:default;opacity:1}
+/* missões */
+.hc button{border:0;border-radius:8px;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hc .hc-b{padding:0}
+.hc-b em{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#2a3440;color:#fff;font:700 14px/1 var(--font);font-style:normal}
+.hc-m{display:grid}
+.hc-m button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:0;font:500 15px/1.25 var(--font)}
+.hc-m i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#252e39}
+.hc-m .ok i{background:#f0602f}.hc-m i svg{width:13px;height:13px;stroke-width:3.4;color:#fff}
+.hc-m span{flex:1;min-width:0}.hc-m small{flex:none;font:600 13px/1 var(--font);color:#9aa5b4}.hc-m .ok{color:#8590a0;cursor:default;opacity:1}
 /* última partida */
-.hf{display:block;width:100%;padding:18px 0;border:0;border-bottom:1px solid #ffffff14;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hf-h{display:flex;align-items:center;gap:12px}.hf-h .hz-tx{flex:1;min-width:0}#v-inicio .hf .hz-tx b{font:700 18px/1.2 var(--wm);letter-spacing:-.02em}
-.hf-h>svg{flex:none;width:20px;height:20px;color:#7d8896}
-.hf-g{position:relative;display:block;height:64px;margin:14px 6px 10px 0}.hf-g svg{display:block;width:100%;height:100%}
-.hf-g path{fill:none;vector-effect:non-scaling-stroke}.hf-g .a{fill:#262e39}.hf-g .z{stroke:#ffffff2e;stroke-width:1}.hf-g .l{stroke:#dcc09a;stroke-width:2;stroke-linejoin:round}
-.hf-g i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#e2553f;box-shadow:0 0 0 3px #0a0c10}.hf-g i.up{background:#7cc04b}
-.hf-t{display:block;font:500 14px/1.35 var(--font);color:#c5cdd8}
-#v-inicio .hz-th.hz-ic{display:grid;place-items:center;overflow:visible;background:none}.hz-th.hz-ic svg{width:44px!important;height:auto!important}
-#v-inicio .hz-pg{background:linear-gradient(90deg,#dcc09a var(--v),#2a323e var(--v))}
-@media(max-width:350px){.hp-t h2{font-size:26px!important}.hc-i{width:70px}.hp-m button{padding:0 4px}.hw-h b{font-size:16px}}
+.hf-g{position:relative;display:block;height:64px;margin-right:6px}.hf-g svg{display:block;width:100%;height:100%}
+.hf-g path{fill:none;vector-effect:non-scaling-stroke}.hf-g .a{fill:#252e39}.hf-g .z{stroke:#ffffff2e;stroke-width:1}.hf-g .l{stroke:#eef1f5;stroke-width:2;stroke-linejoin:round}
+.hf-g i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#e2553f;box-shadow:0 0 0 3px #141a21}.hf-g i.up{background:#7cc04b}
+.hf-t{display:block;margin-top:12px;font:500 14px/1.35 var(--font);color:#c5cdd8}
+/* aulas: uma marca por aula */
+.hl-g{display:grid;grid-template-columns:repeat(13,1fr);gap:5px}
+.hl-g i{height:16px;border-radius:4px;background:#252e39}.hl-g .on{background:#f0602f}.hl-g .nx{box-shadow:inset 0 0 0 2px #f0602f;background:none}
+@media(max-width:350px){.hp-t h2{font-size:26px!important}.hp-m button{padding:0 4px}}
 @media(prefers-reduced-motion:no-preference){
  html:not(.noanim) .hp-n{animation:none}
  html:not(.noanim) .hs-b{animation:hsIn .36s cubic-bezier(.2,.9,.3,1.15) calc(var(--i)*70ms) both}
  html:not(.noanim) .hs-a{animation:hsUp .6s cubic-bezier(.3,.1,.3,1) .22s both}
  html:not(.noanim) .hs-a svg{animation:hsSq .28s ease-out .8s,hsHop 7s ease-in-out 5s infinite}
  html:not(.noanim) .hs-f svg{animation:hsFall .5s cubic-bezier(.5,0,.8,.6) .74s both}html:not(.noanim) .hs-f i{animation:hsSh .2s linear 1.1s both}
- html:not(.noanim) .hc.pop .hc-i{animation:hcP .42s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:50% 90%}
+ html:not(.noanim) .hc.pop{animation:hcP .3s cubic-bezier(.2,.9,.3,1) both}
 }
 /* a sua peça chega de um salto da casa ao lado; na vitória, o rei adversário cai logo depois */
 @keyframes hsIn{from{transform:translateY(-22%);opacity:0}to{transform:none}}
@@ -7272,7 +7271,7 @@ html body #v-inicio .hp-go.hp-go:focus-visible{outline:2px solid #fff!important;
 @keyframes hsHop{0%,90%,100%{transform:none}92%{transform:scale(1.04,.95)}95%{transform:translateY(-8%)}98%{transform:scale(1.03,.96)}}
 @keyframes hsFall{0%{transform:none}25%{transform:rotate(5deg)}80%{transform:rotate(-87deg)}90%{transform:rotate(-80deg)}100%{transform:rotate(-84deg)}}
 @keyframes hsSh{from{opacity:0}to{opacity:1}}
-@keyframes hcP{from{transform:scale(.92)}to{transform:none}}
+@keyframes hcP{from{transform:scale(.97)}to{transform:none}}
 @media(min-width:901px){
  #v-inicio .hp{container-type:size;flex:1;height:auto;min-height:220px;max-height:none;aspect-ratio:auto}
  #v-inicio .hs{height:min(86%,360px)}
@@ -7282,18 +7281,17 @@ html body #v-inicio .hp-go.hp-go:focus-visible{outline:2px solid #fff!important;
  #v-inicio .hp{grid-column:1/-1;align-self:stretch}
  html body #v-inicio .hp-go.hp-go{margin:0;width:clamp(170px,14vw,240px);min-height:52px!important;border-radius:12px!important}
  #v-inicio .hp-m{margin:0;display:flex;justify-content:space-between;animation:none}#v-inicio .hp-m button{white-space:nowrap;border-radius:10px;transition:background .15s}#v-inicio .hp-m button::before{display:none}#v-inicio .hp-m button:hover{background:#ffffff0d}
- .hz-rs>.hw{display:block;margin:0;padding:0 0 12px;border-bottom:1px solid #ffffff14}
- .hz-rs>.hw .hw-h{margin-bottom:12px}.hz-rs .hw-h b,#v-inicio .hz-rs .hf .hz-tx b,#v-inicio .hz-rs .hc .hz-tx b,#v-inicio .hz-rs .hz-row .hz-tx b{font-size:16px!important}
- .hz-rs .hw-h small,.hz-rs .hw-r u{display:none}
- .hz-rs .hw-r{--th:30px}.hz-rs .hw-r i{margin-bottom:6px}.hz-rs .hw-r .td svg{width:24px;margin-left:-12px;bottom:4px}
- .hz-rs .hc{padding:0 0 12px;display:flex;align-items:center}.hz-rs .hc-m{display:none}.hz-rs .hc-i{width:62px}.hz-rs .hc-b em{min-height:40px}
- .hz-rs .hf{padding:14px 0 0;border:0;display:grid;grid-template-columns:minmax(0,1fr) 36%;align-items:center;gap:14px}
- .hz-rs .hf-h>svg,.hz-rs .hf-t{display:none}.hz-rs .hf-g{height:44px;margin:0 8px 0 0}
- #v-inicio .hz-rs .hz-row{padding:14px 0 6px;min-height:0;border:0!important}#v-inicio .hz-rs .hz-th{width:48px;height:48px}#v-inicio .hz-th.hz-ic svg{width:38px!important}
+ .hz-rs>.hw{display:flex}
+ .hz-rs>*,#v-inicio .hz-rs .hz-row{margin:0;min-width:0}
+ .hz-rs .hw:hover,.hz-rs .hf:hover,.hz-rs .hl:hover,#v-inicio .hz-rs .hz-row:hover{background:#19212a}
+ .hz-rs .hw-r,.hz-rs .hc-m,.hz-rs .hf-g,.hz-rs .hl-g{margin-top:auto;padding-top:14px}
+ .hz-rs>*{height:clamp(166px,20dvh,182px)}
+ .hz-rs .hf-t{display:none}.hz-rs .hf-g{height:74px;box-sizing:border-box}.hz-rs .hf-g svg{overflow:visible}
+ .hz-rs .hc-m button{min-height:25px;font-size:14px}.hz-rs .hc-m span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .hz-rs .hc-m i{width:17px;height:17px;border-radius:5px}.hz-rs .hc-m i svg{width:11px;height:11px}
+ .hz-rs .hc-b em{min-height:36px;padding:0 11px;font-size:13px}
 }
-@media(min-width:901px) and (max-width:1300px){.hz-rs .hc-i{width:46px}.hz-rs .hc-b{gap:10px}.hz-rs .hc-b em{padding:0 14px}#v-inicio .hs{height:64%}#v-inicio .hs-b{display:none}#v-inicio .hp-t{width:62%}}
-@media(min-width:901px) and (max-width:1240px){#v-inicio .hp-m svg{display:none}.hz-rs .hc-i,.hz-rs .hf-g{display:none}.hz-rs .hf{grid-template-columns:1fr}#v-inicio .hz-rs{column-gap:22px}}
-@media(min-width:901px) and (min-height:860px){.hz-rs .hw-r{--th:40px}.hz-rs .hw-r u{display:block}.hz-rs .hw-r i{margin-bottom:26px}.hz-rs .hw-r .td svg{width:32px;margin-left:-16px;bottom:7px}.hz-rs>.hw,.hz-rs .hc{padding-bottom:18px}.hz-rs .hf,#v-inicio .hz-rs .hz-row{padding-top:18px}.hz-rs .hc-i{width:84px}}
+@media(min-width:901px) and (max-width:1300px){#v-inicio .hz-rs .hw,#v-inicio .hz-rs .hc,#v-inicio .hz-rs .hf,#v-inicio .hz-rs .hl{padding:14px}.hz-rs .hw-r{gap:4px}.hz-rs .hc-m small{display:none}.hz-rs .hl-g{gap:4px}.hl-g i{height:13px}#v-inicio .hp-m svg{display:none}}
 </style>
 <style id="hz-jogar">
 /* Jogar no celular: tabuleiro 2D jogando uma partida e uma situação de xadrez por modo */
@@ -7798,7 +7796,7 @@ html.noanim #anCoach.trbot.rvtalk>img.cobot{animation:none}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=f5c70c98"></script>
+<script src="app.js?v=b2bf3cac"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
