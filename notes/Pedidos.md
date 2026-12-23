@@ -434,3 +434,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Puzzles e Bots sem cara de IA: trilha `.tb` (10 casas por nível, cores do tabuleiro do jogador) no lugar da fazenda; Modos em folha; Bots abre no grupo do bot escolhido; Puzzle Rush agora é "Corrida".
 - 23/12 Fluidez: 1ª abertura de Aulas mais leve (tabuleiros escondidos em tempo livre, áudio depois do 1º toque).
 - 23/12: fim de partida, desistir e abortar refeitos num painel único (`geHead`, `geDock`, `quitSheet`, estilo `hz-fim`); marcas do mate e da vitória redesenhadas; primeiro lance com contagem e aborto automático (`fmLimit`: 15/20/60 s no pareamento, 5 min por link). Teste: `tests/partida/aborto.js`
+- 23/12: resumo da análise compacto (`.avs`), resultado compacto e faixa `#gmEnd` no pós-jogo (`hz-fim`), Jogar refeita (`hz-jogar`, `.jg-*`; saíram os `.ph-*`), "Sala por link" volta a abrir a sala.

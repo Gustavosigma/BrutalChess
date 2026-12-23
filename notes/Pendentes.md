@@ -153,3 +153,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: recorte refeito só nos 21 bots que tinham fundo; os 51 que já vinham sem fundo voltaram ao original; Jade nova com 8 expressões, falas e bio.
 - [x] 23/12 Dono: aulas com muita cara de IA, formato sem simetria, principalmente no celular → tabuleiro simétrico e acabamento sólido.
 - [x] 23/12 Dono: ainda há cara de IA em Puzzles, Bots e Aulas → trilha em tabuleiro, Modos com descrição, Corrida, Bots e Jogar online limpos; Aulas com a thread delas.
+- [x] 23/12 Dono: telas depois da partida ficaram grandes e bugadas → resumo compacto na base antiga, resultado sem cobrir o tabuleiro, botões inteiros. Falta ele avaliar no aparelho.
+- [x] 23/12 Dono: tela Jogar mais bonita e sem a sobra embaixo → tela nova (online, bots, modos).
