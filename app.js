@@ -68,7 +68,11 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let S;try{S=Object.assign(clone(DEF),JSON.parse(localStorage.getItem('brutalchess2')||'{}'))}catch(e){S=clone(DEF)}
 S.set=Object.assign(clone(DEFSET),S.set||{});setTimeout(()=>{if(S.name&&S.name!=='Você'&&!nameClean(S.name)){S.name='Você';save();hdr()}},0);if(!S.set.v14){S.set.v14=1;if(S.set.ambv>=30)S.set.ambv=16;if(['madeira','piano','nes','sfx','lisp','mudo'].indexOf(S.set.sound)<0)S.set.sound='piano'}if(!S.set.v2){S.set.v2=1;if(S.set.sound==='madeira')S.set.sound='piano'}if(S.set.sound==='standard'||S.set.sound==='woodland')S.set.sound='piano';if(S.set.sndPrev==='standard'||S.set.sndPrev==='woodland')S.set.sndPrev='piano';if(S.set.soundPrev==='standard'||S.set.soundPrev==='woodland')S.set.soundPrev='piano';if(typeof S.set.sound!=='string')S.set.sound=S.set.sound===false?'mudo':'madeira';
 S.cls=Object.assign(clone(DEF.cls),S.cls||{});S.beat=S.beat||{};S.ach=S.ach||{};S.mypz=S.mypz||[];S.pzday=S.pzday||{d:'',n:0};
-let cloudT=null,SREADY=false;const save=()=>{if(SREADY||!(window.claude&&window.claude.use))S.t=Date.now();document.documentElement.classList.toggle('noanim',!!(S.set&&S.set.anim===false));try{localStorage.setItem('brutalchess2',JSON.stringify(S))}catch(e){}clearTimeout(cloudT);cloudT=setTimeout(()=>{if(typeof cloudSave==='function')cloudSave()},3000)};
+let cloudT=null,SREADY=false;const save=()=>{if(SREADY||!(window.claude&&window.claude.use))S.t=Date.now();document.documentElement.classList.toggle('noanim',!!(S.set&&S.set.anim===false));try{localStorage.setItem('brutalchess2',JSON.stringify(S))}catch(e){}clearTimeout(cloudT);cloudT=setTimeout(cloudTick,3000)};
+/* o progresso inteiro pesa e divide a fila de gravação com o chat: espera a conversa fechar */
+function cloudTick(){if(window.AMG&&AMG.A.open){cloudT=setTimeout(cloudTick,5000);return}if(typeof cloudSave==='function')cloudSave()}
+/* estado de conversa (lida, prévia): só neste aparelho, sem reenviar o progresso a cada mensagem */
+const saveLocal=()=>{try{localStorage.setItem('brutalchess2',JSON.stringify(S))}catch(e){}};
 if(!['madeira','piano','nes','sfx','lisp','mudo'].includes(S.set.sound)){S.set.sound='piano';save()}
 const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dkey(new Date());
@@ -403,7 +407,7 @@ var FENX=(()=>{
    if(s>=tl.length){st.end(false);return}st.raf=requestAnimationFrame(tick)};
   st.raf=requestAnimationFrame(tick);return {st,dur}}
  /* ---------- rig do lobo ---------- */
- const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const r=RG.get(e.target);if(!r)return;r.vis=e.isIntersecting;(r.idle||[]).forEach(a=>{try{r.vis?a.play():a.pause()}catch(_){}});if(r.vis)schedBlink()}),{rootMargin:'40px'}):null;
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const r=RG.get(e.target);if(!r)return;r.vis=e.isIntersecting;(r.idle||[]).forEach(a=>{try{r.vis?a.play():a.pause()}catch(_){}});if(r.vis)schedBlink()}),{rootMargin:'0px'}):null;
  function rig(img){if(!OK||!img||!img.isConnected)return null;let r=RG.get(img);if(r)return r;r={img,vis:true,idle:null,talk:null,look:{x:0,y:0,r:0,vx:0,vy:0,vr:0,tx:0,ty:0,tr:0,raf:0,on:false},busy:0};RG.set(img,r);if(io)io.observe(img);idle(r);schedBlink();return r}
  function idle(r){(r.idle||[]).forEach(a=>a.cancel());r.idle=null;if(off())return;
   /* respiração (escala) e balanço (rotação) com períodos diferentes: nunca repete igual */
@@ -3385,6 +3389,8 @@ function mgDemoPaint(el){const D=MGD[el.dataset.demo];if(!D)return;const n=5,f0=
  const seen=new Set();for(const[id,v] of Object.entries(st.p)){const[pc,sq]=v.split('@'),p=pos(sq);if(!p)continue;seen.add(id);let e=el._pc[id];if(!e){e=el._pc[id]=document.createElement('i');P.appendChild(e)}e.dataset.p=pc;/* perf: transform em vez de left/top (a placa de vídeo move, sem repintar) */e.style.transform=`translate(${p[0]*5}%,${p[1]*5}%)`;e.style.opacity=st.h?0:1}
  for(const id in el._pc)if(!seen.has(id)){el._pc[id].remove();delete el._pc[id]}
  T.textContent=st.t;T.classList.toggle('on',!!st.t)}
+/* perf: telas escondidas (bots, aulas) são montadas quando o app fica livre, não na abertura; entrar nelas monta na hora */
+function bcIdle(f){const go=()=>window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,300);setTimeout(go,1500)}
 /* perf: animações infinitas que repintam (brilho, opacidade, fundo) ficam em pausa enquanto estão fora da tela e voltam ao aparecer.
    As que movem o elemento ficam de fora: são baratas e podem entrar na tela sozinhas. */
 if('IntersectionObserver' in window&&Element.prototype.getAnimations){const MV=/^(transform|translate|rotate|scale|left|top|right|bottom|inset|margin|offset[A-Z])/;
@@ -4484,18 +4490,26 @@ function mergeProg(a,b){a=a||{};b=b||{};const has=x=>(x.xp||0)+(x.ps||0)+((x.gam
  if(a.pzday&&b.pzday)M.pzday=a.pzday.d===b.pzday.d?{d:a.pzday.d,n:Math.max(a.pzday.n||0,b.pzday.n||0)}:(a.pzday.d>b.pzday.d?a.pzday:b.pzday);
  if(a.wk&&b.wk)M.wk=a.wk.k===b.wk.k?Object.assign({},N.wk,{xp:Math.max(a.wk.xp||0,b.wk.xp||0),done:a.wk.done||b.wk.done}):(a.wk.k>b.wk.k?a.wk:b.wk);
  M.t=Math.max(a.t||0,b.t||0);return M}
-function applyCloud(cs){const M=mergeProg(S,cs);const set=M.set||S.set;for(const k of Object.keys(S))if(!(k in M))delete S[k];Object.assign(S,clone(DEF),M);S.set=Object.assign(clone(DEFSET),set||{});S.cls=Object.assign(clone(DEF.cls),S.cls||{});S.beat=S.beat||{};S.ach=S.ach||{};S.mypz=S.mypz||[];S.pzday=S.pzday||{d:'',n:0};S.bot=Object.assign({w:0,l:0,d:0},S.bot||{});try{localStorage.setItem('brutalchess2',JSON.stringify(S))}catch(e){}}
+function applyCloud(cs){const so=S.soc,M=mergeProg(S,cs);const set=M.set||S.set;for(const k of Object.keys(S))if(!(k in M))delete S[k];Object.assign(S,clone(DEF),M);S.set=Object.assign(clone(DEFSET),set||{});S.cls=Object.assign(clone(DEF.cls),S.cls||{});S.beat=S.beat||{};S.ach=S.ach||{};S.mypz=S.mypz||[];S.pzday=S.pzday||{d:'',n:0};S.bot=Object.assign({w:0,l:0,d:0},S.bot||{});
+ /* m_soc guarda a referência de S.soc: mantém o objeto e a leitura mais recente de cada conversa */
+ if(so&&S.soc!==so){const n=S.soc||{},rd=Object.assign({},so.rd||{});for(const[k,v]of Object.entries(n.rd||{}))rd[k]=Math.max(+rd[k]||0,+v||0);S.soc=Object.assign(so,n,{rd})}
+ try{localStorage.setItem('brutalchess2',JSON.stringify(S))}catch(e){}}
 /* nuvem do site/APK: progresso salvo no Firestore em saves/{uid} (só com login) */
-async function cloudFb(){try{CLD.authState='checking';CLD.error='';const loading=Promise.resolve(window.AC&&AC.load?AC.load():window.gaLoad());let timer;const fb=await Promise.race([loading,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error('firebase_load_timeout'),{code:'firebase_load_timeout'})),12000)})]);clearTimeout(timer);if(!fb||!fb.firestore){CLD.authState='error';CLD.error='firestore_sdk_unavailable';return null}const a=fb.auth();
- let timer2,off=()=>{};const u=await new Promise(ok=>{let done=false;const finish=x=>{if(done)return;done=true;clearTimeout(timer2);try{off()}catch(e){}ok(x||a.currentUser||null)};timer2=setTimeout(()=>finish(a.currentUser),6000);try{off=a.onAuthStateChanged(finish);if(a.currentUser)queueMicrotask(()=>finish(a.currentUser))}catch(e){finish(a.currentUser)}});
+async function cloudFb(){try{CLD.authState='checking';CLD.error='';const loading=Promise.resolve(window.AC&&window.AC.load?window.AC.load():window.gaLoad());let timer;const fb=await Promise.race([loading,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error('firebase_load_timeout'),{code:'firebase_load_timeout'})),12000)})]);clearTimeout(timer);if(!fb||!fb.firestore){CLD.authState='error';CLD.error='firestore_sdk_unavailable';return null}const a=fb.auth();
+ let timer2,off=()=>{};const u=await new Promise(ok=>{let done=false;const finish=x=>{if(done)return;done=true;clearTimeout(timer2);try{off()}catch(e){}ok(x||a.currentUser||null)};timer2=setTimeout(()=>{if(!a.currentUser)CLD.late=true;finish(a.currentUser)},6000);try{off=a.onAuthStateChanged(finish);if(a.currentUser)queueMicrotask(()=>finish(a.currentUser))}catch(e){finish(a.currentUser)}});
+ /* rede lenta: a sessão salva pode chegar depois dos 6 s; aí conecta sozinho em vez de pedir login */
+ if(!u&&CLD.late){if(!CLD.watch){CLD.watch=true;a.onAuthStateChanged(x=>{if(!CLD.late)return;CLD.late=false;if(x)cloudRe();else{CLD.authState='signed_out';renderAcct();window.bcCloudChanged&&bcCloudChanged()}})}if(CLD.late&&(S.acc||S.g))return null}
  if(!u){CLD.authState='signed_out';CLD.error='';return null}CLD.authState='signed_in';CLD.error='';CLD.fs=1;return {db:fb.firestore(),id:u.uid}}catch(e){CLD.authState='error';CLD.error=String(e&&((e.code)||(e.message))||'firebase_error').replace(/[^a-zA-Z0-9_/-]/g,'').slice(0,48);return null}}
 function cloudRe(){CLD.authState='checking';CLD.error='';CLD.db=null;CLD.fs=0;CLD.id=null;setTimeout(()=>{try{cloudInit().catch(e=>{CLD.authState='error';CLD.error=String(e&&((e.code)||(e.message))||'firebase_error').replace(/[^a-zA-Z0-9_/-]/g,'').slice(0,48);window.bcCloudChanged&&bcCloudChanged()})}catch(e){CLD.authState='error';CLD.error='firebase_init_error';window.bcCloudChanged&&bcCloudChanged()}},250)}
 async function cloudInit(){CLD.tried=true;setTimeout(()=>{SREADY=true},9000);try{let d,id;if(!window.claude||!window.claude.use){const r=await cloudFb();if(!r){CLD.db=null;CLD.fs=0;CLD.id=null;SREADY=true;renderAcct();window.bcCloudChanged&&bcCloudChanged();return}d=r.db;id=r.id}else{const [u,d0]=await Promise.all([window.claude.use('user'),window.claude.use('db')]);d=d0;if(u){CLD.user=u;CLD.me=await u.me()}id=u?await u.id():null;CLD.authState=u?'signed_in':'signed_out'}
-  if(!d||!id){CLD.authState=(S.acc||S.g)?'error':'signed_out';SREADY=true;renderAcct();loadRank();window.bcCloudChanged&&bcCloudChanged();return}CLD.authState='signed_in';CLD.db=d;CLD.id=id;
- const snap=await d.doc(CLD.pth(id)).get();
- if(snap.exists){const v=snap.data();if(v&&v.json){const cs=JSON.parse(v.json);cs.t=cs.t||v.t||0;CLD.seenT=v.t||0;const more=(cs.xp||0)>(S.xp||0)||(cs.ps||0)>(S.ps||0)||(cs.t||0)>(S.t||0);applyCloud(cs);SREADY=true;applyBoard();applyPieces();hdr();if(VIEWS[curView]&&VIEWS[curView].enter&&curView!=='jogar')VIEWS[curView].enter();if(more)toast('Progresso carregado','Da sua conta, somado ao deste aparelho','info')}}SREADY=true;cloudSave();
-  renderAcct();loadRank();window.bcCloudChanged&&bcCloudChanged()}catch(e){CLD.authState='error';CLD.error=String(e&&((e.code)||(e.message))||'firestore_error').replace(/[^a-zA-Z0-9_/-]/g,'').slice(0,48);CLD.db=null;CLD.fs=0;CLD.id=null;SREADY=true;renderAcct();window.bcCloudChanged&&bcCloudChanged()}}
-function cloudSave(){if(!CLD.db||!CLD.id||!SREADY)return;CLD.q=CLD.q.then(async()=>{try{const sn=await CLD.db.doc(CLD.pth()).get();const v=sn&&sn.exists&&sn.data();if(v&&v.json&&(v.t||0)>(CLD.seenT||0)&&(v.t||0)!==(S.t||0)){const cs=JSON.parse(v.json);cs.t=cs.t||v.t;applyCloud(cs);hdr()}}catch(e){}CLD.seenT=Math.max(CLD.seenT||0,S.t||0)});const body0=()=>({json:JSON.stringify(S),t:S.t||Date.now()});const rk={nick:String(S.name||'').slice(0,20),xp:S.xp,lvl:lvlOf(S.xp),pr:Math.round(S.pr),ps:S.ps,br:S.cls.brilliant,gr:S.cls.great,t:Date.now()};
+  if(!d||!id){CLD.authState=(S.acc||S.g)?'error':'signed_out';SREADY=true;renderAcct();loadRank();window.bcCloudChanged&&bcCloudChanged();return}CLD.authState='signed_in';CLD.db=d;CLD.id=id;CLD.loaded=false;
+ /* chat e avisos ligam já, sem esperar o progresso baixar */
+ window.bcCloudChanged&&bcCloudChanged();
+ let snap;try{snap=await d.doc(CLD.pth(id)).get()}catch(e){/* falha ao ler o progresso não derruba a conta: tenta de novo e não grava por cima antes disso */SREADY=true;renderAcct();clearTimeout(CLD.rt);CLD.rt=setTimeout(()=>{if(CLD.id===id&&!CLD.loaded)cloudInit().catch(()=>{})},15000);return}
+ if(CLD.id!==id)return;
+ if(snap.exists){const v=snap.data();if(v&&v.json){const cs=JSON.parse(v.json);cs.t=cs.t||v.t||0;CLD.seenT=v.t||0;const more=(cs.xp||0)>(S.xp||0)||(cs.ps||0)>(S.ps||0)||(cs.t||0)>(S.t||0);applyCloud(cs);CLD.loaded=true;SREADY=true;applyBoard();applyPieces();hdr();if(VIEWS[curView]&&VIEWS[curView].enter&&curView!=='jogar')VIEWS[curView].enter();if(more)toast('Progresso carregado','Da sua conta, somado ao deste aparelho','info')}}CLD.loaded=true;SREADY=true;cloudSave();
+  renderAcct();loadRank();window.bcCloudChanged&&bcCloudChanged()}catch(e){if(CLD.id&&CLD.db){console.warn('[conta]',e);SREADY=true;renderAcct();return}CLD.authState='error';CLD.error=String(e&&((e.code)||(e.message))||'firestore_error').replace(/[^a-zA-Z0-9_/-]/g,'').slice(0,48);CLD.db=null;CLD.fs=0;CLD.id=null;SREADY=true;renderAcct();window.bcCloudChanged&&bcCloudChanged()}}
+function cloudSave(){if(!CLD.db||!CLD.id||!SREADY||!CLD.loaded)return;CLD.q=CLD.q.then(async()=>{try{const sn=await CLD.db.doc(CLD.pth()).get();const v=sn&&sn.exists&&sn.data();if(v&&v.json&&(v.t||0)>(CLD.seenT||0)&&(v.t||0)!==(S.t||0)){const cs=JSON.parse(v.json);cs.t=cs.t||v.t;applyCloud(cs);hdr()}}catch(e){}CLD.seenT=Math.max(CLD.seenT||0,S.t||0)});const body0=()=>({json:JSON.stringify(S),t:S.t||Date.now()});const rk={nick:String(S.name||'').slice(0,20),xp:S.xp,lvl:lvlOf(S.xp),pr:Math.round(S.pr),ps:S.ps,br:S.cls.brilliant,gr:S.cls.great,t:Date.now()};
  CLD.q=CLD.q.then(()=>{const body=body0();CLD.seenT=Math.max(CLD.seenT||0,body.t);return CLD.db.doc(CLD.pth()).set(body)}).then(()=>CLD.fs||CLD.db.doc(`ranking/${CLD.id}`).set(rk)).catch(()=>{})}
 function renderAcct(){const el=$('#acct');if(!el)return;
  if(CLD.id){const nm=CLD.me&&CLD.me.name||'você';el.innerHTML=`<h2>${icon('cloud')}Sua conta</h2><div class="row" style="flex-wrap:nowrap;gap:12px"><img src="${CLD.me?CLD.me.avatarUrl:BLANK}" alt="" style="width:48px;height:48px;border-radius:14px"><div><b>Conectado como ${esc(nm)}</b><div class="small mut">Seu progresso fica salvo na sua conta e aparece em qualquer aparelho em que você abrir o BrutalChess.</div></div></div><span class="tag" style="margin-top:10px;background:#2f4a20;color:#cdeeb0">${icon('check','width:13px;height:13px')}Sincronizado</span>`}
@@ -6380,7 +6394,7 @@ function onEntry(M){const tabs=M.el.querySelector('#onTabs'),body=M.el.querySele
 
 
 
-document.documentElement.classList.toggle('noanim',!!(S.set&&S.set.anim===false));fillIcons();applyBoard();applyPieces();frzFix();hdr();dm();ambBtns();lessonList();cloudInit().catch(()=>{}).then(()=>{onbCheck();liveInit()});
+document.documentElement.classList.toggle('noanim',!!(S.set&&S.set.anim===false));fillIcons();applyBoard();applyPieces();frzFix();hdr();dm();ambBtns();bcIdle(()=>{if(curView!=='aberturas')lessonList()});/* depois do script inteiro: gaLoad e AC são definidos mais abaixo */Promise.resolve().then(cloudInit).catch(()=>{}).then(()=>{onbCheck();liveInit()});
 /* Uma volta à aba Jogar mantém exatamente um painel visível. */
 {const _route=route;route=function(){_route();const setup=$('#playSetup'),live=$('#playLive');if(curView!=='jogar'){matchWait(false);return}if(!setup||!live)return;if(NET.searching){setup.hidden=false;live.hidden=true;document.body.classList.remove('phub','pm-on');const m=document.querySelector('.modalbg:last-child');if(m&&m.querySelector('#qmX'))m.querySelector('[data-close]')?.click();matchWait(true)}else{matchWait(false);if(PL.c&&!PL.over){setup.hidden=true;live.hidden=false;document.body.classList.remove('phub')}else if(live.hidden===false){live.hidden=true;setup.hidden=false}}if(typeof plSetupCls==='function')plSetupCls()}}
 window.addEventListener('hashchange',route);
@@ -7022,7 +7036,7 @@ mq('#botList').onclick=e=>{const b=e.target.closest('.bpk,.bcard,.bot');if(!b||!
 window.muxNextBot=()=>{const L=BOTS.filter(b=>b.e&&b.id!=='coach'),beat=L.filter(b=>S.beat&&S.beat[b.id]),r=S.cr||((botById(S.sugBot||'lia')||{}).e)||400;const top=beat.reduce((m,b)=>Math.max(m,b.e),0);if(!beat.length)return {B:botById(S.sugBot||'lia')||L[0],n:0};
  const cand=L.filter(b=>!(S.beat&&S.beat[b.id])&&b.e>=Math.min(r,top||r)-50).sort((a,b)=>Math.abs(a.e-r-60)-Math.abs(b.e-r-60));return {B:cand[0]||L.filter(b=>!(S.beat&&S.beat[b.id])).sort((a,b)=>a.e-b.e)[0]||botById('lia'),n:beat.length}};
 window.muxBotTip=()=>{const x=window.muxNextBot(),B=x.B;if(!x.n)return `Toque num bot e depois em <b>Jogar</b>. Para começar: <b>${esc(B.n)}</b> (${B.e}).`;return `Você já venceu <b>${x.n}</b> bot${x.n>1?'s':''}. Próximo desafio do seu nível: <b>${esc(B.n)}</b> (${B.e}).`};
-muxSetup();try{if(PL.bot){muxList();muxHero()}}catch(e){}
+muxSetup();{const f=()=>{try{if(PL.bot){muxList();muxHero()}}catch(e){}};if(curView==='jogar')f();else bcIdle(()=>{if(curView!=='jogar')f()})}
 
 /* ---------- 2. Resultado da partida ---------- */
 const muxTc=()=>!PL.tc?'Livre':`${Math.round(PL.tc/60)}+${PL.inc||0}`;
@@ -8479,7 +8493,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   const k=([id,p])=>{const v=conv(id);return[v&&v.un?1:0,isOn(p)?1:0,Math.max(v?v.t:0,0)]};
   return Object.entries(S.frP).map(e=>[e,k(e)]).sort((a,b)=>(b[1][0]-a[1][0])||(b[1][1]-a[1][1])||(b[1][2]-a[1][2])||((b[0][1].t||0)-(a[0][1].t||0))).map(x=>x[0])}
  /* estado dos avisos fora do app: visível, com teste */
- const PUSHTXT={on:['Avisos ativos neste aparelho','Mensagens, pedidos e desafios chegam mesmo com o BrutalChess fechado.'],off:['Receba avisos fora do app','Saiba na hora quando um amigo mandar mensagem ou desafiar você.'],denied:['Avisos bloqueados','Libere as notificações do BrutalChess nas configurações do aparelho ou do navegador e volte aqui.'],unsupported:['Avisos indisponíveis aqui','Este navegador não recebe notificações. Use o app Android ou o Chrome.'],ios_install:['Instale o app para receber avisos','No iPhone, toque em Compartilhar › Adicionar à Tela de Início e abra por lá.'],signed_out:['Entre para receber avisos','Os avisos são ligados à sua conta.'],unconfigured:['Avisos em manutenção','O serviço de avisos está indisponível no momento.']};
+ const PUSHTXT={on:['Avisos ativos neste aparelho','Mensagens, pedidos e desafios chegam mesmo com o BrutalChess fechado.'],off:['Receba avisos fora do app','Saiba na hora quando um amigo mandar mensagem ou desafiar você.'],denied:['Avisos bloqueados','Libere as notificações do BrutalChess nas configurações do aparelho ou do navegador e volte aqui.'],app_update:['Avisos só com o app aberto','Esta versão do app ainda não avisa quando está fechado. A próxima vai avisar.'],unsupported:['Avisos indisponíveis aqui','Este navegador não recebe notificações. Use o app Android ou o Chrome.'],ios_install:['Instale o app para receber avisos','No iPhone, toque em Compartilhar › Adicionar à Tela de Início e abra por lá.'],signed_out:['Entre para receber avisos','Os avisos são ligados à sua conta.'],unconfigured:['Avisos em manutenção','O serviço de avisos está indisponível no momento.']};
  const inApp=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}catch(e){return false}};
  async function pushCard(host){if(!host||!window.BCPush||!inApp())return;const st=await window.BCPush.status().catch(()=>'unsupported');if(!host.isConnected)return;const[t,s]=PUSHTXT[st]||PUSHTXT.unsupported;host.className='am-push '+(st==='on'?'on':st==='off'?'':'bad');host.hidden=st==='unconfigured';
   host.innerHTML=`<span class="am-pi">${icon(st==='on'?'bell':st==='off'?'bell':'bell-off')}</span><span class="am-pt"><b>${t}</b><small>${s}</small></span><span class="am-pa">${st==='off'?`<button class="btn pri" data-push-on>${icon('bell')}Ativar avisos</button>`:st==='on'?`<button class="btn" data-push-test>Enviar teste</button>`:st==='denied'?`<button class="btn" data-push-on>Tentar de novo</button>`:''}</span>`;
@@ -8541,7 +8555,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  async function showCloudOffer(q,force=false){if(!q||!q.id||!cl())return null;const old=A.challengeCards.get(q.id);if(old&&old.el&&old.el.isConnected){if(!force)return old;old.close()}const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><div class="am-pf"><span class="am-ei">${icon('swords')}</span><h2>Desafio de ${esc(clip(q.from_name||'amigo',24))}</h2><div class="u">${q.tc?`${Math.round(q.tc)}+${Math.round(q.inc||0)} · `:'Tempo livre · '}convite válido por alguns minutos</div><p class="small mut">Se aceitar em mais de um aparelho, só o primeiro vai entrar na partida.</p><div class="am-pfa"><button class="btn pri" data-cloud-accept>${icon('check')}Aceitar</button><button class="btn" data-cloud-decline>Recusar</button></div></div>`);A.challengeCards.set(q.id,M);const accept=M.el.querySelector('[data-cloud-accept]'),decline=M.el.querySelector('[data-cloud-decline]');accept.onclick=async()=>{if(PL.c&&!PL.over&&!$('#playLive').hidden){toast('Você já está jogando','Termine a partida neste aparelho antes de aceitar outro desafio.','info');return}accept.disabled=true;try{const p=await presStart();if(!p||!NET.presId)throw new Error('presence_unavailable');const r=await window.BCPush.acceptChallenge(q.id,NET.presId,NET.presSuffix);if(r.ok){A.challengePending.delete(q.id);M.close();render();toast('Desafio aceito','Aguardando a conexão da partida neste aparelho.','info');return}M.close();A.challengePending.delete(q.id);render();toast(r.status==='accepted'?'Convite aceito em outro aparelho':'Convite indisponível',r.status==='accepted'?'Esta conta já está jogando em outro dispositivo.':'O convite expirou ou foi cancelado.','info')}catch(e){accept.disabled=false;toast('Não foi possível aceitar',challengeError(e),'info')}};decline.onclick=async()=>{decline.disabled=true;try{await window.BCPush.declineChallenge(q.id)}catch(e){}A.challengePending.delete(q.id);M.close();render()};return M}
  async function pollCloudChallenges(){if(A.challengePollBusy||document.hidden||!cl()||!window.BCPush?.listChallenges)return;A.challengePollBusy=true;try{const list=await window.BCPush.listChallenges(),next=new Map((list||[]).filter(q=>q&&q.id&&['pending','accepted'].includes(q.status)).map(q=>[q.id,q]));let changed=next.size!==A.challengePending.size;for(const[id,q]of next){if(!A.challengePending.has(id))changed=true;if(q.status==='pending'&&!A.challengeSeen.has(id)){A.challengeSeen.add(id);showCloudOffer(q)}if(q.status==='accepted'){A.challengePending.delete(id);if(q.accepted_device&&q.accepted_device!==NET.presSuffix&&!A.challengeNotified.has(id)){A.challengeNotified.add(id);toast('Convite aceito em outro aparelho','Esta conta já está jogando em outro dispositivo.','info')}}}for(const id of A.challengePending.keys())if(!next.has(id)){A.challengePending.delete(id);changed=true}for(const[id,q]of next)if(q.status==='pending')A.challengePending.set(id,q);if(changed&&curView==='amigos')render()}catch(e){}finally{A.challengePollBusy=false}}
  async function openChallenge(id){const c=cl();if(!c||!window.BCPush?.challengeStatus){toast('Convite indisponível','Conecte sua conta e tente novamente.','info');return false}try{const r=await window.BCPush.challengeStatus(id,c.id),q=r.challenge;if(q&&q.to_uid===c.id&&q.status==='pending'){A.challengePending.set(q.id,q);A.challengeSeen.add(q.id);showCloudOffer(q,true);if(curView==='amigos')render();return true}if(q&&q.status==='accepted'){toast('Convite aceito em outro aparelho','Esta conta já está jogando em outro dispositivo.','info');return false}toast('Convite indisponível','Ele expirou, foi cancelado ou já foi respondido.','info')}catch(e){toast('Não foi possível abrir o convite',challengeError(e),'info')}return false}
- async function chal(u,st,id,tc){if(!u||!unameOk(u))return;snd('click');if(!S.uname){toast('Crie seu @usuário','Ele identifica seu convite','info');return}if(!id||String(id).startsWith('u:')){toast('Contato local','Entre na conta e adicione este perfil para enviar um desafio sincronizado.','info');return}if(!cl()){toast(accountState()==='error'?'Conexão indisponível':'Conectando à sua conta',accountHint(),'info');return}if(PL.c&&!PL.over&&!$('#playLive').hidden){toast('Termine a partida atual','Depois você poderá desafiar seu amigo.','info');return}if(!st){const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><h2 style="margin-top:0">${icon('swords')}Desafiar @${esc(u)}</h2><div data-ch-st></div>`);st=M.el.querySelector('[data-ch-st]')}st.innerHTML='<p class="small mut">Conectando este aparelho ao serviço de partidas…</p>';try{const p=await presStart();if(!p||!NET.presId)throw new Error('presence_unavailable');const mins=Math.max(1,Math.min(120,Math.round(+(tc?tc[0]:NET.qtc)||5))),inc=Math.max(0,Math.min(60,Math.round(+(tc?tc[1]:NET.qinc)||0))),made=await window.BCPush.createChallenge(id,NET.presId,mins,inc,S.name||S.uname);if(!made||!made.challengeId)throw new Error('challenge_unavailable');const cid=made.challengeId,until=Date.now()+180000;st.innerHTML=`<p class="small mut" role="status">Convite enviado para todos os aparelhos de @${esc(u)}. Esperando alguém aceitar…</p><button class="btn sm" data-cloud-cancel>Cancelar convite</button>`;const cancel=st.querySelector('[data-cloud-cancel]');let busy=false;const timer=setInterval(async()=>{if(busy)return;if(Date.now()>until){clearInterval(timer);st.isConnected&&(st.innerHTML='<p class="small mut">O convite expirou. Tente novamente quando seu amigo estiver disponível.</p>');return}busy=true;try{const res=await window.BCPush.challengeStatus(cid,id),q=res.challenge;if(!q){clearInterval(timer);return}if(q.status==='accepted'&&q.accepted_peer){clearInterval(timer);const peer=NET.pres;if(!peer||peer.destroyed)throw new Error('presence_unavailable');NET.peer=peer;NET.remoteId=q.accepted_peer;NET.qtc=q.tc||mins;NET.qinc=q.inc||inc;const conn=peer.connect(q.accepted_peer,{reliable:true,metadata:{challengeId:cid}});st.isConnected&&(st.innerHTML='<p class="small mut" role="status">Convite aceito. Conectando a partida…</p>');p2pWire(conn,true);return}if(['declined','cancelled'].includes(q.status)){clearInterval(timer);st.isConnected&&(st.innerHTML='<p class="small mut">Seu amigo recusou o convite.</p>')}}catch(e){if(Date.now()>until)clearInterval(timer)}finally{busy=false}},1200);cancel.onclick=async()=>{clearInterval(timer);cancel.disabled=true;try{await window.BCPush.cancelChallenge(cid,id)}catch(e){}st.innerHTML='<p class="small mut">Convite cancelado.</p>'}}catch(e){st.innerHTML=`<p class="small" style="color:var(--red)">${esc(challengeError(e))}</p>`}}
+ async function chal(u,st,id,tc){if(!u||!unameOk(u))return;snd('click');if(!S.uname){toast('Crie seu @usuário','Ele identifica seu convite','info');return}if(!id||String(id).startsWith('u:')){toast('Contato local','Entre na conta e adicione este perfil para enviar um desafio sincronizado.','info');return}if(!cl()){toast(accountState()==='error'?'Conexão indisponível':'Conectando à sua conta',accountHint(),'info');return}if(PL.c&&!PL.over&&!$('#playLive').hidden){toast('Termine a partida atual','Depois você poderá desafiar seu amigo.','info');return}if(!st){const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><h2 style="margin-top:0">${icon('swords')}Desafiar @${esc(u)}</h2><div data-ch-st></div>`);st=M.el.querySelector('[data-ch-st]')}st.innerHTML='<p class="small mut">Conectando este aparelho ao serviço de partidas…</p>';try{const p=await presStart();if(!p||!NET.presId)throw new Error('presence_unavailable');const mins=Math.max(1,Math.min(120,Math.round(+(tc?tc[0]:NET.qtc)||5))),inc=Math.max(0,Math.min(60,Math.round(+(tc?tc[1]:NET.qinc)||0))),made=await window.BCPush.createChallenge(id,NET.presId,mins,inc,S.name||S.uname);if(!made||!made.challengeId)throw new Error('challenge_unavailable');const cid=made.challengeId;window.socNotify&&socNotify(id,'m',CHAL+cid,'',true);const until=Date.now()+180000;st.innerHTML=`<p class="small mut" role="status">Convite enviado para todos os aparelhos de @${esc(u)}. Esperando alguém aceitar…</p><button class="btn sm" data-cloud-cancel>Cancelar convite</button>`;const cancel=st.querySelector('[data-cloud-cancel]');let busy=false;const timer=setInterval(async()=>{if(busy)return;if(Date.now()>until){clearInterval(timer);st.isConnected&&(st.innerHTML='<p class="small mut">O convite expirou. Tente novamente quando seu amigo estiver disponível.</p>');return}busy=true;try{const res=await window.BCPush.challengeStatus(cid,id),q=res.challenge;if(!q){clearInterval(timer);return}if(q.status==='accepted'&&q.accepted_peer){clearInterval(timer);const peer=NET.pres;if(!peer||peer.destroyed)throw new Error('presence_unavailable');NET.peer=peer;NET.remoteId=q.accepted_peer;NET.qtc=q.tc||mins;NET.qinc=q.inc||inc;const conn=peer.connect(q.accepted_peer,{reliable:true,metadata:{challengeId:cid}});st.isConnected&&(st.innerHTML='<p class="small mut" role="status">Convite aceito. Conectando a partida…</p>');p2pWire(conn,true);return}if(['declined','cancelled'].includes(q.status)){clearInterval(timer);st.isConnected&&(st.innerHTML='<p class="small mut">Seu amigo recusou o convite.</p>')}}catch(e){if(Date.now()>until)clearInterval(timer)}finally{busy=false}},1200);cancel.onclick=async()=>{clearInterval(timer);cancel.disabled=true;try{await window.BCPush.cancelChallenge(cid,id)}catch(e){}st.innerHTML='<p class="small mut">Convite cancelado.</p>'}}catch(e){st.innerHTML=`<p class="small" style="color:var(--red)">${esc(challengeError(e))}</p>`}}
  window.frOpen=id=>{if(id&&S.frP[id])openPf(id)};
   window.AMG={inApp,showOffer:showCloudOffer,friendsHtml,reqHtml,bindFriends,openById,ask,cl,pair,av,isOn,ago,clip,openPf,openChat,openChallenge,pollChallenges:pollCloudChallenges,load,addBy,accept,decline,searchProfiles,lookupState,bindLookup,accountState,accountHint,A,list,chal,render:()=>{if(curView==='amigos')render()}};
  /* ---------- chat: UI otimista, render por chave (sem refazer a lista), lida/digitando, reações e emojis ---------- */
@@ -8569,7 +8583,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  const hm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  const dayOf=t=>new Date(t).toDateString();
  const dayLabel=t=>{const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return'Hoje';if(d.toDateString()===new Date(n-864e5).toDateString())return'Ontem';return d.toLocaleDateString('pt-BR',d.getFullYear()===n.getFullYear()?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'long',year:'numeric'})};
- const recent=e=>{S.emr=[e,...(S.emr||[]).filter(x=>x!==e)].slice(0,32);save()};
+ const recent=e=>{S.emr=[e,...(S.emr||[]).filter(x=>x!==e)].slice(0,32);saveLocal()};
  function emojiPicker(onPick){const el=document.createElement('div');el.className='am-ep';el.setAttribute('role','dialog');el.setAttribute('aria-label','Emojis');
   el.innerHTML=`<div class="am-ep-s"><input type="search" placeholder="Buscar emoji" aria-label="Buscar emoji" autocomplete="off" enterkeyhint="search"></div><div class="am-ep-t" role="tablist">${EMO.map(c=>`<button type="button" role="tab" data-c="${c.k}" aria-label="${c.n}" title="${c.n}">${icon(c.ic)}</button>`).join('')}</div><div class="am-ep-g" tabindex="-1"></div>`;
   const g=el.querySelector('.am-ep-g'),q=el.querySelector('input'),btn=e=>`<button type="button" data-e="${e}" aria-label="${esc((EKW[e]||'').split(' ')[0]||e)}">${e}</button>`;
@@ -8608,10 +8622,13 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
    ch.nodes=next;
    if(!ch.ready||stick||mine)toBottom(ch.ready&&!mine);else if(added){ch.unseen+=added;jump.hidden=false;jump.querySelector('b').textContent=ch.unseen}
    ch.ready=true}
+  /* lida/digitando são extras: se as regras publicadas recusarem, para por 6 h. Cada recusa derruba o canal de gravação e atrasa a mensagem seguinte */
+  const SOFF='bc_chat_state_off';let stOff=false;try{stOff=(+localStorage.getItem(SOFF)||0)>Date.now()}catch(e){}
+  function state(d){if(stOff)return;sref.doc(c.id).set(d,{merge:true}).catch(e=>{if(e&&e.code==='permission-denied'){stOff=true;try{localStorage.setItem(SOFF,String(Date.now()+6*36e5))}catch(_){}}})}
   /* confirmação de leitura: 1 gravação quando chega mensagem nova com a conversa à vista */
-  function markRead(){if(document.hidden||!el.isConnected)return;const t=ch.lastIn;if(t>ch.lastRd){ch.lastRd=t;sref.doc(c.id).set({rd:t},{merge:true}).catch(()=>{})}window.socSeen&&socSeen('m_'+id)}
+  function markRead(){if(document.hidden||!el.isConnected)return;const t=ch.lastIn;if(t>ch.lastRd){ch.lastRd=t;state({rd:t})}window.socSeen&&socSeen('m_'+id)}
   try{ch.offs.push(ref.orderBy('t','desc').limit(60).onSnapshot({includeMetadataChanges:true},sn=>{ch.msgs=sn.docs.map(d=>Object.assign({id:d.id},d.data(),{pend:d.metadata.hasPendingWrites})).filter(m=>m.t);for(const m of ch.msgs)if(!m.pend)ch.fail.delete(m.id);
-    ch.lastIn=Math.max(0,...ch.msgs.filter(m=>m.f!==c.id).map(m=>+m.t||0));const last=ch.msgs[0];if(last){S.chl=S.chl||{};const prev=S.chl[id];if(!prev||prev.t!==last.t){S.chl[id]={x:clip(last.x,80),t:last.t,me:last.f===c.id};save()}}
+    ch.lastIn=Math.max(0,...ch.msgs.filter(m=>m.f!==c.id).map(m=>+m.t||0));const last=ch.msgs[0];if(last){S.chl=S.chl||{};const prev=S.chl[id];if(!prev||prev.t!==last.t){S.chl[id]={x:clip(last.x,80),t:last.t,me:last.f===c.id};saveLocal()}}
     paint();head();markRead()},e=>{console.warn('[chat]',e);box.innerHTML='<div class="em">Não foi possível carregar as mensagens agora.</div>'}))}catch(e){}
   try{ch.offs.push(sref.doc(id).onSnapshot(d=>{ch.peer=d.data()||{};paint();head()},()=>{}))}catch(e){}
   try{ch.offs.push(c.db.collection('profiles').doc(id).onSnapshot(d=>{if(d.exists){ch.prof=Object.assign({},p,{t:+d.data().t||p.t,g:d.data().g||''});head()}},()=>{}))}catch(e){}
@@ -8624,7 +8641,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
    // não espera o servidor: o snapshot local mostra na hora, e o aviso/push sai em paralelo
    write(mid,m);window.socNotify&&socNotify(id,'m',x);snd('pop');ch.lastTy=0}
   function grow(){inp.style.height='44px';inp.style.height=Math.min(124,inp.scrollHeight+2)+'px';const has=!!inp.value.trim();sb.disabled=!has;qr.hidden=has}
-  inp.addEventListener('input',()=>{grow();const now=Date.now();if(inp.value.trim()&&now-ch.lastTy>4000){ch.lastTy=now;sref.doc(c.id).set({ty:now},{merge:true}).catch(()=>{})}});
+  inp.addEventListener('input',()=>{grow();const now=Date.now();if(inp.value.trim()&&now-ch.lastTy>4000){ch.lastTy=now;state({ty:now})}});
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();f.requestSubmit()}if(e.key==='Escape'&&ch.picker){e.stopPropagation();togglePicker(false)}});
   f.onsubmit=e=>{e.preventDefault();const x=inp.value;if(!x.trim())return;inp.value='';grow();send(x);inp.focus()};
   qr.onclick=e=>{const b=e.target.closest('button');if(b)send(b.textContent)};
@@ -8653,9 +8670,10 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
    bar.querySelector('.no').onclick=()=>{S.pushDis=Date.now()+7*864e5;save();bar.remove()}}).catch(()=>{});
   head();grow();if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>inp.focus(),80)}
   VIEWS.amigos={enter(){if(!cl()&&(S.acc||S.g)&&CLD.authState!=='checking')cloudRe();render();pub(true);load();pollCloudChallenges()}};
-  addEventListener('bc-cloud-state',()=>{if(curView==='amigos'){render();pub(true);load();pollCloudChallenges();if(A.tab==='add'&&A.query.trim().replace(/^@/,'').length>=3){const i=V.querySelector('#amIn');i&&i.dispatchEvent(new Event('input'))}}window.socCloudChanged?.();window.socDwRefresh?.()});
+  addEventListener('bc-cloud-state',()=>{if(curView==='amigos'){render();pub(true);load();pollCloudChallenges();if(A.tab==='add'&&A.query.trim().replace(/^@/,'').length>=3){const i=V.querySelector('#amIn');i&&i.dispatchEvent(new Event('input'))}}if(curView!=='amigos')pollCloudChallenges();window.socCloudChanged?.();window.socDwRefresh?.()});
  if(typeof curView!=='undefined'&&curView==='amigos')VIEWS.amigos.enter();
- setInterval(pollCloudChallenges,5000);addEventListener('visibilitychange',()=>{if(!document.hidden)pollCloudChallenges()});
+ /* o convite chega pelo listener de avisos; esta consulta é só reserva (o Worker grátis tem cota diária) */
+ setInterval(pollCloudChallenges,20000);addEventListener('visibilitychange',()=>{if(!document.hidden)pollCloudChallenges()});
  setTimeout(()=>{pub(true);if(cl())load()},9000);
 })();
 /* ===== /m_amg ===== */
@@ -8740,16 +8758,19 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  async function publish(e,manual){const c=cl();if(!c)return false;const wait=(SO.lp||0)+21e3-Date.now();if(wait>0){if(manual){toast('Calma aí','Espere uns segundos para postar de novo','info');return false}clearTimeout(qT);qT=setTimeout(()=>publish(e),wait);return false}
   const t=Date.now(),me=myP(),d={a:c.id,u:clip(me.u,16),n:clip(me.n,24),av:clip(me.av,40),k:e.k,t,l:[],nc:0};if(e.x)d.x=clip(e.x,140);if(e.f)d.f=clip(e.f,100);if(e.m)d.m=clip(e.m,5);if(e.v)d.v=+e.v|0;if(e.fl)d.fl=1;if(e.k==='br'&&e.pg&&+e.ply>0){d.pg=sharePgn(e.pg);d.ply=+e.ply|0;d.you=e.you==='b'?'b':'w'}
   try{const B=c.db.batch();B.set(c.db.collection('rl').doc(c.id),{p:t},{merge:true});B.set(c.db.collection('posts').doc(),d);await B.commit();SO.lp=t;save();return true}catch(er){console.warn(er);if(manual)toast('Não publicou','Tente de novo em instantes','info');return false}}
- async function notify(to,k,x,pid){const c=cl();if(!c||!to||to===c.id||to.indexOf('u:')===0)return;const me=myP(),d={k,f:c.id,u:clip(me.u,16),n:clip(me.n,24),x:clip(x||'',140),t:Date.now()};if(pid)d.p=clip(pid,40);
+ async function notify(to,k,x,pid,noPush){const c=cl();if(!c||!to||to===c.id||to.indexOf('u:')===0)return;const me=myP(),d={k,f:c.id,u:clip(me.u,16),n:clip(me.n,24),x:clip(x||'',140),t:Date.now()};if(pid)d.p=clip(pid,40);
    // push sai já, em paralelo com o aviso no Firestore (antes: esperava 2 gravações em série)
-   const P=window.BCPush,push=k==='m'?(String(x||'').startsWith('!bc-challenge:')?P?.sendChallenge:P?.sendMessage):k==='a'?P?.sendAccepted:null;if(push)Promise.resolve(push(to)).catch(()=>{});
+   const P=window.BCPush,push=noPush?null:k==='m'?(String(x||'').startsWith('!bc-challenge:')?P?.sendChallenge:P?.sendMessage):k==='a'?P?.sendAccepted:null;if(push)Promise.resolve(push(to)).catch(()=>{});
    try{const r=c.db.collection('nt').doc(to).collection('n');k==='m'?await r.doc('m_'+c.id).set(d):await r.add(d)}catch(e){console.warn('[avisos]',e&&e.code||e)}}
  window.socNotify=notify;
- window.socSeen=id=>{SO.rd=SO.rd||{};SO.rd[id]=Date.now();save();badge()};
+ window.socSeen=id=>{SO.rd=SO.rd||{};SO.rd[id]=Date.now();saveLocal();badge()};
  window.socNts=()=>L.nts;window.socRd=()=>SO.rd||{};
  /* aviso dentro do app quando chega mensagem e a conversa não está aberta */
  let mtEl=null,mtT=0;
- function msgBanner(n){const G0=G();if(!G0||G0.A.open===n.f||document.hidden)return;const p=S.frP[n.f]||{n:n.n,u:n.u},ch=String(n.x||'').startsWith('!bc-challenge:');mtEl&&mtEl.remove();clearTimeout(mtT);
+ /* app Android em segundo plano: aviso do sistema enquanto o app segue vivo, se o aparelho não recebe push */
+ function sysNote(n){try{if(!window.Capacitor?.isNativePlatform?.()||window.BCPush?.registered?.())return;const LN=Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(!LN)return;const ch=String(n.x||'').startsWith('!bc-challenge:'),nm=clip((S.frP[n.f]||{}).n||n.n||'Seu amigo',24);
+  LN.schedule({notifications:[{id:20+(ch?1:0),title:ch?nm+' desafiou você':nm,body:ch?'Toque para ver o convite de partida.':'Mandou uma mensagem para você.',smallIcon:'ic_stat_bc',extra:{go:'amigos'}}]}).catch(()=>{})}catch(e){}}
+ function msgBanner(n){const G0=G();if(document.hidden){sysNote(n);return}if(!G0||G0.A.open===n.f)return;const p=S.frP[n.f]||{n:n.n,u:n.u},ch=String(n.x||'').startsWith('!bc-challenge:');mtEl&&mtEl.remove();clearTimeout(mtT);
   const b=document.createElement('div');b.className='am-mt';b.setAttribute('role','status');b.innerHTML=`${avH(p,undefined)}<span class="am-nm"><b>${esc(p.n||n.n||'@'+(p.u||n.u||''))}</b><small>${esc(ch?'Convite de partida':clip(n.x,90))}</small></span><button class="x" type="button" aria-label="Dispensar">${icon('x')}</button>`;
   b.onclick=e=>{b.remove();if(e.target.closest('.x'))return;if(S.frP[n.f])G0.openChat(n.f);else location.hash='amigos'};document.body.appendChild(b);mtEl=b;mtT=setTimeout(()=>{b.remove()},6000);snd('notify')}
  /* ---------- feed ---------- */
@@ -8759,7 +8780,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   try{L.off=q.orderBy('t','desc').limit(30).onSnapshot(ok,()=>{L.off=null;try{L.off=q.limit(60).onSnapshot(ok,()=>{L.fe=1;draw()})}catch(e){}})}catch(e){}}
  function feedOff(){try{L.off&&L.off()}catch(e){}L.off=null}
  function ntOn(){const c=cl();if(!c||L.noff)return;let first=true;try{L.noff=c.db.collection('nt').doc(c.id).collection('n').orderBy('t','desc').limit(30).onSnapshot(sn=>{L.nts=sn.docs.map(d=>Object.assign({id:d.id},d.data()));
-   if(!first)sn.docChanges().forEach(ch=>{const n=Object.assign({id:ch.doc.id},ch.doc.data());if(ch.type!=='removed'&&n.k==='m'&&!ch.doc.metadata.hasPendingWrites&&n.t>Date.now()-120e3&&!((SO.rd||{})[n.id]>=n.t))msgBanner(n)});first=false;
+   if(!first)sn.docChanges().forEach(ch=>{const n=Object.assign({id:ch.doc.id},ch.doc.data());if(ch.type!=='removed'&&n.k==='m'&&!ch.doc.metadata.hasPendingWrites&&n.t>Date.now()-120e3&&!((SO.rd||{})[n.id]>=n.t)){if(String(n.x||'').startsWith('!bc-challenge:')&&!document.hidden)window.AMG?.pollChallenges?.();else msgBanner(n)}});first=false;
    badge();if(DW.el)dwDraw();if(curView==='amigos'&&G()?.A.tab==='list'&&!document.querySelector('#v-amigos input:focus'))G().render()},()=>{})}catch(e){}}
  function ntOff(){try{L.noff&&L.noff()}catch(e){}L.noff=null}
  async function ntOnce(){const c=cl();if(!c||L.noff)return;try{const sn=await c.db.collection('nt').doc(c.id).collection('n').orderBy('t','desc').limit(30).get();L.nts=sn.docs.map(d=>Object.assign({id:d.id},d.data()));badge()}catch(e){}}
@@ -9969,103 +9990,119 @@ function a4Rect(){const m=document.querySelector('main');if(!m)return;const r=m.
 function a4Sync(){const V=$('#v-aberturas'),B=document.body;const inV=typeof curView!=='undefined'&&curView==='aberturas'&&V&&!V.hidden;
  const les=inV&&!$('#learnRun').hidden&&!!$('#a4L'),pth=inV&&!les&&!V.classList.contains('lslist')&&$('#opRun').hidden&&!!$('#lrTrail.a4t');
  B.classList.toggle('a4l',!!les);B.classList.toggle('a4p',!!pth);if(les||pth)a4Rect();if(!inV&&$('.tv-fin'))$('.tv-fin').remove()}
-/* ---------- trilha: a travessia do peão ----------
-   Cada curso é uma faixa de tabuleiro. Cada aula é uma casa com uma peça preta. Ao concluir a aula, o peão captura
-   a peça na diagonal; na última fileira ele é promovido. */
-const A4RW={base:['N','Cavalo'],mates:['B','Bispo'],tat:['N','Cavalo'],fin:['R','Torre'],peoes:['R','Torre'],foco:['Q','Dama']};
-const a4Rw=k=>A4RW[k]||['Q','Dama'];
-const A4COL=[1,2,1,0];/* coluna por fileira: sempre ±1, porque peão captura na diagonal */
-const A4NAG={3:['!!','Sem erros e sem dicas'],2:['!','Quase perfeita'],1:['','Concluída']};
+/* ---------- trilha: um caminho só ----------
+   As aulas ficam em losangos de um tabuleiro girado, de baixo para cima, ligadas em diagonal. Cada curso é um trecho
+   com cor própria; a revisão fecha o trecho. Medidas em unidades de 390 px de largura, escaladas por g.K. */
+const A4SC={base:['#ff7a45','#c63f14'],mates:['#ef4f66','#a81f3a'],tat:['#f0ab2e','#a86608'],fin:['#4d9bff','#1d55b5'],peoes:['#6fc04a','#37751d'],foco:['#a07bff','#5a37bd']};
+const a4Col=k=>A4SC[k]||A4SC.base;
+const A4IC={r_ameacas:'crosshair',r_cct:'brain',r_calc:'footprints',r_visual:'eye',r_melhor:'search',r_blunder:'shield-check',r_tempo:'clock',r_calma:'heart'};
+const A4RW=116,A4CX=78;/* altura de uma fileira e distância do losango ao centro */
+const A4NAG={3:['!!','Sem erros'],2:['!','Quase perfeita'],1:['','Concluída']};
 const a4Nag=s=>s>=2?`<i class="tv-nag n${s}" title="${A4NAG[s][1]}">${A4NAG[s][0]}</i>`:`<i class="tv-nag n1" title="Concluída">${icon('check')}</i>`;
-function a4View(C){const nx=a4Next();let u=A4.u;if(u==null||!C[u]){const c=nx<0?C[C.length-1]:C.find(q=>q.L.some(o=>o.i===nx));u=c?c.u:0}A4.u=u;return C[u]}
-const a4CurOf=c=>{const f=c.L.findIndex(o=>!S.learn[o.l.id]);return f<0?c.L.length:f};
-function a4Geo(n,sq){const N=n+2;return{N,rh:A4.rh,xy:r=>[A4COL[r%4]*sq,(N-1-r)*A4.rh]}}
+/* fala do topo: o nome da aula em destaque, sem repetir quando a frase já começa por ele */
+const a4Say=l=>{const t=a4Tip(l);return t.toLowerCase().startsWith(l.n.toLowerCase())?`<b>${esc(t.slice(0,l.n.length))}</b>${esc(t.slice(l.n.length))}`:`<b>${esc(l.n)}.</b> ${esc(t)}`};
+/* losango com cantos arredondados, centrado em (cx,cy) */
+function a4Dia(cx,cy,w,h,t){const P=[[cx,cy-h],[cx+w,cy],[cx,cy+h],[cx-w,cy]];let d='';P.forEach((p,i)=>{const a=P[(i+3)%4],b=P[(i+1)%4],q=(m,n)=>(p[0]+(n[0]-p[0])*t).toFixed(1)+' '+(p[1]+(n[1]-p[1])*t).toFixed(1);d+=(i?'L':'M')+q(p,a)+'Q'+p.join(' ')+' '+q(p,b)});return d+'Z'}
+/* ícone gravado em cada casa: peças (maiúsculas) ou ícone de linha; a peça da aula só ocupa a casa quando ela é concluída */
+const A4GL={capture:['swords'],mate:['K','hash'],castle:['K','R'],m_corredor:['Q','hash'],m_pastor:['Q','B'],m_abafado:['N','hash'],m_escada:['R','R'],m_beijo:['K','Q'],m_damarei:['Q','K'],m_anastasia:['N','R'],t_promo:['P','Q'],t_passant:['P','P'],t_garfo:['N','git-fork'],t_cravada:['B','pin'],t_espeto:['R','crosshair'],t_descoberto:['B','zap'],f_oposicao:['K','K'],f_quadrado:['P','square'],f_afogado:['K','lock'],p_passado:['P','flag'],p_isolado:['P','P'],p_cadeia:['P','P','P']};
+ICONS.hash=ICONS.hash||'<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>';
+const a4Glyph=l=>{const G=A4IC[l.id]?[A4IC[l.id]]:(A4GL[l.id]||[(l.p||'wP')[1]]).filter(g=>g.length<2||ICONS[g]);return`<span class="tv-ic n${G.length}">${G.map(g=>g.length<2?a4Img('g'+g):icon(g)).join('')}</span>`};
+const a4Pc=(p,c)=>`<span class="tv-pc ${c||''}">${a4Img(p)}</span>`;
+/* tintas compartilhadas dos desenhos da trilha */
+const A4DEF='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="a4f" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".46" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient><linearGradient id="a4s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".47" stop-color="#fff" stop-opacity="0"/><stop offset=".53" stop-color="#000" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient></defs></svg>';
+const a4Bs=(cx,cy,w,h,t,d)=>{const x=(w*(1-t/2)).toFixed(1);return`${a4Dia(cx,cy+d,w,h,t)}M${cx-x} ${cy}H${cx+ +x}V${cy+d}H${cx-x}Z`};
+const A4PIP=[[66,17.5],[110,50],[66,82.5],[22,50]].map(([x,y])=>`M${x} ${y-3}L${x+4} ${y}L${x} ${y+3}L${x-4} ${y}Z`).join('');
+const A4TILE=`<svg class="tv-tl" viewBox="0 0 132 122" aria-hidden="true"><path class="so" d="${a4Dia(66,61,66,50,.17)}"/><path class="so2" d="${a4Dia(66,60,63.5,48,.17)}"/><g class="up"><path class="bs" d="${a4Bs(66,50,60,44.6,.17,15)}"/><path fill="url(#a4s)" d="${a4Bs(66,50,60,44.6,.17,15)}"/><path class="tr" d="M7 57Q8 59.500 16.2 65.600L55.8 95Q66 102.600 76.2 95L115.8 65.600Q124 59.500 125 57"/><path class="fc" d="${a4Dia(66,50,60,44.6,.17)}"/><path fill="url(#a4f)" d="${a4Dia(66,50,60,44.6,.17)}"/><path class="hl" d="M16.6 43.200 55.8 14.1Q66 6.500 76.2 14.1L115.4 43.200"/><path class="lo" d="M16.6 56.800 55.8 85.900Q66 93.500 76.2 85.900L115.4 56.800"/><path class="gd" d="${a4Dia(66,50.8,47,35,.13)}"/><path class="gl" d="${a4Dia(66,49.8,47,35,.13)}"/><path class="pp" d="${A4PIP}"/></g></svg>`;
+const a4El=(y,x,h)=>`M${66-x} ${y}a${x} ${h} 0 0 1 ${2*x} 0a${x} ${h} 0 0 1 ${-2*x} 0Z`,a4Cy=(y,x,h,d)=>`M${66-x} ${y}a${x} ${h} 0 0 1 ${2*x} 0v${d}a${x} ${h} 0 0 1 ${-2*x} 0Z`;
+const A4DISC=`<svg class="tv-tl" viewBox="0 0 132 122" aria-hidden="true"><path class="so" d="${a4El(62,62,47)}"/><g class="up"><path class="bs" d="${a4Cy(58,58,43,8)}"/><path fill="url(#a4s)" d="${a4Cy(58,58,43,8)}"/><path class="fc" d="${a4El(58,58,43)}" style="opacity:.62"/><path class="bs" d="${a4Cy(47,48,35.5,9)}"/><path fill="url(#a4s)" d="${a4Cy(47,48,35.5,9)}"/><path class="fc" d="${a4El(47,48,35.5)}"/><path fill="url(#a4f)" d="${a4El(47,48,35.5)}"/><path class="hl" d="M19 45a47 34.5 0 0 1 94 0"/><path class="gd" d="${a4El(47.8,39,28.6)}"/><path class="gl" d="${a4El(46.8,39,28.6)}"/></g></svg>`;
+/* chão: tabuleiro girado, com casas chanfradas e um filete por dentro */
+const a4Floor=c=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 116" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".21"/><stop offset="1" stop-color="${c}" stop-opacity=".09"/></linearGradient></defs><path d="M78 0 156 58 78 116 0 58z" fill="url(#g)"/><path d="M1 57.2 78 0 155 57.2" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="1.4"/><path d="M1 58.8 78 116 155 58.8" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.6"/><path d="M78 11 141 58 78 105 15 58z" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="1.2"/><path d="M0 11 15 0M0 105 15 116M156 11 141 0M156 105 141 116" stroke="#fff" stroke-opacity=".035" stroke-width="1.2"/></svg>`);
+/* placa de entrada do curso, com um risco por aula */
+function a4Gate(c){const n=c.L.length,w=8,x0=140-(n*w*2-w)/2;let t='';for(let i=0;i<n;i++)t+=`<path class="${i<c.dn?'on':''}" d="M${x0+i*w*2} 66l4 -3.500 4 3.500 -4 3.500z"/>`;const b=(o)=>`M${26+o} ${8+o*.6}H${254-o}L${276-o*1.4} 42 ${254-o} ${76-o*.6}H${26+o}L${4+o*1.4} 42Z`;
+ return`<svg viewBox="0 0 280 92" aria-hidden="true"><path class="gs" d="M4 42 26 76H254L276 42V51L254 86H26L4 51Z"/><path class="gb" d="${b(0)}"/><path fill="url(#a4f)" d="${b(0)}" opacity=".55"/><path class="gh" d="M4.500 41.500 26 8.700H254L275.500 41.500"/><path class="gi" d="${b(8)}"/><g class="gt">${t}</g></svg>`}
+/* posição de cada nó, de baixo para cima */
+function a4Map(C){const N=[],S0=[];let y=26,s=-1;C.forEach(c=>{const y0=y;y+=A4RW;c.L.forEach((o,q)=>{N.push({k:String(o.i),o,c,q,x:s*A4CX,y:y+A4RW/2});y+=A4RW;s=-s});N.push({k:'r'+c.u,c,q:c.L.length,x:s*A4CX,y:y+A4RW/2,rv:1});y+=A4RW;s=-s;S0.push({c,y0,y1:y+26});y+=52});return{N,S:S0,H:y+60}}
 function a4Trail(force){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
  if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');a4Trail(1)}}
  S.learn=S.learn||{};const sig=LESSONS.map(l=>S.learn[l.id]?1:0).join('')+'|'+innerWidth+'x'+innerHeight+'|'+Object.keys(S.lstars||{}).length;
- if(!force&&T.classList.contains('a4t')&&A4.sig===sig&&!A4.snap&&T.querySelector('.tv-r')){a4Sync();return}
+ if(!force&&T.classList.contains('a4t')&&A4.sig===sig&&!A4.snap&&T.querySelector('.tv-n')){a4Sync();return}
  A4.sig=sig;A4.tok++;
  const prev=A4.snap,newly=prev?LESSONS.map((l,i)=>i).filter(i=>S.learn[LESSONS[i].id]&&!prev[LESSONS[i].id]):[];A4.snap=null;
- const last=A4.lastI;A4.lastI=null;if(last!=null&&LESSONS[last]){const k=a4Courses().findIndex(c=>c.L.some(o=>o.i===last));if(k>=0)A4.u=k}
- T.className='a4t tv';T._away=0;
- T.innerHTML=`<section class="tv-l" aria-label="Trilha de aulas"><header class="tv-h"><div class="tv-ht"><h1 id="tvT"></h1><p id="tvP"></p></div><button type="button" class="tv-ib" id="a4Ls" aria-label="Todas as aulas, finais e aberturas" title="Todas as aulas, finais e aberturas">${icon('list')}</button></header>
- <nav class="tv-cs" id="tvC" aria-label="Cursos"></nav><div class="tv-sc" id="a4Sc" tabindex="-1"><div class="tv-bd" id="a4P"></div></div></section>
- <aside class="tv-d" aria-label="Aula escolhida"><div class="tv-pv" aria-hidden="true"><div class="lt-bd" id="ltBd"></div></div><div class="tv-dk" id="tvD" aria-live="polite"></div></aside>`;
+ const last=A4.lastI;A4.lastI=null;T.className='a4t tv';T._away=0;
+ T.innerHTML=`<section class="tv-l" aria-label="Trilha de aulas"><div class="tv-co" id="tvCo"><div class="tv-av" aria-hidden="true"><img alt="" decoding="async"></div><p class="tv-bb" id="tvBb" aria-live="polite"></p></div>
+ <div class="tv-sc" id="a4Sc" tabindex="-1"><div class="tv-pa" id="a4P"></div></div><button type="button" class="tv-jp" id="tvJp" hidden aria-label="Ir para a próxima aula"></button>
+ <div class="tv-ft" id="tvD"></div></section>
+ <aside class="tv-d" aria-label="Próxima aula e cursos"><div class="tv-pv" aria-hidden="true"><div class="lt-bd" id="ltBd"></div></div><div class="tv-nx" id="tvNx"></div><nav class="tv-cs" id="tvC" aria-label="Cursos"></nav></aside>`;
+ {let c=null;try{c=window.bcCoachCurrent&&bcCoachCurrent()}catch(e){}const own=!c||c.id==='coach';$('#tvCo img').src=own?A4T+'lumi.webp':c.src();$('#tvCo').classList.toggle('rd',!own)}
  a4Sync();
- if(T.offsetWidth>=760){const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else bd.replaceWith(LTB._h);LTB._h.classList.add('lt-bd');auStars(LTB,LTB._h);LTB._p=null}catch(e){console.warn(e)}}
- const j=newly.length===1?newly[0]:A4.pj==null?-1:A4.pj;a4Course(0,j);
- T.onclick=a4Click;
- T.onkeydown=e=>{const b=e.target.closest('.tv-r');if(!b||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const L=[...T.querySelectorAll('.tv-r')],q=L[L.indexOf(b)+(e.key==='ArrowDown'?1:-1)];if(q){q.focus();a4Sel(q.dataset.k)}};
- /* deslizar para os lados troca de curso */
- const sc=$('#a4Sc');let s=null;sc.addEventListener('touchstart',e=>{const t=e.touches[0];s=e.touches.length===1?[t.clientX,t.clientY]:null},{passive:true});
- sc.addEventListener('touchend',e=>{if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s[0],dy=t.clientY-s[1];s=null;if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.8)a4Go(A4.u+(dx<0?1:-1))},{passive:true})}
-function a4Go(u){const C=a4Courses();if(!C[u]||u===A4.u)return;const d=u>A4.u?1:-1;A4.u=u;A4.tok++;snd('click');a4Course(d,-1)}
-/* desenha o curso atual. dir: lado da entrada; j: aula recém-concluída, que o peão captura agora */
-function a4Course(dir,j){const T=$('#lrTrail'),P=$('#a4P'),sc=$('#a4Sc');if(!P)return;const tk=A4.tok;
- if(!sc.clientHeight){A4.pj=j;const ro=new ResizeObserver(()=>{if(!sc.isConnected||tk!==A4.tok)return ro.disconnect();if(sc.clientHeight){ro.disconnect();a4Course(dir,j)}});ro.observe(sc);return}
- A4.pj=-1;const C=a4Courses(),c=a4View(C),n=c.L.length,nx=a4Next();
- const [rp,rn]=a4Rw(c.k);$('#tvT').textContent=c.n;$('#tvP').textContent=c.dn>=n?`Curso concluído. O peão virou ${rn.toLowerCase()}.`:c.dn?`${c.dn} de ${n} casas. Na última, seu peão vira ${rn.toLowerCase()}.`:`${n} aulas até o seu peão virar ${rn.toLowerCase()}.`;
- $('#tvC').innerHTML=C.map(q=>`<button type="button" class="tv-c${q.u===c.u?' on':''}${q.dn>=q.L.length?' ok':''}" data-u="${q.u}" aria-label="${esc(q.n)}, ${q.dn} de ${q.L.length} aulas"${q.u===c.u?' aria-current="true"':''}><i>${a4Img('w'+a4Rw(q.k)[0])}</i><u><s style="width:${Math.round(q.dn/q.L.length*100)}%"></s></u></button>`).join('');
- const desk=T.offsetWidth>=760,H=sc.clientHeight||440,rh=A4.rh=Math.max(42,Math.min(desk?52:48,Math.floor((H-86)/(n+2)))),sq=Math.round(rh/.78),G=a4Geo(n,sq),jr=c.L.findIndex(o=>o.i===j)+1,an=a4An()&&jr>0;
- /* antes da animação o peão ainda está uma casa atrás */
- const cur=a4CurOf(c),full=cur>=n,at=an?Math.min(jr-1,cur):full?n+1:cur;
- let h=`<div class="tv-b" style="width:${sq*3}px;height:${rh*G.N}px"><svg class="tv-ar" viewBox="0 0 ${sq*3} ${rh*G.N}" aria-hidden="true"></svg></div>`;
- const row=(r,k,cls,nm,sub,right,lab)=>{const y=(G.N-1-r)*rh;return `<button type="button" class="tv-r ${cls}" data-k="${k}" data-r="${r}" style="top:${y}px;height:${rh}px;--x:${A4COL[r%4]*sq}px" aria-label="${esc(lab)}"><span class="tv-sq"></span><span class="tv-tx"><b>${esc(nm)}</b>${sub?`<small>${sub}</small>`:''}</span>${right||''}</button>`};
- const pc=(p,r,cls)=>{const[x,y]=G.xy(r);return `<i class="tv-p ${cls||''}" data-pr="${r}" style="left:${x}px;top:${y}px;width:${sq}px;height:${rh}px;z-index:${40-r}">${a4Img(p)}</i>`};
- const rvOk=!!(S.a4rv||{})[c.k];
- h+=row(n+1,'r'+c.u,'pr'+(full&&!an?' ok':''),full&&!an?rn:'Promoção',full&&!an?(rvOk?'Curso revisado':'Revisão liberada'):`Peão vira ${rn.toLowerCase()}`,rvOk?a4Nag((S.a4rv||{})[c.k]):'',`Promoção e revisão do curso ${c.n}`);
- for(let q=n-1;q>=0;q--){const o=c.L[q],r=q+1,dn=!!S.learn[o.l.id]&&!(an&&r===jr),nw=o.i===nx;h+=row(r,o.i,dn?'dn':nw?'nx':'ft',o.l.n,nw&&!an?'Próxima aula':'',dn?a4Nag(a4St(o.l.id)):'',`${o.l.n}, ${dn?'concluída':nw?'próxima aula':'ainda não feita'}`)}
- for(let q=0;q<n;q++){const o=c.L[q],r=q+1,dn=!!S.learn[o.l.id]&&!(an&&r===jr);if(!dn)h+=pc('b'+(o.l.p||'wP')[1],r,'en')}
- if(!(full&&!an))h+=pc('w'+rp,n+1,'gh');
- h+=pc(full&&!an?'w'+rp:'wP',at,'pw'+(full&&!an?' up':''));
- P.style.cssText=`height:${rh*G.N}px;--sq:${sq}px;--rh:${rh}px`;P.innerHTML=h;A4.g={sq,G,n,c,cur,rp,rn};
- const mid=r=>Math.max(0,(G.N-1-r+.5)*rh-sc.clientHeight*.55+56);sc.scrollTop=mid(an?jr:Math.min(cur+1,n+1));
- if(a4An()){if(dir)P.animate([{opacity:0,transform:`translateX(${dir*36}px)`},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});
-  else if(!an)P.querySelectorAll('.tv-p').forEach(e=>e.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:e.classList.contains('gh')?.3:1,transform:'none'}],{duration:300,delay:28*+e.dataset.pr,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'}))}
- const def=nx>=0&&c.L.some(o=>o.i===nx)?nx:full?'r'+c.u:c.L[cur].i;
- if(an){a4Sel(j,1);a4Capture(jr,def,tk)}else{a4Sel(def,1);a4Arrow(dir||!A4.seen?380:0);A4.seen=1}}
-function a4Arrow(delay){const g=A4.g,s=$('#a4P .tv-ar');if(!s||!g)return;s.innerHTML='';if(g.cur>=g.n)return;const a=g.G.xy(g.cur),b=g.G.xy(g.cur+1),q=g.sq,h=A4.rh,dx=Math.sign(b[0]-a[0]),x1=a[0]+q/2+dx*q*.2,y1=a[1]+h/2-h*.2,x2=b[0]+q/2-dx*q*.2,y2=b[1]+h/2+h*.2;s.innerHTML=`<path d="M${x1} ${y1}L${x2} ${y2}" pathLength="1"/>`;
- const p=s.firstChild;if(a4An())p.animate([{strokeDasharray:'0 1'},{strokeDasharray:'1 0'}],{duration:260,delay:delay||0,easing:'ease-out',fill:'backwards'})}
+ if(T.offsetWidth>=900){const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else bd.replaceWith(LTB._h);LTB._h.classList.add('lt-bd');auStars(LTB,LTB._h);LTB._p=null}catch(e){console.warn(e)}}
+ T.onclick=a4Click;const sc=$('#a4Sc');sc.addEventListener('scroll',()=>{if(!A4.sr)A4.sr=requestAnimationFrame(()=>{A4.sr=0;a4Where()})},{passive:true});
+ a4Draw(newly.length===1?newly[0]:A4.pj==null?-1:A4.pj,last)}
+/* desenha a trilha. j: aula recém-concluída, que acende agora; last: última aula aberta */
+function a4Draw(j,last){const P=$('#a4P'),sc=$('#a4Sc');if(!P)return;const tk=A4.tok;
+ if(!sc.clientHeight){A4.pj=j;const ro=new ResizeObserver(()=>{if(!sc.isConnected||tk!==A4.tok)return ro.disconnect();if(sc.clientHeight){ro.disconnect();a4Draw(j,last)}});ro.observe(sc);return}
+ A4.pj=-1;const C=a4Courses(),nx=a4Next(),W=sc.clientWidth,K=Math.max(.82,Math.min(1.16,W/390)),M=a4Map(C),an=a4An()&&j>=0,Y=v=>(M.H-v)*K,X=v=>W/2+v*K,g=A4.g={K,W,M,C,nx,tk,X,Y};
+ const on=n=>n.rv?!!(S.a4rv||{})[n.c.k]:!!S.learn[n.o.l.id]&&n.o.i!==(an?j:-1);
+ P.style.height=M.H*K+'px';P.style.setProperty('--k',K);let h=A4DEF;const lit=(n,q)=>on(n)&&(on(q)||(q.rv?n.c.dn>=n.c.L.length:q.o.i===nx||an&&q.o.i===j));
+ M.S.forEach((s,u)=>{const[c,d]=a4Col(s.c.k),top=Y(s.y1),bot=Y(s.y0-26),N=M.N.filter(n=>n.c===s.c),f=N[0],r=N[N.length-1],nxt=M.S[u+1],px=v=>(v*K).toFixed(1);
+  h+=`<div class="tv-gd0" style="top:${top}px;height:${bot-top}px;background-image:url(&quot;${a4Floor(c)}&quot;);background-size:${156*K}px ${116*K}px;background-position:${W/2}px ${Y(s.y0+A4RW*1.5)-58*K-top}px"></div>`;
+  /* trilho entre as casas; cada ligação tem uma laje e três marcos */
+  const seg=(k,pts,on,mid)=>{const D='M'+pts.map(([x,y])=>`${px(x)} ${px(M.H-y)}`).join('L'),a=pts[0],b=pts[1];let pip='';if(mid){pip=[.34,.5,.66].map(t=>{const x=(a[0]+(b[0]-a[0])*t)*K,y=(M.H-(a[1]+(b[1]-a[1])*t))*K,z=(t===.5?5.6:3.8)*K;return`<path class="pi" d="M${x.toFixed(1)} ${(y-z*.75).toFixed(1)}l${z.toFixed(1)} ${(z*.75).toFixed(1)}l${(-z).toFixed(1)} ${(z*.75).toFixed(1)}l${(-z).toFixed(1)} ${(-z*.75).toFixed(1)}z"/>`}).join('')}
+   const cx=(a[0]+b[0])/2*K,cy=(M.H-(a[1]+b[1])/2)*K,sl=mid?`<path class="ls" d="${a4Bs(cx,cy,43*K,32*K,.12,6*K)}"/><path class="lt" d="${a4Dia(cx,cy,43*K,32*K,.12)}"/><path fill="url(#a4f)" opacity=".4" d="${a4Dia(cx,cy,43*K,32*K,.12)}"/><path class="lh" d="${a4Dia(cx,cy,35*K,26*K,.1)}"/>`:'';
+   return`<g class="tv-rd${on?' on':''}" data-rd="${k}">${sl}<path class="r0" d="${D}"/><path class="r1" d="${D}"/><path class="r2" pathLength="1" d="${D}"/>${pip}</g>`};
+  let g='';const st=s.c.dn>0||f.o.i===nx;g+=seg('g'+u,[[0,s.y0+A4RW*.5],[0,s.y0+A4RW],[f.x,f.y]],st);
+  if(nxt)g+=seg(r.k,[[r.x,r.y],[0,r.y+A4RW/2],[0,nxt.y0+A4RW*.5]],s.c.dn>=s.c.L.length);
+  N.forEach((n,i)=>{const q=N[i+1];if(q)g+=seg(n.k,[[n.x,n.y],[q.x,q.y]],lit(n,q),1)});
+  h+=`<svg class="tv-rl" style="--c:${c};--d:${d};--w:${K}" viewBox="${-W/2} 0 ${W} ${M.H*K}" width="${W}" height="${M.H*K}" aria-hidden="true">${g}</svg>
+  <div class="tv-st" data-u="${u}" style="top:${Y(s.y0+A4RW*.5)}px;--c:${c};--d:${d}">${a4Gate(s.c)}<h2>${esc(s.c.n)}</h2><small>${s.c.dn} de ${s.c.L.length} aulas</small></div>`});
+ M.N.forEach((n,i)=>{
+  if(i%2===0)h+=a4Deco(n,i,X,Y,K,n.rv?on(n):!!S.learn[n.o.l.id]||n.o.i===nx)});
+ const C0=C;M.N.forEach((n,i)=>{const dn=on(n),isN=!n.rv&&n.o.i===nx&&!an,[c,d]=a4Col(n.c.k),op=n.rv&&n.c.dn>=2,L=n.x<0,nm=n.rv?'Revisão':n.o.l.n,
+   sub=n.rv?(op?'5 desafios misturados':'Faça duas aulas para abrir'):dn?A4NAG[a4St(n.o.l.id)||1][1]:'';
+  h+=`<button type="button" class="tv-n ${L?'lf':'rt'}${dn?' dn':''}${isN?' nx':''}${n.rv?' rv':''}${n.rv&&!op?' lk':''}" data-k="${n.k}" style="left:${X(n.x)}px;top:${Y(n.y)}px;--c:${c};--d:${d};z-index:${2+M.N.length-i}" aria-label="${esc(nm)}${n.rv?' do curso '+esc(n.c.n):''}, ${dn?'concluída':isN?'próxima aula':n.rv&&!op?'bloqueada':'ainda não feita'}"${isN?' aria-current="step"':''}>${n.rv?A4DISC:A4TILE}<span class="tv-gl">${n.rv?`<span class="tv-ic n1">${icon(op||dn?'graduation-cap':'lock')}</span>`:a4Glyph(n.o.l)}</span>${dn&&!n.rv?a4Pc('w'+(n.o.l.p||'wP')[1]):''}${dn?a4Nag(n.rv?S.a4rv[n.c.k]:a4St(n.o.l.id)):''}<span class="tv-tx"><b>${esc(nm)}</b>${sub?`<small>${sub}</small>`:''}</span></button>`});
+ P.innerHTML=h;const cur=M.N.find(n=>n.k===String(nx)),jn=M.N.find(n=>n.k===String(j)),ln=last!=null&&M.N.find(n=>n.k===String(last));
+ const at=n=>n?Y(n.y)-sc.clientHeight*.56:0;g.at=at;sc.scrollTop=at(an?jn:(ln&&j<0&&A4.seen?ln:cur)||M.N[M.N.length-1]);
+ if(!an&&cur)a4Bubble(cur);a4Panel(C0,nx);a4Where(1);
+ if(a4An()){if(an)a4Light(jn,cur,tk);else if(!A4.seen){const top=sc.scrollTop,vis=[...P.querySelectorAll('.tv-n,.tv-dc')].filter(e=>{const y=e.offsetTop;return y>top-80&&y<top+sc.clientHeight+80}).sort((a,b)=>b.offsetTop-a.offsetTop);
+   vis.forEach((e,i)=>e.animate([{opacity:0,translate:'0 26px'},{opacity:1,translate:'0 0'}],{duration:460,delay:40+i*38,easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'}))}}
+ A4.seen=1}
+/* peças de cenário: ficam nos losangos livres da borda */
+function a4Deco(n,i,X,Y,K,lit){const R=['K','N','Q','R','B','P'],p=R[(i/2*5+1)%6|0],s=(i/2)%2?1:-1,x=s*160,y=n.y+(n.x*s>0?A4RW/2:-A4RW/2);if(y<150||n.rv)return'';return`<i class="tv-dc" style="left:${X(x)}px;top:${Y(y)}px">${a4Pc((lit?'w':'d')+p)}</i>`}
+function a4Bubble(n){const b=document.querySelector(`#a4P .tv-n[data-k="${n.k}"]`);if(!b||b.querySelector('.tv-go1'))return;b.classList.add('nx');b.setAttribute('aria-current','step');b.insertAdjacentHTML('beforeend',`<span class="tv-go1">${a4Courses().every(c=>!c.dn)?'Comece aqui':'Próxima'}</span>`);return b}
+/* rodapé, fala da treinadora e painel do computador */
+function a4Panel(C,nx){const T=$('#lrTrail'),done=nx<0,l=done?null:LESSONS[nx],go=done?C.find(c=>!(S.a4rv||{})[c.k])||C[0]:null;let st=[];if(l)try{st=lrSteps(l)}catch(e){}const E=st.filter(s=>s.ex).length||1;
+ const bt=`<button type="button" class="tv-pri" id="a4Go" data-a4go="${done?'r'+go.u:nx}">${done?'Fazer revisão':C.every(c=>!c.dn)?'Começar':'Próxima aula'}</button>`;
+ $('#tvD').innerHTML=`<h1 id="tvT"></h1><div class="tv-fb"><button type="button" class="tv-ls" id="a4Ls" aria-label="Lista de aulas, finais e aberturas" title="Lista de aulas, finais e aberturas">${icon('list')}</button>${bt}</div>`;const fb=$('#tvD .tv-fb');
+ $('#tvBb').innerHTML=done?'<b>Trilha completa.</b> As revisões misturam desafios de cada curso.':a4Say(l);
+ $('#tvNx').innerHTML=done?'':`<div><b>${esc(l.n)}</b><small>${E} ${E>1?'desafios':'desafio'}, ${lqMin(l)} min</small></div>`;if(T.offsetWidth>=900)$('#tvNx').appendChild(fb);
+ $('#tvC').innerHTML=C.map(c=>{const r=c.dn/c.L.length;return`<button type="button" class="tv-c" data-u="${c.u}" style="--c:${a4Col(c.k)[0]}"><b>${esc(c.n)}</b><span>${c.dn}/${c.L.length}</span><u><s style="width:${r*100}%"></s></u></button>`}).join('');
+ if(T.offsetWidth>=900&&LTB&&LTB._h&&LTB._h.isConnected){const pi=done?0:nx;if(LTB._p!==pi){LTB._p=pi;try{ltShow(pi,2)}catch(e){}}}}
+/* trecho visível: título e cor do rodapé; botão para voltar à próxima aula */
+function a4Where(now){const g=A4.g,sc=$('#a4Sc'),T=$('#lrTrail');if(!g||!sc||!T||!sc.clientHeight)return;const v=g.M.H-(sc.scrollTop+sc.clientHeight*.62)/g.K,s=g.M.S.find(s=>v<s.y1)||g.M.S[g.M.S.length-1],u=s.c.u;
+ if(g.u!==u||now){g.u=u;const[c,d]=a4Col(s.c.k);T.style.setProperty('--sc',c);T.style.setProperty('--sd',d);const t=$('#tvT');if(t&&t.textContent!==s.c.n){t.textContent=s.c.n;if(!now&&a4An())t.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}document.querySelectorAll('#tvC .tv-c').forEach(b=>b.classList.toggle('on',+b.dataset.u===u))}
+ const n=g.M.N.find(n=>n.k===String(g.nx)),jp=$('#tvJp');if(!n){jp.hidden=true;return}const y=g.Y(n.y)-sc.scrollTop,off=y<70?-1:y>sc.clientHeight-20?1:0;if(jp.dataset.off!==String(off)){jp.dataset.off=off;jp.hidden=!off;if(off)jp.innerHTML=icon('chevron-down',off<0?'transform:rotate(180deg)':'')}}
+function a4To(y){const sc=$('#a4Sc');sc.scrollTo({top:y,behavior:a4An()?'smooth':'auto'})}
+function a4Go(u){const g=A4.g;if(!g||!g.M.S[u])return;snd('click');a4To(g.Y(g.M.S[u].y0)-$('#a4Sc').clientHeight+40*g.K)}
 const a4W=(a)=>new Promise(r=>{a.onfinish=r;a.oncancel=r});
-/* o peão captura a peça da aula; se era a última, segue até a promoção */
-async function a4Capture(r,def,tk){const g=A4.g,P=$('#a4P'),me=P.querySelector('.tv-p.pw'),en=P.querySelector(`.tv-p.en[data-pr="${r}"]`),ok=()=>tk===A4.tok&&me.isConnected;
- const E='cubic-bezier(.45,.05,.2,1)';const step=async(to,ms)=>{const[x0,y0]=[parseFloat(me.style.left),parseFloat(me.style.top)],[x,y]=g.G.xy(to);me.style.left=x+'px';me.style.top=y+'px';
-  await a4W(me.animate([{transform:`translate(${x0-x}px,${y0-y}px)`},{transform:`translate(${(x0-x)*.5}px,${(y0-y)*.5-g.sq*.55}px) scale(1.08)`,offset:.5},{transform:'none'}],{duration:ms,easing:E}))};
- await sleep(420);if(!ok())return;
- const adj=parseFloat(me.style.top)===g.G.xy(r-1)[1];
- if(adj&&g.cur>=r){setTimeout(()=>{if(!ok())return;snd('capture');if(en){const d=A4COL[r%4]>=A4COL[(r-1)%4]?1:-1;en.animate([{transform:'none',opacity:1},{transform:`translate(${d*g.sq*.35}px,${-g.sq*.1}px) rotate(${d*70}deg)`,opacity:1,offset:.5},{transform:`translate(${d*g.sq*.8}px,${g.sq*.1}px) rotate(${d*96}deg)`,opacity:0}],{duration:560,easing:'cubic-bezier(.2,.6,.4,1)',fill:'forwards'})}a4Burst(r)},270);await step(r,420)}
- else if(en){snd('capture');await a4W(en.animate([{opacity:1},{opacity:0,transform:'scale(.6)'}],{duration:260,fill:'forwards'}))}
- if(!ok())return;en&&en.remove();
- const R=P.querySelector(`.tv-r[data-r="${r}"]`);if(R){R.className='tv-r dn hit';const o=g.c.L[r-1];R.insertAdjacentHTML('beforeend',a4Nag(a4St(o.l.id)));const b=R.querySelector('small');b&&b.remove()}
- /* aulas já feitas à frente: o peão segue até a primeira casa ainda ocupada */
- if(adj)for(let q=r+1;q<=g.cur;q++){await step(q,220);if(!ok())return}
- if(g.cur<g.n){const N=P.querySelector(`.tv-r[data-k="${def}"]`);if(N&&N.classList.contains('nx')&&!N.querySelector('small'))N.querySelector('.tv-tx').insertAdjacentHTML('beforeend','<small>Próxima aula</small>');await sleep(180);if(!ok())return;a4Sel(def);a4Arrow(60);return}
- await sleep(260);if(!ok())return;await a4Promo(tk,step,ok,me)}
-/* promoção: o peão chega à última fileira e vira a peça do curso */
-function a4Burst(r,n){const g=A4.g,P=$('#a4P');if(!g||!P||!a4An())return;const[x,y]=g.G.xy(r),d=document.createElement('div');d.className='tv-du';d.style.cssText=`left:${x+g.sq/2}px;top:${y+A4.rh*.6}px;color:#ffb38f;z-index:60`;P.appendChild(d);for(let i=0;i<(n||12);i++){const e=document.createElement('i'),a=i/(n||12)*6.283,q=g.sq*(.6+Math.random()*(n?1.3:.6));d.appendChild(e);e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*q}px,${Math.sin(a)*q*.7-g.sq*.2}px)`,opacity:.9,offset:.5},{transform:`translate(${Math.cos(a)*q*1.2}px,${Math.sin(a)*q*.7+g.sq*.3}px) scale(0)`,opacity:0}],{duration:620+Math.random()*(n?500:200),easing:'cubic-bezier(.15,.7,.4,1)',fill:'both'})}setTimeout(()=>d.remove(),1300)}
-async function a4Promo(tk,step,ok,me){const g=A4.g,P=$('#a4P'),sc=$('#a4Sc');sc.scrollTo({top:0,behavior:'smooth'});snd('move');await step(g.n+1,520);if(!ok())return;
- const gh=P.querySelector('.tv-p.gh');gh&&gh.remove();const ring=document.createElement('i');ring.className='tv-ring';const[x,y]=g.G.xy(g.n+1);ring.style.cssText=`left:${x}px;top:${y}px;width:${g.sq}px;height:${A4.rh}px`;P.appendChild(ring);const bm=document.createElement('i');bm.className='tv-bm';bm.style.cssText=`left:${x}px;top:${y+A4.rh*.6}px;width:${g.sq}px`;P.appendChild(bm);setTimeout(()=>bm.remove(),1900);setTimeout(()=>ring.remove(),1000);
- await a4W(me.animate([{transform:'none'},{transform:'translateY(-10px) scale(1.2,1.2)',offset:.5},{transform:'translateY(-10px) scale(0,1.25)'}],{duration:320,easing:'ease-in'}));if(!ok())return;
- me.firstChild.src=A4T+'w'+g.rp+'.webp';a4Burst(g.n+1,26);me.classList.add('up');snd('promote');snd('win');
- me.animate([{transform:'translateY(-10px) scale(0,1.25)'},{transform:'translateY(-10px) scale(1.25)',offset:.45},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.8,.3,1)'});
- P.querySelectorAll('.tv-r').forEach(b=>{const s=b.querySelector('.tv-sq');s.animate([{backgroundColor:'#ff8a52'},{backgroundColor:getComputedStyle(s).backgroundColor}],{duration:700,delay:(g.n+1-b.dataset.r)*45,easing:'ease-out',fill:'backwards'})});
- const R=P.querySelector('.tv-r.pr');R.classList.add('ok');R.querySelector('b').textContent=g.rn;R.querySelector('small').textContent='Revisão liberada';
- S.a4cc=S.a4cc||{};S.a4cc[g.c.k]=1;save();$('#tvP').textContent=`Curso concluído. O peão virou ${g.rn.toLowerCase()}.`;a4Sel('r'+g.c.u,0,1)}
-function a4Click(e){const T=$('#lrTrail'),q=s=>e.target.closest(s);if(q('#a4Ls')){snd('click');$('#v-aberturas').classList.add('lslist');try{lessonList()}catch(x){}a4Sync();window.scrollTo(0,0);return}
- let b=q('[data-u]');if(b){a4Go(+b.dataset.u);return}
- b=q('[data-a4go]');if(b){snd('click');const v=b.dataset.a4go;if(v[0]==='r')a4Review(+v.slice(1));else if(v[0]==='c')a4Go(+v.slice(1));else a4OpenL(+v);return}
- b=q('.tv-r');if(b){snd('click');a4Sel(b.dataset.k)}}
+function a4Burst(n,c,k){const g=A4.g,P=$('#a4P');if(!g||!P||!a4An())return;const d=document.createElement('div');d.className='tv-du';d.style.cssText=`left:${g.X(n.x)}px;top:${g.Y(n.y)}px;color:${c};z-index:90`;P.appendChild(d);for(let i=0;i<k;i++){const e=document.createElement('i'),a=i/k*6.283,q=g.K*(62+Math.random()*52);d.appendChild(e);e.animate([{transform:'none',opacity:0},{opacity:1,offset:.12},{transform:`translate(${Math.cos(a)*q}px,${Math.sin(a)*q*.74-16}px) rotate(45deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*q*1.15}px,${Math.sin(a)*q*.74+22}px) rotate(45deg) scale(0)`,opacity:0}],{duration:700+Math.random()*260,easing:'cubic-bezier(.12,.7,.35,1)',fill:'both'})}setTimeout(()=>d.remove(),1100)}
+/* aula concluída: o losango afunda e volta aceso, a nota é carimbada e o caminho acende até a próxima */
+async function a4Light(n,cur,tk){const P=$('#a4P'),B=k=>P.querySelector(`.tv-n[data-k="${k}"]`),b=B(n.k),ok=()=>tk===A4.tok&&b.isConnected,E='cubic-bezier(.2,.9,.25,1)',[c]=a4Col(n.c.k);await sleep(420);if(!ok())return;
+ const gl=b.querySelector('.tv-gl');gl.insertAdjacentHTML('afterend',a4Pc('w'+(n.o.l.p||'wP')[1]));const pc=gl.nextElementSibling;gl.animate([{opacity:1},{opacity:0}],{duration:240,fill:'forwards'});
+ pc.animate([{transform:'translateY(-150px) scale(.94,1.06)',opacity:0,easing:'cubic-bezier(.5,0,.9,.5)'},{opacity:1,offset:.2},{transform:'translateY(0) scale(1)',offset:.5},{transform:'translateY(9px) scale(1.12,.86)',offset:.62},{transform:'translateY(-7px) scale(.97,1.05)',offset:.8},{transform:'none'}],{duration:720,easing:'ease-out'});
+ b.querySelector('.up').animate([{transform:'none'},{transform:'none',offset:.48},{transform:'translateY(10px)',offset:.62},{transform:'translateY(-3px)',offset:.82},{transform:'none'}],{duration:760,easing:'ease-out'});
+ await sleep(360);if(!ok())return;b.classList.add('dn','hit');snd('capture');a4Burst(n,c,16);b.insertAdjacentHTML('beforeend',a4Nag(a4St(n.o.l.id)));const s=a4St(n.o.l.id)||1;b.querySelector('.tv-tx').insertAdjacentHTML('beforeend',`<small>${A4NAG[s][1]}</small>`);
+ b.lastElementChild.animate([{transform:'scale(2.4) rotate(-20deg)',opacity:0},{transform:'scale(.88)',opacity:1,offset:.6},{transform:'none'}],{duration:380,delay:260,easing:'ease-out',fill:'backwards'});await sleep(640);if(!ok())return;
+ const full=n.c.L.every(o=>S.learn[o.l.id]),i=A4.g.M.N.indexOf(n),q=A4.g.M.N[i+1],rd=P.querySelector(`.tv-rd[data-rd="${n.k}"]`);if(rd&&q&&(q.rv?full:S.learn[q.o.l.id]||q.o.i===A4.g.nx)){rd.classList.add('on');rd.querySelector('.r2').animate([{strokeDasharray:'0 1'},{strokeDasharray:'1 0'}],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'});rd.querySelectorAll('.pi').forEach((e,z)=>e.animate([{opacity:0},{opacity:1}],{duration:160,delay:110+z*90,fill:'backwards'}));await sleep(400);if(!ok())return}
+ if(full){const r=A4.g.M.N.find(m=>m.rv&&m.c===n.c),rb=B(r.k);a4To(A4.g.at(r));await sleep(420);if(!ok())return;snd('promote');snd('win');a4Burst(r,c,30);rb.classList.add('hit');rb.querySelector('.tv-gl').animate([{transform:'none'},{transform:'translateY(-34px) rotate(-8deg) scale(1.2)',offset:.4},{transform:'none'}],{duration:800,easing:E});
+  A4.g.M.N.filter(m=>m.c===n.c&&!m.rv).forEach((m,z)=>{const u=B(m.k).querySelector('.fc');u&&u.animate([{fill:'#fff'},{fill:getComputedStyle(u).fill}],{duration:620,delay:(n.c.L.length-m.q)*60,easing:'ease-out'})});S.a4cc=S.a4cc||{};S.a4cc[n.c.k]=1;save();
+  $('#tvBb').innerHTML=`<b>${esc(n.c.n)}: concluído.</b> ${cur?`Agora vem ${esc(cur.c.n)}.`:'Você chegou ao fim da trilha.'}`;await sleep(1500);if(!ok())return}
+ if(!cur)return;a4To(A4.g.at(cur));await sleep(full?520:120);if(!ok())return;const nb=a4Bubble(cur);if(!nb)return;snd('move');nb.querySelector('.tv-gl').animate([{transform:'translateY(6px)'},{transform:'translateY(-22px) scale(.96,1.06)',offset:.45},{transform:'none'}],{duration:560,easing:'ease-out'});
+ const l=cur.o.l;if(full)$('#tvBb').innerHTML=a4Say(l)}
+function a4Click(e){const q=s=>e.target.closest(s);if(q('#a4Ls')){snd('click');$('#v-aberturas').classList.add('lslist');try{lessonList()}catch(x){}a4Sync();window.scrollTo(0,0);return}
+ if(q('#tvJp')){snd('click');const g=A4.g,n=g.M.N.find(n=>n.k===String(g.nx));if(n)a4To(g.at(n));return}
+ let b=q('.tv-c');if(b){a4Go(+b.dataset.u);return}
+ b=q('[data-a4go]')||q('.tv-n');if(b){snd('click');const v=b.dataset.a4go||b.dataset.k;if(v[0]==='r')a4Review(+v.slice(1));else a4OpenL(+v)}}
 function a4OpenL(i){const t=performance.now();if(t-A4.opT<500)return;A4.opT=t;lrOpen(i)}
-function a4Sel(k,quiet,promo){const P=$('#a4P'),D=$('#tvD');if(!P||!D)return;k=String(k);P.querySelectorAll('.tv-r.sel').forEach(x=>{x.classList.remove('sel');x.removeAttribute('aria-current')});const b=P.querySelector(`.tv-r[data-k="${k}"]`);if(b){b.classList.add('sel');b.setAttribute('aria-current','true')}
- A4.sel=k;const I=a4Info(k,promo);
- D.innerHTML=`<div class="tv-di"><h2>${esc(I.ti)}</h2><p>${esc(I.tx)}</p>${I.mt?`<small>${I.mt}</small>`:''}</div><div class="tv-go">${I.bt?`<button type="button" class="tv-pri" id="a4Go" data-a4go="${I.go}">${I.bt}</button>`:''}${I.b2?`<button type="button" class="tv-sec" data-a4go="${I.g2}">${I.b2}</button>`:''}</div>`;
- if(!quiet&&a4An())D.animate([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
- let pi=k[0]==='r'?a4Courses()[+k.slice(1)].L.slice(-1)[0].i:+k;if(LTB&&LTB._h&&LTB._h.isConnected&&LTB._p!==pi){LTB._p=pi;try{ltShow(pi,quiet?1:2)}catch(e){}}}
-function a4Info(k,promo){const C=a4Courses();if(k[0]==='r'){const c=C[+k.slice(1)],ok=(S.a4rv||{})[c.k],on=c.dn>=2,full=c.dn>=c.L.length,rn=a4Rw(c.k)[1],nc=C[c.u+1];
-  if(full)return{ti:promo?`Promovido a ${rn.toLowerCase()}`:`${c.n}: concluído`,tx:nc?`Próximo curso: ${nc.n}.`:'Você atravessou o último curso da trilha.',mt:'',bt:nc?'Próximo curso':ok?'Revisar de novo':'Fazer revisão',go:nc?'c'+nc.u:'r'+c.u,b2:nc?(ok?'Revisar de novo':'Fazer revisão'):'',g2:'r'+c.u};
-  return{ti:'Revisão do curso',tx:on?'Cinco desafios misturados das aulas que você já fez.':'Conclua duas aulas deste curso para liberar.',mt:on?'5 desafios · 4 min':'',bt:on?'Começar':'',go:'r'+c.u}}
- const l=LESSONS[+k],dn=!!S.learn[l.id],nx=a4Next();let st=[];try{st=lrSteps(l)}catch(e){}const E=st.filter(s=>s.ex).length||1,s=a4St(l.id);
- return{ti:l.n,tx:a4Tip(l),mt:`${E} ${E>1?'desafios':'desafio'} · ${lqMin(l)} min`,bt:dn?'Refazer':+k===nx?'Começar':'Ir para esta',go:k}}
 /* ---------- revisão do curso: desafios misturados + perguntas geradas ---------- */
 function a4Seed(s){let x=s|0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return((x>>>0)%1e6)/1e6}}
 function a4Reach(p,sq){const f=FILES.indexOf(sq[0]),r=+sq[1]-1,O=[[1,0],[-1,0],[0,1],[0,-1]],D=[[1,1],[1,-1],[-1,1],[-1,-1]],J=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
@@ -10083,7 +10120,7 @@ function a4RvSteps(c){const R=a4Seed(Date.now()/864e5|0^c.u*977),pool=[];
 function a4Review(u){const c=a4Courses()[u];if(!c||c.dn<2){toast('Revisão bloqueada','Conclua duas aulas deste curso primeiro.','info');return}const st=a4RvSteps(c);if(!st)return;const o=c.L.find(q=>S.learn[q.l.id]);A4.rvP={u,k:c.k,n:c.n,i:o.i,steps:st};a4OpenL(o.i)}
 /* ---------- cena da lição: treinadora, objetivo e efeitos ---------- */
 const A4T='dev/lesson-art/tv/';
-const a4Img=p=>`<img src="${A4T}${p}.webp" alt="" decoding="async" draggable="false">`;
+const a4Img=p=>`<img src="dev/lesson-art/path/${p}.webp" alt="" decoding="async" draggable="false">`;
 /* treinadora em busto, atrás da borda do tabuleiro */
 function a4Bust(){const b=$('#tvBust');if(!b)return;let c=null;try{c=window.bcCoachCurrent&&bcCoachCurrent()}catch(e){}const own=!c||c.id==='coach',src=own?A4T+'lumi.webp':c.src(),im=b.querySelector('img');if(im.getAttribute('src')!==src)im.src=src;b.classList.toggle('rd',!own)}
 /* fala: palavras entram em sequência; textos longos encolhem o busto */
@@ -10142,7 +10179,7 @@ function a4Back(){$('.tv-fin')&&$('.tv-fin').remove();const b=$('#learnBack');if
 function a4Fit(){const L=$('#a4L');if(!L||$('#learnRun').hidden)return;a4Rect();const bw=$('#a4Bd .boardwrap');if(!bw)return;const W=L.clientWidth,H=L.clientHeight;if(!W||!H)return;const sh=W/H>1.15&&H<560,desk=sh||W>=860&&W/H>1.15;L.classList.toggle('dk',desk);L.classList.toggle('sh',sh);L.classList.toggle('lo',!desk&&H<700);
  let s;if(desk){const pw=Math.round(Math.min(460,Math.max(340,W*.33)));L.style.setProperty('--pw',pw+'px');s=sh?Math.min(H-34,W-pw-66):Math.min(H-84,W-pw-130,880)}
  else{const pn=$('#a4Pn'),cs=getComputedStyle(pn),kids=[...pn.children].filter(k=>k.offsetHeight);let need=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+kids.reduce((a,k)=>a+k.offsetHeight,0)+Math.max(0,kids.length-1)*parseFloat(cs.rowGap||10);
-  need=Math.max(need,84);s=Math.min(W-24,H-L.querySelector('.a4l-h').offsetHeight-need-$('#tvGoal').offsetHeight-(H<700?112:132),620)}
+  need=Math.max(need,84);s=Math.min(W,H-L.querySelector('.a4l-h').offsetHeight-need-$('#tvGoal').offsetHeight-(H<700?112:132),620)}
  s=Math.max(200,Math.floor(s/8)*8);if(bw._a4!==s){bw._a4=s;bw.style.setProperty('width',s+'px','important');bw.style.setProperty('height',s+'px','important');try{bLearn.render()}catch(e){}}}
 const a4FitQ=()=>{cancelAnimationFrame(A4.fr);A4.fr=requestAnimationFrame(()=>{try{a4Fit()}catch(e){}})};
 function a4Turn(){const st=LR.S&&LR.S[LR.si],ex=st&&st.ex;if(!ex||ex.goal==='choice'||!LR.c)return'';return LR.c.turn()==='b'?'Você joga de pretas':''}
@@ -10154,8 +10191,8 @@ function a4Head(mode,txt){const c=$('#learnCoach');if(!c)return;const tk=c.query
  }
 /* progresso: o peão anda uma casa por etapa */
 function a4Prog(){const g=$('#a4Pg');if(!g)return;const N=LR.S?LR.S.length:1,si=LR.si||0,d=LR.fin?N:si+(LR.solved?1:0);
- const ky=N+'_'+(A4.rv?'r':LR.i);if(g.dataset.n!==ky||!g.firstChild){g.dataset.n=ky;g.innerHTML=`<div class="tv-ps">${Array.from({length:N},(_,i)=>`<i data-st="${i}"><u></u></i>`).join('')}<b>${a4Img('wP')}</b></div>`}
- g.setAttribute('aria-valuemax',N);g.setAttribute('aria-valuenow',d);const s=g.firstChild;s.style.setProperty('--at',d/N);[...s.querySelectorAll('i')].forEach((e,i)=>e.className=(i<d?'dn':'')+(i<=(LR.max||0)&&i!==si&&!LR.fin?' go':''))}
+ const ky=N+'_'+(A4.rv?'r':LR.i);if(g.dataset.n!==ky||!g.firstChild){g.dataset.n=ky;g.innerHTML=`<div class="tv-ps">${Array.from({length:N},(_,i)=>`<i data-st="${i}"><u></u></i>`).join('')}</div>`;const L=LESSONS[LR.i];g.insertAdjacentHTML('beforeend',`<span class="tv-pe" style="--c:${a4Col(L?lmod(L):'base')[0]}">${a4Img('w'+(L&&L.p||'wP')[1])}</span>`)}
+ g.setAttribute('aria-valuemax',N);g.setAttribute('aria-valuenow',d);const s=g.firstChild;g.classList.toggle('all',d>=N);[...s.querySelectorAll('i')].forEach((e,i)=>e.className=(i<d?'dn':'')+(i<=(LR.max||0)&&i!==si&&!LR.fin?' go':''))}
 function a4Mist(){return Math.max(0,(LR.tt||0)+(LR.solved?0:(LR.tries||0))-A4.hint)}
 function a4Title(){const L=LESSONS[LR.i];if(L)$('#a4L').setAttribute('aria-label',A4.rv?'Revisão: '+A4.rv.n:L.n);a4Bust()}
 function a4Btns(){const B=$('#learnBtns');if(!B)return;const nx=$('#lrNx');if(nx)nx.textContent=LR.si>=LR.S.length-1?'Concluir':'Continuar';const p=$('#lrPrev');p&&p.remove();
@@ -10167,14 +10204,15 @@ function a4Fin(L,xp,st,sec){$('.tv-fin')&&$('.tv-fin').remove();const rv=A4.rv,E
  const o=document.createElement('div');o.className='tv-fin';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',rv?'Revisão concluída':'Aula concluída');
  const why=st===3?(A4.hint+ms?'Quase sem erros. Belo trabalho.':'Nenhum erro, nenhuma dica.'):[ms?`${ms} ${ms>1?'erros':'erro'}`:'',A4.hint?`${A4.hint} ${A4.hint>1?'dicas':'dica'}`:''].filter(Boolean).join(' e ')+'. Refaça sem eles para ganhar !!';
  const X0=need(lvlOf(S.xp)),X1=need(lvlOf(S.xp)+1),pc=v=>Math.max(0,Math.min(100,(v-X0)/(X1-X0)*100)),pk='w'+(rv?'P':(L.p||'wP')[1]);
- o.innerHTML=`<div class="tv-fc"><div class="tv-fs n${st}"><span class="lt"></span><span class="rg"></span><span class="rg r2"></span><i>${a4Img(pk)}</i><b>${st>=2?A4NAG[st][0]:icon('check')}</b></div>
+ o.innerHTML=`<div class="tv-fc"><div class="tv-fs n${st}" style="--c:${a4Col(lmod(L))[0]};--d:${a4Col(lmod(L))[1]}"><span class="gw"></span><span class="rg"></span><span class="rg r2"></span>${rv?A4DISC:A4TILE}<i>${a4Img(pk)}</i><b>${st>=2?A4NAG[st][0]:icon('check')}</b></div>
  <h2>${st===3?(rv?'Revisão perfeita':'Aula perfeita'):rv?'Revisão concluída':esc(L.n)+': concluída'}</h2><p>${why}</p>
  <dl><div><dd>${E}</dd><dt>${E>1?'desafios':'desafio'}</dt></div><div><dd>${ms+A4.hint}</dd><dt>erros e dicas</dt></div><div><dd>${mm}:${String(ss).padStart(2,'0')}</dd><dt>tempo</dt></div></dl>
  <div class="tv-xp"><span>Nível ${lvlOf(S.xp)}</span><u><s style="width:${pc(S.xp)}%"></s></u><span>${xp?`+${xp} XP`:'Sem XP novo'}</span></div></div>
  <div class="tv-go"><button type="button" class="tv-pri" data-m="go">Continuar</button><button type="button" class="tv-sec" data-m="re">${rv?'Refazer revisão':'Refazer aula'}</button></div>`;
  $('#a4L').appendChild(o);
- if(a4An()){const E1='cubic-bezier(.16,1,.3,1)',q=s=>o.querySelector(s);q('.lt').animate([{opacity:0,transform:'translateX(-50%) scaleY(.2)'},{opacity:1,transform:'translateX(-50%)'}],{duration:620,easing:E1});
-  q('.tv-fs i').animate([{transform:'translate(-50%,-190px)',opacity:0,easing:'cubic-bezier(.55,0,.9,.5)'},{transform:'translate(-50%,0) scale(1,1)',opacity:1,offset:.46},{transform:'translate(-50%,0) scale(1.1,.88)',offset:.56},{transform:'translate(-50%,0) scale(.97,1.05)',offset:.74},{transform:'translate(-50%,0)'}],{duration:860,delay:160,fill:'backwards'});
+ if(a4An()){const E1='cubic-bezier(.16,1,.3,1)',q=s=>o.querySelector(s);q('.gw').animate([{opacity:0},{opacity:0,offset:.5},{opacity:1}],{duration:1100});
+  q('.tv-tl').animate([{transform:'translateY(60px) scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,1.2,.3,1)'});q('.tv-tl .up').animate([{transform:'none'},{transform:'none',offset:.56},{transform:'translateY(9px)',offset:.68},{transform:'none'}],{duration:900});
+  q('.tv-fs i').animate([{transform:'translate(-50%,-200px)',opacity:0,easing:'cubic-bezier(.55,0,.9,.5)'},{transform:'translate(-50%,0)',opacity:1,offset:.46},{transform:'translate(-50%,14px) scale(1.12,.84)',offset:.58},{transform:'translate(-50%,-12px) scale(.96,1.06)',offset:.78},{transform:'translate(-50%,0)'}],{duration:860,delay:160,fill:'backwards'});
   o.querySelectorAll('.rg').forEach((e,i)=>e.animate([{opacity:.9,transform:'translate(-50%,-50%) scale(.35)'},{opacity:0,transform:`translate(-50%,-50%) scale(${1.5+i*.5})`}],{duration:900,delay:540+i*110,easing:'cubic-bezier(.1,.7,.3,1)',fill:'both'}));
   q('.tv-fs b').animate([{transform:'scale(2.4) rotate(-18deg)',opacity:0},{transform:'scale(.9)',opacity:1,offset:.6},{transform:'none'}],{duration:380,delay:920,easing:'cubic-bezier(.3,0,.2,1)',fill:'backwards'});
   o.querySelectorAll('h2,p,dl div,.tv-xp,.tv-go').forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:460,delay:980+i*60,easing:E1,fill:'backwards'}));

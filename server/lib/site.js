@@ -7,7 +7,7 @@ const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset
 function serveSite(req, res, pathname) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return false;
   let name; try { name = decodeURIComponent(pathname).replace(/^\/+/, '') || 'index.html'; } catch { return false; }
-  if (!files.has(name) && !dirs.test(name) && !/^dev\/(experience|learning-ui)\.(js|css)$/.test(name) && !/^dev\/lesson-art\/(maps\.js|(?:board|plate|piece)-(?:base|mates|tat|fin|peoes|foco)(?:-\d+)?\.webp|icons\/(?:[a-z_]+-ivory\.png|piece-(?:pawn|rook|knight|bishop|queen|king)\.webp)|cartoon\/[a-z-]+\.svg|tv\/(?:[wb][KQRBNP]|lumi)\.webp)$/.test(name) && !/^engine\/sf18-lite\/stockfish-18-lite-single\.(js|wasm)$/.test(name) && !/^engine\/sf18\/sf18\.(js|wasm\.[0-2])$/.test(name)) return false;
+  if (!files.has(name) && !dirs.test(name) && !/^dev\/(experience|learning-ui)\.(js|css)$/.test(name) && !/^dev\/lesson-art\/(maps\.js|(?:board|plate|piece)-(?:base|mates|tat|fin|peoes|foco)(?:-\d+)?\.webp|icons\/(?:[a-z_]+-ivory\.png|piece-(?:pawn|rook|knight|bishop|queen|king)\.webp)|cartoon\/[a-z-]+\.svg|tv\/lumi\.webp|path\/[wdg][KQRBNP]\.webp)$/.test(name) && !/^engine\/sf18-lite\/stockfish-18-lite-single\.(js|wasm)$/.test(name) && !/^engine\/sf18\/sf18\.(js|wasm\.[0-2])$/.test(name)) return false;
   const target = path.resolve(root, name);
   if (!target.startsWith(root + path.sep)) return false;
   if (name === 'index.html') {
