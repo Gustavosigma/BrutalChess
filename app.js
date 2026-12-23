@@ -125,7 +125,11 @@ function bgBake(u){const W=Math.max(320,innerWidth),H=Math.max(480,innerHeight),
   const bg=(getComputedStyle(document.documentElement).getPropertyValue('--bg')||'#0a0c10').trim()||'#0a0c10';g.globalAlpha=.66;g.fillStyle=bg;g.fillRect(0,0,cw,ch);g.globalAlpha=1;
   const gr=g.createLinearGradient(0,ch*.5,0,ch);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,bg);g.fillStyle=gr;g.fillRect(0,0,cw,ch);
   document.documentElement.style.setProperty('--cbg',`url(${c.toDataURL('image/jpeg',.84)})`)}catch(e){document.documentElement.style.setProperty('--cbg',`url(${u})`)}};im.src=u}
-function applyBoard(){const r=document.documentElement.style;let lt=S.set.lt,dk=S.set.dk;const t=BTH.find(x=>x[0]===S.set.board);if(t&&S.set.board!=='custom'){lt=t[2];dk=t[3]}r.setProperty('--lt',lt);r.setProperty('--dk',dk);const bi=BIMG.find(x=>x[0]===S.set.board);document.body.classList.toggle('bimg',!!bi);document.body.classList.toggle('dkb',!bi&&lumH(dk)<.11);if(bi)r.setProperty('--bimg',`url(boards/${bi[2]}.jpg)`);applyBg();document.body.classList.toggle('hidecoords',!S.set.coords)}
+/* letras e números do tabuleiro: parte da cor da outra casa e escurece (ou clareia) até 4,5:1 */
+const coTone=(bg,fg)=>{const H=h=>/^#[0-9a-f]{6}$/i.test(h)?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)):null,B=H(bg||''),F=H(fg||'');if(!B||!F)return fg;
+ const lum=c=>{const f=c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*f[0]+.7152*f[1]+.0722*f[2]},K=c=>{const a=lum(c),b=lum(B);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+ const alvo=lum(B)>.18?0:255;for(let t=0;t<=1;t+=.05){const c=F.map(v=>Math.round(v+(alvo-v)*t));if(K(c)>=4.5)return`rgb(${c})`}return alvo?'#fff':'#000'};
+function applyBoard(){const r=document.documentElement.style;let lt=S.set.lt,dk=S.set.dk;const t=BTH.find(x=>x[0]===S.set.board);if(t&&S.set.board!=='custom'){lt=t[2];dk=t[3]}r.setProperty('--lt',lt);r.setProperty('--dk',dk);r.setProperty('--col',coTone(lt,dk));r.setProperty('--cod',coTone(dk,lt));const bi=BIMG.find(x=>x[0]===S.set.board);document.body.classList.toggle('bimg',!!bi);document.body.classList.toggle('dkb',!bi&&lumH(dk)<.11);if(bi)r.setProperty('--bimg',`url(boards/${bi[2]}.jpg)`);applyBg();document.body.classList.toggle('hidecoords',!S.set.coords)}
 
 /* ---------- avatars ---------- */
 let AV={};
@@ -328,7 +332,15 @@ function toastPut(el,d){const k=d.kind;
 function swipeAway(el,out){let y0=null,x0=0,dy=0;el.addEventListener('pointerdown',e=>{y0=e.clientY;x0=e.clientX;dy=0});
  el.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.min(0,e.clientY-y0);if(dy<-4){el._drag=1;el.style.translate=`0 ${dy}px`;try{el.setPointerCapture(e.pointerId)}catch(_){}}});
  const up=()=>{if(y0==null)return;y0=null;if(dy<-22)out();else el.style.translate='';setTimeout(()=>{el._drag=0},0)};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
-function toast(title,sub='',kind='xp'){if(window.__htOn)return;const T=$('#toasts');if(!T)return;title=String(title);sub=String(sub||'');
+/* XP, missão e conquista da partida que acabou entram no painel de resultado, sem cartaz por cima.
+   Se o painel já foi fechado (ou não abriu), valem os avisos de sempre. */
+function gxRw(title,sub,kind){if(kind==='info'||curView!=='jogar'||!PL.c||!PL.over)return false;const box=document.getElementById('gxRw');if(!box&&PL.goC===PL.c)return false;
+ let R=PL.rw;if(!R||R.c!==PL.c){R=PL.rw={c:PL.c,xp:0,it:[]};setTimeout(()=>{if(PL.goC!==R.c&&PL.rw===R){PL.goC=R.c;PL.rw=null;if(R.xp)toast(`+${R.xp} XP`,R.it.join(' · '),'xp');else if(R.it.length)toast(R.it[0],R.it.slice(1).join(' · '),kind)}},9000)}
+ const x=/^\+(\d+) XP$/.exec(title);if(x)R.xp+=+x[1];else{const t=/^(Missão|Conquista)/.test(title)&&sub?`${title.replace(/ (concluída|desbloqueada)$/,'')}: ${sub}`:[title,sub].filter(Boolean).join(' · ');if(!R.it.includes(t))R.it.push(t)}
+ gxRwPaint();return true}
+function gxRwPaint(){const el=document.getElementById('gxRw'),R=PL.rw;if(!el||!R||R.c!==PL.c)return;const L=lvlOf(S.xp),lo=need(L),w=need(L+1)-lo,to=Math.min(1,(S.xp-lo)/w),fr=Math.max(0,Math.min(to,(S.xp-R.xp-lo)/w));
+ el.innerHTML=`${R.xp?`<div class="gr-x"><b>+${R.xp} XP</b><u><s style="--a:${fr.toFixed(3)};--b:${to.toFixed(3)}"></s></u><small>Nível ${L}</small></div>`:''}${R.it.slice(0,2).map(t=>`<p>${icon('check')}<span>${esc(t)}</span></p>`).join('')}${R.it.length>2?`<p class="gr-m">e mais ${R.it.length-2}</p>`:''}`;el.classList.toggle('on',!!(R.xp||R.it.length))}
+function toast(title,sub='',kind='xp'){if(window.__htOn)return;if(gxRw(String(title),String(sub||''),kind))return;const T=$('#toasts');if(!T)return;title=String(title);sub=String(sub||'');
  const out=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.add('tgo');el._b=setTimeout(()=>el.remove(),260)},life=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.remove('tgo');el._a=setTimeout(()=>out(el),el._d.kind==='info'?3000:3900)};
  const lt=T.lastElementChild,now=Date.now(),xpn=d=>d.kind==='xp'&&+((/^\+(\d+) XP$/.exec(d.title)||[])[1]||0);
  if(lt&&lt._d&&now-lt._t<1600&&!lt.classList.contains('tgo')){const a=lt._d;if((a.title+' '+a.sub).includes(title)&&(!sub||a.sub.includes(sub))){lt._t=now;life(lt);return}
@@ -5520,7 +5532,10 @@ const PUX={dT:0,okT:0,shown:false};
 const geHead=(t,sub,x='')=>`<header class="ge-h"><div><h2 class="ge-t">${esc(t)}</h2>${sub?`<p class="ge-r">${sub}</p>`:''}</div>${x}<button class="iconbtn ge-ib" type="button" data-close aria-label="Fechar">${icon('x')}</button></header>`;
 /* no PC a janela fica sobre o painel lateral, sem tapar o tabuleiro */
 function geDock(M){const b=M.el.querySelector('.modal');M.el.classList.add('ge-bg');b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');const t=b.querySelector('.ge-t');if(t)b.setAttribute('aria-label',t.textContent);
- const put=()=>{if(!M.el.isConnected)return removeEventListener('resize',put);const s=document.querySelector('#v-jogar .lockplay>.side,#v-jogar .play>.side'),r=s&&s.getBoundingClientRect(),on=curView==='jogar'&&innerWidth>980&&r&&r.width>=280;b.style.cssText=on?`position:fixed;left:${Math.round(r.left+(r.width-Math.min(400,r.width))/2)}px;width:${Math.round(Math.min(400,r.width))}px`:''};put();addEventListener('resize',put);return M}
+ const put=()=>{if(!M.el.isConnected)return removeEventListener('resize',put);const s=document.querySelector('#v-jogar .lockplay>.side,#v-jogar .play>.side'),r=s&&s.getBoundingClientRect(),on=curView==='jogar'&&innerWidth>980&&r&&r.width>=280;const dk=on&&b.classList.contains('gom');b.classList.toggle('ge-in',!!dk);document.body.classList.toggle('ge-dk',!!dk);
+  b.style.cssText=dk?`position:fixed;left:${Math.round(r.left)}px;top:${Math.round(r.top)}px;width:${Math.round(r.width)}px;max-width:none`:on?`position:fixed;left:${Math.round(r.left+(r.width-Math.min(400,r.width))/2)}px;width:${Math.round(Math.min(400,r.width))}px`:'';if(dk)s.style.setProperty('--geh',b.offsetHeight+'px')};put();addEventListener('resize',put);
+ const ro=window.ResizeObserver&&new ResizeObserver(()=>{if(b.classList.contains('ge-in')){const s=document.querySelector('#v-jogar .lockplay>.side,#v-jogar .play>.side');s&&s.style.setProperty('--geh',b.offsetHeight+'px')}});ro&&ro.observe(b);
+ const mo=new MutationObserver(()=>{if(M.el.isConnected)return;mo.disconnect();ro&&ro.disconnect();removeEventListener('resize',put);if(!document.querySelector('.modal.ge-in'))document.body.classList.remove('ge-dk')});mo.observe(document.body,{childList:true});return M}
 /* confirmação única para desistir ou abortar */
 function quitSheet({title,text,yes,abort,ok,back}){const M=modal(`${geHead(title,'')}<p class="ge-p">${text}</p><div class="gx-b"><button type="button" class="btn" data-close data-q-no>Continuar jogando</button><button type="button" class="btn ${abort?'':'ge-red'}" data-q-yes>${yes}</button></div>`,'ge ge-q');geDock(M);
  const no=M.el.querySelector('[data-q-no]'),y=M.el.querySelector('[data-q-yes]'),L=[no,y,M.el.querySelector('.ge-ib')],rest=()=>{if(back&&back.isConnected)back.focus({preventScroll:true})};
@@ -6898,7 +6913,7 @@ function layTarget(){const q=s=>document.querySelector(s),on=s=>{const e=q(s);re
 function layReset(){while(LAYS.length){const[e,p]=LAYS.pop();e.style.removeProperty(p)}document.querySelectorAll('.lockplay,.lockwrap').forEach(e=>e.classList.remove('lockplay','lockwrap'))}
 function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.matches,desk=LAYD.matches;if(document.body.classList.contains('focusmode'))m='';
  const want=play&&(mob||(desk&&(m==='game'||m==='an')))?m:'';layReset();
- B.classList.toggle('lock',!!want&&mob);B.classList.toggle('cockpit',!!want&&desk);if(want)B.dataset.lay=want;else delete B.dataset.lay;if(!want)return;
+ B.classList.remove('gm-bb');B.classList.toggle('gm-over',want==='game'&&mob&&!!PL.over);B.classList.toggle('gm-alto',want==='game'&&mob&&innerHeight-innerWidth>=372);B.classList.toggle('lock',!!want&&mob);B.classList.toggle('cockpit',!!want&&desk);if(want)B.dataset.lay=want;else delete B.dataset.lay;if(!want)return;
  const main=document.querySelector('main'),view=play.closest('.view');play.classList.add('lockplay');for(let e=play.parentElement;e&&e!==view;e=e.parentElement)e.classList.add('lockwrap');
  if(scrollY)scrollTo(0,0);const bar=$('#bar');const barH=mob&&bar&&getComputedStyle(bar).display!=='none'?bar.offsetHeight:0;
  const H=Math.floor(innerHeight-Math.max(0,main.getBoundingClientRect().top)-barH);lset(main,'height',H+'px');
@@ -6909,7 +6924,9 @@ function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.m
  const sideMin=!mob?0:m==='game'?vis('#postRow')+vis('#liveRow')+vis('#plNav')+vis('#netRow'):m==='an'?(typeof rvSideMin==='function'?rvSideMin():52):m==='lesson'?Math.round(Math.min(230,Math.max(176,H*.31))):0;
  const sw=desk&&m==='an'?Math.round(Math.min(460,Math.max(340,(main.clientWidth-ph)*.36))):0;if(sw)lset(play,'--sw',sw+'px');
  const availW=main.clientWidth-ph-(desk?(sw?sw+24:Math.min(460,Math.max(380,(main.clientWidth-ph)*.32))+28):0),availH=H-pv-(mob?6:0)-sideMin;
- for(let pass=0;pass<2;pass++){const other=col.offsetHeight-bw.offsetHeight;let bs=Math.floor(Math.min(availW-ex,availH-other,desk?980:9999));bs=Math.max(bs,mob?180:320);lset(col,'width',(bs+ex)+'px');lset(col,'max-width','none')}
+ for(let pass=0;pass<2;pass++){const other=col.offsetHeight-bw.offsetHeight;let bs=Math.floor(Math.min(availW-ex,availH-other,desk?980:9999));bs=Math.max(bs,mob?180:320);lset(col,'width',(bs+ex)+'px');lset(col,'max-width','none');
+  /* partida em pé: se sobra altura, o tabuleiro vai de borda a borda */
+  if(pass&&mob&&m==='game'&&!row&&bs>=Math.floor(availW)&&innerHeight>innerWidth){const W=main.clientWidth;if(availH-other-W>=0){lset(bw,'width',W+'px');lset(bw,'max-width','none');lset(bw,'margin-inline',-(W-bs)/2+'px');B.classList.add('gm-bb')}}}
  if(desk&&side)lset(side,'height',(sw?H-pv:Math.min(H-pv,Math.max(col.offsetHeight,420)))+'px')}
 let layRaf=0;function layQ(){if(layRaf)return;layRaf=requestAnimationFrame(()=>{layRaf=0;try{layFit()}catch(e){}})}
 addEventListener('resize',layQ);addEventListener('orientationchange',()=>setTimeout(layQ,250));addEventListener('hashchange',()=>setTimeout(layQ,30));
@@ -7527,9 +7544,10 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  const M=modal(`${geHead(title,esc(why||(n?`${nl} lance${nl===1?'':'s'}`:''))+(meta?`<span class="ge-m">${meta}</span>`:''),share)}
   <div class="gx-co"><img src="${MASCOT.full||MASCOT.h}" alt=""><p id="gxSay">${vd?'<span class="ge-w">Revendo a partida…</span>':n<6&&!loc?'Partida curta. Na revisão você vê cada lance.':'Na revisão eu mostro onde a partida virou.'}</p></div>
   ${vd?`<div class="ge-n" id="gxChips">${chip('book','De livro')}${chip('inaccuracy','Imprecisões')}${chip('miss','Chances perdidas')}</div>`:''}
+  ${loc?'':'<div class="ge-rw" id="gxRw" role="status"></div>'}
   <button class="btn pri wide" id="goAn">Revisão da partida</button>
   <div class="gx-b"><button class="btn" id="goNew">${loc?'Novo jogo':PL.net?'Nova online':'Novo bot'}</button>${sec}</div>`,'gom ge');{const e=M.el.querySelector('.gx-st'),t=M.el.querySelector('.ge-t');if(e&&t){const w=e.parentNode;t.append(e);if(w&&!w.textContent)w.remove()}}geDock(M);document.body.classList.remove('ge-wait');gmKings({res,how:gmHow(o)[0]});
- bcResultCoach(M.el,B,o);
+ bcResultCoach(M.el,B,o);PL.goC=PL.c;gxRwPaint();
  const q=s=>M.el.querySelector(s);q('#goAn').onclick=()=>{M.close();goAn()};const ga=q('#goAgain');if(ga)ga.onclick=()=>{M.close();goAgain()};const gt=q('#goTr');if(gt)gt.onclick=()=>{M.close();location.hash='torneios'};
  q('#goNew').onclick=()=>{M.close();if(PL.net){netClose();onlineModal()}else{goNew();if(!loc)setTimeout(()=>{const g=mq('#botList');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},120)}};
  if(PL.net&&ga){if(!(PL.net.kind==='p2p'&&PL.net.open&&PL.net.open())){ga.remove();q('.gx-b').classList.add('one')}else ga.onclick=()=>{M.close();PL.net.rematch()}}

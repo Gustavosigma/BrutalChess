@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="d5e90706a0"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="45c75a0475"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -124,7 +124,7 @@ label.f{display:block;font-size:14px;color:var(--mut);margin:12px 0 6px;font-wei
 .sq{position:relative}.sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
 .cr,.cf{position:absolute;font:900 2.4cqw/1 var(--font);font-style:normal;pointer-events:none}
 .cr{left:.55cqw;top:.45cqw}.cf{right:.6cqw;bottom:.35cqw}
-.sq.l em{color:var(--dk)}.sq.d em{color:var(--lt)}
+.sq.l em{color:var(--col,var(--dk))}.sq.d em{color:var(--cod,var(--lt))}
 .nocoord .cr,.nocoord .cf,.hidecoords .cr,.hidecoords .cf{display:none}
 .hls,.pcs,.fxl{position:absolute;inset:0;pointer-events:none}
 .hx{position:absolute;width:12.5%;height:12.5%}
@@ -7805,9 +7805,70 @@ html.noanim #anCoach.trbot.rvtalk>img.cobot{animation:none}
  #v-damas #dmLive>.card{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0 0!important;margin:0!important}
 }
 </style>
+<style id="hz-reforma">
+/* ===== Reforma (dez/2026): base comum de movimento e ajustes por tela ===== */
+:root{--m1:100ms;--m2:160ms;--m3:220ms;--m4:320ms;--e-in:cubic-bezier(.2,.8,.2,1);--e-out:cubic-bezier(.4,0,1,1)}
+
+/* Início: o bloco de baixo só aparece depois do cartaz, para não pular */
+#v-inicio .hz-next:empty~.hz-day{visibility:hidden}
+
+/* alvos de toque no topo do celular */
+@media(max-width:900px){
+ .mtop .sc-mb2::after{content:'';position:absolute;inset:-4px}
+ #mLvl::after{inset:-7px!important}#moreBtn::after{inset:-4px -8px!important}
+ .sc-lk{position:relative}.sc-lk::after{content:'';position:absolute;inset:-10px -8px}
+}
+
+/* prêmios dentro do resultado: altura reservada, a janela não cresce quando o XP chega */
+.ge-rw{min-height:22px;margin:12px 0 0}
+.ge-rw>*{animation:geRw var(--m3) var(--e-in) both}
+.gr-x{display:flex;align-items:center;gap:10px;height:22px;font:500 13px/1 var(--font);color:var(--mut)}
+.gr-x b{font:700 14px/1 var(--wm);color:#fff;white-space:nowrap}.gr-x small{font-size:13px;white-space:nowrap}
+.gr-x u{flex:1;height:5px;border-radius:3px;background:#ffffff17;overflow:hidden;text-decoration:none}
+.gr-x s{display:block;height:100%;border-radius:3px;background:var(--ac-pri);transform-origin:0 50%;transform:scaleX(var(--b));animation:grBar .7s var(--e-in) .15s both}
+.ge-rw p{display:flex;align-items:center;gap:8px;margin:8px 0 0;font:500 13px/1.3 var(--font);color:#cfd6df}.ge-rw p svg{width:15px;height:15px;flex:none;color:#8fc355}.ge-rw .gr-m{color:var(--mut);padding-left:23px}
+@keyframes grBar{from{transform:scaleX(var(--a))}}
+@keyframes geRw{from{opacity:0;transform:translateY(4px)}}
+html.noanim :is(.ge-rw>*,.gr-x s){animation:none}
+@media(prefers-reduced-motion:reduce){.ge-rw>*,.gr-x s{animation:none}}
+
+/* PC: resultado encaixado no painel da partida */
+@media(min-width:981px){
+ body.ge-dk .modalbg.ge-bg{background:none!important;pointer-events:none}
+ html body .modal.ge.ge-in{pointer-events:auto;border:0;border-radius:14px 14px 0 0;background:#11141a;box-shadow:none;padding:20px 20px 16px;margin:0;max-height:none;animation:geRw var(--m4) var(--e-in) both!important}
+ body.ge-dk #v-jogar .play>.side{padding-top:calc(var(--geh,300px) + 8px)!important}
+ body.ge-dk #playCoach#playCoach#playCoach#playCoach#playCoach#playCoach,body.ge-dk #plInfo#plInfo#plInfo#plInfo#plInfo#plInfo{display:none!important}
+}
+
+/* partida no celular */
+@media(max-width:900px){
+ body.gm-bb #v-jogar .boardwrap,body.gm-bb #v-jogar #bPlay{border-radius:0!important}
+ body.gm-alto.lock[data-lay=game] .player{min-height:54px!important;height:54px}
+ body.gm-alto.lock[data-lay=game] .player :is(.ava,.pav){width:42px!important;height:42px!important}
+ body.gm-alto.lock[data-lay=game] .player .nm{font-size:16px}
+ body.gm-alto.lock[data-lay=game] .gmrow{height:auto}
+ body.gm-alto.lock[data-lay=game] .gmstrip{height:44px}
+ body.gm-alto.lock[data-lay=game] .gmstrip button{min-height:40px;min-width:36px;justify-content:center;font-size:15px}
+ body.gm-alto.lock[data-lay=game] .gmfen{position:relative!important;inset:auto!important;height:52px;margin-top:6px;font-size:15px}
+ body.gm-alto.lock[data-lay=game] #gmBar:not(.post){height:64px}
+ body.gm-alto.lock[data-lay=game] #gmBar:not(.post) svg{width:25px;height:25px}
+ body.gm-alto.lock[data-lay=game] #gmBar:not(.post) span{font-size:13px}
+ .gmstrip .gn{color:#8390a1!important}
+ body.gm-alto.lock[data-lay=game] .gmfen span{font-size:15px}
+ /* fim de jogo: o tabuleiro não muda de tamanho */
+ body.gm-over.lock[data-lay=game] .gmfen{display:none!important}
+ body.gm-over.lock[data-lay=game]:not(.lland) #gmEnd button{margin-top:2px;padding:6px 10px}
+ body.gm-over.lock[data-lay=game]:not(.lland) .gmbar.post#gmBar{padding:6px 0 2px;gap:6px}
+ body.gm-over.lock[data-lay=game]:not(.lland) .gmbar.post#gmBar button.gpri{height:44px}
+ @media(max-width:350px){.ge .ge-n small{font-size:11.5px;gap:3px}.ge .ge-n svg,.ge .ge-n img{display:none!important}}
+}
+
+/* grupos de bots: nome, faixa e placar sem encostar */
+#botList .bs-h{flex-wrap:wrap;row-gap:2px}
+</style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=d594fa4c"></script>
+<script src="app.js?v=4a8edb58"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
