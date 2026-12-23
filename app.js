@@ -1310,6 +1310,8 @@ const hmFilmC={};
 function hmFilm(h){const K=h.pgn;if(hmFilmC.k===K)return hmFilmC.v;hmFilmC.k=K;hmFilmC.v=null;try{const c=new Chess();if(!c.load_pgn(K))return null;const V={p:1,n:3,b:3,r:5,q:9},M=c.history({verbose:true}),me=h.c||'w',b=[0];
  M.forEach(m=>{let v=0;if(m.captured)v+=V[m.captured];if(m.promotion)v+=V[m.promotion]-1;b.push(b[b.length-1]+(m.color===me?v:-v))});if(M.length<8)return null;
  let best=0,at=0;const sg=h.r==='l'?-1:h.r==='w'?1:0,big=(d)=>Math.abs(d)+(sg&&Math.sign(d)===sg?20:0);M.forEach((m,i)=>{if(!m.captured)return;const d=b[Math.min(b.length-1,i+3)]-b[i];if((m.color===me)===(d>0)&&Math.abs(d)>=2&&(!best||big(d)>big(best))){best=d;at=i+1}});
+ /* a virada leva o nome da peça mais valiosa da troca, no lance em que ela caiu */
+ if(at){const c0=M[at-1].color;for(let j=at-1,t=at;j<Math.min(M.length,t+2);j++){const q=M[j];if(q.captured&&q.color===c0&&V[q.captured]>V[M[at-1].captured])at=j+1}}
  const N={p:'um peão',n:'um cavalo',b:'um bispo',r:'uma torre',q:'a dama'},m=at&&M[at-1];
  return hmFilmC.v={b,at,t:m?`Lance ${Math.ceil(at/2)}: você ${best>0?'ganhou':'perdeu'} ${N[m.captured]}`:'Material parelho até o fim'}}catch(e){return null}}
 function hmFilmRow(){const h=(S.botHist||[])[0];if(!h||!h.pgn)return'';const B=botById(h.b),F=hmFilm(h),r={w:'Vitória',l:'Derrota',d:'Empate'}[h.r]||'Empate',s=`${r}${h.n?` em ${h.n} lances`:''}, ${hmAgo(h.d)}`;
