@@ -174,9 +174,8 @@
       new MutationObserver(()=>update()).observe(rating,{childList:true,characterData:true,subtree:true});
     }
     function update(){
-      const solved=+S.ps||0,level=Math.floor(solved/10)+1,part=solved%10;
-      const rank=['Peão','Cavalo','Bispo','Torre','Dama','Rei'][level-1];
-      box.innerHTML='<span><b>Nível '+level+'</b>'+(rank?' '+rank:'')+', '+part+' de 10</span><button type="button" class="btn sm ghost bc-puzzle-trail">Ver trilha</button>';
+      const fase=pzFase(S.ps);
+      box.innerHTML='<span><b>'+fase.nome+'</b> '+(fase.fim?'Modo livre':fase.i+' de '+PZF.N)+'</span><button type="button" class="btn sm ghost bc-puzzle-trail">Ver trilha</button>';
       box.querySelector('button').onclick=()=>($('#pzTrailPc')||$('#pzToTrail')||$('#pcLvl'))?.click();
     }
     update();
