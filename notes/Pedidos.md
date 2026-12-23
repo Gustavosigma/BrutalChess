@@ -393,3 +393,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12: Aulas no estilo do vídeo: trilha isométrica, lição com balão, estrelas, revisão, fim de aula/curso
 - 23/12 Início redesenhado (`#v-inicio.hz`, estilos em `<style id="hz-home">`, JS `hzDay`/`hzSheet`/`hmRender`).
 - 23/12 Outras telas na linguagem da Início (`<style id="hz-screens">`; abas do Perfil: `showTab`/`tagTabs`).
+- 23/12 Aulas refeitas (vídeo do chess.com como referência, identidade própria): trilha 'travessia do peão' (`a4Trail`/`a4Capture`/`a4Promo`), lição sem balão, nota !!/!/✓, 16 aulas curtas com 2 a 4 desafios (`LS3`). Estilos em `<style id="au4">` (`tv-*`).
