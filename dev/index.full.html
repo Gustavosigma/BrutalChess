@@ -7173,7 +7173,7 @@ function hmNext(){const H=(S.botHist||[])[0];const B0=botById(H?H.b:(S.sugBot||'
    No celular um fica em cima e o outro embaixo; no PC, um de cada lado. Só transform/opacity. Um toque pula */
 document.addEventListener('click',e=>{if(e.target.closest('#startBot')&&!PL.local&&curView==='jogar')vsIntro(botById(PL.bot))},true);
 /* peças da abertura: um arquivo só com as 12 (dev/pecas2d). Carrega em tempo livre */
-const VSP='av/ui/pecas2d.svg?v=1';let vsImg=0;const vsPre=()=>{if(vsImg)return;vsImg=new Image();vsImg.src=VSP};bcIdle(vsPre);
+const VSP='av/ui/pecas2d.svg?v=2';let vsImg=0;const vsPre=()=>{if(vsImg)return;vsImg=new Image();vsImg.src=VSP};bcIdle(vsPre);
 const vsW=n=>Math.max(6,...String(n).split(/\s+/).map(w=>w.length));/* maior palavra: o nome diminui para caber */
 function vsIntro(B){if(!B||S.set.anim===false||document.documentElement.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('.vsx').forEach(x=>x.remove());vsPre();
  const el=document.createElement('div'),c0=PL.c,q=x=>el.querySelector(x),me=hmYou(),pc=innerWidth>900,me2=S.name||'Você';el.className='vsx'+(pc?' lg':'');el.setAttribute('aria-hidden','true');
@@ -17917,7 +17917,7 @@ html body #playSetup>#botStage#botStage.fly{position:relative!important;z-index:
 .vsx-t span{width:12.5%;height:12.5%}
 .vsx-t span>i{position:absolute}
 .vsx-t .p2{inset:0;opacity:0}
-.vsx-t .p3{left:7%;top:-3.5%;width:86%;height:103%;background:url(av/ui/pecas2d.svg?v=1) 0 0/600% 200% no-repeat;animation:vxDrop .3s cubic-bezier(.5,0,.9,.6) both}
+.vsx-t .p3{left:7%;top:-3.5%;width:86%;height:103%;background:url(av/ui/pecas2d.svg?v=2) 0 0/600% 200% no-repeat;animation:vxDrop .3s cubic-bezier(.5,0,.9,.6) both}
 /* cada lado */
 .vsx-sc{position:absolute;inset:0;overflow:hidden}
 .vsx-l{left:0;right:0;height:calc(50% + 60px);--c:#25303b;--c2:#2d3945;--z:1.3}
