@@ -693,6 +693,7 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.025
 .ed-x{grid-column:span 6;aspect-ratio:auto;height:34px}.ed-x svg{width:18px;height:18px}
 .edpre{display:flex;flex-wrap:wrap;gap:6px}
 .edcnt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:14px}.edcnt>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--s1);border-radius:8px;padding:8px 10px}.edcnt b{margin-right:4px}
+.edp[data-ep^=b]{background:#8fa572!important}.edcnt>div:last-child i{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #ffffffb0)}
 .edcnt span{display:inline-flex;align-items:center;font-weight:800}.edcnt i{width:20px;height:20px;background-size:100% 100%;display:inline-block}
 .edbot{display:flex;align-items:center;gap:10px;background:var(--s1);border-radius:14px;padding:10px;margin-top:14px}.edbot .ava{width:44px;height:44px;border-radius:14px}
 .xpf{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px;background:linear-gradient(120deg,#1b2230,var(--s1) 60%)}
@@ -4838,6 +4839,7 @@ html body .mux-cus .mux-sht{min-width:0}html body .mux-cus .mux-sht b{white-spac
 html body #toasts{top:calc(66px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important;width:min(92vw,380px)!important}
 @media (max-width:980px){html body.lock[data-lay=an] #anRun .lockplay>.side{align-self:stretch!important;width:100%!important}}
 html body[data-lay=an] #anRun #anCoach.coach .rvph,html body[data-lay=an] #anRun #anCoach.rvexp .rvph,html body.cockpit[data-lay=an] #anRun #anCoach .rvph{display:block!important;overflow:visible!important}
+@media (max-width:980px){html body #v-analise#v-analise .xpfb{display:flex!important;flex-wrap:wrap!important;gap:8px!important}html body #v-analise#v-analise .xpfb>*{flex:1 1 auto!important;width:auto!important;min-width:0!important;white-space:nowrap}html body #v-analise#v-analise #xPer button{flex:1 1 auto!important;min-width:0!important;padding-inline:5px!important;font-size:12px!important;white-space:nowrap}}
 @media (max-width:980px) and (max-height:760px){html body #learnCoach#learnCoach .cb{padding-block:6px!important;line-height:1.32!important}html body #learnCoach#learnCoach .cb .tx{line-height:1.32!important}html body #anRun #anCoach:not(.rvexp) :is(.rvtech,.rvbl){display:none!important}html body #anRun:has(#anCoach.rvexp) #anTabs{display:none!important}}
 @media (max-width:980px){html body #toasts#toasts{top:calc(4px + env(safe-area-inset-top,0px))!important}html body:has(.modalbg>.modal.gom) #toasts#toasts{top:auto!important;bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}}
 @media (min-width:981px){html body #toasts{top:16px!important;left:auto!important;right:16px!important;transform:none!important;align-items:flex-end!important;width:auto!important}}
@@ -5751,7 +5753,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
        <label class="f" style="margin-top:0">Partidas por etapa</label>
        <div class="seg" id="xN"><button class="on" data-n="50">50 por etapa</button></div><p class="small mut">Ao terminar, você decide se deseja continuar. Os resultados ficam salvos neste dispositivo.</p>
        <label class="f">Enviar arquivo .pgn</label>
-       <p class="small mut" style="margin-top:0">Se a busca automática não funcionar (no app do Claude ela é bloqueada), baixe suas partidas e envie o arquivo.</p>
+       <p class="small mut" style="margin-top:0">Se a busca automática não funcionar, baixe suas partidas e envie o arquivo.</p>
        <div class="row"><a class="btn blue" id="xDl" href="#" target="_blank" rel="noopener"><svg class="i" data-i="download"></svg>Baixar minhas partidas</a><label class="btn" for="xFile"><svg class="i" data-i="upload"></svg>Enviar arquivo .pgn</label><input type="file" id="xFile" accept=".pgn,.txt" hidden></div>
       </details>
      </div>
@@ -5936,7 +5938,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="app.js?v=08eb2438"></script>
+<script src="app.js?v=fcd7d173"></script>
 <script src="push/client.js?v=7d39c2e164af"></script>
 <script src="dev/experience.js?v=2"></script>
 <script src="dev/learning-ui.js?v=7"></script>
