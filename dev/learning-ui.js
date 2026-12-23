@@ -91,43 +91,6 @@
     requestAnimationFrame(()=>{if(next)scroll.scrollTop+=next.getBoundingClientRect().top-scroll.getBoundingClientRect().top-scroll.clientHeight*.7});
   };
 
-  window.bcMobileSummary=(el,D,o)=>{
-    if(!el||!D?.done)return;
-    const {CN,CLORD,CCOL,ic,wp,rvStart,rvShare,rvMoment}=o;
-    const you=D.you, counts={w:{},b:{}};
-    D.moves.forEach((m,i)=>{const c=counts[m.color],k=D.cls[i];c[k]=(c[k]||0)+1});
-    const n=(c)=>D.H[c==='w'?'White':'Black']||(c==='w'?'Brancas':'Pretas');
-    const rate=c=>{const v=D.acc?.[c];return v==null||v===''||!Number.isFinite(Number(v))?null:Math.round(Number(v))};
-    const side=c=>'<div class="bc-ms-player"><span class="bc-ms-initial '+c+'">'+esc((n(c)[0]||'?').toUpperCase())+'</span><span><small>'+(you===c?'Você':c==='w'?'Brancas':'Pretas')+'</small><b>'+esc(n(c))+'</b></span><strong>'+(rate(c)==null?'—':rate(c)+'<small>%</small>')+'</strong></div>';
-    const result=String(D.H?.Result||'*');let resultText='Partida analisada',score='—',resultTone='neutral';
-    if(result==='1-0'){score='1–0';resultText=you==='w'?'Você venceu':'Brancas venceram';resultTone=you==='w'?'win':'loss'}
-    else if(result==='0-1'){score='0–1';resultText=you==='b'?'Você venceu':'Pretas venceram';resultTone=you==='b'?'win':'loss'}
-    else if(result==='1/2-1/2'){score='½–½';resultText='Empate';resultTone='draw'}
-    const resultNames=esc(n('w'))+' <span aria-hidden="true">·</span> '+esc(n('b'));
-    const evs=Array.isArray(D.evs)?D.evs:[];
-    const pts=evs.map((x,i)=>{const e=x&&x.e||x;if(!e||typeof e!=='object')return null;let v=null;if(e.m!=null)v=e.m>0?1:0;else if(e.cp!=null&&e.cp!==''&&Number.isFinite(Number(e.cp)))v=wp({cp:Number(e.cp)});return Number.isFinite(v)?[i*300/Math.max(1,evs.length-1),60-v*56-2]:null}).filter(Boolean);
-    const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
-    const chart=pts.length>1?'<div class="bc-ms-chart"><svg viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Evolução da avaliação da partida"><path d="M0 64 '+line.replace(/^M/,'L')+' L300 64Z" fill="#52665c"/><path d="'+line+'" stroke="#a4d276" stroke-width="1.8" fill="none" vector-effect="non-scaling-stroke"/><path d="M0 32H300" stroke="#9aa9a2" stroke-dasharray="3 3" opacity=".55"/></svg></div><div class="bc-ms-chart-label"><span>Início</span><span>Fim</span></div>':'<div class="bc-ms-chart-empty">Gráfico indisponível para esta partida</div>';
-    const rows=CLORD.filter(k=>counts.w[k]||counts.b[k]).map(k=>
-      '<button type="button" class="bc-ms-row" data-ck="'+k+'" data-cc="'+(you==='b'?'b':'w')+'"><span>'+ic(k)+'<b>'+esc(CN[k])+'</b></span><strong>'+ (counts.w[k]||0)+'</strong><strong>'+(counts.b[k]||0)+'</strong></button>').join('');
-    const mom=rvMoment(D),mm=mom&&D.moves[mom.i];
-    const box=document.createElement('div');box.className='bc-mobile-summary';
-    box.innerHTML='<header><div><small>ANÁLISE DA PARTIDA</small><h2>Resumo da partida</h2><p>Resultado, precisão e momentos importantes</p></div><button type="button" class="bc-ms-close" aria-label="Voltar ao início">'+icon('x')+'</button></header>'+
-      '<section class="bc-ms-result '+resultTone+'"><div><small>RESULTADO</small><b>'+resultText+'</b><span>'+resultNames+'</span></div><strong>'+score+'</strong></section>'+
-      '<section class="bc-ms-panel"><h3>Precisão</h3>'+side('w')+side('b')+chart+'</section>'+
-      (mm?'<button type="button" class="bc-ms-moment"><small>Momento da partida</small><b>'+ (Math.floor(mom.i/2)+1)+(mm.color==='w'?'. ':'... ')+esc(mm.san)+'</b><span>'+esc(CN[D.cls[mom.i]])+' · Ver lance</span></button>':'')+
-      '<section class="bc-ms-panel"><h3>Lances por categoria</h3><div class="bc-ms-col"><span></span><small>Brancas</small><small>Pretas</small></div>'+rows+'</section>'+
-      '<footer><button type="button" class="btn pri wide bc-ms-review">'+icon('play')+'Revisar partida</button><div><button type="button" class="btn ghost bc-ms-share">'+icon('share-2')+'Compartilhar</button>'+
-      (el.querySelector('#rvDrill')?'<button type="button" class="btn ghost bc-ms-drill">'+icon('brain')+'Treinar erros</button>':'')+'</div></footer>';
-    el.append(box);
-    box.querySelector('.bc-ms-close').onclick=()=>{location.hash='inicio'};
-    requestAnimationFrame(()=>{const side=el.closest('.side');if(side)side.scrollTop=0;const panes=el.closest('#anPanes');if(panes)panes.scrollTop=0});
-    box.querySelector('.bc-ms-review').onclick=()=>rvStart();
-    box.querySelector('.bc-ms-share').onclick=rvShare;
-    box.querySelector('.bc-ms-drill')?.addEventListener('click',()=>el.querySelector('#rvDrill')?.click());
-    box.querySelector('.bc-ms-moment')?.addEventListener('click',()=>rvStart(mom.i+1));
-  };
-
   const isCoach=id=>coaches.some(c=>c.id===id);
   window.bcTrainerSpeech=(id,kind,fallback)=>{
     const c=coaches.find(x=>x.id===id);
@@ -203,7 +166,7 @@
 
   function puzzle(){
     if(document.body.dataset.view!=='puzzles')return;
-    const head=$('#pcHead'),rating=$('#pzRating'),theme=$('#pzTheme');
+    const head=$('#pcHead'),rating=$('#pzRating');
     if(!head||!rating)return;
     let box=$('#bcPuzzleProgress');
     if(!box){
@@ -212,37 +175,20 @@
     }
     function update(){
       const solved=+S.ps||0,level=Math.floor(solved/10)+1,part=solved%10;
-      const rank=['Peão','Cavalo','Bispo','Torre','Dama','Rei'][Math.min(5,level-1)];
-      box.innerHTML='<div class="bc-puzzle-level"><span class="bc-level-piece" aria-hidden="true">♞</span><div><small>Trilha de puzzles</small><h3>Nível '+level+' · '+rank+'</h3><p>'+part+' de 10 puzzles para o próximo nível</p></div></div>'+
-        '<div class="bc-route-meter" role="progressbar" aria-label="Progresso do nível" aria-valuemin="0" aria-valuemax="10" aria-valuenow="'+part+'"><i style="width:'+part*10+'%"></i></div>'+
-        '<button type="button" class="btn sm ghost bc-puzzle-trail">Ver trilha '+icon('chevron-right')+'</button>';
+      const rank=['Peão','Cavalo','Bispo','Torre','Dama','Rei'][level-1];
+      box.innerHTML='<span><b>Nível '+level+'</b>'+(rank?' '+rank:'')+', '+part+' de 10</span><button type="button" class="btn sm ghost bc-puzzle-trail">Ver trilha</button>';
       box.querySelector('button').onclick=()=>($('#pzTrailPc')||$('#pzToTrail')||$('#pcLvl'))?.click();
     }
     update();
-    if(theme&&!$('#bcPuzzleThemes')){
-      const wrap=document.createElement('div');wrap.id='bcPuzzleThemes';wrap.className='bc-puzzle-themes';
-      const opts=Array.from(theme.options).filter(o=>o.value&&o.value!=='all').slice(0,6);
-      if(opts.length){
-        wrap.innerHTML='<small>Temas de treino</small><div>'+opts.map(o=>'<button type="button" data-bc-theme="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join('')+'</div>';
-        theme.parentElement.after(wrap);
-        wrap.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-          if(theme.disabled)return;theme.value=b.dataset.bcTheme;
-          theme.dispatchEvent(new Event('change',{bubbles:true}));
-          wrap.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-        });
-      }
-    }
   }
   addEventListener('hashchange',()=>setTimeout(puzzle,80));
   setTimeout(puzzle,150);
 
   function enhanceTrail(){
     const trail=$('#pzTrail');if(!trail)return;
-    const status=i=>i<(+S.ps||0)?'Concluída':i===(+S.ps||0)?'Atual':'Bloqueada';
-    const hint=i=>'Etapa '+(i+1)+' · '+status(i)+(status(i)==='Bloqueada'?'. Resolva os puzzles anteriores para avançar.':status(i)==='Atual'?'. Resolva o próximo puzzle para avançar.':'. Etapa concluída.');
     function decorate(){
       const st=trail.querySelector('.tr-st');if(!st||st.querySelector('.bc-pz-history'))return;
-      const b=document.createElement('button');b.type='button';b.className='bc-pz-history';b.innerHTML=icon('activity')+'Evolução';st.insertBefore(b,st.querySelector('.d'));
+      const b=document.createElement('button');b.type='button';b.className='bc-pz-history';b.textContent='Evolução';st.insertBefore(b,st.querySelector('.d'));
       b.onclick=()=>{
         const a=(S.prh||[]).map(Number).filter(Number.isFinite).slice(-40);
         if(!a.length)a.push(Math.round(+S.pr||1200));
@@ -264,30 +210,12 @@
     }
     if(!trail._bcEnhanced){
       trail._bcEnhanced=true;
-      let old='';
-      const preview=(e,on)=>{
-        const hit=e.target.closest?.('.bc-pz-hit'),tip=trail.querySelector('.tr-tip p span');
-        if(!tip)return;
-        if(on&&hit){if(!old)old=tip.textContent;tip.textContent=hint(+hit.dataset.pzStep)}
-        else if(old){tip.textContent=old;old=''}
-      };
-      trail.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&e.target.closest?.('.bc-pz-hit'))preview(e,true)});
-      trail.addEventListener('pointerout',e=>{if(e.target.closest?.('.bc-pz-hit'))preview(e,false)});
-      trail.addEventListener('focusin',e=>preview(e,!!e.target.closest?.('.bc-pz-hit')));
-      trail.addEventListener('focusout',e=>{if(e.target.closest?.('.bc-pz-hit'))preview(e,false)});
-      const open=hit=>{
-        const i=+hit.dataset.pzStep,st=status(i);
-        const m=modal('<div class="bc-confirm"><h2>Etapa '+(i+1)+'</h2><p>'+hint(i)+'</p><div class="row"><button type="button" class="btn ghost" data-close>Fechar</button>'+
-          (st==='Atual'?'<button type="button" class="btn pri" data-bc-pz-go>Resolver puzzle</button>':'')+'</div></div>','bc-pz-step-dialog');
-        m.el.querySelector('[data-bc-pz-go]')?.addEventListener('click',()=>{m.close();$('#pztGo')?.click()});
-      };
-      trail.addEventListener('click',e=>{const hit=e.target.closest?.('.bc-pz-hit');if(hit){e.stopPropagation();open(hit)}});
-      trail.addEventListener('keydown',e=>{const hit=e.target.closest?.('.bc-pz-hit');if(hit&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(hit)}});
       trail.addEventListener('click',e=>{
         if(!e.target.closest('#pztList'))return;
         e.preventDefault();e.stopImmediatePropagation();
         const modes=[...document.querySelectorAll('#pzModes button')];
-        const m=modal('<div class="bc-confirm"><h2>Modos de puzzles</h2><div class="bc-pz-modes">'+modes.map((b,i)=>'<button type="button" class="btn ghost" data-bc-mode="'+i+'">'+esc(b.textContent.trim())+'</button>').join('')+'</div><div class="row"><button type="button" class="btn ghost" data-close>Fechar</button></div></div>','bc-pz-mode-dialog');
+        const info={rated:'Vale rating. A dificuldade acompanha você.',rush:'3 minutos, 3 erros.',mates:'Só posições com xeque-mate. Vale rating.',free:'Escolha o tema. Não vale rating.',mine:'Posições que você errou nas suas partidas.'};
+        const m=modal('<div class="msh-grip"></div><div class="msh-hd"><b>Modos</b><button class="iconbtn" data-close aria-label="Fechar">'+icon('x')+'</button></div><div class="bc-pz-modes">'+modes.map((b,i)=>'<button type="button" class="'+(b.classList.contains('on')?'on':'')+'" data-bc-mode="'+i+'"><b>'+esc(b.textContent.trim())+'</b><small>'+(info[b.dataset.m]||'')+'</small></button>').join('')+'</div>','sheet mshx');
         m.el.querySelectorAll('[data-bc-mode]').forEach(b=>b.onclick=()=>{m.close();modes[+b.dataset.bcMode]?.click();$('#pztGo')?.click()});
       },true);
       new MutationObserver(decorate).observe(trail,{childList:true});

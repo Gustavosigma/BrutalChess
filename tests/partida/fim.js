@@ -29,7 +29,7 @@ const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS 
  await clica('^Revisão da partida');await espera(250);
  let texto='';for(let i=0;i<60&&!await ev('!!(AN.data&&AN.data.done)');i++){texto+=await p.evaluate(()=>document.querySelector('#anRun').textContent.match(/Posições avaliadas \d+ de \d+/)?.[0]||'');await espera(150)}
  ok('revisão mostra o andamento',/avaliadas [1-9]/.test(texto));
- await espera(1200);ok('gráfico do resumo aparece',await p.evaluate(()=>!!document.querySelector('.bc-ms-chart svg')));
+ await espera(1200);ok('gráfico do resumo aparece',await p.evaluate(()=>!!document.querySelector('.avs-g svg')));
  await clica('^Revisar partida');await espera(600);await ev('AN.ply=6;anShow()');await espera(1500);
  const r=await p.evaluate(()=>{const e=document.querySelector('#anCoach .rvph'),n=[...document.querySelectorAll('#anRun button')].find(b=>b.offsetParent&&/Próximo/.test(b.textContent)),q=n.getBoundingClientRect(),h=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return{t:e&&e.innerText,livre:n.contains(h)}});
  ok('explicação do lance legível',/^Permite mate em 1/.test(r.t||''),r.t);ok('botão Próximo livre em tela pequena',r.livre);

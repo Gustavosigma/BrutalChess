@@ -8,7 +8,6 @@
 .bc-course-tabs button span{font-size:10px;color:var(--course);font-weight:800}
 .bc-course-tabs button[aria-selected=true]{background:var(--s3);border-color:var(--course);color:var(--ink)}
 .bc-learn-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(200px,320px);gap:clamp(14px,3vw,40px);align-items:start}
-.bc-route,.bc-lesson-preview,.bc-ms-panel,.bc-profile-coach,.bc-puzzle-progress,.bc-xray-next{border:1px solid var(--ln);border-radius:14px;background:var(--s2)}
 .bc-route{overflow:hidden;min-width:0}
 .bc-route-title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:17px 18px 11px}
 .bc-route-title small,.bc-preview-person small,.bc-preview-bubble small,.bc-profile-heading small{color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
@@ -28,9 +27,7 @@
 .bc-step-name{position:absolute;left:calc(50% + var(--labeldx) + 54px);top:35px;width:min(120px,23%);font-size:12px;font-weight:700;color:var(--mut);line-height:1.25;pointer-events:none}
 .bc-route-row:has(.bc-step.active) .bc-step-name{color:var(--ink)}
 .bc-lesson-preview{position:sticky;top:16px;padding:16px;min-width:0}
-.bc-preview-person,.bc-ms-player,.bc-profile-option button:first-child{display:flex;align-items:center;gap:11px;min-width:0}
 .bc-preview-person img,.bc-profile-option img{width:54px;height:54px;object-fit:cover;border-radius:12px}
-.bc-preview-person span,.bc-profile-option span,.bc-ms-player>span:nth-child(2){display:flex;flex-direction:column;min-width:0}
 .bc-preview-person b,.bc-profile-option b{color:var(--ink);font-size:16px}
 .bc-preview-bubble{padding:14px;margin:14px 0;background:var(--s1);border:1px solid var(--ln);border-radius:12px;min-height:122px}
 .bc-preview-bubble h3{font-size:19px}
@@ -74,7 +71,6 @@
 #v-aberturas:has(#learnRun:not([hidden])) #lrTrail,
 #v-aberturas:has(#opRun:not([hidden])) #lrTrail{display:none!important}
 #v-aberturas #learnRun:not([hidden]) .hud #learnBack{display:inline-flex!important;align-items:center;gap:6px}
-.bc-mobile-summary{display:none}
 .bc-puzzle-progress{padding:14px;margin:9px 8px 12px;background:linear-gradient(135deg,#788e4b20,var(--s2) 70%)}
 .bc-puzzle-level{display:flex;align-items:center;gap:11px}
 .bc-level-piece{width:45px;height:45px;display:grid;place-items:center;background:#668b3d;border:1px solid #9bb86d;border-radius:12px;font:32px/1 Georgia,serif;color:#fff;box-shadow:inset 0 -3px 0 #0003}
@@ -130,60 +126,6 @@
  .bc-step{width:89px;height:72px}
  .bc-step-name{left:calc(50% + var(--labeldx) + 45px);font-size:11px}
  .bc-profile-options{grid-template-columns:1fr}
- html body[data-view=analise] #anRun.rvsum:has(.bc-mobile-summary){position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;z-index:100}
- html body #anRun.rvsum:has(.bc-mobile-summary) .lockplay{display:block!important;width:100%!important;height:100%!important;max-height:none!important;overflow:hidden!important;padding:0!important}
- html body #anRun.rvsum:has(.bc-mobile-summary) .lockplay>div:first-child{display:none!important}
- html body #anRun.rvsum:has(.bc-mobile-summary) .side{display:block!important;position:relative!important;width:100%!important;max-width:none!important;height:100%!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))!important;box-sizing:border-box!important}
- html body #anRun.rvsum:has(.bc-mobile-summary) #anNew,
- html body #anRun.rvsum:has(.bc-mobile-summary) #anCoach,
- html body #anRun.rvsum:has(.bc-mobile-summary) #anTabs,
- html body #anRun.rvsum:has(.bc-mobile-summary) #anGraph,
- html body #anRun.rvsum:has(.bc-mobile-summary) #rvBar{display:none!important}
- html body #anRun.rvsum:has(.bc-mobile-summary) #anSum{display:block!important;max-width:520px!important;width:100%!important;margin:0 auto!important;padding:0!important;overflow:visible!important;height:auto!important}
- #anSum:has(.bc-mobile-summary)>.rvs,#anSum:has(.bc-mobile-summary)>.bc-eco-note,#anSum:has(.bc-mobile-summary)>.rvdp{display:none!important}
- .bc-mobile-summary{display:flex;flex-direction:column;gap:12px;color:var(--ink);padding-bottom:8px}
- .bc-mobile-summary header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:5px 2px 2px}
- .bc-ms-close{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--ln);border-radius:9px;background:var(--s2);color:var(--mut);cursor:pointer}
- .bc-mobile-summary header small{font-size:10px;font-weight:800;letter-spacing:.13em;color:#9ec879}
- .bc-mobile-summary header h2{font-size:32px;line-height:1.1;letter-spacing:-.045em;margin:4px 0}
- .bc-mobile-summary header p{font-size:14px;color:var(--mut);margin:0}
- .bc-ms-panel{padding:14px;background:var(--s2);overflow:hidden}
- .bc-ms-panel h3{font-size:17px;margin:0 0 10px}
- .bc-ms-player{padding:9px 0;border-bottom:1px solid var(--ln)}
- .bc-ms-initial{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-weight:800;background:#e0d8be;color:#36372e}
- .bc-ms-initial.b{background:#52534f;color:#fff}
- .bc-ms-player>span:nth-child(2){flex:1}
- .bc-ms-player span small,.bc-ms-col small{font-size:11px;color:var(--mut)}
- .bc-ms-player b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .bc-ms-player strong{font-size:24px;letter-spacing:-.05em;color:#f3f4ed}
- .bc-ms-player strong small{font-size:13px}
- .bc-ms-chart{background:#343c37;border-radius:8px;overflow:hidden;margin-top:12px;height:68px}
- .bc-ms-chart svg{width:100%;height:100%;display:block}
- .bc-ms-chart-label,.bc-ms-col{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:5px}
- .bc-ms-col{display:grid;grid-template-columns:1fr 52px 52px;text-align:center}
- .bc-ms-row{display:grid;grid-template-columns:1fr 52px 52px;align-items:center;width:100%;border:0;border-top:1px solid var(--ln);background:none;padding:7px 0;text-align:center;color:var(--ink);font:inherit;cursor:pointer}
- .bc-ms-row span{display:flex;align-items:center;gap:8px;text-align:left;font-size:13px}
- .bc-ms-row img{width:23px;height:23px}
- .bc-ms-moment{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:13px 15px;border:1px solid #81b64c77;border-radius:13px;background:var(--s2);color:var(--ink);cursor:pointer}
- .bc-ms-moment small,.bc-ms-moment span{color:var(--mut);font-size:12px}
- .bc-ms-moment b{font-size:18px}
- .bc-mobile-summary footer{display:flex;flex-direction:column;gap:8px}
- .bc-mobile-summary footer>button{min-height:48px}
- .bc-mobile-summary footer>div{display:flex;gap:8px}
- .bc-mobile-summary footer>div button{flex:1;min-height:39px}
- html body #v-analise #anRun.rvsum.rvready:has(.bc-mobile-summary) .lockplay{display:block!important;height:100%!important;overflow:hidden!important}
- html body #v-analise #anRun.rvsum.rvready:has(.bc-mobile-summary) .lockplay>.side{display:block!important;flex:none!important;position:relative!important;width:100%!important;height:100%!important;max-height:100%!important;overflow-y:auto!important;padding:18px 16px max(18px,env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
- html body #v-analise #anRun.rvsum.rvready:has(.bc-mobile-summary) #anPanes{display:block!important;flex:none!important;height:auto!important;max-height:none!important;overflow:visible!important;width:100%!important;min-height:0!important}
- html body #v-analise #anRun.rvsum.rvready:has(.bc-mobile-summary) #anNew,
- html body #v-analise #anRun.rvsum.rvready:has(.bc-mobile-summary) #anCoach,
- html body #v-analise #anRun.rvsum.rvready:has(.bc-mobile-summary) #anTabs,
- html body #v-analise #anRun.rvsum.rvready:has(.bc-mobile-summary) #anGraph,
- html body #v-analise #anRun.rvsum.rvready:has(.bc-mobile-summary) #rvBar,
- html body #v-analise #anRun.rvsum.rvready #anSum:has(.bc-mobile-summary)>.rvs,
- html body #v-analise #anRun.rvsum.rvready #anSum:has(.bc-mobile-summary)>.rvdp{display:none!important}
- html body #v-analise #anRun.rvsum.rvready #anSum:has(.bc-mobile-summary){width:100%!important;max-width:520px!important;margin:0 auto!important;padding:0!important;height:auto!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important}
- html body #v-analise #anRun.rvsum.rvready #anSum .bc-mobile-summary header{border:0!important;padding:5px 2px 2px!important;margin:0!important}
- html body #v-analise #anRun.rvsum.rvready #anSum .bc-mobile-summary header h2{font-size:32px!important;line-height:1.1!important;margin:5px 0!important;border:0!important;letter-spacing:-.045em!important}
 }
 @media(prefers-reduced-motion:reduce){
  .bc-step,.bc-tile-art,.bc-route-meter i{transition:none!important}
@@ -259,8 +201,6 @@
 }
 #anRun.rvsum #anSum .rvg .cntb{font-size:18px!important}
 #anRun.rvsum #anSum .rvg .rvgi :is(img,svg){width:23px!important;height:23px!important}
-.bc-ms-row img{width:25px!important;height:25px!important}
-.bc-ms-row strong{font-size:17px!important}
 
 /* Illustrated lesson map */
 .bc-map-board{padding:0;background:none;container-type:inline-size}
@@ -441,17 +381,6 @@
 
 /* Review controls and shared interaction details */
 .bc-analysis-quality{display:none!important}
-html body .bc-mobile-summary .bc-ms-row img{
- width:29px!important;height:29px!important;flex:none;
-}
-html body .bc-mobile-summary .bc-ms-row b,
-html body .bc-mobile-summary .bc-ms-row strong{
- font-size:18px!important;font-variant-numeric:tabular-nums;
-}
-:root{
- --bc-ui-ease:cubic-bezier(.2,.75,.25,1);
- --bc-ui-accent:#f07850;
-}
 html body #anRun #anSum .rvg{
  grid-template-columns:minmax(0,1fr) minmax(64px,88px) 42px minmax(64px,88px)!important;
  column-gap:5px!important;
@@ -607,26 +536,6 @@ html body .gmsheet button[data-gs="resign"]{
 }
 html body.cockpit #playLive #liveRow #pResign:hover,
 html body .gmsheet button[data-gs="resign"]:hover{background:#63352a!important;border-color:#ef8060!important}
-html body .modalbg:has(.bc-resign-modal){background:#090b10b8!important;backdrop-filter:none}
-html body .modal.bc-resign-modal{
- width:min(380px,calc(100vw - 32px))!important;box-sizing:border-box;
- padding:20px!important;border:1px solid #38414b!important;border-radius:16px!important;
- background:#1b2027!important;text-align:left!important;box-shadow:0 14px 42px #0006!important;
- animation:bc-dialog-enter .2s cubic-bezier(.2,.75,.25,1) both!important;
-}
-html body .modal.bc-resign-modal h2{
- font:700 21px/1.25 var(--font,system-ui)!important;letter-spacing:-.025em;
- color:#f5f3ef!important;margin:0!important;
-}
-html body .modal.bc-resign-modal .sub{
- font:500 14px/1.45 var(--font,system-ui)!important;color:#b6c0cc!important;
- margin:7px 0 18px!important;text-align:left!important;
-}
-.bc-resign-actions{display:flex;gap:8px}
-html body .modal.bc-resign-modal .bc-resign-actions button{
- flex:1;min-height:44px!important;padding:8px 12px!important;border-radius:10px!important;
- font-weight:700!important;transition:background-color .18s ease,transform .18s ease!important;
-}
 html body #bcResignNo.btn{background:#2b323b!important;color:#f2f4f6!important;border:1px solid #46515e!important}
 html body #bcResignYes.btn{background:#c84e3b!important;color:#fff!important;border:1px solid #ef7458!important}
 html body #bcResignYes.btn:hover{background:#db5a43!important}
@@ -634,7 +543,6 @@ html body #bcResignNo.btn:focus-visible,html body #bcResignYes.btn:focus-visible
  outline:2px solid #ffad82!important;outline-offset:3px;
 }
 @keyframes bc-dialog-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:360px){.bc-resign-actions{flex-direction:column}}
 
 #anRun.an-loading .an-load{background:#10141b80!important;backdrop-filter:none!important}
 #anRun .bc-an-loading{
@@ -667,8 +575,8 @@ html body #bcResignNo.btn:focus-visible,html body #bcResignYes.btn:focus-visible
 #anRun .bc-an-loading .an-load-track i{display:block;height:100%;border-radius:inherit;background:#f47c49;transition:width .25s ease-out}
 @keyframes bc-an-scan{0%,12%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
 @media(prefers-reduced-motion:reduce){
- html body .modal.bc-resign-modal,#anRun .bc-an-loading,.bc-an-scan{animation:none!important}
- #anRun .bc-an-loading .an-load-track i,.bc-resign-actions button{transition:none!important}
+ #anRun .bc-an-loading,.bc-an-scan{animation:none!important}
+ #anRun .bc-an-loading .an-load-track i{transition:none!important}
 }
 
 
@@ -954,36 +862,11 @@ html body #v-jogar.setup #botStage img.bc-cutout {
   width:70px!important;
   height:76px!important;
 }
-html body .modal.bc-resign-modal {
-  width:min(340px,calc(100vw - 28px))!important;
-  padding:16px!important;
-  border-radius:14px!important;
-}
-html body .modal.bc-resign-modal h2 {font-size:20px!important}
-html body .modal.bc-resign-modal .sub {margin:5px 0 14px!important}
-html body .modal.bc-resign-modal .bc-resign-actions {
-  display:flex!important;
-  flex-direction:row!important;
-  gap:8px!important;
-}
-html body .modal.bc-resign-modal .bc-resign-actions button {
-  min-width:0!important;
-  min-height:42px!important;
-  padding:7px 8px!important;
-  font-size:14px!important;
-  border-radius:9px!important;
-}
 html body #bcResignYes.btn {
   background:#bd493f!important;
   border-color:#d86255!important;
 }
 html body #bcResignYes.btn:hover {background:#d25447!important}
-html body .modal.bc-resign-modal.is-abort #bcResignYes.btn {
-  background:#a66b28!important;
-  border-color:#c68a42!important;
-  color:#fff!important;
-}
-html body .modal.bc-resign-modal.is-abort #bcResignYes.btn:hover {background:#b77930!important}
 html body.cockpit #playLive #liveRow #pResign.pux-ab {
   background:#392b1b!important;
   color:#ffd198!important;
@@ -1199,23 +1082,5 @@ html body #anRun .an-load-panel .bc-an-cancel:focus-visible{outline:2px solid #f
 @media(prefers-reduced-motion:reduce){#socFeed .sc-p.is-arriving{animation:none!important}}
 
 /* Mobile postgame summary. */
-.bc-ms-result{--result-accent:#f08b56;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;border:1px solid #f08b5633;border-radius:15px;background:linear-gradient(125deg,#38271f,#222126 62%,#181c22);box-shadow:0 8px 22px #00000016}
-.bc-ms-result.win{--result-accent:#a9d875;border-color:#a9d87535;background:linear-gradient(125deg,#28351f,#202622 65%,#181c22)}
-.bc-ms-result.draw{--result-accent:#77c9bb;border-color:#77c9bb35;background:linear-gradient(125deg,#1d3432,#20262a 65%,#181c22)}
-.bc-ms-result>div{display:flex;flex-direction:column;gap:4px;min-width:0}
-.bc-ms-result small{color:var(--result-accent);font-size:10px;font-weight:850;letter-spacing:.14em}
-.bc-ms-result b{font-size:19px;line-height:1.2;color:#f7f7f3}
-.bc-ms-result span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b6c0c8;font-size:12px}
-.bc-ms-result>strong{flex:none;color:#f5f5f2;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.bc-ms-chart-empty{display:grid;min-height:68px;place-items:center;margin-top:12px;padding:12px;border:1px dashed #ffffff19;border-radius:10px;background:#ffffff04;color:var(--mut);font-size:12px;text-align:center}
-.bc-mobile-summary .bc-ms-player strong{font-variant-numeric:tabular-nums}
 @media(max-width:700px){
- html body #v-analise #anRun.rvsum.rvready:has(.bc-mobile-summary) .lockplay>.side{padding-top:max(14px,env(safe-area-inset-top))!important}
- .bc-mobile-summary{gap:10px;padding-bottom:0}
- .bc-mobile-summary header h2{font-size:29px}
- .bc-ms-result{min-height:76px;padding:13px 14px}
- .bc-ms-result b{font-size:18px}
- .bc-mobile-summary footer{position:sticky;bottom:0;z-index:4;margin:0 -16px;padding:14px 16px max(10px,env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent 0,var(--bg,#0d1015) 16px,var(--bg,#0d1015) 100%)}
- .bc-mobile-summary footer>.bc-ms-review{box-shadow:0 8px 20px #0004}
 }
-@media(prefers-reduced-motion:reduce){.bc-ms-result{transition:none}}
