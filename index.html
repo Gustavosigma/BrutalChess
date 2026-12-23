@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="5965d5a6d0"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="f493428ee4"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -7630,6 +7630,43 @@ html:not(.noanim) .avmenu{animation:avUp .24s cubic-bezier(.2,.8,.2,1) both}
 #anRun#anRun.an-entering #bAn,#anRun#anRun.an-entering .play>.side,#anRun#anRun.an-entering #anTabs{animation-name:avUp!important;animation-duration:.36s!important}
 #anRun#anRun.rvsum.an-entering .play>.side{animation:none!important}
 @media(prefers-reduced-motion:reduce){.avs *,.avs>*,.avg-a,.avmenu,#avLoad *{animation:none!important;transition:none!important}}
+/* ===== avisos dentro do app (23/12) ===== */
+html body #toasts#toasts .toast{--tc:repeating-conic-gradient(#0002 0 25%,#0000 0 50%);animation:tIn .42s cubic-bezier(.2,1.25,.35,1) both!important;pointer-events:auto;cursor:pointer;touch-action:none;box-sizing:border-box}
+html body #toasts#toasts .toast.tgo{animation:tOut .24s cubic-bezier(.5,0,.9,.4) both!important;pointer-events:none}
+html body #toasts#toasts .toast.tu{display:flex;align-items:center;width:auto!important;min-width:0;min-height:44px;max-width:min(calc(100vw - 24px),420px);padding:9px 18px 9px 13px!important;gap:11px!important;border:0!important;border-radius:22px!important;background:#262c36!important;color:#fff;box-shadow:0 10px 26px -8px #000b!important;pointer-events:none}
+#toasts .tu .tu-i{flex:none;display:grid;color:#c3cad4}#toasts .tu .tu-i svg{width:21px;height:21px}#toasts .tu.ok .tu-i{color:#5fd08a}#toasts .tu.bad .tu-i{color:#ffb347}
+html body #toasts#toasts .tu b{color:#fff;font:700 14px/1.25 var(--font)!important}html body #toasts#toasts .tu span{margin-top:1px;color:#b9c1cc;font:500 12.5px/1.35 var(--font)}
+html body #toasts#toasts .toast.tr{position:relative;display:flex;align-items:center;width:380px!important;max-width:100%;min-height:78px;padding:12px 16px 12px 100px!important;gap:12px!important;border:0!important;border-radius:16px!important;overflow:hidden;isolation:isolate;background:var(--tb)!important;color:var(--tf);box-shadow:0 14px 34px -10px #000c!important}
+#toasts .t-xp{--tb:#d4441f;--tf:#fff}#toasts .t-mission{--tb:#1f7a4c;--tf:#fff}#toasts .t-ach{--tb:#f0b32e;--tf:#231803}
+.tr-c{position:absolute;z-index:-1;inset:0 auto 0 0;width:92px;background:repeating-conic-gradient(#0000001f 0 25%,#0000 0 50%) 0 0/46px 46px}
+#toasts .tr-p{position:absolute;left:4px;bottom:-9px;width:86px;height:86px;transform-origin:50% 100%}#toasts .tr-p :is(img,svg){display:block;width:100%;height:100%}
+#toasts .tr-p.p-horse{left:-2px;bottom:-14px;width:96px;height:96px}#toasts .tr-p.p-flame{left:16px;bottom:9px;width:60px;height:60px}#toasts .tr-p.p-flame svg{fill:#ffd257;color:#ffd257}
+#toasts .tr-t{flex:1;min-width:0}html body #toasts#toasts .tr b{display:block;color:inherit;font:800 19px/1.15 var(--font)!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums}html body #toasts#toasts .t-xp b{font-size:23px!important}
+html body #toasts#toasts .tr span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;color:inherit;opacity:.88;font:600 13px/1.3 var(--font)}
+#toasts .tr-t.flip{display:flex;flex-direction:column-reverse}html body #toasts#toasts .tr-t.flip span{margin:0 0 2px}
+.tr-b{margin-top:7px}.tr-b u{display:block;height:5px;border-radius:3px;background:#0000003d;overflow:hidden}.tr-b s{display:block;height:100%;border-radius:3px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--b))}.tr-b em{display:block;margin-top:4px;font:600 12px/1.2 var(--font);opacity:.88}
+.tr-x{flex:none;padding:6px 10px;border-radius:9px;background:#000000d9;color:#fff;font:800 13px/1 var(--font);font-variant-numeric:tabular-nums}
+body>.am-mt.np{display:block;padding:12px;width:min(calc(100% - 16px),420px);top:calc(8px + env(safe-area-inset-top,0px));overflow:hidden;isolation:isolate;border-radius:18px;background:#232a35;box-shadow:0 18px 44px -8px #000c;touch-action:none;animation:npIn .44s cubic-bezier(.2,1.2,.35,1) both}
+body>.am-mt.np.npo{animation:npOut .2s ease-in both;pointer-events:none}
+.np-r{display:flex;align-items:center;gap:12px}.np-av{position:relative;flex:none}body>.am-mt.np .am-av{width:52px;height:52px;border-radius:14px}
+.np-ic{position:absolute;right:-6px;bottom:-6px;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#d4441f;color:#fff;box-shadow:0 0 0 3px #232a35}.np-ic svg{width:14px;height:14px}.np-ok .np-ic{background:#1f8a55}
+.np .am-nm{flex:1;min-width:0}.np .am-nm b{display:block;font:800 16px/1.2 var(--font);color:#fff}body>.am-mt.np .am-nm small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;margin-top:2px;font:500 14px/1.35 var(--font);color:#d3dae3}
+.np .x{align-self:flex-start;margin:-6px -6px 0 0}
+.np-a{display:flex;gap:8px;margin-top:12px}.np-a button{flex:1;min-height:44px;border:0;border-radius:12px;background:#38414f;color:#fff;font:700 14.5px/1 var(--font);cursor:pointer}.np-a .pri{background:#d4441f}.np-a button:active{transform:scale(.97)}
+.np-ch.np{background:#d4441f!important}.np-ch .tr-c{inset:0;width:auto;background-size:56px 56px;opacity:.5}body>.am-mt.np-ch .am-nm small,body>.am-mt.np-ch .x{color:#fff!important}.np-ch .np-ic{background:#1b1e24;box-shadow:0 0 0 3px #d4441f}.np-ch .np-a .pri{background:#fff;color:#a5300f}
+.np-l{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff59;transform-origin:0 50%;animation:npL var(--ms) linear both}.np.hold .np-l{animation-play-state:paused}
+@media(min-width:981px){body>.am-mt.np{left:auto;right:16px;top:16px;width:380px;transform:none;animation-name:npInR}body>.am-mt.np.npo{animation-name:npOutR}}
+html:not(.noanim) #toasts .tr-p{animation:tPc .55s cubic-bezier(.2,1.3,.35,1) .08s backwards}
+html:not(.noanim) .tr-b s{animation:tBar .8s cubic-bezier(.3,.7,.2,1) .2s backwards}html:not(.noanim) .tr-x{animation:tX .4s cubic-bezier(.2,1.6,.4,1) .3s backwards}
+html:not(.noanim) #toasts .tu-i svg *{animation:tDraw .5s ease-out .12s backwards}html:not(.noanim) .np-ic{animation:tX .4s cubic-bezier(.2,1.6,.4,1) .25s backwards}
+html body #toasts#toasts .toast.tm:not(.tgo){animation:none!important}
+@keyframes tIn{from{opacity:0;transform:translateY(-120%)}}@keyframes tOut{to{opacity:0;transform:translateY(-120%)}}
+@keyframes tPc{from{transform:translate(-90px,10px) rotate(-24deg)}}
+@keyframes tBar{from{transform:scaleX(var(--a))}}@keyframes tX{from{opacity:0;transform:scale(.3)}}@keyframes tDraw{from{stroke-dasharray:64;stroke-dashoffset:64}to{stroke-dasharray:64;stroke-dashoffset:0}}
+@keyframes npIn{from{opacity:0;transform:translate(-50%,-120%)}}@keyframes npOut{to{opacity:0;transform:translate(-50%,-120%)}}@keyframes npInR{from{opacity:0;transform:translateX(110%)}}@keyframes npOutR{to{opacity:0;transform:translateX(110%)}}@keyframes npL{to{transform:scaleX(0)}}
+@media(max-width:980px){html body #toasts#toasts .toast.tu{width:auto!important}html body #toasts#toasts .toast.tr{width:100%!important}}
+html.noanim :is(#toasts .toast,body>.am-mt.np){animation-duration:1ms!important}
+@media(prefers-reduced-motion:reduce){html body #toasts#toasts .toast,html body #toasts#toasts .toast *,body>.am-mt.np,.np-ic{animation-duration:1ms!important;animation-delay:0s!important}}
 </style>
 <style id="hz-feed">
 /* Feed de atividade: Início (#socFeed) e publicações do Perfil (#pfActivityList).
@@ -7704,7 +7741,7 @@ html.noanim .fd-p.new,html.noanim .fd-f .on.pop svg{animation:none}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=9cff45a0"></script>
+<script src="app.js?v=2287bb44"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
