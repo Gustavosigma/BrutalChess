@@ -12,7 +12,7 @@ while i<m:
   if q[i]:
     j=i
     while j<m and q[j]:j+=1
-    if j-i>=6:S.append((i/100,j/100))
+    if j-i>=2:S.append((i/100,j/100))
     i=j
   else:i+=1
 if S and S[0][0]<.05:st=S.pop(0)[1]
@@ -31,7 +31,7 @@ def run(rate):
     for k in range(a,K):
       if a==N and k!=K-1:continue
       if a<N and k==K-1:continue
-      for l in range(max(0,k-14),k):
+      for l in range(max(0,k-22),k):
         if D[a-1,l]>=INF:continue
         d=C[k][0]-C[l][1]
         if d<=.15:continue

@@ -14,14 +14,18 @@ def volume(f):
   r=subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
   return -18-float(re.findall(r'I:\s+(-?[\d.]+) LUFS',r)[-1])
 def corta(a):
-  f,g,i,f2,k=a;ini=max(0,i-.04);d=f2-ini+.06
+  f,g,i,f2,k,a1,a2=a;ini=max(0,i-a1);d=f2-ini+a2
   subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{ini:.3f}','-t',f'{d:.3f}','-i',f,'-af',f'volume={g:.1f}dB,alimiter=limit=0.89:level=false,afade=t=in:d=0.02,afade=t=out:st={d-.04:.3f}:d=0.04','-ac','1','-ar','44100','-c:a','libmp3lame','-b:a','64k','-map_metadata','-1',f'{OUT}/{k}.mp3'],check=True)
 T=[];K=set()
 for n,L in enumerate(LOTES):
   f=f'{SRC}/b{n}.mp3'
   if not os.path.exists(f):continue
   g=volume(f)
-  for (i,f2),x in zip(json.load(open(f'{SRC}/b{n}.json')),L):k=chave(x[1]);T.append((f,g,i,f2,k));K.add(k)
+  C=json.load(open(f'{SRC}/b{n}.json'))
+  for j,((i,f2),x) in enumerate(zip(C,L)):
+    # folga nas pontas, sem invadir a frase vizinha
+    a1=min(.04,(i-C[j-1][1])/2) if j else .04;a2=min(.06,(C[j+1][0]-f2)/2) if j+1<len(C) else .06
+    k=chave(x[1]);T.append((f,g,i,f2,k,a1,a2));K.add(k)
 with ThreadPoolExecutor(4) as p:list(p.map(corta,T))
 json.dump({'k':sorted(K),'l':['rook','bishop','queen','king','knight','pawn','capture','mate','castle','m_corredor','m_pastor']},open(OUT+'/index.json','w'),separators=(',',':'))
 print(len(K),'frases')
