@@ -66,15 +66,19 @@
       return false;
     }
   }
-  async function routeFriendActivity(fromUid, type = 'message') {
+  async function routeFriendActivity(fromUid, type = 'message', challengeId = '') {
     if (!fromUid || !/^[A-Za-z0-9_-]{1,128}$/.test(String(fromUid))) return;
     if (location.hash !== '#amigos') location.hash = 'amigos';
     await new Promise(resolve => setTimeout(resolve, 350));
+    if (type === 'challenge' && /^[a-f0-9-]{36}$/.test(String(challengeId || ''))) {
+      await window.AMG?.openChallenge?.(challengeId);
+      return;
+    }
     if (window.AMG && !window.AMG.list?.().some(([id]) => id === fromUid)) {
       try { await window.AMG.load?.(); } catch {}
     }
-    if (window.AMG?.list?.().some(([id]) => id === fromUid)) window.AMG.openChat(fromUid);
-    else if (typeof window.toast === 'function') window.toast(type === 'challenge' ? 'Desafio recebido' : 'Mensagem recebida', 'Abra Amigos para encontrar a conversa.', 'info');
+    if (type === 'message' && window.AMG?.list?.().some(([id]) => id === fromUid)) window.AMG.openChat(fromUid);
+    else if (typeof window.toast === 'function') window.toast(type === 'challenge' ? 'Desafio recebido' : 'Mensagem recebida', type === 'challenge' ? 'Abra Amigos para ver o convite.' : 'Abra Amigos para encontrar a conversa.', 'info');
   }
   async function wire(p) {
     if (wired) return;
@@ -86,7 +90,7 @@
         const type = event?.data?.type;
         if ((type === 'challenge' || type === 'message') && typeof window.toast === 'function') window.toast(type === 'challenge' ? 'Desafio recebido' : 'Nova mensagem', type === 'challenge' ? 'Abra Amigos para responder.' : 'Abra Amigos para conversar.', 'info');
       }),
-      p.addListener('pushNotificationActionPerformed', event => routeFriendActivity(event?.notification?.data?.fromUid, event?.notification?.data?.type)),
+      p.addListener('pushNotificationActionPerformed', event => routeFriendActivity(event?.notification?.data?.fromUid, event?.notification?.data?.type, event?.notification?.data?.challengeId)),
     ]).then(() => { wired = true; }).finally(() => { wireWork = null; });
     return wireWork;
   }
@@ -130,6 +134,33 @@
   async function sendChallenge(toUid) {
     if (!endpoint() || !authUser() || !/^[A-Za-z0-9_-]{1,128}$/.test(String(toUid || ''))) return false;
     try { return await api('/challenge', { toUid }); } catch { return false; }
+  }
+  const validAccountId = value => /^[A-Za-z0-9_-]{1,128}$/.test(String(value || ''));
+  const validPeerId = value => /^brutalchess-u-[a-z0-9_]{3,16}-[a-z0-9]{8,16}$/.test(String(value || ''));
+  async function createChallenge(toUid, peerId, tc = 0, inc = 0, fromName = '') {
+    if (!endpoint() || !authUser() || !validAccountId(toUid) || !validPeerId(peerId)) throw new Error('challenge_unavailable');
+    return api('/challenge/create', { toUid, peerId, tc: Math.max(0, Math.min(5400, Math.round(+tc || 0))), inc: Math.max(0, Math.min(60, Math.round(+inc || 0))), fromName: String(fromName || '').slice(0, 24) });
+  }
+  async function listChallenges() {
+    if (!endpoint() || !authUser()) return [];
+    const result = await api('/challenge/list', {});
+    return Array.isArray(result.challenges) ? result.challenges : [];
+  }
+  async function challengeStatus(challengeId, toUid) {
+    if (!endpoint() || !authUser() || !/^[a-f0-9-]{36}$/.test(String(challengeId || '')) || !validAccountId(toUid)) throw new Error('invalid_challenge');
+    return api('/challenge/status', { id: challengeId, toUid });
+  }
+  async function acceptChallenge(challengeId, peerId, deviceId) {
+    if (!endpoint() || !authUser() || !/^[a-f0-9-]{36}$/.test(String(challengeId || '')) || !validPeerId(peerId) || !/^[a-z0-9]{8,16}$/.test(String(deviceId || ''))) throw new Error('invalid_challenge');
+    return api('/challenge/accept', { id: challengeId, peerId, deviceId });
+  }
+  async function declineChallenge(challengeId) {
+    if (!endpoint() || !authUser() || !/^[a-f0-9-]{36}$/.test(String(challengeId || ''))) throw new Error('invalid_challenge');
+    return api('/challenge/decline', { id: challengeId });
+  }
+  async function cancelChallenge(challengeId, toUid) {
+    if (!endpoint() || !authUser() || !/^[a-f0-9-]{36}$/.test(String(challengeId || '')) || !validAccountId(toUid)) throw new Error('invalid_challenge');
+    return api('/challenge/cancel', { id: challengeId, toUid });
   }
   async function sendMessage(toUid) {
     if (!endpoint() || !authUser() || !/^[A-Za-z0-9_-]{1,128}$/.test(String(toUid || ''))) return false;
@@ -186,7 +217,7 @@
   style.textContent = '.bc-push-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid #ffffff16;border-radius:10px;background:#161b22;color:#b9c4d1;font:700 11px/1 var(--font,system-ui);white-space:nowrap}.bc-push-cta svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bc-push-cta.on{border-color:#62bb8b55;color:#8ddcae;background:#163026}.bc-push-cta:disabled{opacity:.65;cursor:wait}@media(max-width:380px){.bc-push-cta{padding:0 7px;font-size:10px}.bc-push-cta svg{width:14px;height:14px}}';
   document.head.append(style);
   window.BCPush = {
-    enable, unregister, sendChallenge, sendMessage, mountButton,
+    enable, unregister, sendChallenge, sendMessage, createChallenge, listChallenges, challengeStatus, acceptChallenge, declineChallenge, cancelChallenge, mountButton,
     available: () => !!(endpoint() && plugin() && authUser()),
     registered: () => {
       const user = authUser(), record = loadRecord();

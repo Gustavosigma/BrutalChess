@@ -7,6 +7,14 @@
   "vars": {
     "FIREBASE_PROJECT_ID": "brutalchess"
   },
+  "durable_objects": {
+    "bindings": [
+      { "name": "CHALLENGES", "class_name": "ChallengeHub" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ChallengeHub"] }
+  ],
   "kv_namespaces": [
     {
       "binding": "PUSH_TOKENS",

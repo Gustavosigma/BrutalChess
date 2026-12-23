@@ -10,6 +10,38 @@ class FakeKV {
   async delete(key) { this.values.delete(key); }
 }
 
+class FakeChallengeNamespace {
+  objects = new Map();
+  idFromName(name) { return name; }
+  get(name) {
+    if (this.objects.has(name)) return this.objects.get(name);
+    const rows = new Map();
+    const object = { async fetch(request, init = {}) {
+      const path = new URL(typeof request === 'string' ? request : request.url).pathname;
+      const body = typeof request === 'string' ? JSON.parse(init.body || '{}') : await request.json();
+      const now = Date.now();
+      if (path === '/offer') {
+        if (rows.has(body.id)) return Response.json({ error: 'duplicate' }, { status: 409 });
+        rows.set(body.id, { id: body.id, from_uid: body.actorUid, to_uid: body.ownerUid, from_name: body.fromName, peer_id: body.peerId, tc: body.tc, inc: body.inc, status: 'pending', accepted_device: null, accepted_peer: null, expires_at: now + 180000 });
+        return Response.json({ ok: true });
+      }
+      if (path === '/list') return Response.json({ ok: true, challenges: [...rows.values()].filter(row => row.to_uid === body.ownerUid && row.expires_at > now && ['pending', 'accepted'].includes(row.status)) });
+      const row = rows.get(body.id);
+      if (!row || ![row.from_uid, row.to_uid].includes(body.actorUid)) return Response.json({ error: 'challenge_not_found' }, { status: 404 });
+      if (path === '/status') return Response.json({ ok: true, challenge: row });
+      if (path === '/accept') {
+        if (row.status !== 'pending' || row.expires_at <= now) return Response.json({ ok: false, status: row.status, acceptedDevice: row.accepted_device || '' });
+        row.status = 'accepted'; row.accepted_device = body.deviceId; row.accepted_peer = body.acceptedPeer;
+        return Response.json({ ok: true, status: row.status, acceptedDevice: row.accepted_device, acceptedPeer: row.accepted_peer });
+      }
+      if (path === '/decline' || path === '/cancel') { if (row.status === 'pending') row.status = path === '/decline' ? 'declined' : 'cancelled'; return Response.json({ ok: true }); }
+      return Response.json({ error: 'not_found' }, { status: 404 });
+    } };
+    this.objects.set(name, object);
+    return object;
+  }
+}
+
 const token = 'fcm-device-token-'.padEnd(48, 'x');
 const makeRequest = (path, body, uid = 'alice', origin = 'https://gustavosigma.github.io') => new Request(`https://push.test${path}`, {
   method: 'POST', headers: { origin, authorization: `Bearer ${'id-token-for-user-' + uid}`, 'content-type': 'application/json' }, body: JSON.stringify(body),
@@ -97,6 +129,45 @@ test('challenge reaches a registered friend with a generic payload', async () =>
     assert.equal(sent.length, 1);
     assert.equal(sent[0].message.data.fromUid, 'alice');
     assert.equal(sent[0].message.notification.title, 'Novo desafio de xadrez');
+  } finally { globalThis.fetch = oldFetch; }
+});
+
+test('a challenge is listed on the recipient account and only the first device can accept it', async () => {
+  const oldFetch = globalThis.fetch;
+  const kv = new FakeKV();
+  const challenges = new FakeChallengeNamespace();
+  const env = { ...envWith(kv), CHALLENGES: challenges };
+  globalThis.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes('identitytoolkit')) {
+      const { idToken = '' } = JSON.parse(options.body || '{}');
+      return Response.json({ users: [{ localId: idToken.replace('id-token-for-user-', '') }] });
+    }
+    if (target.includes('/documents/fr/')) return Response.json({ fields: { m: { arrayValue: { values: [{ stringValue: 'alice' }, { stringValue: 'bob' }] } } } });
+    throw new Error(`unexpected URL ${target}`);
+  };
+  try {
+    const peerId = 'brutalchess-u-alice-a1b2c3d4e5f6';
+    const made = await __test.handle(makeRequest('/challenge/create', { toUid: 'bob', peerId, tc: 5, inc: 3, fromName: 'Alice' }), env);
+    assert.equal(made.status, 200, await made.clone().text());
+    const { challengeId } = await made.json();
+    const listed = await __test.handle(makeRequest('/challenge/list', {}, 'bob'), env);
+    const list = await listed.json();
+    assert.equal(list.challenges.length, 1);
+    assert.equal(list.challenges[0].id, challengeId);
+
+    const accepts = await Promise.all([
+      __test.handle(makeRequest('/challenge/accept', { id: challengeId, peerId: 'brutalchess-u-bob-1111aaaa2222', deviceId: '1111aaaa2222' }, 'bob'), env),
+      __test.handle(makeRequest('/challenge/accept', { id: challengeId, peerId: 'brutalchess-u-bob-3333bbbb4444', deviceId: '3333bbbb4444' }, 'bob'), env),
+    ]);
+    const outcomes = await Promise.all(accepts.map(response => response.json()));
+    assert.equal(outcomes.filter(result => result.ok).length, 1);
+    assert.equal(outcomes.filter(result => !result.ok && result.status === 'accepted').length, 1);
+
+    const status = await __test.handle(makeRequest('/challenge/status', { id: challengeId, toUid: 'bob' }), env);
+    const result = await status.json();
+    assert.equal(result.challenge.status, 'accepted');
+    assert.ok(['1111aaaa2222', '3333bbbb4444'].includes(result.challenge.accepted_device));
   } finally { globalThis.fetch = oldFetch; }
 });
 
