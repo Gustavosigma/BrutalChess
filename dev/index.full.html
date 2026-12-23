@@ -8697,9 +8697,9 @@ function rvHead(ico,hl,ev,wAhead,k){const C=$('#anCoach'),cb=C.querySelector('.c
  if(!RVRM.matches&&h.animate){h.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'});const im=h.querySelector('img');if(im)im.animate([{transform:'scale(.4) rotate(-40deg)'},{transform:'scale(1.12) rotate(6deg)',offset:.6},{transform:'none'}],{duration:380,easing:'ease-out'})}}
 function rvSayRaw(html,mood,tone){RV.keep=1;try{anCoach.say(html,mood,tone)}finally{RV.keep=0}}
 /* troca de fala na revisão: a anterior sobe e some, a nova entra por baixo; toques rápidos cancelam a troca em curso */
-function rvSwap(){const C=$('#anCoach'),cb=C.querySelector('.cb');C.querySelectorAll('.rvgh').forEach(x=>x.remove());if(cb._swA){cb._swA.cancel();cb._swA=null}cb._swap=0;
+function rvSwap(){const C=$('#anCoach'),cb=C.querySelector('.cb');C.querySelectorAll('.rvold').forEach(x=>x.remove());if(cb._swA){cb._swA.cancel();cb._swA=null}cb._swap=0;
  if(RV.scrub||!cb.offsetParent||!cb.animate||S.set.anim===false||document.documentElement.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- if(cb._fxA){cb._fxA.cancel();cb._fxA=null}const a=C.getBoundingClientRect(),b=cb.getBoundingClientRect(),g=cb.cloneNode(true);g.classList.add('rvgh');g.setAttribute('aria-hidden','true');g.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+ if(cb._fxA){cb._fxA.cancel();cb._fxA=null}const a=C.getBoundingClientRect(),b=cb.getBoundingClientRect(),g=cb.cloneNode(true);g.classList.add('rvold');g.setAttribute('aria-hidden','true');g.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
  g.style.cssText=`position:absolute!important;left:${b.left-a.left-C.clientLeft}px!important;top:${b.top-a.top-C.clientTop+C.scrollTop}px!important;width:${b.width}px!important;height:${b.height}px!important;margin:0!important;pointer-events:none;z-index:2`;
  C.append(g);const o=g.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-14px)'}],{duration:170,easing:'ease-in',fill:'forwards'});o.onfinish=()=>g.remove();setTimeout(()=>g.remove(),260);
  cb._swap=1;cb._swA=cb.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:260,delay:120,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'})}
@@ -12874,7 +12874,7 @@ function muxTip(key,sel,txt,o){if(window.__htOn)return false;o=o||{};S.tips=S.ti
  MUXT.el=el;let tm=0;const close=()=>{clearTimeout(tm);removeEventListener('pointerdown',close,true);removeEventListener('scroll',close,true);removeEventListener('resize',close);removeEventListener('hashchange',close);if(MUXT.el===el)MUXT.el=null;if(!el.isConnected)return;el.classList.add('out');setTimeout(()=>el.remove(),200)};
  setTimeout(()=>{if(!el.isConnected)return;addEventListener('pointerdown',close,true);addEventListener('scroll',close,true);addEventListener('resize',close);addEventListener('hashchange',close)},400);tm=setTimeout(close,o.ms||7000);return true}
 function muxTipsRoute(){if(!S.acct||TUT.on||MUXT.el)return;const setup=curView==='jogar'&&mq('#playSetup')&&!mq('#playSetup').hidden;if(curView!=='inicio'&&!setup)return;
- if(innerWidth<=900){muxTip('more','#barMore,#moreBtn','Torneios, Arena, Damas e ajustes ficam em <b>Mais</b>.')}
+ if(innerWidth<=900){if(!setup)muxTip('more','#barMore,#moreBtn','Torneios, Arena, Damas e ajustes ficam em <b>Mais</b>.')}
  else{muxTip('pers','button.nav[data-settings]','<b>Personalizar</b>: troque peças, tabuleiro e sons.')||muxTip('arena','a.nav[data-v="arena"]','<b>Arena Arcade</b>: minigames rápidos de xadrez.')}}
 addEventListener('hashchange',()=>setTimeout(muxTipsRoute,2600));setTimeout(muxTipsRoute,9000);
 {const _ms=moreSheet;moreSheet=function(){S.tips=S.tips||{};if(!S.tips.more){S.tips.more=1;save()}const r=_ms.apply(this,arguments);
@@ -16148,7 +16148,7 @@ html body #playSetup>#botStage#botStage .bh .bh-p>img:not(.bc-cutout):not([data-
 .bh-e{font:700 14px/1 var(--font);color:#aab4c1;font-variant-numeric:tabular-nums}
 .bh-n .mux-won svg{width:16px;height:16px;color:var(--gold)}
 .bh-s{margin-top:4px;min-height:16px;font:500 12.5px/16px var(--font);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html body #playSetup #botList:not(.bc-trainer-mode){display:block!important;margin-inline:-4px!important;padding:14px 4px 18px!important}
+html body #playSetup #botList:not(.bc-trainer-mode){display:block!important;padding:14px 4px 18px!important}
 #botList .mux-search{margin:0 0 16px!important;min-height:42px!important;height:42px!important}
 #botList .bs{margin:0 0 20px}
 #botList .bs-h{display:flex;align-items:baseline;gap:7px;margin:0 2px 9px;font:700 15px/1.2 var(--font);color:#fff}
