@@ -153,3 +153,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: recorte refeito só nos 21 bots que tinham fundo; os 51 que já vinham sem fundo voltaram ao original; Jade nova com 8 expressões, falas e bio.
 - [x] 23/12 Dono: aulas com muita cara de IA, formato sem simetria, principalmente no celular → tabuleiro simétrico e acabamento sólido.
 - [x] 23/12 Dono: ainda há cara de IA em Puzzles, Bots e Aulas → trilha em tabuleiro, Modos com descrição, Corrida, Bots e Jogar online limpos; Aulas com a thread delas.
+- [x] 23/12 Dono: tela dos bots mais bonita e fluida; abertura da partida contra bot mais bonita, sem exagero e sem cara de IA → capa num bloco só, retrato voa da lista até a capa, abertura montada sobre o próprio tabuleiro
