@@ -33,10 +33,64 @@ const convites=[];
  const envs=[],avs=[];for(let i=1;i<=3;i++){const t='mensagem '+i;await A.p.fill('.am-chat textarea',t);await A.p.click('.am-chat .am-sb');const [e,a]=await Promise.all([ate(()=>servidor(t)),recebe(t)]);envs.push(e);avs.push(a);await A.p.waitForTimeout(3400)}
  ok('mensagem chega ao servidor',envs.every(v=>v>=0&&v<1500),envs.join(', ')+' ms');ok('aviso aparece no outro aparelho fora de Amigos',avs.every(v=>v>=0&&v<2000),avs.join(', ')+' ms');
  const antes=await get('saves/'+A.uid);await A.p.waitForTimeout(3500);const depois=await get('saves/'+A.uid);ok('conversar não regrava o progresso inteiro',antes.updateTime===depois.updateTime);
+ /* sinais: enviada -> lida para quem enviou, com a conversa aberta */
+ const lidas=()=>A.p.evaluate(()=>[...document.querySelectorAll('.am-chat .am-m.out')].map(e=>e.querySelector('.rd')?1:0).join(''));
+ ok('antes de abrir, mensagem fica como enviada',!/1/.test(await lidas()),await lidas());
+ await B.p.evaluate(id=>window.AMG.load().then(()=>window.AMG.openChat(id)),A.uid);const lv=await ate(async()=>/^1+$/.test(await lidas()));ok('sinal de lida aparece sozinho para quem enviou',lv>=0&&lv<2500,lv+' ms');
+ await A.p.fill('.am-chat textarea','mensagem ao vivo');await A.p.click('.am-chat .am-sb');const l2=await ate(async()=>/^1{4}$/.test(await lidas()));ok('mensagem nova vira lida sem reabrir',l2>=0&&l2<1500,l2+' ms');
+ await B.p.fill('.am-chat textarea','di');const dg=await ate(()=>A.p.evaluate(()=>document.querySelector('.am-chat .am-chd small').textContent.includes('digitando')));ok('digitando aparece sozinho',dg>=0&&dg<1500,dg+' ms');
+ await B.p.evaluate(()=>window.AMG.A.chatClose());await B.p.waitForTimeout(300);
  /* desafio */
  const id='11111111-1111-4111-8111-111111111111';convites.push({id,from_uid:A.uid,to_uid:B.uid,from_name:'ana',peer_id:'x',tc:5,inc:0,status:'pending'});
  await A.p.evaluate(([to,id])=>window.socNotify(to,'m','!bc-challenge:'+id,'',true),[B.uid,id]);
  const ds=await ate(()=>B.p.evaluate(()=>document.body.textContent.includes('Desafio de ana')));ok('convite de desafio abre no outro aparelho',ds>=0&&ds<2000,ds+' ms');
+ /* convite cancelado some sozinho */
+ convites.length=0;await A.p.evaluate(([to,id])=>window.socNotify(to,'m','!bc-challenge:'+id+':x','',true),[B.uid,id]);
+ const cc=await ate(()=>B.p.evaluate(()=>!document.body.textContent.includes('Desafio de ana')));ok('convite cancelado fecha no outro aparelho',cc>=0&&cc<3000,cc+' ms');
+ /* tempo real: C pede, vê, cancela, pede de novo; B aceita; C desfaz. Ninguém troca de aba. */
+ const C=await conta('caio');await put('profiles/'+C.uid,{u:'caio',n:'caio',t:Date.now()});await put('usernames/beto',{uid:B.uid});await put('usernames/caio',{uid:C.uid});
+ await Promise.all([C.p.reload(),B.p.evaluate(()=>{location.hash='amigos'})]);await ate(()=>C.p.evaluate(()=>!!window.__ev('CLD.id')));
+ await C.p.evaluate(()=>{location.hash='amigos'});await B.p.waitForTimeout(1500);await B.p.evaluate(()=>{document.querySelector('.am-mt')?.remove();document.querySelector('#v-amigos [data-t="req"]').click()});await C.p.evaluate(()=>document.querySelector('#v-amigos [data-t="list"]').click());
+ const vB=t=>B.p.evaluate(t=>document.querySelector('#v-amigos').innerText.includes(t),t),vC=t=>C.p.evaluate(t=>document.querySelector('#v-amigos').innerText.includes(t),t);
+ const pede=()=>C.p.evaluate(()=>window.AMG.addBy('beto'));await pede();
+ const t1=await ate(()=>vB('@caio'));ok('pedido recebido aparece sozinho',t1>=0&&t1<1500,t1+' ms');
+ ok('contador de pedidos sobe sozinho',await B.p.evaluate(()=>/1/.test(document.querySelector('#v-amigos [data-t="req"]').innerText)));
+ ok('aviso de pedido novo',await B.p.evaluate(()=>document.body.innerText.includes('Novo pedido de amizade')));
+ await C.p.evaluate(()=>{document.querySelector('#v-amigos [data-t="req"]').click();return new Promise(r=>setTimeout(r,300))});await C.p.click('#v-amigos [data-cx]');
+ const t2=await ate(async()=>!await vB('@caio'));ok('pedido cancelado some sozinho',t2>=0&&t2<1500,t2+' ms');
+ await pede();await ate(()=>vB('@caio'));await C.p.evaluate(()=>document.querySelector('#v-amigos [data-t="list"]').click());await B.p.click('#v-amigos [data-ac]');
+ const t3=await ate(()=>vC('beto'));ok('amigo novo aparece sozinho para quem pediu',t3>=0&&t3<2000,t3+' ms');
+ const ac=await ate(()=>C.p.evaluate(()=>document.body.innerText.includes('Pedido aceito')),3000);ok('aviso de pedido aceito',ac>=0);
+ await B.p.evaluate(()=>document.querySelector('#v-amigos [data-t="list"]').click());
+ await put('profiles/'+C.uid,{u:'caio',n:'Caio Novo',t:Date.now()});const t4=await ate(()=>vB('Caio Novo'));ok('perfil do amigo muda sozinho',t4>=0&&t4<2000,t4+' ms');
+ await C.p.evaluate(id=>window.__ev("AMG.openPf('"+id+"')"),B.uid);await C.p.waitForTimeout(400);
+ await fetch(`${FS}/fr/${[B.uid,C.uid].sort().join('_')}`,{method:'DELETE',headers:{authorization:'Bearer owner'}});
+ const t5=await ate(async()=>!await vB('Caio Novo'));ok('amizade desfeita some sozinha',t5>=0&&t5<2000,t5+' ms');
+ const t6=await ate(()=>C.p.evaluate(()=>!!document.querySelector('.pvp [data-a="add"]')));ok('perfil aberto acompanha a amizade',t6>=0&&t6<2000,t6+' ms');
+ /* digitando na busca, o campo não perde o foco nem o texto */
+ await B.p.evaluate(()=>document.querySelector('#v-amigos [data-t="add"]').click());await B.p.fill('#amIn','cai');await B.p.focus('#amIn');await pede();await B.p.waitForTimeout(900);
+ ok('busca mantém foco e texto quando chega pedido',await B.p.evaluate(()=>document.activeElement.id==='amIn'&&document.activeElement.value==='cai'&&/1/.test(document.querySelector('#v-amigos [data-t="req"]').innerText)));
+ ok('sem erros na terceira conta',!C.p.erros.length,C.p.erros.join(' | ').slice(0,300));
+ /* progresso: aparelho reinstalado entra na conta e nada se perde nem é gravado por cima */
+ const dia=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10),nv=async()=>JSON.parse((await get('saves/'+D.uid)).fields.json.stringValue);
+ const D=await conta('davi');await ate(async()=>!!(await get('saves/'+D.uid)).fields);
+ const rico={acct:1,tour:1,name:'Davi Antigo',xp:900,ps:40,pr:1530,days:[0,1,2,3,4,5,6,7].map(dia),games:[{id:'g1',pgn:'e4'}],t:Date.now()-6e4};
+ await put('saves/'+D.uid,{json:JSON.stringify(rico),t:rico.t});
+ const limpo=xp=>D.p.evaluate(async xp=>{const S=JSON.parse(localStorage.brutalchess2),g=S.g;localStorage.brutalchess2=JSON.stringify({acct:1,tour:1,name:'Novo',xp,ps:xp?1:0,pr:1200,g,days:[],t:Date.now()})},xp);
+ const st=()=>D.p.evaluate(()=>JSON.parse(window.__ev('JSON.stringify({xp:S.xp,pr:S.pr,ps:S.ps,n:S.name,d:S.days.length,g:S.games.length,l:CLD.loaded})')));
+ for(const xp of [0,30]){await D.p.goto(BASE+'/manifest.json');await limpo(xp);await put('saves/'+D.uid,{json:JSON.stringify(rico),t:rico.t});await D.p.goto(BASE+'/#inicio');
+  const t=await ate(async()=>(await st().catch(()=>({}))).l===true),q=await st();await D.p.waitForTimeout(1200);const n=await nv();
+  ok(`reinstalado ${xp?'com um pouco de jogo antes do login':'vazio'}: progresso volta`,t>=0&&q.xp===900&&q.pr===1530&&q.ps===40&&q.d>=8&&q.g===1&&q.n==='Davi Antigo',JSON.stringify(q));
+  ok('nuvem não perde nada',n.xp===900&&n.pr===1530&&n.days.length>=8&&n.games.length===1)}
+ ok('topo mostra o nível da conta',await D.p.evaluate(()=>document.querySelector('header').innerText.includes(String(window.__ev('lvlOf(900)')))),await D.p.evaluate(()=>document.querySelector('header').innerText.replace(/\s+/g,' ').slice(0,80)));
+ /* outro aparelho gravou, com o relógio atrasado: soma em vez de apagar */
+ const outro=await nv();outro.xp=1000;outro.games.push({id:'g2',pgn:'d4'});outro.t-=5e3;await put('saves/'+D.uid,{json:JSON.stringify(outro),t:outro.t});
+ await D.p.evaluate(()=>window.__ev('S.ps=55;save();cloudFlush()'));const s2=await nv();ok('gravação de outro aparelho é somada',s2.xp>=1000&&s2.ps===55&&s2.games.length===2,[s2.xp,s2.ps,s2.games.length].join());
+ /* sem rede: não grava por cima depois */
+ await D.p.evaluate(()=>0);await D.c.setOffline(true);const fl=await D.p.evaluate(()=>window.__ev('S.ps=56;save();cloudFlush()'));ok('sem rede, avisa que não salvou',fl===false);
+ ok('sem rede, nuvem intacta',(await nv()).ps===55);await D.c.setOffline(false);await D.p.evaluate(()=>window.dispatchEvent(new Event('online')));const rt=await ate(async()=>(await nv()).ps===56,20000);ok('rede volta e o progresso sobe',rt>=0,rt+' ms');
+ await D.p.evaluate(()=>window.__ev("S.gArc=Array.from({length:300},(_,i)=>({id:'a'+i,pgn:'x'.repeat(5000)}));save();cloudFlush()"));const gr=await nv();ok('progresso maior que o limite ainda é salvo',gr.gArc.length>20&&gr.gArc.length<300&&gr.xp>=1000,gr.gArc?.length);
+ ok('sem erros na conta do progresso',!D.p.erros.length,D.p.erros.join(' | ').slice(0,300));
  /* leitura do progresso falha: a conta continua */
  await B.p.evaluate(()=>window.__ev("(()=>{const d=CLD.db,o=d.doc.bind(d);d.doc=p=>String(p).startsWith('saves/')?{get:()=>Promise.reject(Object.assign(Error('x'),{code:'unavailable'}))}:o(p);return cloudInit()})()"));
  ok('falha ao ler o progresso não desconecta',await B.p.evaluate(()=>!!window.__ev('CLD.id')&&window.__ev('CLD.authState')==='signed_in'));
