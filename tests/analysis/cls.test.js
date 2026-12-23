@@ -9,13 +9,16 @@ const mv=(fen,san)=>new Chess(fen).move(san);
 /* Lichess (página pública lichess.org/page/accuracy): win% = 50+50·(2/(1+e^(−0,00368208·cp))−1), cp limitado a ±1000; acc = 103,1668·e^(−0,04354·Δ)−3,1669 (+1) */
 const wl=cp=>{cp=Math.max(-1000,Math.min(1000,cp));return 50+50*(2/(1+Math.exp(-0.00368208*cp))-1)},al=d=>Math.max(0,Math.min(100,103.1668100711649*Math.exp(-0.04354415386753951*d)-3.166924740191411+1));
 
+/* fórmula atual (v9): 103,1668·e^(−ACCK·perda)−3,1668, calibrada com a precisão oficial do Chess.com em 14 partidas (BENCH.md) */
+const av=d=>Math.max(0,Math.min(100,103.1668*Math.exp(-A.ACCK*d)-3.1668));
+
 /* ---- precisão ---- */
-{const ev=[{e:{cp:0},best:'a1a2',lines:[{e:{cp:0},pv:['a1a2']}]},{e:{cp:-100},lines:[]}];const exp=al(wl(0)-wl(-100));
+{const ev=[{e:{cp:0},best:'a1a2',lines:[{e:{cp:0},pv:['a1a2']}]},{e:{cp:-100},lines:[]}];const exp=av(wl(0)-wl(-100));
  const r1=one([f({u:'b1b2'})],ev,{w:400,b:400}),r2=one([f({u:'b1b2'})],ev,{w:2800,b:2800});
- t('A1','precisão por lance = fórmula do Lichess (bug v4: usava a curva de PE com rating padrão, k×0,8, e inflava a precisão)',Math.abs(r1.acc.w-exp)<0.06,`${r1.acc.w} vs Lichess ${exp.toFixed(2)}`);
+ t('A1','perda de um lance em win% sem rating (bug v4: usava a curva de PE com rating padrão, k×0,8, e inflava a precisão)',Math.abs(r1.acc.w-exp)<0.06,`${r1.acc.w} vs ${exp.toFixed(2)}`);
  t('A2','precisão não depende do rating de quem joga',r1.acc.w===r2.acc.w,`${r1.acc.w} / ${r2.acc.w}`)}
-{const ev=[{e:{m:3},best:'a1a2',lines:[{e:{m:3},pv:['a1a2']}]},{e:{cp:900},lines:[]}];const r=one([f({u:'b1b2'})],ev);const exp=al(wl(1000)-wl(900));
- t('A3','perder mate em 3 mas ficar +9: perda pequena como no Lichess (bug v4: mate valia PE 1 e a perda virava ~6 pontos de win%)',Math.abs(r.acc.w-exp)<0.06&&r.acc.w>90,`${r.acc.w} (Lichess ${exp.toFixed(1)})`)}
+{const ev=[{e:{m:3},best:'a1a2',lines:[{e:{m:3},pv:['a1a2']}]},{e:{cp:900},lines:[]}];const r=one([f({u:'b1b2'})],ev);const exp=av(wl(1000)-wl(900));
+ t('A3','perder mate em 3 mas ficar +9: perda pequena (bug v4: mate valia PE 1 e a perda virava ~6 pontos de win%)',Math.abs(r.acc.w-exp)<0.06&&r.acc.w>85,`${r.acc.w} (esperado ${exp.toFixed(1)})`)}
 {const ev=[];for(let k=0;k<11;k++)ev.push({e:{cp:20},best:k%2?'h7h6':'a1a2',lines:[{e:{cp:20},pv:[k%2?'h7h6':'a1a2']}]});const F=[];for(let k=0;k<10;k++)F.push(f({c:k%2?'b':'w',u:k%2?'h7h6':'a1a2'}));
  const r=one(F,ev);t('A4','partida só com lances do motor = 100% para os dois lados',r.acc.w===100&&r.acc.b===100,`${r.acc.w} / ${r.acc.b}`)}
 

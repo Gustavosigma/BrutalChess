@@ -122,3 +122,9 @@ Não há rótulo público lance a lance para essas classes: a API do Chess.com n
 - Os rótulos positivos são anotações humanas (Wikipedia), não a classificação do Chess.com, que não é pública lance a lance. Os FN que sobram são, em geral, discordância de definição: 18.Bd6 da Imortal é erro grave para o motor; 22.Df6+ vem com mate em 2 já garantido (posição decidida); 10.Cxb5 da Ópera entrega cavalo por 2 peões (sacrifício líquido <2); 19.e5 da Imortal perde 0,044 PE (não é o melhor nem quase).
 - Os negativos por regra (recaptura e troca) são verdade por definição; os outros negativos vêm de "?", "??" e "?!" publicados.
 - Brilhantes previstos **sem rótulo** (lista acima) não entram em precisão/recall. Vários têm "!" na fonte (11.Tg1 da Imortal, 30...Dc4 de Topalov), mas sem a palavra "sacrifício".
+
+## Precisão v9 (23/12)
+- `accGame`: média de potência (p=0,7) das perdas em win%, depois 103,1668·e^(−0,105·m)−3,1668.
+- Calibrada em 14 partidas (28 jogadores) com a precisão oficial do Chess.com: erro médio de 7,97 para 3,81 pontos; deixando uma partida de fora por vez, 3,81.
+- É aproximação: a fórmula do Chess.com (CAPS2) é fechada. Partidas em `bench/acc_games.json`.
+- Esforço: SF18 completo com 300 mil nós fica a 0,58 ponto de win% da busca de 2,5 milhões; a versão leve com 150 mil, a 1,53.

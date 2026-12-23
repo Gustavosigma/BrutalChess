@@ -54,7 +54,7 @@ const EMBEDPIECES={"wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
 {const E=id=>document.getElementById(id),B=document.body,H=document.documentElement,MN=document.querySelector('main'),open=id=>{const e=E(id);return !!e&&!e.hasAttribute('hidden')},
  tr0=()=>{const v=E('v-aberturas'),t=E('lrTrail');return !!(v&&t&&v.contains(t)&&!v.classList.contains('lslist'))},put=(e,L)=>{const v=L.filter(Boolean).join(' ');if((e.getAttribute('data-hz')||'')!==v)v?e.setAttribute('data-hz',v):e.removeAttribute('data-hz')};
  const sync=()=>{const au=open('v-aberturas'),t0=tr0(),t=t0&&au,an=E('anRun'),pz=E('v-puzzles'),lv=open('playLive'),st=open('playSetup');
-  put(B,[lv&&'live',st&&'setup',open('mgRun')&&'mg',t&&'trilha',open('v-analise')&&an&&an.classList.contains('rvsum')&&!an.hasAttribute('hidden')&&'resumo',document.querySelector('.modalbg>.modal.gom')&&'fim']);
+  put(B,[lv&&'live',st&&'setup',open('mgRun')&&'mg',t&&'trilha',open('v-analise')&&an&&an.classList.contains('rvsum')&&!an.hasAttribute('hidden')&&'resumo',open('v-analise')&&an&&!an.hasAttribute('hidden')&&'revis',document.querySelector('.modalbg>.modal.gom')&&'fim']);
   put(H,[open('learnRun')&&'learn',au&&'aulas',open('v-jogar')&&E('v-jogar').classList.contains('setup')&&'montar',open('v-puzzles')&&pz.querySelector(':scope>.play')&&'pz',...['lock','a4l','a4p'].map(k=>B.classList.contains(k)&&k)]);
   put(MN,[t&&'trilha',t0&&'trilha0'])};
  const O=new MutationObserver(sync),A={attributes:true,attributeFilter:['hidden','class']},hp=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden');
@@ -693,10 +693,10 @@ async function newWorker(nn){if(nn===true||nn==='sf18'){if(IS_MOB){const w=await
 let bcSfSingleton=null;
 function Engine(nn=true){return nn===true||nn==='sf18'?(bcSfSingleton||(bcSfSingleton=bcMakeEngine('sf18'))):bcMakeEngine(nn)}
 function bcMakeEngine(nn=true){const E={w:null,st:'off',q:[],cur:null,ready:null,kind:null};
- E.start=()=>{if(E.ready)return E.ready;const generation=E.g=(E.g||0)+1;if(nn==='sf18'&&typeof BOTE!=='undefined')BOTE.dispose();else if(nn===false)bcSfSingleton?.dispose();E.ready=newWorker(nn).then(([w,k])=>{if(generation!==E.g){try{w?.terminate()}catch(e){}return false}if(!w){E.st='dead';E.ready=null;return false}E.w=w;E.kind=k;w.onmessage=ev=>E.line(String(ev.data));if(k==='sf18'||k==='sf18lite'){E.send('setoption name Threads value 1');E.send('setoption name UCI_ShowWDL value true');E.send('setoption name MultiPV value 1')}E.send('setoption name Hash value '+(k==='sf18'?64:k==='sf18lite'||k==='nnue'?16:IS_MOB?16:32));E.st='on';E.pump();return true});return E.ready};
+ E.start=()=>{if(E.ready)return E.ready;const generation=E.g=(E.g||0)+1;if(nn==='sf18'&&typeof BOTE!=='undefined')BOTE.dispose();else if(nn===false)bcSfSingleton?.dispose();E.ready=newWorker(nn).then(([w,k])=>{if(generation!==E.g){try{w?.terminate()}catch(e){}return false}if(!w){E.st='dead';E.ready=null;return false}E.w=w;E.kind=k;w.onmessage=ev=>E.line(String(ev.data));w.onerror=ev=>{if(ev&&ev.preventDefault)ev.preventDefault();if(E.w===w)E.dispose()};if(k==='sf18'||k==='sf18lite'){E.send('setoption name Threads value 1');E.send('setoption name UCI_ShowWDL value true');E.send('setoption name MultiPV value 1')}E.send('setoption name Hash value '+(k==='sf18'?32:k==='sf18lite'||k==='nnue'?16:IS_MOB?16:32));E.st='on';E.pump();return true});return E.ready};
  E.send=s=>E.w.postMessage(s);E.search=(fen,o={})=>new Promise(res=>{E.q.push({fen,o,res});E.pump()});
- E.pump=()=>{if(E.cur||!E.q.length||E.st!=='on')return;const j=E.cur=E.q.shift();j.lines=[];const o=j.o;E.send('setoption name Skill Level value '+(o.skill??20));E.send('setoption name MultiPV value '+(E.kind==='sf18'||E.kind==='sf18lite'?1:(o.multipv||1)));E.send('stop');if(o.fresh)E.send('ucinewgame');E.send('position fen '+j.fen);E.send((o.nodes&&o.depth?'go depth '+o.depth+' nodes '+o.nodes:o.nodes?'go nodes '+o.nodes:o.movetime&&!o.depth?'go movetime '+o.movetime:'go depth '+(o.depth||12)+(o.movetime?' movetime '+o.movetime:''))+(o.searchmoves?.length?' searchmoves '+o.searchmoves.join(' '):''))};
- E.line=l=>{const j=E.cur;if(!j)return;if(l.startsWith('info')&&l.includes(' pv ')){const mp=+((l.match(/ multipv (\d+)/)||[0,1])[1]),sc=l.match(/ score (cp|mate) (-?\d+)/);if(sc&&!l.includes('bound')){j.lines[mp-1]={t:sc[1],v:+sc[2],pv:l.split(' pv ')[1].trim().split(' ')};if(mp===1){const dd=l.match(/ depth (\d+)/);if(dd)j.dp=+dd[1]}}}
+ E.pump=()=>{if(E.cur&&E.cur.o.live&&E.q.length&&E.st==='on'){E.send('stop');return}if(E.cur||!E.q.length||E.st!=='on')return;const j=E.cur=E.q.shift();j.lines=[];const o=j.o;E.send('setoption name Skill Level value '+(o.skill??20));E.send('setoption name MultiPV value '+(!o.live&&(E.kind==='sf18'||E.kind==='sf18lite')?1:(o.multipv||1)));E.send('stop');if(o.fresh)E.send('ucinewgame');E.send('position fen '+j.fen);E.send((o.nodes&&o.depth?'go depth '+o.depth+' nodes '+o.nodes:o.nodes?'go nodes '+o.nodes:o.movetime&&!o.depth?'go movetime '+o.movetime:'go depth '+(o.depth||12)+(o.movetime?' movetime '+o.movetime:''))+(o.searchmoves?.length?' searchmoves '+o.searchmoves.join(' '):''))};
+ E.line=l=>{const j=E.cur;if(!j)return;if(l.startsWith('info')&&l.includes(' pv ')){const mp=+((l.match(/ multipv (\d+)/)||[0,1])[1]),sc=l.match(/ score (cp|mate) (-?\d+)/);if(sc&&!l.includes('bound')){j.lines[mp-1]={t:sc[1],v:+sc[2],pv:l.split(' pv ')[1].trim().split(' ')};if(mp===1){const dd=l.match(/ depth (\d+)/);if(dd)j.dp=+dd[1]}if(j.o.on)j.o.on(j.lines,j.dp||0)}}
   else if(l.startsWith('bestmove')){clearTimeout(j.cancelTimer);E.cur=null;const bm=l.split(' ')[1];j.res(j.cancelled?null:{best:bm&&bm!=='(none)'?bm:null,lines:j.lines.filter(Boolean),dp:j.dp||0});E.pump()}};
  E.dispose=()=>{E.g=(E.g||0)+1;const c=E.cur;if(c){clearTimeout(c.cancelTimer);c.res(null)}E.q.splice(0).forEach(j=>j.res(null));try{E.w?.terminate()}catch(e){}E.w=null;E.cur=null;E.ready=null;E.st='off'};E.cancel=()=>{E.q.splice(0).forEach(j=>j.res(null));if(E.cur&&!E.cur.cancelled){const c=E.cur;c.cancelled=true;try{E.send('stop')}catch(e){}c.cancelTimer=setTimeout(()=>{if(E.cur===c)E.dispose()},5000)}};return E}
 const IS_MOB=!!window.Capacitor||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&window.matchMedia&&window.matchMedia('(pointer: coarse)').matches)||(navigator.deviceMemory&&navigator.deviceMemory<=4);
@@ -708,10 +708,10 @@ const Eng={start:()=>POOL[0].start(),search:(fen,o={})=>o.skill!=null?BOTE.start
 async function pool(n){n=1;while(POOL.length<n)POOL.push(Engine(true));const ok=await Promise.all(POOL.slice(0,n).map(e=>e.start()));return POOL.slice(0,n).filter((e,i)=>ok[i])}
 /* APOOL = motores Stockfish 18 completos, só para a Revisão (cada um ocupa ~250 MB: 1 no celular fraco, até 4 no PC) */
 const APOOL=[];
-/* workers SF18 (~250 MB cada): celular com 8 GB e 6+ núcleos usa 3, celular comum 2 (iPhone não informa memória: 2), aparelho com ≤3 GB 1; PC até 4 */
-const nEngA=()=>1;
-async function apool(n){if(!IS_MOB&&(SF18.bad||!await SF18.load()))return null;n=1;while(APOOL.length<n)APOOL.push(Engine('sf18'));const ok=await Promise.all(APOOL.slice(0,n).map(e=>e.start()));const r=APOOL.slice(0,n).filter((e,i)=>ok[i]);return r.length?r:null}
-function apoolTrim(k){while(APOOL.length>k){const E=APOOL.pop();if(k===0)E.dispose()}}
+/* quantos motores em paralelo: no celular o leve (~40 MB cada), 1 a 3; no PC o completo (~250 MB cada), até 4, sempre deixando núcleo livre para a tela */
+const nEngA=()=>{const c=navigator.hardwareConcurrency||(IS_MOB?6:4),dm=navigator.deviceMemory;if(IS_MOB)return dm&&dm<=2||c<4?1:c>=8?3:2;return Math.max(1,Math.min(dm&&dm<8?2:4,Math.ceil(c*.6)))};
+async function apool(n){if(!IS_MOB&&(SF18.bad||!await SF18.load()))return null;while(APOOL.length<n)APOOL.push(APOOL.length?bcMakeEngine('sf18'):Engine('sf18'));const ok=await Promise.all(APOOL.slice(0,n).map(e=>e.start()));const r=APOOL.slice(0,n).filter((e,i)=>ok[i]);return r.length?r:null}
+function apoolTrim(k){while(APOOL.length>k){const E=APOOL.pop();if(k===0||E!==bcSfSingleton)E.dispose()}}
 const CLOUD={off:0,c:{}};
 async function cloudEv(fen,minD){if(!onWeb||CLOUD.off>Date.now())return null;const k=fen.split(' ').slice(0,4).join(' ');if(k in CLOUD.c)return CLOUD.c[k];
  try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),2500);const r=await fetch('https://lichess.org/api/cloud-eval?multiPv=3&fen='+encodeURIComponent(fen),{signal:ctl.signal});clearTimeout(to);
@@ -2191,7 +2191,7 @@ VIEWS.puzzles={enter(){pzStats();if(PS.force!=null&&PS.mode!=='rated'){PS.mode='
 
 /* ======================= ANALYSIS ======================= */
 const AN={pending:null,you:'w',depth:20,data:null,ply:0,token:0,site:'chesscom',retry:false,request:null,remoteCancel:null,remoteToken:0};
-function cancelAnalysis(){if(!AN.data||AN.data.done)return;const tok=AN.token;AN.token++;const stop=AN.remoteCancel;if(stop&&AN.remoteToken===tok)stop();AN.remoteCancel=null;AN.remoteToken=0;asjSet(null);POOL.forEach(e=>e.cancel());APOOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;AN.data=null;AN._evRun=false;if(typeof ANPQ!=='undefined'){if(ANPQ.raf)cancelAnimationFrame(ANPQ.raf);ANPQ.raf=0;ANPQ.ev=false;ANPQ.indeterminate=false;ANPQ.pct=0}const run=$('#anRun'),load=$('#anLoad'),pgn=$('#pgnIn'),req=AN.request;if(pgn&&req&&req.pgn&&!req.startFen)pgn.value=req.pgn;if(load)load.replaceChildren();$('#anProg').hidden=true;$('#anRetryRow').hidden=true;run.classList.remove('an-engine-failed','anbusy','an-loading','an-entering');run.hidden=true;$('#anInput').hidden=false;$('#anErr').textContent='Análise cancelada. Você pode iniciar outra quando quiser.';window.scrollTo(0,0);snd('click')}
+function cancelAnalysis(){if(!AN.data||AN.data.done)return;const tok=AN.token;AN.token++;const stop=AN.remoteCancel;if(stop&&AN.remoteToken===tok)stop();AN.remoteCancel=null;AN.remoteToken=0;asjSet(null);POOL.forEach(e=>e.cancel());apoolTrim(1);APOOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;AN.data=null;AN._evRun=false;if(typeof ANPQ!=='undefined'){if(ANPQ.raf)cancelAnimationFrame(ANPQ.raf);ANPQ.raf=0;ANPQ.ev=false;ANPQ.indeterminate=false;ANPQ.pct=0}const run=$('#anRun'),load=$('#anLoad'),pgn=$('#pgnIn'),req=AN.request;if(pgn&&req&&req.pgn&&!req.startFen)pgn.value=req.pgn;if(load)load.replaceChildren();$('#anProg').hidden=true;$('#anRetryRow').hidden=true;run.classList.remove('an-engine-failed','anbusy','an-loading','an-entering');run.hidden=true;$('#anInput').hidden=false;$('#anErr').textContent='Análise cancelada. Você pode iniciar outra quando quiser.';window.scrollTo(0,0);snd('click')}
 const bAn=mkBoard($('#bAn'),{reactSide:()=>null,can:()=>AN.data&&AN.data.done,onMove:(f,t,p)=>AN.retry?anRetryMove(f,t,p):anVarMove(f,t,p)});
 const anCoach=Coach($('#anCoach'),'pipo','Fenrir');
 const anTab=t=>{const panes=$('#anPanes'),side=$('#anRun .side');if(!panes)return;panes.dataset.t=t;$('#anRun').classList.toggle('an-show-graph',t==='moves');setSeg('#anTabs','t',t);if(t==='exp')expShow();if(typeof rvTab==='function')rvTab(t);const reset=()=>{panes.scrollTop=0;panes.querySelectorAll(':scope > *').forEach(el=>{el.scrollTop=0});if(side)side.scrollTop=0};reset();requestAnimationFrame(reset)};seg('#anTabs',d=>anTab(d.t));
@@ -2265,7 +2265,7 @@ async function liBack(){const q=new URLSearchParams(location.search);if(!q.get('
  try{const r=await fetch('https://lichess.org/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'authorization_code',code:q.get('code'),code_verifier:k.v,redirect_uri:liRedir(),client_id:LI_CID})});const t=await r.json();if(!t.access_token)throw 0;
   const a=await (await fetch('https://lichess.org/api/account',{headers:{Authorization:'Bearer '+t.access_token}})).json();if(k.scope){try{localStorage.setItem('bc_lit',t.access_token)}catch(e){}NET.me=a.username;setTimeout(()=>{location.hash='jogar';setTimeout(()=>{const M=onlineModal();M.el.querySelector('[data-o="l"]').click()},500)},300)}else fetch('https://lichess.org/api/token',{method:'DELETE',headers:{Authorization:'Bearer '+t.access_token}}).catch(()=>{});
   S.verAcc=S.verAcc||{};S.verAcc.lichess=a.username.toLowerCase();S.myAcc=S.myAcc||{};S.myAcc.lichess=a.username;save();
-  setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=true;setSeg('#xSite','s','lichess');XS.site='lichess';$('#xUser').value=a.username;xLink();xMineSync();$('#xMine').classList.add('on')},600);snd('win');toast('Conta conectada',a.username+' agora soma no seu perfil')}
+  setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true;setSeg('#xSite','s','lichess');XS.site='lichess';$('#xUser').value=a.username;xLink();xMineSync();$('#xMine').classList.add('on')},600);snd('win');toast('Conta conectada',a.username+' agora soma no seu perfil')}
  catch(e){toast('Não deu certo','Tente de novo em instantes','info')}}
 setTimeout(liBack,300);
 function verifyAcc(){const u=$('#xUser').value.trim();const site=XS.site;
@@ -2326,7 +2326,7 @@ const EVDB={db:null,p:null,open(){if(this.p)return this.p;this.p=new Promise(r=>
  async put(k,v){const db=await this.open();if(!db)return;try{const t=db.transaction('e','readwrite');t.objectStore('e').put(v,k);this.n=(this.n||0)+1;if(this.n%200===0){const st=t.objectStore('e');const c=st.count();c.onsuccess=()=>{if(c.result>20000)st.clear()}}}catch(e){}}};
 async function evOne(E,fen,o){const cc=new Chess(fen);if(cc.in_checkmate())return{e:{cp:cc.turn()==='w'?-10000:10000},lines:[],deep:1};if(cc.in_stalemate()||cc.insufficient_material())return{e:{cp:0},lines:[],deep:1};
  if(cc.moves().length===1)o={...o,multipv:1};
- const r=await E.search(fen,o);if(!r)return null;const t=cc.turn();const ev={lines:r.lines.map(l=>({e:toW(l,t),pv:l.pv})),best:r.best,dp:r.dp||0};ev.e=ev.lines[0]?ev.lines[0].e:{cp:0};return ev}
+ const r=await E.search(fen,o);if(!r)return null;const t=cc.turn();const ev={lines:r.lines.map(l=>({e:toW(l,t),pv:l.pv})),best:r.best,dp:r.dp||0,nd:o.nodes||0};ev.e=ev.lines[0]?ev.lines[0].e:{cp:0};return ev}
 /* passada 1: todas as posições (MultiPV 2). passada 2: só lances-chave (melhor/ótimo/brilhante/complicado/perdeu chance/erro/gafe) com MultiPV 3 e 2,5x mais nós */
  /* celular: 1ª passada em todas as posições com teto de nós (uma posição difícil não segura a fila); 2ª passada, sem teto, só onde a avaliação virou */
  async function evalEco(D,engs,dead,prog,depth=18,pause=10){
@@ -2358,60 +2358,74 @@ async function evOne(E,fen,o){const cc=new Chess(fen);if(cc.in_checkmate())retur
  if(!dead()){D._F=null;await clsWarm(D)}
 }
 
-async function evAlternatives(E,fen,base,nodes,dead){
+/* Busca da Revisão (23/12). Medido em 42 posições reais contra uma busca de 2,5 milhões de nós: 300 mil nós já ficam a 0,6 ponto de chance de vitória do resultado final
+   (100 mil: 0,9). Por isso o tempo vai para onde decide a classe do lance, com vários motores em paralelo e a mesma busca limpa por posição (o resultado não depende de quantos motores há):
+   1) base em todas as posições; 2) aprofunda o que não é livro nem posição decidida; 3) lances-chave; 4) segunda e terceira opções, para Ótimo, Brilhante, Complicado e erros. */
+const EVBUD={sf18:{fast:15e4,deep:35e4,crit:12e5,alt:25e4},sf18lite:{fast:1e5,deep:25e4,crit:8e5,alt:15e4}};
+async function evAlternatives(E,fen,base,nodes,dead,want=3){
  if(!base?.lines?.length)return base;
  const cc=new Chess(fen),legal=cc.moves({verbose:true}).map(m=>m.from+m.to+(m.promotion||'')),used=new Set([base.best]);
  const lines=base.lines.slice(0,1);
- while(lines.length<3&&!dead()){
+ while(lines.length<want&&!dead()){
   const rest=legal.filter(m=>!used.has(m));if(!rest.length)break;
-  const alt=await evOne(E,fen,{nodes,multipv:1,searchmoves:rest});
-  if(!alt?.best||!rest.includes(alt.best)||!alt.lines.length)break;
+  const alt=await evOne(E,fen,{nodes,multipv:1,searchmoves:rest,fresh:true});
+  if(!alt)return null;if(!alt.best||!rest.includes(alt.best)||!alt.lines.length)break;
   used.add(alt.best);lines.push(alt.lines[0]);
  }
  return {...base,lines};
 }
 async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
- const fens=D.fens,n=fens.length,evs=D.evs,kind=engs[0]?.kind||'sf18',initialized=new WeakSet();
- const ver=kind==='sf18'&&typeof SF18!=='undefined'?SF18.C:'native';
- const ck=(i,nodes,pv)=>'bc-eval-v4|'+kind+'|'+ver+'|h64|'+nodes+'n|'+pv+'pv|'+fens[i];
- const get=async k=>EVC.get(k)||await EVDB.get(k);
+ const fens=D.fens,n=fens.length,evs=D.evs,kind=engs[0]?.kind||'sf18',own=EVBUD[kind];
+ const B=own&&deepN===ANB_DEEP()?own:{fast:fastN,deep:deepN,crit:deepN*3,alt:deepN};
+ const ver=kind==='sf18'&&typeof SF18!=='undefined'?SF18.C:'native',mob=typeof IS_MOB!=='undefined'&&IS_MOB;
+ const ck=(i,nodes,pv)=>'bc-eval-v5|'+kind+'|'+ver+'|'+nodes+'n|'+pv+'pv|'+fens[i];
+ const get=async k=>EVC.get(k)||await EVDB.get(k),nap=ms=>new Promise(r=>setTimeout(r,ms));
  const put=(k,v)=>{EVC.set(k,v);EVDB.put(k,v);if(EVC.size>8000)EVC.delete(EVC.keys().next().value)};
- const run=async(list,nodes,phase)=>{
-  const q=list.slice(),total=q.length;let count=0;
-  await Promise.all(engs.map(async E=>{while(q.length&&!dead()){
-   const i=q.shift(),key=ck(i,nodes,1);let ev=await get(key);
-   if(!ev){const book=phase===0&&i<24&&isBook(fens[i])&&(i+1>=n||isBook(fens[i+1]));
-    ev=await evOne(E,fens[i],{multipv:1,nodes:book?Math.min(nodes,2e4):nodes,fresh:!initialized.has(E)});
-    initialized.add(E);if(dead())return;if(!ev)throw Error('O motor interrompeu a análise.');
-    if(phase>0)ev.deep=1;put(key,ev)}
-   evs[i]=ev;count++;const f=count/Math.max(1,total);
-   prog&&prog(phase===0?15*f:phase===1?15+60*f:75+15*f,i);
-  }}));return !dead();
- };
- const all=Array.from({length:n},(_,i)=>n-1-i),pending=[];
- await Promise.all(all.map(async i=>{const hit=await get(ck(i,deepN,1));if(hit)evs[i]=hit;else pending.push(i)}));
- if(dead()||!await run(pending,fastN,0)||!await run(pending,deepN,1))return;
- await clsWarm(D);if(dead())return;classify(D);const critical=new Set();
- for(let i=0;i<D.moves.length;i++){
-  const k=D.cls[i];if(evs[i+1]&&Math.abs(WPL(evs[i].e)-WPL(evs[i+1].e))>=8||['great','brilliant','tricky','miss','mistake','blunder','inaccuracy'].includes(k)){critical.add(i);critical.add(i+1)}
- }
- if(!await run([...critical].filter(i=>i<n),deepN*3,2))return;
- D._F=null;classify(D);
- /* Single-PV searches retain the alternatives needed for great, brilliant and tricky labels. */
- const needs=new Set(),F=D._F;
- for(let i=0;i<D.moves.length;i++){
-  const f=F[i];if(!f||f.book)continue;
-  if(!f.recap&&!f.mate&&f.n>1&&(evs[i]?.best===f.u||D.cls[i]==='best'||f.sac>=3))needs.add(i);
-  if(f.thr)needs.add(i+1);
- }
- const q=[...needs].filter(i=>i<n&&evs[i]?.lines?.length);let count=0,total=q.length;
- await Promise.all(engs.map(async E=>{while(q.length&&!dead()){
-  const i=q.shift(),nodes=critical.has(i)?deepN*3:deepN,key=ck(i,nodes,3);
-  let ev=await get(key);if(!ev){ev=await evAlternatives(E,fens[i],evs[i],nodes,dead);if(dead())return;put(key,ev)}
-  evs[i]=ev;count++;prog&&prog(90+10*count/Math.max(1,total),i);
- }}));
+ let shown=0;const say=(p,i)=>{shown=Math.max(shown,Math.min(99,p));prog&&prog(shown,i)};
+ let live=engs.slice(),revived=0;
+ /* uma busca, com guarda: no celular para quando o app sai da frente; motor travado por 60 s é reiniciado */
+ const search=async(E,job)=>{for(;;){
+  while(mob&&document.hidden&&!dead())await nap(300);
+  if(dead())return null;let cut=false,stuck=null;
+  const hide=()=>{if(document.hidden){cut=true;if(E.cur)try{E.send('stop')}catch(e){}}};
+  if(mob)document.addEventListener('visibilitychange',hide);
+  if(E.dispose)stuck=setTimeout(()=>{if(!dead()&&!cut)E.dispose()},6e4);
+  let ev=null;try{ev=await job(E)}finally{clearTimeout(stuck);if(mob)document.removeEventListener('visibilitychange',hide)}
+  if(cut&&!dead())continue;return ev}};
+ const run=async(list,key,job,from,to)=>{
+  const q=list.slice(),total=q.length||1;let count=0;const tick=i=>say(from+(to-from)*(++count)/total,i);
+  const work=async E=>{while(q.length&&!dead()){const i=q.shift(),k=key(i);let ev=await get(k);
+   if(!ev){ev=await search(E,X=>job(X,i));if(dead())return;
+    if(!ev){q.unshift(i);live=live.filter(x=>x!==E);return}
+    put(k,ev)}
+   evs[i]=ev;tick(i)}};
+  while(q.length&&!dead()){await Promise.all(live.map(work));
+   if(q.length&&!dead()&&!live.length){if(revived++>=2)throw Error('O motor interrompeu a análise.');const E=engs[0];if(E.start&&await E.start())live=[E];else throw Error('O motor interrompeu a análise.')}}
+  return !dead()};
+ const single=nodes=>(E,i)=>{const bk=i<24&&isBook(fens[i])&&(i+1>=n||isBook(fens[i+1]));return evOne(E,fens[i],{multipv:1,nodes:nodes===B.fast&&bk?Math.min(nodes,4e4):nodes,fresh:true})};
+ const phase=(list,nodes,a,b)=>run(list,i=>ck(i,nodes,1),single(nodes),a,b);
+ const pair=S=>[...S].filter(i=>i>=0&&i<n).sort((x,y)=>x-y);
+ D.stage=1;if(!await phase([...Array(n).keys()],B.fast,0,30))return;
+ if(!D.moves.length){await phase([0],B.crit,30,99);return}
+ D._F=null;await clsWarm(D);if(dead())return;classify(D);
+ const lost=i=>{const a=WPL(evs[i].e),b=WPL(evs[i+1].e);return a>97.5&&b>97.5||a<2.5&&b<2.5},mid=new Set();
+ D.moves.forEach((m,i)=>{if(D.cls[i]!=='book'&&!lost(i)){mid.add(i);mid.add(i+1)}});
+ D.stage=2;if(!await phase(pair(mid),B.deep,30,70))return;
+ D._F=null;await clsWarm(D);if(dead())return;classify(D);const crit=new Set();
+ D.moves.forEach((m,i)=>{const k=D.cls[i];if(k==='book'||lost(i))return;
+  if(Math.abs(WPL(evs[i].e)-WPL(evs[i+1].e))>=8||['great','brilliant','tricky','miss','mistake','blunder'].includes(k)){crit.add(i);crit.add(i+1)}});
+ D.stage=3;if(!await phase(pair(crit),B.crit,70,90))return;
+ D._F=null;await clsWarm(D);if(dead())return;classify(D);
+ /* segunda opção: decide Ótimo e Brilhante e aceita outra boa resposta em "Tentar de novo"; terceira: só o Complicado usa */
+ const need=new Map(),F=D._F,ask=(i,w)=>{if(i<n&&evs[i]?.lines?.length)need.set(i,Math.max(need.get(i)||0,w))};
+ D.moves.forEach((m,i)=>{const f=F[i],k=D.cls[i];if(!f||f.book)return;
+  if(!f.mate&&f.n>1&&(['mistake','blunder','miss'].includes(k)||!f.recap&&(evs[i].best===f.u||k==='best'||f.sac>=3)&&!lost(i)))ask(i,2);
+  if((k==='good'||k==='inaccuracy')&&f.thr)ask(i+1,3)});
+ D.stage=4;const alts=[...need.keys()].sort((x,y)=>x-y);
+ if(!await run(alts,i=>ck(i,evs[i].nd||B.fast,1)+'|alt'+need.get(i)+'|'+B.alt,(E,i)=>evAlternatives(E,fens[i],evs[i],B.alt,dead,need.get(i)),90,99))return;
  D._F=null;
 }
+const ANB_DEEP=()=>typeof ANB!=='undefined'?ANB.deep:0;
 
 async function evalTwo(D,depth,engs,dead,prog,fastN,deepN){const free=typeof AN!=='undefined'&&D===AN.data&&D.quality==='free';await evalBounded(D,depth,engs,dead,free?(p,i)=>prog&&prog(p*.8,i):prog,fastN,deepN);if(!free||dead())return;
  const ctl={stop:false},load=$('#anLoad .an-load-panel'),button=document.createElement('button');button.type='button';button.className='btn bc-free-stop';button.textContent='Concluir com a análise disponível';if(load)load.append(button);AN.free=ctl;
@@ -2485,8 +2499,8 @@ async function startAnalysis(pgn,you,startFen,goPly){if(typeof XS!='undefined'){
  if(!engs||!engs.length){anEngineFailure(pgn,you,startFen,goPly,tok,false);return}
  AN.data.engK=IS_MOB?'sf18lite':ek;AN.data.eng=IS_MOB?'Stockfish 18 leve · modo econômico':'Stockfish 18 · NNUE completo';
  t0=performance.now();const[fm,dm]=aTimes(AN.depth,engs[0].kind);bkP=moves.length&&!IS_MOB?bookWarm().then(()=>bookNet(fens,dead)).catch(()=>new Set()):Promise.resolve(new Set());
- try{if(IS_MOB)await evalEco(AN.data,engs,dead,anProgQ);else await evalTwo(AN.data,AN.depth,engs,dead,anProgQ,fm,dm,true)}catch(e){anEngineFailure(pgn,you,startFen,goPly,tok,true);return}if(dead())return;}
- if(offP)await offP;AN.data.bkN=await bkP;AN.data._F=null;if(tok!==AN.token)return;ANPQ.indeterminate=true;anLoadProgress(null);anPL('Revisando os lances decisivos');await clsWarm(AN.data);ANPQ.indeterminate=false;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.data.quality!=='free'&&xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;{const dl=AN.data.evs.filter(x=>x&&x.dp>=8).map(x=>x.dp);AN.data.dpAvg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):0}if(IS_MOB)apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(AN.data.engK==='sf18lite'){const note=document.createElement('p');note.className='bc-eco-note';note.textContent='Modo econômico · Stockfish 18 leve. Brilhantes e outras classificações são estimativas. Use a revisão profunda no computador para conferir.';$('#anSum')?.prepend(note)}if(goPly){AN.ply=Math.min(goPly,fens.length-1);anTab('moves')}anShow();drawGraph();snd('notify');
+ try{await evalTwo(AN.data,AN.depth,engs,dead,anProgQ,fm,dm,true)}catch(e){anEngineFailure(pgn,you,startFen,goPly,tok,true);return}if(dead())return;}
+ if(offP)await offP;AN.data.bkN=await bkP;AN.data._F=null;if(tok!==AN.token)return;ANPQ.indeterminate=true;anLoadProgress(null);anPL('Revisando os lances decisivos');await clsWarm(AN.data);ANPQ.indeterminate=false;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.data.quality!=='free'&&xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||'good');else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you)cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;{const dl=AN.data.evs.filter(x=>x&&x.dp>=8).map(x=>x.dp);AN.data.dpAvg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):0}apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly){AN.ply=Math.min(goPly,fens.length-1);anTab('moves')}anShow();drawGraph();snd('notify');
  if(AN.gdd&&AN.gdd===pgn&&S.gdd!==today()){S.gdd=today();AN.gdd=null;save();setTimeout(()=>{gainXP(25,'Partida do dia');toast('Partida do dia estudada','+25 XP','xp')},900)}if(moves.length&&you!=='n'){if(!AN.noRec)recordGame(AN.data);else{const gid='g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+H.White+H.Black);if(S.games.some(g=>g.id===gid))recordGame(AN.data)}}}
 /* revisão sem interface: mesma busca e classificação da tela, usada pela bateria de testes (tests/analysis) */
 async function anHeadless(pgn,o={}){const c=loadGame(pgn);if(!c)return{err:'pgn'};const H=c.header(),hist=c.history({verbose:true}),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}
@@ -2522,18 +2536,17 @@ function gameMode(H){const t=String((H&&H.TimeControl)||'').trim(),ev=String((H&
  Complicado (Tricky do Chess.com, dez/2026) é APROXIMAÇÃO: a regra deles depende de quantos jogadores do rating achariam o lance, dado que não temos. Lance que entrega mate forçado (antes não havia) é capivarada (erro se já estava perdido, PE<0,05).
  Teoria: posição da base de aberturas do Lichess, perda ≤0,05, não é mate e não vem logo após erro do rival. */
 /* versão do classificador (CLS_VERSION; subir a cada mudança de regra): classes guardadas no Raio-X (XC) só são reaproveitadas se foram feitas por esta versão */
-const CLS_VERSION=8,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
+const CLS_VERSION=9,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
 const CLV2={bestTol:0,exc:.02,good:.05,inacc:.10,mist:.20,greatGap:.15,brConf:.35,missOpp:.10,bookMax:.05,trkGap:.15,trkGap3:.10,brMin:.40};
 const clsLoss=(l,best,C=CLV2)=>best?'best':l<=C.exc?'excellent':l<=C.good?'good':l<=C.inacc?'inaccuracy':l<=C.mist?'mistake':'blunder';
 /* confiança do brilhante (0..1): tamanho do sacrifício, proximidade do melhor lance, se era lance único, e como fica a posição depois */
 const brConf=(sac,best,l,tol,gap,after)=>.3*Math.min(1,sac/5)+.3*(best?1:Math.max(0,1-l/tol))+.2*(gap==null?.5:Math.max(0,Math.min(1,gap/.15)))+.2*Math.max(0,Math.min(1,(after-.5)/.3));
 const WPL=e=>{if(!e)return 50;const c=e.m!=null?(e.m>0?1000:e.m<0?-1000:0):Math.max(-1000,Math.min(1000,e.cp||0));return 50+50*(2/(1+Math.exp(-0.00368208*c))-1)};
-/* precisão por lance (fórmula do Lichess sobre a perda em %), agregada como no CAPS2 (média ponderada pela volatilidade + média harmônica).
- Usa a win% do Lichess (WPL: cp limitado a ±1000, mate = ±1000), sem rating/ritmo. Até a v4 usava epS sem rating, que caía no rating padrão 1500
- (k×0,8, curva mais plana: perdas menores, precisão inflada) e tratava mate como 0/1. Desvios do Lichess (documentados): lance de teoria fica fora;
- o lance do motor (ou empatado com ele na mesma busca) não perde nada mesmo se a busca seguinte der um pouco menos. O CAPS2 do Chess.com é fechado. */
+/* win% do Lichess por lado (cp limitado a ±1000, mate = ±1000), sem rating nem ritmo: base da perda usada na precisão. Lance de teoria fica fora; o lance do motor não perde nada. */
 const WPS=(e,side)=>side==='w'?WPL(e):100-WPL(e);
-const accMv=d=>Math.max(0,Math.min(100,103.1668100711649*Math.exp(-0.04354415386753951*d)-3.166924740191411+1));
+/* Precisão da partida (23/12). Média de potência (expoente 0,7) das perdas de chance de vitória, passada pela curva exponencial. Os dois números foram ajustados nas partidas públicas
+ de tests/analysis/bench com a precisão oficial do Chess.com: erro médio 8,0 → 3,8 pontos (mesmo valor deixando cada partida de fora do ajuste). É uma aproximação: o CAPS2 é fechado. */
+const ACCP=.7,ACCK=.105,accGame=L=>{if(!L.length)return null;const m=Math.pow(L.reduce((a,l)=>a+Math.pow(Math.max(0,l),ACCP),0)/L.length,1/ACCP);return Math.round(Math.max(0,Math.min(100,103.1668*Math.exp(-ACCK*m)-3.1668))*10)/10};
 function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc={w:[],b:[]},accB={w:[],b:[]},det=[];
  for(let i=0;i<n;i++){const f=F[i],side=f.c,E=evs[i],N=evs[i+1],L=E.lines||[],rt=elo&&elo[side];
   const P=e=>epS(e,side,rt,mode),eb=!!E.best&&E.best===f.u,LL=L.find(l=>l.pv&&l.pv[0]===f.u);
@@ -2557,14 +2570,10 @@ function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc
    if((c==='good'||c==='inaccuracy')&&!f.recap&&!f.mate&&f.p!=='k'&&!(f.x&&f.x>=CVAL[f.p])&&!won&&after>=.15){const NL=N.lines||[];if(NL.length>=2){const o=side==='w'?'b':'w',po=e=>epS(e,o,elo&&elo[o],mode),o0=po(NL[0].e);
     if(o0-po(NL[1].e)>=C.trkGap&&(NL.length<3||o0-po(NL[2].e)>=C.trkGap3)&&f.thr)c='tricky'}}}
   cls[i]=c;
-  const wb=WPS(E.e,side),wN=WPS(N.e,side),wa=isBest?Math.max(wN,wb):wN;{const am=[i,accMv(Math.max(0,wb-wa))];accB[side].push(am);if(!f.book)acc[side].push(am)} /* lance de livro não entra na precisão: é teoria decorada, não decisão medida pelo motor */
-  det[i]={b:before,a:after,l,best:E.best||null,cf:c==='brilliant'?Math.round(cf*100)/100:null,gap,thr:c==='tricky'?f.thr:null}}
+  const wb=WPS(E.e,side),wN=WPS(N.e,side),wa=isBest?Math.max(wN,wb):wN;{const wl=Math.max(0,wb-wa);accB[side].push(wl);if(!f.book)acc[side].push(wl)} /* lance de livro não entra na precisão: é teoria decorada, não decisão medida pelo motor */
+  det[i]={b:before,a:after,l,wl:Math.max(0,wb-wa),best:E.best||null,cf:c==='brilliant'?Math.round(cf*100)/100:null,gap,thr:c==='tricky'?f.thr:null}}
  const out={cls,loss,acc:{},det};
- const W=evs.slice(0,n+1).map(x=>WPL(x&&x.e)),ws=Math.max(2,Math.min(8,Math.floor(W.length/10))),wins=[];
- for(let k=0;k<ws-2;k++)wins.push(W.slice(0,ws));for(let k=0;k+ws<=W.length;k++)wins.push(W.slice(k,k+ws));
- const wt=wins.map(a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.max(.5,Math.min(12,Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)))});
- for(const s of ['w','b']){/* partida curta só de teoria: sem lance fora do livro, a precisão usa todos os lances (antes ficava vazia e aparecia 0%) */const A=acc[s].length?acc[s]:accB[s];if(!A.length){out.acc[s]=null;continue}let sa=0,sw=0,hi=0;for(const[i,a]of A){const w=wt[i]??1;sa+=a*w;sw+=w;hi+=1/Math.max(a,1)}
-  out.acc[s]=Math.round(((sa/sw)+(A.length/hi))/2*10)/10}
+ for(const s of ['w','b'])/* partida curta só de teoria: sem lance fora do livro, a precisão usa todos os lances */out.acc[s]=accGame(acc[s].length?acc[s]:accB[s]);
  return out}
 function seeSq(fen,sq){const c=new Chess(fen);const caps=c.moves({verbose:true}).filter(m=>m.to===sq&&m.captured);if(!caps.length)return 0;
  caps.sort((a,b)=>CVAL[a.piece]-CVAL[b.piece]);const m=caps[0];const g=CVAL[m.captured]||0;c.move(m);if(c.in_checkmate())return 99;return Math.max(0,g-seeSq(c.fen(),sq))}
@@ -2663,16 +2672,16 @@ function recordGame(D,quiet){const id=D.moves.map(m=>m.san).join('').slice(0,400
   if(['mistake','blunder','miss'].includes(D.cls[i])&&D.evs[i].best&&!S.mypz.some(q=>q.fen===D.fens[i])){const ev=D.evs[i];const alt=ev.lines[1]&&Math.abs(wp(ev.lines[1].e)-wp(ev.e))<.03?[ev.lines[1].pv[0]]:[];const W=cwWhy(D,i);S.mypz.push({fen:D.fens[i],best:ev.best,alt,g:gid,ok:0,r:1200,k:D.cls[i],pl:m.san,t:Date.now(),why:W?W.short:'',ln:W?W.line:''});newPz++}});
  S.mypz=S.mypz.slice(-150);
  S.games.push({id:gid,date:quiet&&D.H.Date?D.H.Date.replace(/\./g,'/'):new Date().toLocaleDateString('pt-BR'),w:D.H.White||'Brancas',b:D.H.Black||'Pretas',res:D.H.Result||'*',you:D.you,acc:D.acc[D.you],cnt,br:brL(D),pgn:String(D.pgn||'').replace(/\{[^}]*\}/g,''),ts:Date.now(),...(()=>{try{return gSum(D)}catch(e){return {}}})()});if(S.games.length>60)S.gArc=[...(S.gArc||[]),...S.games.slice(0,-60).map(g=>({id:g.id,you:g.you,cnt:g.cnt}))].slice(-500);S.games=S.games.slice(-60);if(quiet)return true;act();save();prog('an');
- const br=cnt.brilliant||0;{const ac=D.acc&&D.acc[D.you];const prev=Math.max(S.recAcc||0,...S.games.slice(0,-1).map(g=>+g.acc||0));if(ac!=null&&S.games.length>1&&ac>prev)setTimeout(()=>toast('Novo recorde de precisão',`${ac}% nesta partida`,'ach'),1600);if(ac!=null)S.recAcc=Math.max(prev,ac);if(br>(S.recBr||0))S.recBr=br;save()}setTimeout(()=>{if(br){toast(br>1?`${br} lances brilhantes`:'Lance brilhante','Somado ao seu perfil','ach')}if(newPz)toast(newPz>1?`${newPz} erros viraram puzzles`:'1 erro virou puzzle','Treine em Puzzles › Meus erros','info');gainXP(5,'Partida analisada');checkAch()},700)}
+ const br=cnt.brilliant||0;{const ac=D.acc&&D.acc[D.you];const prev=Math.max(S.recAcc||0,...S.games.slice(0,-1).map(g=>+g.acc||0));if(ac!=null&&S.games.length>1&&ac>prev)setTimeout(()=>toast('Novo recorde de precisão',`${ac}% nesta partida`,'ach'),1600);if(ac!=null)S.recAcc=Math.max(prev,ac);if(br>(S.recBr||0))S.recBr=br;save()}setTimeout(()=>{if(br){toast(br>1?`${br} lances brilhantes`:'Lance brilhante','Somado ao seu perfil','ach')}if(newPz&&!(curView==='analise'&&$('#anRun').classList.contains('rvsum')))toast(newPz>1?`${newPz} erros viraram puzzles`:'1 erro virou puzzle','Treine em Puzzles › Meus erros','info');gainXP(5,'Partida analisada');checkAch()},700)}
 const mvHead=(k,sn,ev)=>`<div class="mvh"><img src="${CLSICONS[k]}" alt=""><div><div class="mvn">${esc(sn)}</div><div class="mvc" style="color:${CCOL[k]}">${CN[k]}</div></div>${ev?`<span class="ev">${ev}</span>`:''}</div>`;
 const COACH2={brilliant:['Sacrifício preciso. Um lance de alto nível.','O lance entrega material e a posição sustenta. Brilhante.'],great:['O único lance que mantinha a vantagem.','Achou o lance crítico da posição.'],best:['O melhor lance da posição.','Exatamente o que o motor jogaria.'],excellent:['Quase perfeito.','Lance muito preciso.'],good:['Lance sólido, mas havia algo um pouco melhor.'],tricky:['Lance que arma um problema: poucas respostas seguram.'],book:['Lance teórico, de abertura.'],inaccuracy:['Dava para fazer melhor aqui.'],mistake:['Esse lance piora a posição.'],miss:['O adversário tinha errado e a chance passou.'],blunder:['Erro grave: aqui a partida virou.']};
 const COACH={brilliant:['é brilhante. Um sacrifício preciso, lance de alto nível.','é brilhante: entregou material e a posição sustenta. Brutal.'],great:['é um ótimo lance: o único que mantinha a vantagem.','achou o lance crítico da posição. Muito bem!'],best:['é o melhor lance. Perfeito.','é exatamente o que o motor jogaria.'],excellent:['é excelente, quase perfeito.'],good:['é um bom lance, mas havia algo um pouco melhor.'],tricky:['é complicado: cria uma ameaça e só uma ou duas respostas seguram.'],book:['é teórico. Conhecimento de abertura é força!'],inaccuracy:['é uma imprecisão: dava para fazer melhor.'],mistake:['é um erro: a posição piorou.'],miss:['deixou passar a chance: o adversário tinha errado.'],blunder:['é uma gafe. Aqui a partida virou.','é uma gafe: um erro grave que muda o resultado.']};
 const MOOD={brilliant:'r',great:'h',best:'h',excellent:'nst',good:'n',tricky:'h',book:'t',inaccuracy:'c',mistake:'s',miss:'s',blunder:'a'};
 const TONE={brilliant:'good',great:'info',best:'good',excellent:'good',good:'',tricky:'info',book:'gold',inaccuracy:'gold',mistake:'bad',miss:'bad',blunder:'bad'};
-function anSummary(){const D=AN.data;const C={w:{},b:{}};D.moves.forEach((m,i)=>{C[m.color][D.cls[i]]=(C[m.color][D.cls[i]]||0)+1});anNames();
+function anSummary(){const D=AN.data;if(!D.moves.length){anNames();$('#anRun').classList.remove('rvsum','rvdetail');$('#anTabs').hidden=true;avSync();rvLay();return}const C={w:{},b:{}};D.moves.forEach((m,i)=>{C[m.color][D.cls[i]]=(C[m.color][D.cls[i]]||0)+1});anNames();
  const run=$('#anRun');run.classList.remove('rvdetail');run.classList.add('rvsum');run.classList.remove('an-entering');$('#anPanes').dataset.t='sum';$('#anTabs').hidden=true;const ss=$('#anRun .side');if(ss)ss.scrollTop=0;rvSumBuild(D);
  if(!RVRM.matches){void run.offsetWidth;requestAnimationFrame(()=>{run.classList.add('an-entering');clearTimeout(RV.enterT);RV.enterT=setTimeout(()=>run.classList.remove('an-entering'),1500)})}
- $('#anSum').onclick=e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck,c=b.dataset.cc;const L=D.moves.map((m,i)=>m.color===c&&D.cls[i]===k?i+1:0).filter(Boolean);if(!L.length)return;const key=k+c;AN.cyc=AN.cyc&&AN.cyc.key===key?{key,i:(AN.cyc.i+1)%L.length}:{key,i:0};snd('click');rvStart(L[AN.cyc.i]);if(L.length>1)toast(`${CN[k]} ${AN.cyc.i+1} de ${L.length}`,'Abrindo este lance na aba Lances. Clique novamente para ver o próximo.','info')};
+ $('#anSum').onclick=e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck,c=b.dataset.cc;const L=D.moves.map((m,i)=>m.color===c&&D.cls[i]===k?i+1:0).filter(Boolean);if(!L.length)return;const key=k+c;AN.cyc=AN.cyc&&AN.cyc.key===key?{key,i:(AN.cyc.i+1)%L.length}:{key,i:0};snd('click');rvStart(L[AN.cyc.i]);if(L.length>1)toast(`${CN[k]} ${AN.cyc.i+1} de ${L.length}`,'Toque de novo no resumo para ver o próximo','info')};
  const key=D.moves.map((m,i)=>({m,i,k:D.cls[i]})).filter(x=>['brilliant','great','blunder','mistake','miss'].includes(x.k)&&(D.you==='n'||x.m.color===D.you));const mine=key.filter(x=>['blunder','mistake','miss'].includes(x.k));
  $('#anKey').innerHTML=!key.length?'<p class="mut small" style="margin:0">Nenhum lance de destaque nesta partida.</p>':`<h2>${icon('target')}Momentos-chave</h2><div class="list">${key.slice(0,10).map(x=>`<button class="li" data-p="${x.i+1}"><span class="row" style="flex-wrap:nowrap">${ic(x.k)}<span class="kmt"><b>${Math.floor(x.i/2)+1}${x.m.color==='w'?'.':'...'} ${esc(x.m.san)}</b>${(W=>W?`<small>${esc(W.short)}</small>`:'')(cwWhy(D,x.i))}</span></span><span class="small mut">${CN[x.k]}</span></button>`).join('')}</div>${mine.length&&D.you!=='n'?`<button class="btn pri wide" style="margin-top:10px" id="anDrill">${icon('brain')}Treinar meus ${mine.length} erro${mine.length>1?'s':''} agora</button>`:''}`;
  $('#anKey').onclick=e=>{const p=e.target.closest('[data-p]');if(p){AN.ply=+p.dataset.p;anShow()}};const dr=$('#anDrill');if(dr)dr.onclick=()=>{AN.drill=mine.map(x=>x.i);AN.drillI=0;drillNext()}}
@@ -2705,19 +2714,19 @@ function varBar(on){let b=$('#varBar');if(!on){if(b)b.remove();return}if(b)retur
 async function anVarMove(f,t,p){setTimeout(()=>varBar(true),0);const D=AN.data;const baseFen=AN.var?AN.var.c.fen():D.fens[AN.ply];const c0=new Chess(baseFen);const m=c0.move({from:f,to:t,promotion:p});if(!m)return bAn.render();
  if(!AN.var&&D.moves[AN.ply]&&D.moves[AN.ply].from===f&&D.moves[AN.ply].to===t){AN.ply++;anShow();return}
  if(!AN.var)AN.var={base:AN.ply,c:new Chess(D.fens[AN.ply]),line:[]};const V=AN.var;V.c.move({from:f,to:t,promotion:p});V.line.push(m.san);V.cls=null;sndMove(m,V.c);varDraw();
- const tok=V.line.join(' ');anCoach.say(`<span class="varpill">${icon('flask-conical','width:12px;height:12px')}Variante</span><div>Testando <b>${esc(V.line.join(' '))}</b>… calculando.</div>`,'t','',true);
+ const tok=V.line.join(' ');anCoach.say(`<div>Testando <b>${esc(V.line.join(' '))}</b>…</div>`,'t','',true);
  const ok=await Eng.start();if(!ok||AN.var!==V)return;let pe=V.line.length===1?D.evs[V.base]:null;if(!pe){const r=await bcQuickEval(baseFen);if(!r||AN.var!==V)return;const tt=baseFen.split(' ')[1];pe={e:r.lines[0]?toW(r.lines[0],tt):{cp:0},best:r.best}}
  const cc=new Chess(V.c.fen());let ne;if(cc.in_checkmate())ne={cp:cc.turn()==='w'?-10000:10000};else{const r2=await bcQuickEval(V.c.fen());if(!r2||AN.var!==V||V.line.join(' ')!==tok)return;ne=r2.lines[0]?toW(r2.lines[0],cc.turn()):{cp:0};V.reply=r2.best}
  const side=m.color,pov=x=>side==='w'?x:1-x,loss=Math.max(0,pov(wp(pe.e))-pov(wp(ne)));const u=f+t+(m.promotion||'');
  const k=V.line.length+V.base<=20&&BOOK.has(fkey(V.c.fen()))?'book':u===pe.best||loss<=.005?'best':loss<.02?'excellent':loss<.05?'good':loss<.1?'inaccuracy':loss<.2?'mistake':'blunder';V.cls=k;varDraw();bAn.fx(t,k);
  const W=ne.m!=null?(ne.m>0?100:0):Math.max(4,Math.min(96,50+50*(2/(1+Math.exp(-0.004*(ne.cp||0)))-1)));$('#evb i').style.height=(bAn.flip?100-W:W)+'%';
  const bs=pe.best&&u!==pe.best?san(baseFen,pe.best):'';
- anCoach.say(`<span class="varpill">${icon('flask-conical','width:12px;height:12px')}Variante</span>`+mvHead(k,m.san,evTxt(ne))+`<div>${rnd(COACH2[k])}${bs&&k!=='best'?` Melhor seria <b>${esc(bs)}</b>.`:''}${V.reply?` Resposta provável: <b>${esc(san(V.c.fen(),V.reply))}</b>.`:''}</div>`,MOOD[k],TONE[k])}
+ rvHead(`<img src="${CLSICONS[k]}" alt="">`,`${rvB(m.san)} ${rvTail(k)}`,evTxt(ne),wp(ne)>=.5,k);rvSayRaw(`<span class="rvph">${k==='book'?'Ainda na teoria.':bs&&k!=='best'?`Melhor seria ${rvB(bs)}.`:'É a escolha do motor.'}${V.reply?` Resposta provável: ${rvB(san(V.c.fen(),V.reply))}.`:''}</span>`,MOOD[k],TONE[k])}
 
 function anMvScroll(){const ml=document.getElementById('anMoves'),on=ml&&ml.querySelector('.on');if(!on||!ml.offsetParent)return;let sc=ml;while(sc&&sc!==document.body&&!(sc.scrollHeight>sc.clientHeight+2&&/auto|scroll/.test(getComputedStyle(sc).overflowY)))sc=sc.parentElement;if(!sc||sc===document.body)return;if(sc.classList.contains('side')&&RVMOB.matches)return;const r=on.getBoundingClientRect(),c=sc.getBoundingClientRect();if(r.top<c.top+8||r.bottom>c.bottom-8)sc.scrollTop+=r.top-c.top-c.height/2+r.height/2}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#anTabs'))setTimeout(anMvScroll,60)});
 $('#anMoves').onclick=e=>{const p=e.target.closest('[data-p]');if(p){AN.ply=+p.dataset.p;anShow()}};
-function anAuto(on){clearInterval(AN.autoT);AN.autoT=null;$('#anPlay').innerHTML=icon(on?'pause':'play');if(!on)return;AN.autoT=setInterval(()=>{const D=AN.data;if(!D||curView!=='analise'||AN.ply>=D.fens.length-1){anAuto(false);return}anNav('next')},3400)}
+function anAuto(on){clearInterval(AN.autoT);AN.autoT=null;$('#anPlay').innerHTML=icon(on?'pause':'play');if(!on)return;AN.autoT=setInterval(()=>{const D=AN.data;if(!D||curView!=='analise'||AN.ply>=D.fens.length-1){anAuto(false);return}anNav('next')},(S.set.anSpd||3.4)*1e3)}
 $('#anPlay').onclick=()=>{snd('click');anAuto(!AN.autoT)};
 const anNav=k=>{const D=AN.data;if(!D)return;if(AN.var&&k==='prev'){AN.var.c.undo();AN.var.line.pop();if(!AN.var.line.length){anShow();return}varDraw();return}const n=D.fens.length-1;AN.ply=k==='first'?0:k==='last'?n:k==='prev'?Math.max(0,AN.ply-1):Math.min(n,AN.ply+1);anShow()};
 $$('[data-nav]').forEach(b=>b.onclick=()=>anNav(b.dataset.nav));
@@ -2737,6 +2746,7 @@ const HS={q:'',f:''};const hsNorm=t=>String(t||'').normalize('NFD').replace(/[\u
 function hsRes(g){const r=g.res||'';if(r==='1/2-1/2')return'd';if(!g.you||g.you==='n'||r==='*')return'';return(r==='1-0')===(g.you==='w')?'w':'l'}
 function hsHay(g){const h=k=>((g.pgn||'').match(new RegExp('\\['+k+' "([^"]*)"'))||[])[1]||'';const r=hsRes(g);return hsNorm([g.w,g.b,g.date,g.res,h('Opening'),h('ECO'),g.op||'',h('Event'),h('TimeControl'),r==='w'?'vitoria venceu ganhou':r==='l'?'derrota perdeu':r==='d'?'empate':'',g.acc!=null?g.acc+'%':'',g.cnt&&g.cnt.brilliant?'brilhante':''].join(' '))}
 function hsMark(t,qs){const raw=String(t||''),n=hsNorm(raw);for(const q of qs){if(q.length<2)continue;const i=n.indexOf(q);if(i>=0&&n.length===raw.length)return esc(raw.slice(0,i))+'<mark>'+esc(raw.slice(i,i+q.length))+'</mark>'+esc(raw.slice(i+q.length))}return esc(raw)}
+const HSO={};function hsOp(g){if(g.id in HSO)return HSO[g.id];let o='';try{const h=k=>((g.pgn||'').match(new RegExp('\\['+k+' "([^"]*)"'))||[])[1]||'';const m=String(g.pgn||'').replace(/\[[^\]]*\]|\{[^}]*\}|\d+\.(\.\.)?/g,' ').trim().split(/\s+/).slice(0,20);o=openNow(m)||h('Opening')||''}catch(e){}return HSO[g.id]=o}
 function anTrend(){const el=$('#anTrend');if(!el)return;const T=(S.games||[]).filter(g=>g.acc!=null&&g.acc!==''&&g.you!=='n').map(g=>+g.acc).slice(-12);if(T.length<3){el.hidden=true;return}el.hidden=false;
  const n=T.length,W=120,H=28,lo=Math.min(...T)-3,hi=Math.max(...T)+3,pts=T.map((a,j)=>`${(2+j*(W-4)/(n-1)).toFixed(1)},${(3+(H-6)*(1-(a-lo)/Math.max(1,hi-lo))).toFixed(1)}`).join(' ');
  const av=a=>Math.round(a.reduce((s,x)=>s+x,0)/a.length),L5=T.slice(-5),P5=T.slice(-10,-5),d=P5.length===5?av(L5)-av(P5):null;
@@ -2745,7 +2755,7 @@ function anHist(){const L=$('#anHist');if(!L)return;try{anTrend()}catch(e){}cons
  const res=all.filter(g=>{if(HS.f==='br'){if(!(g.cnt&&g.cnt.brilliant))return false}else if(HS.f&&hsRes(g)!==HS.f)return false;if(!qs.length)return true;const H=hsHay(g);return qs.every(q=>H.includes(q))});
  $('#anHistN').textContent=all.length?(qs.length||HS.f?`${res.length} de ${all.length}`:`${all.length} partida${all.length>1?'s':''}`):'';
  const show=qs.length||HS.f?res.slice(0,50):res.slice(0,5);
- L.innerHTML=show.map(g=>{const r=hsRes(g);return `<button class="li" data-hg="${esc(g.id)}"><span><b>${hsMark(g.w,qs)}</b> <span class="mut">vs</span> <b>${hsMark(g.b,qs)}</b><br><span class="mut small">${hsMark(g.date,qs)} · ${esc(g.res)}</span></span><span class="row" style="flex-wrap:nowrap">${g.cnt&&g.cnt.brilliant?ic('brilliant')+'<b>'+g.cnt.brilliant+'</b>':''}<span class="tag ${r}">${g.acc!=null?g.acc+'%':'–'}</span></span></button>`}).join('')||`<p class="mut small" style="margin:4px 0">${all.length?'Nenhuma partida encontrada.':'As partidas que você analisar aparecem aqui.'}</p>`;
+ L.innerHTML=show.map(g=>{const r=hsRes(g),op=hsOp(g),c=g.cnt||{},er=(c.blunder||0)+(c.mistake||0)+(c.miss||0);return `<button class="li avh" data-hg="${esc(g.id)}"><i class="avh-r ${r||'n'}">${{w:'V',l:'D',d:'E'}[r]||'·'}</i><span class="avh-m"><b>${g.you==='b'?hsMark(g.w,qs):g.you==='w'?hsMark(g.b,qs):hsMark(g.w,qs)+' × '+hsMark(g.b,qs)}</b><small>${op?esc(op)+' · ':''}${hsMark(g.date,qs)}</small></span>${c.brilliant?`<span class="avh-c">${ic('brilliant')}${c.brilliant}</span>`:''}${er?`<span class="avh-c">${ic('mistake')}${er}</span>`:''}<span class="avh-a">${g.acc!=null&&g.acc!==''?Math.round(g.acc)+'<small>%</small>':'–'}</span></button>`}).join('')||`<p class="mut small" style="margin:4px 0">${all.length?'Nenhuma partida encontrada.':'As partidas que você analisar aparecem aqui.'}</p>`;
  const U=$('#userGames');if(U&&AN.ug)U.querySelectorAll('[data-ug]').forEach(b=>{const g=AN.ug[+b.dataset.ug];b.hidden=!!qs.length&&!qs.every(q=>hsNorm([g.w,g.b,g.date,g.res,g.tc].join(' ')).includes(q))})}
 (()=>{const I=$('#anSrch'),X=$('#anSrchX');if(!I)return;let t;I.addEventListener('input',()=>{X.hidden=!I.value;clearTimeout(t);t=setTimeout(()=>{HS.q=I.value;anHist()},90)});
  X.onclick=e=>{e.preventDefault();I.value='';X.hidden=true;HS.q='';anHist();I.focus()};
@@ -2815,7 +2825,8 @@ function rvPhases(D){if(D._rph)return D._rph;const n=D.moves.length;let lb=-1;D.
  const mat=f=>{let s=0;for(const ch of f.split(' ')[0])s+={q:9,r:5,b:3,n:3}[ch.toLowerCase()]||0;return s};let eg=n;
  for(let i=oe;i<n;i++){const f=D.fens[i+1],m=mat(f);if(m<=26||(!/q/i.test(f.split(' ')[0])&&m<=34)){eg=i;break}}return D._rph={oe,eg}}
 const rvPhOf=(D,i)=>{const P=rvPhases(D);return i<P.oe?0:i<P.eg?1:2};
-const rvMA=(D,i)=>{if(D.cls[i]==='book')return 100;const s=D.moves[i].color,pv=x=>s==='w'?x:1-x;const b=pv(wp(D.evs[i].e)),a=pv(wp(D.evs[i+1].e)),l=Math.max(0,b-a);return Math.max(0,Math.min(100,103.1668*Math.exp(-0.055*Math.min(l*100,40))-3.1669+1))};
+/* precisão por fase: mesma conta da partida, só com os lances daquela fase */
+const rvPhAcc=(D,c,ph)=>{const L=[];let n=0,bk=0;D.moves.forEach((m,i)=>{if(m.color!==c||rvPhOf(D,i)!==ph)return;n++;if(D.cls[i]==='book')bk++;else L.push(D.det&&D.det[i]&&D.det[i].wl||0)});return n?{n,bk,a:L.length?accGame(L):100}:null};
 function rvCtx(i){const D=AN.data,mv=D.moves[i],k=D.cls[i],pre=D.evs[i]||{},post=D.evs[i+1]||{},side=mv.color,pov=v=>side==='w'?v:1-v;
  const x={i,k,mv,side,san:mv.san,mine:D.you==='n'?null:side===D.you,pre,post};
  x.before=pre.e?pov(wp(pre.e)):.5;x.after=post.e?pov(wp(post.e)):.5;x.best=pre.best||'';x.bestSan=x.best?san(D.fens[i],x.best):'';x.isBest=x.best===mv.from+mv.to+(mv.promotion||'');
@@ -2867,20 +2878,20 @@ function rvAura(){const C=$('#anCoach');C.classList.remove('rvaura');void C.offs
 function rvArrows(p,k,mv){const D=AN.data,pv=D.evs[p-1];const M={};if(k&&mv){M[mv.from]='rvk rvk-'+k;M[mv.to]='rvk rvk-'+k}bAn.marks=M;const A=[];
  if(pv&&pv.best&&k&&!RVTOP.includes(k)){if(RVERR.includes(k))A.push([mv.from,mv.to,CCOL[k],0,1]);A.push([pv.best.slice(0,2),pv.best.slice(2,4),'#7cb342',0,1])}bAn.arrows=A}
 /* veredito do resumo */
-function rvVerdict(){const D=AN.data;if(!D||!D.done||!D.moves.length)return false;const you=D.you,res=D.H.Result||'*';const cnt={};D.moves.forEach((m,i)=>{if(you==='n'||m.color===you)cnt[D.cls[i]]=(cnt[D.cls[i]]||0)+1});
+function rvVerTxt(D){const pv=v=>String(v).replace('.',',')+'%';const you=D.you,res=D.H.Result||'*';const cnt={};D.moves.forEach((m,i)=>{if(you==='n'||m.color===you)cnt[D.cls[i]]=(cnt[D.cls[i]]||0)+1});
  const a=you==='n'?null:D.acc[you],br=cnt.brilliant||0,bl=cnt.blunder||0,win=you!=='n'&&(res==='1-0'&&you==='w'||res==='0-1'&&you==='b'),loss=you!=='n'&&(res==='1-0'&&you==='b'||res==='0-1'&&you==='w'),draw=res==='1/2-1/2';let t,m;
- if(you==='n'){t=`Brancas com ${rvB((D.acc.w??0)+'%')} e pretas com ${rvB((D.acc.b??0)+'%')}. Vamos ver os lances que decidiram.`;m='t'}
+ if(you==='n'){t=`Brancas com ${rvB(pv(D.acc.w??0))} e pretas com ${rvB(pv(D.acc.b??0))}. Vamos ver os lances que decidiram.`;m='t'}
  else if(br){t=`${br>1?br+' brilhantes':'Um brilhante'} nessa partida. Isso entra pro currículo.`;m='r'}
- else if(a>=90){t=`Precisão de ${rvB(a+'%')}. Jogou feito máquina.`;m='h'}
+ else if(a>=90){t=`Precisão de ${rvB(pv(a))}. Jogou feito máquina.`;m='h'}
  else if(win&&bl>=2){t=`Ganhou, mas com ${bl} gafes no caminho. O adversário foi generoso.`;m='t'}
- else if(win&&a>=75){t=`Vitória com ${rvB(a+'%')} de precisão. Sólido do começo ao fim.`;m='h'}
- else if(win){t=`Vitória é vitória. Mas ${rvB(a+'%')} de precisão dá pra subir, vem ver.`;m='h'}
+ else if(win&&a>=75){t=`Vitória com ${rvB(pv(a))} de precisão. Sólido do começo ao fim.`;m='h'}
+ else if(win){t=`Vitória é vitória. Mas ${rvB(pv(a))} de precisão dá pra subir, vem ver.`;m='h'}
  else if(loss&&bl){t=`A partida escapou numa gafe. Vamos achar onde foi.`;m='a'}
- else if(loss){t=`Derrota com ${rvB(a+'%')}. Tem lição boa aqui, bora.`;m='t'}
- else if(draw){t=`Empate com ${rvB(a+'%')}. Vamos ver onde dava pra ganhar.`;m='t'}
- else{t=`${rvB(a+'%')} de precisão. Vamos revisar lance a lance.`;m='t'}
- rvHead(icon('sparkles','width:20px;height:20px;color:var(--br)'),'<b>Revisão da partida</b>',res!=='*'?res:'',true,'');rvSayRaw(`<span class="rvph">${t}</span>`,m,'');
- if(!RV.sumTalk){RV.sumTalk=true;if(m==='r'||a>=90){}rvVoice(rvPl(t),700,true)}return true}
+ else if(loss){t=`Derrota com ${rvB(pv(a))}. Tem lição boa aqui, bora.`;m='t'}
+ else if(draw){t=`Empate com ${rvB(pv(a))}. Vamos ver onde dava pra ganhar.`;m='t'}
+ else{t=`${rvB(pv(a))} de precisão. Vamos revisar lance a lance.`;m='t'}return{t,m}}
+function rvVerdict(){const D=AN.data;if(!D||!D.done||!D.moves.length)return false;const{t,m}=rvVerTxt(D),res=D.H.Result||'*';rvHead(icon('sparkles','width:20px;height:20px;color:var(--br)'),'<b>Revisão da partida</b>',res!=='*'?res:'',true,'');rvSayRaw(`<span class="rvph">${t}</span>`,m,'');
+ if(!RV.sumTalk){RV.sumTalk=true;rvVoice(rvPl(t),700,true)}return true}
 /* barra de ações */
 function rvBarSet(){const bar=$('#rvBar');if(!bar)return;const D=AN.data,run=$('#anRun');const ready=!!(D&&D.done&&D.moves.length);run.classList.toggle('rvready',ready);
  if(!ready||AN.var||AN.ply===0&&$('#anPanes').dataset.t==='sum'){bar.hidden=true;return}bar.hidden=false;const p=AN.ply,i=p-1,k=i>=0?D.cls[i]:'',end=p>=D.fens.length-1;
@@ -2911,7 +2922,7 @@ function rvStart(p){RV.started=true;const D=AN.data;const run=$('#anRun');run.cl
 function rvSumOpen(){const D=AN.data;if(!D||!D.done)return;RV.resume=AN.ply||RV.resume;const run=$('#anRun');run.classList.remove('rvdetail');$('#anTabs').hidden=true;run.classList.add('rvsum');run.classList.remove('an-entering');anTab('sum');rvLay()}
 function rvTab(t){const r=$('#anRun');if(!r)return;if(t==='sum'){const D=AN.data;if(D&&D.done){if(AN.ply)RV.resume=AN.ply;r.classList.add('rvsum');rvLay()}if(D&&D.done&&performance.now()-(RV.sb||0)>500)rvSumBuild(D)}else if(r.classList.contains('rvsum')){r.classList.remove('rvsum');rvLay()}rvBarSet()}
 function rvLay(){clearTimeout(RV.layT);RV.layT=setTimeout(()=>dispatchEvent(new Event('resize')),0)}
-function rvSideMin(){const r=$('#anRun');if(!r||!r.classList.contains('rvready')||r.classList.contains('rvsum'))return 52;return innerHeight>=780?196:132}
+function rvSideMin(){const r=$('#anRun');if(!r||!r.classList.contains('rvready')||r.classList.contains('rvsum'))return 52;return r.classList.contains('avon')?300:innerHeight>=780?196:132}
 function rvPost(){const D=AN.data;if(!D)return;$('#bAn').classList.toggle('rvc',!!(D.done&&AN.ply>0));if(!AN.retry)RV.alt=false;rvBarSet()}
 /* voz do Fenrir: TTS do app ou speechSynthesis pt-BR, frases curtas, mudo persistente */
 let RVVO=null;
@@ -2934,13 +2945,6 @@ function rvChomp(auto){const img=$('#anCoach img.fen');if(!img||!img.animate||RV
 /* gráfico de avaliação interativo */
 function rvGx(D,W,H){const n=D.fens.length-1||1;return{X:i=>i*W/n,Y:e=>{const v=e?wp(e):.5;return Math.round((2+(1-v)*(H-4))*10)/10}}}
 /* perf: progresso da análise agrupado por quadro (o motor manda dezenas de atualizações por segundo) */
- const ANLOAD={steps:6,step:-1,move(pct,done){const runner=$('#bcAnRunner'),horse=$('#bcAnLoadKnight'),panel=$('#anLoad .an-load-panel');if(!runner||!horse)return;const max=this.steps-1,index=done?max:Math.min(max-1,Math.floor(Math.max(0,Math.min(100,pct||0))*max/100)),x=10+index*16;horse.style.left=x+'%';runner.querySelectorAll('[data-an-step]').forEach(el=>{const k=Number(el.dataset.anStep);el.classList.toggle('passed',k<index);el.classList.toggle('current',k===index)});if(index!==this.step){this.step=index;horse.classList.remove('is-hopping');void horse.offsetWidth;horse.classList.add('is-hopping')}if(panel)panel.dataset.step=String(index)}};
-function anLoadBuild(){const load=$('#anLoad');if(!load)return;const panel=document.createElement('div');panel.className='an-load-panel bc-an-loading';panel.setAttribute('role','status');panel.setAttribute('aria-live','polite');panel.dataset.mode='indeterminate';
-  const scene=document.createElement('div');scene.className='bc-an-scene';scene.setAttribute('aria-hidden','true');const runner=document.createElement('div');runner.className='bc-an-runner';runner.id='bcAnRunner';const rail=document.createElement('i');rail.className='bc-an-rail';runner.appendChild(rail);for(let i=0;i<ANLOAD.steps;i++){const stop=document.createElement('i');stop.className='bc-an-stop';stop.dataset.anStep=String(i);stop.style.left=(10+i*16)+'%';runner.appendChild(stop)}const horse=document.createElement('i');horse.className='bc-an-rider';horse.id='bcAnLoadKnight';horse.dataset.p='wN';horse.setAttribute('aria-hidden','true');runner.appendChild(horse);scene.appendChild(runner);panel.appendChild(scene);
- const copy=document.createElement('div');copy.className='an-load-copy';const title=document.createElement('strong');title.id='anLoadTitle';title.textContent='Preparando análise';const text=document.createElement('small');text.id='anLoadText';text.textContent='Inicializando o motor…';copy.append(title,text);panel.appendChild(copy);
- const meta=document.createElement('div');meta.className='an-load-meta';meta.innerHTML='<span>Progresso</span><b id="anLoadPct">0%</b>';panel.appendChild(meta);const track=document.createElement('div');track.className='an-load-track';track.setAttribute('role','progressbar');track.setAttribute('aria-label','Progresso da análise');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');const fill=document.createElement('i');fill.id='anLoadFill';track.appendChild(fill);panel.appendChild(track);const cancel=document.createElement('button');cancel.type='button';cancel.className='btn ghost sm bc-an-cancel';cancel.textContent='Cancelar análise';cancel.setAttribute('aria-label','Cancelar a análise em andamento');cancel.style.justifySelf='center';cancel.onclick=cancelAnalysis;panel.appendChild(cancel);load.replaceChildren(panel);ANLOAD.step=-1;ANLOAD.move(0,false);
-  const set=String(S.set.pieces||'cburnett').split('@')[0];loadSet(set).then(()=>{if(!runner.isConnected)return;setPieceCss(PC[set]||PC.cburnett)}).catch(()=>{if(runner.isConnected)setPieceCss(PC.cburnett)})}
-function anLoadProgress(pct){const panel=$('#anLoad .an-load-panel'),track=$('#anLoad .an-load-track'),fill=$('#anLoadFill'),label=$('#anLoadPct');if(!panel||!track)return;const indeterminate=pct==null;panel.dataset.mode=indeterminate?'indeterminate':'determinate';const done=!indeterminate&&Number(pct)>=100&&!!(AN.data&&AN.data.done),n=done?100:Math.min(96,Math.max(0,Number(indeterminate?ANPQ.pct:pct)||0));if(fill)fill.style.width=n+'%';if(label)label.textContent=done?'100%':indeterminate?'':Math.round(n)+'%';track.setAttribute('aria-valuenow',String(Math.round(n)));if(indeterminate)track.removeAttribute('aria-valuenow');ANLOAD.move(n,done)}
 const ANPQ={pct:0,ev:false,raf:0,indeterminate:false};function anProgQ(pct,i){ANPQ.pct=pct;if(!ANPQ.indeterminate)anLoadProgress(pct);if(i===AN.ply)ANPQ.ev=true;if(document.hidden){const n=$('#anProgN'),b=$('#anProgB');if(n)n.textContent=Math.round(pct)+'%';if(b)b.style.width=pct+'%'}if(ANPQ.raf)return;ANPQ.raf=requestAnimationFrame(()=>{ANPQ.raf=0;const n=$('#anProgN'),b=$('#anProgB');if(n)n.textContent=Math.round(ANPQ.pct)+'%';if(b)b.style.width=ANPQ.pct+'%';if(ANPQ.ev){ANPQ.ev=false;anShowEval()}drawGraph()})}
 function drawGraph(){const D=AN.data,g=$('#anGraph');if(!g)return;if(!D||!D.moves.length){g.hidden=true;return}g.hidden=false;const W=Math.max(120,Math.round(g.clientWidth||300)),H=Math.max(40,Math.round(g.clientHeight||80));
  const filled=D.evs.reduce((a,e)=>a+(e?1:0),0),key=W+'x'+H+':'+filled+':'+(D.done?1:0)+':'+D.fens.length;const{X,Y}=rvGx(D,W,H);
@@ -2962,31 +2966,6 @@ function drawGraph(){const D=AN.data,g=$('#anGraph');if(!g)return;if(!D||!D.move
  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);g.addEventListener('pointerleave',()=>{if(!drag)hide()});
  g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();anNav(e.key==='ArrowLeft'?'prev':'next')}});g.tabIndex=0;
  new ResizeObserver(()=>{if(curView==='analise')drawGraph()}).observe(g)})();
-/* resumo animado */
-function rvSumBuild(D){const el=$('#anSum');if(!el||!D||!D.done)return;RV.sb=performance.now();const C={w:{},b:{}};D.moves.forEach((m,i)=>{C[m.color][D.cls[i]]=(C[m.color][D.cls[i]]||0)+1});const you=D.you;
- const P=rvPhases(D),PA={w:[[],[],[]],b:[[],[],[]]},PB={w:[0,0,0],b:[0,0,0]};D.moves.forEach((m,i)=>{const ph=rvPhOf(D,i);PA[m.color][ph].push(rvMA(D,i));if(D.cls[i]==='book')PB[m.color][ph]++});
- const phIc=(c,ph)=>{const A=PA[c][ph];if(!A.length)return '<span class="rvphx">–</span>';const a=A.reduce((x,y)=>x+y,0)/A.length;const k=ph===0&&PB[c][0]>=A.length*.8?'book':a>=92?'best':a>=82?'excellent':a>=68?'good':a>=52?'inaccuracy':a>=38?'mistake':'blunder';return `<span class="rvphc" title="${CN[k]} · ${Math.round(a)}%">${ic(k)}<small>${Math.round(a)}%</small></span>`};
- const ring=c=>{const a=D.acc[c]??0;const nm=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Brancas':'Pretas');const bot=you!==c&&BOTS.find(b=>b.n===nm);const el2=(c==='w'?D.H.WhiteElo:D.H.BlackElo)||(bot?bot.e:'');
-  const av=bot?avImg(bot.id):you===c&&typeof myAvHtml==='function'?myAvHtml():`<span class="rvlt">${esc((nm[0]||'?').toUpperCase())}</span>`;
-  return `<div class="rvp ${c}"><span class="rvav">${av}</span><span class="nm">${esc(nm)}${el2?` <small>(${el2})</small>`:''}</span><b class="rvbox ${c}" data-cu="${a}">0</b></div>`};
- const rvPl=c=>{const nm=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Brancas':'Pretas');const bot=!anMe(D,c)&&BOTS.find(b=>b.n===nm);const el2=(c==='w'?D.H.WhiteElo:D.H.BlackElo)||(bot?bot.e:'');const av=bot?avImg(bot.id):anMe(D,c)&&typeof myAvHtml==='function'?myAvHtml():`<span class="rvlt">${esc((nm[0]||'?').toUpperCase())}</span>`;return `<span class="rvgp ${c}" style="grid-column:${c==='w'?2:4};grid-row:1"><span class="rvav">${av}</span><span class="nm">${esc(nm)}</span>${el2?`<small>${el2}</small>`:''}</span>`};
- const sg=(()=>{const n=D.evs.length;if(n<3)return '';const W=300,H=64,pts=D.evs.map((x,i)=>[i/(n-1)*W,H-(x?wp(x.e):.5)*H]);
-  const dots=D.moves.map((m,i)=>['brilliant','great','mistake','miss','blunder'].includes(D.cls[i])?`<circle cx="${pts[i+1][0].toFixed(1)}" cy="${pts[i+1][1].toFixed(1)}" r="2.6" fill="${CCOL[D.cls[i]]}"/>`:'').join('');
-  return `<svg class="rvsg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="M0 ${H} ${pts.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')} L${W} ${H}Z" fill="#303945"/><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#aab4c244" stroke-width=".6"/>${dots}</svg>`})();
- const mom=rvMoment(D);let momH='';if(mom){const i=mom.i,m=D.moves[i],k=D.cls[i],pov=you==='n'?'w':you,pc=v=>Math.round((pov==='w'?v:1-v)*100);
-  momH=`<button class="rvmom" data-mp="${i+1}"><span class="rvmb" id="rvMB"></span><span class="rvmt"><span class="rvk2">${icon('sparkles')}Momento da partida</span><b>${Math.floor(i/2)+1}${m.color==='w'?'.':'...'} ${esc(m.san)}</b> <span style="color:${CCOL[k]}">${CN[k]}</span>${pc(wp(D.evs[i].e))!==pc(wp(D.evs[i+1].e))?`<span class="rvmd">${you==='n'?'Chance das brancas':'Sua chance de vencer'}: <b>${pc(wp(D.evs[i].e))}%</b> → <b>${pc(wp(D.evs[i+1].e))}%</b></span>`:''}</span></button>`}
- const mine=D.moves.map((m,i)=>(you==='n'||m.color===you)&&['blunder','mistake','miss'].includes(D.cls[i])?i:-1).filter(i=>i>=0);
- el.innerHTML=`<div class="rvs">${sg}<div class="rvg">${rvPl('w')}<span class="rvgl rvgh">Jogadores</span><span></span>${rvPl('b')}<span class="rvgl">Precisão</span><span class="rvgc"><b class="rvbox w" data-cu="${D.acc.w??0}">0</b></span><span></span><span class="rvgc"><b class="rvbox b" data-cu="${D.acc.b??0}">0</b></span>${CLORD.map((k,j)=>`<span class="rvgl rvn" style="--d:${j}">${CN[k]}</span><span class="rvgc"><b class="cntb${C.w[k]?' has':''}" data-ck="${k}" data-cc="w" style="${C.w[k]?'color:'+CCOL[k]:''}">${C.w[k]||0}</b></span><span class="rvgi">${ic(k)}</span><span class="rvgc"><b class="cntb${C.b[k]?' has':''}" data-ck="${k}" data-cc="b" style="${C.b[k]?'color:'+CCOL[k]:''}">${C.b[k]||0}</b></span>`).join('')}</div>
- <div class="rvs-ph"><span></span><span>Abertura</span><span>Meio-jogo</span><span>Final</span><span class="rvphn"><i class="pip w"></i></span>${[0,1,2].map(p=>phIc('w',p)).join('')}<span class="rvphn"><i class="pip b"></i></span>${[0,1,2].map(p=>phIc('b',p)).join('')}</div>
- ${momH}
- <div class="rvcta"><button class="btn pri lg wide" id="rvGo">${icon('play')}${RV.started?'Continuar revisão':'Revisar partida'}</button><div class="rvcta2"><button class="btn sm ghost" id="rvShare">${icon('share-2')}Compartilhar</button>${mine.length&&you!=='n'?`<button class="btn sm ghost" id="rvDrill">${icon('brain')}Treinar ${mine.length} erro${mine.length>1?'s':''}</button>`:''}</div></div>
- <p class="small rvdp">${esc(D.eng||'Stockfish')}${D.dpAvg?' · profundidade média '+D.dpAvg:''} · ${D.secs}s${D.accSrc?' · precisão do '+D.accSrc:''}</p></div>`;
- el.querySelectorAll('[data-cu]').forEach(e=>countUp(e,+e.dataset.cu,'%'));
- requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.rvring .v').forEach(c=>c.style.strokeDashoffset=c.dataset.to)));
- if(mom){const box=$('#rvMB');if(box){const d=document.createElement('div');box.appendChild(d);try{const b=Board(d,{nocoord:true,nocheck:true,static:true});b.setFlip(you==='b');const m=D.moves[mom.i];b.badge={sq:m.to,c:D.cls[mom.i]};b.set(D.fens[mom.i+1],[m.from,m.to],{anim:false});b.render()}catch(e){}}}
- $('#rvGo').onclick=()=>rvStart();$('#rvShare').onclick=rvShare;const dr=$('#rvDrill');if(dr)dr.onclick=()=>{RV.started=true;$('#anRun').classList.remove('rvsum');anTab('moves');rvLay();AN.drill=mine;AN.drillI=0;drillNext()};
- const mb=el.querySelector('.rvmom');if(mb)mb.onclick=()=>rvStart(+mb.dataset.mp);
- window.bcMobileSummary?.(el,D,{CN,CLORD,CCOL,ic,icon,esc,wp,rvStart,rvShare,rvMoment})}
 function rvMoment(D){const you=D.you,br=D.cls.map((k,i)=>k==='brilliant'?i:-1).filter(i=>i>=0);if(br.length){const bb=typeof brBig==='function'?brBig(D):-1;const mine=br.filter(i=>you==='n'||D.moves[i].color===you);return{i:bb>=0?bb:(mine.length?mine[0]:br[0])}}
  let bi=-1,bs=0;for(let i=0;i<D.moves.length;i++){if(D.cls[i]==='book'||!D.evs[i]||!D.evs[i+1])continue;const s=Math.abs(wp(D.evs[i+1].e)-wp(D.evs[i].e));if(s>bs){bs=s;bi=i}}return bs>=.12?{i:bi}:null}
 (()=>{const st=document.createElement('style');st.textContent=`.rvsg{display:block;width:100%;height:64px;border-radius:6px;background:#3a3835;margin:2px 0 12px}
@@ -3101,14 +3080,13 @@ async function rvShare(){const D=AN.data;if(!D||!D.done)return;snd('click');cons
   const sg=M2.el.querySelector('#rvShGo');if(sg)sg.onclick=async()=>{try{await navigator.share({files:[f],title:'Minha revisão no BrutalChess'})}catch(e){}}},'image/png')}
 /* ===== Análise v2 (visual): progresso contínuo, navegação travada durante a análise, topo ao terminar ===== */
 (()=>{const P=$('#anProg');if(P&&!P.querySelector('.anpt')){P.insertAdjacentHTML('afterbegin','<b class="anpt">Analisando a partida</b>');P.insertAdjacentHTML('beforeend','<small class="anpl" id="anProgL"></small>')}})();
-const anPL=t=>{const l=$('#anProgL');if(l)l.textContent=t||'';const q=$('#anLoadText'),h=$('#anLoadTitle'),v=t||'Organizando o tabuleiro e iniciando o motor…';if(q)q.textContent=v;if(h)h.textContent=/Baixando/.test(v)?'Preparando o motor':/Revisando|Refinando/.test(v)?'Refinando os lances decisivos':/Posições|Lance/.test(v)?'Analisando lance a lance':'Preparando sua análise'};
+const anPL=(t,sub)=>{const l=$('#anProgL');if(l)l.textContent=t||'';const q=$('#anLoadText'),h=$('#anLoadTitle');if(h)h.textContent=t||'Preparando a análise';if(q)q.textContent=sub||''};
 function anTop(){const go=()=>{try{scrollTo(0,0);const sd=document.querySelector('#anRun .side');if(sd)sd.scrollTop=0}catch(e){}};go();setTimeout(go,90);setTimeout(go,450)}
-{const _ev=evalTwo;evalTwo=function(D,depth,engs,dead,prog){if(!prog||D!==AN.data)return _ev.apply(this,arguments);const A=[...arguments],run=$('#anRun'),N=D.fens.length;let phase=1,last=0;
- run.classList.add('anbusy');AN._evRun=1;ANPQ.indeterminate=false;anPL(N?`Posições avaliadas 0 de ${N}`:'Analisando posição inicial');
- A[4]=(pct,i)=>{if(phase===1&&pct<last-3){phase=2;ANPQ.indeterminate=true;anLoadProgress(null);anPL('Refinando os lances decisivos')}if(phase===1){last=pct;const done=Math.max(0,Math.min(N,Math.round((Number(pct)||0)*N/100)));prog(pct,i);anPL(`Posições avaliadas ${done} de ${N}`)}else{prog(pct,i);ANPQ.indeterminate=true;anLoadProgress(null);anPL('Refinando os lances decisivos')}};
+{const _ev=evalTwo,ST=['','Lendo a partida','Aprofundando os lances','Conferindo os lances decisivos','Procurando os melhores lances'];evalTwo=function(D,depth,engs,dead,prog){if(!prog||D!==AN.data)return _ev.apply(this,arguments);const A=[...arguments],run=$('#anRun');
+ run.classList.add('anbusy');AN._evRun=1;ANPQ.indeterminate=false;D.stage=1;D.nEng=engs.length;const sub=()=>{const n=D.evs.reduce((a,e)=>a+(e?1:0),0);return n<D.fens.length||D.stage<2?`Posições avaliadas ${n} de ${D.fens.length}`:`${engs.length>1?engs.length+' motores em paralelo':'Stockfish 18'}`};$('#avLoad').classList.remove('dl');anPL(ST[1],sub());A[4]=(pct,i)=>{prog(pct,i);anPL(ST[D.stage]||ST[1],sub());avLoadTick(D,i)};
  return _ev.apply(this,A).finally(()=>{if(D!==AN.data)return;AN._evRun=0;ANPQ.indeterminate=false;run.classList.remove('anbusy');anTop()})}}
 {const _sa=startAnalysis;startAnalysis=function(){const run=$('#anRun');run.classList.add('anbusy','an-loading');ANPQ.indeterminate=false;ANPQ.pct=0;anLoadBuild();anLoadProgress(null);anPL('Preparando o motor…');const r=_sa.apply(this,arguments),tk=AN.token;requestAnimationFrame(()=>window.bcAnalysisBoardIntro&&window.bcAnalysisBoardIntro());return Promise.resolve(r).finally(async()=>{if(AN.token!==tk)return;ANPQ.indeterminate=false;if(AN.data&&AN.data.done){anLoadProgress(100);await new Promise(resolve=>setTimeout(resolve,420));if(AN.token!==tk)return}if(!AN._evRun)run.classList.remove('anbusy');run.classList.remove('an-loading')})}}
-try{SF18.cb.add(p=>{const P=$('#anProg');if(!P||P.hidden||p>=1)return;$('#anProgN').textContent='';anLoadProgress(p*100);anPL(`Baixando o motor: ${Math.round(p*100)}% (113 MB, só na primeira vez)`)})}catch(e){}
+try{SF18.cb.add(p=>{const P=$('#anProg');if(!P||P.hidden||p>=1)return;$('#anProgN').textContent='';$('#avLoad').classList.add('dl');anLoadProgress(p*100);anPL('Baixando o Stockfish completo','113 MB, só na primeira vez')})}catch(e){}
 /* integrações */
 {const _say=anCoach.say;anCoach.say=function(){if(!RV.keep){const C=$('#anCoach');C.classList.remove('rvon','rvexp');let ch=false;for(const s in bAn.marks)if(/rvk/.test(bAn.marks[s])){delete bAn.marks[s];ch=true}if(ch)bAn.render();$('#bAn').classList.remove('rvc');rvHush();const h=String(arguments[0]||'');if(AN.data&&AN.data.done&&RV.started&&!arguments[3]&&!/varpill/.test(h))rvVoice(rvPl(h).slice(0,160));setTimeout(rvBarSet,0)}return _say.apply(this,arguments)}}
 {const _sa=startAnalysis;startAnalysis=function(){rvReset();const r=_sa.apply(this,arguments);Promise.resolve(r).then(()=>{if(AN.data&&AN.data.done)rvDone()}).catch(()=>{});return r}}
@@ -3140,6 +3118,118 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#an
 $('#anNew').addEventListener('click',()=>{rvHush();$('#anRun').classList.remove('rvsum')});
 addEventListener('hashchange',()=>{if(!/analise/.test(location.hash))rvHush()});document.addEventListener('visibilitychange',()=>{if(document.hidden)rvHush()});
 RVMOB.addEventListener&&RVMOB.addEventListener('change',()=>{const r=$('#anRun');if(!RVMOB.matches)r.classList.remove('rvsum');rvLay()});
+
+/*==AV:BEGIN==*/
+/* ===== Análise v5: carregamento, resumo, revisão com motor ao vivo e editor de posição ===== */
+const avCalm=()=>RVRM.matches||S.set.anim===false,avNm=(D,c)=>(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Brancas':'Pretas');
+const avPic=(D,c)=>{const n=avNm(D,c),me=anMe(D,c),bot=!me&&BOTS.find(b=>b.n===n);return bot?avImg(bot.id):me&&typeof myAvHtml==='function'?myAvHtml():`<span class="avlt ${c}">${esc((n[0]||'?').toUpperCase())}</span>`};
+const avElo=(D,c)=>{const bot=!anMe(D,c)&&BOTS.find(b=>b.n===avNm(D,c));return(c==='w'?D.H.WhiteElo:D.H.BlackElo)||(bot?bot.e:'')||''};
+const avMvN=(D,i)=>`${Math.floor(i/2)+1}${D.moves[i].color==='w'?'.':'...'} `;
+/* gráfico de vantagem: área clara = brancas */
+function avGraph(D,W,H,dots){const n=Math.max(1,D.fens.length-1),X=i=>i*W/n,Y=e=>4+(1-(e?wp(e):.5))*(H-8),pts=[];D.evs.forEach((x,i)=>{if(x)pts.push([X(i),Y(x.e)])});if(!pts.length)return'';
+ const L=pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L'),x0=pts[0][0].toFixed(1),x1=pts[pts.length-1][0].toFixed(1);
+ const dt=!dots?'':D.cls.map((k,i)=>RVKEY.includes(k)&&D.evs[i+1]?`<circle cx="${Math.max(5,Math.min(W-5,X(i+1))).toFixed(1)}" cy="${Y(D.evs[i+1].e).toFixed(1)}" r="4" fill="${CCOL[k]}" style="--t:${(.35+.75*(i+1)/n).toFixed(2)}s"/>`:'').join('');
+ return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><g class="avg-a"><path d="M${x0} ${H} L${L} L${x1} ${H}Z" class="avg-w"/><path d="M${L}" class="avg-l"/></g><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" class="avg-m"/><g class="avg-d">${dt}</g></svg>`}
+
+/* ---------- carregamento: o tabuleiro percorre a partida e o gráfico nasce junto ---------- */
+$('#anRun .side').insertAdjacentHTML('afterbegin','<div id="avLoad" role="status"></div>');
+const AVL={t:0,g:0,cur:-1};
+function anLoadBuild(){const el=$('#avLoad');AVL.cur=-1;AVL.g=0;el.innerHTML=`<div class="avl-n"><b id="anLoadPct">0</b><span>%</span></div><strong id="anLoadTitle">Preparando a análise</strong><small id="anLoadText"></small>
+ <div class="avl-s an-load-track" role="progressbar" aria-label="Progresso da análise" aria-valuemin="0" aria-valuemax="100">${[30,40,20,10].map(w=>`<i style="flex:${w}"><b></b></i>`).join('')}</div>
+ <div class="avl-g" id="avLG"></div><button type="button" class="btn ghost" id="avCancel">Cancelar análise</button>`;$('#avCancel').onclick=cancelAnalysis;$('#anLoad').replaceChildren()}
+function anLoadProgress(pct){const el=$('#avLoad'),n=$('#anLoadPct');if(!n)return;const ind=pct==null,done=!ind&&+pct>=100&&!!(AN.data&&AN.data.done),v=done?100:Math.min(99,Math.max(0,+(ind?ANPQ.pct:pct)||0));el.classList.toggle('ind',ind);n.textContent=Math.round(v);
+ const T=el.querySelector('.avl-s');T.setAttribute('aria-valuenow',Math.round(v));const dl=el.classList.contains('dl');let a=0;[30,40,20,10].forEach((w,j)=>{T.children[j].firstChild.style.transform=`scaleX(${dl?0:Math.max(0,Math.min(1,(v-a)/w)).toFixed(3)})`;a+=w})}
+function avLoadTick(D,i){const now=performance.now();if(document.hidden||!D.moves.length)return;
+ if(now-AVL.g>140){AVL.g=now;const g=$('#avLG');if(g&&g.clientWidth)g.innerHTML=avGraph(D,g.clientWidth,g.clientHeight||72)}
+ if(now-AVL.t<(avCalm()?900:260)||i==null||!D.evs[i])return;if(D.stage===1&&i<AVL.cur)return;AVL.t=now;AVL.cur=i;const m=D.moves[i-1];bAn.arrows=[];bAn.marks={};bAn.badge=null;bAn.set(D.fens[i],m&&[m.from,m.to]);const p=AN.ply;AN.ply=i;try{anShowEval()}finally{AN.ply=p}}
+
+/* ---------- resumo ---------- */
+function rvSumBuild(D){const el=$('#anSum');if(!el||!D||!D.done||!D.moves.length)return;RV.sb=performance.now();const you=D.you,C={w:{},b:{}};D.moves.forEach((m,i)=>{const c=C[m.color],k=D.cls[i];c[k]=(c[k]||0)+1});
+ const res=D.H.Result||'*',win=res==='1-0'?'w':res==='0-1'?'b':'',ttl=res==='1/2-1/2'?'Empate':!win?'Partida analisada':you==='n'?(win==='w'?'Brancas venceram':'Pretas venceram'):win===you?'Vitória':'Derrota';
+ const op=openNow(D.moves.slice(0,30).map(m=>m.san))||D.H.Opening||'',V=rvVerTxt(D),sc=res==='1/2-1/2'?['½','½']:win?[win==='w'?1:0,win==='b'?1:0]:['–','–'];
+ const col=a=>a>=85?'#8ad12c':a>=70?'#c3d63a':a>=55?'#ffc61f':'#ff9412',ln=2*Math.PI*42;
+ const pl=(c,j)=>{const a=D.acc[c],e=avElo(D,c);return `<div class="avs-p"><span class="avs-av">${avPic(D,c)}</span><b class="avs-nm">${esc(avNm(D,c))}</b><small>${e?e+' · ':''}${you===c?'você':c==='w'?'brancas':'pretas'}</small><div class="avs-arc"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="42" class="v" style="stroke:${col(a||0)};stroke-dasharray:${ln.toFixed(1)};stroke-dashoffset:${ln.toFixed(1)}" data-to="${(ln*(1-(a||0)/100)).toFixed(1)}"/></svg><span><b data-acc="${a??''}">${a==null?'–':'0'}</b><small>precisão</small></span></div></div>`};
+ const mine=D.moves.map((m,i)=>(you==='n'||m.color===you)&&['blunder','mistake','miss'].includes(D.cls[i])?i:-1).filter(i=>i>=0);
+ let key=D.cls.map((k,i)=>RVKEY.includes(k)&&(you==='n'||D.moves[i].color===you)?i:-1).filter(i=>i>=0);const mo=rvMoment(D);if(mo&&!key.includes(mo.i))key.push(mo.i);
+ const wt=i=>(['brilliant','great'].includes(D.cls[i])?1:0)+(D.evs[i]&&D.evs[i+1]?Math.abs(wp(D.evs[i+1].e)-wp(D.evs[i].e)):0);if(key.length>8)key=key.sort((a,b)=>wt(b)-wt(a)).slice(0,8);key.sort((a,b)=>a-b);
+ const rows=CLORD.filter(k=>C.w[k]||C.b[k]||k==='brilliant'||k==='great'),mx=Math.max(1,...rows.map(k=>Math.max(C.w[k]||0,C.b[k]||0)));
+ const cell=(k,c)=>{const n=C[c][k]||0;return `<button type="button" class="avs-c ${c}" data-ck="${k}" data-cc="${c}"${n?'':' disabled'} aria-label="${CN[k]}, ${c==='w'?'brancas':'pretas'}: ${n}"><b>${n}</b><i><u style="--w:${(n/mx).toFixed(3)};background:${CCOL[k]}"></u></i></button>`};
+ const ph=(c,p)=>{const q=rvPhAcc(D,c,p);if(!q)return'<span class="mut">–</span>';const a=Math.round(q.a),k=p===0&&q.bk>=q.n*.8?'book':a>=92?'best':a>=82?'excellent':a>=68?'good':a>=52?'inaccuracy':a>=38?'mistake':'blunder';return `<span title="${CN[k]}">${ic(k)}<b>${a}%</b></span>`};
+ el.innerHTML=`<div class="avs"><header><button type="button" class="avs-b" id="avBack" aria-label="Analisar outra partida" title="Analisar outra partida">${icon('arrow-left')}</button><div><h2>${ttl}</h2>${op?`<p>${esc(op)}</p>`:''}</div><button type="button" class="avs-b" id="rvShare" aria-label="Compartilhar" title="Compartilhar">${icon('share-2')}</button></header>
+ <section class="avs-vs">${pl('w')}<span class="avs-sc">${sc[0]}<i></i>${sc[1]}</span>${pl('b')}</section>
+ <section class="avs-say"><img src="${MASCOT[V.m]||MASCOT.n}" alt="Fenrir"><p>${V.t}</p></section>
+ <section class="avs-g" id="avG" aria-label="Gráfico da partida: toque para abrir o lance"></section>
+ ${key.length?`<section class="avs-k"><h3>Momentos decisivos</h3><div class="avs-kr">${key.map((i,j)=>{const W=cwWhy(D,i),k=D.cls[i];return `<button type="button" class="avs-kc" data-mp="${i+1}" style="--d:${j}"><span class="avs-mb" data-mb="${i}"></span><span class="avs-kt">${ic(k)}<b>${avMvN(D,i)}${esc(D.moves[i].san)}</b></span><small>${esc(W&&W.short||CN[k])}</small></button>`}).join('')}</div></section>`:''}
+ <section class="avs-t"><h3>Lances</h3>${rows.map((k,j)=>`<div class="avs-r" style="--d:${j}">${cell(k,'w')}<span>${ic(k)}${CN[k]}</span>${cell(k,'b')}</div>`).join('')}</section>
+ <section class="avs-ph"><h3>Por fase</h3>${['Abertura','Meio-jogo','Final'].map((t,p)=>`<div>${ph('w',p)}<span>${t}</span>${ph('b',p)}</div>`).join('')}</section>
+ <p class="avs-ft">${esc(D.eng||'Stockfish')}${D.dpAvg?' · profundidade média '+D.dpAvg:''}${D.secs?' · '+Math.round(D.secs)+' s':''}${D.accSrc?' · precisão do '+esc(D.accSrc):' · precisão calibrada com partidas do Chess.com'}</p>
+ <footer><button type="button" class="btn pri lg" id="rvGo">${RV.started?'Continuar revisão':'Revisar partida'}</button>${mine.length&&you!=='n'?`<button type="button" class="btn ghost lg" id="rvDrill">${icon('brain')}Treinar ${mine.length} erro${mine.length>1?'s':''}</button>`:''}</footer></div>`;
+ const G=$('#avG'),dg=()=>{const w=G.clientWidth,h=G.clientHeight;if(w&&G._w!==w+'x'+h){G._w=w+'x'+h;G.innerHTML=avGraph(D,w,h,true)+'<span class="avs-tip" hidden></span><i class="avs-cur" hidden></i>'}};dg();if(AVX.ro)AVX.ro.disconnect();(AVX.ro=new ResizeObserver(dg)).observe(G);
+ const at=e=>{const r=G.getBoundingClientRect();return Math.max(1,Math.min(D.moves.length,Math.round((e.clientX-r.left)/r.width*(D.fens.length-1))))},tip=e=>{const p=at(e),t=G.querySelector('.avs-tip'),u=G.querySelector('.avs-cur'),k=D.cls[p-1];if(!t)return;t.hidden=u.hidden=false;t.innerHTML=`${ic(k)}<b>${avMvN(D,p-1)}${esc(D.moves[p-1].san)}</b> ${evTxt(D.evs[p].e)}`;const x=p/(D.fens.length-1)*G.clientWidth;u.style.transform=`translateX(${x}px)`;t.style.transform=`translateX(${Math.max(0,Math.min(G.clientWidth-t.offsetWidth,x-t.offsetWidth/2))}px)`};
+ const see=p=>{if(RVMOB.matches)return;const m=D.moves[p-1];bAn.arrows=[];bAn.badge=m?{sq:m.to,c:D.cls[p-1]}:null;bAn.set(D.fens[p],m&&[m.from,m.to]);const q=AN.ply;AN.ply=p;try{anShowEval()}finally{AN.ply=q}};let lp=-1;G.onpointermove=G.onpointerdown=e=>{tip(e);const p=at(e);if(p!==lp){lp=p;see(p)}};G.onpointerleave=()=>{lp=-1;G.querySelectorAll('.avs-tip,.avs-cur').forEach(x=>x.hidden=true);if($('#anRun').classList.contains('rvsum'))see(AN.ply)};G.onclick=e=>rvStart(at(e));
+ const go=()=>{el.querySelectorAll('.avs-arc .v').forEach(c=>c.style.strokeDashoffset=c.dataset.to);el.querySelectorAll('[data-acc]').forEach(e=>{const a=+e.dataset.acc;if(e.dataset.acc==='')return;const f=v=>e.textContent=v.toFixed(1).replace('.',',');if(avCalm())return f(a);const t0=performance.now(),st=t=>{const k=Math.min(1,(t-t0)/1100),q=1-Math.pow(1-k,3);f(a*q);if(k<1&&e.isConnected)requestAnimationFrame(st)};f(0);requestAnimationFrame(st)})};requestAnimationFrame(()=>requestAnimationFrame(go));
+ const mk=s=>{if(s._b)return;s._b=1;const i=+s.dataset.mb,m=D.moves[i],d=document.createElement('div');s.appendChild(d);try{const b=Board(d,{nocoord:true,nocheck:true,static:true});b.setFlip(you==='b');b.badge={sq:m.to,c:D.cls[i]};b.set(D.fens[i+1],[m.from,m.to],{anim:false});b.render()}catch(e){}};
+ const row=el.querySelector('.avs-kr');if(row){if(AVX.io)AVX.io.disconnect();AVX.io=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){AVX.io.unobserve(x.target);mk(x.target)}}),{rootMargin:'120px'});row.querySelectorAll('.avs-mb').forEach(s=>AVX.io.observe(s));row.onclick=e=>{const b=e.target.closest('[data-mp]');if(b)rvStart(+b.dataset.mp)}}
+ $('#rvGo').onclick=()=>rvStart();$('#rvShare').onclick=rvShare;$('#avBack').onclick=()=>$('#anNew').click();
+ const dr=$('#rvDrill');if(dr)dr.onclick=()=>{snd('click');RV.started=true;const r=$('#anRun');r.classList.remove('rvsum','an-entering');r.classList.add('rvdetail');$('#anTabs').hidden=false;anTab('moves');rvLay();AN.drill=mine;AN.drillI=0;drillNext()}}
+
+/* ---------- revisão: faixa de lances, motor ao vivo, atalhos ---------- */
+const AVX={io:null,ro:null,D:null,t:0,key:'',job:null,last:0};
+const avEngOn=()=>S.set.anEng==null?!IS_MOB:!!S.set.anEng;
+const avFen=()=>AN.var?AN.var.c.fen():AN.data&&AN.data.fens[AN.ply];
+$('#rvBar').insertAdjacentHTML('afterend',`<div id="avStrip"><div></div><button type="button" data-av="moves" aria-label="Lista de lances">${icon('list')}</button></div>
+ <div id="avEng"><div class="ave-h"><button type="button" class="ave-s" data-av="eng" role="switch" aria-label="Motor ao vivo"><i></i></button><b>Motor ao vivo</b><span id="avEd"></span><button type="button" class="ave-t" data-av="thr">${icon('crosshair')}Ameaça</button></div><div id="avEl"></div></div>`);
+$('#anPanes').insertAdjacentHTML('beforebegin',`<div id="avPh"><button type="button" data-av="close" aria-label="Voltar à revisão">${icon('chevron-left')}</button><b></b></div>`);
+$('#anRun .side').insertAdjacentHTML('beforeend',`<div id="avTools">${[['new','arrow-left','Nova'],['flip','arrow-up-down','Virar'],['play','play','Reproduzir'],['bot','swords','Jogar daqui'],['menu','ellipsis','Mais']].map(([a,i,l])=>`<button type="button" data-av="${a}" title="${l}">${icon(i)}<span>${l}</span></button>`).join('')}</div>`);
+$('#anCoach .cb').insertAdjacentHTML('beforeend','<div id="avChips"></div>');
+function avStrip(){const D=AN.data,b=$('#avStrip>div');if(!D||!D.done||!b)return;if(AVX.D!==D){AVX.D=D;b.innerHTML=D.moves.map((m,i)=>`${i%2?'':`<em>${i/2+1}</em>`}<button type="button" data-p="${i+1}">${RVKEY.includes(D.cls[i])?ic(D.cls[i]):''}${esc(m.san)}</button>`).join('')}
+ const o=b.querySelector('.on'),n=b.querySelector(`[data-p="${AN.ply}"]`);if(o!==n){if(o)o.classList.remove('on');if(n)n.classList.add('on')}if(!b.offsetParent)return;const x=n?n.offsetLeft-b.clientWidth/2+n.offsetWidth/2:0;b.scrollTo({left:x,behavior:RV.scrub||avCalm()?'auto':'smooth'})}
+function avSync(){const D=AN.data,run=$('#anRun'),bar=$('#rvBar'),ch=$('#avChips');if(!D||!bar)return;const pos=!!D.done&&!D.moves.length;run.classList.toggle('avpos',pos);run.classList.toggle('avvar',!!AN.var);run.classList.toggle('avon',avEngOn()||pos);
+ if(RVMOB.matches&&!bar.hidden&&!AN.retry){const end=AN.ply>=D.fens.length-1;bar.innerHTML=`<button type="button" class="rvb sq" data-av="menu" aria-label="Mais opções">${icon('ellipsis')}</button><button type="button" class="rvb sq" data-a="key" aria-label="Próximo momento-chave">${icon('skip-forward')}</button><button type="button" class="rvb sq" data-a="prev" aria-label="Anterior"${AN.ply<1?' disabled':''}>${icon('chevron-left')}</button><button type="button" class="rvb pri nx" data-a="next">${AN.ply?end?'Resumo':'Próximo':'Começar'}</button>`}
+ const i=AN.ply-1,k=i>=0&&D.done?D.cls[i]:'';let h='';if(RVMOB.matches&&k&&!AN.var&&!AN.retry&&!AN.drill){const err=RVERR.includes(k)&&(D.you==='n'||D.moves[i].color===D.you),best=RV.alt||!RVTOP.includes(k)&&D.evs[i]&&D.evs[i].best,b=(a,ic2,t,on)=>`<button type="button" data-avc="${a}"${on?' class="on"':''}>${icon(ic2)}${t}</button>`;h=(best?b('best','star',RV.alt?'Voltar':'Melhor',RV.alt):'')+(err?b('retry','rotate-ccw','Tentar'):'')+b('explain','lightbulb','Explicar',RV.exp)}if(ch._h!==h){ch._h=h;ch.innerHTML=h}
+ const sw=$('.ave-s');sw.setAttribute('aria-checked',avEngOn()||pos);avStrip();avLive()}
+/* linhas do motor: 3 variantes atualizadas ao vivo; qualquer outra busca tem prioridade */
+function avStop(){clearTimeout(AVX.t);AVX.key='';const E=POOL[0];for(let i=E.q.length-1;i>=0;i--)if(E.q[i].o.live)E.q.splice(i,1)[0].res(null);if(E.cur&&E.cur.o.live)try{E.send('stop')}catch(e){}}
+function avLines(fen,L,d){const el=$('#avEl');if(!el)return;$('#avEd').textContent=d?'profundidade '+d:'';const t=fen.split(' ')[1];const h=L.filter(Boolean).slice(0,3).map(l=>{const e=toW(l,t);return `<button type="button" data-u="${l.pv[0]}"><b class="${wp(e)>=.5?'':'bk'}">${evTxt(e)}</b><span>${esc(rvLineTxt(fen,l.pv,8))}</span></button>`}).join('');if(h)el.innerHTML=h}
+function avLive(){const D=AN.data,run=$('#anRun'),pos=D&&D.done&&!D.moves.length,on=(avEngOn()||pos)&&D&&D.done&&curView==='analise'&&!run.hidden&&!run.classList.contains('rvsum')&&!document.hidden&&!RV.scrub&&!AN.autoT;
+ const el=$('#avEl');if(!on||AN.retry){avStop();if(AN.retry&&el){$('#avEd').textContent='';el.innerHTML='<p>Linhas ocultas enquanto você procura o lance.</p>'}return}
+ const fen=avFen();if(AVX.key===fen)return;avStop();AVX.key=fen;const c=new Chess(fen);if(c.game_over()){$('#avEd').textContent='';el.innerHTML=`<p>${c.in_checkmate()?'Xeque-mate.':'Partida empatada nesta posição.'}</p>`;return}
+ const ev=AN.var?null:D.evs[AN.ply],s=fen.split(' ')[1]==='w'?1:-1;if(ev&&ev.lines&&ev.lines[0])avLines(fen,ev.lines.map(l=>l&&l.pv&&l.pv[0]?{t:l.e.m!=null?'mate':'cp',v:s*(l.e.m!=null?l.e.m:l.e.cp),pv:l.pv}:null),ev.dp);else{$('#avEd').textContent='';el.innerHTML='<p>Calculando…</p>'}
+ const d0=ev&&ev.dp||0;AVX.t=setTimeout(async()=>{const E=POOL[0];if(!await E.start()||AVX.key!==fen)return;E.search(fen,{live:true,multipv:3,depth:40,movetime:IS_MOB?6e3:2e4,on:(L,d)=>{const n=performance.now();if(AVX.key!==fen||d<Math.min(d0,16)||n-AVX.last<220)return;AVX.last=n;avLines(fen,L,d)}}).then(r=>{if(r&&AVX.key===fen&&r.dp>=Math.min(d0,16))avLines(fen,r.lines,r.dp)})},RVMOB.matches?420:240)}
+async function avThreat(){const fen=avFen();if(!fen)return;const f=fen.split(' ');if(new Chess(fen).in_check()){toast('O rei está em xeque','A ameaça já está no tabuleiro','info');return}f[1]=f[1]==='w'?'b':'w';f[3]='-';const g=f.join(' ');let c;try{c=new Chess(g);if(c.game_over())throw 0}catch(e){toast('Sem ameaça clara','','info');return}
+ avStop();const E=POOL[0];if(!await E.start())return;const r=await E.search(g,{depth:16,movetime:600});if(avFen()!==fen||!r||!r.best)return;bAn.arrows=[...bAn.arrows.filter(a=>a[2]!=='#e5533f'),[r.best.slice(0,2),r.best.slice(2,4),'#e5533f',0,1]];bAn.render();snd('pop');toast('Ameaça: '+san(g,r.best),'É o que o adversário jogaria se fosse a vez dele','info');avLive()}
+function avBot(){const fen=avFen();if(!fen)return;if(new Chess(fen).game_over()){toast('Partida encerrada','Escolha uma posição anterior','info');return}const B=botById(PL.bot);const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><h2 style="margin-top:0">Jogar desta posição</h2><p class="mut" style="margin:0 0 14px">Contra ${esc(B.n)}${B.e?' ('+B.e+')':''}. Vez das ${fen.split(' ')[1]==='w'?'brancas':'pretas'}.</p><div class="avb"><button class="btn lg" data-c="w">Jogar de brancas</button><button class="btn lg" data-c="b">Jogar de pretas</button></div>`,'avmenu');
+ M.el.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;M.close();anAuto(false);avStop();rvHush();PL.cup=null;PL.fr=null;location.hash='jogar';setTimeout(()=>startGame(false,fen,null,b.dataset.c),120)})}
+function avPgn(){const D=AN.data,c=new Chess();for(const[k,v]of Object.entries(D.H||{}))if(v)c.header(k,v);if(D.H&&D.H.FEN)try{c.load(D.H.FEN)}catch(e){}D.moves.forEach(m=>c.move(m.san));return c.pgn()}
+function avPane(t){const r=$('#anRun');if(!t){delete r.dataset.pane;return}r.dataset.pane=t;$('#avPh b').textContent={moves:'Lances',key:'Momentos decisivos',exp:'Partidas de mestres'}[t];anTab(t)}
+function avMenu(){const D=AN.data,mob=RVMOB.matches,mv=D.moves.length,sw=(a,i,t,on)=>`<button type="button" class="avm-r" data-m="${a}" role="switch" aria-checked="${on}">${icon(i)}<span>${t}</span><i></i></button>`,ac=(a,i,t,k)=>`<button type="button" class="avm-r" data-m="${a}">${icon(i)}<span>${t}</span>${k&&!mob?`<kbd>${k}</kbd>`:''}</button>`,sp=S.set.anSpd||3.4;
+ const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><h2 style="margin-top:0">Opções da análise</h2>
+ ${mob&&mv?`<div class="avm-t">${[['sum','chart-line','Resumo'],['moves','list','Lances'],['key','target','Momentos'],['exp','book-open','Mestres']].map(([a,i,t])=>`<button type="button" data-m="t-${a}">${icon(i)}${t}</button>`).join('')}</div>`:''}
+ ${sw('eng','cpu','Motor ao vivo',avEngOn())}${sw('arw','zap','Setas no tabuleiro',S.set.anArw!==false)}${sw('voz','volume-2','Voz do Fenrir',S.set.rvVoice!==false)}
+ ${mv?`<div class="avm-r">${icon('play')}<span>Reproduzir</span><div class="avm-s">${[[1.5,'Rápido'],[3.4,'Normal'],[6,'Lento']].map(([v,t])=>`<button type="button" data-spd="${v}"${v===sp?' class="on"':''}>${t}</button>`).join('')}</div></div>`:''}
+ ${ac('thr','crosshair','Mostrar ameaça','T')}${ac('bot','swords','Jogar daqui contra um bot')}${ac('flip','arrow-up-down','Virar tabuleiro','F')}${ac('fen','copy','Copiar posição (FEN)')}${mv?ac('pgn','clipboard-paste','Copiar partida (PGN)')+ac('dl','download','Baixar PGN'):''}${ac('set','palette','Aparência do tabuleiro')}${ac('new','arrow-left','Analisar outra partida')}`,'avmenu');
+ M.el.addEventListener('click',e=>{const s=e.target.closest('[data-spd]');if(s){S.set.anSpd=+s.dataset.spd;save();snd('click');M.close();RV.started=true;anAuto(true);return}const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;snd('click');
+  if(b.getAttribute('role')==='switch'){if(m==='eng')avDo('eng');else if(m==='arw'){S.set.anArw=S.set.anArw===false;save();if(!AN.var)anShow()}else $('#rvMute').click();b.setAttribute('aria-checked',m==='eng'?avEngOn():m==='arw'?S.set.anArw!==false:S.set.rvVoice!==false);return}
+  M.close();if(m==='t-sum')rvSumOpen(),rvSumBuild(D);else if(m.startsWith('t-'))avPane(m.slice(2));else if(m==='fen')copyTxt(avFen(),'Posição copiada');else if(m==='pgn')copyTxt(avPgn(),'Partida copiada');else if(m==='dl')$('#rvMore [data-pgn]').click();else if(m==='set')document.querySelector('#anRun [data-settings]').click();else avDo(m)})}
+function avDo(a){if(a==='menu')avMenu();else if(a==='new')$('#anNew').click();else if(a==='flip')$('#anFlip').click();else if(a==='play'){RV.started=true;anAuto(!AN.autoT)}else if(a==='bot')avBot();else if(a==='thr')avThreat();else if(a==='close')avPane();else if(a==='moves')avPane('moves');else if(a==='eng'){S.set.anEng=!avEngOn();save();AVX.key='';if(!S.set.anEng){$('#avEd').textContent='';$('#avEl').innerHTML=''}avSync();rvLay()}}
+$('#anRun').addEventListener('click',e=>{const a=e.target.closest('[data-av]');if(a){e.stopPropagation();snd('click');avDo(a.dataset.av);return}const c=e.target.closest('[data-avc]');if(c){e.stopPropagation();snd('click');RV.started=true;c.dataset.avc==='best'?rvBest():c.dataset.avc==='retry'?anRetryFn():rvExplain();avSync();return}
+ const p=e.target.closest('#avStrip [data-p]');if(p){RV.started=true;AN.ply=+p.dataset.p;anShow();return}const u=e.target.closest('#avEl [data-u]');if(u){const v=u.dataset.u;anVarMove(v.slice(0,2),v.slice(2,4),v[4]);return}if(e.target.closest('#anKey [data-p],#anMoves [data-p]')&&$('#anRun').dataset.pane)avPane()});
+{const _p=rvPost;rvPost=function(){_p.apply(this,arguments);avSync()};const _b=rvBarSet;rvBarSet=function(){_b.apply(this,arguments);avSync()};const _v=varDraw;varDraw=function(){_v.apply(this,arguments);avSync()};
+ const _a=rvArrows;rvArrows=function(){_a.apply(this,arguments);if(S.set.anArw===false)bAn.arrows=[]};const _u=anAuto;anAuto=function(){_u.apply(this,arguments);const b=$('#avTools [data-av=play]');if(b)b.innerHTML=icon(AN.autoT?'pause':'play')+`<span>${AN.autoT?'Pausar':'Reproduzir'}</span>`;avLive()};
+ const _s=rvSumOpen;rvSumOpen=function(){avPane();_s.apply(this,arguments);avStop();rvSumBuild(AN.data)};const _r=rvStart;rvStart=function(){avPane();_r.apply(this,arguments);setTimeout(anMvScroll,120)};const _t=startAnalysis;startAnalysis=function(){avStop();avPane();return _t.apply(this,arguments)}}
+$('#anNew').addEventListener('click',()=>{avStop();avPane();try{anHist()}catch(e){}});addEventListener('hashchange',()=>{if(!/analise/.test(location.hash)){avStop();anAuto(false)}else setTimeout(avLive,80)});document.addEventListener('visibilitychange',()=>avLive());
+document.addEventListener('keydown',e=>{const r=$('#anRun');if(curView!=='analise'||r.hidden||r.classList.contains('rvsum')||!AN.data||!AN.data.done||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('.modalbg'))return;const k=e.key.toLowerCase(),A={f:()=>avDo('flip'),t:avThreat,e:()=>avDo('eng'),b:rvBest,m:rvKey};if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();avDo('play')}else if(A[k]&&(AN.data.moves.length||'fte'.includes(k)))A[k]()});
+
+/* ---------- entrada: montar posição ---------- */
+const AP={P:null,tool:'wQ',turn:'w',b:null};
+function apFen(){const o={...ED};Object.assign(ED,{P:AP.P,turn:AP.turn});try{return{fen:edFen(),err:edCheck()}}finally{Object.assign(ED,o)}}
+function apDraw(from){const r=apFen();AP.b.set(r.fen,null,{anim:false});$('#apErr').textContent=r.err;$('#apGo').disabled=!!r.err;if(from!=='fen')$('#apFen').value=r.fen;setSeg('#apTurn','c',AP.turn);$$('#apPal button').forEach(b=>b.classList.toggle('on',b.dataset.ep===AP.tool))}
+function apOpen(){if(!AP.b){$('#apPal').innerHTML=['w','b'].map(c=>['K','Q','R','B','N','P'].map(t=>`<button type="button" data-ep="${c+t}" aria-label="${pcN(t.toLowerCase())} ${c==='w'?'branco':'preto'}"><i data-p="${c+t}"></i></button>`).join('')).join('')+`<button type="button" data-ep="x" aria-label="Apagar">${icon('eraser')}</button>`;
+  AP.P=parseFen(edPreset.ini+' w - - 0 1');AP.b=mkBoard($('#apB'),{nocheck:true,onClick:sq=>{if(AP.tool==='x'||AP.P[sq]===AP.tool)delete AP.P[sq];else AP.P[sq]=AP.tool;snd('move');apDraw()}})}apDraw()}
+$('#anPos').addEventListener('click',e=>{const p=e.target.closest('[data-ep]'),r=e.target.closest('[data-epre]'),t=e.target.closest('#apTurn [data-c]');if(p){AP.tool=p.dataset.ep;snd('click');apDraw()}else if(r){AP.P=parseFen(edPreset[r.dataset.epre]+' w - - 0 1');AP.turn='w';snd('click');apDraw()}else if(t){AP.turn=t.dataset.c;snd('click');apDraw()}else if(e.target.closest('#apFlip')){AP.b.setFlip(!AP.b.flip);snd('click')}
+ else if(e.target.closest('#apGo')){const x=apFen();if(x.err)return;snd('click');AN.noRec=true;setYou('n');startAnalysis('','n',x.fen)}});
+$('#apFen').addEventListener('input',e=>{const v=e.target.value.trim().split(/\s+/);let ok=false;try{ok=/^([pnbrqkPNBRQK1-8]+\/){7}[pnbrqkPNBRQK1-8]+$/.test(v[0])}catch(x){}if(!ok){$('#apErr').textContent='FEN incompleta.';$('#apGo').disabled=true;return}AP.P=parseFen(v[0]+' w - - 0 1');AP.turn=v[1]==='b'?'b':'w';apDraw('fen')});
+/*==AV:END==*/
 
 /* ======================= OPENINGS ======================= */
 const OP={o:null,li:0,mode:'learn',c:null,idx:0,line:[],err:0,busy:false,tries:0,tok:0};
@@ -4216,7 +4306,7 @@ $('#pfYes').onclick=()=>{const set=S.set;S=clone(DEF);S.set=set;S.rst=Date.now()
 const XS={site:'chesscom',n:50,per:'all',depth:15,tok:0};
 const XKEY='bc_xcache';let XC={};try{XC=JSON.parse(localStorage.getItem(XKEY)||'{}')}catch(e){XC={}}
 const xcSave=()=>{const ks=Object.keys(XC);if(ks.length>6000){ks.sort((a,b)=>(XC[a].d||'').localeCompare(XC[b].d||''));ks.slice(0,ks.length-6000).forEach(k=>delete XC[k])}const recent=ks.slice().sort((a,b)=>(XC[b].d||'').localeCompare(XC[a].d||''));recent.forEach((k,i)=>{const g=XC[k];if(g&&g.pgn&&i>250&&!(g.cnt&&(g.cnt.brilliant||g.cnt.great)))delete g.pgn});try{localStorage.setItem(XKEY,JSON.stringify(XC))}catch(e){try{for(const k in XC)delete XC[k].pgn;localStorage.setItem(XKEY,JSON.stringify(XC))}catch(_){}}};
-seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m==='prof';if(d.m==='prof'&&S.xray&&!$('#xOut').children.length)renderXray(S.xray);if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xAccs();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
+seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m!=='game';$('#anPos').hidden=d.m!=='pos';if(d.m==='pos')apOpen();if(d.m==='prof'&&S.xray&&!$('#xOut').children.length)renderXray(S.xray);if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xAccs();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
 seg('#xSite',d=>{XS.site=d.s;xLink();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')});seg('#xN',()=>{XS.n=50;setSeg('#xN','n','50')});seg('#xPer',d=>{XS.per=d.p;xLink()});
 const perStart=()=>{const d=new Date();const m={'1m':0,'3m':2,'6m':5,'12m':11}[XS.per];if(m==null)return null;return new Date(d.getFullYear(),d.getMonth()-m,1)};
 const xLink=()=>{const u=$('#xUser').value.trim();const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0');const st=perStart();
@@ -4225,7 +4315,7 @@ $('#xUser').oninput=xLink;
 $('#xDl').onclick=e=>{if(!$('#xUser').value.trim()){e.preventDefault();$('#xMsg').innerHTML='<span style="color:var(--red)">Digite seu usuário primeiro.</span>'}};
 $('#xFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const tx=String(r.result);const ms=tx.match(/\[Site "([^"]*)"/);if(ms&&typeof XS!=='undefined'){if(/lichess/i.test(ms[1]))XS.site='lichess';else if(/chess\.com/i.test(ms[1]))XS.site='chesscom'}runXray(tx,$('#xUser').value.trim())};r.readAsText(f);e.target.value=''};
 $('#pgnIn').addEventListener('input',()=>{$('#anMulti').hidden=($('#pgnIn').value.match(/\[Event /g)||[]).length<2});
-$('#anMulti').onclick=()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=true;runXray($('#pgnIn').value,'')};
+$('#anMulti').onclick=()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true;runXray($('#pgnIn').value,'')};
 async function bcFetchXBatch(u,cursor,site){
  const st=perStart(),since=st?st.getTime():0,ps=[];
  const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error(r.status===404?'Conta não encontrada.':'Não foi possível consultar o serviço ('+r.status+').');return r};
@@ -4339,7 +4429,7 @@ function xLive(g,G,n){const L=$('#xLive');if(!L)return;if(G.length===1)L.innerHT
  while(L.children.length>200)L.lastChild.remove();$('#xLN').textContent=`${G.length} de ${n}`;
  const br=G.reduce((a,x)=>a+(x.cnt.brilliant||0),0),bl=G.reduce((a,x)=>a+(x.cnt.blunder||0),0),ac=Math.round(G.reduce((a,x)=>a+(x.acc||0),0)/G.length),w=G.filter(x=>x.res==='w').length;
  $('#xLS').innerHTML=`<div><b>${br}</b><span>brilhantes</span></div><div><b>${ac}%</b><span>precisão média</span></div><div><b>${w}/${G.length}</b><span>vitórias</span></div><div><b>${bl}</b><span>gafes</span></div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('#xLive [data-xg]');if(!b)return;const g=XC[b.dataset.xg];if(!g||!g.pgn)return;const go=()=>{AN.pending={pgn:g.pgn,you:g.you,noRec:true,xg:g.gid};setSeg('#anMode','m','game');$('#anProf').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()};
+document.addEventListener('click',e=>{const b=e.target.closest('#xLive [data-xg]');if(!b)return;const g=XC[b.dataset.xg];if(!g||!g.pgn)return;const go=()=>{AN.pending={pgn:g.pgn,you:g.you,noRec:true,xg:g.gid};setSeg('#anMode','m','game');$('#anProf').hidden=$('#anPos').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()};
  const M=modal(`<div class="big" style="font-size:22px">Abrir esta partida?</div><p class="sub">O Raio-X pausa enquanto você vê a partida. Tudo que já foi analisado fica salvo e não é refeito.</p><div class="row"><button class="btn pri" style="flex:1" id="xoY">Abrir</button><button class="btn" style="flex:1" data-close>Continuar analisando</button></div>`);M.el.querySelector('#xoY').onclick=()=>{M.close();XS.tok++;POOL.forEach(x=>x.cancel());xPill(0,0);go()}});
 /* pílulas flutuantes (Raio-X e análise): arrastáveis, posição salva; padrão escolhe o canto que menos tampa botões. Segurar 0,7 s sem mexer restaura */
 function pillDrag(el,key){
@@ -4469,11 +4559,11 @@ function pfPinCard(){const k=S.xpin,r=k&&S.xs&&S.xs[k];let el=$('#pfPin');if(!r)
  if(!el){el=document.createElement('div');el.id='pfPin';el.className='card xpf';el.style.marginBottom='14px';const t=$('#pfTrophy');if(!t)return;t.closest('.card').before(el)}
  const pf=r.pf;el.innerHTML=`${xAvH(pf,r.user)}<div class="xpfi"><span class="small mut">Conta em destaque</span><div class="row" style="gap:8px;align-items:center">${pf&&pf.title?`<span class="xttl">${esc(pf.title)}</span>`:''}<b class="xpfn">${esc(pf?pf.n:r.user)}</b><span class="tag">${r.site==='lichess'?'Lichess':'Chess.com'}</span></div>
  <div class="row xpfr"><span>${ic('brilliant',18)}<b>${r.cnt.brilliant}</b> brilhantes</span><span><b>${r.acc}%</b> precisão</span><span><b>${r.n}</b> partidas</span>${(pf&&pf.r||[]).slice(0,2).map(([n,v])=>`<span><b>${v}</b> ${n}</span>`).join('')}</div></div>
- <div class="xpfb"><a class="btn sm" href="${esc(pf?pf.url:'#')}" target="_blank" rel="noopener">${icon('external-link')}Perfil oficial</a><button class="btn sm" data-xacc="${esc(k)}" onclick="location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=true},50)">${icon('scan-search')}Ver Raio-X</button><button class="btn sm" data-xre="${esc(k)}">${icon('refresh-cw')}Reanalisar</button></div>`;
+ <div class="xpfb"><a class="btn sm" href="${esc(pf?pf.url:'#')}" target="_blank" rel="noopener">${icon('external-link')}Perfil oficial</a><button class="btn sm" data-xacc="${esc(k)}" onclick="location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true},50)">${icon('scan-search')}Ver Raio-X</button><button class="btn sm" data-xre="${esc(k)}">${icon('refresh-cw')}Reanalisar</button></div>`;
  if(!pf)xPf(r.site,r.user).then(p=>{if(p)pfPinCard()})}
 function xAccs(){const el=$('#xAccs');if(!el)return;const L=Object.entries(S.xs||{}).sort((a,b)=>b[1].at-a[1].at);if(!L.length){el.innerHTML='';return}
  el.innerHTML=`<span class="small mut">Contas já analisadas</span><div class="row" style="gap:6px;margin-top:6px">${L.map(([k,r])=>`<button class="xacc" data-xacc="${esc(k)}">${xAvH(r.pf,r.user,'xaccav')}<span class="xacct"><b>${esc(r.pf?r.pf.n:r.user)}</b><span>${r.site==='lichess'?'Lichess':'Chess.com'} · ${r.n} partidas</span></span><span class="xaccbr">${ic('brilliant',16)}<b>${(r.cnt&&r.cnt.brilliant)||0}</b></span><span class="xaccre" data-xre="${esc(k)}" title="Reanalisar (só as partidas novas)">${icon('refresh-cw')}</span></button>`).join('')}</div>`}
-function xRe(k){const r=(S.xs||{})[k];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;xLink();location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=true;XS.quick=true;$('#xAuto').click();toast('Reanalisando '+r.user,'Partidas já analisadas não são refeitas, só as novas','info')},80)}
+function xRe(k){const r=(S.xs||{})[k];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;xLink();location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true;XS.quick=true;$('#xAuto').click();toast('Reanalisando '+r.user,'Partidas já analisadas não são refeitas, só as novas','info')},80)}
 document.addEventListener('click',e=>{const re=e.target.closest('[data-xre]');if(re){e.stopPropagation();xRe(re.dataset.xre);return}const b=e.target.closest('[data-xacc]');if(!b)return;const r=(S.xs||{})[b.dataset.xacc];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;xLink();renderXray(r);$('#xOut').scrollIntoView({behavior:'smooth',block:'start'})});
 function renderXray(R){setTimeout(()=>{xPfCard(R);window.bcXrayPanel?.(R,()=>bcContinueXray(R))},0);const out=$('#xOut');const G=(R.gids||[]).map(id=>XC[id]).filter(Boolean);const tot=CL.reduce((a,k)=>a+R.cnt[k],0)||1;const tcK=tc=>{if(!tc||tc==='-')return '';if(tc.includes('/'))return 'daily';const[b,i]=tc.split('+').map(Number);const t=(b||0)+40*(i||0);return t<180?'bullet':t<600?'blitz':'rapid'};const TCN={bullet:'Bala',blitz:'Blitz',rapid:'Rápida',daily:'Diária'};
  const byTc={};G.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||'')).forEach(g=>{const k=tcK(g.tc);if(!k||!g.elo)return;(byTc[k]=byTc[k]||[]).push(g.elo)});const tcs=Object.entries(byTc).sort((a,b)=>b[1].length-a[1].length);const ES=tcs.length?tcs[0][1]:R.elo,mainTc=tcs.length?TCN[tcs[0][0]]:'';
@@ -4495,7 +4585,7 @@ function renderXray(R){setTimeout(()=>{xPfCard(R);window.bcXrayPanel?.(R,()=>bcC
  let only=false;drawGames(false);$('#xOnlyBr').onclick=()=>{only=!only;$('#xOnlyBr').classList.toggle('on',only);snd('click');drawGames(only)};
  const best=R.months.slice().sort((a,b)=>b.br-a.br)[0],fav=R.ops[0];const c=Coach($('#xCoach2'),'pipo','Fenrir');
  c.say(`<b>Raio-X de ${esc(R.u)}</b> (${perTxt}): ${R.n} partidas, <b>${R.cnt.brilliant} brilhante${R.cnt.brilliant===1?'':'s'}</b> e ${R.cnt.great} ótimo${R.cnt.great===1?'':'s'}, precisão média de <b>${R.acc}%</b>.${best&&best.br?` Seu melhor mês foi <b>${mLabel(best.k)}</b>, com ${best.br} brilhante${best.br>1?'s':''}.`:''}${fav?` Abertura mais jogada: <b>${esc(fav.n)}</b> (${fav.sc}% de aproveitamento).`:''}`,R.cnt.brilliant?'w':'h','good');
- out.onclick=e=>{const b=e.target.closest('[data-xg]');if(!b)return;const g=XC[b.dataset.xg];if(g&&!g.pgn){toast('Partida antiga sem cópia salva','Analise de novo pelo Raio-X para abrir','info');return}if(g&&g.pgn){const first=g.best&&g.best.find(x=>x[0]==='brilliant');AN.pending={pgn:g.pgn,you:g.you,ply:first?first[1]:0,noRec:!R.mine,xg:g.gid};setSeg('#anMode','m','game');$('#anProf').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()}}}
+ out.onclick=e=>{const b=e.target.closest('[data-xg]');if(!b)return;const g=XC[b.dataset.xg];if(g&&!g.pgn){toast('Partida antiga sem cópia salva','Analise de novo pelo Raio-X para abrir','info');return}if(g&&g.pgn){const first=g.best&&g.best.find(x=>x[0]==='brilliant');AN.pending={pgn:g.pgn,you:g.you,ply:first?first[1]:0,noRec:!R.mine,xg:g.gid};setSeg('#anMode','m','game');$('#anProf').hidden=$('#anPos').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()}}}
 
 /* ======================= CONTA / NUVEM / RANKING ======================= */
 const CLD={pth:id=>CLD.fs?`saves/${id||CLD.id}`:`data/users/${id||CLD.id}/profile2`,db:null,user:null,id:null,me:null,q:Promise.resolve(),tried:false,seenT:0,authState:'idle',error:''};
@@ -4733,7 +4823,7 @@ function admPlayers(P){P.innerHTML=`<section class="adm-sec"><div class="adm-row
  P.querySelector('#apQ').oninput=admPlayersDraw;admRank().then(admPlayersDraw)}
 function admPlayersDraw(){const L=$('#apL');if(!L||!ADM.rank)return;if(L.querySelector('.ap-form'))return;const qv=($('#apQ')&&$('#apQ').value||'').toLowerCase();const on=new Set((LIVE.peers||[]).map(p=>p.by||(p.presence&&p.presence.id)).filter(Boolean));
  const R=ADM.rank.filter(r=>!qv||r.nick.toLowerCase().includes(qv));L.innerHTML='';if(!R.length){L.innerHTML=`<p class="small mut">${ADM.rank.length?'Ninguém com esse nome.':LIVE.db?'Ninguém no ranking ainda.':'Ranking indisponível aqui.'}</p>`;return}
- R.slice(0,150).forEach((r,i)=>{const e=document.createElement('div');e.className='ap-r';e.innerHTML=`<span class="ap-pos">${ADM.rank.indexOf(r)+1}</span><span class="ap-av"><img alt=""><i class="${on.has(r.id)?'on':''}"></i></span><span class="ap-nm"><b></b><span class="small mut">Nv ${r.lvl} · ${r.xp} XP · ${ic('brilliant',14)} ${r.br}</span></span><span class="ap-act"><button class="btn sm ghost" data-g="xp" title="Dar XP">${icon('zap')}<span>XP</span></button><button class="btn sm ghost" data-g="title" title="Dar título">${icon('crown')}<span>Título</span></button><button class="btn sm ghost" data-g="msg" title="Mandar recado">${icon('message-square')}<span>Recado</span></button></span>`;
+ R.slice(0,150).forEach((r,i)=>{const e=document.createElement('div');e.className='ap-r';e.innerHTML=`<span class="ape-pos">${ADM.rank.indexOf(r)+1}</span><span class="ape-av"><img alt=""><i class="${on.has(r.id)?'on':''}"></i></span><span class="ape-nm"><b></b><span class="small mut">Nv ${r.lvl} · ${r.xp} XP · ${ic('brilliant',14)} ${r.br}</span></span><span class="ape-act"><button class="btn sm ghost" data-g="xp" title="Dar XP">${icon('zap')}<span>XP</span></button><button class="btn sm ghost" data-g="title" title="Dar título">${icon('crown')}<span>Título</span></button><button class="btn sm ghost" data-g="msg" title="Mandar recado">${icon('message-square')}<span>Recado</span></button></span>`;
   e.querySelector('img').src=r.pic;e.querySelector('b').textContent=r.nick+(r.id===CLD.id?' (você)':'');e.querySelector('.ap-act').onclick=ev=>{const b=ev.target.closest('[data-g]');if(b)admGiftForm(e,r,b.dataset.g)};L.appendChild(e)})}
 function admGiftForm(row,r,k){$$('.ap-form').forEach(x=>x.remove());const f=document.createElement('div');f.className='ap-form';const lab={xp:'Quanto XP?',title:'Título (até 28 letras)',msg:'Recado (até 240 letras)'}[k];
  f.innerHTML=`<label class="f"></label><div class="adm-row" style="margin:0">${k==='xp'?`<div class="adm-chips">${[50,100,250,500,1000].map(n=>`<button data-n="${n}">+${n}</button>`).join('')}</div><input type="number" min="1" max="100000" value="100" style="max-width:110px">`:`<input type="text" maxlength="${k==='title'?28:240}" style="flex:1">`}<button class="btn sm ghost" data-x>${icon('x')}</button><button class="btn sm pri" data-ok>${icon('gift')}Enviar</button></div>`;
@@ -5907,13 +5997,13 @@ let COINT=0;function coinSnd(){try{if(S.set.sound==='mudo')return;const now=perf
 {const _gx=gainXP;gainXP=function(n){if(n>0)coinSnd();return _gx.apply(this,arguments)}}
 
 /* ---- 1. home: Raio-X, puzzle do dia jogável ---- */
-function xGo(site,u,run){location.hash='analise';setTimeout(()=>{if($('#anRun')&&!$('#anRun').hidden&&$('#anNew'))$('#anNew').click();const b=$('#anMode [data-m="prof"]');if(b&&!b.classList.contains('on'))b.click();else{$('#anProf').hidden=false;$('#anGame').hidden=true}
+function xGo(site,u,run){location.hash='analise';setTimeout(()=>{if($('#anRun')&&!$('#anRun').hidden&&$('#anNew'))$('#anNew').click();const b=$('#anMode [data-m="prof"]');if(b&&!b.classList.contains('on'))b.click();else{$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true}
  if(site){XS.site=site;setSeg('#xSite','s',site)}if(u!=null&&u!=='')$('#xUser').value=u;try{xLink();xAccs();xMineSync()}catch(e){}
  if(run&&$('#xUser').value.trim()){$('#xAuto').click()}else{const k=(site||XS.site)+':'+String(u||'').toLowerCase();if(u&&S.xs&&S.xs[k]){try{renderXray(S.xs[k])}catch(e){}}if(!SMALLDEV||!u)$('#xUser').focus()}window.scrollTo(0,0)},90)}
 function homeXr(){const el=$('#homeXr');if(!el)return;const xs=S.xs||{},ks=Object.keys(xs).sort((a,b)=>(xs[b].at||0)-(xs[a].at||0)),last=ks[0]&&xs[ks[0]];
  const site=(last&&last.site)||XS.site||'chesscom',u=(S.myAcc&&S.myAcc[site])||(last&&last.user)||'';
  el.innerHTML=`<div class="hxr-l"><small>Raio-X da sua conta</small><b>Seus brilhantes, sua precisão e onde você perde pontos.</b><span>Partidas do Chess.com ou do Lichess, analisadas aqui mesmo, de graça.</span></div>
- <form class="hxr-f" id="hxrF" autocomplete="off"><div class="seg" id="hxrSite"><button type="button" data-s="chesscom" class="${site==='chesscom'?'on':''}">Chess.com</button><button type="button" data-s="lichess" class="${site==='lichess'?'on':''}">Lichess</button></div><div class="hxr-in"><input type="text" id="hxrU" placeholder="Seu nickname" autocapitalize="off" spellcheck="false" aria-label="Nickname" value="${esc(u)}"><button class="btn pri" type="submit">${icon('scan-search')}Fazer Raio-X</button></div>${last?`<div class="hxr-last small mut">Último: <b>${esc(last.user)}</b> · ${last.n} partidas · ${last.acc}% de precisão · ${(last.cnt&&last.cnt.brilliant)||0} brilhantes<button type="button" class="lnk" id="hxrOpen">Reabrir</button></div>`:''}</form>`;
+ <form class="hxr-f" id="hxrF" autocomplete="off"><div class="seg" id="hxrSite"><button type="button" data-s="chesscom" class="${site==='chesscom'?'on':''}">Chess.com</button><button type="button" data-s="lichess" class="${site==='lichess'?'on':''}">Lichess</button></div><div class="hxr-in"><input type="text" id="hxrU" placeholder="Seu nickname" autocapitalize="off" spellcheck="false" aria-label="Nome de usuário" value="${esc(u)}"><button class="btn pri" type="submit">${icon('scan-search')}Fazer Raio-X</button></div>${last?`<div class="hxr-last small mut">Último: <b>${esc(last.user)}</b> · ${last.n} partidas · ${last.acc}% de precisão · ${(last.cnt&&last.cnt.brilliant)||0} brilhantes<button type="button" class="lnk" id="hxrOpen">Reabrir</button></div>`:''}</form>`;
  let st=site;el.querySelector('#hxrSite').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;st=b.dataset.s;el.querySelectorAll('#hxrSite button').forEach(x=>x.classList.toggle('on',x===b));snd('click');const m=S.myAcc&&S.myAcc[st];if(m)el.querySelector('#hxrU').value=m};
  el.querySelector('#hxrF').onsubmit=e=>{e.preventDefault();const v=el.querySelector('#hxrU').value.trim();if(!v){el.querySelector('#hxrU').focus();toast('Digite o nickname','Da sua conta do Chess.com ou do Lichess','info');return}snd('click');xGo(st,v,true)};
  const o=el.querySelector('#hxrOpen');if(o)o.onclick=()=>{snd('click');xGo(last.site,last.user,false)}}
@@ -6439,7 +6529,7 @@ async function pfLook(site,u){u=String(u||'').trim();if(!/^[A-Za-z0-9_-]{2,30}$/
   return{site,n:j.username,name:pf.realName||[pf.firstName,pf.lastName].filter(Boolean).join(' '),title:j.title||'',av:'',cc:String(pf.flag||pf.country||'').toUpperCase().slice(0,2),url:j.url||('https://lichess.org/@/'+j.username),r:[['Rápida',rt('rapid')],['Blitz',rt('blitz')],['Bala',rt('bullet')],['Clássica',rt('classical')]].filter(x=>x[1])}}
  const base='https://api.chess.com/pub/player/'+encodeURIComponent(u.toLowerCase());const r=await fetch(base);if(r.status===404)throw new Error('404');if(!r.ok)throw new Error('net');const a=await r.json();let b={};try{b=await (await fetch(base+'/stats')).json()}catch(e){}
  const lr=k=>b[k]&&b[k].last&&b[k].last.rating;return{site,n:a.username||u,name:a.name||'',title:a.title||'',av:a.avatar||'',cc:String(a.country||'').split('/').pop().toUpperCase(),url:a.url||('https://www.chess.com/member/'+u),r:[['Rápida',lr('chess_rapid')],['Blitz',lr('chess_blitz')],['Bala',lr('chess_bullet')],['Diária',lr('chess_daily')]].filter(x=>x[1])}}
-function pfSearchPanel(B,M,back){let site='chesscom';B.innerHTML=`<button class="onback" type="button">${icon('chevron-left')}Voltar</button><div class="pfs"><p class="small mut" style="margin:0 0 10px">Digite só o nickname. Mostro foto, país e rating reais, direto da API pública do site.</p><form class="acct" id="pfsF" autocomplete="off"><div class="seg" id="pfsSite"><button type="button" class="on" data-s="chesscom">Chess.com</button><button type="button" data-s="lichess">Lichess</button></div><input type="text" id="pfsU" placeholder="nickname" autocapitalize="off" spellcheck="false" aria-label="Nickname"><button class="btn pri" type="submit">${icon('search')}Buscar</button></form><div id="pfsOut"></div></div>`;
+function pfSearchPanel(B,M,back){let site='chesscom';B.innerHTML=`<button class="onback" type="button">${icon('chevron-left')}Voltar</button><div class="pfs"><p class="small mut" style="margin:0 0 10px">Digite só o nickname. Mostro foto, país e rating reais, direto da API pública do site.</p><form class="acct" id="pfsF" autocomplete="off"><div class="seg" id="pfsSite"><button type="button" class="on" data-s="chesscom">Chess.com</button><button type="button" data-s="lichess">Lichess</button></div><input type="text" id="pfsU" placeholder="nome de usuário" autocapitalize="off" spellcheck="false" aria-label="Nome de usuário"><button class="btn pri" type="submit">${icon('search')}Buscar</button></form><div id="pfsOut"></div></div>`;
  B.querySelector('.onback').onclick=back;B.querySelector('#pfsSite').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;site=b.dataset.s;B.querySelectorAll('#pfsSite button').forEach(x=>x.classList.toggle('on',x===b));snd('click')};
  const out=B.querySelector('#pfsOut');B.querySelector('#pfsF').onsubmit=async e=>{e.preventDefault();const u=B.querySelector('#pfsU').value.trim();if(!u){B.querySelector('#pfsU').focus();return}out.innerHTML='<p class="small mut">Buscando…</p>';
   try{const p=await pfLook(site,u);const fl=flagOf(p.cc);
