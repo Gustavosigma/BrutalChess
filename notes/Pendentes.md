@@ -107,3 +107,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 18/12: verificar a inicialização do Stockfish 18 completo (download de 113 MB) em Chrome e aparelhos reais; o navegador de teste caiu para o Stockfish Lite, então a precisão observada não é comparável ao motor completo.
 - [x] 20/12: primeira revisão de Início, Puzzles, Bots, Aulas e Análise; corrigidos retry de puzzles, timer em segundo plano, seleção de bots e cache do service worker.
 - [ ] 20/12: completar inspeção manual de Torneios, Assistir, Arena, Perfil e Amigos, incluindo aparelhos reais.
+- Aulas no estilo do vídeo (caminho isométrico com peças, fluxo desafio n/5, conclusão), melhor e mais profundo
