@@ -1582,7 +1582,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||!PL.net||P
 /* botão Voltar do Android: fecha a janela aberta em vez de trocar a tela por trás dela */
 if(window.navigation&&navigation.addEventListener){let back=false,restore=false;
  navigation.addEventListener('navigate',e=>{back=e.navigationType==='traverse'&&e.destination.index>=0&&navigation.currentEntry&&e.destination.index<navigation.currentEntry.index});
- const topClose=()=>{const bgs=document.querySelectorAll('.modalbg'),top=bgs[bgs.length-1],x=top&&top.querySelector('[data-close],.x');return x||null};
+ const topClose=()=>{const bgs=document.querySelectorAll('.modalbg'),top=bgs[bgs.length-1],x=top&&top.querySelector('[data-close],.x');if(x)return x;const l=document.querySelector('#a4Bk');return l&&l.getClientRects().length?l:null};
  addEventListener('hashchange',e=>{if(restore){restore=false;back=false;e.stopImmediatePropagation();return}
   if(!back)return;back=false;const x=topClose();if(!x)return;e.stopImmediatePropagation();x.click();restore=true;history.forward()},true)}
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const bgs=[...document.querySelectorAll('.modalbg')];const top=bgs[bgs.length-1];if(top){const x=top.querySelector('[data-close],.x');if(x)x.click();else top.parentNode.removeChild(top)}});
@@ -4832,6 +4832,69 @@ const LX={
  m_damarei:{ok:'<b>Mate!</b> Dama e rei trabalhando juntos fecham a rede na borda.'},
  m_anastasia:{ok:'<b>Mate de Anastasia!</b> O cavalo tirou as fugas, e a torre deu o golpe pela coluna.'}};
 LESSONS.forEach(L=>{const x=LX[L.id];if(x)Object.assign(L,x)});
+/* ===== passos das aulas curtas: joga desde a primeira tela, três desafios por aula ===== */
+const LS3={
+ rook:[
+  {P:{d4:'wR'},stars:['d8'],dots:'d4',t:'A <b>torre</b> anda em linha reta, quantas casas quiser. Leve-a até a estrela.',ex:{goal:'stars'},ok:'<b>Isso.</b> Uma linha reta, um lance só.'},
+  {P:{a1:'wR'},stars:['a7','g7','g2'],t:'Agora três estrelas. Cada uma está a uma linha reta da outra.',ex:{goal:'stars'},ok:'<b>Muito bem.</b> A torre cruza o tabuleiro inteiro em um lance.'},
+  {P:{a1:'wR',a3:'wP'},stars:['a8'],t:'A torre não pula peças. O peão fechou a coluna: ache o desvio.',ex:{goal:'stars'},ok:'<b>Boa volta.</b> Torres gostam de colunas abertas, sem peões no caminho.'},
+  {P:{e4:'wR',e7:'bN',b4:'bB'},stars:[],t:'Para capturar, ela para na casa da peça adversária. Capture as duas.',ex:{goal:'capture'},ok:'<b>Tabuleiro limpo.</b> Você já sabe jogar de torre.'}],
+ bishop:[
+  {P:{c1:'wB'},stars:['h6'],dots:'c1',t:'O <b>bispo</b> anda na diagonal, quantas casas quiser. Pegue a estrela.',ex:{goal:'stars'},ok:'<b>Isso.</b> De um lado ao outro em um lance.'},
+  {P:{c1:'wB'},stars:['e3','a7','f8'],t:'Três estrelas, sempre pela diagonal.',ex:{goal:'stars'},ok:'<b>Muito bem.</b> Repare: todas estavam em casas escuras.'},
+  {P:{c1:'wB'},stars:['g5','f4','e4'],t:'O bispo nunca muda de cor. Este só pisa em casas escuras.',ex:{goal:'choice',q:'Qual estrela ele nunca alcança?',opts:['g5','f4','e4'],ans:2,why:{0:'g5 é escura e está na diagonal dele.',1:'f4 é escura e está na diagonal dele.'},hint:'Procure a estrela em casa clara.'},ok:'<b>Exato.</b> e4 é clara. Por isso você tem dois bispos: um para cada cor.'},
+  {P:{d4:'wB',a7:'bN',f2:'bR'},stars:[],t:'Capture as duas peças pretas.',ex:{goal:'capture'},ok:'<b>Limpo.</b> Bispos são fortes em diagonais longas.'}],
+ queen:[
+  {P:{d1:'wQ'},stars:['h5'],dots:'d1',t:'A <b>dama</b> junta torre e bispo: anda reto e na diagonal. Pegue a estrela.',ex:{goal:'stars'},ok:'<b>Isso.</b> É a peça mais forte do tabuleiro.'},
+  {P:{d1:'wQ'},stars:['d5','a8','h1'],t:'Três estrelas. Misture linhas retas e diagonais.',ex:{goal:'stars'},ok:'<b>Muito bem.</b> Do centro, ela alcança quase tudo.'},
+  {P:{d4:'wQ',d8:'bR',h4:'bN',a7:'bB'},stars:[],t:'Três peças pretas estão ao alcance. Capture todas.',ex:{goal:'capture'},ok:'<b>Varredura completa.</b> Forte, mas cuide dela: vale nove pontos.'}],
+ king:[
+  {P:{e1:'wK'},stars:['e2','f3'],dots:'e1',t:'O <b>rei</b> anda uma casa por vez, para qualquer lado. Leve-o às estrelas.',ex:{goal:'stars'},ok:'<b>Isso.</b> Devagar, mas para todos os lados.'},
+  {fen:'k7/8/8/8/8/3r4/4K3/8 w - - 0 1',hl:{e2:'pul'},t:'O rei também captura, se a peça não tiver defesa. Tome a torre.',ex:{goal:'move',sol:['e2d3'],hint:'A torre está encostada no rei, na diagonal.',why:{e2f2:'Seguro, mas a torre estava de graça.',e2e1:'Seguro, mas a torre estava de graça.'}},ok:'<b>Boa.</b> Ninguém defendia a torre, então o rei pôde tomá-la.'},
+  {fen:'k3r3/8/8/8/8/8/8/4K3 w - - 0 1',hl:{e1:'red'},ar:[['e8','e1','r']],t:'Seu rei está em <b>xeque</b>: a torre o ataca. Saia da coluna dela.',ex:{goal:'move',sol:['e1d1','e1d2','e1f1','e1f2'],hint:'Qualquer casa fora da coluna e serve.'},ok:'<b>A salvo.</b> Em xeque, resolver o ataque é obrigatório.'}],
+ knight:[
+  {P:{d4:'wN'},stars:['e6'],dots:'d4',t:'O <b>cavalo</b> anda em L: duas casas para um lado e uma para o outro.',ex:{goal:'stars'},ok:'<b>Isso.</b> A cada lance ele troca de cor de casa.'},
+  {P:{b1:'wN',a2:'wP',b2:'wP',c2:'wP',d2:'wP'},stars:['c3','d5','f6'],t:'É a única peça que pula as outras. Salte os peões e pegue as estrelas.',ex:{goal:'stars'},ok:'<b>Belo salto.</b> Por isso o cavalo sai cedo para o jogo.'},
+  {P:{e5:'wN',f7:'bR',d8:'bQ'},stars:[],t:'Capture a torre e a dama. Pense em dois saltos seguidos.',ex:{goal:'capture'},ok:'<b>Dois saltos, duas peças.</b> Cavalos perto do inimigo são perigosos.'}],
+ capture:[
+  {P:{a1:'wR',a6:'bP',f6:'bN',f2:'bB'},stars:[],t:'Capturar é parar na casa da peça adversária. Limpe o tabuleiro com a torre.',ex:{goal:'capture'},ok:'<b>Limpo.</b> Agora vamos escolher melhor o que capturar.'},
+  {fen:'k7/8/8/8/1q2R2n/8/8/6K1 w - - 0 1',hl:{e4:'pul'},t:'Peão vale 1. Cavalo e bispo, 3. Torre, 5. Dama, 9. Faça a melhor captura.',ex:{goal:'move',sol:['e4b4'],hint:'A dama vale 9 e o cavalo vale 3.',why:{e4h4:'O cavalo vale 3. Havia algo bem maior do outro lado.'}},ok:'<b>Nove pontos.</b> Compare os valores antes de capturar.'},
+  {fen:'k7/8/3p4/4p3/8/8/8/n3R1K1 w - - 0 1',hl:{e1:'pul'},t:'Cuidado com peças defendidas. Qual captura sai de graça?',ex:{goal:'move',sol:['e1a1'],hint:'Veja quem defende cada peça preta. Uma está sozinha.',why:{e1e5:'O peão de d6 defende e5 e toma a sua torre.'},punish:{e1e5:['d6e5']}},ok:'<b>De graça.</b> Antes de capturar, pergunte sempre: alguém defende?'}],
+ mate:[
+  {fen:'6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1',t:'<b>Xeque-mate</b> é atacar o rei sem deixar saída. Os peões pretos já o prendem: termine.',ex:{goal:'mate',hint:'A última fileira está sem defesa.'},ok:'<b>Xeque-mate.</b> O rei está atacado e não tem para onde ir.'},
+  {fen:'R5k1/5pp1/8/8/8/8/5PPP/6K1 b - - 0 1',hl:{g8:'red'},t:'Parece a mesma posição, mas falta um peão.',ex:{goal:'choice',q:'É xeque-mate?',opts:['Sim, o rei está preso','Não, o rei foge para h7'],ans:1,why:{0:'Olhe a casa h7: está vazia e ninguém a ataca.'},hint:'Confira as casas em volta do rei.',show:{ar:[['g8','h7','g']]}},ok:'<b>Exato.</b> É só xeque. Mate exige que todas as saídas estejam fechadas.'},
+  {fen:'k7/8/1K6/8/8/8/8/2Q5 w - - 0 1',t:'Dama e rei juntos. Encontre o mate.',ex:{goal:'mate',hint:'A dama pode dar xeque pela última fileira.',why:{c1c7:'Assim o rei fica sem lances, mas não está em xeque. Isso é empate por afogamento.'}},ok:'<b>Mate.</b> Seu rei fechou a porta e a dama deu o golpe.'}],
+ castle:[
+  {fen:'4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1',ar:[['e1','g1','g']],t:'No <b>roque</b>, o rei anda duas casas até a torre, e ela pula para o outro lado. Mova o rei para g1.',ex:{goal:'castle',hint:'Mova o rei de e1 para g1.'},ok:'<b>Roque.</b> Rei protegido e torre no jogo, em um lance só.'},
+  {fen:'4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1',t:'Também existe o roque grande, para o lado da dama. O rei anda as mesmas duas casas.',ex:{goal:'castle',hint:'Mova o rei de e1 para c1.'},ok:'<b>Roque grande.</b> O caminho entre rei e torre precisa estar vazio.'},
+  {fen:'3r2k1/8/8/8/8/8/PPP2PPP/R3K2R w KQ - 0 1',ar:[['d8','d1','r']],t:'O rei não pode passar por casa atacada. A torre preta vigia d1: roque para o lado seguro.',ex:{goal:'castle',hint:'O caminho por f1 e g1 está livre.'},ok:'<b>Lado certo.</b> Na partida, tente rocar nos primeiros dez lances.'}],
+ m_corredor:[
+  {fen:'6k1/5ppp/8/8/8/8/1Q3PPP/6K1 w - - 0 1',t:'O rei preto está preso atrás dos próprios peões. Ataque pela última fileira.',ex:{goal:'mate',hint:'A dama chega a b8.'},ok:'<b>Mate do corredor.</b> Os peões que protegiam viraram prisão.'},
+  {fen:'3r2k1/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1',t:'Agora a última fileira tem um guarda. Você tem dois atacantes na coluna d.',ex:{goal:'mate',hint:'Capture a torre: ninguém a defende.'},ok:'<b>Mate.</b> Dois atacantes contra um defensor.'},
+  {fen:'6k1/5pp1/7p/8/8/8/1Q3PPP/6K1 w - - 0 1',t:'Aqui as pretas avançaram o peão para h6.',ex:{goal:'choice',q:'Dama em b8 ainda é mate?',opts:['Sim','Não, o rei escapa por h7'],ans:1,why:{0:'O peão saiu de h7 e deixou uma casa livre.'},hint:'Veja a casa que o peão deixou.',show:{ar:[['g8','h7','g']]}},ok:'<b>Exato.</b> Abra uma saída assim para o seu rei também.'}],
+ m_pastor:[
+  {fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',hl:{f7:'red'},t:'Dama e bispo miram f7, a casa que só o rei defende. Dê o mate.',ex:{goal:'mate',hint:'A dama captura em f7, protegida pelo bispo.'},ok:'<b>Mate do pastor.</b> Agora veja como não cair nele.'},
+  {fen:'r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3',flip:true,hl:{f7:'red'},ar:[['h5','f7','r'],['c4','f7','r']],t:'Você joga de pretas. Defenda f7 agora.',ex:{goal:'move',sol:['g7g6','d8e7','d8f6','g8h6'],hint:'Um peão pode expulsar a dama.',why:{g8f6:'Ataca a dama, mas f7 continua sem defesa.'}},ok:'<b>Defendido.</b> O lance g6 ainda expulsa a dama.'},
+  {fen:'r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4',flip:true,ar:[['f3','f7','r']],t:'A dama foi para f3 e insiste em f7. Feche a coluna desenvolvendo uma peça.',ex:{goal:'move',sol:['g8f6','d8f6'],hint:'O cavalo do rei cabe em f6.'},ok:'<b>Ataque encerrado.</b> Você desenvolveu, e a dama branca perdeu tempo.'}],
+ m_abafado:[
+  {fen:'6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1',t:'O rei preto está cercado pelas próprias peças. Só um cavalo o alcança.',ex:{goal:'mate',hint:'De qual casa o cavalo ataca h8?'},ok:'<b>Mate abafado.</b> Ninguém captura o cavalo e o rei não tem casa.'},
+  {fen:'5r1k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1',t:'O golpe completo, em dois lances. Comece com um xeque que parece absurdo.',ex:{goal:'move',seq:['b3g8','f8g8','h6f7'],hint:'O rei não pode tomar em g8, porque o cavalo defende.',mid:'A torre foi obrigada a tomar. Agora termine.'},ok:'<b>Brilhante.</b> Você entregou a dama para abafar o rei.'}],
+ m_escada:[
+  {fen:'k7/7R/8/8/8/8/8/6RK w - - 0 1',t:'Uma torre corta a sétima fileira. A outra dá o golpe.',ex:{goal:'mate',hint:'Leve a torre de g1 à última fileira.'},ok:'<b>Mate da escada.</b> Uma corta, a outra ataca.'},
+  {fen:'3k4/8/8/7R/6R1/8/8/K7 w - - 0 1',t:'Suba os dois últimos degraus: mate em dois lances.',ex:{goal:'mate2',sol:['g4g7','h5h7'],hint:'Primeiro tome a sétima fileira.',mid:'O rei ficou na borda. Termine.'},ok:'<b>Escada completa.</b> Funciona em qualquer borda do tabuleiro.'}],
+ m_beijo:[
+  {fen:'k7/8/2K5/8/8/8/8/1Q6 w - - 0 1',t:'A dama encosta no rei, e o seu rei a protege. Dê o beijo.',ex:{goal:'move',sol:['b1b7'],hint:'A casa b7 é protegida pelo seu rei.'},ok:'<b>Mate do beijo.</b> O rei não pode tomar uma dama protegida.'},
+  {fen:'6k1/8/6K1/8/8/2Q5/8/8 w - - 0 1',t:'De novo, agora do outro lado do tabuleiro.',ex:{goal:'mate',hint:'A casa g7 fica entre os dois reis.'},ok:'<b>Mate.</b> Rei perto, dama encostada: guarde esse desenho.'}],
+ m_damarei:[
+  {fen:'k7/8/1K6/8/8/8/8/6Q1 w - - 0 1',t:'Rei preto na borda e o seu por perto. Feche a rede.',ex:{goal:'mate',hint:'A dama pode atacar pela última fileira.'},ok:'<b>Mate.</b> Na borda, o rei perde metade das casas.'},
+  {fen:'7k/8/6K1/8/8/8/8/2Q5 w - - 0 1',t:'Mesma ideia no outro canto. Confira se o seu lance dá xeque.',ex:{goal:'mate',hint:'Ataque pela última fileira.'},ok:'<b>Mate.</b> Sem xeque seria afogamento, e a partida empataria.'}],
+ m_anastasia:[
+  {fen:'8/4Nppk/8/8/8/8/8/K3R3 w - - 0 1',t:'O cavalo tira g6 e g8 do rei. Falta a torre.',ex:{goal:'mate',hint:'Ataque pela coluna h.'},ok:'<b>Mate de Anastasia.</b> Cavalo fecha, torre ataca.'},
+  {fen:'5r1k/4Nppp/8/7Q/8/4R3/8/6K1 w - - 0 1',t:'Aqui o rei ainda está no canto. Arraste-o para fora com um sacrifício.',ex:{goal:'move',seq:['h5h7','h8h7','e3h3'],hint:'A dama captura em h7 com xeque.',mid:'O rei foi puxado para h7. Termine.'},ok:'<b>Brilhante.</b> A dama abriu a coluna e a torre deu o mate.'}],
+ t_promo:[
+  {fen:'8/4P1k1/8/8/8/8/8/4K3 w - - 0 1',t:'O peão que chega à última fileira vira outra peça, quase sempre dama. Promova.',ex:{goal:'promo',hint:'Avance o peão para e8.'},ok:'<b>Promovido.</b> Um peão virou a peça mais forte.'},
+  {fen:'3rn2k/4P3/8/8/8/8/8/4K3 w - - 0 1',t:'O caminho reto está fechado pelo cavalo. Peão captura na diagonal: aproveite.',ex:{goal:'promo',hint:'A torre de d8 está na diagonal do peão.'},ok:'<b>Dois ganhos em um lance.</b> Você tomou a torre e fez uma dama.'}]};
+LESSONS.forEach(L=>{if(LS3[L.id])L.steps=LS3[L.id]});
 
 const LR={i:0,P:{},stars:[],c:null,can:false,si:0,S:[],tok:0,ex:null,max:0,hl:{}};
 const learnCoach=Coach($('#learnCoach'),'coach','Profa. Lumi',true);setTimeout(()=>{const o=learnCoach.say;learnCoach.say=(h,...a)=>{o(h,...a);const tx=learnCoach.el.querySelector('.tx');if(a[2]||a[3]===false){lvStop();return}lvSay(h,tx)}},0);setTimeout(()=>{const bl=$('#bLearn');const br=document.createElement('div');br.className='lbreath';br.innerHTML='<i></i><b></b>';bl.appendChild(br);const bd=document.createElement('div');bd.className='lblind';bd.innerHTML=icon('eye')+'Peças escondidas: use a memória';bl.appendChild(bd);$('#lvP').onclick=lvToggle;$('#lvR').onclick=lvRepeat;$('#lvS').onclick=lvSpeed;$('#lvM').onclick=lvMute;$('#lrSteps').onclick=e=>{const x=e.target.closest('[data-st]');if(!x)return;const k=+x.dataset.st;if(k<=LR.max&&k!==LR.si){snd('click');lrStep(k)}};lvUI()},0);
@@ -4840,7 +4903,7 @@ const bLearn=mkBoard($('#bLearn'),{can:()=>LR.can&&!VS.speaking,dests:sq=>lrDest
 const ENDS=[{id:'kq',n:'Dama e rei',p:'wQ',fen:'8/8/8/4k3/8/8/8/3QK3 w - - 0 1',t:'Dama e rei contra rei. Empurre o rei preto para a borda com a dama, traga o seu rei e dê mate. Cuidado com o afogamento!'},{id:'kr',n:'Torre e rei',p:'wR',fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',t:'Torre e rei contra rei. Use a torre para cortar o rei preto, aproxime seu rei e dê mate na borda.'},{id:'rr',n:'Duas torres',p:'wR',fen:'8/8/8/4k3/8/8/8/R6R w - - 0 1',t:'O "mate da escada": as torres se revezam empurrando o rei até a borda.'},{id:'kp',n:'Peão: oposição',p:'wP',fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',t:'Rei e peão contra rei. Use a oposição para escoltar o peão até virar dama e depois dê mate.'}];
 function endList(){S.ends=S.ends||{};$('#endList').innerHTML=ENDS.map((x,i)=>`<button class="lesson" data-end="${i}"><i data-p="${x.p}"></i><span>${x.n}</span>${S.ends[x.id]?`<span class="ok">${icon('check')}</span>`:''}</button>`).join('')}
 $('#endList').onclick=e=>{const b=e.target.closest('[data-end]');if(!b)return;const x=ENDS[+b.dataset.end];snd('click');PL.endId=x.id;PL.cup=null;PL.fr=null;location.hash='jogar';setTimeout(()=>{PL.tc=0;setSeg('#tcTabs','t','0');startGame(false,x.fen,'turbo','w');playCoach.say(x.t,'h','info')},80)};
-const LMODS=[['base','Como jogar','As peças, a captura, o xeque-mate e o roque.'],['mates','Xeques-mates clássicos','Padrões de xeque-mate que aparecem em muitas partidas.'],['tat','Táticas','Golpes que ganham material.'],['fin','Finais básicos','Oposição, regra do quadrado e afogamento.'],['peoes','Estrutura de peões','Peões passados, isolados, dobrados e cadeias.'],['foco','Raciocínio e foco','Como pensar antes de cada lance: o hábito dos bons jogadores.']];
+const LMODS=[['base','Como jogar','As peças, a captura, o xeque-mate e o roque.'],['mates','Xeques-mates','Padrões de xeque-mate que aparecem em muitas partidas.'],['tat','Táticas','Golpes que ganham material.'],['fin','Finais básicos','Oposição, regra do quadrado e afogamento.'],['peoes','Estrutura de peões','Peões passados, isolados, dobrados e cadeias.'],['foco','Raciocínio e foco','Como pensar antes de cada lance: o hábito dos bons jogadores.']];
 const lmod=l=>l.m||(/^m_/.test(l.id)?'mates':/^t_/.test(l.id)?'tat':'base');
 const LCOL={g:'#7cb342',r:'#e5533f',b:'#4f8fd6',o:'#f0a02a',y:'#f4b73a'};
 function lessonList(){
@@ -5153,11 +5216,13 @@ async function lrStep(si){const L=LESSONS[LR.i],st=LR.S[si];if(!st)return;$('#lr
  if(st.dots){const ds=LR.c?LR.c.moves({square:st.dots,verbose:true}).map(m=>m.to):lrDests(st.dots);ds.forEach(d=>{if(!LR.hl[d])LR.hl[d]='dst'})}
  lrMarks();lrProg();lrBtns();learnCoach.say(window.bcLessonText?.(st.t,si,L)??st.t,'h',st.tone||'');lrIn();
  if(st.br)lrBreath(st.br);
+ /* exercício com setas: dá para jogar já, sem esperar a voz */
+ const now=st.ex&&!st.mv;if(now)lrExStart(st.ex);const alive2=()=>alive()&&!(now&&(LR.k||LR.solved));
  LR.sync=[];const aan=lrAnch((st.ar||[]).map(a=>[a[0],a[1]]),0,st.arAt);let ai=0;
- for(const a of st.ar||[]){await lvAt(aan[ai]);if(!alive())return;await sleep(Math.min(a[3]||600,700));if(!alive())return;LR.sync.push(['ar',LV.busy?LV.i:-1,aan[ai]]);ai++;lrArrow(a)}
+ for(const a of st.ar||[]){await lvAt(aan[ai]);if(!alive2())return;await sleep(Math.min(a[3]||600,700));if(!alive2())return;LR.sync.push(['ar',LV.busy?LV.i:-1,aan[ai]]);ai++;lrArrow(a)}
  if(st.mv){await sleep(300);if(!await lrDemoMoves(st.mv,tk,lrAnch(st.mv.map(u=>[u.slice(0,2),u.slice(2,4)]),1,st.mvAt))||!alive())return}
  for(const a of st.ar2||[]){await sleep(a[3]||700);if(!alive())return;lrArrow(a)}
- if(st.ex&&alive())lrExStart(st.ex)}
+ if(st.ex&&!now&&alive())lrExStart(st.ex)}
 function lrBtns(){const st=LR.S[LR.si],last=LR.si>=LR.S.length-1,ex=st&&st.ex;let h='';
  if(LR.si>0)h+=`<button class="btn sm ghost" id="lrPrev">${icon('chevron-left')}Voltar</button>`;
  if(ex&&!LR.solved){h+=`<button class="btn sm ghost" id="lrHint">${icon('lightbulb')}Dica</button>`;if(ex.peek||ex.blind)h+=`<button class="btn sm ghost" id="lrPeek">${icon('eye')}Espiar</button>`;h+=`<button class="btn sm ghost" id="lrRe">${icon('rotate-ccw')}Recomeçar</button>`}
@@ -5228,7 +5293,7 @@ async function lrSolved(m){const ex=LR.ex,st=LR.S[LR.si];LR.solved=true;LR.tt=(L
  const tk=LR.tok;const san=lrAnch((sh.ar||[]).map(a=>[a[0],a[1]]),0,sh.arAt);let si=0;for(const a of sh.ar||[]){await lvAt(san[si++]);await sleep(500);if(tk!==LR.tok)return;lrArrow(a)}if(sh.mv)await lrDemoMoves(sh.mv,tk,lrAnch(sh.mv.map(u=>[u.slice(0,2),u.slice(2,4)]),1,sh.mvAt))}
 function lrDone(txt){LR.can=false;LR.ex=null;LR.fin=true;lrClock(0);const L=LESSONS[LR.i];S.learn=S.learn||{};const first=!S.learn[L.id];S.learn[L.id]=1;save();act();snd('win');lrFinFx();const xp=L.m==='foco'?15:10;if(first)gainXP(xp,'Lição: '+L.n);try{lrEndCard(L,first?xp:0)}catch(e){}
  $('#learnBar').style.width=((LR.i+1)/LESSONS.length*100)+'%';lrProg();const last=LR.i>=LESSONS.length-1;const nx=LESSONS[LR.i+1];
- learnCoach.say((txt?txt+' ':'')+(last?'<b>Você concluiu todas as aulas!</b> Agora leve a rotina para as partidas: comece com um bot do seu nível.':LR.i===8?'<b>Você concluiu o básico!</b> Já dá para jogar uma partida de verdade. Ou siga para a próxima aula.':rnd(['Você fechou mais uma aula.','Mais uma no bolso.','Aula fechada. Bom ritmo.'])),'h','good');
+ learnCoach.say(txt||(last?'<b>Você concluiu todas as aulas!</b> Agora leve a rotina para as partidas: comece com um bot do seu nível.':LR.i===8?'<b>Você concluiu o básico!</b> Já dá para jogar uma partida de verdade. Ou siga para a próxima aula.':rnd(['Você fechou mais uma aula.','Mais uma no bolso.','Aula fechada. Bom ritmo.'])),'h','good');
  $('#learnBtns').innerHTML=last?`<button class="btn pri" id="lrPlay">${icon('swords')}Jogar contra um bot</button>`:`<button class="btn pri" id="lrNext">Próxima aula${icon('chevron-right')}</button><button class="btn sm ghost" id="lrRe">${icon('rotate-ccw')}Repetir</button>${LR.i===8?`<button class="btn sm ghost" id="lrPlay">${icon('swords')}Jogar</button>`:''}`;
  if($('#lrPlay'))$('#lrPlay').onclick=()=>{location.hash='jogar'};if(!last){$('#lrNext').onclick=()=>lrOpen(LR.i+1);$('#lrRe').onclick=()=>lrOpen(LR.i)}}
 function lrEndCard(L,xp){$('#lrEnd')?.remove();const tt=LR.tt||0,n=LR.S.filter(s=>s.ex).length,st=tt===0?3:tt<=2?2:1;S.lstars=S.lstars||{};if(st>(S.lstars[L.id]||0)){S.lstars[L.id]=st;save()}
@@ -5261,10 +5326,10 @@ function auStarSync(b){const A=b._au,L=auLayer(A.el),an=auOn(),want=b.hide?[]:Ob
 /* efeito numa casa: ok (pulso verde), bad (vermelho suave que treme), gold (anel da estrela) */
 function auSqFx(b,sq,k){if(!b||!b._au||!sq)return;const[x,y]=auXY(b,sq),e=document.createElement('i');e.className='aufx '+k;e.style.left=x*12.5+'%';e.style.top=y*12.5+'%';e.innerHTML='<u></u>';auLayer(b._au.el).appendChild(e);setTimeout(()=>e.remove(),1000)}
 /* Lumi reage: balança a cabeça no erro, acena no acerto; anel do avatar muda de cor */
-function auLumi(k){const c=$('#learnCoach');if(!c||$('#learnRun').hidden)return;const im=c.querySelector('img');c.classList.remove('au-ok','au-no');void c.offsetWidth;c.classList.add(k==='no'?'au-no':'au-ok');clearTimeout(AU.lt);AU.lt=setTimeout(()=>c.classList.remove('au-ok','au-no'),1200);
+function auLumi(k){const c=$('#learnCoach');if(!c||$('#learnRun').hidden)return;const im=$('#tvBust img')||c.querySelector('img');c.classList.remove('au-ok','au-no');void c.offsetWidth;c.classList.add(k==='no'?'au-no':'au-ok');clearTimeout(AU.lt);AU.lt=setTimeout(()=>c.classList.remove('au-ok','au-no'),1200);
  if(!im||!auOn())return;try{AU.la&&AU.la.cancel();AU.la=im.animate(k==='no'?[{rotate:'0deg'},{rotate:'-9deg',offset:.2},{rotate:'7deg',offset:.45},{rotate:'-4deg',offset:.7},{rotate:'0deg'}]:[{translate:'0 0'},{translate:'0 -5px',offset:.3},{translate:'0 0',offset:.55},{translate:'0 -2px',offset:.75},{translate:'0 0'}],{duration:k==='no'?480:440,easing:'ease-out'})}catch(e){}}
 /* placar de estrelas no topo da lição */
-function auTally(){const hud=$('#learnRun .hud');if(!hud)return;let t=$('#auTally');const n=!LR.c&&LR.stars?LR.stars.length:0;AU.tN=n;AU.tG=0;
+function auTally(){if($('#tvGoal'))return;const hud=$('#learnRun .hud');if(!hud)return;let t=$('#auTally');const n=!LR.c&&LR.stars?LR.stars.length:0;AU.tN=n;AU.tG=0;
  if(!n){if(t)t.hidden=true;return}
  if(!t){t=document.createElement('span');t.id='auTally';t.className='autally';t.setAttribute('role','status');hud.insertBefore(t,$('#lrClock'))}
  t.hidden=false;t.setAttribute('aria-label',`Estrelas: 0 de ${n}`);t.innerHTML=Array.from({length:n},()=>'<i>'+AUSV+'</i>').join('')}
@@ -9477,18 +9542,11 @@ setTimeout(()=>{try{if(localStorage.getItem('bc__wipenote')){localStorage.remove
   window.__bcUI={BOTS,CATORD,mkBot,PL,showTrail:()=>lrTrail()};
   window.__bcCoachContext={get S(){return S},LUMIAV,learnCoach,esc,icon,modal,save,vol};
 })();
-/* ===== au4: Aulas — trilha isométrica por curso, lição com balão do treinador, fim de aula e de curso ===== */
-const A4={cc:{base:'#e8532f',mates:'#d6455d',tat:'#3b8be0',fin:'#d29a26',peoes:'#25a58c',foco:'#8b63d9'},hint:0,rv:null,rvP:null,snap:null,snapCur:-1,sel:-1,tok:0,ranges:[],pos:{},sig:'',opT:0,clkT:0,okHead:'',inStep:0,viaClick:0,t0:0,msg:''};
-const A4ART='dev/lesson-art/icons/';
-const A4PC={K:'king',Q:'queen',R:'rook',B:'bishop',N:'knight',P:'pawn'};
-const A4STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
-const A4PAT=[0,1,2,1,0,-1,-2,-1];
+/* ===== au4: Aulas — a travessia do peão: trilha por curso, lição e fim de aula ===== */
+const A4={hint:0,rv:null,rvP:null,snap:null,sel:-1,tok:0,sig:'',opT:0,clkT:0,okHead:'',inStep:0,viaClick:0,t0:0,u:null,g:null};
 const a4An=()=>{try{return ltAnim()}catch(e){return false}};
-const a4Col=k=>A4.cc[k]||'#e8532f';
-const a4Name=()=>{const n=String(S.name||'').trim();return n&&!/^(você|jogador|convidado)$/i.test(n)?n:''};
 const a4St=id=>Math.max(0,Math.min(3,((S.lstars||{})[id])||0));
-const a4Coach=()=>{try{const c=window.bcCoachCurrent&&bcCoachCurrent();if(c)return{src:c.src(),name:c.name}}catch(e){}return{src:'av/lumi_n.webp',name:'Profa. Lumi'}};
-function a4Courses(){S.learn=S.learn||{};const out=[];LMODS.forEach(([k,n,d])=>{const L=LESSONS.map((l,i)=>({l,i})).filter(o=>lmod(o.l)===k);if(!L.length)return;out.push({k,n,d,L,u:out.length,dn:L.filter(o=>S.learn[o.l.id]).length,c:a4Col(k)})});return out}
+function a4Courses(){S.learn=S.learn||{};const out=[];LMODS.forEach(([k,n,d])=>{const L=LESSONS.map((l,i)=>({l,i})).filter(o=>lmod(o.l)===k);if(!L.length)return;out.push({k,n,d,L,u:out.length,dn:L.filter(o=>S.learn[o.l.id]).length})});return out}
 const a4Next=()=>{S.learn=S.learn||{};return LESSONS.findIndex(l=>!S.learn[l.id])};
 const a4Tip=l=>{let t='';try{t=ltTip(l,LMODS.find(m=>m[0]===lmod(l))||['','',''])}catch(e){t=String(l.t||'').replace(/<[^>]+>/g,'')}t=(t.split(/(?<=[.!?])\s/)[0]||'').trim();return t.length>96?t.slice(0,93).replace(/\s\S*$/,'')+'…':t};
 /* posição do conteúdo (fixo) entre o cabeçalho e a barra do app */
@@ -9498,98 +9556,104 @@ function a4Rect(){const m=document.querySelector('main');if(!m)return;const r=m.
  D.setProperty('--a4T',top+'px');D.setProperty('--a4X',Math.round(r.left)+'px');D.setProperty('--a4W',Math.round(r.width)+'px');D.setProperty('--a4B',bh+'px')}
 function a4Sync(){const V=$('#v-aberturas'),B=document.body;const inV=typeof curView!=='undefined'&&curView==='aberturas'&&V&&!V.hidden;
  const les=inV&&!$('#learnRun').hidden&&!!$('#a4L'),pth=inV&&!les&&!V.classList.contains('lslist')&&$('#opRun').hidden&&!!$('#lrTrail.a4t');
- B.classList.toggle('a4l',!!les);B.classList.toggle('a4p',!!pth);if(les||pth)a4Rect();if(!les)$('.a4m')&&!inV&&$('.a4m').remove()}
-/* ---------- trilha ---------- */
-function a4Tile(cls,st,inner,lab,data){return `<button type="button" class="a4-t ${cls}" ${data} style="${st}" aria-label="${esc(lab)}"><svg class="a4-tb" viewBox="0 0 100 78" aria-hidden="true"><use href="#a4tile"/></svg><span class="a4-ti" aria-hidden="true">${inner}</span><i class="a4-hit"></i></button>`}
+ B.classList.toggle('a4l',!!les);B.classList.toggle('a4p',!!pth);if(les||pth)a4Rect();if(!inV&&$('.tv-fin'))$('.tv-fin').remove()}
+/* ---------- trilha: a travessia do peão ----------
+   Cada curso é uma faixa de tabuleiro. Cada aula é uma casa com uma peça preta. Ao concluir a aula, o peão captura
+   a peça na diagonal; na última fileira ele é promovido. */
+const A4RW={base:['N','Cavalo'],mates:['B','Bispo'],tat:['N','Cavalo'],fin:['R','Torre'],peoes:['R','Torre'],foco:['Q','Dama']};
+const a4Rw=k=>A4RW[k]||['Q','Dama'];
+const A4COL=[1,2,1,0];/* coluna por fileira: sempre ±1, porque peão captura na diagonal */
+const A4NAG={3:['!!','Sem erros e sem dicas'],2:['!','Quase perfeita'],1:['','Concluída']};
+const a4Nag=s=>s>=2?`<i class="tv-nag n${s}" title="${A4NAG[s][1]}">${A4NAG[s][0]}</i>`:`<i class="tv-nag n1" title="Concluída">${icon('check')}</i>`;
+function a4View(C){const nx=a4Next();let u=A4.u;if(u==null||!C[u]){const c=nx<0?C[C.length-1]:C.find(q=>q.L.some(o=>o.i===nx));u=c?c.u:0}A4.u=u;return C[u]}
+const a4CurOf=c=>{const f=c.L.findIndex(o=>!S.learn[o.l.id]);return f<0?c.L.length:f};
+function a4Geo(n,sq){const N=n+2;return{N,rh:A4.rh,xy:r=>[A4COL[r%4]*sq,(N-1-r)*A4.rh]}}
 function a4Trail(force){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
  if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');a4Trail(1)}}
- if(!$('#a4defs'))document.body.insertAdjacentHTML('beforeend','<svg id="a4defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="a4tile" viewBox="0 0 100 78"><path class="r" d="M50 60 97 32.5V45.5L50 73Z"/><path class="l" d="M3 32.5 50 60V73L3 45.5Z"/><path class="t" d="M50 5 97 32.5 50 60 3 32.5Z"/><path class="e" d="M50 11 86.5 32.5 50 54 13.5 32.5Z"/></symbol></defs></svg>');
  S.learn=S.learn||{};const sig=LESSONS.map(l=>S.learn[l.id]?1:0).join('')+'|'+innerWidth+'x'+innerHeight+'|'+Object.keys(S.lstars||{}).length;
- if(!force&&T.classList.contains('a4t')&&A4.sig===sig&&!A4.snap&&T.querySelector('.a4-t')){a4Sync();return}
- A4.sig=sig;const tk=++A4.tok;const C=a4Courses(),nx=a4Next(),N=LESSONS.length,dnT=LESSONS.filter(l=>S.learn[l.id]).length,stT=LESSONS.reduce((a,l)=>a+(S.learn[l.id]?a4St(l.id):0),0);
- const co=a4Coach(),cur=nx<0?null:LESSONS[nx];
- const msg=A4.msg||(cur?(dnT?`Próxima aula: <b>${esc(cur.n)}</b>. ${esc(a4Tip(cur))}`:`Vamos começar do zero: <b>${esc(cur.n)}</b>. ${esc(a4Tip(cur))}`):'Você concluiu todas as aulas. Toque numa aula para revisar e buscar as 3 estrelas.');A4.msg='';
- T.className='a4t';T._away=0;
- T.innerHTML=`<div class="a4-tint" aria-hidden="true"></div><section class="a4-main" aria-label="Trilha de aulas">
- <header class="a4-h"><span class="a4-hi">${icon('graduation-cap')}</span><b>Aulas</b><span class="a4-hp" title="Estrelas conquistadas"><i>${A4STAR}</i>${stT}<small>/${N*3}</small></span><span class="a4-hp" title="Aulas concluídas">${icon('check')}${dnT}<small>/${N}</small></span></header>
- <div class="a4-co"><img src="${co.src}" alt="${esc(co.name)}" width="52" height="52" decoding="async"><p class="a4-bub" aria-live="polite"><span>${msg}</span></p></div>
- <div class="a4-sc" id="a4Sc" tabindex="-1"><div class="a4-pth" id="a4P"></div></div>
- <div class="a4-cn" id="a4Cn" aria-hidden="true"><small></small><b></b></div>
- <footer class="a4-f"><button type="button" class="a4-ls" id="a4Ls" aria-label="Lista de aulas" title="Lista de aulas">${icon('list')}</button><button type="button" class="a4-go" id="a4Go">${!cur?'Revisar aulas':dnT?'Próxima aula':'Começar'}</button></footer></section>
- <aside class="a4-pv" id="a4Pv" aria-label="Prévia da aula"><div class="a4-pvb"><div class="lt-bd" id="ltBd"></div></div><div class="a4-pvc" id="a4Pvc"></div></aside>`;
+ if(!force&&T.classList.contains('a4t')&&A4.sig===sig&&!A4.snap&&T.querySelector('.tv-r')){a4Sync();return}
+ A4.sig=sig;A4.tok++;
+ const prev=A4.snap,newly=prev?LESSONS.map((l,i)=>i).filter(i=>S.learn[LESSONS[i].id]&&!prev[LESSONS[i].id]):[];A4.snap=null;
+ const last=A4.lastI;A4.lastI=null;if(last!=null&&LESSONS[last]){const k=a4Courses().findIndex(c=>c.L.some(o=>o.i===last));if(k>=0)A4.u=k}
+ T.className='a4t tv';T._away=0;
+ T.innerHTML=`<section class="tv-l" aria-label="Trilha de aulas"><header class="tv-h"><div class="tv-ht"><h1 id="tvT"></h1><p id="tvP"></p></div><button type="button" class="tv-ib" id="a4Ls" aria-label="Todas as aulas, finais e aberturas" title="Todas as aulas, finais e aberturas">${icon('list')}</button></header>
+ <nav class="tv-cs" id="tvC" aria-label="Cursos"></nav><div class="tv-sc" id="a4Sc" tabindex="-1"><div class="tv-bd" id="a4P"></div></div></section>
+ <aside class="tv-d" aria-label="Aula escolhida"><div class="tv-pv" aria-hidden="true"><div class="lt-bd" id="ltBd"></div></div><div class="tv-dk" id="tvD" aria-live="polite"></div></aside>`;
  a4Sync();
- const sc=$('#a4Sc'),P=$('#a4P');const W=Math.max(300,sc.clientWidth||360),desk=T.offsetWidth>=760;
- /* tabuleiro de prévia só no PC */
- if(desk){const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else bd.replaceWith(LTB._h);LTB._h.classList.add('lt-bd');auStars(LTB,LTB._h)}catch(e){console.warn(e)}}
- const TW=Math.round(Math.max(76,Math.min(104,W*.25))),dx=Math.max(34,Math.min(TW*.68,(W-TW-24)/4)),dy=Math.round(TW*.56),cx=Math.round(W/2),TH=TW*.78;
- let y=24,g=0,h='';const pos={},ranges=[],prev=A4.snap,newly=prev?LESSONS.map((l,i)=>i).filter(i=>S.learn[LESSONS[i].id]&&!prev[LESSONS[i].id]):[];
- const anim=a4An()&&newly.length===1,j0=anim?newly[0]:-1,oldCur=A4.snapCur;A4.snap=null;
- const deco=['R','N','B','Q','K','P'];let di=0;
- C.forEach((c,ci)=>{const y0=y,all=c.dn===c.L.length,lock=!c.dn&&ci>0&&C[ci-1].dn<C[ci-1].L.length&&!c.L.some(o=>o.i===nx);
-  h+=`<div class="a4-cb${all?' ok':''}${lock?' lk':''}" data-u="${ci}" style="top:${y}px;--c:${c.c}"><span class="a4-cbi">${all?icon('check'):lock?icon('lock'):`<b>${ci+1}</b>`}</span><span class="a4-cbt"><small>Curso ${ci+1}</small><b>${esc(c.n)}</b></span><em>${c.dn}/${c.L.length}</em></div>`;
-  y+=Math.round(56+TW*1.2);
-  const items=c.L.map(o=>({...o,rv:0})).concat([{rv:1}]);
-  items.forEach(o=>{const p=A4PAT[g%8],x=Math.round(cx+p*dx);g++;
-   if(Math.abs(p)===2&&W>=330){const k=deco[di++%deco.length],dw=Math.round(TW*.5);h+=`<span class="a4-dc" style="left:${Math.round(cx-p*dx*.95-dw/2)}px;top:${Math.round(y-dw*1.25)}px;width:${dw}px;height:${Math.round(dw*1.2)}px"><img src="${A4ART}piece-${A4PC[k]}.webp" alt="" decoding="async" loading="lazy"></span>`}
-   const st=`left:${x-TW/2}px;top:${Math.round(y-TH*.42)}px;width:${TW}px;height:${Math.round(TH)}px`;
-   if(o.rv){const ok=!!(S.a4rv||{})[c.k],on=c.dn>=2;h+=a4Tile((ok?'s-done':on?'s-rv':'s-fut')+' rvt',st+';--c:'+c.c,icon(on||ok?'rotate-ccw':'lock'),`Revisão do curso ${c.n}`,`data-rv="${ci}" data-x="${x}" data-y="${y}"`);
-    if(ok){const s=(S.a4rv||{})[c.k];h+=`<span class="a4-st" style="left:${x}px;top:${Math.round(y+TH*.5)}px">${[0,1,2].map(q=>`<i class="${q<s?'on':''}">${A4STAR}</i>`).join('')}</span>`}pos['r'+ci]=[x,y];return}
-   const{l,i}=o,dn=!!S.learn[l.id],cu=i===nx,p2=EMBEDPIECES[l.p]?l.p:'wP';let cls=dn?'s-done':cu?'s-cur':'s-fut';
-   if(i===j0)cls+=' a4-pre';if(anim&&cu&&oldCur!==nx)cls+=' a4-wait';
-   h+=a4Tile(cls,st+';--c:'+c.c,`<i class="a4-ic lq-i${p2}"></i>`,`${l.n}, ${dn?'concluída':cu?'próxima aula':'ainda não feita'}`,`data-lt="${i}" data-x="${x}" data-y="${y}"`);
-   if(dn){const s=a4St(l.id);h+=`<span class="a4-st${i===j0?' a4-pop':''}" style="left:${x}px;top:${Math.round(y+TH*.5)}px">${[0,1,2].map(q=>`<i class="${q<s?'on':''}">${A4STAR}</i>`).join('')}</span>`}
-   pos[i]=[x,y];y+=dy});
-  y+=Math.round(dy*.9);ranges.push([y0,y,c])});
- const curP=nx>=0?pos[nx]:null,fromP=anim&&oldCur>=0&&pos[oldCur]&&oldCur!==nx?pos[oldCur]:curP;
- if(curP)h+=`<div class="a4-tok${anim&&fromP!==curP?' a4-wait':''}" id="a4Tok" style="left:${fromP[0]}px;top:${fromP[1]}px;--h:${Math.round(TW*.62)}px"><span class="a4-nx">Seguinte</span><img src="${A4ART}piece-pawn.webp" alt="" decoding="async"></div>`;
- P.style.height=(y+40)+'px';P.innerHTML=h;A4.pos=pos;A4.ranges=ranges;A4.TW=TW;A4.sel=-1;
- const ctr=(p,sm)=>{if(!p)return;const t=Math.max(0,p[1]-sc.clientHeight*.5);if(sm&&a4An())sc.scrollTo({top:t,behavior:'smooth'});else sc.scrollTop=t};
- ctr(fromP||pos[j0]||(nx<0?[0,y]:null),false);a4Spy();
- sc.onscroll=()=>{if(sc._r)return;sc._r=requestAnimationFrame(()=>{sc._r=0;a4Spy()})};
- /* animação de progresso: a casa feita se pinta, as estrelas surgem, o peão pula para a próxima */
- if(anim){const done=P.querySelector('.a4-pre'),wt=P.querySelector('.a4-t.a4-wait'),tokE=$('#a4Tok');
-  setTimeout(()=>{if(tk!==A4.tok)return;done&&done.classList.replace('a4-pre','a4-unl');snd('pop')},350);
-  if(tokE&&fromP!==curP)setTimeout(()=>{if(tk!==A4.tok)return;const ddx=curP[0]-fromP[0],ddy=curP[1]-fromP[1],K=[];for(let s=0;s<=8;s++){const u=s/8;K.push({transform:`translate(${(ddx*u).toFixed(1)}px,${(ddy*u-Math.sin(Math.PI*u)*Math.max(46,A4.TW*.6)).toFixed(1)}px)`})}
-   ctr(curP,true);const a=tokE.animate(K,{duration:620,easing:'cubic-bezier(.45,.05,.35,1)'});const fin=()=>{if(tk!==A4.tok||!tokE.isConnected)return;tokE.style.left=curP[0]+'px';tokE.style.top=curP[1]+'px';tokE.classList.remove('a4-wait');wt&&wt.classList.remove('a4-wait');snd('move')};a.onfinish=fin;a.oncancel=fin},1150);
-  else{tokE&&tokE.classList.remove('a4-wait');wt&&wt.classList.remove('a4-wait')}
-  setTimeout(()=>{if(tk===A4.tok)a4CourseCheck(j0)},2100)}
- else{if(newly.length)a4CourseCheck(newly[newly.length-1])}
- a4Sel(desk?(nx<0?0:nx):-1,false);
+ if(T.offsetWidth>=760){const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else bd.replaceWith(LTB._h);LTB._h.classList.add('lt-bd');auStars(LTB,LTB._h);LTB._p=null}catch(e){console.warn(e)}}
+ const j=newly.length===1?newly[0]:A4.pj==null?-1:A4.pj;a4Course(0,j);
  T.onclick=a4Click;
- sc.onkeydown=e=>{const b=e.target.closest('.a4-t');if(!b||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const L=[...P.querySelectorAll('.a4-t')],k=L.indexOf(b)+(e.key==='ArrowDown'?1:-1);if(L[k]){L[k].focus({preventScroll:true});const p=[+L[k].dataset.x,+L[k].dataset.y];ctr(p,true)}};
- if(desk){let ht=0;P.onmouseover=e=>{const b=e.target.closest('.a4-t[data-lt]');clearTimeout(ht);if(b)ht=setTimeout(()=>a4Prev(+b.dataset.lt),110)};P.onmouseleave=()=>{clearTimeout(ht);ht=setTimeout(()=>a4Prev(A4.sel>=0?A4.sel:Math.max(0,a4Next())),200)}}}
-function a4Spy(){const sc=$('#a4Sc'),cn=$('#a4Cn'),T=$('#lrTrail');if(!sc||!cn)return;const m=sc.scrollTop+sc.clientHeight*.55;let r=A4.ranges[0];for(const q of A4.ranges)if(q[0]<=m)r=q;if(!r)return;const c=r[2];
- if(cn.dataset.k!==c.k){cn.dataset.k=c.k;cn.querySelector('small').textContent=`Curso ${c.u+1} · ${c.dn}/${c.L.length} aulas`;cn.querySelector('b').textContent=c.n;T.style.setProperty('--c',c.c)}}
-function a4Click(e){const T=$('#lrTrail');if(e.target.closest('#a4Ls')){snd('click');a4Pop(-1);const V=$('#v-aberturas');V.classList.add('lslist');try{lessonList()}catch(x){}a4Sync();window.scrollTo(0,0);return}
- if(e.target.closest('#a4Go')){snd('click');const nx=a4Next();a4OpenL(nx<0?0:nx);return}
- const g=e.target.closest('[data-a4go]');if(g){snd('click');const v=g.dataset.a4go;if(v[0]==='r')a4Review(+v.slice(1));else a4OpenL(+v);return}
- const b=e.target.closest('.a4-t');if(b){const k=b.dataset.rv!=null?'r'+b.dataset.rv:+b.dataset.lt;if(A4.sel===k&&!(typeof k==='string'&&b.classList.contains('s-fut'))){snd('click');if(typeof k==='string')a4Review(+k.slice(1));else a4OpenL(k);return}snd('click');a4Sel(k,true);return}
- if(!e.target.closest('.a4-pop'))a4Sel(-1,false)}
+ T.onkeydown=e=>{const b=e.target.closest('.tv-r');if(!b||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const L=[...T.querySelectorAll('.tv-r')],q=L[L.indexOf(b)+(e.key==='ArrowDown'?1:-1)];if(q){q.focus();a4Sel(q.dataset.k)}};
+ /* deslizar para os lados troca de curso */
+ const sc=$('#a4Sc');let s=null;sc.addEventListener('touchstart',e=>{const t=e.touches[0];s=e.touches.length===1?[t.clientX,t.clientY]:null},{passive:true});
+ sc.addEventListener('touchend',e=>{if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s[0],dy=t.clientY-s[1];s=null;if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.8)a4Go(A4.u+(dx<0?1:-1))},{passive:true})}
+function a4Go(u){const C=a4Courses();if(!C[u]||u===A4.u)return;const d=u>A4.u?1:-1;A4.u=u;A4.tok++;snd('click');a4Course(d,-1)}
+/* desenha o curso atual. dir: lado da entrada; j: aula recém-concluída, que o peão captura agora */
+function a4Course(dir,j){const T=$('#lrTrail'),P=$('#a4P'),sc=$('#a4Sc');if(!P)return;const tk=A4.tok;
+ if(!sc.clientHeight){A4.pj=j;const ro=new ResizeObserver(()=>{if(!sc.isConnected||tk!==A4.tok)return ro.disconnect();if(sc.clientHeight){ro.disconnect();a4Course(dir,j)}});ro.observe(sc);return}
+ A4.pj=-1;const C=a4Courses(),c=a4View(C),n=c.L.length,nx=a4Next();
+ const [rp,rn]=a4Rw(c.k);$('#tvT').textContent=c.n;$('#tvP').textContent=c.dn>=n?`Curso concluído. O peão virou ${rn.toLowerCase()}.`:c.dn?`${c.dn} de ${n} casas. Na última, seu peão vira ${rn.toLowerCase()}.`:`${n} aulas até o seu peão virar ${rn.toLowerCase()}.`;
+ $('#tvC').innerHTML=C.map(q=>`<button type="button" class="tv-c${q.u===c.u?' on':''}${q.dn>=q.L.length?' ok':''}" data-u="${q.u}" aria-label="${esc(q.n)}, ${q.dn} de ${q.L.length} aulas"${q.u===c.u?' aria-current="true"':''}><i>${a4Img('w'+a4Rw(q.k)[0])}</i><u><s style="width:${Math.round(q.dn/q.L.length*100)}%"></s></u></button>`).join('');
+ const desk=T.offsetWidth>=760,H=sc.clientHeight||440,rh=A4.rh=Math.max(42,Math.min(desk?52:48,Math.floor((H-86)/(n+2)))),sq=Math.round(rh/.78),G=a4Geo(n,sq),jr=c.L.findIndex(o=>o.i===j)+1,an=a4An()&&jr>0;
+ /* antes da animação o peão ainda está uma casa atrás */
+ const cur=a4CurOf(c),full=cur>=n,at=an?Math.min(jr-1,cur):full?n+1:cur;
+ let h=`<div class="tv-b" style="width:${sq*3}px;height:${rh*G.N}px"><svg class="tv-ar" viewBox="0 0 ${sq*3} ${rh*G.N}" aria-hidden="true"></svg></div>`;
+ const row=(r,k,cls,nm,sub,right,lab)=>{const y=(G.N-1-r)*rh;return `<button type="button" class="tv-r ${cls}" data-k="${k}" data-r="${r}" style="top:${y}px;height:${rh}px;--x:${A4COL[r%4]*sq}px" aria-label="${esc(lab)}"><span class="tv-sq"></span><span class="tv-tx"><b>${esc(nm)}</b>${sub?`<small>${sub}</small>`:''}</span>${right||''}</button>`};
+ const pc=(p,r,cls)=>{const[x,y]=G.xy(r);return `<i class="tv-p ${cls||''}" data-pr="${r}" style="left:${x}px;top:${y}px;width:${sq}px;height:${rh}px;z-index:${40-r}">${a4Img(p)}</i>`};
+ const rvOk=!!(S.a4rv||{})[c.k];
+ h+=row(n+1,'r'+c.u,'pr'+(full&&!an?' ok':''),full&&!an?rn:'Promoção',full&&!an?(rvOk?'Curso revisado':'Revisão liberada'):`Peão vira ${rn.toLowerCase()}`,rvOk?a4Nag((S.a4rv||{})[c.k]):'',`Promoção e revisão do curso ${c.n}`);
+ for(let q=n-1;q>=0;q--){const o=c.L[q],r=q+1,dn=!!S.learn[o.l.id]&&!(an&&r===jr),nw=o.i===nx;h+=row(r,o.i,dn?'dn':nw?'nx':'ft',o.l.n,nw&&!an?'Próxima aula':'',dn?a4Nag(a4St(o.l.id)):'',`${o.l.n}, ${dn?'concluída':nw?'próxima aula':'ainda não feita'}`)}
+ for(let q=0;q<n;q++){const o=c.L[q],r=q+1,dn=!!S.learn[o.l.id]&&!(an&&r===jr);if(!dn)h+=pc('b'+(o.l.p||'wP')[1],r,'en')}
+ if(!(full&&!an))h+=pc('w'+rp,n+1,'gh');
+ h+=pc(full&&!an?'w'+rp:'wP',at,'pw'+(full&&!an?' up':''));
+ P.style.cssText=`height:${rh*G.N}px;--sq:${sq}px;--rh:${rh}px`;P.innerHTML=h;A4.g={sq,G,n,c,cur,rp,rn};
+ const mid=r=>Math.max(0,(G.N-1-r+.5)*rh-sc.clientHeight*.55+56);sc.scrollTop=mid(an?jr:Math.min(cur+1,n+1));
+ if(a4An()){if(dir)P.animate([{opacity:0,transform:`translateX(${dir*36}px)`},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});
+  else if(!an)P.querySelectorAll('.tv-p').forEach(e=>e.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:e.classList.contains('gh')?.3:1,transform:'none'}],{duration:300,delay:28*+e.dataset.pr,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'}))}
+ const def=nx>=0&&c.L.some(o=>o.i===nx)?nx:full?'r'+c.u:c.L[cur].i;
+ if(an){a4Sel(j,1);a4Capture(jr,def,tk)}else{a4Sel(def,1);a4Arrow(dir||!A4.seen?380:0);A4.seen=1}}
+function a4Arrow(delay){const g=A4.g,s=$('#a4P .tv-ar');if(!s||!g)return;s.innerHTML='';if(g.cur>=g.n)return;const a=g.G.xy(g.cur),b=g.G.xy(g.cur+1),q=g.sq,h=A4.rh,dx=Math.sign(b[0]-a[0]),x1=a[0]+q/2+dx*q*.2,y1=a[1]+h/2-h*.2,x2=b[0]+q/2-dx*q*.2,y2=b[1]+h/2+h*.2;s.innerHTML=`<path d="M${x1} ${y1}L${x2} ${y2}" pathLength="1"/>`;
+ const p=s.firstChild;if(a4An())p.animate([{strokeDasharray:'0 1'},{strokeDasharray:'1 0'}],{duration:260,delay:delay||0,easing:'ease-out',fill:'backwards'})}
+const a4W=(a)=>new Promise(r=>{a.onfinish=r;a.oncancel=r});
+/* o peão captura a peça da aula; se era a última, segue até a promoção */
+async function a4Capture(r,def,tk){const g=A4.g,P=$('#a4P'),me=P.querySelector('.tv-p.pw'),en=P.querySelector(`.tv-p.en[data-pr="${r}"]`),ok=()=>tk===A4.tok&&me.isConnected;
+ const E='cubic-bezier(.45,.05,.2,1)';const step=async(to,ms)=>{const[x0,y0]=[parseFloat(me.style.left),parseFloat(me.style.top)],[x,y]=g.G.xy(to);me.style.left=x+'px';me.style.top=y+'px';
+  await a4W(me.animate([{transform:`translate(${x0-x}px,${y0-y}px)`},{transform:`translate(${(x0-x)*.5}px,${(y0-y)*.5-g.sq*.55}px) scale(1.08)`,offset:.5},{transform:'none'}],{duration:ms,easing:E}))};
+ await sleep(420);if(!ok())return;
+ const adj=parseFloat(me.style.top)===g.G.xy(r-1)[1];
+ if(adj&&g.cur>=r){setTimeout(()=>{if(!ok())return;snd('capture');if(en){const d=A4COL[r%4]>=A4COL[(r-1)%4]?1:-1;en.animate([{transform:'none',opacity:1},{transform:`translate(${d*g.sq*.35}px,${-g.sq*.1}px) rotate(${d*70}deg)`,opacity:1,offset:.5},{transform:`translate(${d*g.sq*.8}px,${g.sq*.1}px) rotate(${d*96}deg)`,opacity:0}],{duration:560,easing:'cubic-bezier(.2,.6,.4,1)',fill:'forwards'})}a4Burst(r)},270);await step(r,420)}
+ else if(en){snd('capture');await a4W(en.animate([{opacity:1},{opacity:0,transform:'scale(.6)'}],{duration:260,fill:'forwards'}))}
+ if(!ok())return;en&&en.remove();
+ const R=P.querySelector(`.tv-r[data-r="${r}"]`);if(R){R.className='tv-r dn hit';const o=g.c.L[r-1];R.insertAdjacentHTML('beforeend',a4Nag(a4St(o.l.id)));const b=R.querySelector('small');b&&b.remove()}
+ /* aulas já feitas à frente: o peão segue até a primeira casa ainda ocupada */
+ if(adj)for(let q=r+1;q<=g.cur;q++){await step(q,220);if(!ok())return}
+ if(g.cur<g.n){const N=P.querySelector(`.tv-r[data-k="${def}"]`);if(N&&N.classList.contains('nx')&&!N.querySelector('small'))N.querySelector('.tv-tx').insertAdjacentHTML('beforeend','<small>Próxima aula</small>');await sleep(180);if(!ok())return;a4Sel(def);a4Arrow(60);return}
+ await sleep(260);if(!ok())return;await a4Promo(tk,step,ok,me)}
+/* promoção: o peão chega à última fileira e vira a peça do curso */
+function a4Burst(r,n){const g=A4.g,P=$('#a4P');if(!g||!P||!a4An())return;const[x,y]=g.G.xy(r),d=document.createElement('div');d.className='tv-du';d.style.cssText=`left:${x+g.sq/2}px;top:${y+A4.rh*.6}px;color:#ffb38f;z-index:60`;P.appendChild(d);for(let i=0;i<(n||12);i++){const e=document.createElement('i'),a=i/(n||12)*6.283,q=g.sq*(.6+Math.random()*(n?1.3:.6));d.appendChild(e);e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*q}px,${Math.sin(a)*q*.7-g.sq*.2}px)`,opacity:.9,offset:.5},{transform:`translate(${Math.cos(a)*q*1.2}px,${Math.sin(a)*q*.7+g.sq*.3}px) scale(0)`,opacity:0}],{duration:620+Math.random()*(n?500:200),easing:'cubic-bezier(.15,.7,.4,1)',fill:'both'})}setTimeout(()=>d.remove(),1300)}
+async function a4Promo(tk,step,ok,me){const g=A4.g,P=$('#a4P'),sc=$('#a4Sc');sc.scrollTo({top:0,behavior:'smooth'});snd('move');await step(g.n+1,520);if(!ok())return;
+ const gh=P.querySelector('.tv-p.gh');gh&&gh.remove();const ring=document.createElement('i');ring.className='tv-ring';const[x,y]=g.G.xy(g.n+1);ring.style.cssText=`left:${x}px;top:${y}px;width:${g.sq}px;height:${A4.rh}px`;P.appendChild(ring);const bm=document.createElement('i');bm.className='tv-bm';bm.style.cssText=`left:${x}px;top:${y+A4.rh*.6}px;width:${g.sq}px`;P.appendChild(bm);setTimeout(()=>bm.remove(),1900);setTimeout(()=>ring.remove(),1000);
+ await a4W(me.animate([{transform:'none'},{transform:'translateY(-10px) scale(1.2,1.2)',offset:.5},{transform:'translateY(-10px) scale(0,1.25)'}],{duration:320,easing:'ease-in'}));if(!ok())return;
+ me.firstChild.src=A4T+'w'+g.rp+'.webp';a4Burst(g.n+1,26);me.classList.add('up');snd('promote');snd('win');
+ me.animate([{transform:'translateY(-10px) scale(0,1.25)'},{transform:'translateY(-10px) scale(1.25)',offset:.45},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.8,.3,1)'});
+ P.querySelectorAll('.tv-r').forEach(b=>{const s=b.querySelector('.tv-sq');s.animate([{backgroundColor:'#ff8a52'},{backgroundColor:getComputedStyle(s).backgroundColor}],{duration:700,delay:(g.n+1-b.dataset.r)*45,easing:'ease-out',fill:'backwards'})});
+ const R=P.querySelector('.tv-r.pr');R.classList.add('ok');R.querySelector('b').textContent=g.rn;R.querySelector('small').textContent='Revisão liberada';
+ S.a4cc=S.a4cc||{};S.a4cc[g.c.k]=1;save();$('#tvP').textContent=`Curso concluído. O peão virou ${g.rn.toLowerCase()}.`;a4Sel('r'+g.c.u,0,1)}
+function a4Click(e){const T=$('#lrTrail'),q=s=>e.target.closest(s);if(q('#a4Ls')){snd('click');$('#v-aberturas').classList.add('lslist');try{lessonList()}catch(x){}a4Sync();window.scrollTo(0,0);return}
+ let b=q('[data-u]');if(b){a4Go(+b.dataset.u);return}
+ b=q('[data-a4go]');if(b){snd('click');const v=b.dataset.a4go;if(v[0]==='r')a4Review(+v.slice(1));else if(v[0]==='c')a4Go(+v.slice(1));else a4OpenL(+v);return}
+ b=q('.tv-r');if(b){snd('click');a4Sel(b.dataset.k)}}
 function a4OpenL(i){const t=performance.now();if(t-A4.opT<500)return;A4.opT=t;lrOpen(i)}
-function a4Sel(k,user){const P=$('#a4P');if(!P)return;P.querySelectorAll('.a4-t.sel').forEach(x=>x.classList.remove('sel'));a4Pop(-1);A4.sel=k;if(k===-1||k==null)return;
- const b=typeof k==='string'?P.querySelector(`[data-rv="${k.slice(1)}"]`):P.querySelector(`[data-lt="${k}"]`);if(!b)return;b.classList.add('sel');
- const desk=$('#lrTrail').offsetWidth>=760;if(desk){if(typeof k==='number')a4Prev(k,1);else a4PrevRv(+k.slice(1));return}if(user)a4Pop(k,b)}
-function a4Info(k){const C=a4Courses();if(typeof k==='string'){const c=C[+k.slice(1)],ok=(S.a4rv||{})[c.k],on=c.dn>=2;
-  return{pc:`<span class="a4-pc${ok?' ok':on?' nx':''}">${ok?icon('check')+'Revisada':'Revisão'}</span>`,ti:'Revisão: '+c.n,tx:on?'Cinco desafios misturados das aulas que você já fez neste curso. Cada dica custa uma estrela.':'Conclua pelo menos duas aulas deste curso para liberar a revisão.',mt:on?'5 desafios · ~4 min':`${c.dn}/2 aulas`,bt:on?(ok?'Revisar de novo':'Começar revisão'):'',go:'r'+c.u,c:c.c}}
- const l=LESSONS[k],dn=!!S.learn[l.id],nx=a4Next(),c=C.find(q=>q.k===lmod(l));let st=[];try{st=lrSteps(l)}catch(e){}const E=st.filter(s=>s.ex).length,s=a4St(l.id);
- return{pc:`<span class="a4-pc${dn?' ok':k===nx?' nx':''}">${dn?`<i class="a4-mst">${[0,1,2].map(q=>`<i class="${q<s?'on':''}">${A4STAR}</i>`).join('')}</i>Concluída`:k===nx?'Próxima aula':`Aula ${c.L.findIndex(o=>o.i===k)+1} de ${c.L.length}`}</span>`,ti:l.n,tx:a4Tip(l),mt:`${E||1} ${E>1?'desafios':'desafio'} · ~${lqMin(l)} min · +${ltXP(l)} XP`,bt:dn?(s<3?'Buscar 3 estrelas':'Revisar'):k===nx?'Começar':'Pular para cá',go:String(k),c:c.c}}
-function a4Pop(k,b){document.querySelectorAll('.a4-pop').forEach(x=>x.remove());if(k===-1||!b)return;const P=$('#a4P'),sc=$('#a4Sc'),I=a4Info(k),x=+b.dataset.x,y=+b.dataset.y,W=P.clientWidth,pw=Math.min(300,W-24);
- const d=document.createElement('div');d.className='a4-pop';d.setAttribute('role','dialog');d.setAttribute('aria-label',I.ti);d.style.setProperty('--c',I.c);
- const up=y-sc.scrollTop>sc.clientHeight*.52;const lf=Math.max(12,Math.min(W-pw-12,x-pw/2));d.style.cssText+=`;left:${lf}px;width:${pw}px;${up?`bottom:${P.offsetHeight-(y-A4.TW*.38)}px`:`top:${Math.round(y+A4.TW*.52)}px`};--ax:${x-lf}px`;d.classList.add(up?'up':'dn');
- d.innerHTML=`${I.pc}<b>${esc(I.ti)}</b><p>${esc(I.tx)}</p><div class="a4-pf"><span>${I.mt}</span>${I.bt?`<button type="button" class="a4-pg" data-a4go="${I.go}">${I.bt}</button>`:''}</div>`;
- P.appendChild(d);if(a4An())d.animate([{opacity:0,transform:`translateY(${up?6:-6}px)`},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});
- requestAnimationFrame(()=>{if(!d.isConnected)return;const r=d.getBoundingClientRect(),Q=sc.getBoundingClientRect();if(r.bottom>Q.bottom-8)sc.scrollBy({top:r.bottom-Q.bottom+16,behavior:'smooth'});else if(r.top<Q.top+8)sc.scrollBy({top:r.top-Q.top-16,behavior:'smooth'})})}
-function a4Prev(i,an){const pc=$('#a4Pvc');if(!pc||!LESSONS[i])return;const I=a4Info(i);pc.style.setProperty('--c',I.c);
- pc.innerHTML=`${I.pc}<b>${esc(I.ti)}</b><p>${esc(I.tx)}</p><div class="a4-pf"><span>${I.mt}</span><button type="button" class="a4-pg" data-a4go="${I.go}">${I.bt}</button></div>`;
- if(LTB&&LTB._p!==i){LTB._p=i;try{ltShow(i,an?2:1)}catch(e){}}}
-function a4PrevRv(u){const pc=$('#a4Pvc');if(!pc)return;const I=a4Info('r'+u);pc.style.setProperty('--c',I.c);pc.innerHTML=`${I.pc}<b>${esc(I.ti)}</b><p>${esc(I.tx)}</p><div class="a4-pf"><span>${I.mt}</span>${I.bt?`<button type="button" class="a4-pg" data-a4go="${I.go}">${I.bt}</button>`:''}</div>`}
-/* curso concluído: estrela grande e próximo curso */
-function a4CourseCheck(i){const l=LESSONS[i];if(!l)return;const k=lmod(l),C=a4Courses(),c=C.find(q=>q.k===k);if(!c||c.dn<c.L.length)return;S.a4cc=S.a4cc||{};if(S.a4cc[k])return;S.a4cc[k]=1;save();
- const T=$('#lrTrail');if(!T||!T.classList.contains('a4t'))return;const nc=C[c.u+1];const o=document.createElement('div');o.className='a4cc';o.style.setProperty('--c',c.c);o.setAttribute('role','dialog');o.setAttribute('aria-label','Curso concluído');
- o.innerHTML=`<div class="a4cc-in"><div class="a4cc-st"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="a" d="M60 8l15.6 31.6 34.9 5.1-25.2 24.6 5.9 34.7L60 87.6 28.8 104l5.9-34.7L9.5 44.7l34.9-5.1z"/><path class="b" d="M60 8l15.6 31.6 34.9 5.1L60 60z"/><path class="c" d="M60 60l31.2 44-31.2-16.4z"/></svg></div><small>Você completou</small><h2>${esc(c.n)}</h2><p>${c.L.length} aulas concluídas. ${nc?`Próximo curso: <b>${esc(nc.n)}</b>.`:'Era o último curso da trilha.'}</p><button type="button" class="a4-go" data-cc="go">${nc?'Próximo curso':'Ver a trilha'}</button><button type="button" class="a4cc-x" data-cc="x">Fechar</button></div>`;
- T.appendChild(o);snd('win');o.onclick=e=>{const b=e.target.closest('[data-cc]');if(!b)return;snd('click');o.classList.add('out');setTimeout(()=>o.remove(),200);
-  if(b.dataset.cc==='go'&&nc){const cb=$(`.a4-cb[data-u="${nc.u}"]`),sc=$('#a4Sc');if(cb&&sc)sc.scrollTo({top:Math.max(0,parseFloat(cb.style.top)-24),behavior:a4An()?'smooth':'auto'});const f=nc.L.find(q=>!S.learn[q.l.id])||nc.L[0];setTimeout(()=>a4Sel(f.i,true),a4An()?420:0)}};
- setTimeout(()=>{const g=o.querySelector('.a4-go');g&&g.focus({preventScroll:true})},50)}
+function a4Sel(k,quiet,promo){const P=$('#a4P'),D=$('#tvD');if(!P||!D)return;k=String(k);P.querySelectorAll('.tv-r.sel').forEach(x=>{x.classList.remove('sel');x.removeAttribute('aria-current')});const b=P.querySelector(`.tv-r[data-k="${k}"]`);if(b){b.classList.add('sel');b.setAttribute('aria-current','true')}
+ A4.sel=k;const I=a4Info(k,promo);
+ D.innerHTML=`<div class="tv-di"><h2>${esc(I.ti)}</h2><p>${esc(I.tx)}</p>${I.mt?`<small>${I.mt}</small>`:''}</div><div class="tv-go">${I.bt?`<button type="button" class="tv-pri" id="a4Go" data-a4go="${I.go}">${I.bt}</button>`:''}${I.b2?`<button type="button" class="tv-sec" data-a4go="${I.g2}">${I.b2}</button>`:''}</div>`;
+ if(!quiet&&a4An())D.animate([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
+ let pi=k[0]==='r'?a4Courses()[+k.slice(1)].L.slice(-1)[0].i:+k;if(LTB&&LTB._h&&LTB._h.isConnected&&LTB._p!==pi){LTB._p=pi;try{ltShow(pi,quiet?1:2)}catch(e){}}}
+function a4Info(k,promo){const C=a4Courses();if(k[0]==='r'){const c=C[+k.slice(1)],ok=(S.a4rv||{})[c.k],on=c.dn>=2,full=c.dn>=c.L.length,rn=a4Rw(c.k)[1],nc=C[c.u+1];
+  if(full)return{ti:promo?`Promovido a ${rn.toLowerCase()}`:`${c.n}: concluído`,tx:nc?`Próximo curso: ${nc.n}.`:'Você atravessou o último curso da trilha.',mt:'',bt:nc?'Próximo curso':ok?'Revisar de novo':'Fazer revisão',go:nc?'c'+nc.u:'r'+c.u,b2:nc?(ok?'Revisar de novo':'Fazer revisão'):'',g2:'r'+c.u};
+  return{ti:'Revisão do curso',tx:on?'Cinco desafios misturados das aulas que você já fez.':'Conclua duas aulas deste curso para liberar.',mt:on?'5 desafios · 4 min':'',bt:on?'Começar':'',go:'r'+c.u}}
+ const l=LESSONS[+k],dn=!!S.learn[l.id],nx=a4Next();let st=[];try{st=lrSteps(l)}catch(e){}const E=st.filter(s=>s.ex).length||1,s=a4St(l.id);
+ return{ti:l.n,tx:a4Tip(l),mt:`${E} ${E>1?'desafios':'desafio'} · ${lqMin(l)} min`,bt:dn?'Refazer':+k===nx?'Começar':'Ir para esta',go:k}}
 /* ---------- revisão do curso: desafios misturados + perguntas geradas ---------- */
 function a4Seed(s){let x=s|0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return((x>>>0)%1e6)/1e6}}
 function a4Reach(p,sq){const f=FILES.indexOf(sq[0]),r=+sq[1]-1,O=[[1,0],[-1,0],[0,1],[0,-1]],D=[[1,1],[1,-1],[-1,1],[-1,-1]],J=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
@@ -9603,60 +9667,110 @@ function a4RvSteps(c){const R=a4Seed(Date.now()/864e5|0^c.u*977),pool=[];
  if(c.k==='base'||pick.length<4){const T=[['R','a torre','sozinha'],['B','o bispo','sozinho'],['N','o cavalo','sozinho'],['Q','a dama','sozinha'],['K','o rei','sozinho']][Math.floor(R()*5)],sq=FILES[1+Math.floor(R()*6)]+(2+Math.floor(R()*5)),ds=a4Reach(T[0],sq),n=ds.length;
   let op=[n,n+2,Math.max(1,n-3),n+5].filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);for(let i=op.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[op[i],op[j]]=[op[j],op[i]]}const hl={};ds.forEach(d=>hl[d]='dst');hl[sq]='pul';
   pick.push({k:'Pergunta',P:{[sq]:'w'+T[0]},stars:[],hl:{[sq]:'pul'},t:`Olhe ${T[1]} em <b>${sq}</b>, ${T[2]} no tabuleiro.`,ex:{goal:'choice',q:`Quantas casas ${T[1]} em ${sq} ataca?`,opts:op.map(v=>v+' casas'),ans:op.indexOf(n),hint:'Conte direção por direção, até a borda do tabuleiro.',show:{hl}},ok:`<b>${n} casas.</b> Os pontos mostram todas elas. Peças no centro alcançam mais casas.`})}
- pick=pick.slice(0,5);if(!pick.length)return null;const f=pick[0];
- return [{k:'Revisão',t:`Revisão de <b>${esc(c.n)}</b>: ${pick.length} desafios das aulas que você já fez, misturados. Cada dica custa uma estrela.`,...(f.fen?{fen:f.fen}:{P:{...f.P},stars:[]}),flip:f.flip},...pick]}
+ pick=pick.slice(0,5);if(!pick.length)return null;return pick}
 function a4Review(u){const c=a4Courses()[u];if(!c||c.dn<2){toast('Revisão bloqueada','Conclua duas aulas deste curso primeiro.','info');return}const st=a4RvSteps(c);if(!st)return;const o=c.L.find(q=>S.learn[q.l.id]);A4.rvP={u,k:c.k,n:c.n,i:o.i,steps:st};a4OpenL(o.i)}
+/* ---------- cena da lição: treinadora, objetivo e efeitos ---------- */
+const A4T='dev/lesson-art/tv/';
+const a4Img=p=>`<img src="${A4T}${p}.webp" alt="" decoding="async" draggable="false">`;
+/* treinadora em busto, atrás da borda do tabuleiro */
+function a4Bust(){const b=$('#tvBust');if(!b)return;let c=null;try{c=window.bcCoachCurrent&&bcCoachCurrent()}catch(e){}const own=!c||c.id==='coach',src=own?A4T+'lumi.webp':c.src(),im=b.querySelector('img');if(im.getAttribute('src')!==src)im.src=src;b.classList.toggle('rd',!own)}
+/* fala: palavras entram em sequência; textos longos encolhem o busto */
+function a4Words(){const tx=$('#learnCoach .tx');if(!tx)return;const n=tx.textContent.length;$('#a4Co').dataset.len=n>190?'xl':n>112?'l':'m';if(!a4An())return;
+ const W=document.createTreeWalker(tx,NodeFilter.SHOW_TEXT),L=[];while(W.nextNode())L.push(W.currentNode);let i=0;const st=Math.min(26,620/Math.max(1,n/6));
+ L.forEach(t=>{const f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='tv-w';s.textContent=w;s.style.animationDelay=Math.round(i++*st)+'ms';f.append(s)});t.replaceWith(f)})}
+/* barra do objetivo: o que fazer, o que falta e o resultado do lance */
+function a4Task(ex){if(!ex)return'Observe';const n=LR.stars?LR.stars.length:0,b=LR.P?Object.values(LR.P).filter(x=>x[0]==='b').length:0;
+ return{stars:n>1?`Pegue as ${n} estrelas`:'Pegue a estrela',capture:b>1?`Capture as ${b} peças`:'Capture a peça',choice:'Responda',mate:'Dê mate em 1',mate2:'Dê mate em 2',castle:'Faça o roque',promo:'Promova o peão',safe:'Ache um lance seguro',move:ex.seq?`Ache a sequência`:'Ache o lance'}[ex.goal]||'Ache o lance'}
+function a4Goal(){const g=$('#tvGoal');if(!g||!LR.S)return;const st=LR.S[LR.si],ex=st&&st.ex;g.dataset.s='';let turn='';if(ex&&LR.c&&ex.goal!=='choice')turn=LR.c.turn();A4.goal=ex&&ex.goal==='choice'&&ex.q?ex.q:a4Task(ex);$('#a4L').classList.toggle('qz',!!ex&&ex.goal==='choice');A4.cap=0;
+ let tk='';if(ex&&!LR.c){tk=(LR.stars||[]).map(()=>`<i class="st">${AUSV}</i>`).join('')+Object.entries(LR.P||{}).filter(([,p])=>p[0]==='b').map(([,p])=>`<i class="cp" data-p="${p}"></i>`).join('')}
+ else if(ex&&(ex.seq||ex.goal==='mate2')){const n=Math.ceil((ex.seq?ex.seq.length:3)/2);tk=Array.from({length:n},()=>'<i class="pp"></i>').join('')}
+ g.innerHTML=`<span class="tv-gi">${turn?`<i class="tn ${turn}" title="${turn==='w'?'Jogam as brancas':'Jogam as pretas'}"></i>`:''}</span><b>${A4.goal}</b><span class="tv-gt" id="auTally" role="status">${tk}</span>`;
+ AU.tN=LR.stars?LR.stars.length:0;AU.tG=0}
+function a4State(k,t){const g=$('#tvGoal');if(!g)return;const b=g.querySelector('b'),i=g.querySelector('.tv-gi');if(!b||g.dataset.s===k&&b.textContent===t)return;clearTimeout(A4.gs);const set=(k,t,ic)=>{g.dataset.s=k;b.textContent=t;const tn=i.querySelector('.tn');i.innerHTML=(ic?icon(ic):'')+(ic||!tn?'':tn.outerHTML);if(a4An())b.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'})};
+ const old=i.innerHTML;set(k,t,k==='ok'?'check':k==='no'?'x':'lightbulb');if(k!=='ok'){const tk=LR.tok;A4.gs=setTimeout(()=>{if(tk===LR.tok&&!LR.solved&&g.dataset.s===k){set('',A4.goal,'');i.innerHTML=A4.gi||old}},k==='no'?2600:3800)}}
+const a4Cell=(sq)=>{const[x,y]=auXY(bLearn,sq);return[x*12.5,y*12.5]};
+/* onda que nasce na casa do lance certo e percorre o tabuleiro */
+function a4Wave(sq,c){const el=$('#bLearn');if(!a4An()||!el||!sq)return;const[X,Y]=auXY(bLearn,sq),L=document.createElement('div');L.className='tv-wv';let h='';for(let y=0;y<8;y++)for(let x=0;x<8;x++)h+='<i></i>';L.innerHTML=h;L.style.color=c;el.appendChild(L);
+ [...L.children].forEach((e,i)=>{const d=Math.hypot(i%8-X,(i>>3)-Y);e.animate([{opacity:0},{opacity:Math.max(.1,.62-d*.06),offset:.3},{opacity:0}],{duration:460,delay:d*52,easing:'ease-out',fill:'both'})});setTimeout(()=>L.remove(),1150)}
+/* fragmentos: captura e estrela */
+function a4Dust(sq,c,n){const el=$('#bLearn');if(!a4An()||!el||!sq)return;const[x,y]=a4Cell(sq),L=document.createElement('div');L.className='tv-du';L.style.cssText=`left:${x+6.25}%;top:${y+6.25}%;color:${c}`;el.appendChild(L);const u=el.clientWidth/8;
+ for(let i=0;i<(n||12);i++){const e=document.createElement('i'),a=i/(n||12)*6.283+Math.random()*.5,r=u*(.65+Math.random()*.75),s=.5+Math.random()*.8;L.appendChild(e);e.animate([{transform:`translate(0,0) scale(${s})`,opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-u*.15}px) scale(${s*.8})`,opacity:.9,offset:.55},{transform:`translate(${Math.cos(a)*r*1.15}px,${Math.sin(a)*r*1.15+u*.35}px) scale(0)`,opacity:0}],{duration:520+Math.random()*220,easing:'cubic-bezier(.15,.7,.4,1)',fill:'both'})}setTimeout(()=>L.remove(),800)}
+/* peça capturada voa até a barra do objetivo */
+function a4CapFly(sq,p){const T=[...document.querySelectorAll('#auTally .cp:not(.on)')],s=T.find(e=>e.dataset.p===p)||T[0];if(!s)return;const done=()=>s.classList.add('on');s.dataset.w=1;if(!a4An())return done();
+ const el=$('#bLearn').getBoundingClientRect(),[x,y]=a4Cell(sq),u=el.width/8,q=s.getBoundingClientRect(),f=document.createElement('i');f.className='tv-cf';f.dataset.p=p;const l=el.left+x/100*el.width,t=el.top+y/100*el.height;f.style.cssText=`left:${l}px;top:${t}px;width:${u}px;height:${u}px`;document.body.appendChild(f);
+ const dx=q.left+q.width/2-l-u/2,dy=q.top+q.height/2-t-u/2,K=[];for(let i=0;i<=10;i++){const v=i/10;K.push({transform:`translate(${dx*v}px,${dy*v-Math.sin(v*Math.PI)*u*1.1}px) scale(${1.1+(q.width/u-1.1)*v}) rotate(${v*360}deg)`})}
+ const a=f.animate(K,{duration:620,easing:'cubic-bezier(.4,0,.3,1)'}),end=()=>{f.remove();done()};a.onfinish=end;a.oncancel=end}
+/* xeque-mate: o rei tomba */
+function a4Topple(){try{if(!a4An()||!LR.c||!LR.c.in_checkmate())return;const B=LR.c.board(),w=LR.c.turn();let k=null;B.forEach((R,y)=>R.forEach((p,x)=>{if(p&&p.type==='k'&&p.color===w)k=FILES[x]+(8-y)}));const e=k&&bLearn.els[k];if(!e)return;const d=k[0]>'d'?-1:1;
+ const m=getComputedStyle(e).transform,b=m==='none'?'':m,T=(x,y,r)=>`${b} translate(${x}%,${y}%) rotate(${r}deg)`;A4.kf=e.animate([{transform:T(0,0,0)},{transform:T(0,0,d*-7),offset:.18},{transform:T(d*6,16,d*88),offset:.7,easing:'ease-out'},{transform:T(d*6,15,d*79),offset:.84},{transform:T(d*6,16,d*86)}],{duration:900,delay:380,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'})}catch(e){}}
+const a4Stand=()=>{try{A4.kf&&A4.kf.cancel()}catch(e){}A4.kf=null};
+/* dedo-guia: se a pessoa não jogar em 1,8 s, mostra o gesto */
+function a4Guide(){clearTimeout(A4.gd);$('#bLearn .tv-gd')&&$('#bLearn .tv-gd').remove();const st=LR.S&&LR.S[LR.si],tk=LR.tok;if(!st||!st.dots||!st.ex||!a4An())return;
+ A4.gd=setTimeout(()=>{if(tk!==LR.tok||LR.solved||!LR.P||!LR.P[st.dots]||!LR.stars[0])return;const el=$('#bLearn'),[x,y]=a4Cell(st.dots),[X,Y]=a4Cell(LR.stars[0]),u=el.clientWidth/100,g=document.createElement('i');g.className='tv-gd';g.style.cssText=`left:${x}%;top:${y}%`;el.appendChild(g);
+  const dx=(X-x)*u,dy=(Y-y)*u;g.animate([{opacity:0,transform:'scale(1.5)'},{opacity:1,transform:'scale(1)',offset:.16},{opacity:1,transform:'scale(1)',offset:.26},{opacity:1,transform:`translate(${dx}px,${dy}px) scale(1)`,offset:.74},{opacity:0,transform:`translate(${dx}px,${dy}px) scale(1.5)`,offset:.9},{opacity:0,transform:`translate(${dx}px,${dy}px) scale(1.5)`}],{duration:2300,iterations:3,easing:'cubic-bezier(.45,0,.25,1)'}).onfinish=()=>g.remove()},1800)}
+const a4GuideOff=()=>{clearTimeout(A4.gd);const g=$('#bLearn .tv-gd');g&&g.remove()};
+function a4Enter(){if(!a4An())return;const C=$('#tvCard'),b=$('#tvBust');A4.en&&A4.en.forEach(a=>a.cancel());const E='cubic-bezier(.16,1,.3,1)';A4.en=[C.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:520,easing:E}),
+ b.animate([{transform:'translateY(105%)'},{transform:'translateY(105%)',offset:.2},{transform:'none'}],{duration:900,easing:E}),$('#a4Pn').animate([{opacity:0},{opacity:1}],{duration:400,delay:420,fill:'backwards'})]}
 /* ---------- lição ---------- */
 function a4Shell(){let L=$('#a4L');if(L)return L;const R=$('#learnRun');if(!R)return null;L=document.createElement('div');L.id='a4L';
- L.innerHTML=`<header class="a4l-h"><button type="button" class="a4l-ib" id="a4Bk" aria-label="Voltar para a trilha" title="Voltar para a trilha">${icon('arrow-left')}</button><div class="a4l-tt"><small id="a4Ks"></small><b id="a4Tt"></b></div><span id="a4Ck"></span><button type="button" class="a4l-ib" id="a4Sd" aria-label="Voz do treinador" title="Voz do treinador">${icon('volume-2')}</button></header>
- <div class="a4l-co" id="a4Co"></div><div class="a4l-bd" id="a4Bd"></div>
- <div class="a4l-p" id="a4Pn"><div class="a4l-q" id="a4Q"></div><div class="a4l-pg"><span id="a4Dn"></span><div class="a4l-bar"><i id="a4Br"></i></div><span class="a4l-gem" id="a4Gm" title="Estrelas possíveis"></span></div><div class="a4l-bt" id="a4Bt"></div></div>`;
+ L.innerHTML=`<header class="a4l-h"><button type="button" class="a4l-ib" id="a4Bk" aria-label="Sair da aula" title="Sair da aula">${icon('x')}</button><div class="tv-pg" id="a4Pg" role="progressbar" aria-label="Progresso da aula" aria-valuemin="0"></div><span id="a4Ck"></span><button type="button" class="a4l-ib" id="a4Sd" aria-label="Voz do treinador" title="Voz do treinador">${icon('volume-2')}</button></header>
+ <div class="tv-card" id="tvCard"><div class="a4l-co" id="a4Co"><div class="tv-bw" aria-hidden="true"><div class="tv-bust" id="tvBust"><img alt="" decoding="async" draggable="false"></div></div></div><div class="a4l-bd" id="a4Bd"></div><div class="tv-goal" id="tvGoal"></div></div>
+ <div class="a4l-p" id="a4Pn"><div class="a4l-q" id="a4Q"></div><div class="a4l-bt" id="a4Bt"></div></div>`;
  R.appendChild(L);const mv=(s,t)=>{const e=$(s);if(e)$(t).appendChild(e)};
  mv('#learnCoach','#a4Co');const bw=$('#bLearn')&&$('#bLearn').closest('.boardwrap');bw&&$('#a4Bd').appendChild(bw);mv('#lrQ','#a4Q');mv('#learnBtns','#a4Bt');mv('#lrClock','#a4Ck');
  const cb=$('#learnCoach .cb');if(cb&&!cb.querySelector('.a4-tk')){const t=document.createElement('div');t.className='a4-tk';t.innerHTML='<i class="a4-ckb"></i><span></span>';cb.prepend(t)}
  $('#a4Bk').onclick=()=>{snd('click');a4Back()};$('#a4Sd').onclick=()=>{const m=$('#lvM');if(m)m.click();a4SndUI()};
+ /* casas já vistas da barra voltam àquela etapa */
+ $('#a4Pg').onclick=e=>{const b=e.target.closest('[data-st]');if(!b||LR.fin)return;const i=+b.dataset.st;if(i<=LR.max&&i!==LR.si){snd('click');lrStep(i)}};
  /* toques rápidos: o mesmo botão não dispara duas vezes (pulava etapas) */
  $('#a4Bt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=performance.now();if(t-A4.clkT<420){e.stopPropagation();e.preventDefault();return}A4.clkT=t;if(b.id==='lrNx'&&LR.si>=LR.S.length-1)A4.viaClick=1},true);
  a4SndUI();return L}
 function a4SndUI(){const b=$('#a4Sd');if(!b)return;let on=true;try{on=lvOn()}catch(e){}b.innerHTML=icon(on?'volume-2':'volume-x');b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on?'true':'false')}
-function a4Back(){$('.a4m')&&$('.a4m').remove();const b=$('#learnBack');if(b)b.click();A4.rv=null}
-function a4Fit(){const L=$('#a4L');if(!L||$('#learnRun').hidden)return;a4Rect();const bw=$('#a4Bd .boardwrap');if(!bw)return;const W=L.clientWidth,H=L.clientHeight;if(!W||!H)return;const desk=W>=860&&W/H>1.15;L.classList.toggle('dk',desk);
- let s;if(desk){const pw=Math.round(Math.min(460,Math.max(360,W*.34)));L.style.setProperty('--pw',pw+'px');s=Math.min(H-48,W-pw-72,920);s=Math.max(200,Math.floor(s/8)*8);L.style.paddingTop=L.style.paddingBottom=Math.max(24,Math.floor((H-s)/2))+'px'}
- else{L.style.paddingTop=L.style.paddingBottom='';const pn=$('#a4Pn'),cs=getComputedStyle(pn),kids=[...pn.children].filter(k=>k.offsetHeight);let need=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+kids.reduce((a,k)=>a+k.offsetHeight,0)+Math.max(0,kids.length-1)*parseFloat(cs.rowGap||10);
-  need=Math.max(need,118);const hh=L.querySelector('.a4l-h').offsetHeight,coMin=H<700?78:96;s=Math.min(W,H-hh-need-coMin)}
+function a4Back(){$('.tv-fin')&&$('.tv-fin').remove();const b=$('#learnBack');if(b)b.click();A4.rv=null}
+function a4Fit(){const L=$('#a4L');if(!L||$('#learnRun').hidden)return;a4Rect();const bw=$('#a4Bd .boardwrap');if(!bw)return;const W=L.clientWidth,H=L.clientHeight;if(!W||!H)return;const sh=W/H>1.15&&H<560,desk=sh||W>=860&&W/H>1.15;L.classList.toggle('dk',desk);L.classList.toggle('sh',sh);L.classList.toggle('lo',!desk&&H<700);
+ let s;if(desk){const pw=Math.round(Math.min(460,Math.max(340,W*.33)));L.style.setProperty('--pw',pw+'px');s=sh?Math.min(H-34,W-pw-66):Math.min(H-84,W-pw-130,880)}
+ else{const pn=$('#a4Pn'),cs=getComputedStyle(pn),kids=[...pn.children].filter(k=>k.offsetHeight);let need=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+kids.reduce((a,k)=>a+k.offsetHeight,0)+Math.max(0,kids.length-1)*parseFloat(cs.rowGap||10);
+  need=Math.max(need,84);s=Math.min(W-24,H-L.querySelector('.a4l-h').offsetHeight-need-$('#tvGoal').offsetHeight-(H<700?112:132),620)}
  s=Math.max(200,Math.floor(s/8)*8);if(bw._a4!==s){bw._a4=s;bw.style.setProperty('width',s+'px','important');bw.style.setProperty('height',s+'px','important');try{bLearn.render()}catch(e){}}}
 const a4FitQ=()=>{cancelAnimationFrame(A4.fr);A4.fr=requestAnimationFrame(()=>{try{a4Fit()}catch(e){}})};
-function a4Kind(st){if(!st)return['',''];const ex=st.ex;if(ex){if(ex.goal==='choice')return['q','Pergunta'];if(ex.goal==='stars')return['x','Pegue todas as estrelas'];if(ex.goal==='capture')return['x','Capture as peças pretas'];
-  let w='w';try{if(LR.c)w=LR.c.turn();else if(st.fen)w=st.fen.split(' ')[1]||'w'}catch(e){}return['x',w==='b'?'Jogam as pretas':'Jogam as brancas']}
- return['i',st.k||lrKind(st)]}
-function a4Head(mode,txt){const c=$('#learnCoach');if(!c)return;const tk=c.querySelector('.a4-tk');if(!tk)return;const st=LR.S&&LR.S[LR.si];let[k,t]=a4Kind(st);
- if(mode==='ok'){k='ok';t=txt||'Correto'}else if(mode==='no'){k='no';t=txt||'Incorreto'}else if(mode==='hint'){k='hint';t='Dica'}else if(mode==='fin'){k='ok';t=txt||'Aula concluída'}
- c.dataset.a4=k;tk.querySelector('span').innerHTML=t;tk.querySelector('i').innerHTML=k==='ok'?icon('check'):k==='no'?icon('x'):k==='hint'?icon('lightbulb'):k==='q'?icon('circle-help'):k==='i'?icon(st&&(st.mv||st.ar)?'play':'book-open'):''}
-function a4Prog(){const N=LR.S?LR.S.length:1,E=(LR.S||[]).filter(s=>s.ex).length,si=LR.si||0,d=LR.fin?N:si+(LR.solved?1:0);
- const e=(LR.S||[]).slice(0,si+1).filter(s=>s.ex).length,cur=LR.S&&LR.S[si]&&LR.S[si].ex;const dn=$('#a4Dn');if(!dn)return;
- dn.innerHTML=LR.fin?'<b>Aula concluída</b>':E?`<b>Desafio ${Math.max(1,cur?e:Math.min(E,e+1))}/${E}</b>`:`<b>Etapa ${si+1}/${N}</b>`;
- $('#a4Br').style.width=Math.round(d*100/N)+'%';const g=a4Potential();$('#a4Gm').innerHTML=`${A4STAR}<b>${g}</b>`;$('#a4Gm').dataset.n=g}
+function a4Turn(){const st=LR.S&&LR.S[LR.si],ex=st&&st.ex;if(!ex||ex.goal==='choice'||!LR.c)return'';return LR.c.turn()==='b'?'Você joga de pretas':''}
+/* linha de estado acima da fala: nome da aula, ou o resultado do lance */
+function a4Head(mode,txt){const c=$('#learnCoach');if(!c)return;const tk=c.querySelector('.a4-tk');if(!tk)return;const L=LESSONS[LR.i];
+ const M={ok:['ok',txt||'Certo','check'],no:['no',txt||'Ainda não','x'],hint:['hint','Dica','lightbulb'],fin:['ok',txt||'Aula concluída','check']}[mode]||['i',a4Turn()||(A4.rv?'Revisão: '+A4.rv.n:L?L.n:''),''];
+ if(mode)a4State(M[0],mode==='hint'?'Dica':M[1]);
+ c.dataset.a4=M[0];tk.querySelector('span').textContent=A4.rv?'Revisão: '+A4.rv.n:L?L.n:'';
+ }
+/* progresso: o peão anda uma casa por etapa */
+function a4Prog(){const g=$('#a4Pg');if(!g)return;const N=LR.S?LR.S.length:1,si=LR.si||0,d=LR.fin?N:si+(LR.solved?1:0);
+ const ky=N+'_'+(A4.rv?'r':LR.i);if(g.dataset.n!==ky||!g.firstChild){g.dataset.n=ky;g.innerHTML=`<div class="tv-ps">${Array.from({length:N},(_,i)=>`<i data-st="${i}"><u></u></i>`).join('')}<b>${a4Img('wP')}</b></div>`}
+ g.setAttribute('aria-valuemax',N);g.setAttribute('aria-valuenow',d);const s=g.firstChild;s.style.setProperty('--at',d/N);[...s.querySelectorAll('i')].forEach((e,i)=>e.className=(i<d?'dn':'')+(i<=(LR.max||0)&&i!==si&&!LR.fin?' go':''))}
 function a4Mist(){return Math.max(0,(LR.tt||0)+(LR.solved?0:(LR.tries||0))-A4.hint)}
-function a4Potential(){return Math.max(1,3-Math.min(2,A4.hint)-(a4Mist()>=3?1:0))}
-function a4Title(){const L=LESSONS[LR.i];if(!L)return;const c=a4Courses().find(q=>q.k===lmod(L));if(A4.rv){$('#a4Tt').textContent='Revisão: '+A4.rv.n;$('#a4Ks').textContent=`Curso ${c.u+1} · ${c.n}`}
- else{$('#a4Tt').textContent=L.n;$('#a4Ks').textContent=`${c.n} · Aula ${c.L.findIndex(o=>o.i===LR.i)+1} de ${c.L.length}`}$('#a4L').style.setProperty('--c',c.c)}
-function a4Btns(){const B=$('#learnBtns');if(!B)return;const nx=$('#lrNx');if(nx){const last=LR.si>=LR.S.length-1;nx.innerHTML=(last?'Encerrar':'Seguinte')+icon(last?'check':'arrow-right')}
- const h=$('#lrHint');if(h&&!h.querySelector('em')&&A4.hint<2)h.insertAdjacentHTML('beforeend',`<em class="a4-cost" title="Cada dica custa uma estrela">−1${A4STAR}</em>`);
+function a4Title(){const L=LESSONS[LR.i];if(L)$('#a4L').setAttribute('aria-label',A4.rv?'Revisão: '+A4.rv.n:L.n);a4Bust()}
+function a4Btns(){const B=$('#learnBtns');if(!B)return;const nx=$('#lrNx');if(nx)nx.textContent=LR.si>=LR.S.length-1?'Concluir':'Continuar';const p=$('#lrPrev');p&&p.remove();
+ /* resolvido: só Continuar, para o tabuleiro não mudar de lugar */
+ const re=$('#lrRe');if(re&&LR.solved)re.remove();
  B.classList.toggle('a4-one',B.children.length===1);a4FitQ()}
-/* fim de aula: cartão central */
-function a4Fin(L,xp,st,sec){$('.a4m')&&$('.a4m').remove();const c=a4Courses().find(q=>q.k===lmod(L)),nm=a4Name(),rv=A4.rv;let sk=0;try{sk=streak()}catch(e){}
- const E=LR.S.filter(s=>s.ex).length,mm=Math.floor(sec/60),ss=sec%60;
- const o=document.createElement('div');o.className='a4m';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',rv?'Revisão concluída':'Aula concluída');o.style.setProperty('--c',c.c);
- o.innerHTML=`${sk>=2?`<div class="a4m-sk">${icon('flame')}<b>${sk} dias consecutivos!</b></div>`:''}<div class="a4m-c"><div class="a4m-ic"><svg viewBox="0 0 100 78" aria-hidden="true"><use href="#a4tile"/></svg><span>${icon(rv?'rotate-ccw':'graduation-cap')}</span></div>
- <h2>${rv?'Revisão concluída!':'Aula concluída!'}</h2><p>${rv?`Bom trabalho${nm?', '+esc(nm):''}. O curso <b>${esc(rv.n)}</b> está fresco na cabeça.`:`Bom trabalho${nm?', '+esc(nm):''}. Você dominou <b>${esc(L.n)}</b>.`}</p>
- <div class="a4m-st">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="--i:${i}">${A4STAR}</i>`).join('')}</div>
- <p class="a4m-why">${st===3?'Sem dicas e sem tropeços. Perfeito.':A4.hint?`Você usou ${A4.hint} ${A4.hint>1?'dicas':'dica'}. Refaça sem dicas para as 3 estrelas.`:'Alguns tropeços no caminho. Refaça para buscar as 3 estrelas.'}</p>
- <dl><div><dd>${E}</dd><dt>Desafios</dt></div><div><dd>${A4.hint}</dd><dt>Dicas</dt></div><div><dd>${mm?mm+'m'+String(ss).padStart(2,'0'):ss+'s'}</dd><dt>Tempo</dt></div><div><dd>${xp?'+'+xp:'—'}</dd><dt>XP</dt></div></dl>
- <button type="button" class="a4-go" data-m="go">Encerrar</button><button type="button" class="a4m-x" data-m="re">${icon('rotate-ccw')}${rv?'Refazer revisão':'Repetir aula'}</button></div>`;
- document.body.appendChild(o);fillIcons&&fillIcons(o);const tk=A4.tok;
- o.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;snd('click');const k=b.dataset.m;o.remove();if(k==='re'){if(rv){A4.rvP={...rv,steps:a4RvSteps(a4Courses()[rv.u])||rv.steps};a4OpenL(rv.i)}else a4OpenL(LR.i)}else a4Back()};
- o.addEventListener('keydown',e=>{if(e.key==='Escape'){o.remove();a4Back()}});
- [0,1,2].forEach(i=>i<st&&setTimeout(()=>{if(o.isConnected)snd('pop')},380+i*170));setTimeout(()=>{const g=o.querySelector('.a4-go');g&&g.focus({preventScroll:true})},60)}
+/* fim de aula: a nota vem como anotação de lance (!!, !, ✓) */
+function a4Fin(L,xp,st,sec){$('.tv-fin')&&$('.tv-fin').remove();const rv=A4.rv,E=LR.S.filter(s=>s.ex).length,mm=Math.floor(sec/60),ss=sec%60,ms=a4Mist();
+ const o=document.createElement('div');o.className='tv-fin';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',rv?'Revisão concluída':'Aula concluída');
+ const why=st===3?(A4.hint+ms?'Quase sem erros. Belo trabalho.':'Nenhum erro, nenhuma dica.'):[ms?`${ms} ${ms>1?'erros':'erro'}`:'',A4.hint?`${A4.hint} ${A4.hint>1?'dicas':'dica'}`:''].filter(Boolean).join(' e ')+'. Refaça sem eles para ganhar !!';
+ const X0=need(lvlOf(S.xp)),X1=need(lvlOf(S.xp)+1),pc=v=>Math.max(0,Math.min(100,(v-X0)/(X1-X0)*100)),pk='w'+(rv?'P':(L.p||'wP')[1]);
+ o.innerHTML=`<div class="tv-fc"><div class="tv-fs n${st}"><span class="lt"></span><span class="rg"></span><span class="rg r2"></span><i>${a4Img(pk)}</i><b>${st>=2?A4NAG[st][0]:icon('check')}</b></div>
+ <h2>${st===3?(rv?'Revisão perfeita':'Aula perfeita'):rv?'Revisão concluída':esc(L.n)+': concluída'}</h2><p>${why}</p>
+ <dl><div><dd>${E}</dd><dt>${E>1?'desafios':'desafio'}</dt></div><div><dd>${ms+A4.hint}</dd><dt>erros e dicas</dt></div><div><dd>${mm}:${String(ss).padStart(2,'0')}</dd><dt>tempo</dt></div></dl>
+ <div class="tv-xp"><span>Nível ${lvlOf(S.xp)}</span><u><s style="width:${pc(S.xp)}%"></s></u><span>${xp?`+${xp} XP`:'Sem XP novo'}</span></div></div>
+ <div class="tv-go"><button type="button" class="tv-pri" data-m="go">Continuar</button><button type="button" class="tv-sec" data-m="re">${rv?'Refazer revisão':'Refazer aula'}</button></div>`;
+ $('#a4L').appendChild(o);
+ if(a4An()){const E1='cubic-bezier(.16,1,.3,1)',q=s=>o.querySelector(s);q('.lt').animate([{opacity:0,transform:'translateX(-50%) scaleY(.2)'},{opacity:1,transform:'translateX(-50%)'}],{duration:620,easing:E1});
+  q('.tv-fs i').animate([{transform:'translate(-50%,-190px)',opacity:0,easing:'cubic-bezier(.55,0,.9,.5)'},{transform:'translate(-50%,0) scale(1,1)',opacity:1,offset:.46},{transform:'translate(-50%,0) scale(1.1,.88)',offset:.56},{transform:'translate(-50%,0) scale(.97,1.05)',offset:.74},{transform:'translate(-50%,0)'}],{duration:860,delay:160,fill:'backwards'});
+  o.querySelectorAll('.rg').forEach((e,i)=>e.animate([{opacity:.9,transform:'translate(-50%,-50%) scale(.35)'},{opacity:0,transform:`translate(-50%,-50%) scale(${1.5+i*.5})`}],{duration:900,delay:540+i*110,easing:'cubic-bezier(.1,.7,.3,1)',fill:'both'}));
+  q('.tv-fs b').animate([{transform:'scale(2.4) rotate(-18deg)',opacity:0},{transform:'scale(.9)',opacity:1,offset:.6},{transform:'none'}],{duration:380,delay:920,easing:'cubic-bezier(.3,0,.2,1)',fill:'backwards'});
+  o.querySelectorAll('h2,p,dl div,.tv-xp,.tv-go').forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:460,delay:980+i*60,easing:E1,fill:'backwards'}));
+  if(xp)q('.tv-xp s').animate([{width:pc(S.xp-xp)+'%'},{width:pc(S.xp)+'%'}],{duration:800,delay:1500,easing:'cubic-bezier(.3,0,.2,1)',fill:'backwards'})}
+ else o.querySelectorAll('.rg').forEach(e=>e.remove());
+ setTimeout(()=>{if(o.isConnected)snd(st===3?'win':'correct')},480);
+ o.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;snd('click');const k=b.dataset.m;if(k==='re'){o.remove();if(rv){A4.rvP={...rv,steps:a4RvSteps(a4Courses()[rv.u])||rv.steps};a4OpenL(rv.i)}else a4OpenL(LR.i)}else a4Back()};
+ o.addEventListener('keydown',e=>{if(e.key==='Escape')a4Back()});setTimeout(()=>{const g=o.querySelector('.tv-pri');g&&g.focus({preventScroll:true})},60)}
 function a4Init(){
  /* layout: a lição não usa o travamento antigo (painel lateral); usa a casca própria */
  {const _t=layTarget;layTarget=function(){const r=_t.apply(this,arguments);if(r[0]==='lesson'&&$('#a4L')&&!$('#learnRun').hidden)return['',null];return r}}
@@ -9664,24 +9778,31 @@ function a4Init(){
  lrEndCard=function(){};
  {const _c=confetti;confetti=function(){try{if(curView==='aberturas')return}catch(e){}return _c.apply(this,arguments)}}
  {const _s=lrSteps;lrSteps=function(L){if(A4.rv&&!A4.rvOff&&LESSONS[A4.rv.i]===L)return A4.rv.steps;return _s.apply(this,arguments)}}
- {const _o=lrOpen;lrOpen=function(i){$('.a4m')&&$('.a4m').remove();document.querySelectorAll('.a4cc').forEach(x=>x.remove());A4.rv=A4.rvP||null;A4.rvP=null;A4.hint=0;A4.viaClick=0;A4.okHead='';A4.t0=Date.now();
-  if(!A4.snap){A4.snap={...(S.learn||{})};A4.snapCur=a4Next()}A4.tok++;a4Shell();const r=_o.apply(this,arguments);try{a4Title();a4Sync();a4Fit();requestAnimationFrame(a4Fit);a4Prog()}catch(e){console.warn(e)}return r}}
- {const _b=$('#learnBack');if(_b){const f=_b.onclick;_b.onclick=function(){$('.a4m')&&$('.a4m').remove();const r=f&&f.apply(this,arguments);A4.rv=null;a4Sync();return r}}}
- {const _st=lrStep;lrStep=function(){A4.inStep=1;let r;try{r=_st.apply(this,arguments)}finally{A4.inStep=0}try{a4Head('');a4Prog();a4FitQ()}catch(e){}return r}}
+ {const _o=lrOpen;lrOpen=function(i){$('.tv-fin')&&$('.tv-fin').remove();A4.lastI=i;A4.hd='';A4.rv=A4.rvP||null;A4.rvP=null;A4.hint=0;A4.viaClick=0;A4.okHead='';A4.t0=Date.now();
+  if(!A4.snap){A4.snap={...(S.learn||{})};}A4.tok++;a4Shell();const r=_o.apply(this,arguments);try{a4Title();a4Sync();a4Fit();requestAnimationFrame(a4Fit);a4Prog();const gl=$('#tvGoal');gl.dataset.s==='ok'&&!LR.solved&&(gl.dataset.s='',gl.innerHTML='');a4Enter()}catch(e){console.warn(e)}return r}}
+ {const _b=$('#learnBack');if(_b){const f=_b.onclick;_b.onclick=function(){$('.tv-fin')&&$('.tv-fin').remove();const r=f&&f.apply(this,arguments);A4.rv=null;a4Sync();return r}}}
+ {const _st=lrStep;lrStep=function(){A4.inStep=1;let r;try{r=_st.apply(this,arguments)}finally{A4.inStep=0}try{a4Stand();a4Goal();a4Head('');a4Prog();a4Guide();a4FitQ()}catch(e){console.warn(e)}return r}}
  {const _p=lrProg;lrProg=function(){const r=_p.apply(this,arguments);try{a4Prog()}catch(e){}return r}}
  {const _b=lrBtns;lrBtns=function(){const r=_b.apply(this,arguments);try{a4Btns()}catch(e){}return r}}
- {const _q=lrQ;lrQ=function(ex){const r=_q.apply(this,arguments);try{if(ex){a4Head('');const el=$('#lrQ');el.querySelectorAll('.lqo .btn').forEach((b,i)=>{if(!b.querySelector('.a4-ol'))b.insertAdjacentHTML('afterbegin',`<span class="a4-ol">${'ABCDE'[i]}</span>`)})}a4FitQ()}catch(e){}return r}}
- {const _h=lrHint;lrHint=function(){if(LR.ex&&!LR.solved&&A4.hint<9){A4.hint++;try{a4Btns()}catch(e){}}const r=_h.apply(this,arguments);try{a4Head('hint');a4Prog();const h=$('#lrHint em');if(h&&A4.hint>=2)h.remove()}catch(e){}return r}}
- {const _sv=lrSolved;lrSolved=function(m){let t='Correto';try{const ex=LR.ex;if(m&&m.san)t=`${m.san} é correto`;else if(ex&&ex.goal==='choice')t='Resposta certa';else if(ex&&ex.goal==='stars')t='Todas as estrelas';else if(ex&&ex.goal==='capture')t='Todas capturadas'}catch(e){}A4.okHead=t;const r=_sv.apply(this,arguments);try{a4Head('ok',t);a4Prog()}catch(e){}A4.okHead='';return r}}
- {const _mv=lrMove;lrMove=function(){const tr=LR.tries;const r=_mv.apply(this,arguments);try{if(LR.tries>tr&&!LR.solved){a4Head('no');a4Prog()}}catch(e){}return r}}
+ {const _q=lrQ;lrQ=function(ex){const r=_q.apply(this,arguments);try{if(ex)a4Head('');a4FitQ()}catch(e){}return r}}
+ {const _h=lrHint;lrHint=function(){if(LR.ex&&!LR.solved&&A4.hint<9){A4.hint++;try{a4Btns()}catch(e){}}const r=_h.apply(this,arguments);try{a4Head('hint');a4Prog()}catch(e){}return r}}
+ {const _sv=lrSolved;lrSolved=function(m){const t='Certo';A4.okHead=t;const r=_sv.apply(this,arguments);try{a4Head('ok',t);a4Prog();const q=A4.to||(m&&m.to);if(q)setTimeout(()=>a4Wave(q,'#9be15d'),120);a4Topple()}catch(e){}A4.okHead='';A4.to=null;return r}}
+ {const _mv=lrMove;lrMove=function(f,t){const tr=LR.tries,tk=LR.tok,k0=LR.k;let cp='',st=0;a4GuideOff();A4.to=t;
+  try{if(LR.ex){if(LR.c){const q=LR.c.get(t);cp=q&&LR.c.moves({square:f,verbose:true}).some(m=>m.to===t)?q.color+q.type.toUpperCase():''}else{cp=LR.P&&LR.P[t]&&LR.P[t][0]==='b'?LR.P[t]:'';st=LR.stars.includes(t)}}}catch(e){}
+  const r=_mv.apply(this,arguments);
+  try{const bad=LR.tries>tr&&!LR.solved;if(bad){a4Head('no');a4Prog();if(a4An())$('#tvCard').animate([{transform:'none'},{transform:'translateX(-5px)'},{transform:'translateX(4px)'},{transform:'translateX(-2px)'},{transform:'none'}],{duration:300,delay:120,easing:'ease-out'})}
+   if(tk===LR.tok&&cp){a4Dust(t,cp[0]==='w'?'#f4efe4':'#39434f',bad?8:14);if(!LR.c)a4CapFly(t,cp)}if(st)a4Dust(t,'#ffd45e',14);
+   if(LR.c&&LR.k>k0){const L=document.querySelectorAll('#auTally .pp:not(.on)');L[0]&&L[0].classList.add('on')}}catch(e){console.warn(e)}return r}}
  {const _d=lrDone;lrDone=function(){const L=LESSONS[LR.i],first=L&&!(S.learn||{})[L.id],via=A4.viaClick;A4.viaClick=0;const r=_d.apply(this,arguments);
+  /* o XP aparece na tela de fim; sem aviso flutuante por cima */
+  clearTimeout(XPT);XPP=0;XPW='';
   try{const rv=A4.rv,mist=Math.max(0,(LR.tt||0)-A4.hint),st=Math.max(1,3-Math.min(2,A4.hint)-(mist>=3?1:0)),sec=Math.round((Date.now()-(A4.t0||Date.now()))/1000);let xp=0;
-   if(rv){S.a4rv=S.a4rv||{};if(!S.a4rv[rv.k]){xp=10;gainXP(10,'Revisão: '+rv.n)}S.a4rv[rv.k]=Math.max(S.a4rv[rv.k]||0,st)}else{S.lstars=S.lstars||{};if(st>(S.lstars[L.id]||0))S.lstars[L.id]=st;xp=first?(L.m==='foco'?15:10):0;A4.msg=`Agora você domina <b>${esc(L.n)}</b>.`+(st<3?' Volte depois para buscar as 3 estrelas.':'')}save();
+   if(rv){S.a4rv=S.a4rv||{};if(!S.a4rv[rv.k]){xp=10;gainXP(10,'Revisão: '+rv.n);clearTimeout(XPT);XPP=0;XPW=''}S.a4rv[rv.k]=Math.max(S.a4rv[rv.k]||0,st)}else{S.lstars=S.lstars||{};if(st>(S.lstars[L.id]||0))S.lstars[L.id]=st;xp=first?(L.m==='foco'?15:10):0;}save();
    a4Head('fin',rv?'Revisão concluída':(A4.okHead||'Aula concluída'));a4Prog();
-   const B=$('#learnBtns');B.innerHTML=`<button class="btn pri" id="a4End">Encerrar${icon('check')}</button>`;B.classList.add('a4-one');$('#a4End').onclick=()=>{snd('click');a4Fin(L,xp,st,sec)};
+   const B=$('#learnBtns');B.innerHTML=`<button class="btn pri" id="a4End">Concluir</button>`;B.classList.add('a4-one');$('#a4End').onclick=()=>{snd('click');a4Fin(L,xp,st,sec)};
    if(via)a4Fin(L,xp,st,sec);a4FitQ()}catch(e){console.warn(e)}return r}}
  {const _u=lvUI;lvUI=function(){const r=_u.apply(this,arguments);try{a4SndUI()}catch(e){}return r}}
- setTimeout(()=>{const o=learnCoach.say;learnCoach.say=function(h,m,tone){const r=o.apply(this,arguments);try{if(!$('#learnRun').hidden&&!A4.inStep){if(tone==='bad'&&LR.ex){a4Head('no');a4Prog()}else if(tone==='good'&&A4.okHead)a4Head('ok',A4.okHead);else if(tone==='info'&&LR.ex&&!LR.solved)a4Head('hint')}}catch(e){}return r}},0);
+ setTimeout(()=>{const o=learnCoach.say;learnCoach.say=function(h,m,tone){const r=o.apply(this,arguments);try{if(!$('#learnRun').hidden)a4Words();if(!$('#learnRun').hidden&&!A4.inStep){if(tone==='bad'&&LR.ex){a4Head('no');a4Prog()}else if(tone==='good'&&A4.okHead)a4Head('ok',A4.okHead);else if(tone==='info'&&LR.ex&&!LR.solved)a4Head('hint')}}catch(e){}return r}},0);
  addEventListener('hashchange',()=>setTimeout(a4Sync,40));
  addEventListener('resize',()=>{clearTimeout(A4.rz);A4.rz=setTimeout(()=>{a4Rect();a4FitQ();const T=$('#lrTrail');if(T&&T.classList.contains('a4t')&&T.offsetParent&&!A4.snap)a4Trail()},120)});
  new MutationObserver(()=>a4Sync()).observe($('#v-aberturas'),{attributes:true,attributeFilter:['class','hidden']});

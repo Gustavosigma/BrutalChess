@@ -395,7 +395,9 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Bugs das partidas: retomada da partida contra bot, bot parado após online, pré-lance de roque, Dica, empate no tempo sem material, promoção aberta, revanche (modal, bot do dia, finais), copa, resultado fora da tela, empate nas damas. Teste: tests/partida/run.js
 - 23/12 Início redesenhado (`#v-inicio.hz`, estilos em `<style id="hz-home">`, JS `hzDay`/`hzSheet`/`hmRender`).
 - 23/12 Outras telas na linguagem da Início (`<style id="hz-screens">`; abas do Perfil: `showTab`/`tagTabs`).
+- 23/12 Aulas refeitas (vídeo do chess.com como referência, identidade própria): trilha 'travessia do peão' (`a4Trail`/`a4Capture`/`a4Promo`), lição sem balão, nota !!/!/✓, 16 aulas curtas com 2 a 4 desafios (`LS3`). Estilos em `<style id="au4">` (`tv-*`).
 - 23/12 Depois da partida: resultado não congela, revisão rápida no celular (`evalEco`, 2 passadas), gráfico do resumo, explicações com formatação (`coachHTML`), avisos sem repetição e fora do tabuleiro. Teste: tests/partida/fim.js
+- 23/12 Aulas v2: lição numa moldura só (busto da Lumi, tabuleiro, barra de objetivo `#tvGoal`), peças 3D em `dev/lesson-art/tv/`, trilha com profundidade, rei que tomba no mate, peça capturada voa para a barra, fim de aula com holofote e nível.
 - 23/12 Rodada 2 de bugs: Voltar do Android fecha a janela antes; celular deitado (partida `lland`, puzzles e revisão `lside`); avisos no topo; aula "A Torre" cortada; copiar PGN sem permissão.
 - 23/12 Tela dos bots: catálogo contínuo com retratos, palco com fala, próximo desafio (`muxList`/`muxHero`, `<style id="hz-bots">`). Revisão: balão troca com `rvSwap`, selo chega com a peça, rastro no toque, gráfico desenha, carregamento sem estourar (`<style id="hz-review">`).
 - 23/12: desempenho 2ª rodada: tela não é mais remedida a cada lance; bot escolhe lance com metade do custo (PERF.md)
