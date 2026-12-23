@@ -5724,7 +5724,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
      <div class="tools"><button class="btn sm" id="pzPrev" aria-label="Puzzle anterior"><svg class="i" data-i="undo-2"></svg>Anterior</button><button class="btn sm" id="pzHint"><svg class="i" data-i="lightbulb"></svg>Dica</button><button class="btn sm" id="pzSol"><svg class="i" data-i="eye"></svg>Solução</button><button class="btn sm" id="pzAnalyze"><svg class="i" data-i="search"></svg>Analisar</button><button class="btn sm" data-settings><svg class="i" data-i="palette"></svg></button><button class="btn sm pri" id="pzNext">Próximo<svg class="i" data-i="chevron-right"></svg></button></div>
     </div>
     <div class="side">
-     <div class="seg" id="pzModes"><button class="on" data-m="rated">Classificado</button><button data-m="rush">Corrida</button><button data-m="mates">Xeques-mates</button><button data-m="free">Livre</button><button data-m="mine">Meus erros</button></div>
+     <div class="seg" id="pzModes"><button class="on" data-m="rated">Classificado</button><button data-m="rush">Corrida</button><button data-m="mates">Mates</button><button data-m="free">Livre</button><button data-m="mine">Meus erros</button></div>
       <div class="coach" id="pzCoach"></div>
       <div class="card" id="pzLoadErr" role="alert" hidden><p style="margin:0 0 10px">Não foi possível carregar os puzzles agora.</p><button type="button" class="btn pri sm" id="pzRetry">Tentar novamente</button></div>
      <div class="row"><select id="pzTheme" aria-label="Tema" style="flex:1;min-width:170px"></select><button class="toggle" id="pzAuto" style="width:auto;white-space:nowrap;flex:none"><span>Próximo automático</span><span class="sw"></span></button></div>
@@ -5828,11 +5828,11 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 
   <!-- TORNEIOS -->
   <section class="view" id="v-torneios" hidden>
-   <h1>Torneios</h1><p class="sub">Copas contra bots, com amigos e online.</p>
+   <h1>Torneios</h1><p class="sub">Mata-mata contra bots, todos contra todos com amigos ou eventos online.</p>
    <div class="seg" id="trTabs" style="max-width:560px"><button class="on" data-t="cup">Copa contra bots</button><button data-t="fr">Com amigos</button><button data-t="on">Online</button></div>
    <div id="tr_cup"><div class="card" style="margin-bottom:14px"><div class="row" style="gap:16px;align-items:flex-end"><div style="flex:1;min-width:220px"><label class="f" style="margin-top:0">Divisão</label><div class="seg" id="cupTier" style="margin:0"><button class="on" data-t="ini">Iniciante</button><button data-t="int">Intermediário</button><button data-t="adv">Avançado</button><button data-t="mes">Mestres</button></div></div><div style="min-width:220px"><label class="f" style="margin-top:0">Tempo</label><div class="seg" id="cupTc" style="margin:0"><button class="on" data-t="0">Livre</button><button data-t="180">3 min</button><button data-t="600">10 min</button></div></div><button class="btn pri" id="cupNewBtn"><svg class="i" data-i="trophy"></svg>Criar copa</button></div></div><div class="card" id="cupBox"></div></div>
    <div id="tr_fr" hidden><div class="card" id="frBox"></div></div>
-   <div id="tr_on" hidden><div class="grid g2"><div class="card"><h2><svg class="i" data-i="tv" style="color:#2f9e8f"></svg>Torneios no Lichess agora</h2><div class="list" id="trOnList"></div></div><div class="card"><h2><svg class="i" data-i="swords"></svg>Jogue com pessoas</h2><p class="small mut" style="margin-top:0">Partidas e torneios com jogadores de verdade acontecem nas plataformas abaixo. Depois traga o PGN para analisar aqui.</p><div class="list"><a class="li" href="https://lichess.org/tournament" target="_blank" rel="noopener"><b>Arenas e torneios suíços do Lichess</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://lichess.org/tournament/new" target="_blank" rel="noopener"><b>Criar um torneio para seus amigos</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://lichess.org/setup/friend" target="_blank" rel="noopener"><b>Desafiar um amigo pelo link</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/events" target="_blank" rel="noopener"><b>Eventos ao vivo do Chess.com (mundiais, Titled Tuesday)</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/tv" target="_blank" rel="noopener"><b>ChessTV, transmissões oficiais</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/tournaments" target="_blank" rel="noopener"><b>Torneios do Chess.com</b><svg class="i" data-i="chevron-right"></svg></a></div></div></div></div>
+   <div id="tr_on" hidden><div class="grid g2"><div class="card"><h2><svg class="i" data-i="tv" style="color:#2f9e8f"></svg>Torneios no Lichess agora</h2><div class="list" id="trOnList"></div></div><div class="card"><h2><svg class="i" data-i="swords"></svg>Jogue com pessoas</h2><p class="small mut" style="margin-top:0">Estes links abrem o Lichess e o Chess.com. Depois, traga o PGN para analisar aqui.</p><div class="list"><a class="li" href="https://lichess.org/tournament" target="_blank" rel="noopener"><b>Arenas e torneios suíços do Lichess</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://lichess.org/tournament/new" target="_blank" rel="noopener"><b>Criar um torneio para seus amigos</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://lichess.org/setup/friend" target="_blank" rel="noopener"><b>Desafiar um amigo pelo link</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/events" target="_blank" rel="noopener"><b>Eventos ao vivo do Chess.com (mundiais, Titled Tuesday)</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/tv" target="_blank" rel="noopener"><b>ChessTV, transmissões oficiais</b><svg class="i" data-i="chevron-right"></svg></a><a class="li" href="https://www.chess.com/tournaments" target="_blank" rel="noopener"><b>Torneios do Chess.com</b><svg class="i" data-i="chevron-right"></svg></a></div></div></div></div>
   </section>
 
   <!-- ASSISTIR -->
@@ -5861,7 +5861,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
       <div class="card">
        <label class="f" style="margin-top:0">Variante</label><div class="seg" id="dmVar"><button data-v="br">Brasileira</button><button data-v="intl">Internacional</button><button data-v="am">Americana</button><button data-v="ru">Russa</button></div><p class="small mut" id="dmVarD" style="margin:6px 0 0"></p><label class="f">Adversário</label><div class="bgrid" id="dmOpp"></div>
        <label class="f">Suas peças</label><div class="seg" id="dmCol"><button class="on" data-c="w">Brancas</button><button data-c="b">Pretas</button></div>
-       <button class="btn pri lg wide" id="dmGo"><svg class="i" data-i="play"></svg>Jogar</button>
+       <button class="btn pri lg wide" id="dmGo">Jogar</button>
       </div>
       <div class="card"><div class="row between" style="margin-bottom:8px"><h2 style="margin:0"><svg class="i" data-i="graduation-cap"></svg>Aulas de damas</h2><span class="small mut" id="dmLesN"></span></div><div class="list" id="dmLes"></div></div>
       <div class="card"><h2>Regras rápidas</h2><p class="small mut" style="margin:0">Peças andam uma casa na diagonal para a frente e capturam para frente e para trás. Chegou na última fileira, vira dama e anda quantas casas quiser. Se puder capturar, é obrigatório. <b>Lei da maioria:</b> se mais de uma captura for possível, vale a que come mais peças.</p></div>
@@ -5878,12 +5878,12 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
   </section>
 
   <section class="view" id="v-arena" hidden>
-   <div class="arhead"><small>Fora do xadrez tradicional</small><h1>Arena Arcade</h1><p class="sub">Modos rápidos para variar o treino. Nada aqui mexe no seu rating de xadrez.</p></div>
+   <div class="arhead"><h1>Arena Arcade</h1><p class="sub">Outros jogos de tabuleiro. Nada aqui muda seu rating de xadrez.</p></div>
    <div class="argrid" id="arGrid"></div>
   </section>
 
   <section class="view" id="v-minigames" hidden>
-   <div id="mgList"><h1>Minigames</h1><p class="sub">Treinos rápidos de visão de tabuleiro. Bata o seu recorde.</p><div class="grid g3" id="mgGrid"></div></div>
+   <div id="mgList"><h1>Minigames</h1><p class="sub">Jogos curtos para treinar visão, memória e tática.</p><div class="grid g3" id="mgGrid"></div></div>
    <div id="mgRun" hidden>
     <div class="play">
      <div><div class="hud" id="mgHud"></div><div class="timebar" id="mgBar"><i></i></div><div class="boardwrap"><div id="bMg"></div><div class="overlay" id="mgOver" hidden></div></div></div>
@@ -6205,7 +6205,7 @@ function noSignal(){const bd=$('#bPlay');if(!bd)return;const v=rnd(['static','dr
  if(v==='static'){const c=document.createElement('canvas');L.appendChild(c);const W=c.width=96,H=c.height=96,x=c.getContext('2d'),img=x.createImageData(W,H),t0=performance.now();const f=n=>{if(!L.isConnected||n-t0>650)return;const d=img.data;for(let i=0;i<d.length;i+=4){const q=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=q;d[i+3]=255}x.putImageData(img,0,0);requestAnimationFrame(f)};requestAnimationFrame(f)}
  snd('lose');setTimeout(()=>{L.classList.add('out');bd.classList.add('back');setTimeout(()=>{L.remove();bd.classList.remove('lost-gray','back')},800);lostPop()},1400)}
 function lostPop(){if(curView!=='jogar')return;if(window.goModal&&PL.lastGO){goModal(PL.lastGO);return}const B=botById(PL.bot);const M=modal(`<button class="iconbtn x" data-close>${icon('x')}</button><img class="res-ava" src="${avSrc(B.id,'h')}" alt="" style="width:72px;height:72px"><div class="big" style="font-size:26px">Derrota</div>${PL.net&&PL.net.kind==='p2p'&&serTxt()?`<div class="wst netsr">${icon('trophy')} ${serTxt()} contra ${esc(PL.net.opp||'o adversário')}</div>`:''}<p class="sub" style="margin:4px 0 14px">${esc(rnd(['Respira. Revanche ou análise?','Toda derrota tem uma lição. Quer ver onde virou?','Faz parte. Volta mais forte.']))}</p><div class="side"><button class="btn pri wide" id="lpAn">${icon('search')}Ver onde errei</button><div class="row"><button class="btn" style="flex:1" id="lpAg">${icon('rotate-ccw')}Revanche</button><button class="btn" style="flex:1" id="lpHome">${icon('house')}Início</button></div></div>`);M.el.querySelector('#lpAn').onclick=()=>{M.close();goAn()};M.el.querySelector('#lpAg').onclick=()=>{M.close();goAgain()};M.el.querySelector('#lpHome').onclick=()=>{M.close();goNew();location.hash='inicio'}}
-function toast(title,sub='',kind='xp'){if(window.__htOn)return;const col={xp:'var(--gold)',mission:'var(--g)',ach:'var(--gold)',info:'var(--blue)'},ico={xp:'zap',mission:'list-checks',ach:'trophy',info:'sparkles'},T=$('#toasts');if(!T)return;
+function toast(title,sub='',kind='xp'){if(window.__htOn)return;const col={xp:'var(--gold)',mission:'var(--g)',ach:'var(--gold)',info:'#aab3c0'},ico={xp:'zap',mission:'list-checks',ach:'trophy',info:'info'},T=$('#toasts');if(!T)return;
  const put=(el,t,s,k)=>{el.innerHTML=`<div class="bx" style="color:${col[k]}">${icon(ico[k])}</div><div><b>${esc(t)}</b>${s?`<span>${esc(s)}</span>`:''}</div>`},life=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.remove('tgo');el._a=setTimeout(()=>el.classList.add('tgo'),3200);el._b=setTimeout(()=>el.remove(),3500)};
  const lt=T.lastElementChild,now=Date.now();
  if(lt&&lt._d&&now-lt._t<1600&&!lt.classList.contains('tgo')){if((lt._d.title+' '+lt._d.sub).includes(title)&&(!sub||lt._d.sub.includes(sub))){lt._t=now;life(lt);return}const R={ach:3,mission:2,info:1,xp:0},a=lt._d,b={title,sub,kind},[m,o]=R[b.kind]>R[a.kind]?[b,a]:[a,b];const ex=o.kind==='xp'?o.title:o.sub?`${o.title}: ${o.sub}`:o.title;lt._d={title:m.title,sub:[m.sub,ex].filter(Boolean).join(' · '),kind:m.kind};lt._t=now;put(lt,lt._d.title,lt._d.sub,lt._d.kind);life(lt);return}
@@ -7283,7 +7283,7 @@ function iaCupPv(){const C=S.cup,box=$('#cupBox'),tc=$('#tr_cup');if(!box||!tc)r
  const e0='<div class="bp ia-e"><i></i><s></s></div>',me=`<div class="bp">${pAv('me')}<span class="nm1">${esc(S.name||'Você')}</span></div>`;
  const RN=['Quartas de final','Semifinal','Final'];
  const br=`<div class="bracket ia-pv" aria-hidden="true">${[4,2,1].map((n,ri)=>`<div class="bcol"><div class="botgrp">${RN[ri]}</div><div class="bms">${Array.from({length:n},(_,i)=>`<div class="bm${!ri&&!i?' bme':''}">${!ri&&!i?me:e0}${e0}</div>`).join('')}</div></div>`).join('')}<div class="bcol bchamp"><div class="botgrp">Campeão</div><div class="bms"><div class="bm ia-ch">${icon('trophy')}</div></div></div></div>`;
- box.innerHTML=`<div class="ia-cph"><div><h3>Copa ${esc(T[1])}</h3><div class="ia-cpm">8 jogadores · mata-mata · ${TRS.tc?TRS.tc/60+' min por jogador':'sem relógio'}</div></div><div class="ia-prize">${icon('trophy')}<span><b>+150 XP</b> e um troféu para o campeão${S.cups?` · você tem ${S.cups}`:''}</span></div></div><div class="ia-pool"><span class="ia-pl">Sorteio entre bots de Elo ${lo} a ${hi}</span><div class="ia-avs">${pool.slice(0,10).map(b=>`<span class="ia-av" title="${esc(b.n)} · ${b.e}">${avImg(b.id,'n','ava','width:32px;height:32px;border-radius:8px')}</span>`).join('')}</div></div>${br}`}
+ box.innerHTML=`<div class="ia-cph"><div><h3>Copa ${esc(T[1])}</h3><div class="ia-cpm">8 jogadores · mata-mata · ${TRS.tc?TRS.tc/60+' min por jogador':'sem relógio'}</div></div><div class="ia-prize">${icon('trophy')}<span><b>+150 XP</b> e um troféu para o campeão${S.cups?` · você tem ${S.cups}`:''}</span></div></div><div class="ia-pool"><span class="ia-pl">Seus 7 adversários saem daqui, de ${lo} a ${hi}</span><div class="ia-avs">${pool.slice(0,10).map(b=>`<span class="ia-av" title="${esc(b.n)} · ${b.e}">${avImg(b.id,'n','ava','width:32px;height:32px;border-radius:8px')}</span>`).join('')}</div></div>${br}`}
 ['#cupTier','#cupTc'].forEach(s=>{const el=$(s);if(el)el.addEventListener('click',()=>setTimeout(()=>{if(!S.cup)iaCupPv()},0))});
 /* Assistir: o selo do título (GM, IM…) explica o que é num toque */
 function iaPopX(){const o=document.querySelector('.ia-pop');if(o)o.remove();return !!o}
@@ -8100,7 +8100,7 @@ $('#pzHint').onclick=()=>{if(PS.done||PS.busy||!PS.c)return;PS.hint++;snd('pop')
 $('#pzSol').onclick=async()=>{if(PS.done||!PS.c||PS.mode==='rush'||PS.busy)return;if(!PS.failed&&PS.mode==='rated'){pzRate(0);S.pst=0;S.pf++;save()}PS.failed=true;PS.busy=true;
  const c0=PS.c;while(PS.step<PS.sol.length){if(PS.c!==c0){PS.busy=false;return}pzApply(PS.sol[PS.step]);PS.step++;await sleep(650)}PS.busy=false;if(PS.c!==c0)return;pzSolved()};
 $('#pzAnalyze').onclick=()=>{if(!PS.c)return;AN.pending={fen:PS.c.fen()};location.hash='analise'};
-function rushIntro(){stopRush();$('#pzOver').hidden=false;$('#pzOver').innerHTML=`<div class="card"><div class="res-ic" style="background:var(--gold)">${icon('zap')}</div><h2 style="justify-content:center;font-size:26px;margin:12px 0 4px">Puzzle Rush</h2><p class="mut">3 minutos, 3 vidas. Fica mais difícil a cada acerto.</p><p>Recorde: <b>${S.rush}</b></p><button class="btn gold lg wide" id="rushGo">${icon('play')}Começar</button></div>`;$('#rushGo').onclick=startRush;pzCoach.say('Pronto para correr? Seja rápido e preciso!','h');$('#pzHud').innerHTML=''}
+function rushIntro(){stopRush();$('#pzOver').hidden=false;$('#pzOver').innerHTML=`<div class="card"><div class="res-ic" style="background:var(--gold)">${icon('zap')}</div><h2 style="justify-content:center;font-size:26px;margin:12px 0 4px">Puzzle Rush</h2><p class="mut">3 minutos, 3 vidas. Fica mais difícil a cada acerto.</p><p>Recorde: <b>${S.rush}</b></p><button class="btn gold lg wide" id="rushGo">Começar</button></div>`;$('#rushGo').onclick=startRush;pzCoach.say('Pronto para correr? Seja rápido e preciso!','h');$('#pzHud').innerHTML=''}
 function startRush(){$('#pzOver').hidden=true;snd('start');PS.rush={r:600,score:0,strikes:0,end:Date.now()+180000,last:-1};PS.rush.t=setInterval(rushHud,200);rushHud();pzNext()}
 function rushHud(){const R=PS.rush;if(!R)return;const left=Math.max(0,R.end-Date.now()),sec=Math.ceil(left/1000);if(sec<=10&&sec!==R.last&&sec>0){R.last=sec;snd('tick')}
  $('#pzHud').innerHTML=`<div><div class="mut small">Tempo</div><div class="num" style="${sec<=10?'color:var(--red)':''}">${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,'0')}</div></div><div class="hearts">${[0,1,2].map(i=>icon('heart',`width:28px;height:28px;${i<3-R.strikes?'fill:currentColor':'color:#46433e;fill:#46433e'}`)).join('')}</div><div style="text-align:right"><div class="mut small">Acertos</div><div class="num" style="color:var(--g)">${R.score}</div></div>`;if(!left)endRush()}
@@ -9128,13 +9128,13 @@ function renderCup(){const C=S.cup,el=$('#cupBox');if(!C){el.innerHTML=`<p class
  var RN=['Quartas de final','Semifinal','Final'];const my=cupMyMatch();const out=C.rounds.flat().some(m=>m[2]&&((m[0]==='me'&&m[2]==='b')||(m[1]==='me'&&m[2]==='a')));
  el.innerHTML=`<div class="row between" style="margin-bottom:12px"><div><h3 style="margin:0">Copa ${esc(C.name)}</h3><div class="small mut">8 jogadores · mata-mata · ${C.tc?C.tc/60+' min por jogador':'sem relógio'}</div></div>${C.done?`<span class="tag" style="background:var(--gold);color:#3a2600">${icon('trophy','width:13px;height:13px')}Campeão: ${esc(tpName(C.champ))}</span>`:out?'<span class="tag">Você foi eliminado</span>':''}</div>
  <div class="bracket">${[0,1,2].map(ri=>`<div class="bcol"><div class="botgrp">${RN[ri]}</div><div class="bms">${(C.rounds[ri]||Array(4>>ri).fill([null,null,null])).map(m=>`<div class="bm${m[0]==='me'||m[1]==='me'?' bme':''}">${[0,1].map(k=>{const id=m[k];if(!id)return `<div class="bp mut">a definir</div>`;const win=m[2]&&((k===0&&m[2]==='a')||(k===1&&m[2]==='b'));const lose=m[2]&&!win;return `<div class="bp${win?' win':''}${lose?' lose':''}">${pAv(id)}<span class="nm1">${esc(tpName(id))}</span><span class="small mut">${pElo(id)}</span>${win?icon('check','width:15px;height:15px;color:var(--g)'):''}</div>`}).join('')}</div>`).join('')}</div></div>`).join('')}<div class="bcol bchamp"><div class="botgrp">Campeão</div><div class="bms">${C.champ?`<div class="bm champ">${pAv(C.champ,'width:56px;height:56px;border-radius:14px')}<b>${esc(tpName(C.champ))}</b>${icon('trophy','width:22px;height:22px;color:var(--gold)')}</div>`:`<div class="bm" style="opacity:.5;display:grid;place-items:center;min-height:90px">${icon('trophy','width:28px;height:28px;color:var(--gold)')}</div>`}</div></div></div>
- <div class="row" style="margin-top:14px">${my?`<button class="btn pri lg" id="cupPlay">${icon('swords')}Jogar: ${RN[my.ri]} contra ${esc(tpName(my.m[0]==='me'?my.m[1]:my.m[0]))}</button>`:''}${C.done||out?`<button class="btn" id="cupAgain">${icon('rotate-ccw')}Nova copa</button>`:''}<button class="btn ghost sm" id="cupQuit">${C.done?'Fechar':'Abandonar copa'}</button></div>`;
+ <div class="row" style="margin-top:14px">${my?`<button class="btn pri lg" id="cupPlay">Jogar contra ${esc(tpName(my.m[0]==='me'?my.m[1]:my.m[0]))}</button>`:''}${C.done||out?`<button class="btn" id="cupAgain">${icon('rotate-ccw')}Nova copa</button>`:''}<button class="btn ghost sm" id="cupQuit">${C.done?'Fechar':'Abandonar copa'}</button></div>`;
  const pb=$('#cupPlay');if(pb)pb.onclick=()=>cupPlayNext();window.cupPlayNext=()=>{const C=S.cup,my=cupMyMatch();if(!C||!my)return;const opp=my.m[0]==='me'?my.m[1]:my.m[0];PL.cup={ri:my.ri,mi:my.mi};PL.tc=C.tc;PL.inc=0;setSeg('#tcTabs','t',String(C.tc));location.hash='jogar';setTimeout(()=>{startGame(false,null,opp);PL.cup={ri:my.ri,mi:my.mi};playCoach.say(`<b>${RN[my.ri]} da Copa ${esc(C.name)}.</b> Vença para avançar. Empate leva a uma partida de desempate.`,'h','info')},80)};
  const ag=$('#cupAgain');if(ag)ag.onclick=cupNew;$('#cupQuit').onclick=()=>{S.cup=null;save();renderCup()}}
 function cupResult(r){const C=S.cup;if(!C||!PL.cup)return;const m=C.rounds[PL.cup.ri][PL.cup.mi];if(!m||m[2]){PL.cup=null;return}
  if(r==='d'){toast('Empate na copa','Jogue a partida de desempate em Revanche','info');return 'tie'}PL.cup=null;
  const meA=m[0]==='me';m[2]=(r==='w')===meA?'a':'b';cupAdvance();
- if(C.done&&C.champ==='me'){S.cups=(S.cups||0)+1;save();setTimeout(()=>{confetti(260);snd('level');modal(`<div class="gx-hd"><div class="gxl-n gxc">${icon('trophy')}</div><div class="gx-t">Campeão da Copa ${esc(C.name)}</div><div class="gx-r">Troféus na estante: <b>${S.cups}</b></div></div><button class="btn pri wide lg gxl-go" data-close>Erguer a taça</button>`,'gom gx gxl');gainXP(150,'Campeão da copa');checkAch()},1200)}
+ if(C.done&&C.champ==='me'){S.cups=(S.cups||0)+1;save();setTimeout(()=>{confetti(260);snd('level');modal(`<div class="gx-hd"><div class="gxl-n gxc">${icon('trophy')}</div><div class="gx-t">Campeão da Copa ${esc(C.name)}</div><div class="gx-r">Troféus na estante: <b>${S.cups}</b></div></div><button class="btn pri wide lg gxl-go" data-close>Continuar</button>`,'gom gx gxl');gainXP(150,'Campeão da copa');checkAch()},1200)}
  else if(r==='w'&&!C.done)toast('Você avançou!','Próxima fase da copa liberada','mission');save();return 'ok'}
 /* amigos (presencial) */
 function frNew(){const names=[...$$('#frNames input')].map(i=>i.value.trim()).filter(Boolean).slice(0,10);if(names.length<3){toast('Mínimo de 3 jogadores','Adicione mais nomes','info');return}
@@ -9239,14 +9239,14 @@ async function tvEval(fen){try{const c0=new Chess(fen);if(c0.game_over()){TV.tur
  tvComment(e,p,bm);TV.prevP=p}
 async function tvStart(ch){TV.ch=ch||TV.ch;try{TV.ctl&&TV.ctl.abort()}catch(e){}clearInterval(TV.tick);TV.P=null;TV.mv=[];TV.fen=null;TV.prevP=null;const box=$('#tvBox');
  box.innerHTML=`<div class="tvhead"><div class="row" style="gap:10px;align-items:center"><span class="livedot"></span><h2 style="margin:0">Ao vivo agora</h2><span class="small mut" id="tvMeta"></span></div>
- <div class="tvtabs" id="tvCh">${Object.entries(TVSP).map(([k,[n,ic]])=>`<button data-c="${k}" class="${TV.ch===k?'on':''}">${icon(ic)}${n}</button>`).join('')}</div></div>
+ <div class="tvtabs" id="tvCh">${Object.entries(TVSP).map(([k,[n,ic]])=>`<button data-c="${k}" class="${TV.ch===k?'on':''}">${n}</button>`).join('')}</div></div>
  <div class="tvgrid"><div class="tvleft"><div id="tvTop"></div><div class="tvboard"><div class="tvbar"><i id="tvBar" style="height:50%"></i><span id="tvEvN">0.0</span></div><div id="tvBoard"></div></div><div id="tvBot"></div></div>
- <div class="tvside"><div class="tvnar"><img src="${MASCOT.full||MASCOT.n}" alt="" class="tvnarimg"><div class="cb" style="flex:1"><span class="who">Fenrir</span><span class="tx" id="tvSay">Assistindo pela TV do Lichess. Eu comento os momentos importantes.</span></div></div><div class="tvev"><span class="tvevl">Stockfish</span><div id="tvEvT">Calculando…</div></div>
+ <div class="tvside"><div class="tvnar"><img src="${MASCOT.full||MASCOT.n}" alt="" class="tvnarimg"><div class="cb" style="flex:1"><span class="who">Fenrir</span><span class="tx" id="tvSay">Buscando uma partida no Lichess.</span></div></div><div class="tvev"><span class="tvevl">Stockfish</span><div id="tvEvT"></div></div>
  
  <div class="moves" id="tvMoves" style="max-height:180px"></div><details class="tvdet"><summary>Sobre os jogadores</summary><div id="tvAbout" class="tvabt"></div></details></div></div>`;
  $('#tvCh').onclick=e=>{const b=e.target.closest('[data-c]');if(b){snd('click');tvStart(b.dataset.c)}};
  TV.b=Board($('#tvBoard'),{can:()=>false});TV.tick=setInterval(()=>{if(!TV.P||!TV.turn)return;const p=TV.P.find(x=>x.color[0]===TV.turn);if(p&&p.seconds>0){p.seconds--;const el=document.querySelector(`[data-tvc="${TV.turn}"]`);if(el){el.textContent=tvClk(p.seconds);el.classList.toggle('low',p.seconds<20)}}},1000);
- const ctl=new AbortController();TV.ctl=ctl;
+ const ctl=new AbortController();TV.ctl=ctl;box.classList.remove('tvoff');
  try{const r=await fetch(TV.ch==='best'?'https://lichess.org/api/tv/feed':'https://lichess.org/api/tv/'+TV.ch+'/feed',{signal:ctl.signal});const rd=r.body.getReader();const dec=new TextDecoder();let buf='';
   for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let n;while((n=buf.indexOf('\n'))>=0){const line=buf.slice(0,n).trim();buf=buf.slice(n+1);if(!line)continue;let m;try{m=JSON.parse(line)}catch(e){continue}
     if(m.t==='featured'){NAR.busy=0;NAR.next=0;NAR.last='';NAR.ply=null;NAR.mate=false;{const el=$('#tvSay');if(el){el.innerHTML=TV.P&&TV.mv.length>4?'Fim de partida! Já começou outra.':'Nova partida na tela.';el.classList.remove('old')}}TV.P=m.d.players;TV.s0=Math.max(...m.d.players.map(x=>x.seconds||0));TV.mv=[];TV.prevP=null;TV.b.setFlip(m.d.orientation==='black');const parts=m.d.fen.split(' ');TV.turn=parts[1]||'w';TV.n0=1;TV.fen=parts[0]+' '+TV.turn+' - - 0 1';TV.b.set(TV.fen,null,{anim:false});
@@ -9254,8 +9254,9 @@ async function tvStart(ch){TV.ch=ch||TV.ch;try{TV.ctl&&TV.ctl.abort()}catch(e){}
      tvDraw();tvEval(TV.fen);Promise.all(TV.P.map(p=>tvUser(p.user&&p.user.name))).then(()=>{if(TV.P===m.d.players)tvDraw();return Promise.all(TV.P.map(p=>{const u=p.user||{},I=TV.U[(u.name||'').toLowerCase()],pf=I&&I.profile||{};return tvAvatar(u.name,u.title,pf.realName)}))}).then(()=>{if(TV.P===m.d.players)tvDraw()})}
     else if(m.t==='fen'&&TV.P){const lm=m.d.lm;const prevP=parseFen(TV.fen||m.d.fen);const bf=m.d.fen.split(' ')[0];const moved=lm&&parseFen(bf+' w - - 0 1')[lm.slice(2,4)];TV.turn=moved?(moved[0]==='w'?'b':'w'):(m.d.fen.split(' ')[1]||'w');
      let sn=tvSan(prevP,lm);const nf=bf+' '+TV.turn+' - - 0 1';try{const cc=new Chess(nf);if(cc.in_checkmate())sn+='#';else if(cc.in_check())sn+='+'}catch(_){}if(lm){if(!TV.mv.length&&TV.turn==='w')TV.mv.push('…');TV.mv.push(sn)}
-     tvAge();TV.fen=nf;TV.b.set(nf,lm?[lm.slice(0,2),lm.slice(2,4)]:null);const w=TV.P.find(p=>p.color==='white'),bl=TV.P.find(p=>p.color==='black');w.seconds=m.d.wc;bl.seconds=m.d.bc;tvDraw();tvEval(nf)}}}}
- catch(e){if(!ctl.signal.aborted)box.insertAdjacentHTML('beforeend','<p class="small mut">A transmissão caiu. Toque num canal para reconectar.</p>')}}
+     tvAge();TV.fen=nf;TV.b.set(nf,lm?[lm.slice(0,2),lm.slice(2,4)]:null);const w=TV.P.find(p=>p.color==='white'),bl=TV.P.find(p=>p.color==='black');w.seconds=m.d.wc;bl.seconds=m.d.bc;tvDraw();tvEval(nf)}}}if(!ctl.signal.aborted)tvOff()}
+ catch(e){if(!ctl.signal.aborted)tvOff()}}
+function tvOff(){const box=$('#tvBox'),el=$('#tvSay');if(!box||!el)return;clearInterval(TV.tick);TV.tok++;box.classList.add('tvoff');const h=box.querySelector('.tvhead h2');if(h)h.textContent='Sem transmissão';el.classList.remove('old');el.innerHTML='O Lichess não respondeu.<br><button class="btn sm" id="tvRe" type="button">Tentar de novo</button>';$('#tvRe').onclick=()=>tvStart(TV.ch)}
 async function ccLoad(u){u=String(u||'').trim().toLowerCase();if(!/^[a-z0-9_-]{2,30}$/.test(u))return;const out=$('#ccOut');out.innerHTML='<p class="mut small">Buscando…</p>';
  try{const [pf,st,ar]=await Promise.all(['','/stats','/games/archives'].map(x=>fetch('https://api.chess.com/pub/player/'+u+x).then(r=>{if(!r.ok)throw 0;return r.json()})));
   const last=ar.archives&&ar.archives[ar.archives.length-1];const gm=last?await fetch(last).then(r=>r.json()).catch(()=>({games:[]})):{games:[]};const G=(gm.games||[]).filter(g=>g.pgn).slice(-8).reverse();
@@ -9347,9 +9348,9 @@ let MGF='all';
 const medHtml=(id,best)=>{const m=MG.find(x=>x.id===id),med=mgMedal(id,best);return `<span class="mgmeds">${[1,2,3].map(i=>`<i class="m${i}${med>=i?' on':''}" title="${MEDN[i]}: ${m.md[i-1]} pontos"></i>`).join('')}</span>`};
 function mgGrid(){const box=$('#mgGrid');if(!box)return;const X=mgSt(),dy=mgDaily(),done=X.dd===today();
  let top=$('#mgTop');if(!top){top=document.createElement('div');top.id='mgTop';box.before(top)}
- top.innerHTML=`<button class="mgday" data-g="${dy.id}" style="--c:${dy.c}"><div class="mgd mid" data-demo="${dy.id}"></div><div class="mgday-t"><small>${icon('calendar')}Jogo do dia${done?' · feito hoje':' · XP em dobro'}</small><b>${dy.n}</b><span>${dy.d}</span><em>${icon('play')}${done?'Jogar de novo':'Jogar agora'}</em></div></button>
+ top.innerHTML=`<button class="mgday" data-g="${dy.id}" style="--c:${dy.c}"><div class="mgd mid" data-demo="${dy.id}"></div><div class="mgday-t"><small>${icon('calendar')}Jogo do dia${done?' · feito hoje':' · XP em dobro'}</small><b>${dy.n}</b><span>${dy.d}</span><em>${done?'Jogar de novo':'Jogar'}</em></div></button>
  <div class="mgcats" id="mgCats">${[['all','Todos'],...Object.entries(MGCAT).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button class="${MGF===k?'on':''}" data-mgf="${k}">${n}</button>`).join('')}</div>`;
- box.className='mgcards';box.innerHTML=MG.filter(m=>MGF==='all'||m.cat===MGF).map(m=>{const rec=S.mg[m.id]||0,pl=X.p[m.id]||0;return `<button class="mgk" data-g="${m.id}" style="--c:${m.c}"><div class="mgd" data-demo="${m.id}"></div><div class="mgk-b"><small>${MGCAT[m.cat][0]}</small><h3>${m.n}</h3><p>${m.d}</p><div class="mgk-f">${pl||rec?`${medHtml(m.id,rec)}<span>Recorde <b>${rec}</b></span>`:'<span class="mgk-new">Novo</span>'}</div></div></button>`}).join('');
+ box.className='mgcards';box.innerHTML=MG.filter(m=>MGF==='all'||m.cat===MGF).map(m=>{const rec=S.mg[m.id]||0,pl=X.p[m.id]||0;return `<button class="mgk" data-g="${m.id}" style="--c:${m.c}"><div class="mgd" data-demo="${m.id}"></div><div class="mgk-b"><small>${MGCAT[m.cat][0]}</small><h3>${m.n}</h3><p>${m.d}</p><div class="mgk-f">${pl||rec?`${medHtml(m.id,rec)}<span>Recorde <b>${rec}</b></span>`:''}</div></div></button>`}).join('');
  mgDemoMount()}
 $('#mgList').onclick=e=>{const f=e.target.closest('[data-mgf]');if(f){MGF=f.dataset.mgf;snd('click');mgGrid();return}const c=e.target.closest('[data-g]');if(c){snd('click');mgOpen(c.dataset.g)}};
 $('#mgBack').onclick=()=>{mgStop();G.g=null;G.ended=true;$('#mgList').hidden=false;$('#mgRun').hidden=true;mgGrid()};
@@ -9362,7 +9363,7 @@ function mgOpen(id){G.g=MG.find(m=>m.id===id);if(!G.g)return;G.ended=true;$('#mg
  <div class="mgin-md">${[1,2,3].map(i=>`<span class="m${i}${mgMedal(id,best)>=i?' on':''}"><i></i>${G.g.md[i-1]}</span>`).join('')}<span class="mgin-rec">Recorde <b>${best}</b></span></div>
  ${id==='coord'?'<div class="seg" id="coordSide"><button class="on" data-c="w">Brancas embaixo</button><button data-c="b">Pretas embaixo</button></div>':''}
  ${dy?'<p class="mgin-day">Jogo do dia: a primeira partida hoje vale XP em dobro.</p>':''}
- <button class="btn pri lg wide" id="mgGo">${icon('play')}Começar</button></div>`;
+ <button class="btn pri lg wide" id="mgGo">Começar</button></div>`;
  G.flip=false;if(id==='coord')seg('#coordSide',d=>G.flip=d.c==='b');$('#mgGo').onclick=mgStart;
  $('#mgSide').innerHTML=`<div class="mgsh" style="--c:${G.g.c}"><span class="mgi">${icon(G.g.i)}</span><div><small>Objetivo</small><b>${G.g.d}</b></div></div><p class="small mut" style="margin:10px 0 0">${(X.p[id]||0)?`Você já jogou ${X.p[id]} vez${X.p[id]>1?'es':''}. ${MEDN[mgMedal(id,best)]}${mgMedal(id,best)?' conquistado':''}.`:'Primeira vez aqui. Leia os passos e bora.'}</p>`;
  $('#mgHud').innerHTML='';mgDemoMount();window.scrollTo(0,0)}
@@ -9938,8 +9939,8 @@ function dmLesson(i){const L=DMLES[i];if(!L)return dmSetup();DM.var='br';DM.les=
 function dmLesCheck(m){const L=DMLES[DM.les];if(L[3](m)){DM.lesDone=true;S.dml=S.dml||{};const first=!S.dml[DM.les];S.dml[DM.les]=1;save();if(first)gainXP(5,'Aula de damas');dmSay('Isso! '+rnd(['Perfeito.','Muito bem.','Exatamente.']));snd('correct');$('#dmLN').hidden=false;dmRender()}
  else{dmSay('Quase. Leia a dica e tente de novo.');snd('wrong');const i=DM.les;setTimeout(()=>{if(DM.les===i&&!DM.lesDone)dmLesson(i)},1100)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dml]');if(b)dmLesson(+b.dataset.dml)});
-function dmOpp(){dmVarUI();dmLesList();const O=dmO();const st=$('#dmStage');if(st)st.innerHTML=`${dmAv(DM.opp,'ava dmstav swap')}<div style="min-width:0"><div class="row" style="gap:8px;align-items:center"><div class="big" style="font-size:22px;margin:0">${O[1]}</div><span class="tag">${O[2]}</span></div><div class="cb" style="margin-top:8px;font-size:14px">${esc(O[4])}</div><div class="small mut" style="margin-top:8px">Seu rating de damas: <b style="color:var(--ink)">${S.dmr||800}</b> · vencer bots mais fortes vale mais.</div></div>`;
- const el=$('#dmOpp');if(el)el.innerHTML=DMB.map(([k,n,e])=>{const h=(S.dmh||{})[k]||{w:0,l:0};return `<button class="bcard${DM.opp===k?' on':''}" data-dmo="${k}"><span class="bimg">${dmAv(k,'dmtile')}</span><span class="binfo"><b>${n}</b><span>${e} · ${h.w}V ${h.l}D</span></span>${h.w?`<span class="bwin">${icon('trophy')}</span>`:''}</button>`}).join('')}
+function dmOpp(){dmVarUI();dmLesList();const O=dmO();const st=$('#dmStage');if(st)st.innerHTML=`${dmAv(DM.opp,'ava dmstav swap')}<div style="min-width:0"><div class="row" style="gap:8px;align-items:center"><div class="big" style="font-size:22px;margin:0">${O[1]}</div><span class="tag">${O[2]}</span></div><div class="cb" style="margin-top:8px;font-size:14px">${esc(O[4])}</div></div>`;
+ const el=$('#dmOpp');if(el)el.innerHTML=DMB.slice().sort((a,b)=>a[2]-b[2]).map(([k,n,e])=>{const h=(S.dmh||{})[k]||{w:0,l:0};return `<button class="bcard${DM.opp===k?' on':''}" data-dmo="${k}"><span class="bimg">${dmAv(k,'dmtile')}</span><span class="binfo"><b>${n}</b><span>${e}${h.w||h.l?` · ${h.w}V ${h.l}D`:''}</span></span>${h.w?`<span class="bwin">${icon('trophy')}</span>`:''}</button>`}).join('')}
 function dmSetup(){DM.var=S.dmv||'br';DM.les=null;DM.lesDone=false;DM.tok=(DM.tok||0)+1;DM.on=false;DM.vi=null;DM.b=dmInit();DM.turn='w';DM.sel=null;DM.over=false;DM.last=[];DM.hist=[];DM.busy=false;$('#dmSetup').hidden=false;$('#dmLive').hidden=true;$('#dmIntro').hidden=true;dmOpp();dmRender()}
 function dmNew(){DM.quiet=0;DM.les=null;DM.lesDone=false;$('#dmUndo').hidden=false;$('#dmQuit').hidden=false;DM.tok=(DM.tok||0)+1;DM.on=true;DM.b=dmInit();DM.turn='w';DM.sel=null;DM.over=false;DM.last=[];DM.busy=false;DM.hist=[];DM.vi=null;
  $('#dmSetup').hidden=true;$('#dmLive').hidden=false;$('#dmPost').hidden=true;const O=dmO();
@@ -11821,9 +11822,9 @@ function arRender(){const g=$('#arGrid');if(!g)return;const best=MG.filter(m=>S.
  const mg=Array.from({length:36},(_,i)=>`<i class="${(i+Math.floor(i/6))%2?'':'l'}${i===21?' t':''}"></i>`).join('');
  const dmP={1:'',3:'',5:'',6:'',8:'',10:'',25:'w',27:'w',29:'w',30:'w',32:'w',34:'w',13:'',20:'w'};
  const dm=Array.from({length:36},(_,i)=>{const d=(i+Math.floor(i/6))%2===1;return `<i class="${d?'d':''}">${d&&i in dmP?`<b class="${dmP[i]}"></b>`:''}</i>`}).join('');
- g.innerHTML=`<button class="arc" data-ar="mg"><div class="arv"><div class="mgd ar" data-demo="knight"></div></div><div class="art"><small>${MG.length} jogos rápidos</small><b>Minigames</b><span>Rota do cavalo, mate relâmpago, memória, dama comilona e mais. Medalhas e recorde em cada um.</span><em>${best?`Seu recorde: ${S.mg[best.id]} em ${esc(best.n)}`:'Nenhum recorde ainda'}</em></div>${icon('chevron-right')}</button>
- <button class="arc" data-ar="960"><div class="arv"><div class="mini" id="ar960"></div></div><div class="art"><small>Variante</small><b>Xadrez 960</b><span>A fileira de trás começa sorteada. Abertura decorada não ajuda: só cálculo.</span><em>Contra ${esc(botById(PL.bot).n)} · não vale rating</em></div>${icon('chevron-right')}</button>
- <button class="arc" data-ar="dm"><div class="arv"><div class="dmart">${dm}</div></div><div class="art"><small>4 variantes</small><b>Damas</b><span>Brasileira, internacional, americana e russa, com 8 adversários e aulas.</span><em>Rating de damas: ${Math.round(S.dmr||800)}</em></div>${icon('chevron-right')}</button>`;
+ g.innerHTML=`<button class="arc" data-ar="mg"><div class="arv"><div class="mgd ar" data-demo="knight"></div></div><div class="art"><small>${MG.length} jogos rápidos</small><b>Minigames</b><span>Rota do cavalo, mate relâmpago, memória e outros.</span><em>${best?`Seu recorde: ${S.mg[best.id]} em ${esc(best.n)}`:'Nenhum recorde ainda'}</em></div>${icon('chevron-right')}</button>
+ <button class="arc" data-ar="960"><div class="arv"><div class="mini" id="ar960"></div></div><div class="art"><small>Variante</small><b>Xadrez 960</b><span>As peças da primeira fileira começam sorteadas.</span><em>Contra ${esc(botById(PL.bot).n)} · não vale rating</em></div>${icon('chevron-right')}</button>
+ <button class="arc" data-ar="dm"><div class="arv"><div class="dmart">${dm}</div></div><div class="art"><small>4 variantes</small><b>Damas</b><span>Quatro regras, oito adversários e aulas.</span><em>Rating de damas: ${Math.round(S.dmr||800)}</em></div>${icon('chevron-right')}</button>`;
  if(!AR960){AR960EL=$('#ar960');AR960=mkBoard(AR960EL,{static:true,nocoord:true})}else $('#ar960').replaceWith(AR960EL);try{AR960.set(fen960(),null,{anim:false})}catch(e){}try{mgDemoMount()}catch(e){}}
 VIEWS.arena={enter(){arRender()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ar]');if(!b)return;snd('click');const k=b.dataset.ar;
@@ -12354,8 +12355,8 @@ function moreSheet(){snd('click');const tg=(id,ic,n,on)=>`<button class="toggle$
  const it=(at,ic,n,d)=>`<a ${at} class="msh-i"><span class="msh-ic">${icon(ic)}</span><span class="msh-t"><b>${n}</b>${d?`<small>${d}</small>`:''}</span></a>`;
  const M=modal(`<div class="msh-grip"></div><div class="msh-hd"><b>Mais</b><button class="iconbtn" data-close aria-label="Fechar">${icon('x')}</button></div>
  <div class="msh-sec">Jogar</div><div class="msh-g">${it('href="#torneios" data-close','trophy','Torneios','Copas e amigos')}${it('href="#assistir" data-close','tv','Assistir','Lendas e ao vivo')}${it('href="#arena" data-close','gamepad-2','Arena Arcade','Minigames')}${it('href="#damas" data-close','circle-dot','Damas','Variantes e aulas')}${it('href="#jogar" data-close data-mgo="960"','shuffle','Xadrez 960','Posição sorteada')}${it('href="#jogar" data-close data-mgo="edit"','sliders-horizontal','Montar posição','Monte e jogue')}</div>
- <div class="msh-sec">Você e ferramentas</div><div class="msh-g">${it('role="button" tabindex="0" data-close data-settings','palette','Personalizar','Peças e tabuleiro')}${it('role="button" tabindex="0" data-close data-settings="cfg"','settings','Configurações','Música e backup')}${it('href="#amigos" data-close','users','Amigos','Pedidos e mensagens')}${it('href="#perfil" data-close','user','Perfil','Conquistas e card')}${it('href="#analise" data-close data-mgo="pgn"','clipboard-paste','PGN manual','Colar e analisar')}</div>
- <div class="msh-sec">Ajustes e ajuda</div><div class="msh-l"><button data-close data-qs>${icon('volume-2')}<span class="msh-st"><b>Som e animações</b><small>Volume, música, vozes e vibração</small></span>${icon('chevron-right')}</button><button data-close data-tour>${icon('circle-help')}Tutorial</button><button data-close data-legal="priv">${icon('shield-check')}<span class="msh-st"><b>Privacidade e termos</b><small>Licenças, exportar ou apagar seus dados</small></span>${icon('chevron-right')}</button><button id="bcUpd" data-upd hidden>${icon('refresh-cw')}<span class="msh-st"><b>Atualizar o app</b><small id="bcUpdS">Versão ${bcVerTxt()}</small></span></button>${LIVE.owner?`<button data-close data-adm>${icon('shield')}Painel ADM</button>`:''}</div>`,'sheet mshx');
+ <div class="msh-sec">Você e ferramentas</div><div class="msh-g">${it('role="button" tabindex="0" data-close data-settings','palette','Personalizar','Peças e tabuleiro')}${it('role="button" tabindex="0" data-close data-settings="cfg"','settings','Configurações','Música e backup')}${it('href="#amigos" data-close','users','Amigos','Pedidos e mensagens')}${it('href="#perfil" data-close','user','Perfil','Conquistas e card')}${it('href="#analise" data-close data-mgo="pgn"','clipboard-paste','Colar PGN','Analisar uma partida')}</div>
+ <div class="msh-sec">Ajustes e ajuda</div><div class="msh-l"><button data-close data-qs>${icon('volume-2')}<span class="msh-st"><b>Som e animações</b><small>Volume, música, vozes e vibração</small></span>${icon('chevron-right')}</button><button data-close data-tour>${icon('circle-help')}<span class="msh-st"><b>Tutorial</b></span>${icon('chevron-right')}</button><button data-close data-legal="priv">${icon('shield-check')}<span class="msh-st"><b>Privacidade e termos</b><small>Licenças, exportar ou apagar seus dados</small></span>${icon('chevron-right')}</button><button id="bcUpd" data-upd hidden>${icon('refresh-cw')}<span class="msh-st"><b>Atualizar o app</b><small id="bcUpdS">Versão ${bcVerTxt()}</small></span></button>${LIVE.owner?`<button data-close data-adm>${icon('shield')}Painel ADM</button>`:''}</div>`,'sheet mshx');
  M.el.querySelectorAll('.msh-i[role="button"]').forEach(a=>a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.click()}}));
  const qs=M.el.querySelector('[data-qs]');if(qs)qs.addEventListener('click',()=>setTimeout(qsSheet,200));
  const ub=M.el.querySelector('[data-upd]');if(ub)ub.onclick=()=>bcUpdate();bcApkInfo().then(i=>{if(i&&i.up&&ub){ub.hidden=false;const sm=ub.querySelector('small');if(sm)sm.textContent='Versão '+i.v+' disponível';ub.onclick=()=>bcApkGo(i.a,t=>{if(sm)sm.textContent=t})}}).catch(()=>{});
@@ -12858,7 +12859,7 @@ function fxHooks(){
  {const _a=anShow;anShow=window.anShow=function(){const r=_a.apply(this,arguments);try{fxReview();fxInPlay()}catch(e){}return r}}
  {const _r=route;route=window.route=function(){const r=_r.apply(this,arguments);try{fxInPlay();if(curView==='perfil')setTimeout(fxPf,0);else if(curView==='analise')fxAnq()}catch(e){}return r}}
  {const _p=VIEWS.perfil.enter;VIEWS.perfil.enter=function(){const r=_p.apply(this,arguments);setTimeout(fxPf,0);return r}}
- {const _ar=arRender;arRender=window.arRender=function(){const r=_ar.apply(this,arguments);try{const g=$('#arGrid');if(g&&!g.querySelector('[data-fxdt]')&&FXDT.length){g.insertAdjacentHTML('beforeend',`<button class="arc" data-fxdt><div class="arv"><div class="fxdt-art">${icon('scan-eye')}</div></div><div class="art"><small>Leitura de partida</small><b>Detector de Trapaça</b><span>Duas partidas, uma com ajuda do Stockfish. Descubra qual e veja a % de lances iguais ao motor.</span><em>${FXDS.n?`Seu placar: ${FXDS.ok}/${FXDS.n}`:`${FXDT.length} pares para treinar o olho`}</em></div>${icon('chevron-right')}</button>`)}}catch(e){}return r}}
+ {const _ar=arRender;arRender=window.arRender=function(){const r=_ar.apply(this,arguments);try{const g=$('#arGrid');if(g&&!g.querySelector('[data-fxdt]')&&FXDT.length){g.insertAdjacentHTML('beforeend',`<button class="arc" data-fxdt><div class="arv"><div class="fxdt-art">${icon('scan-eye')}</div></div><div class="art"><small>Leitura de partida</small><b>Detector de Trapaça</b><span>Duas partidas, uma com ajuda do motor. Descubra qual.</span><em>${FXDS.n?`Seu placar: ${FXDS.ok}/${FXDS.n}`:`${FXDT.length} pares para treinar o olho`}</em></div>${icon('chevron-right')}</button>`)}}catch(e){}return r}}
  {const _g=gmSheet;gmSheet=window.gmSheet=function(){const r=_g.apply(this,arguments);try{const L=[...document.querySelectorAll('.gmsheet .msh-g.gms')].pop();if(L&&!L.querySelector('[data-fxn]')){const m=fxMode();L.insertAdjacentHTML('beforeend',`<button type="button" class="gms-i${m?' on':''}" data-fxn><span class="msh-ic">${icon('mic')}</span><span class="msh-t"><b>Narrador</b><small class="fxnl">${m?FXNL[m]:'Desligado'}</small></span></button>${FX.recOk&&FX.log?`<button type="button" class="gms-i" data-fxrec><span class="msh-ic">${icon('video')}</span><span class="msh-t"><b>Gravar lance</b><small>Clipe narrado</small></span></button>`:''}${PL.over?`<button type="button" class="gms-i" data-fxcard="go"><span class="msh-ic">${icon('share-2')}</span><span class="msh-t"><b>Cartão</b><small>Imagem da partida</small></span></button>`:''}`)}}catch(e){}return r}}
  {const _gm=goModal;goModal=window.goModal=function(){const M=_gm.apply(this,arguments);try{const gb=M&&M.el&&M.el.querySelector('.go-b');if(gb&&!gb.querySelector('[data-fxcard]')&&PL.c&&PL.c.history().length>=4)gb.insertAdjacentHTML('beforeend',`<button class="btn" type="button" data-fxcard="go" aria-label="Cartão para compartilhar" title="Cartão para compartilhar">${icon('share-2')}</button>`)}catch(e){}return M}}
  {const _s=anSummary;anSummary=window.anSummary=function(){const r=_s.apply(this,arguments);try{const k=$('#anKey');if(k&&!k.querySelector('[data-fxcard]'))k.insertAdjacentHTML('beforeend',`<button class="btn wide" type="button" data-fxcard="an" style="margin-top:10px">${icon('share-2')}Cartão da revisão</button>`)}catch(e){}return r}}
@@ -14205,9 +14206,9 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
 <div class="tr-tip"><span class="fx">${avImg('pipo','n','')}</span><p><span>${n===0?'Cada acerto é um passo.':TIPS[(n+new Date().getDate())%TIPS.length]}</span></p></div></div>
 <div class="tr-sc"><div class="tr-w" style="height:${G.Hs}px">
 <div class="tr-fr" aria-label="Amigos na trilha"></div><div class="tr-me" role="button" tabindex="0" aria-label="Resolver o próximo puzzle"><span class="h"></span><span class="s"></span><div class="b"><em>${n===0?'Começar':'Você'}</em><span>${me}</span></div></div></div></div>
-<div class="tr-ft"><div class="tr-st"><div class="r">${esc(rt)}<small>classificação</small></div>${S.pst>0?`<span class="k" title="Sequência de acertos">${icon('flame')}${S.pst}</span>`:''}<div class="d${td>0?'':' z'}"><b>${td}</b> ${td===1?'resolvido':'resolvidos'} hoje</div></div>
+<div class="tr-ft"><div class="tr-st"><div class="r">${esc(rt)}<small>de rating</small></div>${S.pst>0?`<span class="k" title="Sequência de acertos">${icon('flame')}${S.pst}</span>`:''}<div class="d${td>0?'':' z'}"><b>${td}</b> ${td===1?'resolvido':'resolvidos'} hoje</div></div>
 <div class="tr-pr"><div class="hd"><img src="${pcI('w',nx[1])}" alt="" title="Próximo marco: ${nx[0]}"><span>${prT(10-p0%10)}</span><em>${p0%10}/10</em></div><span class="tr-bar"><i style="width:${p0%10*10}%"></i></span></div>
-<div class="tr-cta"><button class="ls" id="pztList" aria-label="Modos de puzzles">${icon('list')}<span>Modos</span></button><button class="tr-go" id="pztGo">${icon('play')}${n===0?'Começar a trilha':'Resolver puzzles'}</button></div></div>`;
+<div class="tr-cta"><button class="ls" id="pztList" aria-label="Modos de puzzles">${icon('list')}<span>Modos</span></button><button class="tr-go" id="pztGo">${n===0?'Começar a trilha':'Resolver puzzles'}</button></div></div>`;
   const sc=box.querySelector('.tr-sc'),meEl=box.querySelector('.tr-me');
   fxMake(sc);
   /* avatar: top = posição absoluta (layout), transform só com deslocamentos pequenos (sem perda de precisão na GPU) */
@@ -16410,7 +16411,7 @@ setTimeout(async()=>{try{if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capa
 </script>
 <script src="push/client.js?v=62f161454d39"></script>
 <script src="dev/experience.js?v=2"></script>
-<script src="dev/learning-ui.js?v=7"></script>
+<script src="dev/learning-ui.js?v=8"></script>
 
 <style id="bc-online-search-wait">.bc-match-wait{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#080a0dd9;backdrop-filter:blur(8px)}.bc-match-wait-card{width:min(360px,100%);display:grid;justify-items:center;gap:12px;padding:24px;border:1px solid #ffffff18;border-radius:20px;background:linear-gradient(145deg,#1a1e25,#11141a);box-shadow:0 22px 70px #0009;text-align:center}.bc-match-wait-card .livedot{width:12px;height:12px;border-radius:50%;background:#70c994;box-shadow:0 0 0 7px #70c99420;animation:bcWaitPulse 1.2s ease-in-out infinite}.bc-match-wait-card b{font-size:20px}.bc-match-wait-card small{color:var(--mut);font-size:14px}.bc-match-wait-card .btn{margin-top:4px}@keyframes bcWaitPulse{50%{opacity:.55;transform:scale(.82)}}@media(prefers-reduced-motion:reduce){.bc-match-wait-card .livedot{animation:none}}</style>
 <style id="bc-recap-brilliant">.vd2-p.vd2-brilliant{border-color:#46c7b34d;background:linear-gradient(120deg,#15332f,#171c23)}.vd2-p.vd2-brilliant svg{color:#46c7b3}.vd2-p+.vd2-p{display:flex!important}</style>
@@ -17471,4 +17472,83 @@ html body #v-inicio .hp .hp-go.hp-go:active{transform:scale(.98)}
 .vsx .vsx-a .vsx-n{padding-bottom:0}
 .vsx .vsx-me{width:100%;height:100%;margin:0;border-radius:50%;font-size:46px}
 .vsx .vsx-me>img.bc-cutout{left:0;top:0;width:100%;height:100%}
+</style>
+<style id="hz-acabamento">
+/* Acabamento geral: um laranja só nos botões, fundo liso, sem brilho, degradê ou borda lateral de enfeite.
+   Não estilizar aqui #v-inicio, #v-analise, #v-aberturas nem a lista de bots: têm bloco próprio. */
+:root{--ac-pri:#d4441f;--ac-pri-h:#e04e28;--ac-ln:#ffffff14;--ac-mu:#9aa5b4}
+html:not(#_) body:not(.cbg){background:var(--bg)!important}
+#pzTrail .tr-go,.modal .btn.pri:not(:disabled),html body .acx-pri{background:var(--ac-pri)!important;box-shadow:none!important}
+#pzTrail .tr-go:hover,.modal .btn.pri:not(:disabled):hover,html body .acx-pri:hover{background:var(--ac-pri-h)!important}
+/* Balões */
+.cb{border-left:0!important}
+.cb::before{content:none!important}
+/* Avisos: no celular cobrem a barra do topo inteira, em vez de cortar o logo */
+@media(max-width:980px){html body #toasts#toasts{width:calc(100vw - 16px)!important;max-width:460px}html body #toasts#toasts .toast{width:100%!important;max-width:none;min-height:48px}}
+/* Barra lateral */
+.rail .brand::after{background:var(--ac-ln)!important}
+.rail .brand .logo{filter:none!important}
+.rail .nav.on{box-shadow:none!important}
+.rail .brand .rfz{top:39px!important;right:6px!important;background:none!important;border:0!important;padding:0!important}
+/* Menu Mais */
+.mshx .msh-sec{font:600 13px/1.2 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ac-mu)!important}
+.mshx .msh-l>button>.msh-st{flex:1;min-width:0;text-align:left}
+.mshx .msh-l>button>.msh-st b{font-weight:600!important}
+.mshx .msh-l>button>svg:last-child{margin-left:auto;color:#6c7583}
+/* Rótulos em caixa normal */
+#pzTrail .tr-rk small,#pzTrail .tr-st .r small,#pcStats .rt::after,#pcHist .hh,.pvh,.fxm .fxk,.am-sec,.acx-or{text-transform:none!important;letter-spacing:0!important}
+#pzTrail .tr-rk small,#pzTrail .tr-st .r small{font-size:13px!important}
+/* Puzzles */
+@media(min-width:901px){html body.pzcc #v-puzzles .side #pzModes#pzModes{justify-content:space-between;gap:0;padding:0 10px}html body.pzcc #v-puzzles .side #pzModes#pzModes button{padding:0 3px!important;font-size:13px!important}}
+/* Damas */
+#v-damas #dmStage,#v-damas #dmSetup>.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+#v-damas #dmStage{grid-template-columns:72px minmax(0,1fr);gap:14px;margin-bottom:20px}
+#v-damas #dmStage .ava{width:72px!important;height:72px!important;box-shadow:none!important;animation:none!important}
+#v-damas #dmStage .cb{background:none!important;padding:0!important;margin-top:2px!important;color:var(--ac-mu);font-weight:500}
+#v-damas #dmSetup>.card+.card{margin-top:24px;padding-top:20px!important;border-top:1px solid var(--ac-ln)!important}
+#v-damas #dmSetup h2>svg{display:none}
+#v-damas #dmOpp .bcard.on .bimg,#v-damas #dmOpp .bcard.on .bimg *{box-shadow:none!important;filter:none!important}
+#v-damas #dmOpp .bcard.on .bimg{outline:2px solid var(--ac-pri);outline-offset:2px;border-radius:50%}
+#v-damas #dmQuit{background:none!important;border:1px solid #ffffff1f!important;color:#f0a093!important;box-shadow:none!important}
+/* Minigames */
+#v-minigames .mgday{background:none!important;border-color:var(--ac-ln)!important}
+#v-minigames .mgday:hover .mgd{transform:none}
+#v-minigames .mgk-f:empty{display:none}
+#v-minigames .mghow li::before{background:#262d38!important;color:#dfe4ea}
+#v-minigames .mgsh .mgi{background:#262d38!important}
+@media(min-width:901px){#v-minigames .mgcards{gap:30px 24px!important;border:0!important}#v-minigames .mgk{border:0!important;padding:0!important;background:none!important}}
+/* Arena */
+.dmart{transform:none}
+.fxdt-art::before,.fxdt-art::after{animation:none;box-shadow:none}
+.fxdt-art::after{outline-color:var(--ac-pri)}
+/* Torneios */
+#v-torneios .ia-pv .bm{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+#v-torneios .ia-pv .bp{min-height:36px;border:0;border-bottom:1px solid #ffffff1c;border-radius:0;background:none}
+#v-torneios .ia-pv .bp.ia-e :is(i,s){display:none}
+#v-torneios .ia-pv .bme .bp:first-child{border-bottom-color:var(--ac-pri)}
+#v-torneios h2>svg{display:none}
+#v-torneios #tr_on .card,#v-torneios #tr_fr .card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+#v-torneios #tr_on .list{gap:0}
+#v-torneios #tr_on a.li{background:none!important;border:0!important;border-bottom:1px solid var(--ac-ln)!important;border-radius:0!important;padding:14px 0!important;box-shadow:none!important}
+#v-torneios #tr_on a.li b{font-weight:600;font-size:15px}
+/* Assistir */
+#v-assistir .tvev:has(#tvEvT:empty),#v-assistir #tvMoves:empty,#v-assistir .tvdet:has(#tvAbout:empty){display:none!important}
+#v-assistir .tvoff :is(.livedot,.tvbar,.tvev,#tvMoves,.tvdet){display:none!important}
+#v-assistir .tvoff .tvleft{display:none}
+#v-assistir .tvoff .tvgrid{grid-template-columns:minmax(0,560px)}
+#v-assistir #tvRe{margin-top:10px}
+/* Detector */
+.modal.fxm :is(.fxk,h2,.fxp){text-align:left!important;letter-spacing:0!important}
+.modal.fxm .fxk{font-weight:600;font-size:13px;color:var(--ac-mu)}
+/* Perfil: inicial proporcional ao quadro */
+#v-perfil .pfh-av{background:#262d38!important;font-size:48px!important}
+@media(max-width:900px){#v-perfil .pfh-av{font-size:36px!important}}
+#v-perfil .pfh-av>span{background:none!important;font-size:inherit!important}
+#v-puzzles .side small{letter-spacing:0!important}
+#v-torneios #tr_on .card{overflow:visible!important}
+#v-torneios :is(#tr_on,#tr_fr){margin-top:20px}
+#v-torneios .ia-pv .bms{gap:26px}
+#v-damas #dmLive .cb{background:none!important;padding:0!important;min-height:0;font-weight:500}
+#v-torneios :is(#tr_on,#tr_fr) .card{border-radius:0!important;content-visibility:visible!important;contain:none!important}
+#v-perfil #bcProfileCoach :is([aria-pressed=true],[aria-checked=true],.on,.active,.selected){border-color:var(--ac-pri)!important;box-shadow:none!important}
 </style>
