@@ -285,11 +285,42 @@ function noSignal(){const bd=$('#bPlay');if(!bd)return;const v=rnd(['static','dr
  if(v==='static'){const c=document.createElement('canvas');L.appendChild(c);const W=c.width=96,H=c.height=96,x=c.getContext('2d'),img=x.createImageData(W,H),t0=performance.now();const f=n=>{if(!L.isConnected||n-t0>650)return;const d=img.data;for(let i=0;i<d.length;i+=4){const q=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=q;d[i+3]=255}x.putImageData(img,0,0);requestAnimationFrame(f)};requestAnimationFrame(f)}
  snd('lose');setTimeout(()=>{L.classList.add('out');bd.classList.add('back');setTimeout(()=>{L.remove();bd.classList.remove('lost-gray','back')},800);lostPop()},1400)}
 function lostPop(){if(curView!=='jogar')return;if(window.goModal&&PL.lastGO){goModal(PL.lastGO);return}const B=botById(PL.bot);const M=modal(`<button class="iconbtn x" data-close>${icon('x')}</button><img class="res-ava" src="${avSrc(B.id,'h')}" alt="" style="width:72px;height:72px"><div class="big" style="font-size:26px">Derrota</div>${PL.net&&PL.net.kind==='p2p'&&serTxt()?`<div class="wst netsr">${icon('trophy')} ${serTxt()} contra ${esc(PL.net.opp||'o adversário')}</div>`:''}<p class="sub" style="margin:4px 0 14px">${esc(rnd(['Respira. Revanche ou análise?','Toda derrota tem uma lição. Quer ver onde virou?','Faz parte. Volta mais forte.']))}</p><div class="side"><button class="btn pri wide" id="lpAn">${icon('search')}Ver onde errei</button><div class="row"><button class="btn" style="flex:1" id="lpAg">${icon('rotate-ccw')}Revanche</button><button class="btn" style="flex:1" id="lpHome">${icon('house')}Início</button></div></div>`);M.el.querySelector('#lpAn').onclick=()=>{M.close();goAn()};M.el.querySelector('#lpAg').onclick=()=>{M.close();goAgain()};M.el.querySelector('#lpHome').onclick=()=>{M.close();goNew();location.hash='inicio'}}
-function toast(title,sub='',kind='xp'){if(window.__htOn)return;const col={xp:'var(--gold)',mission:'var(--g)',ach:'var(--gold)',info:'#aab3c0'},ico={xp:'zap',mission:'list-checks',ach:'trophy',info:'info'},T=$('#toasts');if(!T)return;
- const put=(el,t,s,k)=>{el.innerHTML=`<div class="bx" style="color:${col[k]}">${icon(ico[k])}</div><div><b>${esc(t)}</b>${s?`<span>${esc(cut(s))}</span>`:''}</div>`},cut=s=>{const a=s.split(' · ');if(a.length<4)return s;const x=/^\+\d+ XP$/.test(a[a.length-1])?a.pop():'';return[...a.slice(0,2),`e mais ${a.length-2}`,x].filter(Boolean).join(' · ')},life=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.remove('tgo');el._a=setTimeout(()=>el.classList.add('tgo'),3200);el._b=setTimeout(()=>el.remove(),3500)};
- const lt=T.lastElementChild,now=Date.now();
- if(lt&&lt._d&&now-lt._t<1600&&!lt.classList.contains('tgo')){if((lt._d.title+' '+lt._d.sub).includes(title)&&(!sub||lt._d.sub.includes(sub))){lt._t=now;life(lt);return}const R={ach:3,mission:2,info:1,xp:0},a=lt._d,b={title,sub,kind},[m,o]=R[b.kind]>R[a.kind]?[b,a]:[a,b];const ex=o.kind==='xp'?o.title:o.sub?`${o.title}: ${o.sub}`:o.title;lt._d={title:m.title,sub:[m.sub,ex].filter(Boolean).join(' · '),kind:m.kind};lt._t=now;put(lt,lt._d.title,lt._d.sub,lt._d.kind);life(lt);return}
- const el=document.createElement('div');el.className='toast';el._d={title,sub,kind};el._t=now;put(el,title,sub,kind);T.appendChild(el);while(T.children.length>2)T.firstChild.remove();life(el)}
+/* avisos: utilitário = pílula discreta com ícone do assunto; recompensa = mini cartaz com peça; pessoas = notePerson */
+const TICO=[[/^(copiad|link copiad|pgn copiad|fen copiad)/i,'copy','ok'],[/conex|offline|internet|servidor|reconect/i,'cloud-off','bad'],[/^(não|nao|sem |erro|falh|ops|inválid)|inválid|indispon|não (foi|deu|encontr)|expirou|falhou/i,'triangle-alert','bad'],[/escudo/i,'shield','ok'],[/amig|pedido/i,'handshake','ok'],[/(salv|pront|enviad|conclu|ativad|adicionad|publicad|atualizad|importad|removid|apagad|aplicad|criad)[oa]?s?\b|de volta/i,'check','ok']];
+const TPC=[[/sequência|dias seguidos/i,'flame'],[/venceu|vencid|rival|avançou|campe/i,'wQ'],[/brilhante|precisão|recorde/i,'horse']];
+const tCut=s=>{const a=s.split(' · ');return a.length<4?s:[...a.slice(0,2),`e mais ${a.length-2}`].join(' · ')};
+const tCalm=()=>document.documentElement.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+const inLive=()=>{try{return!!(PL.c&&!PL.over&&curView==='jogar')}catch(e){return false}};
+function toastPut(el,d){const k=d.kind;
+ if(k==='info'){const[,ic,tn]=TICO.find(x=>x[0].test(d.title))||[0,'info',''];el.className='toast tu '+tn;el.innerHTML=`<i class="tu-i">${icon(ic)}</i><div><b>${esc(d.title)}</b>${d.sub?`<span>${esc(tCut(d.sub))}</span>`:''}</div>`;return}
+ const all=d.title+' '+d.sub,h=(TPC.find(x=>x[0].test(all))||[0,k==='xp'?'horse':k==='ach'?'wK':'wR'])[1],
+  art=h==='horse'?'<img src="av/ui/cavalo.svg" alt="">':h==='flame'?icon('flame'):`<img src="${EMBEDPIECES[h]}" alt="">`;
+ const flip=d.sub&&/^(Conquista desbloqueada|Missão concluída|Missão da semana)/.test(d.title),big=flip?d.sub:d.title,sm=flip?d.title:d.sub,n=k==='xp'&&/^\+(\d+) XP$/.exec(d.title);
+ let bar='';if(n){const L=lvlOf(S.xp),lo=need(L),w=need(L+1)-lo,to=Math.min(1,(S.xp-lo)/w),fr=Math.max(0,(S.xp-n[1]-lo)/w);bar=`<div class="tr-b"><u><s style="--a:${fr.toFixed(3)};--b:${to.toFixed(3)}"></s></u><em>Faltam ${need(L+1)-S.xp} para o nível ${L+1}</em></div>`}
+ el.className='toast tr t-'+k;el.innerHTML=`<i class="tr-c" aria-hidden="true"></i><i class="tr-p p-${h}" aria-hidden="true">${art}</i><div class="tr-t${flip?' flip':''}"><b>${esc(big)}</b>${sm?`<span>${esc(tCut(sm))}</span>`:''}${bar}</div>${d.xp?`<strong class="tr-x">+${d.xp} XP</strong>`:''}`;
+ if(n&&!tCalm()){const b=el.querySelector('b'),t0=performance.now(),N=+n[1],f=t=>{const q=Math.max(0,Math.min(1,(t-t0-120)/600));b.textContent=`+${Math.round(N*(1-Math.pow(1-q,3)))} XP`;if(q<1&&b.isConnected)requestAnimationFrame(f)};b.textContent='+0 XP';requestAnimationFrame(f)}}
+/* arrastar para cima (ou para o lado no PC) dispensa */
+function swipeAway(el,out){let y0=null,x0=0,dy=0;el.addEventListener('pointerdown',e=>{y0=e.clientY;x0=e.clientX;dy=0});
+ el.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.min(0,e.clientY-y0);if(dy<-4){el._drag=1;el.style.translate=`0 ${dy}px`;try{el.setPointerCapture(e.pointerId)}catch(_){}}});
+ const up=()=>{if(y0==null)return;y0=null;if(dy<-22)out();else el.style.translate='';setTimeout(()=>{el._drag=0},0)};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
+function toast(title,sub='',kind='xp'){if(window.__htOn)return;const T=$('#toasts');if(!T)return;title=String(title);sub=String(sub||'');
+ const out=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.add('tgo');el._b=setTimeout(()=>el.remove(),260)},life=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.remove('tgo');el._a=setTimeout(()=>out(el),el._d.kind==='info'?3000:3900)};
+ const lt=T.lastElementChild,now=Date.now(),xpn=d=>d.kind==='xp'&&+((/^\+(\d+) XP$/.exec(d.title)||[])[1]||0);
+ if(lt&&lt._d&&now-lt._t<1600&&!lt.classList.contains('tgo')){const a=lt._d;if((a.title+' '+a.sub).includes(title)&&(!sub||a.sub.includes(sub))){lt._t=now;life(lt);return}
+  const R={ach:3,mission:2,info:1,xp:0},b={title,sub,kind},[m,o]=R[b.kind]>R[a.kind]?[b,a]:[a,b],x=(a.xp||0)+(m.kind!=='xp'&&m.kind!=='info'?xpn(o):0),ex=x&&xpn(o)?'':o.kind==='xp'?o.title:o.sub?`${o.title}: ${o.sub}`:o.title;
+  lt._d={title:m.title,sub:[m.sub,ex].filter(Boolean).join(' · '),kind:m.kind,xp:x};lt._t=now;toastPut(lt,lt._d);lt.classList.add('tm');life(lt);return}
+ const el=document.createElement('div');el.setAttribute('role','status');el._d={title,sub,kind};el._t=now;toastPut(el,el._d);if(inLive())el.style.pointerEvents='none';
+ swipeAway(el,()=>out(el));el.addEventListener('click',()=>{if(el._drag)return;const k=el._d.kind;out(el);if(k!=='info'&&!inLive()&&!document.body.classList.contains('lock'))location.hash=k==='mission'?'inicio':'perfil'});
+ T.appendChild(el);while(T.children.length>2)T.firstChild.remove();life(el)}
+/* aviso de pessoa: foto, nome, texto e ação na hora */
+let npEl=null;
+function notePerson(o){/* em partida valendo só a linha, sem botões por cima do tabuleiro */if(inLive())o={...o,acts:null};npEl&&npEl.remove();const b=document.createElement('div');b.className='am-mt np'+(o.k?' np-'+o.k:'');b.setAttribute('role','status');
+ b.innerHTML=`${o.k==='ch'?'<i class="tr-c" aria-hidden="true"></i>':''}<div class="np-r"><span class="np-av">${o.av}${o.ic?`<i class="np-ic">${icon(o.ic)}</i>`:''}</span><span class="am-nm"><b>${esc(o.n)}</b><small>${esc(o.x)}</small></span><button class="x" type="button" aria-label="Dispensar">${icon('x')}</button></div>${o.acts?`<div class="np-a">${o.acts.map((a,i)=>`<button type="button" data-np="${i}"${i?'':' class="pri"'}>${esc(a[0])}</button>`).join('')}</div>`:''}<u class="np-l"></u>`;
+ const ms=o.ms||6500;let left=ms,t0=Date.now(),t;b.style.setProperty('--ms',ms+'ms');
+ const bye=()=>{clearTimeout(t);if(npEl===b)npEl=null;b.classList.add('npo');setTimeout(()=>b.remove(),220)},run=()=>{clearTimeout(t);t0=Date.now();t=setTimeout(bye,left);b.classList.remove('hold')},hold=()=>{clearTimeout(t);left=Math.max(1200,left-(Date.now()-t0));b.classList.add('hold')};
+ b.addEventListener('pointerenter',hold);b.addEventListener('pointerleave',run);swipeAway(b,bye);
+ b.onclick=e=>{if(b._drag)return;const q=e.target.closest('[data-np]');bye();if(e.target.closest('.x'))return;if(q){o.acts[+q.dataset.np][1]&&o.acts[+q.dataset.np][1]();return}o.go&&o.go()};
+ document.body.appendChild(b);npEl=b;run();/* som depois do primeiro quadro: decodificar áudio junto com o desenho travava o aviso */if(o.snd)setTimeout(()=>snd(o.snd),120);return b}
 /* comemoração (nível, taça): espera a partida e a janela aberta acabarem, uma por vez */
 function festa(abrir){(festa.q=festa.q||[]).push(abrir);if(festa.t)return;let livre=0;
  const passo=()=>{const jogo=curView==='jogar'&&PL.c,ocup=document.querySelector('.modalbg,.pcLvUp')||jogo&&!PL.over;livre=ocup?0:livre+1;
@@ -755,6 +786,8 @@ const myAvHtml=()=>S.avatar==='custom'&&S.avImg?`<img src="${S.avImg}" alt="" cl
 function hdr(){const L=lvlOf(S.xp),a=need(L),b=need(L+1),pct=Math.round((S.xp-a)/(b-a)*100);
  $('#rName').textContent=S.name;$('#rAv').innerHTML=myAvHtml();$('#rAv').style.padding='0';$('#rAv').style.overflow='hidden';$('#rLvl').textContent=`Nv ${L} · ${S.gTitle||titleOf(L)}`;$('#rXp').textContent=`${pct}%`;$('#rXp').title=`${S.xp-a} de ${b-a} XP para o nível ${L+1}`;$('#rBar').style.width=pct+'%';
  $('#mLvl').textContent=`Nv ${L}`;$('#mStk').textContent=streak();$('#stkN').textContent=streak();
+ /* conta conectada com o progresso ainda baixando: não mostra nível 1 e sequência 0 como se fosse verdade */
+ try{if(S.cu===undefined&&(S.acc||S.g)&&!CLD.loaded&&!S.xp&&CLD.authState!=='signed_out')$('#mLvl').textContent=$('#mStk').textContent=$('#stkN').textContent='…'}catch(e){}
  const d=new Date(),dow=(d.getDay()+6)%7;$('#wk').innerHTML=['S','T','Q','Q','S','S','D'].map((l,i)=>{const x=new Date(d);x.setDate(d.getDate()-dow+i);return `<span><b class="${S.days.includes(dkey(x))?'on':''}"></b>${l}</span>`}).join('')}
 const VIEWS={};let curView='';
 function route(){const v=location.hash.slice(1)||'inicio';const k=NAV.some(n=>n[0]===v)?v:'inicio';
@@ -4767,8 +4800,11 @@ async function cloudInit(){CLD.tried=true;setTimeout(()=>{SREADY=true},9000);try
  if(S.cu&&S.cu!==id&&cloudSwap(id))return;
  if(snap.exists){const v=snap.data();if(v&&v.json){const cs=JSON.parse(v.json);cs.t=cs.t||v.t||0;CLD.seenT=v.t||0;const more=(cs.xp||0)>(S.xp||0)||(cs.ps||0)>(S.ps||0)||(cs.t||0)>(S.t||0);applyCloud(cs);CLD.loaded=true;SREADY=true;applyBoard();applyPieces();hdr();if(VIEWS[curView]&&VIEWS[curView].enter&&curView!=='jogar')VIEWS[curView].enter();if(more)toast('Progresso carregado','Da sua conta, somado ao deste aparelho','info')}}S.cu=id;
  /* voltou para uma conta já usada neste aparelho: soma o que tinha ficado guardado */
- try{const k='bc_prog_'+id,g=localStorage.getItem(k);if(g){applyCloud(JSON.parse(g));localStorage.removeItem(k);hdr()}}catch(e){}
- CLD.loaded=true;SREADY=true;cloudSave();
+ try{const k='bc_prog_'+id,g=localStorage.getItem(k);if(g){applyCloud(JSON.parse(g));CLD.stash=k}}catch(e){}
+ CLD.loaded=true;SREADY=true;hdr();
+ /* a cópia guardada só sai do aparelho depois que a nuvem confirma */
+ Promise.resolve(cloudSave()).then(()=>{if(CLD.stash&&CLD.id===id&&!CLD.saveErr){try{localStorage.removeItem(CLD.stash)}catch(e){}CLD.stash=''}});
+ try{const w=sessionStorage.getItem('bc_swap');if(w!=null){sessionStorage.removeItem('bc_swap');toast('Você entrou em outra conta','O progresso da anterior está guardado e volta quando você entrar nela de novo','info')}}catch(e){}
   renderAcct();loadRank();window.bcCloudChanged&&bcCloudChanged()}catch(e){if(CLD.id&&CLD.db){console.warn('[conta]',e);SREADY=true;renderAcct();return}CLD.authState='error';CLD.error=String(e&&((e.code)||(e.message))||'firestore_error').replace(/[^a-zA-Z0-9_/-]/g,'').slice(0,48);CLD.db=null;CLD.fs=0;CLD.id=null;SREADY=true;renderAcct();window.bcCloudChanged&&bcCloudChanged()}}
 /* o documento aceita até 1 MiB: se passar, a cópia da nuvem perde só as partidas mais antigas do arquivo (o aparelho guarda tudo) */
 function cloudBody(){let o=S,j=JSON.stringify(o);const big=()=>new Blob([j]).size>98e4;if(big()){o=Object.assign({},S);for(const[k,min]of[['gArc',20],['botHist',10],['games',10],['mypz',20]])while(big()&&(o[k]||[]).length>min){o[k]=k==='botHist'?o[k].slice(0,Math.floor(o[k].length*.7)):o[k].slice(-Math.floor(o[k].length*.7));j=JSON.stringify(o)}}return j}
@@ -4783,8 +4819,12 @@ function cloudSaveFs(){const db=CLD.db,id=CLD.id;clearTimeout(CLD.st);CLD.q=CLD.
 async function cloudFlush(){if(!CLD.db||!CLD.id||!CLD.loaded||!SREADY)return false;clearTimeout(cloudT);await Promise.race([Promise.resolve(cloudSave()),new Promise(ok=>setTimeout(()=>{CLD.saveErr='tempo';ok()},12000))]);return !CLD.saveErr}
 addEventListener('online',()=>{if(CLD.saveErr)cloudSave()});
 /* outra conta neste aparelho: guarda o progresso da anterior e começa com o da nova, sem misturar as duas */
-function cloudSwap(id){try{localStorage.setItem('bc_prog_'+S.cu,JSON.stringify(S))}catch(e){return false}
- const N=Object.assign(clone(DEF),{t:1});for(const k of['acc','g','acct','tour','set','name','avatar','avImg','gaPopup'])if(S[k]!==undefined)N[k]=S[k];/* o @ é da conta, não do aparelho: só passa se for desta */if(S.acc&&S.acc.uid!==id)delete N.acc;else if(S.acc&&S.acc.u===S.uname){N.uname=S.uname;N.unameD=S.unameD;N.unameT=S.unameT}
+function cloudSwap(id){const put=o=>{try{localStorage.setItem('bc_prog_'+S.cu,JSON.stringify(o));return true}catch(e){return false}};
+ /* sem espaço para guardar a conta anterior: para aqui, sem misturar nem apagar nada */
+ if(!put(S)&&!put(Object.assign({},S,{gArc:(S.gArc||[]).slice(-40)}))){SREADY=true;renderAcct();toast('Não deu para trocar o progresso','O aparelho está sem espaço. O da conta anterior continua aqui','info');return true}
+ let P=null;try{P=JSON.parse(localStorage.getItem('bc_prog_'+id)||'null')}catch(e){}
+ const N=P?Object.assign(clone(DEF),P,{cu:id}):Object.assign(clone(DEF),{t:1});try{sessionStorage.setItem('bc_swap','')}catch(e){}
+ /* o @ é da conta, não do aparelho: só passa se for desta */const meu=S.acc&&S.acc.uid===id;if(P){if(S.g)N.g=S.g;if(meu)N.acc=S.acc}else{for(const k of['acc','g','acct','tour','set','name','avatar','avImg','gaPopup'])if(S[k]!==undefined)N[k]=S[k];if(S.acc&&!meu)delete N.acc;else if(S.acc&&S.acc.u===S.uname){N.uname=S.uname;N.unameD=S.unameD;N.unameT=S.unameT}}
  for(const k of Object.keys(S))delete S[k];Object.assign(S,N);clearTimeout(cloudT);try{localStorage.setItem('brutalchess2',JSON.stringify(S))}catch(e){}location.reload();return true}
 function cloudSave(){if(!CLD.db||!CLD.id||!SREADY||!CLD.loaded)return;if(CLD.fs)return cloudSaveFs();CLD.q=CLD.q.then(async()=>{try{const sn=await CLD.db.doc(CLD.pth()).get();const v=sn&&sn.exists&&sn.data();if(v&&v.json&&(v.t||0)>(CLD.seenT||0)&&(v.t||0)!==(S.t||0)){const cs=JSON.parse(v.json);cs.t=cs.t||v.t;applyCloud(cs);hdr()}}catch(e){}CLD.seenT=Math.max(CLD.seenT||0,S.t||0)});const body0=()=>({json:JSON.stringify(S),t:S.t||Date.now()});const rk={nick:String(S.name||'').slice(0,20),xp:S.xp,lvl:lvlOf(S.xp),pr:Math.round(S.pr),ps:S.ps,br:S.cls.brilliant,gr:S.cls.great,t:Date.now()};
  CLD.q=CLD.q.then(()=>{const body=body0();CLD.seenT=Math.max(CLD.seenT||0,body.t);return CLD.db.doc(CLD.pth()).set(body)}).then(()=>CLD.fs||CLD.db.doc(`ranking/${CLD.id}`).set(rk)).catch(()=>{})}
@@ -8376,8 +8416,8 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
    e=>{console.warn('[amigos] tempo real',e);rtOff();RT.bad=true;setTimeout(()=>{RT.bad=false;rtOn()},60000)}));
   w('fr',c.db.collection('fr').where('m','array-contains',c.id));w('req',c.db.collection('freq').where('to','==',c.id));w('out',c.db.collection('freq').where('f','==',c.id))}
  function rtNews(k,old,me){if(!old||document.hidden)return;const had=new Set(old.map(d=>d.id));
-  for(const d of RT[k])if(!had.has(d.id)){if(k==='req'){snd('notify');toast('Novo pedido de amizade',clip(d.fn||'@'+(d.fu||''),24)+' quer ser seu amigo','info')}
-   else if(k==='fr'){const id=(d.m||[]).find(x=>x!==me);if((RT.out||[]).some(q=>q.to===id)){const c=cl();c&&prof(c,id).then(q=>{snd('correct');toast('Pedido aceito',(q&&clip(q.n||'@'+q.u,24)||'A pessoa')+' agora é seu amigo','info')})}}}}
+  for(const d of RT[k])if(!had.has(d.id)){if(k==='req'){const go=()=>{A.tab='req';location.hash='amigos';curView==='amigos'&&render()},show=p=>notePerson({k:'fr',snd:'notify',ic:'user-plus',av:av(p,undefined),n:clip(d.fn||'@'+(d.fu||''),24),x:'Novo pedido de amizade',ms:9000,acts:[['Aceitar',()=>accept(d)],['Ver depois']],go});if(curView==='amigos'&&A.tab==='req'){snd('notify');toast('Novo pedido de amizade',clip(d.fn||'@'+(d.fu||''),24)+' quer ser seu amigo','info')}else prof(cl(),d.f).then(q=>show(q||{n:d.fn,u:d.fu}),()=>show({n:d.fn,u:d.fu}))}
+   else if(k==='fr'){const id=(d.m||[]).find(x=>x!==me);if((RT.out||[]).some(q=>q.to===id)){const c=cl();c&&prof(c,id).then(q=>{notePerson({k:'ok',snd:'correct',ic:'check',av:av(q||{n:'?'},undefined),n:q&&clip(q.n||'@'+q.u,24)||'Pedido aceito',x:'Pedido aceito. Agora vocês são amigos.',ms:8000,acts:[['Conversar',()=>S.frP[id]?openChat(id):location.hash='amigos'],['Agora não']],go:()=>{location.hash='amigos'}})})}}}}
  async function rtApply(){const c=cl();if(!c||!RT.fr||!RT.req||!RT.out)return;
   const ids=RT.fr.map(d=>(d.m||[]).find(x=>x!==c.id)).filter(Boolean),P={};
   await Promise.all(ids.map(async id=>{const h=S.frP[id];if(h&&h.u){P[id]=h;return}const d=await prof(c,id);P[id]=d?normP(d):{u:'',n:'Jogador',ps:0}}));
@@ -8719,13 +8759,11 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  window.socSeen=id=>{SO.rd=SO.rd||{};SO.rd[id]=Date.now();saveLocal();badge()};
  window.socNts=()=>L.nts;window.socRd=()=>SO.rd||{};
  /* aviso dentro do app quando chega mensagem e a conversa não está aberta */
- let mtEl=null,mtT=0;
  /* app Android em segundo plano: aviso do sistema enquanto o app segue vivo, se o aparelho não recebe push */
  function sysNote(n){try{if(!window.Capacitor?.isNativePlatform?.()||window.BCPush?.registered?.())return;const LN=Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(!LN)return;const ch=String(n.x||'').startsWith('!bc-challenge:');if(String(n.x||'').endsWith(':x'))return;const nm=clip((S.frP[n.f]||{}).n||n.n||'Seu amigo',24);
   LN.schedule({notifications:[{id:20+(ch?1:0),title:ch?nm+' desafiou você':nm,body:ch?'Toque para ver o convite de partida.':'Mandou uma mensagem para você.',smallIcon:'ic_stat_bc',extra:{go:'amigos'}}]}).catch(()=>{})}catch(e){}}
- function msgBanner(n){const G0=G();if(document.hidden){sysNote(n);return}if(!G0||G0.A.open===n.f)return;const p=S.frP[n.f]||{n:n.n,u:n.u},ch=String(n.x||'').startsWith('!bc-challenge:');mtEl&&mtEl.remove();clearTimeout(mtT);
-  const b=document.createElement('div');b.className='am-mt';b.setAttribute('role','status');b.innerHTML=`${avH(p,undefined)}<span class="am-nm"><b>${esc(p.n||n.n||'@'+(p.u||n.u||''))}</b><small>${esc(ch?'Convite de partida':clip(n.x,90))}</small></span><button class="x" type="button" aria-label="Dispensar">${icon('x')}</button>`;
-  b.onclick=e=>{b.remove();if(e.target.closest('.x'))return;if(S.frP[n.f])G0.openChat(n.f);else location.hash='amigos'};document.body.appendChild(b);mtEl=b;mtT=setTimeout(()=>{b.remove()},6000);snd('notify')}
+ function msgBanner(n){const G0=G();if(document.hidden){sysNote(n);return}if(!G0||G0.A.open===n.f)return;const p=S.frP[n.f]||{n:n.n,u:n.u},ch=String(n.x||'').startsWith('!bc-challenge:');const go=()=>{if(S.frP[n.f])G0.openChat(n.f);else location.hash='amigos'};
+  notePerson({k:ch?'ch':'m',ic:ch?'swords':'',av:avH(p,undefined),n:p.n||n.n||'@'+(p.u||n.u||''),x:ch?'Convite de partida':clip(n.x,120),acts:[[ch?'Ver convite':'Responder',go]],go,snd:'notify'})}
  /* ---------- feed ---------- */
  const fv=()=>firebase.firestore.FieldValue;
  function feedOn(){const c=cl();if(!c||L.off)return;const ids=[c.id,...Object.keys(S.frP||{}).filter(k=>k.indexOf('u:')!==0)].slice(0,30);

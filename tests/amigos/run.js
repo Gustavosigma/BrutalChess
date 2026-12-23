@@ -98,6 +98,12 @@ const convites=[];
  await D.p.waitForTimeout(800);ok('conta anterior intacta na nuvem',(await nv()).ps===70);
  await D.p.evaluate(async()=>{const u=(await firebase.auth().signInWithEmailAndPassword(localStorage.__dm,'senha123x')).user;window.__ev("S.g={uid:'"+u.uid+"',name:'davi'};save();cloudRe()")});
  const vb=await prontaEm(D.uid),e2=await st();ok('voltar para a conta traz tudo de volta',vb>=0&&e2.xp>=1000&&e2.ps===70&&e2.g===2,JSON.stringify(e2));
+ /* conta guardada volta na hora da troca, mesmo que a nuvem falhe; sem espaço, não mistura as contas */
+ const tr=await D.p.evaluate(eva=>{const cu=window.__ev('S.cu'),k='bc_prog_'+eva;const eu=localStorage.getItem('brutalchess2');localStorage.setItem(k,JSON.stringify({xp:321,t:5,days:[]}));const si=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(q,v){if(q.startsWith('bc_prog_'))throw Error('cheio');return si.call(this,q,v)};window.__ev("cloudSwap('"+eva+"')");Storage.prototype.setItem=si;return{xp:window.__ev('S.xp'),cu:window.__ev('S.cu')===cu,igual:localStorage.getItem('brutalchess2')===eu}},novaU);
+ ok('sem espaço, a troca não mistura nem apaga',tr.xp>=1000&&tr.cu&&tr.igual,JSON.stringify(tr));
+ const tv=await D.p.evaluate(eva=>{window.__ev("cloudSwap('"+eva+"')");return{xp:window.__ev('S.xp'),cu:window.__ev('S.cu')===eva}},novaU);ok('progresso guardado aparece na hora da troca',tv.xp===321&&tv.cu,JSON.stringify(tv));
+ ok('conta de antes segue na nuvem',(await nv()).xp>=1000&&(await nv()).ps===70);await D.p.waitForTimeout(500);
  ok('sem erros na conta do progresso',!D.p.erros.length,D.p.erros.join(' | ').slice(0,300));
  /* leitura do progresso falha: a conta continua */
  await B.p.evaluate(()=>window.__ev("(()=>{const d=CLD.db,o=d.doc.bind(d);d.doc=p=>String(p).startsWith('saves/')?{get:()=>Promise.reject(Object.assign(Error('x'),{code:'unavailable'}))}:o(p);return cloudInit()})()"));
