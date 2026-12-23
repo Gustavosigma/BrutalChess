@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="58a75e88b2"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="d0acea1c66"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -5915,7 +5915,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
      <details class="card pfd"><summary><h2><svg class="i" data-i="settings"></svg>Ajustes e dados</h2></summary><label class="f" for="setName">Seu nome</label><input type="text" id="setName" maxlength="20"><div class="row" style="margin:12px 0 16px"><button class="btn" style="flex:1" data-settings>Personalizar</button><button class="btn" style="flex:1" data-tour>Ver tutorial</button></div><p class="mut small" style="margin-top:0">O progresso fica salvo neste navegador. Faça um backup para não perder nada.</p><div class="row bk-b" style="margin-bottom:10px"><button class="btn sm" data-bkx>Exportar backup (.json)</button><button class="btn sm" data-bki>Importar backup</button></div><div class="row"><button class="btn sm red" id="pfReset">Apagar progresso</button><span id="pfConfirm" hidden class="row"><span class="small">Tem certeza?</span><button class="btn sm red" id="pfYes">Sim, apagar</button><button class="btn sm" id="pfNo">Cancelar</button></span></div><p class="small mut" style="margin:12px 0 0">Para exportar ou apagar tudo, inclusive a cópia na nuvem: <a href="#meus-dados" data-legal="dados" style="color:#ff9e73">Seus dados</a>.</p></details>
     </div>
    </div>
-   <details class="pfabout"><summary>Sobre e créditos</summary><p class="foot-note">Motor: Stockfish (GPLv3). Puzzles: banco aberto do Lichess (CC0). Peças e sons: coleção do Lichess e autores citados nas licenças. Músicas: Kevin MacLeod (CC BY 4.0). O BrutalChess não é afiliado ao Chess.com nem ao Lichess.</p><p class="pf-legal"><a href="#privacidade" data-legal="priv">Política de Privacidade</a><a href="#termos" data-legal="termos">Termos de Uso</a><a href="#cookies" data-legal="local">Armazenamento e cookies</a><a href="#licencas" data-legal="lic">Licenças e créditos</a><a href="#meus-dados" data-legal="dados">Seus dados</a></p></details>
+   <details class="pfabout"><summary>Sobre e créditos</summary><p class="foot-note">Motor: Stockfish (GPLv3). Puzzles: banco aberto do Lichess (CC0). Peças e sons: coleção do Lichess e autores citados nas licenças. Músicas: Kevin MacLeod (CC BY 4.0). Sons de natureza: gravações do Pixabay e CC0. O BrutalChess não é afiliado ao Chess.com nem ao Lichess.</p><p class="pf-legal"><a href="#privacidade" data-legal="priv">Política de Privacidade</a><a href="#termos" data-legal="termos">Termos de Uso</a><a href="#cookies" data-legal="local">Armazenamento e cookies</a><a href="#licencas" data-legal="lic">Licenças e créditos</a><a href="#meus-dados" data-legal="dados">Seus dados</a></p></details>
   </section>
  </main>
  </div>
@@ -7777,10 +7777,28 @@ html body #anRun#anRun#anRun #anCoach>img.cobot{width:64px!important;height:64px
 @media(max-width:380px){.trp footer .btn{font-size:14px;padding:0 8px}}
 @media(prefers-reduced-motion:reduce){#anCoach.trbot.rvtalk>img.cobot{animation:none}}
 html.noanim #anCoach.trbot.rvtalk>img.cobot{animation:none}
+/* capa do minigame no celular: demonstração grande, passos e Começar no alcance do polegar */
+@media(max-width:700px) and (orientation:portrait) and (min-height:680px){
+ #mgRun:has(#mgOver .mgin) .play{display:flex!important;flex-direction:column!important;gap:0!important;min-height:calc(100dvh - 158px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+ #mgRun:has(#mgOver .mgin) .side{order:-1;margin:0!important;padding:0!important;min-height:0!important}
+ #mgRun:has(#mgOver .mgin) #mgBack{margin:0 0 4px -10px;padding:0 10px;height:44px;background:none!important;border:0!important;box-shadow:none!important;color:#aab3c0}
+ #mgRun:has(#mgOver .mgin) .play>div:not(.side),#mgRun:has(#mgOver .mgin) .boardwrap,#mgRun:has(#mgOver .mgin) #mgOver{flex:1;display:flex!important;flex-direction:column;width:100%!important;max-width:none!important}
+ #mgRun:has(#mgOver .mgin) #mgHud{display:none!important}
+ html body #mgOver .card.mgin{flex:1;display:flex;flex-direction:column;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+ #mgOver .mgin-top{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+ #mgOver .mgin-top .mgd.big{width:min(62vw,32dvh)!important;height:auto!important;aspect-ratio:1;margin:0 auto}
+ #v-minigames #mgOver .mgin-top h2{font-size:24px!important;margin:4px 0 6px}#mgOver .mgin-top p{font-size:15.5px}
+ #mgOver .mghow{margin:16px 0 14px}#mgOver .mghow li{font-size:14.5px}
+ #mgOver .mgin-md{margin-top:auto}
+}
+/* Damas no celular: a fala do adversário numa linha só, para Desfazer e Desistir caberem na tela */
+@media(max-width:700px) and (orientation:portrait){
+ #v-damas #dmLive>.card{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0 0!important;margin:0!important}
+}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=862d6ab9"></script>
+<script src="app.js?v=24676cc9"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
