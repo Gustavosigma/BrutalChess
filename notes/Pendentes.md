@@ -131,3 +131,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: login caía a cada atualização da página, avisos no app atrasados, chat lento → corrigidos (conta liga sozinha; convite e mensagem pelo listener; progresso não disputa a fila do chat).
 - [ ] 23/12 Dono: avisos com o app fechado. O APK publicado (v86, 17/12) não tem o plugin de push, que entrou em 22/12: falta publicar APK novo (chave de assinatura e SHA-1, ver SECURITY.md), Worker e regras Firestore.
 - [ ] 23/12 Dono: app mais fluido no geral, sem perder detalhe → feito em Jogar, Minigames, Arena, Assistir e lances; falta Início, Aulas e carga inicial (após o redesenho)
+- [x] 23/12 Dono: peças das aulas horrorosas e caminho mais bem feito e detalhado → peças novas e caminho refeito.
