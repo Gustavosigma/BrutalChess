@@ -17747,5 +17747,5 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 @media(min-width:901px) and (max-width:1240px){#v-inicio .hp-n{right:0}#v-inicio .hp-m svg{display:none}#v-inicio .hp-m button{padding:0 11px}#v-inicio .hz-pt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(min-width:901px) and (max-width:1060px){#v-inicio .hz-coach,#v-inicio .hz-rs .hz-th{display:none}#v-inicio .hz-pt{padding-right:0}#v-inicio .hz-pt em,#v-inicio .hz-stage .hx-cap-go{display:none}}
 /* com imagem de fundo escolhida pelo jogador: um véu parelho deixa a imagem discreta e o texto legível */
-@media(min-width:901px){body.cbg:has(#v-inicio:not([hidden]))::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a0c10b8;pointer-events:none}body.cbg:has(#v-inicio:not([hidden])){isolation:isolate}}
+@media(min-width:901px){body.cbg[data-view=inicio]::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a0c10b8;pointer-events:none}body.cbg[data-view=inicio]{isolation:isolate}}
 </style>
