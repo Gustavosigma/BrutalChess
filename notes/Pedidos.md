@@ -457,3 +457,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Bots: Arthur novo (8 expressões, `dev/art/bots/arthur.png`), falas e bio próprias.
 - 23/12 Treinador escolhível: bloco `TR:BEGIN/END` e estilo `hz-treinador`. Qualquer bot comenta a revisão, dá dicas em 3 etapas nos puzzles e explica o erro; no online reage só ao que já aconteceu, sem sugerir lance (`S.set.coNet=false` desliga). Padrão: Fenrir. Trocas iguais somem da explicação do motor (`cwTrade`). Teste: `tests/treinador/run.js` (`PC=1` no computador).
 - 23/12 Início v7: imagens em `av/ui/cena`, `av/ui/p3`, `bau*`, `casas*`, geradas por `dev/blender/gerar_inicio.py`. Saíram `HMSUP`, `HMCOR` e `av/ui/p`.
+- 23/12 Bots: Atlas novo (8 expressões, `dev/art/bots/atlas.png`). Lista parada; retrato do topo se move só após interação (`bcLive`); na partida saíram os gestos aleatórios.
