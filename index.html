@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="7d801d703c"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="3810633db4"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -6909,7 +6909,7 @@ html body #playSetup>#botStage#botStage .bh .bh-p .ac-p img:not(.bc-cutout):not(
 @keyframes bh4{from{opacity:0;transform:translateX(calc(var(--d,1)*28px))}to{opacity:1;transform:none}}
 /* lista */
 #botList .bs-g{gap:20px 8px}
-#botList .bs{content-visibility:auto;contain-intrinsic-size:auto 420px}
+#botList .bs{content-visibility:auto;contain-intrinsic-size:auto 300px}
 html body #botList .bpk.bt>.bt-p{width:68px;max-width:100%;margin-inline:auto;aspect-ratio:1;height:auto;border:0;border-radius:50%;background:#232a34;overflow:hidden;transition:background .16s,transform .16s ease}
 html body #botList .bpk .bt-p>img.bc-cutout.bc-cutout{inset:0!important;width:100%!important;height:100%!important;transform:scale(var(--z,1))!important;transform-origin:50% 100%}
 html body #botList .bpk .bt-p>img:not(.bc-cutout):not([data-av=custom]){inset:0!important;width:100%!important;height:100%!important;border-radius:0!important}
@@ -7060,6 +7060,68 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 #v-damas #dmLive .cb{background:none!important;padding:0!important;min-height:0;font-weight:500}
 #v-torneios :is(#tr_on,#tr_fr) .card{border-radius:0!important;content-visibility:visible!important;contain:none!important}
 #v-perfil #bcProfileCoach .chosen{border-color:var(--ac-pri)!important;box-shadow:none!important}
+/* Puzzles: trilha em tabuleiro */
+#pzTrail{background:var(--bg)}
+#pzTrail .tr-sc{background:none;overscroll-behavior:contain}
+#pzTrail .tr-sc::before,#pzTrail .tr-sc::after{content:none!important}
+.tb{max-width:720px;margin:0 auto;padding:16px 16px 20px;display:grid;gap:22px}
+.tb-l header{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font:500 14px/1.3 var(--font);color:#7f8996}
+.tb-l header b{font-weight:600;color:#aab3c0}.tb-l header em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums}
+.tb-l.on header b{font:700 19px/1.2 var(--wm);letter-spacing:-.015em;color:var(--ink)}.tb-l.on header{color:#aab3c0}
+.tb-g{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));border-radius:6px;overflow:hidden}
+.tb-c{position:relative;display:block;aspect-ratio:1;margin:0;padding:0;border:0;font-style:normal;min-width:0}
+.tb-c.l{background:var(--lt);color:var(--dk)}.tb-c.d{background:var(--dk);color:var(--lt)}
+.tb-c.fut.l{background:#262c36}.tb-c.fut.d{background:#1a1f27}.tb-c.fut{color:#76808e}
+.tb-c.cur{background:var(--ac-pri);color:#fff;cursor:pointer}
+.tb-c>em{position:absolute;left:6px;bottom:5px;font:600 12px/1 var(--font);font-variant-numeric:tabular-nums}
+.tb-c>img{position:absolute;inset:12%;width:76%;height:76%}
+.tb-c.fut>img{filter:invert(1);opacity:.32}
+.tb-c.end>em{left:auto;right:5px}
+.tb-me{position:absolute;inset:16%;z-index:2;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:#12161d;color:#fff;font:700 18px/1 var(--wm)}
+.tb-c.cur>em{display:none}
+.tb-me>*{width:100%!important;height:100%!important;border-radius:0!important;object-fit:cover}
+.tb-me>span{background:none!important;font-size:20px!important}
+.tb-c.cur:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.tb-fr{position:absolute;right:4px;top:4px;z-index:3;width:26px;height:26px;border-radius:50%;background:#2b3440;color:#fff;font:700 11px/26px var(--font);text-align:center;cursor:pointer;box-shadow:0 0 0 2px #0c0f14}
+.tb-fr img{width:100%;height:100%;border-radius:50%;object-fit:cover}.tb-fr i{position:absolute;left:-8px;bottom:-4px;padding:0 4px;border-radius:7px;background:#0c0f14;font:600 10px/14px var(--font)}
+.tb-old{justify-self:center}
+#pzTrail .tr-ft{background:var(--bg);box-shadow:0 -1px 0 var(--ac-ln);padding:12px 16px 14px}
+#pzTrail .tr-st{margin-bottom:12px;align-items:baseline}
+#pzTrail .bc-pz-history{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0!important;color:#aab3c0!important;font:600 14px/1 var(--font)!important;text-decoration:underline;text-decoration-color:#ffffff33;text-underline-offset:4px}
+#pzTrail .bc-pz-history svg{display:none}
+@media(min-width:981px){#pzTrail{max-width:760px;box-shadow:none!important;border-radius:0!important}.tb{padding:4px 0 24px;max-width:none}#pzTrail .tr-ft{padding:14px 0 0}#pzTrail .tr-st{margin-bottom:14px}}
+/* Puzzles: modos e painel */
+.bc-pz-modes button{display:grid!important;gap:3px;justify-items:start;width:100%;min-height:60px;padding:10px 2px!important;border:0!important;border-bottom:1px solid var(--ac-ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ink);text-align:left;font:600 16px/1.3 var(--font);cursor:pointer}
+.bc-pz-modes button:last-child{border-bottom:0!important}
+.mshx .bc-pz-modes button small{display:block!important;font:500 13.5px/1.35 var(--font);color:var(--ac-mu)}
+.bc-pz-modes button.on b{color:#ff8a52}
+#pcHist[hidden]{display:none!important}
+#pcHead .pct .i{display:none}
+#v-puzzles .side .bc-puzzle-progress{display:flex;align-items:center;gap:10px;margin:0 16px 6px;padding:0 0 12px;border:0;border-radius:0;background:none;font:500 14px/1.3 var(--font);color:var(--ac-mu)}
+.bc-puzzle-progress b{color:var(--ink);font-weight:600}#v-puzzles .side .bc-puzzle-progress .btn{margin-left:auto;width:auto!important;flex:none;min-height:34px;padding:0 12px}
+@media(min-width:981px){#v-puzzles #pcStats .r2{display:none!important}#v-puzzles #pcStats{margin-top:18px!important}}
+#pcAct .go{background:var(--ac-pri)!important}
+#v-puzzles #pzOver .card h2{font:700 24px/1.2 var(--wm)}
+/* Jogar online */
+.on2-tc,.on2-b{background:none!important;box-shadow:none!important}
+.on2-tc{border:1px solid #ffffff1f!important;border-radius:10px!important}.on2-tc .tci{color:var(--ac-mu)!important}.on2-tc .sp{text-align:left!important}
+#on2Go{height:54px;border-radius:10px;background:var(--ac-pri)!important;box-shadow:none!important;font:700 17px/1 var(--font)}
+#on2Go:active{transform:none}
+.on2-l{gap:0!important}
+.on2-b{justify-content:flex-start!important;height:56px;padding:0 2px!important;border:0!important;border-bottom:1px solid var(--ac-ln)!important;border-radius:0!important;font:600 16px/1 var(--font)!important}
+.on2-b .i{color:var(--ac-mu)!important}
+/* Bots: retrato, nome e fala num bloco só; cor das peças com o rei de cada lado */
+.bh:not(.cus) .bh-say{padding:0;background:none!important;box-shadow:none!important;border:0!important;color:#c3cbd6!important;font:500 15px/1.4 var(--font)}
+.bh:not(.cus) .bh-say::before,.bh:not(.cus) .bh-say::after{content:none!important}
+.bh:not(.cus) .bh-b{min-height:0;display:block}
+.bh-rec{display:block;margin-top:8px;font:500 13.5px/1.35 var(--font);color:#8b95a3}
+html body #mCta .mux-k,html body .mux-k{position:relative;overflow:hidden}
+.mux-k i.mk,html body[data-view=jogar] #mCta#mCta .mux-k i.mk{width:30px!important;height:30px!important;border-radius:0!important;background:none!important;box-shadow:none!important;position:relative;display:block}
+.mux-k i.mk img{position:absolute;inset:0;width:100%;height:100%}
+.mux-k.r i.mk img:first-child{clip-path:inset(0 50% 0 0)}.mux-k.r i.mk img:last-child{clip-path:inset(0 0 0 50%)}
+.mux-k.b i.mk img,.mux-k.r i.mk img:last-child{filter:drop-shadow(0 0 .7px #cfd6df) drop-shadow(0 0 .7px #cfd6df)}
+.mux-k.on{background:#ffffff14!important;box-shadow:inset 0 0 0 2px var(--ac-pri)!important}
+@media(min-width:981px){#v-puzzles #pzOver #rushGo{display:none}}
 </style>
 <style id="hz-pc">
 /* Início no PC: cartaz largo em cima e três colunas alinhadas embaixo (puzzle, partida em destaque, continuar). Tudo cabe na janela */
@@ -7157,7 +7219,7 @@ body.ge-wait :is(#gmBar,#playLive>#postRow){visibility:hidden}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=10663924"></script>
+<script src="app.js?v=32db92c3"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
-<script src="dev/learning-ui.js?v=f4cd7f44"></script>
+<script src="dev/learning-ui.js?v=09d1ee43"></script>
