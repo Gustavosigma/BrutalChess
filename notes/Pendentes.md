@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [ ] 23/12 "tela inicial parecendo um vídeo": Início refeita (cartaz do duelo sobre tabuleiro ao vivo, abertura da partida); falta a opinião dele no app.
 - [ ] 23/12 "a tela dos bots tá muito feia": refeita no estilo do Perfil novo e do vídeo; falta a opinião dele no app.
 - [ ] 23/12 (vídeo dos bots do chess.com) Tela dos bots refeita e efeitos da revisão: publicado; falta conferir em aparelho real.
 - [ ] 23/12 Caça de bugs das partidas no celular (thread própria): correções no PR da branch claude/project-thread-8bnppt; falta conferir no APK/aparelho real.
@@ -122,6 +123,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: aulas simples demais e tela da lição sem harmonia → v2 publicada.
 - [ ] 23/12 Dono: publicar sempre sem perguntar e seguir caçando bugs. Rodada 2: Voltar com janela aberta, celular deitado, avisos sobre o texto, copiar PGN.
 - [ ] 23/12: chat amigos sem delay + avisos fora do app (Web Push + APK) + painel/chat profissional com emojis; falta dono publicar regras Firestore e Worker
+- [x] 23/12 Dono: "encontre mais e publique" → rodada 3: PGN com 0-0, resultado sem cabeçalho, PGN incompleto avisa, Raio-X no celular, Enter na busca, peças pretas no editor.
 - [x] 23/12 Dono: painel Amigos mais bonito, com mais funções, e entrar no perfil da pessoa (também pela busca por nick) → feito.
 - [ ] 23/12 Amigos: conferir com duas contas reais. `rt` e `lv` do feed não estão nas regras do Firestore (posts de marco de rating e nível são recusados).
 - [ ] 23/12 Dono: app mais fluido no geral, sem perder detalhe → feito em Jogar, Minigames, Arena, Assistir e lances; falta Início, Aulas e carga inicial (após o redesenho)
