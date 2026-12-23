@@ -1,11 +1,11 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="362c07747a"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="80cb00aab7"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
 <link rel="stylesheet" href="dev/experience.css?v=78480e36">
 <link rel="stylesheet" href="dev/learning-ui.css?v=c8699f52">
-<link id="tr3dSrc" rel="prefetch" as="script" href="dev/trilha3d.js?v=2ab58b50">
+<link id="tr2dSrc" rel="prefetch" as="script" href="dev/trilha2d.js?v=0eeb0d72">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -124,7 +124,7 @@ label.f{display:block;font-size:14px;color:var(--mut);margin:12px 0 6px;font-wei
 .sq{position:relative}.sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
 .cr,.cf{position:absolute;font:900 2.4cqw/1 var(--font);font-style:normal;pointer-events:none}
 .cr{left:.55cqw;top:.45cqw}.cf{right:.6cqw;bottom:.35cqw}
-.sq.l em{color:var(--dk)}.sq.d em{color:var(--lt)}
+.sq.l em{color:var(--col,var(--dk))}.sq.d em{color:var(--cod,var(--lt))}
 .nocoord .cr,.nocoord .cf,.hidecoords .cr,.hidecoords .cf{display:none}
 .hls,.pcs,.fxl{position:absolute;inset:0;pointer-events:none}
 .hx{position:absolute;width:12.5%;height:12.5%}
@@ -4836,9 +4836,6 @@ body{background:#0b0d11!important}
 .logo,.logo *{filter:none!important}
 .rail .nav.on{background:#ffffff0d!important;box-shadow:inset 2px 0 0 var(--br)!important}.rail .nav.on .ni{filter:none!important}
 .aust::before{display:none}.aust>b{animation:none!important}
-#pzTrail .tr-me .h:before,#pzTrail .tr-me .h:after{display:none!important}
-#pzTrail .tr-me .b{animation:none!important}
-#pzTrail .tr-tip{display:none!important}#pzTrail .tr-me .b em{display:none!important}
 
 /* ===== BrutalChess · painel de análise unificado v2 ===== */
 html body[data-lay=an] #anRun .side>#anPanes{
@@ -6456,7 +6453,6 @@ html body .mux-pan.mux-pan.sheet.sheet #tcTabs#tcTabs button.on{background:#fff!
 html body.pzcc #v-puzzles #pcBub .hd{color:var(--ink)}
 html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pcBub .ms b{color:var(--ink)}
 #pcHist:has(.dots.emp){display:none}
-#pzTrail .tr-st>.d.z{display:none}
 @media(min-width:901px){
  #v-puzzles .side #pzModes{display:flex!important;flex-wrap:nowrap!important;gap:2px;padding:0 6px;justify-content:space-between}
  #v-puzzles .side #pzModes button{flex:0 1 auto!important;width:auto!important;min-width:0;padding:0 6px!important;font-size:12px!important;white-space:nowrap!important}
@@ -6936,8 +6932,8 @@ html.noanim body .player .bubble.bx,html.noanim .bubble.bx span{animation:none}
    Não estilizar aqui #v-inicio, #v-analise, #v-aberturas nem a lista de bots: têm bloco próprio. */
 :root{--ac-pri:#d4441f;--ac-pri-h:#e04e28;--ac-ln:#ffffff14;--ac-mu:#9aa5b4}
 html:not(#_) body:not(.cbg){background:var(--bg)!important}
-#pzTrail .tr-go,.modal .btn.pri:not(:disabled),html body .acx-pri{background:var(--ac-pri)!important;box-shadow:none!important}
-#pzTrail .tr-go:hover,.modal .btn.pri:not(:disabled):hover,html body .acx-pri:hover{background:var(--ac-pri-h)!important}
+.modal .btn.pri:not(:disabled),html body .acx-pri{background:var(--ac-pri)!important;box-shadow:none!important}
+.modal .btn.pri:not(:disabled):hover,html body .acx-pri:hover{background:var(--ac-pri-h)!important}
 /* Balões */
 .cb{border-left:0!important}
 .cb::before{content:none!important}
@@ -6954,8 +6950,7 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 .mshx .msh-l>button>.msh-st b{font-weight:600!important}
 .mshx .msh-l>button>svg:last-child{margin-left:auto;color:#6c7583}
 /* Rótulos em caixa normal */
-#pzTrail .tr-rk small,#pzTrail .tr-st .r small,#pcStats .rt::after,#pcHist .hh,.pvh,.fxm .fxk,.am-sec,.acx-or{text-transform:none!important;letter-spacing:0!important}
-#pzTrail .tr-rk small,#pzTrail .tr-st .r small{font-size:13px!important}
+#pcStats .rt::after,#pcHist .hh,.pvh,.fxm .fxk,.am-sec,.acx-or{text-transform:none!important;letter-spacing:0!important}
 /* Puzzles */
 @media(min-width:901px){html body.pzcc #v-puzzles .side #pzModes#pzModes{justify-content:space-between;gap:0;padding:0 10px}html body.pzcc #v-puzzles .side #pzModes#pzModes button{padding:0 3px!important;font-size:13px!important}}
 /* Damas */
@@ -7009,39 +7004,55 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 #v-damas #dmLive .cb{background:none!important;padding:0!important;min-height:0;font-weight:500}
 #v-torneios :is(#tr_on,#tr_fr) .card{border-radius:0!important;content-visibility:visible!important;contain:none!important}
 #v-perfil #bcProfileCoach .chosen{border-color:var(--ac-pri)!important;box-shadow:none!important}
-/* Puzzles: caminho em 3D */
-#pzTrail{background:var(--bg)}
-#pzTrail .tr-top{gap:0;padding:0;background:var(--bg);box-shadow:none;border:0}
-#pzTrail.short .tr-top{gap:0;padding:0}#pzTrail .tr-rk{padding:10px 16px}#pzTrail.short .tr-rk{padding:7px 16px}
-#pzTrail .tr-rk .g{width:36px;height:36px;background:none;box-shadow:none}#pzTrail .tr-rk .g img{width:34px;height:34px}
-#pzTrail .tr-rk b{font:700 18px/1.2 var(--wm);letter-spacing:-.015em}
-#pzTrail .tr-rk small{margin:2px 0 0;font:500 13.5px/1.25 var(--font);letter-spacing:0;text-transform:none;color:#9aa4b1}
-#pzTrail .tr-rk .lv{padding:0;border:0;background:none;font:600 14px/1 var(--font);color:#c3cbd6}
-#pzTrail .tr-bar{height:3px;border-radius:0;background:#ffffff14}#pzTrail .tr-bar i{border-radius:0;background:var(--ac-pri)}
-#pzTrail .tr-vp{position:relative;flex:1;min-height:0;overflow:hidden;background:#20303a}
-#pzTrail .tr-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-#pzTrail .tr-vp .tr-sc{position:absolute;inset:0;overflow-y:auto}#pzTrail .tr-vp .tr-sc::before,#pzTrail .tr-vp .tr-sc::after{content:none!important}
-#pzTrail .tr-lb{position:sticky;top:0;overflow:hidden;contain:strict}
-#pzTrail .tr-lb>*{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}#pzTrail .tr-lb>[hidden]{display:none!important}
-#pzTrail .tr-n{width:0;height:0;pointer-events:none;font:700 25px/1 var(--wm);font-style:normal;color:#2b3340;font-variant-numeric:tabular-nums;display:grid;place-content:center;place-items:center}
-#pzTrail .tr-n svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-#pzTrail .tr-tag{white-space:nowrap;padding:7px 11px;margin:0 0 0 -56px;border-radius:7px;background:#0c0f14cc;color:#fff;font:600 15px/1 var(--font);pointer-events:none;z-index:50}
-#pzTrail .tr-me{z-index:300;width:0;height:0;cursor:pointer}
-#pzTrail .tr-me .b{left:-31px;top:-82px;width:62px;height:62px;box-shadow:0 0 0 3px var(--ac-pri),0 8px 18px #0007;transform-origin:50% 100%}#pzTrail .tr-me .b:after{border-top-color:var(--ac-pri)}
-#pzTrail .tr-me .b>span>*{font:700 25px/1 var(--wm)!important}
-#pzTrail .tr-f{z-index:290;width:auto;height:0;display:flex;padding:0;border:0;background:none;cursor:pointer}
-#pzTrail .tr-f span{flex:none;width:34px;height:34px;margin:-34px 0 0 -9px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#2b3440;color:#fff;font:700 13px/1 var(--font);box-shadow:0 0 0 2.5px #fff,0 4px 10px #0006}#pzTrail .tr-f span:first-child{margin-left:-17px}
-#pzTrail .tr-f img{width:100%;height:100%;object-fit:cover}
-#pzTrail .tr-bk2{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);height:42px;padding:0 16px;border:0;border-radius:9px;background:#0c0f14e0;color:#fff;font:600 14.5px/1 var(--font);cursor:pointer;z-index:4}#pzTrail .tr-bk2[hidden]{display:none}
-#pzTrail .tr-win{position:absolute;left:0;right:0;top:15%;z-index:5;display:grid;gap:7px;justify-items:center;text-align:center;color:#fff;pointer-events:none;text-shadow:0 2px 14px #000a;animation:trWin .5s cubic-bezier(.2,.8,.3,1) .25s both}
-#pzTrail .tr-win b{font:700 32px/1.1 var(--wm);letter-spacing:-.02em}#pzTrail .tr-win span{font:600 16px/1.3 var(--font)}#pzTrail .tr-win.out{opacity:0;transition:opacity .35s}
-@keyframes trWin{from{opacity:0;transform:translateY(18px)}}
-#pzTrail.nogl .tr-vp{background:#3d5a48}#pzTrail.nogl .tr-n::before{content:"";position:absolute;width:66px;height:46px;left:-33px;top:-23px;border-radius:9px;background:#efe8da;z-index:-1}#pzTrail.nogl .tr-n.ok::before,#pzTrail.nogl .tr-n.cur::before{background:var(--ac-pri)}
-#pzTrail .tr-ft{background:var(--bg);box-shadow:0 -1px 0 var(--ac-ln);padding:12px 16px 14px}
-#pzTrail .tr-st{margin-bottom:12px;align-items:baseline}
-#pzTrail .bc-pz-history{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0!important;color:#aab3c0!important;font:600 14px/1 var(--font)!important;text-decoration:underline;text-decoration-color:#ffffff33;text-underline-offset:4px}
+/* Puzzles: caminho em 2D, direção Anoitecer */
+#pzTrail{--fb:#142E1B;--fg:#234A2D;background:var(--fb);transition:background .3s}
+#pzTrail .tr-top{position:relative;z-index:3;flex:none;height:58px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden}
+#pzTrail.short .tr-top{height:50px}
+#pzTrail .tr-top>b{font:800 20px/1.2 var(--wm);letter-spacing:-.02em;white-space:nowrap}#pzTrail .tr-top>span{font:700 14px/1 var(--font);white-space:nowrap}
+#pzTrail .tr-vp{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--fg)}
+#pzTrail .tr-sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#pzTrail .tr-sc::-webkit-scrollbar{display:none}
+#pzTrail .tr-off{margin:30% 24px 0;text-align:center;font:600 16px/1.4 var(--font)}
+#pzTrail .tr-win{position:absolute;inset:0;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F2B632;color:#2A1E05;animation:trWin .35s cubic-bezier(.2,.8,.3,1) both;transition:transform .28s ease-in}
+#pzTrail .tr-win b{font:800 19px/1.2 var(--wm);letter-spacing:-.02em;white-space:nowrap}#pzTrail .tr-win span{font:700 14px/1.2 var(--font);text-align:right}#pzTrail .tr-win.out{animation:none;transform:translateY(-100%)}
+@keyframes trWin{from{transform:translateY(-100%)}}
+#pzTrail .tr-bk2{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--fb);color:#fff;font:700 15px/1 var(--font);cursor:pointer;z-index:4;white-space:nowrap}#pzTrail .tr-bk2[hidden]{display:none}
+#pzTrail .tr-ft{position:relative;z-index:3;flex:none;padding:12px 18px 18px}
+#pzTrail .tr-st{display:flex;align-items:center;gap:14px;font:600 14px/1 var(--font);color:#ffffffc7;font-variant-numeric:tabular-nums}#pzTrail .tr-st b{color:#fff;font-weight:800}#pzTrail .tr-st .d{margin-left:auto;font-weight:700;color:#fff}
+#pzTrail .bc-pz-history{background:none!important;border:0!important;box-shadow:none!important;padding:8px 0!important;margin:-8px 0;color:inherit!important;font:inherit!important;text-decoration:underline;text-decoration-color:#ffffff55;text-underline-offset:4px;cursor:pointer}
 #pzTrail .bc-pz-history svg{display:none}
-@media(min-width:981px){#pzTrail{max-width:1180px;box-shadow:none!important;border-radius:12px!important}#pzTrail .tr-vp{border-radius:0 0 12px 12px}#pzTrail .tr-ft{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 0 0}#pzTrail .tr-st{margin:0}#pzTrail .tr-cta{width:420px}#pzTrail .tr-rk{padding:4px 0 10px}#pzTrail .tr-st .d{display:none}}
+#pzTrail .tr-bar{position:relative;height:10px;margin:11px 0 14px;border-radius:5px;background:#0004;overflow:hidden}#pzTrail .tr-bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:#F2B632;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#pzTrail .tr-cta{display:flex;gap:10px}
+#pzTrail .tr-cta button{height:52px;border:0;border-radius:14px;font:800 18px/1 var(--font);cursor:pointer;transition:transform .08s,box-shadow .08s}
+#pzTrail .tr-go{flex:1;background:#F2B632;color:#2A1E05;box-shadow:0 4px 0 #A87412}#pzTrail .tr-cta .ls{padding:0 18px;background:var(--fg);color:#fff;font-size:16px;font-weight:700;box-shadow:0 4px 0 #0005}
+#pzTrail .tr-cta button:active{transform:translateY(3px);box-shadow:0 1px 0 #0006}
+#pzTrail .tr-cta button:focus-visible,#pzTrail .tr-bk2:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(hover:hover){#pzTrail .tr-go:hover{background:#F7C450}}
+@media(min-width:981px){#pzTrail{max-width:1180px;border-radius:14px}#pzTrail .tr-ft{display:grid;grid-template-columns:1fr 420px;grid-template-rows:auto auto;gap:0 28px;align-items:center;padding:14px 20px 20px}#pzTrail .tr-cta{grid-area:1/2/3/3}#pzTrail .tr-bar{margin:11px 0 0}}
+/* cenário */
+.t2{position:relative;width:100%;overflow:hidden}.t2 .q-fa{position:absolute;left:0;right:0;overflow:hidden;contain:strict}.t2 .q-in{position:absolute;top:0;width:360px;height:0;transform-origin:0 0}
+.t2 .q-df{position:absolute;width:0;height:0}.t2 .q-bo{position:absolute;left:0;top:-1px}.t2 svg{display:block;overflow:visible}
+.t2 .q-in>*{position:absolute}.t2 .q-o{pointer-events:none}.t2 .q-pq{position:absolute;width:0;height:0}.t2 .q-pq div{transform-origin:0 0}
+.t2 .q-ca{width:60px;height:74px;padding:0;border:0;background:none;color:inherit;font:700 17px/1 var(--wm)}.t2 button.q-ca{cursor:pointer}
+.t2 .q-ck{fill:none;stroke:#F2C14E;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
+.t2 .q-ft{position:absolute;left:8px;top:9.500px;width:44px;height:41px;overflow:hidden;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);color:#26343a}.t2 .q-ft img{width:100%;height:100%;object-fit:cover;display:block}
+.t2 .q-ca em{position:absolute;right:0;top:2px;padding:3px 5px;border-radius:7px;background:#F2B632;color:#2A1E05;font:800 11px/1 var(--font)}
+.t2 button.q-ca:focus-visible,.t2 .q-to:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12px}
+.t2 .q-to{left:0;top:0;width:0;height:0;cursor:pointer}.t2 .q-to>*{position:absolute}.t2 .q-so{left:-17px;top:-12px}.t2 .q-vo{transform-origin:0 0}.t2 .q-id{position:absolute;transform-origin:50% 100%}
+.t2 .q-ve,.t2 .q-fg{transform-origin:50% 100%}.t2 .q-lz{opacity:.15}.t2 .q-nu{opacity:.1;left:0}
+.t2 .q-fu,.t2 .q-ar{pointer-events:none;opacity:0}
+/* movimento: só transform e opacity, e só na fase que está na tela */
+.t2 .q-on .q-ve{animation:t2ve 3.6s ease-in-out infinite alternate}.t2 .q-on .q-fg{animation:t2fg .52s ease-in-out infinite alternate}.t2 .q-on .q-nv{animation:t2nv 1.75s ease-in-out infinite alternate}
+.t2 .q-on .q-gi{animation:t2gi 7s linear infinite}.t2 .q-on .q-lz{animation:t2lz .9s ease-in-out infinite alternate}.t2 .q-on .q-nu{animation:t2nu 46s linear infinite alternate}
+.t2 .q-on .q-fu{animation:t2fu 3.3s linear infinite}.t2 .q-on .q-neve,.t2 .q-on .q-folha{animation:t2ne 30s linear infinite}.t2 .q-on .q-folha svg{animation:t2gi 5s linear infinite}.t2 .q-on .q-folha svg{transform-origin:50% 50%}
+.t2 .q-on .q-po{animation:t2po 20s linear infinite}.t2 .q-on .q-estrela{animation:t2es 3s ease-in-out infinite alternate}
+.t2 .q-to:not(.q-mv) .q-id{animation:t2id 3s linear infinite}
+@keyframes t2ve{from{transform:skewX(-2.6deg)}to{transform:skewX(2.6deg)}}@keyframes t2fg{from{transform:skewX(-5deg) scaleY(.95)}to{transform:skewX(5deg) scaleY(1.1)}}
+@keyframes t2nv{from{transform:translateY(-10px)}to{transform:translateY(-2px)}}@keyframes t2gi{to{transform:rotate(360deg)}}@keyframes t2lz{from{opacity:.12}to{opacity:.19}}
+@keyframes t2nu{to{transform:translateX(190px)}}@keyframes t2fu{0%{opacity:0;transform:none}12%{opacity:.45}100%{opacity:0;transform:translate(14px,-42px) rotate(50deg) scale(1.9)}}
+@keyframes t2ne{0%{opacity:0;transform:none}4%{opacity:.7}25%{transform:translate(14px,272px)}50%{transform:translate(-8px,544px)}75%{transform:translate(12px,816px)}96%{opacity:.7}100%{opacity:0;transform:translate(0,1090px)}}
+@keyframes t2po{0%{opacity:0;transform:none}12%,85%{opacity:.5}100%{opacity:0;transform:translate(190px,-14px)}}@keyframes t2es{from{opacity:.2}to{opacity:.95}}
+@keyframes t2id{0%,88%,100%{transform:none}94%{transform:translateY(-5px)}}
+.t2.q-calm *{animation:none!important}.t2.q-calm .q-estrela{opacity:.6}
 /* Puzzles: modos e painel */
 .bc-pz-modes button{display:grid!important;gap:3px;justify-items:start;width:100%;min-height:60px;padding:10px 2px!important;border:0!important;border-bottom:1px solid var(--ac-ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ink);text-align:left;font:600 16px/1.3 var(--font);cursor:pointer}
 .bc-pz-modes button:last-child{border-bottom:0!important}
@@ -7795,9 +7806,123 @@ html.noanim #anCoach.trbot.rvtalk>img.cobot{animation:none}
  #v-damas #dmLive>.card{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0 0!important;margin:0!important}
 }
 </style>
+<style id="hz-reforma">
+/* ===== Reforma (dez/2026): base comum de movimento e ajustes por tela ===== */
+:root{--m1:100ms;--m2:160ms;--m3:220ms;--m4:320ms;--e-in:cubic-bezier(.2,.8,.2,1);--e-out:cubic-bezier(.4,0,1,1)}
+
+/* Início: o bloco de baixo só aparece depois do cartaz, para não pular */
+#v-inicio .hz-next:empty~.hz-day{visibility:hidden}
+
+/* alvos de toque no topo do celular */
+@media(max-width:900px){
+ .mtop .sc-mb2::after{content:'';position:absolute;inset:-4px}
+ #mLvl::after{inset:-7px!important}#moreBtn::after{inset:-4px -8px!important}
+ .sc-lk{position:relative}.sc-lk::after{content:'';position:absolute;inset:-10px -8px}
+}
+
+/* prêmios dentro do resultado: altura reservada, a janela não cresce quando o XP chega */
+.ge-rw{min-height:22px;margin:12px 0 0}
+.ge-rw>*{animation:geRw var(--m3) var(--e-in) both}
+.gr-x{display:flex;align-items:center;gap:10px;height:22px;font:500 13px/1 var(--font);color:var(--mut)}
+.gr-x b{font:700 14px/1 var(--wm);color:#fff;white-space:nowrap}.gr-x small{font-size:13px;white-space:nowrap}
+.gr-x u{flex:1;height:5px;border-radius:3px;background:#ffffff17;overflow:hidden;text-decoration:none}
+.gr-x s{display:block;height:100%;border-radius:3px;background:var(--ac-pri);transform-origin:0 50%;transform:scaleX(var(--b));animation:grBar .7s var(--e-in) .15s both}
+.ge-rw p{display:flex;align-items:center;gap:8px;margin:8px 0 0;font:500 13px/1.3 var(--font);color:#cfd6df}.ge-rw p svg{width:15px;height:15px;flex:none;color:#8fc355}.ge-rw .gr-m{color:var(--mut);padding-left:23px}
+@keyframes grBar{from{transform:scaleX(var(--a))}}
+@keyframes geRw{from{opacity:0;transform:translateY(4px)}}
+html.noanim :is(.ge-rw>*,.gr-x s){animation:none}
+@media(prefers-reduced-motion:reduce){.ge-rw>*,.gr-x s{animation:none}}
+
+/* PC: resultado encaixado no painel da partida */
+@media(min-width:981px){
+ body.ge-dk .modalbg.ge-bg{background:none!important;pointer-events:none}
+ html body .modal.ge.ge-in{pointer-events:auto;border:0;border-radius:14px 14px 0 0;background:#11141a;box-shadow:none;padding:20px 20px 16px;margin:0;max-height:none;animation:geRw var(--m4) var(--e-in) both!important}
+ body.ge-dk #v-jogar .play>.side{padding-top:calc(var(--geh,300px) + 8px)!important}
+ body.ge-dk #playCoach#playCoach#playCoach#playCoach#playCoach#playCoach,body.ge-dk #plInfo#plInfo#plInfo#plInfo#plInfo#plInfo{display:none!important}
+}
+
+/* partida no celular */
+@media(max-width:900px){
+ body.gm-bb #v-jogar .boardwrap,body.gm-bb #v-jogar #bPlay{border-radius:0!important}
+ body.gm-alto.lock[data-lay=game] .player{min-height:54px!important;height:54px}
+ body.gm-alto.lock[data-lay=game] .player :is(.ava,.pav){width:42px!important;height:42px!important}
+ body.gm-alto.lock[data-lay=game] .player .nm{font-size:16px}
+ body.gm-alto.lock[data-lay=game] .gmrow{height:auto}
+ body.gm-alto.lock[data-lay=game] .gmstrip{height:44px}
+ body.gm-alto.lock[data-lay=game] .gmstrip button{min-height:40px;min-width:36px;justify-content:center;font-size:15px}
+ body.gm-alto.lock[data-lay=game] .gmfen{position:relative!important;inset:auto!important;height:52px;margin-top:6px;font-size:15px}
+ body.gm-alto.lock[data-lay=game] #gmBar:not(.post){height:64px}
+ body.gm-alto.lock[data-lay=game] #gmBar:not(.post) svg{width:25px;height:25px}
+ body.gm-alto.lock[data-lay=game] #gmBar:not(.post) span{font-size:13px}
+ .gmstrip .gn{color:#8390a1!important}
+ body.gm-alto.lock[data-lay=game] .gmfen span{font-size:15px}
+ /* fim de jogo: o tabuleiro não muda de tamanho */
+ body.gm-over.lock[data-lay=game] .gmfen{display:none!important}
+ body.gm-over.lock[data-lay=game]:not(.lland) #gmEnd button{margin-top:2px;padding:6px 10px}
+ body.gm-over.lock[data-lay=game]:not(.lland) .gmbar.post#gmBar{padding:6px 0 2px;gap:6px}
+ body.gm-over.lock[data-lay=game]:not(.lland) .gmbar.post#gmBar button.gpri{height:44px}
+ /* tela curta: depois da partida a barra fica em uma linha só e o tabuleiro não encolhe */
+ body.gm-1l.gm-0f.lock[data-lay=game]:not(.lland) #gmEnd{display:none!important}
+ body.gm-1l.lock[data-lay=game]:not(.lland) .gmbar.post#gmBar{flex-wrap:nowrap;padding:3px 0 0;gap:6px}
+ body.gm-1l.lock[data-lay=game]:not(.lland) .gmbar.post#gmBar button{flex:1 1 0;min-width:0;height:48px;padding:0 2px;flex-direction:column;justify-content:center;gap:4px;font:600 12px/1 var(--font)}
+ body.gm-1l.lock[data-lay=game]:not(.lland) .gmbar.post#gmBar button.gpri{flex:1.35 1 0;height:48px;font:700 15px/1 var(--font)}
+ @media(max-width:350px){.ge .ge-n small{font-size:11.5px;gap:3px}.ge .ge-n svg,.ge .ge-n img{display:none!important}}
+}
+
+/* grupos de bots: nome, faixa e placar sem encostar */
+#botList .bs-h{flex-wrap:wrap;row-gap:2px}
+
+/* ---- PC: aula com painel ao lado, da altura do tabuleiro ---- */
+@media(min-width:981px){
+ #a4L.dk:not(.sh){column-gap:20px;padding:20px 24px;grid-template-rows:auto minmax(0,calc(var(--a4s,640px) - 262px)) auto auto}
+ #a4L.dk:not(.sh)::before{content:'';grid-column:2;grid-row:1/5;border-radius:14px;background:#171b22}
+ #a4L.dk:not(.sh) .a4l-h{margin:0;padding:10px 8px 0}
+ #a4L.dk:not(.sh) .a4l-co{min-height:0;padding:0 16px}
+ #a4L.dk:not(.sh) .tv-bw{height:min(216px,34%)}#a4L.dk:not(.sh) .tv-bw{min-height:136px}
+ #a4L.dk:not(.sh) .tv-bust{width:min(210px,60%)}
+ #a4L.dk:not(.sh) .tv-goal{margin:0 16px;background:#222933}
+ #a4L.dk:not(.sh) .a4l-p{padding:16px;min-height:98px}
+}
+/* ---- puzzles: sugestão de treino ---- */
+.pz-pt{display:flex;align-items:center;gap:12px;margin:18px 16px 0;padding:14px;border-radius:12px;background:#ffffff0a}
+.pz-pt[hidden]{display:none}
+.pz-pt>div{flex:1;min-width:0}.pz-pt b{display:block;font:700 14.5px/1.3 var(--font);color:var(--ink)}.pz-pt small{display:block;margin-top:3px;font:500 13px/1.35 var(--font);color:var(--mut)}
+.pz-pt .btn{flex:none;min-height:40px;padding:0 14px}
+/* ---- análise: prontas para revisar ---- */
+.an-nov{margin-bottom:22px}.an-nov[hidden]{display:none!important}
+.an-go{flex:none;font:700 13.5px/1 var(--font);color:var(--hx-or,#ff8a52)}
+@media(max-width:1024px){.an-nov{border-top:1px solid var(--ln);padding-top:20px;margin-top:20px}}
+@media(min-width:1025px){#v-analise #anGame>#anNov:not([hidden]){grid-column:2;grid-row:1}#v-analise #anGame>#anNov:not([hidden])~#anHistBox{grid-row:2/4}#v-analise #anGame:has(>#anNov:not([hidden])){grid-template-rows:auto auto 1fr}}
+/* ---- PC: mesma margem esquerda em todas as telas ---- */
+@media(min-width:901px){
+ #v-amigos{margin-inline:0!important;max-width:860px}
+ #v-inicio#v-inicio>.hm-row:has(>.hm-side:only-child):not(#_a){grid-column:1/-1}
+ #v-inicio .hm-side #socSide .sc-card{max-width:none}
+ #v-inicio#v-inicio .hm-side #socSide .btn{width:auto;min-width:160px;align-self:flex-start}
+}
+/* ---- toque e leitura no celular ---- */
+@media(max-width:900px){
+ #anSrchF#anSrchF button{min-height:40px!important}
+ .a2rst{min-height:40px}#apReset{min-height:40px}
+ html body #bar .nav .ns{font-size:12px!important;letter-spacing:-.01em}
+ #v-puzzles .side #bcPuzzleProgress .bc-puzzle-trail{display:none}
+ #pcHead .pcLvl,#pcHead #pcLvl{min-height:40px}
+}
+@media(max-width:380px){html body #v-puzzles .side #pzModes#pzModes button{padding:0 3px!important;letter-spacing:-.01em}}
+@media(min-width:901px) and (max-width:1366px){html body.pzcc #v-puzzles .side #pzModes#pzModes button{font-size:12.5px!important;letter-spacing:-.01em}}
+/* ---- resultado em tela curta: não cobre mais que o necessário do tabuleiro ---- */
+@media(max-width:900px) and (max-height:760px){
+ .modal.gom .gx-co.gx-co{margin-top:8px!important;min-height:0!important}
+ .modal.gom .gx-co.gx-co .ge-f{min-height:32px!important}
+ .modal.gom .gx-co.gx-co img{width:32px!important;height:32px!important}
+ .modal.gom .ge-n.ge-n{margin-top:8px!important}
+ .modal.gom .ge-rw.ge-rw{margin-top:7px}.modal.gom .ge-rw p{margin-top:4px}
+ .modal.gom .btn.pri.wide.wide{margin-top:10px!important}
+}
+</style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=ee7cd3bc"></script>
+<script src="app.js?v=ad71ea51"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
-<script src="dev/learning-ui.js?v=417998f3"></script>
+<script src="dev/learning-ui.js?v=e53c2841"></script>

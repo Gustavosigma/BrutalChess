@@ -21,6 +21,7 @@ Estado do projeto para retomar sem reler código nem conversa. Pedidos e status 
 - Honestidade: nada de disfarçar Lichess como jogadores do site.
 
 ## Fluxo de trabalho (Claude)
+- **Atual (23/12):** fonte `dev/index.full.html` → `python3 dev/split.py`. A linha abaixo é histórica.
 - Fonte: `scratchpad/src4.html` → `python3 build3.py` → `/home/user/xeque-lab/index.html` → copiar para repo `index.html` e `dev/src.html`.
 - Patches: `patchNN.py` com `R(a,b)` (troca exata). Teste: Playwright em `localhost:8765` (servidor `python3 -m http.server 8765` na pasta xeque-lab; precisa reiniciar após reinício da sessão). Hook de teste: `__ev("código")`.
 - Push: `git pull --rebase` antes (Action de notícias). Publicar artifact https://claude.ai/artifact/A7nZTcfwMRyVJbHdY7EnrH.

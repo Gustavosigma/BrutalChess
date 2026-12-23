@@ -1,0 +1,19 @@
+# Reforma geral (23/12/2026)
+
+Especificação do dono em 5 partes. CSS novo em `<style id="hz-reforma">`, no fim de `dev/index.full.html`. Testado só em Chromium emulado, sem login; nada em aparelho real.
+
+| Fase | O que mudou | Onde | Estado |
+|---|---|---|---|
+| A Fundação | Coordenadas com contraste 4,5:1 em qualquer tema; Início sem salto ao carregar no celular (CLS 0,165 → 0); tokens `--m1..4` | `coTone`, `hz-reforma` | Concluído e validado |
+| B Partida | Tabuleiro não muda de tamanho no fim; no PC o resultado fica no painel; XP e missão dentro do resultado; barra em uma linha em tela curta | `layFit` (`gm-bb`, `gm-alto`, `gm-over`, `gm-1l`), `geDock`, `gxRw` | Concluído e validado |
+| C Aprendizagem | Treino por tema com amostra mínima de 8 e comparação com a média da pessoa; senão "Sugestão geral"; progresso dos puzzles igual ao da trilha (24 por fase); aula no PC em painel único; trilha 2D Anoitecer | `pzTally`, `pzPonto`, `S.pzt`, `learning-ui.js`, `#a4L.dk` | Concluído e validado |
+| D Complementares | Análise lista partidas contra bots ainda não revisadas; Amigos na mesma margem das outras telas; bloco Amigos do Início na largura toda | `anNovas` | Validado sem login |
+| E Refinamento | Lance Natural até 320 ms; xeque com uma inclinação, sem tremor; mesmo som não repete em 60 ms; ambiente abaixa 3 s no resultado; filtros e barra do celular maiores | `MVT`, `pecaXeque`, `SNDT`, `sndBaixa` | Movimento validado; som não ouvido |
+
+## Mantido de propósito
+- "Reduzir movimento" do sistema só vale com a opção ligada em Personalizar › Animação (decisão de 17/12, depois de queixa do dono). Essa opção não tinha efeito, porque o estado `S` não é visível fora do `app.js`; corrigida com `window.__rmos`.
+- Trilha 3D continua no repositório até o dono validar a 2D. Serena é opção.
+
+## Pendente
+- Ouvir os sons e sentir a vibração num aparelho; telas com login (amigos, online).
+- Peças de artistas: esperando o dono liberar o download.

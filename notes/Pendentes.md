@@ -188,3 +188,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: "efeitos de fundo estranhos"; quer ambiente tipo musiquinha para dormir e som de peça muito relaxante → ambiente Sono/Nuvens/Ninar e tema Sereno. Falta ele ouvir.
 - [x] 23/12 Dono: Início sem harmonia (dias seguidos, baú); cartaz com mais frases fortes e cenas de impacto.
 - [x] 23/12 Dono: modelos novos de peças "cagados, pixelizados" → os 6 saíram do app; quem usava volta ao Clássico. Peças novas só de artistas, em vetor, se ele aprovar baixar.
+- [x] Puzzles: caminho 2D Anoitecer publicado junto com a reforma.
+
+- [x] 23/12 Dono: reforma geral em 5 partes (0 a 4). Fases A a E feitas na branch local `claude/project-thread-tbs8lc`; registro em `notes/Reforma.md`.
+- [x] 23/12 Reforma: dono autorizou publicar (23/12, 20:42).

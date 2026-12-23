@@ -1,16 +1,15 @@
 # BrutalChess — código-fonte
 
-O site publicado é o `index.html` da raiz, gerado a partir daqui. Não edite o `index.html` direto: edite `dev/src.html` e rode o build.
+O site publicado é `index.html` + `app.js`, na raiz, gerados a partir de `dev/index.full.html`. Não edite os gerados.
 
 ## Build
 
 ```bash
-cd dev
-npm install          # lucide-static (ícones), dicebear (avatares)
-python3 build.py     # gera ../index.html
+python3 dev/split.py          # gera ../index.html e ../app.js
+node --check app.js && git diff --check
 ```
 
-`src.html` tem marcadores que o build substitui: `/*OPENINGS*/` (openings.js), `/*ICONS*/` (ícones Lucide usados), `/*CLSICONS*/` (ícones de classificação), `/*MASCOT*/` (mascote.json), `/*EMBEDPIECES*/` (peças padrão).
+`dev/learning-ui.js`, `dev/learning-ui.css` e `dev/trilha2d.js` são carregados à parte: ao mudar, suba o `?v=` em `index.full.html`. O fluxo antigo (`src.html` + `build.py`) está parado.
 
 ## Voz do Fenrir
 
