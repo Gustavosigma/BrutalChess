@@ -319,3 +319,56 @@ test('ChallengeHub rate counter is atomic per scope and resets after an hour', a
   assert.equal((await call({ scope: 'message' })).ok, true);
   assert.equal((await call({ scope: 'message', actorUid: 'mallory' })).error, 'invalid_rate');
 });
+
+test('a message push carries text and photo to friends, and data only to rich tokens', async () => {
+  const oldFetch = globalThis.fetch;
+  const kv = new FakeKV(), sent = [];
+  const plain = 'p'.repeat(40), rich = 'r'.repeat(40);
+  const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs8', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
+  const env = { ...envWith(kv), FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({ client_email: 'x@y.z', private_key: privateKey, project_id: 'brutalchess' }) };
+  globalThis.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes('identitytoolkit')) return Response.json({ users: [{ localId: JSON.parse(options.body).idToken.replace('id-token-for-user-', '') }] });
+    if (target.includes('/documents/fr/')) return Response.json({ fields: { m: { arrayValue: { values: [{ stringValue: 'alice' }, { stringValue: 'bob' }] } } } });
+    if (target.includes('/documents/profiles/')) return Response.json({ fields: { n: { stringValue: 'Alice' } } });
+    if (target.includes('oauth2')) return Response.json({ access_token: 'test-access-token', expires_in: 3600 });
+    if (target.includes('fcm.googleapis.com')) { sent.push(JSON.parse(options.body).message); return Response.json({}); }
+    throw new Error('unexpected URL ' + target);
+  };
+  try {
+    const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(9000, 7)]).toString('base64');
+    assert.equal((await __test.handle(makeRequest('/photo', { data: jpeg }), env)).status, 200);
+    assert.equal((await __test.handle(makeRequest('/photo', { data: Buffer.from('<svg onload=alert(1)>'.repeat(9)).toString('base64') }), env)).status, 400);
+    assert.equal((await __test.handle(makeRequest('/register', { token: 'x'.repeat(9000) }), env)).status, 413);
+    await __test.handle(makeRequest('/register', { token: plain }, 'bob'), env);
+    await __test.handle(makeRequest('/register', { token: rich }, 'bob'), env);
+    await __test.handle(makeRequest('/register', { token: rich, rich: 1 }, 'bob'), env);
+    assert.deepEqual(JSON.parse(kv.values.get('user:bob')), [plain, 'rich ' + rich]);
+    const response = await __test.handle(makeRequest('/message', { toUid: 'bob', text: 'Oi!\n Bora   jogar?\u202e' }), env);
+    assert.equal((await response.json()).delivered, 2);
+    const a = sent.find(item => item.token === plain), b = sent.find(item => item.token === rich);
+    assert.deepEqual(a.notification, { title: 'Alice', body: 'Oi! Bora jogar?' });
+    assert.equal(a.android.notification.visibility, 'PRIVATE');
+    assert.equal(a.android.notification.image, a.data.photo);
+    assert.equal(b.notification, undefined);
+    assert.equal(b.android.notification, undefined);
+    assert.equal(b.data.rich, '1');
+    assert.equal(b.data.title, 'Alice');
+    assert.equal(b.data.body, 'Oi! Bora jogar?');
+    const path = new URL(b.data.photo).pathname;
+    const photo = await __test.handle(new Request('https://push.test' + path), env);
+    assert.equal(photo.status, 200);
+    assert.equal(photo.headers.get('content-type'), 'image/jpeg');
+    assert.equal((await photo.arrayBuffer()).byteLength, 9004);
+    assert.equal((await __test.handle(new Request('https://push.test' + path.slice(0, -2) + '00'), env)).status, 404);
+    await __test.handle(makeRequest('/photo', { data: '' }), env);
+    assert.equal((await __test.handle(new Request('https://push.test' + path), env)).status, 404);
+    // Internal markers never become notification text.
+    sent.length = 0;
+    await __test.handle(makeRequest('/message', { toUid: 'bob', text: '!bc-challenge:1' }), env);
+    assert.equal(sent[0].data.body || sent[0].notification.body, 'Mandou uma mensagem para você.');
+    // Unregistering removes the rich entry too.
+    await __test.handle(makeRequest('/unregister', { token: rich }, 'bob'), env);
+    assert.deepEqual(JSON.parse(kv.values.get('user:bob')), [plain]);
+  } finally { globalThis.fetch = oldFetch; }
+});
