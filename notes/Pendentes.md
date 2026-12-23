@@ -117,3 +117,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 23/12 Aulas: gravar a voz da Lumi para as falas novas (`LS3`); conferir em aparelho real.
 - [ ] 23/12 Dono: bugs e travamentos nas telas depois da partida → corrigidos no PR 4; conferir em aparelho real.
 - [x] 23/12 Dono: aulas simples demais e tela da lição sem harmonia → v2 publicada.
+- [ ] 23/12 Dono: publicar sempre sem perguntar e seguir caçando bugs. Rodada 2: Voltar com janela aberta, celular deitado, avisos sobre o texto, copiar PGN.

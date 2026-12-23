@@ -36,6 +36,16 @@ const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS 
  await ev("toast('Aviso','Mesmo texto','info');toast('Aviso','Mesmo texto','info');toast('Aviso','Mesmo texto','info')");
  ok('aviso repetido não se acumula',await p.evaluate(()=>(document.querySelector('#toasts').textContent.match(/Mesmo texto/g)||[]).length)===1);
 
+ // botão Voltar com o resultado aberto
+ await p.goto(BASE+'/#inicio');await espera(700);await p.evaluate(()=>{location.hash='jogar'});await espera(700);await partida(CURTA);await ev('gameOver()');await espera(3000);
+ await p.goBack();await espera(700);const v1=await p.evaluate(()=>location.hash+document.querySelectorAll('.modalbg').length);await p.goBack();await espera(700);
+ ok('Voltar fecha o resultado antes de trocar de tela',v1==='#jogar0'&&await p.evaluate(()=>location.hash)==='#inicio',v1);
+
+ // celular deitado: tabuleiro inteiro e grande
+ await p.evaluate(()=>{location.hash='jogar'});await partida('e4 e5');await p.setViewportSize({width:740,height:360});await espera(1200);
+ const q=await p.evaluate(()=>{const r=document.querySelector('#bPlay').getBoundingClientRect();return{w:r.width,dentro:r.top>=0&&r.bottom<=innerHeight}});ok('tabuleiro com o celular deitado',q.w>240&&q.dentro,JSON.stringify(q));
+ await p.setViewportSize({width:360,height:690});await espera(1000);ok('tabuleiro volta ao girar em pé',await p.evaluate(()=>document.querySelector('#bPlay').getBoundingClientRect().width)>300);
+
  // cancelar a revisão e jogar de novo com o motor livre
  await p.goto(BASE+'/#jogar');await p.reload();await espera(2500);await partida(LONGA);await ev("gameOver('resign')");await espera(3500);
  await clica('^Revisão da partida');await espera(1200);const cancelou=await clica('^Cancelar an');await espera(500);
