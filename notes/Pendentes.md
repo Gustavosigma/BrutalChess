@@ -170,9 +170,10 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
 - [x] 23/12 Dono: "Não gostei dessa tela de iniciando a partida… tem que ser algo muito foda" → abertura em 3D: bot do outro lado da mesa, peças 3D caindo, câmera sobe até o tabuleiro
 - [x] 23/12 Dono: revisão esticada e sumindo sozinha → o app recarregava para se atualizar logo após a partida; agora só no Início.
-- [x] 23/12 Dono: Jogar menos infantil e sem cara de IA (peças e itens).
+- [ ] 23/12 Dono: Jogar em 2D detalhado com profundidade, maduro; nada de 3D realista nem desenho infantil (esperando o estilo 2D comum).
 - [x] 23/12 Dono: Início mais interessante, com agentes estudando, e muitas variações do "Hora da revanche" → Início v6: cartaz com cenas de peças e 221 mensagens por momento, semana em casas, baú com missões e saldo de material da última partida. Notificações com a outra thread.
 - [x] 23/12 Dono: caminho dos Puzzles "sem graça"; quer algo melhor, mais bonito e insano → mundo 3D.
 - [x] 23/12 Dono: arte nova do Arthur, no mesmo padrão dos outros.
+- [x] 23/12 Dono: escolher um bot como treinador (tipo Coach do Chess.com, melhor) na revisão, nos puzzles e no online → pronto.
 - [x] 23/12 Dono: cards da Início "muito feios e muito simples" → Início v7: 18 cenas de xadrez renderizadas em 3D (dia, vitória, noite), semana em casas de madeira e baú em 3D.
 - 23/12: Início sem 3D realista: 2D trabalhado, um tabuleiro só no PC (aguardando a opinião do dono sobre o estilo 2D).
