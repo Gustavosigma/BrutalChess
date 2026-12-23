@@ -451,9 +451,13 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Amigos: "Usuário inválido" com o @ certo. O aparelho guardava o @ da conta anterior; agora o @ é conferido pelo dono na nuvem (`fixMe`), Adicionar usa a pessoa da busca e texto incompleto com Enter orienta em vez de recusar (`addNear`).
 - 23/12 Bugs, rodada 4: Jogar e Damas arrumados com o celular deitado.
 - 23/12 Início v6 (`hz-home6`): `HMSG` (221 mensagens), `hmPools`/`hmPick` escolhem pelo momento sem repetir (`bc_hm` no aparelho), `HMSUP`/`HMCOR` cenas e cores, `hmWeek`, `hmChest`, `hmFilm`. Peças do cartaz em `av/ui/p`. Tocar na peça troca a mensagem.
-- 23/12 Jogar em 3D sóbrio: cenas em `av/jg/*.webp` (fonte Blender em `dev/art/jogar`), `jgScene`/`jgPc`, estilo `hz-jogar`; saíram os desenhos, morros e cores vivas.
 - 23/12 Puzzles: caminho em 3D (`dev/trilha3d.js`, WebGL2 sem biblioteca, carregado só ao abrir a tela). Seis regiões, luz com sombra, construções, estátuas a cada 10 e portões a cada 50; pino salta, casa acende e a estátua vira ouro ao fechar nível (`hop`). Pausa fora da tela; parado desenha a 24 qps; sem WebGL cai no caminho plano (`.nogl`).
 - 23/12 Puzzles 3D: blocos montados um por quadro, shaders em paralelo e metade dos quadros após 15 s sem toque.
 - 23/12 Bots: Arthur novo (8 expressões, `dev/art/bots/arthur.png`), falas e bio próprias.
+- 23/12 Treinador escolhível: bloco `TR:BEGIN/END` e estilo `hz-treinador`. Qualquer bot comenta a revisão, dá dicas em 3 etapas nos puzzles e explica o erro; no online reage só ao que já aconteceu, sem sugerir lance (`S.set.coNet=false` desliga). Padrão: Fenrir. Trocas iguais somem da explicação do motor (`cwTrade`). Teste: `tests/treinador/run.js` (`PC=1` no computador).
 - 23/12 Início v7: imagens em `av/ui/cena`, `av/ui/p3`, `bau*`, `casas*`, geradas por `dev/blender/gerar_inicio.py`. Saíram `HMSUP`, `HMCOR` e `av/ui/p`.
 - 23/12 Puzzles: 6 fases de 24 (`PZF`, `pzFase`), 144 no total; depois, modo livre. `S.ps` não muda. Números, marcas e fotos só nas casas próximas.
+- 23/12 Jogar no estilo 2D comum: `jgPc` (peças das Aulas em 4 tons), `jgScene`/`jgP` (tabuleiro de frente), `jgMesa` e `JGA` (uma situação por modo), `hz-jogar`. O 3D do PR 67 saiu.
+- 23/12 Abertura em 2D (`vsIntro`, `.vsx`): lados com silhuetas de peças, retratos, tabuleiro do jogador e peças do kit 2D (`av/ui/pecas2d.svg`, fonte em `dev/pecas2d`). As peças 3D saíram.
+- 23/12 Bots: Atlas novo (8 expressões, `dev/art/bots/atlas.png`). Lista parada; retrato do topo se move só após interação (`bcLive`); na partida saíram os gestos aleatórios.
+- 23/12: Início v8: cartaz, baú, semana e peças no kit 2D (`K2D` em dev/index.full.html); no PC só o puzzle do dia como tabuleiro; contorno branco do cartaz corrigido; cenas 3D removidas.
