@@ -456,5 +456,10 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Bots: Arthur novo (8 expressões, `dev/art/bots/arthur.png`), falas e bio próprias.
 - 23/12 Treinador escolhível: bloco `TR:BEGIN/END` e estilo `hz-treinador`. Qualquer bot comenta a revisão, dá dicas em 3 etapas nos puzzles e explica o erro; no online reage só ao que já aconteceu, sem sugerir lance (`S.set.coNet=false` desliga). Padrão: Fenrir. Trocas iguais somem da explicação do motor (`cwTrade`). Teste: `tests/treinador/run.js` (`PC=1` no computador).
 - 23/12 Início v7: imagens em `av/ui/cena`, `av/ui/p3`, `bau*`, `casas*`, geradas por `dev/blender/gerar_inicio.py`. Saíram `HMSUP`, `HMCOR` e `av/ui/p`.
+- 23/12 Puzzles: 6 fases de 24 (`PZF`, `pzFase`), 144 no total; depois, modo livre. `S.ps` não muda. Números, marcas e fotos só nas casas próximas.
+- 23/12 Jogar no estilo 2D comum: `jgPc` (peças das Aulas em 4 tons), `jgScene`/`jgP` (tabuleiro de frente), `jgMesa` e `JGA` (uma situação por modo), `hz-jogar`. O 3D do PR 67 saiu.
+- 23/12 Abertura em 2D (`vsIntro`, `.vsx`): lados com silhuetas de peças, retratos, tabuleiro do jogador e peças do kit 2D (`av/ui/pecas2d.svg`, fonte em `dev/pecas2d`). As peças 3D saíram.
 - 23/12 Bots: Atlas novo (8 expressões, `dev/art/bots/atlas.png`). Lista parada; retrato do topo se move só após interação (`bcLive`); na partida saíram os gestos aleatórios.
 - 23/12 Rodada 5: capa dos minigames em tela cheia no celular, Damas com os botões à vista, aviso de conquistas curto de novo, erro no dedo-guia das aulas e ajuda do instalador do APK.
+- 23/12 Sons calmos: `dev/sons/` gera `sounds/{feltro,bambu,gota,seixo,natureza}`. Natureza em `NAT`/`natSync` (Web Audio); ajustes `S.set.nat/natk/natv`; `calmMig` migra o padrão antigo uma vez. Teste: `tests/partida/sons.js`. Corrigido: os temas Cristal e Cartoon voltavam para Piano ao recarregar.
+- 23/12: Início v8: cartaz, baú, semana e peças no kit 2D (`K2D` em dev/index.full.html); no PC só o puzzle do dia como tabuleiro; contorno branco do cartaz corrigido; cenas 3D removidas.
