@@ -454,4 +454,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Puzzles: caminho em 3D (`dev/trilha3d.js`, WebGL2 sem biblioteca, carregado só ao abrir a tela). Seis regiões, luz com sombra, construções, estátuas a cada 10 e portões a cada 50; pino salta, casa acende e a estátua vira ouro ao fechar nível (`hop`). Pausa fora da tela; parado desenha a 24 qps; sem WebGL cai no caminho plano (`.nogl`).
 - 23/12 Puzzles 3D: blocos montados um por quadro, shaders em paralelo e metade dos quadros após 15 s sem toque.
 - 23/12 Bots: Arthur novo (8 expressões, `dev/art/bots/arthur.png`), falas e bio próprias.
+- 23/12 Treinador escolhível: bloco `TR:BEGIN/END` e estilo `hz-treinador`. Qualquer bot comenta a revisão, dá dicas em 3 etapas nos puzzles e explica o erro; no online reage só ao que já aconteceu, sem sugerir lance (`S.set.coNet=false` desliga). Padrão: Fenrir. Trocas iguais somem da explicação do motor (`cwTrade`). Teste: `tests/treinador/run.js` (`PC=1` no computador).
 - 23/12 Início v7: imagens em `av/ui/cena`, `av/ui/p3`, `bau*`, `casas*`, geradas por `dev/blender/gerar_inicio.py`. Saíram `HMSUP`, `HMCOR` e `av/ui/p`.
