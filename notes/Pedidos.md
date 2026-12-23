@@ -446,6 +446,8 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Aulas, avanço no caminho: peão em volume salta de aula em aula (`a4Walk`/`a4Hop`), casas do chão acendem conforme o lance da peça (`a4Floor`), lascas (`a4Chips`), próxima casa vira (`a4Flip`), placa reage (`a4Plate`), silhuetas nas casas de fora, casas pousam ao subir; na aula, Lumi reage (`a4Nod`), progresso salta e lascas no acerto e no fim.
 - 23/12 Bugs, rodada 4: resultado, novo nível e taça não abrem mais empilhados (`festa`).
 - 23/12 Abertura 3D (`vsIntro`): mesa em CSS 3D, 12 peças renderizadas em `av/ui/pecas3d.webp` (fonte em `dev/pecas3d`), peças sempre de frente para a câmera e troca para as 2D na chegada; toque pula.
+- 23/12 Fluidez: rolagem mais leve em todas as telas (busca por `.ia-pop` a cada evento).
 - 23/12 Amigos: "Usuário inválido" com o @ certo. O aparelho guardava o @ da conta anterior; agora o @ é conferido pelo dono na nuvem (`fixMe`), Adicionar usa a pessoa da busca e texto incompleto com Enter orienta em vez de recusar (`addNear`).
 - 23/12 Bugs, rodada 4: Jogar e Damas arrumados com o celular deitado.
 - 23/12 Início v6 (`hz-home6`): `HMSG` (221 mensagens), `hmPools`/`hmPick` escolhem pelo momento sem repetir (`bc_hm` no aparelho), `HMSUP`/`HMCOR` cenas e cores, `hmWeek`, `hmChest`, `hmFilm`. Peças do cartaz em `av/ui/p`. Tocar na peça troca a mensagem.
+- 23/12 Puzzles: caminho em 3D (`dev/trilha3d.js`, WebGL2 sem biblioteca, carregado só ao abrir a tela). Seis regiões, luz com sombra, construções, estátuas a cada 10 e portões a cada 50; pino salta, casa acende e a estátua vira ouro ao fechar nível (`hop`). Pausa fora da tela; parado desenha a 24 qps; sem WebGL cai no caminho plano (`.nogl`).
