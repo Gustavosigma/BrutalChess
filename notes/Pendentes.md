@@ -175,3 +175,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: caminho dos Puzzles "sem graça"; quer algo melhor, mais bonito e insano → mundo 3D.
 - [x] 23/12 Dono: arte nova do Arthur, no mesmo padrão dos outros.
 - [x] 23/12 Dono: cards da Início "muito feios e muito simples" → Início v7: 18 cenas de xadrez renderizadas em 3D (dia, vitória, noite), semana em casas de madeira e baú em 3D.
+- 23/12: Início sem 3D realista: 2D trabalhado, um tabuleiro só no PC (aguardando a opinião do dono sobre o estilo 2D).

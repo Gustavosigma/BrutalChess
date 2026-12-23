@@ -456,3 +456,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Puzzles 3D: blocos montados um por quadro, shaders em paralelo e metade dos quadros após 15 s sem toque.
 - 23/12 Bots: Arthur novo (8 expressões, `dev/art/bots/arthur.png`), falas e bio próprias.
 - 23/12 Início v7: imagens em `av/ui/cena`, `av/ui/p3`, `bau*`, `casas*`, geradas por `dev/blender/gerar_inicio.py`. Saíram `HMSUP`, `HMCOR` e `av/ui/p`.
+- 23/12: Início v8: cartaz, baú, semana e peças no kit 2D (`K2D` em dev/index.full.html); no PC só o puzzle do dia como tabuleiro; contorno branco do cartaz corrigido; cenas 3D removidas.
