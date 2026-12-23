@@ -98,4 +98,5 @@ Emulação Android 390x844, CPU 4x mais lenta. "Parado" = uso do processador sem
 - Animações infinitas que repintam pausam fora da tela e voltam ao aparecer (IntersectionObserver, antes de `MGDT`). As que movem o elemento não entram.
 - Miniaturas dos minigames: `transform` em vez de `left/top`, e só as visíveis animam. Posições finais iguais.
 - Bots: a lista antiga não é mais montada e descartada a cada visita; a nova só é refeita quando muda.
-- Falta: Início, Aulas e carga inicial (~0,5 s de script), depois do redesenho das outras threads.
+- Falta: dentro das Aulas e o resto da carga inicial (~0,4 s de script com CPU 4x mais lenta).
+- 2ª leva: bots e aulas escondidos são montados quando o app fica livre (`bcIdle`), não na abertura: maior travada ao abrir 564 → 404 ms (mediana de 6). Início parada: 150 → 27 quadros em 2,5 s (a respiração do Fenrir seguia rodando logo abaixo da tela).
