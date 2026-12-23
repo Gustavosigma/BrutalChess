@@ -56,5 +56,9 @@ const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS 
  let g=await pgn('1. e4 e5 2. Nf3 Nf6 3. Bc4 Be7 4. 0-0 0-0 1-0');ok('PGN com roque 0-0 é lido inteiro',g==='8 1-0 ',g);
  g=await pgn('1. f3 e5 2. g4 Qh4# 0-1');ok('PGN sem cabeçalho traz o resultado',g==='4 0-1 ',g);
  g=await pgn('1. e4 {a} e5 (1... c5 2. Nf3 (2. c3)) 2. Qxz9');ok('PGN com lance inválido avisa onde parou',/^2  ?Qxz9$/.test(g.trim()),g);
+ await ev("S.games=[{id:'a',date:'01/12/2026',w:'Teste',b:'Lia',you:'w',acc:90,cnt:{brilliant:1,tricky:2},pgn:'1. e4 e5 1-0'}];S.cls={brilliant:1,tricky:2}");
+ for(const [k,t] of [['brilliant','1 lance brilhante'],['tricky','2 armadilhas']]){const r=await ev(`(()=>{document.querySelectorAll('.modalbg').forEach(m=>m.remove());colList('${k}');return document.querySelector('.modalbg').innerText})()`);ok('lista de '+t,r.includes(t)&&!r.includes('undefined'),r.slice(0,120))}
+ await ev("document.querySelectorAll('.modalbg').forEach(m=>m.remove());document.querySelector('#toasts').innerHTML='';for(let i=0;i<9;i++)toast('Conquista '+i,'Nome '+i,'ach')");
+ const av=await p.evaluate(()=>document.querySelector('#toasts').innerText);ok('várias conquistas juntas viram um aviso curto',av.includes('e mais')&&av.length<120,av);
  ok('sem erros de JavaScript',!erros.length,erros.join(' | '));
  await b.close();process.exit(falhas?1:0)})();
