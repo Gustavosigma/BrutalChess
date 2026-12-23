@@ -164,3 +164,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
 - [x] 23/12 Dono: mais animações nas aulas e ao avançar no caminho; mais detalhado e profissional.
 - [x] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
+- [x] 23/12 Dono: "Não gostei dessa tela de iniciando a partida… tem que ser algo muito foda" → abertura em 3D: bot do outro lado da mesa, peças 3D caindo, câmera sobe até o tabuleiro
