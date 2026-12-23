@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [ ] 23/12 (vídeo dos bots do chess.com) Tela dos bots refeita e efeitos da revisão: publicado; falta conferir em aparelho real.
 - [ ] 23/12 Caça de bugs das partidas no celular (thread própria): correções no PR da branch claude/project-thread-8bnppt; falta conferir no APK/aparelho real.
 - [x] 17/12 (vídeo lv_0_20261217231654) Animações das peças/prévias/brilhantes não funcionavam e ícones 3D: causa = 'reduzir movimento' do Windows (bc-rm + matchMedia) matava tudo → agora só vale se ligar em Personalizar › Animação; lance padrão 'Natural'; ícones de classificação chapados; rótulos do rodapé da Análise sobrepostos → <span>. [ ] Conferir ao vivo: rodapé da Análise (Virar/Automático/Aparência) e tom azul/IA do painel.
 - [ ] 17/12 ATENÇÃO: editar só dev/index.full.html (src.html está velho). Próximos do QA: Assistir mobile muito longo (~3500 px); puzzles/aulas/amigos mobile; calibrar classificações do motor com revisões reais do chess.com (não feito).
@@ -115,3 +116,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 23/12 Dono: bugs e travamentos nas telas depois da partida → corrigidos no PR 4; conferir em aparelho real.
 - [x] 23/12 Dono: perfis mil vezes melhores que o do vídeo (Chess.com) → refeitos: capa com o próprio lance brilhante, 3 números com gráfico, histórico único, amigos, conquistas, calendário, QR; perfil do amigo vira comparação.
 - [ ] 23/12 Perfis: conferir em aparelho real e com conta logada.
+- [ ] 23/12 Dono: publicar sempre sem perguntar e seguir caçando bugs. Rodada 2: Voltar com janela aberta, celular deitado, avisos sobre o texto, copiar PGN.
