@@ -175,3 +175,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: caminho dos Puzzles "sem graça"; quer algo melhor, mais bonito e insano → mundo 3D.
 - [x] 23/12 Dono: arte nova do Arthur, no mesmo padrão dos outros.
 - [x] 23/12 Dono: cards da Início "muito feios e muito simples" → Início v7: 18 cenas de xadrez renderizadas em 3D (dia, vitória, noite), semana em casas de madeira e baú em 3D.
+- [x] 23/12 Dono: caminho dos puzzles com menos fases e, depois, modo livre com todos os modos; textos passando por cima das casinhas.
+- [ ] 23/12 Dono: caminho dos puzzles em 2D simples e bonito como o do Chess.com, nada de 3D realista (prévia na thread "Definir o estilo 2D do app"; ele aprova antes).
