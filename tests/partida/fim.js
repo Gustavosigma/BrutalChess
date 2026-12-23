@@ -52,5 +52,9 @@ const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS 
  await p.evaluate(()=>{location.hash='jogar'});await espera(1000);
  await ev("botPick=window.__bp;PL.tc=0;startGame(false,null,'lia','w');playMove({from:'e2',to:'e4'})");await espera(4500);
  ok('bot responde depois de cancelar a revisão',cancelou&&await ev('PL.c.history().length')===2);
+ const pgn=async t=>ev(`(()=>{const c=loadGame(${JSON.stringify(t)});return c.history().length+' '+(c.header().Result||'')+' '+(c._cut||'')})()`);
+ let g=await pgn('1. e4 e5 2. Nf3 Nf6 3. Bc4 Be7 4. 0-0 0-0 1-0');ok('PGN com roque 0-0 é lido inteiro',g==='8 1-0 ',g);
+ g=await pgn('1. f3 e5 2. g4 Qh4# 0-1');ok('PGN sem cabeçalho traz o resultado',g==='4 0-1 ',g);
+ g=await pgn('1. e4 {a} e5 (1... c5 2. Nf3 (2. c3)) 2. Qxz9');ok('PGN com lance inválido avisa onde parou',/^2  ?Qxz9$/.test(g.trim()),g);
  ok('sem erros de JavaScript',!erros.length,erros.join(' | '));
  await b.close();process.exit(falhas?1:0)})();
