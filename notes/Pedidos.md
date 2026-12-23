@@ -419,3 +419,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 APK novo com chave nova (ambiente `android-release` no GitHub). Até a v86 a chave era outra: o app abre `bcApkSwap` e explica a reinstalação única.
 - 23/12 Início v5 (`hz-home5`): cartaz `.hp` com `av/ui/cavalo.svg`, sem retrato nem foto; modos `.hp-m`; puzzle `.hz-pz`. Abertura da partida com retratos de 112px.
 - 23/12 Personalizado: barra elétrica `#muxCr` em `cusPanel`, artes originais `av/custom_N_cut.webp`, troca de pose em `cusXf` (abaixa, troca, volta).
+- 23/12 Abertura do app: `#bcBoot` (cobertura), fontes em `fonts/`, SDK da conta sem bloquear, `dev/split.py` sobe os estilos e carimba `?v=`/`bc-build` pelo conteúdo, atualização compara `bc-build`. Teste: tests/partida/abertura.js
