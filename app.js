@@ -10052,6 +10052,9 @@ body.fsplay .rail,body.fsplay #mtop,body.fsplay #bar,body.fsplay #aiBtn,body.fsp
 body.fsplay .app{grid-template-columns:minmax(0,1fr)!important;min-height:100vh;min-height:100dvh}
 body.fsplay main{padding-top:max(10px,env(safe-area-inset-top))!important}
 body.fsplay [data-px="fs"]{color:var(--acc,#ff7a3d)}
+/* celular deitado: escolher o adversário sem o tabuleiro parado em cima; damas cabem na altura */
+@media (orientation:landscape) and (max-height:560px) and (max-width:960px){#v-jogar.setup .play>div:first-child{display:none!important}
+ #v-damas .dmwrap{width:min(100%,calc(100dvh - 118px))!important;margin-inline:auto!important}}
 html body.lland #v-jogar#v-jogar#v-jogar .lockplay>div:first-child{display:grid!important;grid-template-columns:var(--lbs) minmax(224px,250px);column-gap:14px;align-content:start;justify-content:center}
 html body.lland #v-jogar#v-jogar#v-jogar .lockplay>div:first-child>*{grid-column:1;grid-row:2;min-width:0}
 html body.lland #v-jogar#v-jogar#v-jogar .lockplay>div:first-child>.boardwrap{width:var(--lbs)!important;max-width:none!important;height:var(--lbs)!important;margin:0!important}
