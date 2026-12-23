@@ -1582,7 +1582,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||!PL.net||P
 /* botão Voltar do Android: fecha a janela aberta em vez de trocar a tela por trás dela */
 if(window.navigation&&navigation.addEventListener){let back=false,restore=false;
  navigation.addEventListener('navigate',e=>{back=e.navigationType==='traverse'&&e.destination.index>=0&&navigation.currentEntry&&e.destination.index<navigation.currentEntry.index});
- const topClose=()=>{const bgs=document.querySelectorAll('.modalbg'),top=bgs[bgs.length-1],x=top&&top.querySelector('[data-close],.x');return x||null};
+ const topClose=()=>{const bgs=document.querySelectorAll('.modalbg'),top=bgs[bgs.length-1],x=top&&top.querySelector('[data-close],.x');if(x)return x;const l=document.querySelector('#a4Bk');return l&&l.getClientRects().length?l:null};
  addEventListener('hashchange',e=>{if(restore){restore=false;back=false;e.stopImmediatePropagation();return}
   if(!back)return;back=false;const x=topClose();if(!x)return;e.stopImmediatePropagation();x.click();restore=true;history.forward()},true)}
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const bgs=[...document.querySelectorAll('.modalbg')];const top=bgs[bgs.length-1];if(top){const x=top.querySelector('[data-close],.x');if(x)x.click();else top.parentNode.removeChild(top)}});
@@ -9727,8 +9727,8 @@ function a4Shell(){let L=$('#a4L');if(L)return L;const R=$('#learnRun');if(!R)re
  a4SndUI();return L}
 function a4SndUI(){const b=$('#a4Sd');if(!b)return;let on=true;try{on=lvOn()}catch(e){}b.innerHTML=icon(on?'volume-2':'volume-x');b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on?'true':'false')}
 function a4Back(){$('.tv-fin')&&$('.tv-fin').remove();const b=$('#learnBack');if(b)b.click();A4.rv=null}
-function a4Fit(){const L=$('#a4L');if(!L||$('#learnRun').hidden)return;a4Rect();const bw=$('#a4Bd .boardwrap');if(!bw)return;const W=L.clientWidth,H=L.clientHeight;if(!W||!H)return;const desk=W>=860&&W/H>1.15;L.classList.toggle('dk',desk);L.classList.toggle('lo',!desk&&H<700);
- let s;if(desk){const pw=Math.round(Math.min(460,Math.max(340,W*.33)));L.style.setProperty('--pw',pw+'px');s=Math.min(H-84,W-pw-130,880)}
+function a4Fit(){const L=$('#a4L');if(!L||$('#learnRun').hidden)return;a4Rect();const bw=$('#a4Bd .boardwrap');if(!bw)return;const W=L.clientWidth,H=L.clientHeight;if(!W||!H)return;const sh=W/H>1.15&&H<560,desk=sh||W>=860&&W/H>1.15;L.classList.toggle('dk',desk);L.classList.toggle('sh',sh);L.classList.toggle('lo',!desk&&H<700);
+ let s;if(desk){const pw=Math.round(Math.min(460,Math.max(340,W*.33)));L.style.setProperty('--pw',pw+'px');s=sh?Math.min(H-34,W-pw-66):Math.min(H-84,W-pw-130,880)}
  else{const pn=$('#a4Pn'),cs=getComputedStyle(pn),kids=[...pn.children].filter(k=>k.offsetHeight);let need=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+kids.reduce((a,k)=>a+k.offsetHeight,0)+Math.max(0,kids.length-1)*parseFloat(cs.rowGap||10);
   need=Math.max(need,84);s=Math.min(W-24,H-L.querySelector('.a4l-h').offsetHeight-need-$('#tvGoal').offsetHeight-(H<700?112:132),620)}
  s=Math.max(200,Math.floor(s/8)*8);if(bw._a4!==s){bw._a4=s;bw.style.setProperty('width',s+'px','important');bw.style.setProperty('height',s+'px','important');try{bLearn.render()}catch(e){}}}
