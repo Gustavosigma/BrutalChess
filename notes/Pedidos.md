@@ -443,3 +443,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Varredura geral: Torneios, Assistir, Minigames, Arena e Personalizar sem ícones em botão, rótulos repetidos, subtítulos de enchimento e caixas.
 - 23/12: Jogar ilustrada (`JG:BEGIN`, `hz-jogar`): vale com luz da hora, tabuleiro 3D jogando a Partida da Ópera, cartões com arte própria.
 - 23/12 Bugs, rodada 4: listas de brilhantes e armadilhas sem "undefined", aviso curto quando várias conquistas saem juntas (testes em `tests/partida/fim.js`).
+- 23/12 Bugs, rodada 4: resultado, novo nível e taça não abrem mais empilhados (`festa`).

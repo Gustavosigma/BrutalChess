@@ -163,3 +163,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: tirar o que ainda tiver cara de IA (geral; bots, abertura, análise, aulas e feed estão com outras threads).
 - [x] 23/12 Dono: tela Jogar "feia e sem graça" → cenário ilustrado com partida animada e um desenho por modo. Falta ele avaliar.
 - [ ] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
+- [x] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
