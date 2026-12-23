@@ -451,6 +451,7 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Amigos: "Usuário inválido" com o @ certo. O aparelho guardava o @ da conta anterior; agora o @ é conferido pelo dono na nuvem (`fixMe`), Adicionar usa a pessoa da busca e texto incompleto com Enter orienta em vez de recusar (`addNear`).
 - 23/12 Bugs, rodada 4: Jogar e Damas arrumados com o celular deitado.
 - 23/12 Início v6 (`hz-home6`): `HMSG` (221 mensagens), `hmPools`/`hmPick` escolhem pelo momento sem repetir (`bc_hm` no aparelho), `HMSUP`/`HMCOR` cenas e cores, `hmWeek`, `hmChest`, `hmFilm`. Peças do cartaz em `av/ui/p`. Tocar na peça troca a mensagem.
+- 23/12 Jogar em 3D sóbrio: cenas em `av/jg/*.webp` (fonte Blender em `dev/art/jogar`), `jgScene`/`jgPc`, estilo `hz-jogar`; saíram os desenhos, morros e cores vivas.
 - 23/12 Puzzles: caminho em 3D (`dev/trilha3d.js`, WebGL2 sem biblioteca, carregado só ao abrir a tela). Seis regiões, luz com sombra, construções, estátuas a cada 10 e portões a cada 50; pino salta, casa acende e a estátua vira ouro ao fechar nível (`hop`). Pausa fora da tela; parado desenha a 24 qps; sem WebGL cai no caminho plano (`.nogl`).
 - 23/12 Puzzles 3D: blocos montados um por quadro, shaders em paralelo e metade dos quadros após 15 s sem toque.
 - 23/12 Bots: Arthur novo (8 expressões, `dev/art/bots/arthur.png`), falas e bio próprias.
