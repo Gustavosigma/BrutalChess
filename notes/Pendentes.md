@@ -149,5 +149,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: tirar a cara de IA das telas → laranja único, fundo liso, balões sem borda lateral, textos enxutos; Damas, Torneios, Assistir, Minigames, Arena, Puzzles e menu Mais (bloco `hz-acabamento`). Pontos de Início, Aulas, Análise, Bots e Amigos foram para as threads delas.
 - [x] 23/12 Dono (print): quadrado branco preso sobre a casa da Torre ao arrastar para baixo na primeira aula → corrigido.
 - [x] 23/12 Dono: Início no PC mais harmoniosa, bonita e profissional → cartaz largo e três colunas alinhadas, cabendo na janela
+- [x] 23/12 Dono: recorte refeito só nos 21 bots que tinham fundo; os 51 que já vinham sem fundo voltaram ao original; Jade nova com 8 expressões, falas e bio.
 - [x] 23/12 Dono: aulas com muita cara de IA, formato sem simetria, principalmente no celular → tabuleiro simétrico e acabamento sólido.
 - [x] 23/12 Dono: ainda há cara de IA em Puzzles, Bots e Aulas → trilha em tabuleiro, Modos com descrição, Corrida, Bots e Jogar online limpos; Aulas com a thread delas.
