@@ -129,7 +129,7 @@ label.f{display:block;font-size:14px;color:var(--mut);margin:12px 0 6px;font-wei
 .xfx{position:absolute;pointer-events:none}.xfx.trail{height:3.4%;margin-top:-1.7%;transform-origin:0 50%;border-radius:99px;background:linear-gradient(90deg,#fff0,#ffe3a855 35%,#fff4d6d0);z-index:1;opacity:0;animation:xtrail linear forwards}@keyframes xtrail{0%{opacity:.9;clip-path:inset(0 100% 0 0 round 99px)}45%{opacity:.85;clip-path:inset(0 0 0 0 round 99px)}100%{opacity:0;clip-path:inset(0 0 0 0 round 99px)}}.xfx.cglow,.xfx.pglow,.xfx.shard,.xfx.spark2{width:12.5%;height:12.5%;z-index:7;opacity:0}.xfx.cglow{border-radius:50%;background:radial-gradient(circle,#fffbe8 0,#ffb347aa 30%,#ff5a3a33 55%,#fff0 70%);animation:xcg .55s ease-out forwards}@keyframes xcg{0%{opacity:1;transform:scale(.35)}100%{opacity:0;transform:scale(1.7)}}.xfx.shard::before,.xfx.spark2::before{content:'';position:absolute;left:50%;top:47%;width:16%;height:6%;border-radius:99px;background:#ffd27a;box-shadow:0 0 6px #ff9a3a}.xfx.shard{animation:xsh .5s cubic-bezier(.2,.8,.3,1) forwards}@keyframes xsh{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(60%)}}.xfx.pglow{border-radius:50%;box-shadow:0 0 0 .5cqw #ffd24a,0 0 3cqw #ffd24a;animation:xpg .9s ease-out forwards}@keyframes xpg{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(2.1)}}.xfx.spark2::before{width:9%;height:9%;background:#fff3b0;box-shadow:0 0 6px #ffcf3a}.xfx.spark2{animation:xsp .95s cubic-bezier(.15,.7,.3,1) forwards}@keyframes xsp{0%{opacity:1;transform:rotate(var(--a)) translateX(5%) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateX(calc(var(--d)*75%)) scale(.3)}}@media not all{.xfx{display:none!important}}html.noanim .xfx{display:none!important}
 .arw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 .arw g.ua{animation:none}.arw g{animation:pin .12s}
-.fxl:has(.mfx) .bdg{opacity:0!important}
+.fxl:has(.mfx:not(.fill,.soft,.ringq,.capfl)) .bdg{opacity:0!important}
 .rvtech{display:block;margin-top:5px;font-size:12px;line-height:1.35;color:var(--mut);font-variant-numeric:tabular-nums}.rvtech b{color:var(--ink);font-weight:600}.bdg{position:absolute;width:max(22px,5.4cqw);height:max(22px,5.4cqw);transform:translate(-62%,-38%);z-index:8;filter:drop-shadow(0 .3cqw .4cqw #0006);animation:pop .4s var(--ease)}
 .rip{position:absolute;width:12.5%;height:12.5%;border-radius:50%;box-shadow:0 0 0 .6cqw #fff;opacity:.0;animation:rip .45s ease-out;z-index:7}
 @keyframes rip{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(1.15)}}
@@ -4837,6 +4837,10 @@ html body.cockpit[data-lay=an] #anRun #anTabs button,html body #anRun #anTabs bu
 html body .mux-cus .mux-sht{min-width:0}html body .mux-cus .mux-sht b{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}@media (min-width:701px){html body .mux-cus .mux-sht b{font-size:15px!important}}
 /* bugs 17/12: toasts fora dos controles (topo no celular, canto superior direito no PC) */
 html body #toasts{top:calc(66px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important;width:min(92vw,380px)!important}
+@media (max-width:980px){html body.lock[data-lay=an] #anRun .lockplay>.side{align-self:stretch!important;width:100%!important}}
+html body[data-lay=an] #anRun #anCoach.coach .rvph,html body[data-lay=an] #anRun #anCoach.rvexp .rvph,html body.cockpit[data-lay=an] #anRun #anCoach .rvph{display:block!important;overflow:visible!important}
+@media (max-width:980px) and (max-height:760px){html body #anRun #anCoach:not(.rvexp) :is(.rvtech,.rvbl){display:none!important}html body #anRun:has(#anCoach.rvexp) #anTabs{display:none!important}}
+@media (max-width:980px){html body:has(#v-analise:not([hidden]) #anRun:not([hidden])) #toasts{top:calc(4px + env(safe-area-inset-top,0px))!important}html body:has(.modalbg>.modal.gom) #toasts{top:auto!important;bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}}
 @media (min-width:981px){html body #toasts{top:16px!important;left:auto!important;right:16px!important;transform:none!important;align-items:flex-end!important;width:auto!important}}
 html body #toasts .toast{max-width:min(92vw,380px)}
 
@@ -5925,10 +5929,10 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="app.js?v=c1b8e423"></script>
+<script src="app.js?v=ea83e312"></script>
 <script src="push/client.js?v=7d39c2e164af"></script>
 <script src="dev/experience.js?v=2"></script>
-<script src="dev/learning-ui.js?v=6"></script>
+<script src="dev/learning-ui.js?v=7"></script>
 
 <style id="bc-online-search-wait">.bc-match-wait{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#080a0dd9;backdrop-filter:blur(8px)}.bc-match-wait-card{width:min(360px,100%);display:grid;justify-items:center;gap:12px;padding:24px;border:1px solid #ffffff18;border-radius:20px;background:linear-gradient(145deg,#1a1e25,#11141a);box-shadow:0 22px 70px #0009;text-align:center}.bc-match-wait-card .livedot{width:12px;height:12px;border-radius:50%;background:#70c994;box-shadow:0 0 0 7px #70c99420;animation:bcWaitPulse 1.2s ease-in-out infinite}.bc-match-wait-card b{font-size:20px}.bc-match-wait-card small{color:var(--mut);font-size:14px}.bc-match-wait-card .btn{margin-top:4px}@keyframes bcWaitPulse{50%{opacity:.55;transform:scale(.82)}}@media(prefers-reduced-motion:reduce){.bc-match-wait-card .livedot{animation:none}}</style>
 <style id="bc-recap-brilliant">.vd2-p.vd2-brilliant{border-color:#46c7b34d;background:linear-gradient(120deg,#15332f,#171c23)}.vd2-p.vd2-brilliant svg{color:#46c7b3}.vd2-p+.vd2-p{display:flex!important}</style>
@@ -6318,7 +6322,7 @@ html.noanim .a4-nx{animation:none}
 html body #playSetup>#botStage:has(>.bh){display:block!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;flex:none!important;overflow:visible!important}
 #botStage::before,#botStage::after{display:none!important}
 .bh{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:end;height:148px;padding:0 4px 0 2px;border-bottom:1px solid #ffffff17;text-align:left}
-.bh::before{content:'';position:absolute;left:-18px;right:-18px;bottom:0;height:128px;background:radial-gradient(62% 100% at 22% 100%,var(--t1),transparent);pointer-events:none}
+.bh::before{content:'';position:absolute;left:0;right:0;bottom:0;height:128px;background:radial-gradient(56% 100% at 24% 100%,var(--t1),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px);pointer-events:none}
 .bh-p{position:relative;height:138px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 html body #playSetup>#botStage#botStage .bh .bh-p>img{display:block!important;width:118px!important;height:134px!important;max-width:none!important;margin:0!important;object-fit:contain!important;object-position:50% 100%!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none!important;transform:none!important;animation:none!important}
 html body #playSetup>#botStage#botStage .bh .bh-p>img:not(.bc-cutout):not([data-av=custom]){width:108px!important;height:108px!important;object-fit:cover!important;border-radius:14px!important;margin-bottom:14px!important}
@@ -6356,7 +6360,7 @@ html body #botList .bpk.on>.bt-p{box-shadow:0 0 0 3px var(--br,#ff5a3a)}
 html body #botList .bpk.bt.on>small{color:#fff!important}
 html body #botList .bpk:focus-visible{outline:0!important}html body #botList .bpk:focus-visible>.bt-p{box-shadow:0 0 0 2px #0a0c10,0 0 0 4px #fff}
 #botList .bpk.bt:active>.bt-p{filter:brightness(1.18)}
-#botList .bt-p .mux-bst{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;padding:9px 0 3px!important;border-radius:0!important;background:linear-gradient(transparent,#0b0d12d9)!important;justify-content:center!important}
+html body #botList .bt-p .mux-bst{transform:none!important;margin:0!important;display:flex!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;padding:9px 0 3px!important;border-radius:0!important;background:linear-gradient(transparent,#0b0d12d9)!important;justify-content:center!important}
 @media(hover:hover){#botList .bpk.bt:hover>.bt-p{box-shadow:inset 0 0 0 1px #ffffff55}html body #botList .bpk.on:hover>.bt-p{box-shadow:0 0 0 3px var(--br,#ff5a3a)}}
 html body #botList .bpk.bnx{display:grid!important;grid-template-columns:52px minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;width:100%!important;height:auto!important;min-height:0!important;margin:0 0 20px!important;padding:0 2px!important;border:0!important;background:none!important;box-shadow:none!important;text-align:left!important;color:#fff;cursor:pointer;transform:none!important;overflow:visible!important;content-visibility:visible!important}
 .bnx-t{display:block;min-width:0}.bnx-t>small{display:block;font:600 12px/1.2 var(--font);color:#ff9064}
@@ -6369,6 +6373,19 @@ html body #botList .bpk.bnx{display:grid!important;grid-template-columns:52px mi
 @media(max-width:360px){.bh{grid-template-columns:96px minmax(0,1fr);gap:14px}html body #playSetup>#botStage#botStage .bh .bh-p>img{width:98px!important}.bh-say{font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.bh.in *,.bt-p{animation:none!important;transition:none!important}}
 </style>
+<style id="hz-review">
+/* Revisão: painel de carregamento sem estourar no celular, balões e gráfico */
+#anRun#anRun .an-load-panel{grid-template-columns:minmax(0,1fr)!important}
+#anRun#anRun .an-load-panel>*{min-width:0;max-width:100%}
+#anRun#anRun .bc-an-scene{width:100%}
+#anRun#anRun .an-load-copy small{white-space:normal;text-wrap:balance}
+#anCoach{position:relative}
+#anGraph.gin svg .gwh,#anGraph.gin svg .gmk,#anGraph.gin svg .gph,#anGraph.gin svg .gpt{animation:none}
+#anGraph.gin svg{animation:gIn .8s cubic-bezier(.4,0,.2,1) both}
+@keyframes gIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){#anGraph.gin svg{animation:none}}
+</style>
+
 <style id="hz-screens">
 /* Mesma linguagem da Início nas outras telas: linhas finas no lugar de cartões, um laranja por tela */
 /* Perfil */
