@@ -155,3 +155,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: ainda há cara de IA em Puzzles, Bots e Aulas → trilha em tabuleiro, Modos com descrição, Corrida, Bots e Jogar online limpos; Aulas com a thread delas.
 - [x] 23/12 Dono: o caminho dos puzzles tinha graça; quer de volta, mais bonito e detalhado → caminho ilustrado refeito (PR da thread cara de IA).
 - [ ] 23/12 Dono: tirar o que ainda tiver cara de IA (geral; bots, abertura, análise, aulas e feed estão com outras threads).
+- [x] 23/12 Dono: avisos dentro do app mais bonitos e interessantes → pílula com ícone do assunto, mini cartaz de recompensa com peça e barra de nível, aviso de pessoa com foto e botões.
+- [x] 23/12 Conferir se trocar de conta, sair ou atualizar zera o progresso → não zera; troca restaura na hora, não mostra 0 enquanto baixa, avisa que mudou de conta.

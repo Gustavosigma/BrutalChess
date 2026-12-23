@@ -435,3 +435,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Fluidez: 1ª abertura de Aulas mais leve (tabuleiros escondidos em tempo livre, áudio depois do 1º toque).
 - 23/12: fim de partida, desistir e abortar refeitos num painel único (`geHead`, `geDock`, `quitSheet`, estilo `hz-fim`); marcas do mate e da vitória redesenhadas; primeiro lance com contagem e aborto automático (`fmLimit`: 15/20/60 s no pareamento, 5 min por link). Teste: `tests/partida/aborto.js`
 - 23/12 Puzzles: caminho ilustrado de volta (sai a trilha em tabuleiro): relevo com degraus e escadas, rios e pontes, lagos, bichos, vilas, casas de pedra com tampo, partículas leves e sombra de nuvem. Código no IIFE `pz_trail`.
+- 23/12: avisos do app redesenhados (`toast`, `notePerson`); conferido em 390 e 1280 px no navegador, não em aparelho.
