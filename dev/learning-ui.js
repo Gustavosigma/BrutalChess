@@ -105,7 +105,7 @@
     else if(result==='1/2-1/2'){score='½–½';resultText='Empate';resultTone='draw'}
     const resultNames=esc(n('w'))+' <span aria-hidden="true">·</span> '+esc(n('b'));
     const evs=Array.isArray(D.evs)?D.evs:[];
-    const pts=evs.map((e,i)=>{if(!e||typeof e!=='object')return null;let v=null;if(e.m!=null)v=e.m>0?1:0;else if(e.cp!=null&&e.cp!==''&&Number.isFinite(Number(e.cp)))v=wp({cp:Number(e.cp)});return Number.isFinite(v)?[i*300/Math.max(1,evs.length-1),60-v*56-2]:null}).filter(Boolean);
+    const pts=evs.map((x,i)=>{const e=x&&x.e||x;if(!e||typeof e!=='object')return null;let v=null;if(e.m!=null)v=e.m>0?1:0;else if(e.cp!=null&&e.cp!==''&&Number.isFinite(Number(e.cp)))v=wp({cp:Number(e.cp)});return Number.isFinite(v)?[i*300/Math.max(1,evs.length-1),60-v*56-2]:null}).filter(Boolean);
     const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
     const chart=pts.length>1?'<div class="bc-ms-chart"><svg viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Evolução da avaliação da partida"><path d="M0 64 '+line.replace(/^M/,'L')+' L300 64Z" fill="#52665c"/><path d="'+line+'" stroke="#a4d276" stroke-width="1.8" fill="none" vector-effect="non-scaling-stroke"/><path d="M0 32H300" stroke="#9aa9a2" stroke-dasharray="3 3" opacity=".55"/></svg></div><div class="bc-ms-chart-label"><span>Início</span><span>Fim</span></div>':'<div class="bc-ms-chart-empty">Gráfico indisponível para esta partida</div>';
     const rows=CLORD.filter(k=>counts.w[k]||counts.b[k]).map(k=>

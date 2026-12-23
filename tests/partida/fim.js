@@ -1,0 +1,46 @@
+/* Regressões das telas depois da partida, em tamanho de celular e com a CPU 4x mais lenta.
+   Uso: python3 -m http.server 8080 na raiz do projeto e depois: node tests/partida/fim.js */
+const {chromium}=require('playwright');
+const BASE=process.env.BASE||'http://localhost:8080';
+const LONGA='e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 c4 c6 cxb5 axb5 Nc3 Bb7 Bg5 b4 Nb1 h6 Bh4 c5 dxe5 Nxe4 Bxe7 Qxe7 exd6 Qf6 Nbd2 Nxd6 Nc4 Nxc4 Bxc4 Nb6 Ne5 Rae8 Bxf7+ Rxf7 Nxf7 Rxe1+ Qxe1 Kxf7 Qe3 Qg5 Qxg5 hxg5 b3 Ke6 a3 Kd6 axb4 cxb4 Ra5 Nd5';
+const CURTA='e4 e5 Bc4 Nc6 Qh5 Nf6 Qxf7#';
+let falhas=0;
+const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS ':'FAIL ')+nome+(passou?'':' → '+extra))};
+(async()=>{
+ const b=await chromium.launch(),c=await b.newContext({viewport:{width:360,height:690},hasTouch:true,isMobile:true,userAgent:'Mozilla/5.0 (Linux; Android 13; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36',serviceWorkers:'block'});
+ await c.addInitScript(()=>{if(!localStorage.brutalchess2)localStorage.brutalchess2=JSON.stringify({acct:1,tour:1,name:'Teste'})});
+ const p=await c.newPage(),erros=[];p.on('pageerror',e=>erros.push(String(e)));
+ const ev=x=>p.evaluate(x=>window.__ev(x),x),espera=ms=>p.waitForTimeout(ms);
+ const clica=re=>p.evaluate(re=>{const r=new RegExp(re),b=[...document.querySelectorAll('button')].reverse().find(b=>b.offsetParent&&r.test(b.textContent.trim()));b&&b.click();return !!b},re);
+ const partida=async(lances,cor='w')=>ev(`window.__bp=window.__bp||botPick;botPick=()=>new Promise(()=>{});PL.tc=0;startGame(false,null,'lia','${cor}');for(const m of ${JSON.stringify(lances.split(' '))})PL.c.move(m);bPlay.set(PL.c.fen());PL.thinking=false;plUpdate()`);
+ await p.goto(BASE+'/#jogar');await espera(2500);
+ const cdp=await c.newCDPSession(p),cpu=rate=>cdp.send('Emulation.setCPUThrottlingRate',{rate});
+ await p.evaluate(()=>{window.__lt=[];new PerformanceObserver(l=>l.getEntries().forEach(e=>__lt.push(Math.round(e.duration)))).observe({entryTypes:['longtask']})});
+
+ await cpu(4);await partida(LONGA);await espera(800);await p.evaluate(()=>{__lt=[]});
+ await ev("gameOver('resign')");await espera(6000);
+ const pior=Math.max(0,...await p.evaluate(()=>__lt));ok('resultado de partida longa não congela',pior<700,pior+' ms');
+
+
+ await clica('^Revanche');await espera(900);
+ ok('revanche começa limpa',await ev("!PL.over&&PL.c.history().length===0&&!document.querySelector('.modalbg')"));
+
+ await cpu(1);await partida(CURTA,'b');await ev('gameOver()');await espera(3500);
+ await clica('^Revisão da partida');await espera(250);
+ let texto='';for(let i=0;i<60&&!await ev('!!(AN.data&&AN.data.done)');i++){texto+=await p.evaluate(()=>document.querySelector('#anRun').textContent.match(/Posições avaliadas \d+ de \d+/)?.[0]||'');await espera(150)}
+ ok('revisão mostra o andamento',/avaliadas [1-9]/.test(texto));
+ await espera(1200);ok('gráfico do resumo aparece',await p.evaluate(()=>!!document.querySelector('.bc-ms-chart svg')));
+ await clica('^Revisar partida');await espera(600);await ev('AN.ply=6;anShow()');await espera(1500);
+ const r=await p.evaluate(()=>{const e=document.querySelector('#anCoach .rvph'),n=[...document.querySelectorAll('#anRun button')].find(b=>b.offsetParent&&/Próximo/.test(b.textContent)),q=n.getBoundingClientRect(),h=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return{t:e&&e.innerText,livre:n.contains(h)}});
+ ok('explicação do lance legível',/^Permite mate em 1/.test(r.t||''),r.t);ok('botão Próximo livre em tela pequena',r.livre);
+ await ev("toast('Aviso','Mesmo texto','info');toast('Aviso','Mesmo texto','info');toast('Aviso','Mesmo texto','info')");
+ ok('aviso repetido não se acumula',await p.evaluate(()=>(document.querySelector('#toasts').textContent.match(/Mesmo texto/g)||[]).length)===1);
+
+ // cancelar a revisão e jogar de novo com o motor livre
+ await p.goto(BASE+'/#jogar');await p.reload();await espera(2500);await partida(LONGA);await ev("gameOver('resign')");await espera(3500);
+ await clica('^Revisão da partida');await espera(1200);const cancelou=await clica('^Cancelar an');await espera(500);
+ await p.evaluate(()=>{location.hash='jogar'});await espera(1000);
+ await ev("botPick=window.__bp;PL.tc=0;startGame(false,null,'lia','w');playMove({from:'e2',to:'e4'})");await espera(4500);
+ ok('bot responde depois de cancelar a revisão',cancelou&&await ev('PL.c.history().length')===2);
+ ok('sem erros de JavaScript',!erros.length,erros.join(' | '));
+ await b.close();process.exit(falhas?1:0)})();
