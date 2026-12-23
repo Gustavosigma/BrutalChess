@@ -10,9 +10,15 @@ from recorte import hd
 FUNDO=set('bia caio dante duda edu gustavo kenji l_beethoven l_napoleao l_npc m_nano m_titan neide skynet l_vlad ze l_davinci lucia vitor l_ki l_farmer'.split())
 NOVOS={'custom','c_denis','c_nico','c_saulo','c_teo','l_viking','jade'}
 # o mapa às vezes fura olhos, sobrancelhas e roupa da cor do fundo: buracos fechados são preenchidos, menos os vãos de verdade
-VAO={'lucia_h','glitch_s','m_titan_n','m_titan_h','m_nano_n','m_nano_h'}
+VAO={'lucia_h','l_speedrun_t','turbo_t','r2_t','glitch_s','m_titan_n','m_titan_h','m_nano_n','m_nano_h'}
 BRINCO=('carla','fernanda')  # argola: buraco abaixo da altura dos olhos fica
-BORDA={'fernanda_t','f_alien_t','hugo_h','l_alekhine_h','l_ferro_h','l_sigma_h','helena_h','helena_t'}  # roupa vazada até a beira do quadro
+BORDA={'fernanda_t','f_alien_t','hugo_h','l_alekhine_h','l_ferro_h','l_sigma_h','helena_h','helena_t','m_atlas_h'}  # roupa vazada até a beira do quadro
+# no original destes a roupa não aparece inteira: as outras expressões seguem o mesmo contorno do pescoço para baixo, para a roupa não piscar na troca
+CORPO={'hugo':.77,'l_alekhine':.76,'l_don':.75,'l_ferro':.76,'arthur':.8,'l_einstein':.74,'marta':.8}
+def corpo(i,a):
+    N=len(a);o=np.array(Image.open(f'av/{i}_cut.webp').convert('RGBA').resize((N,N),Image.LANCZOS))[...,3].astype(np.float32)/255
+    o=cv2.dilate(o,np.ones((5,5),np.uint8))
+    t=np.clip((np.arange(N)/N-CORPO[i])/.03,0,1)[:,None];return a*(1-t)+np.minimum(a,o)*t
 def fura(f,a):
     if f in VAO:return a
     N=len(a);s=np.pad(a>.5,1)
@@ -36,6 +42,8 @@ def recorta(src,mapa,S,nitido):
     N=512;rgb=np.array(Image.open(src).convert('RGB').resize((N,N),Image.LANCZOS)).astype(np.float32)
     a=np.clip((mapa.astype(np.float32)-.3)/.6,0,1)
     a=fura(os.path.basename(src)[:-5],a)
+    i=os.path.basename(src)[:-7]
+    if i in CORPO:a=corpo(i,a)
     if 'gustavo_n' in src:rgb,a=ombros(rgb,a)
     lb,n=nd.label(a>.5)
     if n>1:

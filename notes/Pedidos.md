@@ -427,3 +427,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Fluidez geral: marcadores `data-hz` no lugar de `html/body/main:has()`, miniaturas do Personalizar sob demanda.
 - 23/12 Cara de IA: bloco `hz-acabamento` no fim de `dev/index.full.html` (laranja `--ac-pri`, `.cb` sem borda lateral, avisos cobrindo o topo, Damas/Torneios/Assistir/Minigames/Arena). `tvOff()` trata a TV sem conexão.
 - 23/12 Início no PC (`hz-pc`, só a partir de 901px): cartaz `--ph`, dois tabuleiros iguais `--bs` e lista `.hz-rs`; véu quando há imagem de fundo (`body.cbg`).
+- 2026-12-23 Fotos dos bots: recorte refeito em 21, original de volta em 51, Jade nova (8 expressões, falas). Script `dev/recorte_bots.py`.
