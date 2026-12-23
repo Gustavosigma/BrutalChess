@@ -439,3 +439,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12: resumo da análise compacto (`.avs`), resultado compacto e faixa `#gmEnd` no pós-jogo (`hz-fim`), Jogar refeita (`hz-jogar`, `.jg-*`; saíram os `.ph-*`), "Sala por link" volta a abrir a sala.
 - 23/12 Puzzles: caminho ilustrado de volta (sai a trilha em tabuleiro): relevo com degraus e escadas, rios e pontes, lagos, bichos, vilas, casas de pedra com tampo, partículas leves e sombra de nuvem. Código no IIFE `pz_trail`.
 - 23/12 Varredura geral: Torneios, Assistir, Minigames, Arena e Personalizar sem ícones em botão, rótulos repetidos, subtítulos de enchimento e caixas.
+- 23/12 Bugs, rodada 4: listas de brilhantes e armadilhas sem "undefined", aviso curto quando várias conquistas saem juntas (testes em `tests/partida/fim.js`).
