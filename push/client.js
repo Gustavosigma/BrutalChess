@@ -4,6 +4,7 @@
 (() => {
   const STORE = 'bc_push_registration_v1';
   const CHANNEL = 'brutalchess-social';
+  const OPTED = 'bc_push_opt';
   const REFRESH_MS = 7 * 86400_000;
   const UID_RE = /^[A-Za-z0-9_-]{1,128}$/;
   const CH_RE = /^[a-f0-9-]{36}$/;
@@ -159,6 +160,7 @@
   }
   async function enable(prompt = true) {
     if (enableWork) return enableWork;
+    if (prompt) { try { localStorage.setItem(OPTED, '1'); } catch {} }
     enableWork = (async () => {
       lastError = '';
       if (!endpoint()) { lastError = 'unconfigured'; return false; }
@@ -177,6 +179,7 @@
   async function status() {
     const k = kind();
     if (!endpoint()) return 'unconfigured';
+    if (!k && native()) return 'app_update'; // APK sem o plugin de FCM
     if (!k) return iosBrowser() ? 'ios_install' : 'unsupported';
     const user = authUser();
     if (!user) return 'signed_out';
@@ -254,11 +257,15 @@
     }
   } catch {}
   /* Silent re-sync when permission is already granted (no prompt ever happens here). */
-  let resynced = false;
+  let resynced = '';
   const resync = () => {
-    if (resynced || !authUser() || !endpoint()) return;
-    resynced = true;
-    status().then(state => { if (state === 'on') return enable(false); }).catch(() => {});
+    const user = authUser();
+    if (!user || resynced === user.uid || !endpoint()) return;
+    resynced = user.uid;
+    let opted = false;
+    try { opted = localStorage.getItem(OPTED) === '1'; } catch {}
+    // 'off' after signing out and back in: this person already turned notifications on here.
+    status().then(state => { if (state === 'on' || (state === 'off' && opted)) return enable(false); }).catch(() => {});
   };
   addEventListener('bc-cloud-state', () => setTimeout(resync, 1500));
   setTimeout(resync, 8000);
