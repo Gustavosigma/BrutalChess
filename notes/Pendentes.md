@@ -128,3 +128,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: painel Amigos mais bonito, com mais funções, e entrar no perfil da pessoa (também pela busca por nick) → feito.
 - [ ] 23/12 Amigos: conferir com duas contas reais. `rt` e `lv` do feed não estão nas regras do Firestore (posts de marco de rating e nível são recusados).
 - [ ] 23/12 Dono: app mais fluido no geral, sem perder detalhe → feito em Jogar, Minigames, Arena, Assistir e lances; falta Início, Aulas e carga inicial (após o redesenho)
+- [x] 23/12 Dono: peças das aulas horrorosas e caminho mais bem feito e detalhado → peças novas e caminho refeito.

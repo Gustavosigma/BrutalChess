@@ -6,4 +6,4 @@ As ilustrações em `icons/` são do [Fluent Emoji](https://github.com/microsoft
 
 As peças usadas nos renders são derivadas de [Chess Pieces](https://grab3d.com/models/toys/chess-pieces/), disponibilizado sob CC0 1.0 pela Grab3D.
 
-As peças em `path/` são as brancas do conjunto Celtic (MIT), o mesmo de `pieces/celtic.json`.
+As peças em `path/` são próprias, geradas por `dev/pecas.py` (`w` marfim, `d` grafite, `g` silhueta do ícone da casa).
