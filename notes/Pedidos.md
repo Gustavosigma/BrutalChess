@@ -414,3 +414,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Início v3: placar do duelo (`hmRender`, `hmRivals`), sem tabuleiro no celular. Retratos HD com expressões em `av/hd` (`BCHD`), movimento e piscar por `bcActor`/`BCRIG`, reação por `bcReact`. Bots novos `c_*` e Viking novo.
 - 23/12 Aulas: peças próprias (`dev/pecas.py` gera `dev/lesson-art/path/`), casas chanfradas, trilho com marcos e placas de curso; a peça cai na casa ao concluir a aula.
 - 23/12 Bots v3: palco limpo sem quadrados (`hz-bots3`), Personalizado na capa (`cusPanel`/`cusSet`), toque e deslize na capa, expressões por contexto (`avMood`, `bcHiM`, `bcPoke`).
+- 23/12 Bots v4 (`hz-bots4`): retrato de 96px em círculo grafite, nome e Elo no topo, miniaturas em `av/hd/s` (`bcThumb`), zoom por arte (`BCZ`), troca só com o retrato pronto. As fontes têm 192px: não ampliar retrato acima de ~100px CSS.
