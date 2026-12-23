@@ -143,6 +143,8 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: gostou do 2D, achou simples demais; quer efeitos 3D leves como no chess.com, fundo com profundidade e detalhe, fluido e leve.
 - [x] 23/12 Dono: barra do Personalizado mais bonita como antes e transição estranha → barra elétrica de volta, troca de pose sem sobreposição
 - [ ] 23/12 Dono: não mexer nos bots que já eram sem fundo, corrigir só os que tinham fundo → thread "Corrigir as fotos de perfil dos bots"
+
+- [x] 23/12 Dono: deixar todas as interfaces mais fluidas, além da partida → causa geral corrigida (`:has()` no topo) e Personalizar sem congelar; ver PERF.md
 - [x] 23/12 Dono: ao abrir/recarregar aparecia o tabuleiro animado antigo e a tela sem estilo → abertura cobre até ficar pronto; estilos antes dos scripts.
 - [x] 23/12 Dono: tirar a cara de IA das telas → laranja único, fundo liso, balões sem borda lateral, textos enxutos; Damas, Torneios, Assistir, Minigames, Arena, Puzzles e menu Mais (bloco `hz-acabamento`). Pontos de Início, Aulas, Análise, Bots e Amigos foram para as threads delas.
 - [x] 23/12 Dono: Início no PC mais harmoniosa, bonita e profissional → cartaz largo e três colunas alinhadas, cabendo na janela
