@@ -429,6 +429,7 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Notificações: Worker com `/photo` e trecho da mensagem; APK desenha a conversa (`apk/java/BcMessagingService.java`, agente `BrutalChessRich`) e a barra da análise (`bc_progress*.xml`); ícone do cavalo. Troca de conta guarda o progresso da anterior em `bc_prog_<uid>` (`cloudSwap`).
 - 23/12 Início no PC (`hz-pc`, só a partir de 901px): cartaz `--ph`, dois tabuleiros iguais `--bs` e lista `.hz-rs`; véu quando há imagem de fundo (`body.cbg`).
 - 23/12 Análise v5: bloco `AV:BEGIN/END` e estilos `hz-analise` em `dev/index.full.html`. Vários Stockfish em paralelo (`nEngA`), esforço por etapa (`EVBUD`), precisão `accGame` (CLS_VERSION 9). Saíram o resumo antigo (`.rvs`, `bcMobileSummary`) e o painel com o cavalo.
+- 2026-12-23 Fotos dos bots: recorte refeito em 21, original de volta em 51, Jade nova (8 expressões, falas). Script `dev/recorte_bots.py`.
 - 23/12 Aulas sem brilhos: tabuleiro de frente com casas de 124 (`A4RW`), aula e nome centrados em casas vizinhas, cor sólida com espessura, placa do curso com par de peças espelhadas.
 - 23/12 Puzzles e Bots sem cara de IA: trilha `.tb` (10 casas por nível, cores do tabuleiro do jogador) no lugar da fazenda; Modos em folha; Bots abre no grupo do bot escolhido; Puzzle Rush agora é "Corrida".
 - 23/12 Fluidez: 1ª abertura de Aulas mais leve (tabuleiros escondidos em tempo livre, áudio depois do 1º toque).
