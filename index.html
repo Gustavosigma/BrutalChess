@@ -5938,7 +5938,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="app.js?v=7d6d897b"></script>
+<script src="app.js?v=ecdbc356"></script>
 <script src="push/client.js?v=62f161454d39"></script>
 <script src="dev/experience.js?v=2"></script>
 <script src="dev/learning-ui.js?v=7"></script>
@@ -6823,14 +6823,14 @@ html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pc
 <style id="hz-poster">
 /* bot vivo */
 .ac{position:relative;display:block;width:100%;height:100%}
-.ac-r{position:absolute;inset:0;display:block;transition:opacity .14s}
+.ac-r{position:absolute;inset:0;display:block}
 .ac img,.ac-h,.ac-k{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:50% 100%}
 .ac-h{transform-origin:50% var(--nk)}
 .ac-b{-webkit-mask:linear-gradient(transparent calc(var(--nk) - 4%),#000 calc(var(--nk) - 1%));mask:linear-gradient(transparent calc(var(--nk) - 4%),#000 calc(var(--nk) - 1%))}
 .ac-h{-webkit-mask:linear-gradient(#000 calc(var(--nk) - 1%),transparent calc(var(--nk) + 5%));mask:linear-gradient(#000 calc(var(--nk) - 1%),transparent calc(var(--nk) + 5%))}
 .ac-k{opacity:0}
 .ac .ac-x{opacity:0;transition:opacity .14s}.ac .ac-x.on{opacity:1}
-.ac.rx>.ac-r{opacity:0;transition:opacity .05s .12s}
+.ac.rx>.ac-r{opacity:0;transition:opacity 0s .14s}
 .ac-p>img:not(.bc-cutout):not([data-av=custom]){object-fit:cover}
 @media(prefers-reduced-motion:no-preference){
  html:not(.noanim) .ac-r{transform-origin:50% 100%;animation:acR 3.6s ease-in-out infinite alternate}
@@ -6899,4 +6899,63 @@ button.hd-f{cursor:pointer}button.hd-f:focus-visible{outline:0}button.hd-f:focus
 @keyframes vsA{0%{transform:translateX(-101%);animation-timing-function:cubic-bezier(.16,.9,.3,1)}24%,72%{transform:none;animation-timing-function:cubic-bezier(.7,0,.85,.3)}100%{transform:translateY(-101%)}}
 @keyframes vsB{0%{transform:translateX(101%);animation-timing-function:cubic-bezier(.16,.9,.3,1)}24%,72%{transform:none;animation-timing-function:cubic-bezier(.7,0,.85,.3)}100%{transform:translateY(101%)}}
 .vsx-me>img.bc-cutout{position:absolute;left:3%;top:6%;width:94%;height:94%;object-fit:contain;object-position:50% 100%}
+</style>
+<style id="hz-bots3">
+/* Tela dos bots: palco limpo, sem quadrados de cor. O traço embaixo é a "mesa" onde os bustos terminam */
+.bh .bh-cv,.bh-cv{height:206px;border-radius:0;background:none;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-bottom:1px solid #ffffff1f}
+.bh-cv::after{display:none}
+.bh .bh-p{position:absolute;left:0;bottom:0;width:190px;height:190px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bh-p:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:14px}
+html body #playSetup>#botStage#botStage .bh .bh-p .ac img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:contain!important;object-position:50% 100%!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none!important}
+html body #playSetup>#botStage#botStage .bh .bh-p .ac-p>img:not(.bc-cutout):not([data-av=custom]){inset:auto auto 0 18px!important;width:150px!important;height:150px!important;object-fit:cover!important;border-radius:16px 16px 0 0!important}
+.bh .bh-b{left:196px;right:12px;bottom:46px;top:58px}
+.bh-q{background:#1a202a}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.noanim) .ac-p>img{transform-origin:50% 100%;animation:acR 3.6s ease-in-out infinite alternate}
+ .bh.in .bh-p>.ac{animation:bh3 .34s cubic-bezier(.2,.85,.25,1) both}
+}
+@keyframes bh3{from{opacity:0;transform:translateX(calc(var(--d,1)*44px))}to{opacity:1;transform:none}}
+.bh-n small{white-space:normal}
+/* personalizado */
+.cx{padding:2px 4px 14px}
+.cx-r{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px}
+.cx-r>button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:#1e252f;color:#fff;cursor:pointer;touch-action:manipulation}.cx-r svg{width:18px;height:18px}
+.cx-r>button:active{background:#2c3541}
+html body #cxR{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y;outline:0}
+#cxR::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#ff8a52 var(--cx),#2a323e var(--cx))!important}
+#cxR::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#ff8a52 var(--cx),#2a323e var(--cx))!important}
+#cxR::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border:0;border-radius:50%;background:#fff}
+#cxR::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff}
+#cxR:focus-visible::-webkit-slider-thumb{outline:2px solid #ff8a52;outline-offset:2px}
+.cx-l{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:4px}
+.cx-l>button{min-height:36px;padding:0;border:0;background:none;color:#9aa5b4;font:600 12.5px/1 var(--font);cursor:pointer;white-space:nowrap}
+.cx-l>button[aria-pressed=true]{color:#ff8a52}
+#botList .bnx.on .bnx-t>b{color:#ff8a52}
+/* lista */
+#botList .bq{margin:0 0 24px}
+html body #botList .bpk.bnx{margin:0;padding:9px 2px;min-height:66px}
+html body #botList .bnx .bt-p{border:0;height:48px;aspect-ratio:auto;border-radius:12px;background:#1a202a;overflow:hidden}
+#botList .bs-g{gap:18px 0}
+html body #botList .bpk .bt-p{background:none;border-radius:0;overflow:visible;border-bottom:2px solid #ffffff17;transition:border-color .16s}
+html body #botList .bpk .bt-p>img,html body #botList .bpk .bt-p>img:not(.bc-cutout):not([data-av=custom]){inset:6% 4% 0!important;width:92%!important;height:94%!important;object-fit:contain!important;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.2,.85,.25,1)}
+html body #botList .bpk .bt-p>img:not(.bc-cutout):not([data-av=custom]){object-fit:cover!important;border-radius:12px 12px 0 0!important}
+html body #botList .bt-p>img.ac-x{opacity:0;transition:opacity .14s}html body #botList .bt-p>img.ac-x.on{opacity:1}
+html body #botList .bt-p.rx>img:not(.ac-x){opacity:0;transition:opacity 0s .14s}
+html body #botList .bpk.bt.on>.bt-p{box-shadow:none;border-bottom-color:#ff8a52}
+html body #botList .bpk.bt.on>.bt-p>img{transform:scale(1.1)!important}
+html body #botList .bpk.bt:active>.bt-p>img{transform:scale(1.05)!important}
+#botList .bpk:active>.bt-p{filter:none}
+html body #botList .bpk:focus-visible>.bt-p{box-shadow:none;border-bottom-color:#fff}
+@media(hover:hover){#botList .bpk.bt:hover>.bt-p{filter:none}html body #botList .bpk.bt:hover>.bt-p>img{transform:scale(1.05)!important}}
+#botList .bpk.bt>b{padding:0 4px;white-space:normal;overflow:visible;text-wrap:balance}#botList .bpk .bt-p>img{filter:none!important}.bpk.bt.on>b{color:#ff8a52}
+html body #botList .bpk.bt>.mux-bst{position:static!important;display:flex!important;justify-content:center;gap:1px;margin:4px 0 0!important;padding:0!important;background:none!important;transform:none!important;width:auto!important}
+#botList .bpk.bt>.mux-bst svg{width:11px;height:11px}#botList .bpk.bt>.mux-bst i:not(.on){color:#ffffff30}
+#botList .bpk.bt{display:flex!important;flex-direction:column}#botList .bpk.bt>*{width:100%}#botList .bpk.bt>.mux-bst{order:3}
+@media(max-width:700px){
+ .bh .bh-cv{height:calc(226px + env(safe-area-inset-top,0px));margin:0 16px}
+ .bh .bh-p{width:176px;height:176px;left:-4px}.bh .bh-b{left:176px;right:0;top:calc(60px + env(safe-area-inset-top,0px));bottom:40px}
+ .bh-q{right:0}
+ .cx{padding:0 16px 12px}
+}
+@media(max-width:700px) and (max-height:700px){.bh .bh-cv{height:calc(172px + env(safe-area-inset-top,0px))}.bh .bh-p{width:132px;height:132px}.bh .bh-b{left:132px;top:calc(54px + env(safe-area-inset-top,0px));bottom:26px}.cx-l{display:none}}
 </style>

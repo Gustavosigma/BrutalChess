@@ -4,7 +4,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 
 ## Abertos
 - [ ] 23/12 Início v2 reprovada ("horrorosa, mal feita"): v3 publicada sem tabuleiro no celular, placar você x bot em alta definição; falta opinião.
-- [ ] 23/12 Bots: tirar fundos grandes, consertar recortes e Personalizado, animar, 4 bots novos (Téo, Saulo, Denis, Nico), Viking novo, expressão combinando com a fala.
+- [ ] 23/12 Bots v3, 4 bots novos e Viking publicados; falta opinião dele no app.
 - [ ] 23/12 "tela inicial parecendo um vídeo": Início refeita (cartaz do duelo sobre tabuleiro ao vivo, abertura da partida); falta a opinião dele no app.
 - [ ] 23/12 "a tela dos bots tá muito feia": refeita no estilo do Perfil novo e do vídeo; falta a opinião dele no app.
 - [ ] 23/12 (vídeo dos bots do chess.com) Tela dos bots refeita e efeitos da revisão: publicado; falta conferir em aparelho real.
