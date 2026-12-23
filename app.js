@@ -3922,6 +3922,9 @@ const DMLES=[['Andar','Peças andam uma casa na diagonal, sempre para a frente. 
  ['Lei da maioria','Duas peças podem capturar, mas vale a captura que come mais. Ache o lance certo.',{w:['c3','a3'],b:['d4','f6','b4','h8']},m=>m.caps.length===2],
  ['Virar dama','Chegou na última fileira, a peça vira dama. Coroe a peça de a7.',{w:['a7'],b:['h6']},m=>((m.path.at(-1)/8)|0)===0],
  ['Dama voadora','A dama anda e captura de longe, quantas casas quiser na diagonal. Capture com a dama.',{w:['a1:K'],b:['e5','h8']},m=>m.caps.length===1]];
+/* aqui dentro porque usa S, modal e icon, que o código de atualização não enxerga */
+window.bcApkSwap=bcApkSwap;function bcApkSwap(a){const conta=!!(S.acc||S.g);const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><h2 style="margin-top:0">Reinstalar uma vez</h2><p>A nova versão não instala por cima desta. É só desta vez:</p>${conta?'':'<p><b>Entre numa conta antes</b>, no Perfil. Sem conta, seu progresso se perde ao desinstalar.</p>'}<ol style="padding-left:20px;line-height:1.6;text-align:left"><li>Baixe o app novo pelo navegador.</li><li>Desinstale este BrutalChess.</li><li>Abra o arquivo baixado e instale.</li><li>Entre na mesma conta e ative os avisos em Amigos.</li></ol><button class="btn pri wide" type="button" data-dl>Baixar o app novo</button>`);
+ M.el.querySelector('[data-dl]').onclick=()=>{try{window.open(a.browser_download_url,'_blank','noopener')}catch(e){location.href=a.browser_download_url}}}
 window.DMLES=DMLES;window.__ev=c=>eval(c);
 /* Análise em segundo plano: pílula de progresso fora da tela + aviso (sistema/app) quando termina */
 (function(){let el=null,asked=false;
@@ -10294,7 +10297,7 @@ async function bcApkInfo(force){if(!(window.Capacitor&&Capacitor.isNativePlatfor
 function bcAppRow(body){const d=document.createElement('div');d.className='bkapp';d.innerHTML='<h4 class="a2h" style="margin-top:18px">Aplicativo</h4><div class="bkapp-c"><span><b>Atualizações</b><small id="bcAS">Verificando…</small></span></div>';body.appendChild(d);const st=d.querySelector('#bcAS'),box=d.querySelector('.bkapp-c');
  bcApkInfo(true).then(i=>{if(!i){st.textContent='Você usa o site: ele já abre sempre atualizado.';return}if(i.err){st.textContent='Sem conexão para verificar.';return}
   if(!i.up){st.textContent='Você está na versão mais recente'+(i.cur?' ('+i.cur+')':'')+'.';return}
-  st.textContent='Nova versão '+i.v+' disponível. Instala por cima, sem perder a conta.';const b=document.createElement('button');b.className='btn pri';b.textContent='Baixar e instalar';b.onclick=()=>{b.disabled=true;bcApkGo(i.a,t=>{st.textContent=t})};box.appendChild(b)})}
+  st.textContent='Nova versão '+i.v+(i.cur<=BC_KEY_CUT?' disponível. Precisa reinstalar uma vez; mostramos como.':' disponível. Instala por cima, sem perder a conta.');const b=document.createElement('button');b.className='btn pri';b.textContent='Baixar e instalar';b.onclick=()=>{b.disabled=true;bcApkGo(i.a,t=>{st.textContent=t})};box.appendChild(b)})}
 
 /* nunca recarrega no meio de uma partida: espera ela acabar */
 function bcBusy(){try{if(window.__bcBusy)return !!window.__bcBusy();if(typeof PL!=='undefined'&&PL.c&&!PL.over)return true;if(typeof G!=='undefined'&&G.g&&!G.ended)return true}catch(e){}return false}
@@ -10320,7 +10323,9 @@ async function bcApk(){const st=document.querySelector('#bcApkS'),say=t=>{if(st)
   say(v&&cur&&v<=cur?`Você já tem a versão ${cur}. Baixando de novo…`:`Versão ${v||'?'} (${mb}). Baixando…`);
   bcApkGo(a,say)}catch(e){say('Sem conexão. Tente de novo.')}}
 /* instala o APK dentro do app: baixa para o cache e abre o instalador (sem ir ao repositório) */
-async function bcApkGo(a,say){const P=Capacitor.Plugins||{},FS=P.Filesystem,FO=P.FileOpener;
+/* até a versão 86 o app usava outra chave de assinatura: o Android recusa instalar a nova por cima */
+const BC_KEY_CUT=86;
+async function bcApkGo(a,say){try{const i=await Capacitor.Plugins.App.getInfo();if(+i.build&&+i.build<=BC_KEY_CUT){say('Esta atualização pede para reinstalar uma vez.');bcApkSwap(a);return}}catch(e){}const P=Capacitor.Plugins||{},FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO){say('Esta versão do app ainda não instala por dentro. Use o link e instale uma vez.');setTimeout(()=>{try{window.open(a.browser_download_url,'_blank','noopener')}catch(e){location.href=a.browser_download_url}},700);return}
  const help=err=>{const st=document.querySelector('#bcApkS');if(!st)return;st.innerHTML=`Não deu para abrir o instalador${err?` <small>(${esc(String(err).slice(0,70))})</small>`:''}.<br>1) No celular: Configurações › Apps › ⋮ › Acesso especial › <b>Instalar apps desconhecidos</b> › BrutalChess › Permitir.<br>2) Ou baixe pelo navegador: <a href="${esc(a.browser_download_url)}" target="_blank" rel="noopener" style="color:var(--br);font-weight:800">Baixar APK</a>`};
  try{if(FS.downloadFile){say('Baixando…');const d=await FS.downloadFile({url:a.browser_download_url,path:'BrutalChess.apk',directory:'CACHE'});const p=d&&(d.path||d.uri);if(p){say('Abrindo o instalador…');await FO.open({filePath:p,contentType:'application/vnd.android.package-archive',openWithDefault:true});say('Toque em Instalar. Sua conta é mantida.');return}}}catch(e){help(e&&(e.message||e.code));return}
