@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="13e8094bec"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="a455bdbca2"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -6754,19 +6754,6 @@ html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pc
  #v-inicio.hz .hz-copy{display:flex!important;width:100%;max-width:480px;margin-inline:auto}
  #v-inicio.hz .hz-hd{margin-top:6px}
 }
-/* abertura do duelo */
-.vsx{position:fixed;inset:0;z-index:3000;overflow:hidden;pointer-events:none}
-.vsx-a,.vsx-b{position:absolute;left:0;right:0;height:57%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,4vw,48px);padding:0 5vw}
-.vsx-a{top:0;background:#1a202a;clip-path:polygon(0 0,100% 0,100% 76%,0 100%);padding-bottom:11vh;animation:vsA 1.35s both}
-.vsx-b{bottom:0;background:linear-gradient(180deg,#e4532b,#a93213);clip-path:polygon(0 24%,100% 0,100% 100%,0 100%);align-items:center;padding-top:9vh;animation:vsB 1.35s both}
-.vsx-p{flex:none;width:min(46vw,300px);height:min(46vw,300px)}
-.vsx-p>img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
-.vsx-me{position:relative;display:grid;place-items:center;width:84%;height:84%;margin:8%;border-radius:22%;overflow:hidden;background:#14181f;color:#fff;font:800 56px/1 var(--wm)}.vsx-me img{width:100%;height:100%;object-fit:cover}
-.vsx-n{min-width:0;color:#fff}.vsx-n b{display:block;font:800 min(12vw,76px,calc(min(40vw,420px)/(var(--w)*.68)))/1 var(--wm);letter-spacing:-.045em}.vsx-n small{display:block;margin-top:8px;font:600 clamp(15px,4vw,20px)/1 var(--font);color:#ffffffd0}
-.vsx-a .vsx-n{padding-bottom:7vh}.vsx-b .vsx-n{text-align:right}
-@keyframes vsA{0%{transform:translateX(-101%);animation-timing-function:cubic-bezier(.16,.9,.3,1)}24%,72%{transform:none;animation-timing-function:cubic-bezier(.7,0,.85,.3)}100%{transform:translateY(-101%)}}
-@keyframes vsB{0%{transform:translateX(101%);animation-timing-function:cubic-bezier(.16,.9,.3,1)}24%,72%{transform:none;animation-timing-function:cubic-bezier(.7,0,.85,.3)}100%{transform:translateY(101%)}}
-.vsx-me>img.bc-cutout{position:absolute;left:3%;top:6%;width:94%;height:94%;object-fit:contain;object-position:50% 100%}
 </style>
 <style id="hz-bots3">
 /* Tela dos bots: palco limpo, sem quadrados de cor. O traço embaixo é a "mesa" onde os bustos terminam */
@@ -6916,12 +6903,23 @@ html body #v-inicio .hp .hp-go.hp-go:active{transform:scale(.98)}
 }
 @keyframes hpN{from{opacity:0;transform:translate(46px,14px) rotate(6deg)}to{opacity:1;transform:none}}
 @keyframes hpT{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-/* abertura da partida: retratos em círculo, no tamanho em que ficam nítidos */
-.vsx .vsx-p{width:112px;height:112px;border-radius:50%;overflow:hidden;background:#2b3440}
-.vsx .vsx-a{align-items:center;padding-bottom:9vh;padding-top:0}
-.vsx .vsx-a .vsx-n{padding-bottom:0}
-.vsx .vsx-me{width:100%;height:100%;margin:0;border-radius:50%;font-size:46px}
-.vsx .vsx-me>img.bc-cutout{left:0;top:0;width:100%;height:100%}
+</style>
+<style id="hz-botlive">
+/* bot vivo na partida: rosto que troca com fusão, balão que cresce do nome e "pensando" no mesmo lugar */
+.player .botface{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.player .bx-old{position:absolute;z-index:1;border-radius:10px;object-fit:cover;pointer-events:none;background:#29303b}
+html body .player .bubble.bx{position:relative;flex:0 1 auto;min-width:0;max-width:min(66%,300px);margin:0 0 0 2px;padding:5px 11px;border-radius:4px 13px 13px 13px;background:#eef1f5;color:#171a20;font:600 13px/1.22 var(--font);white-space:normal;display:block;pointer-events:auto;cursor:pointer;transform-origin:0 0;animation:bxIn .24s cubic-bezier(.2,.9,.25,1.15) both}
+.bubble.bx>p{margin:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance}
+.bubble.bx span{display:inline-block;animation:bxW .18s ease-out both}
+.player .bubble.bx~.tyslot{display:none}
+.player:has(>.bubble.bx) .nm{flex:0 0 auto!important;white-space:nowrap}
+@media(max-width:900px) and (min-height:621px){body:not(#_a) #plTop .botface,body:not(#_a) #plBot .botface{width:40px!important;height:40px!important;border-radius:10px!important}}
+img[data-av^="e_"][src*="av/hd/"]:not(.bc-cutout){background:#29303b}
+@keyframes bxIn{from{opacity:0;transform:scale(.72) translateX(-8px)}}
+@keyframes bxW{from{opacity:0;transform:translateY(4px)}}
+@media(max-width:380px){html body .player .bubble.bx{font-size:12px;padding:5px 9px}}
+@media(prefers-reduced-motion:reduce){html body .player .bubble.bx,.bubble.bx span{animation:none}}
+html.noanim body .player .bubble.bx,html.noanim .bubble.bx span{animation:none}
 </style>
 <style id="hz-acabamento">
 /* Acabamento geral: um laranja só nos botões, fundo liso, sem brilho, degradê ou borda lateral de enfeite.
@@ -7064,6 +7062,70 @@ html body #mCta .mux-k,html body .mux-k{position:relative;overflow:hidden}
 .legend{cursor:pointer}
 .tvoff #tvCh,.tvoff .tvnarimg,.tvoff .cb .who{display:none!important}
 .tvoff .tvnar .cb{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}.tvoff .tvnar .cb::before,.tvoff .tvnar .cb::after{content:none!important}.tvoff #tvRe{margin-top:10px}
+</style>
+<style id="hz-bots5">
+/* Capa do bot: retrato, nome, estilo e fala num bloco só */
+.bh .bh-top{position:relative;height:0;z-index:3}.bh-top h1{display:none}
+.bh .bh-top .bh-q{position:absolute;right:0;top:-2px;width:44px;height:44px;border-radius:50%;background:none}
+.bh .bh-cv{align-items:start;gap:16px;padding:4px 0 10px}
+.bh:not(.cus) .bh-b,.bh .bh-b{display:block;min-height:96px;padding-top:4px}
+.bh .bh-n,.bh .bh-cv .bh-n{display:block;height:auto;padding:0 44px 0 0;margin:0}
+.bh .bh-n .bh-t{flex-wrap:nowrap}
+.bh-n .bh-t>b{font-size:22px}
+.bh-n .bh-e{font:600 16px/1 var(--font);color:#c3cbd6;font-variant-numeric:tabular-nums}
+.bh-n small.bh-s{margin-top:4px}
+.bh .bh-say{margin-top:9px;width:fit-content}
+.bh.cus .bh-say{padding:8px 13px}
+.bh .bh-rec{display:block;margin:7px 0 0;font:500 13.5px/1.35 var(--font);color:#9aa5b4}
+html body #playSetup>#botStage#botStage.fly{position:relative!important;z-index:8!important;overflow:visible!important}.bh.fly{position:relative;z-index:5}.bh.fly .bh-p{z-index:6;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.bh.in.fly .bh-p>.ac{animation:none}
+ .bh.in .bh-n{animation:bh5 .28s cubic-bezier(.2,.8,.3,1) both}.bh.in .bh-say:not(.out),.bh.in .bh-rec{animation:bh5 .3s cubic-bezier(.2,.8,.3,1) .06s both}}
+@keyframes bh5{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* grupos: nome, faixa de força e vitórias */
+#botList .bs-h{display:flex;align-items:baseline;gap:8px}
+#botList .bs-h small{font:500 13.5px/1.2 var(--font);color:#9aa5b4;white-space:nowrap;font-variant-numeric:tabular-nums}
+#botList .bs-h span{margin-left:auto}
+@media(max-width:350px){#botList .bs-h small{display:none}}
+@media(max-width:700px){
+ .bh .bh-top{height:56px;display:flex;align-items:center;padding-left:62px}
+ .bh-top h1{display:block;margin:0;font:700 20px/1.2 var(--wm);letter-spacing:-.02em;color:#fff}
+ .bh .bh-top .bh-q{right:10px;top:6px}
+ html body[data-view=jogar]:not(.phub):not(.pm-on):not(.bc-online-matching) #playSetup>#pMode{top:calc(6px + env(safe-area-inset-top,0px))}
+ .bh .bh-cv{margin:0 16px}.bh .bh-cv .bh-n{padding-right:0}
+}
+@media(max-width:700px) and (max-height:700px){.bh .bh-top{height:50px}.bh .bh-top .bh-q{top:3px}html body[data-view=jogar]:not(.phub):not(.pm-on):not(.bc-online-matching) #playSetup>#pMode{top:calc(3px + env(safe-area-inset-top,0px))}.bh .bh-b,.bh:not(.cus) .bh-b{min-height:84px}.bh-n .bh-t>b{font-size:20px}}
+/* Abertura da partida */
+.vsx{position:fixed;inset:0;z-index:3000;overflow:hidden;cursor:pointer;touch-action:none;animation:vxIn .14s ease-out both}
+.vsx.out{pointer-events:none}
+.vsx-w{position:absolute;inset:0;overflow:hidden}
+.vsx-c{position:absolute;left:0;right:0;background:#11151b;transition:transform .46s cubic-bezier(.65,0,.2,1)}
+.vsx-c.a{top:0;height:var(--y,50%)}.vsx-c.b{top:calc(var(--y,50%) - 1px);bottom:0}
+.vsx.out .vsx-c.a{transform:translateY(-100%)}.vsx.out .vsx-c.b{transform:translateY(100%)}
+.vsx-s,.vsx-r{visibility:hidden}.vsx.go .vsx-s,.vsx.go .vsx-r{visibility:visible}
+.vsx-s{position:absolute;left:var(--x);top:calc(var(--y) - var(--z));width:var(--w);height:calc(var(--z)*2);display:grid;grid-template:repeat(2,1fr)/repeat(8,1fr);transition:opacity .2s ease-out .12s}
+.vsx-s i{background:var(--l)}.vsx-s i.d{background:var(--d)}
+.vsx.out .vsx-s{opacity:0}
+.vsx-r{position:absolute;left:max(20px,var(--x));width:calc(var(--w) - 20px);display:flex;align-items:center;gap:18px}
+.vsx-r.a{bottom:calc(100% - var(--y) + var(--z) + 26px)}.vsx-r.b{top:calc(var(--y) + var(--z) + 26px)}
+.vsx-p{position:relative;flex:none;width:104px;height:104px;border-radius:50%;overflow:hidden;background:#29303b;transform-origin:0 0}
+.vsx-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.vsx-p img:not(.bc-cutout):not([data-av=custom]){object-fit:cover}
+.vsx-p .hd-i{position:absolute;inset:0;display:grid;place-items:center;font:700 42px/1 var(--wm);color:#fff}
+.vsx-n{min-width:0;color:#fff;transition:opacity .14s}.vsx.out .vsx-n{opacity:0}
+.vsx-n b{display:block;font:700 28px/1.12 var(--wm);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+.vsx-n small{display:block;margin-top:7px;font:500 16px/1.2 var(--font);color:#a9b3c0;font-variant-numeric:tabular-nums}
+.vsx.go .vsx-s i{animation:vxSq .3s cubic-bezier(.2,.8,.3,1) calc(var(--i)*32ms) both}
+.vsx.go .vsx-r.a{animation:vxA .42s cubic-bezier(.2,.8,.25,1) .08s both}.vsx.go .vsx-r.b{animation:vxB .42s cubic-bezier(.2,.8,.25,1) .16s both}
+@keyframes vxIn{from{opacity:0}to{opacity:1}}
+@keyframes vxSq{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes vxA{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+@keyframes vxB{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* no PC a abertura acontece só em cima do tabuleiro; o resto da tela fica como está */
+@media(min-width:901px){.vsx:not(.go){visibility:hidden}.vsx-w{inset:auto;left:var(--x);top:calc(var(--y) - var(--z)*4);width:var(--w);height:calc(var(--z)*8);border-radius:8px}.vsx-c.a{height:50%}.vsx-c.b{top:calc(50% - 1px)}
+ .vsx-r{left:calc(var(--x) + var(--z)*.4);width:calc(var(--w) - var(--z)*.8);gap:calc(var(--z)*.4)}.vsx-r.a{bottom:calc(100% - var(--y) + var(--z)*1.45)}.vsx-r.b{top:calc(var(--y) + var(--z)*1.45)}
+ .vsx-p{width:clamp(84px,calc(var(--z)*2),132px);height:clamp(84px,calc(var(--z)*2),132px)}.vsx-n b{font-size:clamp(26px,calc(var(--z)*.6),44px)}.vsx-n small{font-size:17px}}
+@media(max-width:350px){.vsx-p{width:88px;height:88px}.vsx-r{gap:14px}.vsx-n b{font-size:24px}.vsx-n small{font-size:15px}}
+@media(max-width:900px) and (max-height:560px){.vsx-p{width:76px;height:76px}.vsx-n b{font-size:24px}.vsx-r.a{bottom:calc(100% - var(--y) + var(--z) + 12px)}.vsx-r.b{top:calc(var(--y) + var(--z) + 12px)}}
 </style>
 <style id="hz-pc">
 /* Início no PC: cartaz largo em cima e três colunas alinhadas embaixo (puzzle, partida em destaque, continuar). Tudo cabe na janela */
@@ -7495,7 +7557,7 @@ html.noanim .fd-p.new,html.noanim .fd-f .on.pop svg{animation:none}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=88a21ac4"></script>
+<script src="app.js?v=47172fba"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
