@@ -39,11 +39,24 @@ service cloud.firestore {
 
     // Pedidos de amizade: id = {para}_{de}. Só remetente e destinatário leem; só o remetente cria.
     match /freq/{id} {
+      function validFriendRequest() {
+        return request.resource.data.keys().hasAll(['f','to','fu','fn','t'])
+          && request.resource.data.keys().hasOnly(['f','to','fu','fn','t'])
+          && request.resource.data.f is string && request.resource.data.f == request.auth.uid
+          && request.resource.data.to is string && request.resource.data.to != request.auth.uid
+          && id == request.resource.data.to + '_' + request.auth.uid
+          && request.resource.data.fu is string && request.resource.data.fu.size() <= 16
+          && request.resource.data.fn is string && request.resource.data.fn.size() <= 24
+          && request.resource.data.t is int;
+      }
       allow read: if signed() && (resource.data.f == request.auth.uid || resource.data.to == request.auth.uid);
-      allow create: if signed() && request.resource.data.f == request.auth.uid
-        && id == request.resource.data.to + '_' + request.auth.uid
-        && request.resource.data.to != request.auth.uid
-        && request.resource.data.keys().hasOnly(['f','to','fu','fn','t']);
+      allow create: if signed() && validFriendRequest();
+      // An idempotent retry from the same sender can refresh its existing request.
+      // It cannot change the recipient or turn a request into another operation.
+      allow update: if signed() && resource.data.f == request.auth.uid
+        && request.resource.data.f == resource.data.f
+        && request.resource.data.to == resource.data.to
+        && validFriendRequest();
       allow delete: if signed() && (resource.data.f == request.auth.uid || resource.data.to == request.auth.uid);
     }
 
