@@ -124,3 +124,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 23/12: chat amigos sem delay + avisos fora do app (Web Push + APK) + painel/chat profissional com emojis; falta dono publicar regras Firestore e Worker
 - [x] 23/12 Dono: painel Amigos mais bonito, com mais funções, e entrar no perfil da pessoa (também pela busca por nick) → feito.
 - [ ] 23/12 Amigos: conferir com duas contas reais. `rt` e `lv` do feed não estão nas regras do Firestore (posts de marco de rating e nível são recusados).
+- [ ] 23/12 Dono: app mais fluido no geral, sem perder detalhe → feito em Jogar, Minigames, Arena, Assistir e lances; falta Início, Aulas e carga inicial (após o redesenho)
