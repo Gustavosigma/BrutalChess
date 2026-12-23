@@ -3,7 +3,8 @@
  "appName": "BrutalChess",
  "webDir": "www",
  "android": {
-  "allowMixedContent": false
+  "allowMixedContent": false,
+  "appendUserAgent": "BrutalChessRich"
  },
  "backgroundColor": "#0a0c10",
  "server": {
