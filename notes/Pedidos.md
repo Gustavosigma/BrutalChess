@@ -446,3 +446,6 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Aulas, avanço no caminho: peão em volume salta de aula em aula (`a4Walk`/`a4Hop`), casas do chão acendem conforme o lance da peça (`a4Floor`), lascas (`a4Chips`), próxima casa vira (`a4Flip`), placa reage (`a4Plate`), silhuetas nas casas de fora, casas pousam ao subir; na aula, Lumi reage (`a4Nod`), progresso salta e lascas no acerto e no fim.
 - 23/12 Bugs, rodada 4: resultado, novo nível e taça não abrem mais empilhados (`festa`).
 - 23/12 Fluidez: rolagem mais leve em todas as telas (busca por `.ia-pop` a cada evento).
+- 23/12 Amigos: "Usuário inválido" com o @ certo. O aparelho guardava o @ da conta anterior; agora o @ é conferido pelo dono na nuvem (`fixMe`), Adicionar usa a pessoa da busca e texto incompleto com Enter orienta em vez de recusar (`addNear`).
+- 23/12 Bugs, rodada 4: Jogar e Damas arrumados com o celular deitado.
+- 23/12 Início v6 (`hz-home6`): `HMSG` (221 mensagens), `hmPools`/`hmPick` escolhem pelo momento sem repetir (`bc_hm` no aparelho), `HMSUP`/`HMCOR` cenas e cores, `hmWeek`, `hmChest`, `hmFilm`. Peças do cartaz em `av/ui/p`. Tocar na peça troca a mensagem.
