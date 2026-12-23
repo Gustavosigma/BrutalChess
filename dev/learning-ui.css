@@ -536,26 +536,6 @@ html body .gmsheet button[data-gs="resign"]{
 }
 html body.cockpit #playLive #liveRow #pResign:hover,
 html body .gmsheet button[data-gs="resign"]:hover{background:#63352a!important;border-color:#ef8060!important}
-html body .modalbg:has(.bc-resign-modal){background:#090b10b8!important;backdrop-filter:none}
-html body .modal.bc-resign-modal{
- width:min(380px,calc(100vw - 32px))!important;box-sizing:border-box;
- padding:20px!important;border:1px solid #38414b!important;border-radius:16px!important;
- background:#1b2027!important;text-align:left!important;box-shadow:0 14px 42px #0006!important;
- animation:bc-dialog-enter .2s cubic-bezier(.2,.75,.25,1) both!important;
-}
-html body .modal.bc-resign-modal h2{
- font:700 21px/1.25 var(--font,system-ui)!important;letter-spacing:-.025em;
- color:#f5f3ef!important;margin:0!important;
-}
-html body .modal.bc-resign-modal .sub{
- font:500 14px/1.45 var(--font,system-ui)!important;color:#b6c0cc!important;
- margin:7px 0 18px!important;text-align:left!important;
-}
-.bc-resign-actions{display:flex;gap:8px}
-html body .modal.bc-resign-modal .bc-resign-actions button{
- flex:1;min-height:44px!important;padding:8px 12px!important;border-radius:10px!important;
- font-weight:700!important;transition:background-color .18s ease,transform .18s ease!important;
-}
 html body #bcResignNo.btn{background:#2b323b!important;color:#f2f4f6!important;border:1px solid #46515e!important}
 html body #bcResignYes.btn{background:#c84e3b!important;color:#fff!important;border:1px solid #ef7458!important}
 html body #bcResignYes.btn:hover{background:#db5a43!important}
@@ -563,7 +543,6 @@ html body #bcResignNo.btn:focus-visible,html body #bcResignYes.btn:focus-visible
  outline:2px solid #ffad82!important;outline-offset:3px;
 }
 @keyframes bc-dialog-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:360px){.bc-resign-actions{flex-direction:column}}
 
 #anRun.an-loading .an-load{background:#10141b80!important;backdrop-filter:none!important}
 #anRun .bc-an-loading{
@@ -596,8 +575,8 @@ html body #bcResignNo.btn:focus-visible,html body #bcResignYes.btn:focus-visible
 #anRun .bc-an-loading .an-load-track i{display:block;height:100%;border-radius:inherit;background:#f47c49;transition:width .25s ease-out}
 @keyframes bc-an-scan{0%,12%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
 @media(prefers-reduced-motion:reduce){
- html body .modal.bc-resign-modal,#anRun .bc-an-loading,.bc-an-scan{animation:none!important}
- #anRun .bc-an-loading .an-load-track i,.bc-resign-actions button{transition:none!important}
+ #anRun .bc-an-loading,.bc-an-scan{animation:none!important}
+ #anRun .bc-an-loading .an-load-track i{transition:none!important}
 }
 
 
@@ -883,36 +862,11 @@ html body #v-jogar.setup #botStage img.bc-cutout {
   width:70px!important;
   height:76px!important;
 }
-html body .modal.bc-resign-modal {
-  width:min(340px,calc(100vw - 28px))!important;
-  padding:16px!important;
-  border-radius:14px!important;
-}
-html body .modal.bc-resign-modal h2 {font-size:20px!important}
-html body .modal.bc-resign-modal .sub {margin:5px 0 14px!important}
-html body .modal.bc-resign-modal .bc-resign-actions {
-  display:flex!important;
-  flex-direction:row!important;
-  gap:8px!important;
-}
-html body .modal.bc-resign-modal .bc-resign-actions button {
-  min-width:0!important;
-  min-height:42px!important;
-  padding:7px 8px!important;
-  font-size:14px!important;
-  border-radius:9px!important;
-}
 html body #bcResignYes.btn {
   background:#bd493f!important;
   border-color:#d86255!important;
 }
 html body #bcResignYes.btn:hover {background:#d25447!important}
-html body .modal.bc-resign-modal.is-abort #bcResignYes.btn {
-  background:#a66b28!important;
-  border-color:#c68a42!important;
-  color:#fff!important;
-}
-html body .modal.bc-resign-modal.is-abort #bcResignYes.btn:hover {background:#b77930!important}
 html body.cockpit #playLive #liveRow #pResign.pux-ab {
   background:#392b1b!important;
   color:#ffd198!important;

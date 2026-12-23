@@ -120,3 +120,8 @@ Emulação Android 390x844, CPU 4x mais lenta. "Parado" = uso do processador sem
 - `EVBUD`: 4 etapas (leitura, aprofundar, decisivos, alternativas). O esforço alto só vai para lances que mudam a classificação.
 - Motor ao vivo: job `{live:true}` em `POOL[0]`; qualquer outra busca o interrompe. No celular vem desligado.
 - Medido só em emulação, sem aparelho real.
+## 23/12, 2ª rodada: telas novas (mesma emulação)
+
+- Entrar em Puzzles com a tela nova (PR 40): 351 → 151 ms de processamento.
+- Aulas, 1ª abertura: 428 → 328 ms; maior travada 274 → 192 ms (medianas de 6). Os tabuleiros da lista de aberturas, escondidos atrás da trilha, esperam o app ficar livre; o motor de áudio é criado depois de a tela responder ao primeiro toque.
+- Jogar, 1ª abertura: cerca de 0,3 s, sem ganho medido nesta rodada.
