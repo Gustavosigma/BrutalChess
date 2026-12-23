@@ -1208,26 +1208,35 @@ const TIPS2={"o": ["Papo reto:", "Anota aí:", "Sem enrolação:", "Escuta o lob
 function hmNext(){const H=(S.botHist||[])[0];const B0=botById(H?H.b:(S.sugBot||'lia'));
  if(H&&H.r==='w'){const nx=BOTS.filter(b=>b.e>B0.e&&b.cat===B0.cat).sort((a,b)=>a.e-b.e)[0];if(nx)return{B:nx,k:'Próximo nível'}}
  return{B:B0,k:!H?'Primeira partida':H.r==='l'?'Revanche':H.r==='d'?'Desempate':'Jogar de novo'}}
-/* abertura da partida contra bot: as duas fileiras do meio do tabuleiro se montam no lugar exato em que vão ficar, cada jogador do seu lado, e a cobertura abre a partir delas. Só transform/opacity. Um toque pula */
+/* abertura da partida contra bot: o adversário espera do outro lado da mesa, as peças caem no tabuleiro em perspectiva e a câmera sobe até encaixar no tabuleiro de verdade.
+   As peças ficam sempre de frente para a câmera: cada uma desfaz o giro da mesa com a mesma curva. Só transform/opacity. Um toque pula */
 document.addEventListener('click',e=>{if(e.target.closest('#startBot')&&!PL.local&&curView==='jogar')vsIntro(botById(PL.bot))},true);
+const nmW=n=>Math.max(...String(n).split(/\s+/).map(w=>w.length));/* maior palavra */
+/* peças 3D da abertura: um desenho só com as 12 (dev/pecas3d). Carrega em tempo livre */
+const VS3='av/ui/pecas3d.webp?v=1';let vs3=0;const vs3Pre=()=>{if(vs3)return;vs3=new Image();vs3.src=VS3};bcIdle(vs3Pre);
 function vsIntro(B){if(!B||S.set.anim===false||document.documentElement.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('.vsx').forEach(x=>x.remove());
- const el=document.createElement('div'),c0=PL.c,q=x=>el.querySelector(x);el.className='vsx';el.setAttribute('aria-hidden','true');
- const row=(k,pic,n,t)=>`<div class="vsx-r ${k}"><div class="vsx-p">${pic}</div><div class="vsx-n"><b>${esc(n)}</b><small>${t}</small></div></div>`;
- el.innerHTML=`<div class="vsx-w"><i class="vsx-c a"></i><i class="vsx-c b"></i></div><div class="vsx-s">${Array.from({length:16},(_,i)=>`<i style="--i:${i<8?i:15-i}"${(i+(i>>3))%2?' class="d"':''}></i>`).join('')}</div>`+row('a',bcActor(B.id),B.n,B.e||'')+row('b',hmYou(),S.name||'Você',`Nível ${lvlOf(S.xp)}`);
+ const el=document.createElement('div'),c0=PL.c,q=x=>el.querySelector(x);el.className='vsx';el.setAttribute('aria-hidden','true');vs3Pre();
+ el.innerHTML=`<i class="vsx-bg"></i><i class="vsx-sun"></i><div class="vsx-h"><b>${esc(B.n)}</b><small>${B.e||''}</small></div><div class="vsx-bot${BCHD[B.id]&&B.id!=='custom'?'':' lo'}">${bcActor(B.id)}</div><div class="vsx-3d"></div><div class="vsx-y"><b>${esc(S.name||'Você')}</b><small></small></div>`;
  document.body.append(el);
- let out=0;const end=()=>{if(out)return;out=1;clearTimeout(T);el.classList.add('out');const o={duration:460,easing:'cubic-bezier(.65,0,.2,1)',fill:'forwards'};
-  [['.vsx-r.a','#plTop'],['.vsx-r.b','#plBot']].forEach(([r,p])=>{const P=q(r+' .vsx-p'),t=document.querySelector(p)?.firstElementChild,x=P.getBoundingClientRect(),y=t&&t.getBoundingClientRect();
-   if(!y||!y.width)return void P.animate([{opacity:1},{opacity:0}],{...o,duration:220});
-   const go=`translate(${y.left-x.left}px,${y.top-x.top}px) scale(${y.width/x.width})`;P.animate([{transform:'none',opacity:1},{opacity:1,offset:.8},{transform:go,opacity:0}],o)});
-  /* o tabuleiro pode ter mudado de tamanho depois da medida: as fileiras acompanham */const b=document.querySelector('#bPlay')?.getBoundingClientRect(),k=q('.vsx-s'),a=k.getBoundingClientRect();if(b&&b.width&&a.width&&(Math.abs(b.left-a.left)>1||Math.abs(b.width-a.width)>1||Math.abs(b.top+b.width*3/8-a.top)>1))k.animate([{transform:'none'},{transform:`translate(${b.left-a.left}px,${b.top+b.width*3/8-a.top}px) scale(${b.width/a.width})`}],{...o,duration:200});
-  setTimeout(()=>{el.remove();dispatchEvent(new Event('vsxout'))},480)};
- let T=setTimeout(end,1500);el.addEventListener('pointerdown',end);
- /* espera a partida nova existir na tela para medir o tabuleiro; se demorar, sai sem mostrar */
- let n=0,eq=0,lk='';const ready=()=>{if(out||!el.isConnected)return;const R=document.querySelector('#bPlay')?.getBoundingClientRect(),ok=PL.c&&PL.c!==c0&&R&&R.width>120,ky=ok?[R.left,R.top,R.width].map(v=>Math.round(v/4)).join():'';/* a tela da partida se ajusta nos primeiros quadros: só mede parada */eq=ky&&ky===lk?eq+1:0;lk=ky;if(eq<3){if(++n<60)requestAnimationFrame(ready);else end();return}
-  const z=R.width/8,cs=getComputedStyle(document.querySelector('#bPlay')),y=R.top+z*4,w=PL.you==='w';
-  for(const[k,v]of Object.entries({'--x':R.left+'px','--y':y+'px','--w':R.width+'px','--z':z+'px','--l':cs.getPropertyValue('--lt'),'--d':cs.getPropertyValue('--dk')}))el.style.setProperty(k,v);
-  q('.vsx-r.a small').textContent=[B.e,w?'de pretas':'de brancas'].filter(Boolean).join(', ');q('.vsx-r.b small').textContent=`Nível ${lvlOf(S.xp)}, de ${w?'brancas':'pretas'}`;
-  el.classList.add('go');setTimeout(()=>{if(!out)bcReact(q('.vsx-r.a .ac'),window.bcHiM?.[B.id]||'f',0)},260);clearTimeout(T);T=setTimeout(end,1250)};
+ let out=0,go=0,T=0;const A=[],TM=[],end=()=>{if(out)return;out=1;clearTimeout(T);TM.forEach(clearTimeout);const D=go?720:200;
+  if(go){A.forEach(a=>a.finish());go();const P=q('.vsx-bot'),t=document.querySelector('#plTop')?.firstElementChild,x=P.getBoundingClientRect(),y=t&&t.getBoundingClientRect();if(y&&y.width)P.animate([{transform:'none',opacity:1},{opacity:1,offset:.75},{transform:`translate(${y.left-x.left}px,${y.top-x.top}px) scale(${y.width/x.width})`,opacity:0}],{duration:D,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'})}
+const fd=(k,d,t)=>el.querySelectorAll(k).forEach(x=>x.animate([{opacity:getComputedStyle(x).opacity},{opacity:0}],{duration:d*D,delay:t*D,fill:'both'}));fd('.vsx-h,.vsx-y',.22,0);fd('.vsx-sun',.5,.12);fd('.p3',.3,.42);el.querySelectorAll('.p2').forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:.24*D,delay:.36*D,fill:'both'}));fd('.vsx-bg,.vsx-e',.5,.35);fd('.vsx-sh,.vsx-lt',.6,.15);fd('.vsx-3d',.14,.86);  el.classList.add('out');setTimeout(()=>{el.remove();dispatchEvent(new Event('vsxout'))},D+20)};
+ T=setTimeout(end,1500);el.addEventListener('pointerdown',end);
+ /* espera a partida nova existir e o tabuleiro parar de se ajustar; se demorar, sai */
+ let n=0,eq=0,lk='';const ready=()=>{if(out||!el.isConnected)return;const R=document.querySelector('#bPlay')?.getBoundingClientRect(),ok=PL.c&&PL.c!==c0&&R&&R.width>120,ky=ok?[R.left,R.top,R.width].map(v=>Math.round(v/4)).join():'';eq=ky&&ky===lk?eq+1:0;lk=ky;if(eq<3||!vs3.complete&&n<45){if(++n<60)requestAnimationFrame(ready);else end();return}
+  const W=innerWidth,H=innerHeight,cs=getComputedStyle(document.querySelector('#bPlay')),fl=PL.you==='b',pc=W>900,w=R.width,bw=Math.min(pc?W*.44:W*.82,H*.72),k=bw/w,dx=W/2-(R.left+w/2),cy=H*.6,dy=cy-(R.top+w/2),oy=H*.4,ed=g=>{const h=bw/2*g,r=57*Math.PI/180;return oy+(cy+h*Math.cos(r)-oy)*1100/(1100-h*Math.sin(r))};
+  for(const[a,v]of Object.entries({'--fy':ed(-1)+'px','--ny':ed(1)+'px','--by':ed(-1)-H*.1+'px','--bz':Math.min(W*.52,H*.3,320)*(q('.vsx-bot').classList.contains('lo')?.72:1)+'px','--n':Math.max(6,nmW(B.n)),'--m':Math.max(6,nmW(S.name||'Você'))}))el.style.setProperty(a,v);
+  el.style.setProperty('--l',cs.getPropertyValue('--lt'));el.style.setProperty('--d',cs.getPropertyValue('--dk'));
+  const L=[];PL.c.board().forEach((r,i)=>r.forEach((p,j)=>{if(p)L.push([fl?7-j:j,fl?7-i:i,p.color+p.type.toUpperCase()])}));
+  /* ordem de queda: primeiro o lado dele, do centro para as pontas; os reis fecham */
+  const dl=([x,y,p])=>p[1]==='K'?(y<4?760:900):(y<4?120:330)+Math.abs(x-3.5)*46+(y===1||y===6?0:110);
+  q('.vsx-3d').innerHTML=`<div class="vsx-t" style="left:${R.left}px;top:${R.top}px;width:${w}px;height:${w}px"><i class="vsx-e"></i><i class="vsx-e f"></i><i class="vsx-b"></i><i class="vsx-lt"></i><i class="vsx-sh"></i>${L.map(o=>`<span style="left:${o[0]*12.5-8.75}%;top:${o[1]*12.5-31}%"><i class="p3" style="background-position:${'KQRBNP'.indexOf(o[2][1])*20}% ${o[2][0]==='w'?0:100}%;animation-delay:${Math.round(dl(o))}ms"></i><i class="p2" data-p="${o[2]}"></i></span>`).join('')}</div>`;
+  const t=q('.vsx-t'),ps=[...t.querySelectorAll('span')],tb=(x,y,s,a,z)=>`translate3d(${x}px,${y}px,0) scale(${s}) rotateX(${a}deg) rotateZ(${z}deg)`,pb=(a,z,s)=>`translateZ(1px) rotateZ(${-z}deg) rotateX(${-a}deg) translateZ(${(a/57*w*.07).toFixed(1)}px) scale(${s/2})`,sg=Math.random()<.5?-1:1,
+   run=(a0,z0,s0,a1,z1,s1,x1,y1,x0,y0,p0,p1,o)=>{A.push(t.animate([{transform:tb(x0,y0,s0,a0,z0)},{transform:tb(x1,y1,s1,a1,z1)}],o));ps.forEach(e=>A.push(e.animate([{transform:pb(a0,z0,p0)},{transform:pb(a1,z1,p1)}],o)))};
+  run(70,sg*30,k*.92,57,sg*5,k,dx,dy,dx,dy+H*.05,1.12,1.12,{duration:1750,easing:'cubic-bezier(.15,.6,.25,1)',fill:'forwards'});
+  go=()=>{A.length=0;run(57,sg*5,k,0,0,1,0,0,dx,dy,1.12,1,{duration:720,easing:'cubic-bezier(.65,0,.15,1)',fill:'forwards'})};
+  q('.vsx-y small').textContent=`Nível ${lvlOf(S.xp)}, de ${fl?'pretas':'brancas'}`;q('.vsx-h small').textContent=[B.e,fl?'de brancas':'de pretas'].filter(Boolean).join(', ');
+  el.classList.add('go');TM.push(setTimeout(()=>bcReact(q('.vsx-bot .ac'),window.bcHiM?.[B.id]||'f',0),700),setTimeout(()=>snd('move'),1060),setTimeout(()=>snd('capture'),1210));clearTimeout(T);T=setTimeout(end,1800)};
  requestAnimationFrame(ready)}
 function hmQuickGo(id){try{snd('click')}catch(e){}const lv=$('#playLive');if(PL.c&&!PL.over&&lv&&!lv.hidden){location.hash='jogar';return}
  PL.cup=null;PL.fr=null;PL.bot=id;vsIntro(botById(id));const was=curView==='jogar';location.hash='jogar';setTimeout(()=>{try{startGame(false)}catch(e){console.warn(e)}},was?0:160)}
