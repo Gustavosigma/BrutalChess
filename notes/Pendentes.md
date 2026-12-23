@@ -183,3 +183,8 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: "melhore tudo mais que você puder": rodada 5 de bugs e acabamento (thread de bugs).
 - [x] 23/12 Dono: sons relaxantes de peça, natureza bem baixinha ao entrar e música opcional → 4 temas de peça, 6 cenas de natureza, música desligada até a pessoa ligar. Falta ele ouvir e avaliar.
 - 23/12: Início sem 3D realista: 2D trabalhado, um tabuleiro só no PC (aguardando a opinião do dono sobre o estilo 2D).
+- [x] 23/12 Dono: mais modelos de peças e animações melhores → 6 conjuntos novos (gerados por `dev/pecas-jogo/gerar.js`), cavalo salta, captura com 4 estilos, roque, promoção e xeque animados, estilos Salto e Impacto. Falta ele avaliar; conjuntos de artistas de fora dependem de liberar a rede.
+- [x] 23/12 Dono: animação das peças bem suave, "dá até um soninho" → opção Serena em Personalizar › Animação; o som espera a peça chegar.
+- [x] 23/12 Dono: "efeitos de fundo estranhos"; quer ambiente tipo musiquinha para dormir e som de peça muito relaxante → ambiente Sono/Nuvens/Ninar e tema Sereno. Falta ele ouvir.
+- [x] 23/12 Dono: Início sem harmonia (dias seguidos, baú); cartaz com mais frases fortes e cenas de impacto.
+- [x] 23/12 Dono: modelos novos de peças "cagados, pixelizados" → os 6 saíram do app; quem usava volta ao Clássico. Peças novas só de artistas, em vetor, se ele aprovar baixar.

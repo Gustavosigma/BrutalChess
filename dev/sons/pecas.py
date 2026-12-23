@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sons de peça relaxantes (sintetizados aqui, sem gravação de terceiros) em sounds/{feltro,bambu,gota,seixo}/*.mp3.
+"""Sons de peça relaxantes (sintetizados aqui, sem gravação de terceiros) em sounds/{sereno,feltro,bambu,gota,seixo}/*.mp3.
 Uso: python3 dev/sons/pecas.py   (precisa de ffmpeg e numpy)"""
 import os,subprocess
 import numpy as np
@@ -31,9 +31,13 @@ def gota(v,forca=1):
     d=.35;t=T(d);f=520*v*(1+.75*(1-np.exp(-t/.045)));return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t/.05)*np.minimum(1,t/.004)+.05*forca*ruido(d,.004,3000)
 def seixo(v,forca=1):
     f=760*v;return baixa(modos(.25,[(f,1,.018,0),(f*1.58,.55,.013,.7),(f*2.9,.2,.008,.2),(f*.52,.45,.02,0)],.001)+.3*forca*ruido(.25,.004,3500),4200)
-PACS={'feltro':(feltro,[1,.95,1.06,1.02],.07,.13,[293.7,440]),'bambu':(bambu,[1,1.125,.89,1.335],.12,.18,[523.3,784]),
+def sereno(v,forca=1):
+    # toque abafado quase sem ataque e uma nota macia por baixo, na mesma escala dos ambientes musicais (fá pentatônica)
+    f=349.2*v;t=T(1.6);n=(np.exp(-t/.2)*np.sin(2*np.pi*f*t)+.1*np.exp(-t/.08)*np.sin(4*np.pi*f*t))*np.sin(np.minimum(1,t/.014)*np.pi/2)**2
+    return soma(1.6,(0,.5,baixa(modos(.3,[(210,.8,.03,0),(430,.6,.018,.4)],.005),900)),(.004,.62,n))
+PACS={'sereno':(sereno,[1,1.1225,1.26,1.4983],.32,.34,[349.2,523.3]),'feltro':(feltro,[1,.95,1.06,1.02],.07,.13,[293.7,440]),'bambu':(bambu,[1,1.125,.89,1.335],.12,.18,[523.3,784]),
  'gota':(gota,[1,1.12,.9,1.26],.22,.3,[523.3,784]),'seixo':(seixo,[1,.94,1.08,1.03],.08,.14,[440,659.3])}
-GANHO={'feltro':1,'bambu':.6,'gota':.5,'seixo':.95}
+GANHO={'sereno':.42,'feltro':1,'bambu':.6,'gota':.5,'seixo':.95}
 def grava(p,n,x,pico):
     pico*=GANHO[p]
     x=x*pico/np.abs(x).max();k=int(.02*SR);x[-k:]*=np.linspace(1,0,k);f=f'{OUT}/{p}/{n}.mp3'
@@ -42,9 +46,9 @@ def grava(p,n,x,pico):
 for p,(g,V,q,mix,S) in PACS.items():
     os.makedirs(f'{OUT}/{p}',exist_ok=True);s=lambda x:sala(x,q,mix)
     for i,v in enumerate(V):grava(p,f'Move{i+1}',s(g(v)),.6)
-    for i,v in enumerate(V[:3]):grava(p,f'Capture{i+1}',s(soma(.8,(0,1,g(v*.8,1.6)),(.055,.6,g(v*1.12,1.2)))),.7)
+    for i,v in enumerate(V[:3]):grava(p,f'Capture{i+1}',s(soma(2,(0,.8,g(v*1.4983 if i<1 else v*1.3348 if i>1 else v*1.3363)),(.11,.9,g(v)))) if p=='sereno' else s(soma(.8,(0,1,g(v*.8,1.6)),(.055,.6,g(v*1.12,1.2)))),.7)
     grava(p,'Castle',s(soma(.9,(0,.9,g(V[0])),(.13,1,g(V[1])))),.6)
-    grava(p,'Check',s(soma(1.4,(0,1,g(V[0])),(.05,.32,nota(S[0],.2)),(.14,.32,nota(S[1],.26)))),.6)
+    grava(p,'Check',s(soma(1.5,(.02,1,nota(S[0],.2)),(.13,1,nota(S[1],.28)))),.3)  # só as notas: o app toca o lance antes
     grava(p,'Promote',s(soma(2.2,(0,.9,g(V[0])),*[(.07+i*.09,.3,nota(S[0]*r,.3)) for i,r in enumerate([1,1.25,1.5,2])])),.55)
-    grava(p,'Illegal',s(soma(.5,(0,1,g(.62,.6)),(.09,.6,g(.56,.5)))),.4)
+    grava(p,'Illegal',s(soma(.5,(0,1,g(.62,.6)),(.09,.6,g(.56,.5)))) if p!='sereno' else s(g(.6674)),.4)
     grava(p,'Correct',s(soma(1.8,(0,.8,nota(S[0]*1.5,.24)),(.1,.8,nota(S[0]*2,.32)))),.36)
