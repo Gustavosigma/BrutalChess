@@ -4,7 +4,7 @@ adb install p.apk; P=app.brutalchess.game; adb shell pm grant $P android.permiss
 adb logcat -c
 msg(){ adb shell "am broadcast -a com.google.android.c2dm.intent.RECEIVE -n $P/com.google.firebase.iid.FirebaseInstanceIdReceiver --es google.message_id $1 --es from 1 --es rich 1 --es type $2 --es fromUid $3 --es route amigos --es title '$4' --es name '$5' --es body '$6' --es photo '$7'"; sleep 4; }
 adb shell am start -n $P/.PreviewActivity; sleep 5; adb shell input keyevent HOME
-sleep 2; adb shell cmd statusbar expand-notifications; sleep 5; adb exec-out screencap -p > shots/an.png
+adb shell cmd statusbar expand-notifications; sleep 4; adb exec-out screencap -p > shots/an.png
 adb shell uiautomator dump /sdcard/a.xml; adb shell cat /sdcard/a.xml > shots/a.xml; adb shell cmd statusbar collapse; sleep 2
 A=https://gustavosigma.github.io/BrutalChess/av
 msg m1 message u1 Gustavo Gustavo 'Oi! Bora jogar?' $A/lia_n.webp
