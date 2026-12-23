@@ -11,10 +11,12 @@ const get=path=>fetch(`${FS}/${path}`,{headers:{authorization:'Bearer owner'}}).
 const ate=async(f,ms=12000)=>{const t=Date.now();while(Date.now()-t<ms){if(await f())return Date.now()-t;await new Promise(r=>setTimeout(r,40))}return -1};
 const convites=[];
 (async()=>{const b=await chromium.launch();
- const EMU=`;(()=>{const i=firebase.initializeApp;firebase.initializeApp=function(){const a=i.apply(this,arguments);firebase.auth().useEmulator('http://127.0.0.1:9099',{disableWarnings:true});firebase.firestore().useEmulator('127.0.0.1',8081);return a}})();`;
+ /* cada SDK liga o seu emulador, tenha o app sido iniciado antes ou depois dele carregar */
+ const EMU=liga=>`;(()=>{const on=()=>{${liga}},i=firebase.initializeApp;if(firebase.apps.length)on();else firebase.initializeApp=function(){const a=i.apply(this,arguments);on();return a}})();`;
+ const LIGA={auth:"firebase.auth().useEmulator('http://127.0.0.1:9099',{disableWarnings:true})",firestore:"firebase.firestore().useEmulator('127.0.0.1',8081)"};
  async function conta(nome){const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block',bypassCSP:true});let uid='';
   await c.route('**/*',async r=>{const q=r.request(),u=q.url();if(u.startsWith(BASE)||u.startsWith('http://127.0.0.1'))return r.continue();
-   const m=u.match(/firebasejs\/[\d.]+\/(.*)$/);if(m&&SDK){const fs=require('fs');let t=fs.readFileSync(SDK+'/'+m[1],'utf8');if(m[1].includes('firestore'))t+=EMU;return r.fulfill({body:t,contentType:'text/javascript'})}
+   const m=u.match(/firebasejs\/[\d.]+\/(.*)$/);if(m&&SDK){const fs=require('fs');let t=fs.readFileSync(SDK+'/'+m[1],'utf8');for(const k in LIGA)if(m[1].includes(k))t+=EMU(LIGA[k]);return r.fulfill({body:t,contentType:'text/javascript'})}
    if(u.includes('brutalchess-push')){const h={'access-control-allow-origin':'*','access-control-allow-headers':'*'};if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:h});const d=q.postDataJSON()||{},p=new URL(u).pathname;let o={ok:true};
     if(p==='/challenge/list')o.challenges=convites.filter(x=>x.to_uid===uid);return r.fulfill({json:o,headers:h})}
    return r.abort()});

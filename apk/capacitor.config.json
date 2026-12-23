@@ -1,1 +1,21 @@
-{"appId": "app.brutalchess.game", "appName": "BrutalChess", "webDir": "www", "android": {"allowMixedContent": false, "appendUserAgent": "BrutalChessRich"}, "backgroundColor": "#0a0c10", "server": {"url": "https://gustavosigma.github.io/BrutalChess/", "cleartext": false, "allowNavigation": ["gustavosigma.github.io", "*.firebaseapp.com", "*.googleapis.com", "accounts.google.com", "*.gstatic.com"]}}
+{
+ "appId": "app.brutalchess.game",
+ "appName": "BrutalChess",
+ "webDir": "www",
+ "android": {
+  "allowMixedContent": false,
+  "appendUserAgent": "BrutalChessRich"
+ },
+ "backgroundColor": "#0a0c10",
+ "server": {
+  "url": "https://gustavosigma.github.io/BrutalChess/",
+  "cleartext": false,
+  "allowNavigation": [
+   "gustavosigma.github.io",
+   "*.firebaseapp.com",
+   "*.googleapis.com",
+   "accounts.google.com",
+   "*.gstatic.com"
+  ]
+ }
+}

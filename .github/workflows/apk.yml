@@ -83,10 +83,6 @@ jobs:
           MA=$(find android/app/src/main/java -name MainActivity.java | head -1)
           printf '%s\n' 'package app.brutalchess.game;' 'import android.os.Bundle;' 'import com.getcapacitor.BridgeActivity;' 'public class MainActivity extends BridgeActivity {' '  @Override public void onCreate(Bundle b){ super.onCreate(b); try { android.webkit.WebView w=getBridge().getWebView(); w.setVerticalScrollBarEnabled(false); w.setHorizontalScrollBarEnabled(false); w.setOverScrollMode(android.view.View.OVER_SCROLL_NEVER); if(android.os.Build.VERSION.SDK_INT>=26) w.setRendererPriorityPolicy(android.webkit.WebView.RENDERER_PRIORITY_IMPORTANT,false); } catch(Exception e){} }' '}' > "$MA"
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/;s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
-          M=android/app/src/main/java/app/brutalchess/game
-          sed -i 's#"https://brutalchess-push.rutal-hess-repo.workers.dev/photo/"#"https://"#' $M/BcMessagingService.java
-          cp ../.github/PreviewActivity.java $M/
-          sed -i 's#</application>#<activity android:name=".PreviewActivity" android:exported="true" /></application>#' android/app/src/main/AndroidManifest.xml
           cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
           cp app/build/outputs/apk/release/app-release-unsigned.apk ../BrutalChess-unsigned.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -94,26 +90,6 @@ jobs:
           name: android-release-unsigned
           path: apk/BrutalChess-unsigned.apk
           retention-days: 7
-
-  preview:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with: {name: android-release-unsigned, path: dist}
-      - run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
-          keytool -genkeypair -keystore d.jks -storepass android -alias d -keyalg RSA -dname CN=d -validity 99
-          $BT/zipalign -f -p 4 dist/BrutalChess-unsigned.apk a.apk; $BT/apksigner sign --ks d.jks --ks-pass pass:android --out p.apk a.apk
-      - uses: reactivecircus/android-emulator-runner@v2
-        with: {api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, script: bash .github/preview.sh}
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with: {name: preview, path: shots}
 
   release:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_release
