@@ -390,3 +390,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 18/12 QA de engine: partida pública de teste foi analisada pelo motor Lite após falha do Stockfish 18 completo neste navegador; a fórmula CAPS2 do Chess.com não é publicada integralmente, então não se promete paridade nos percentuais.
 - 20/12: primeira rodada de revisão; retry de puzzles, timer pausado, seleção de bots e cache do SW restrito a assets públicos; validado em navegador móvel/desktop e testes do servidor → concluída. Próxima rodada: restante das telas e dispositivos reais.
 - 23/12: fonte dev/index.full.html ressincronizada com app.js/index.html (7 commits do Codex editaram só os gerados)
+- 23/12: Aulas no estilo do vídeo: trilha isométrica, lição com balão, estrelas, revisão, fim de aula/curso
