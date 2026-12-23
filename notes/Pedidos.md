@@ -396,3 +396,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Outras telas na linguagem da Início (`<style id="hz-screens">`; abas do Perfil: `showTab`/`tagTabs`).
 - 23/12 Aulas refeitas (vídeo do chess.com como referência, identidade própria): trilha 'travessia do peão' (`a4Trail`/`a4Capture`/`a4Promo`), lição sem balão, nota !!/!/✓, 16 aulas curtas com 2 a 4 desafios (`LS3`). Estilos em `<style id="au4">` (`tv-*`).
 - 23/12 Depois da partida: resultado não congela, revisão rápida no celular (`evalEco`, 2 passadas), gráfico do resumo, explicações com formatação (`coachHTML`), avisos sem repetição e fora do tabuleiro. Teste: tests/partida/fim.js
+- 23/12 Aulas v2: lição numa moldura só (busto da Lumi, tabuleiro, barra de objetivo `#tvGoal`), peças 3D em `dev/lesson-art/tv/`, trilha com profundidade, rei que tomba no mate, peça capturada voa para a barra, fim de aula com holofote e nível.
