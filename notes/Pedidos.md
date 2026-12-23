@@ -442,3 +442,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Bots: Musashi (8 expressões, quimono, faixa e gola igualados) e Moai de terno (6), originais em `dev/art/bots`. Presença na partida no objeto `BX` (rosto com fusão, gesto por emoção, humor pelo material, falas sem repetir, toque no bot), estilo `hz-botlive`.
 - 23/12 Varredura geral: Torneios, Assistir, Minigames, Arena e Personalizar sem ícones em botão, rótulos repetidos, subtítulos de enchimento e caixas.
 - 23/12 Bugs, rodada 4: listas de brilhantes e armadilhas sem "undefined", aviso curto quando várias conquistas saem juntas (testes em `tests/partida/fim.js`).
+- 23/12 Bugs, rodada 4: resultado, novo nível e taça não abrem mais empilhados (`festa`).
