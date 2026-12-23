@@ -3207,9 +3207,9 @@ async function tvStart(ch){TV.ch=ch||TV.ch;try{TV.ctl&&TV.ctl.abort()}catch(e){}
  box.innerHTML=`<div class="tvhead"><div class="row" style="gap:10px;align-items:center"><span class="livedot"></span><h2 style="margin:0">Ao vivo agora</h2><span class="small mut" id="tvMeta"></span></div>
  <div class="tvtabs" id="tvCh">${Object.entries(TVSP).map(([k,[n,ic]])=>`<button data-c="${k}" class="${TV.ch===k?'on':''}">${icon(ic)}${n}</button>`).join('')}</div></div>
  <div class="tvgrid"><div class="tvleft"><div id="tvTop"></div><div class="tvboard"><div class="tvbar"><i id="tvBar" style="height:50%"></i><span id="tvEvN">0.0</span></div><div id="tvBoard"></div></div><div id="tvBot"></div></div>
- <div class="tvside"><div class="tvnar"><img src="${MASCOT.full||MASCOT.n}" alt="" class="tvnarimg"><div class="cb" style="flex:1"><span class="who">Fenrir · narrador</span><span class="tx" id="tvSay">Assistindo pela TV do Lichess. Eu comento os momentos importantes.</span></div></div><div class="tvev"><span class="small mut">Avaliação do Stockfish ao vivo</span><div id="tvEvT" class="small" style="margin-top:4px">Calculando…</div></div>
+ <div class="tvside"><div class="tvnar"><img src="${MASCOT.full||MASCOT.n}" alt="" class="tvnarimg"><div class="cb" style="flex:1"><span class="who">Fenrir</span><span class="tx" id="tvSay">Assistindo pela TV do Lichess. Eu comento os momentos importantes.</span></div></div><div class="tvev"><span class="tvevl">Stockfish</span><div id="tvEvT">Calculando…</div></div>
  
- <div class="moves" id="tvMoves" style="max-height:180px"></div><details class="tvdet"><summary>Sobre os jogadores</summary><div id="tvAbout" class="tvabt"></div></details><p class="small mut" style="margin:0">Partidas trocam sozinhas quando uma termina.</p></div></div>`;
+ <div class="moves" id="tvMoves" style="max-height:180px"></div><details class="tvdet"><summary>Sobre os jogadores</summary><div id="tvAbout" class="tvabt"></div></details></div></div>`;
  $('#tvCh').onclick=e=>{const b=e.target.closest('[data-c]');if(b){snd('click');tvStart(b.dataset.c)}};
  TV.b=Board($('#tvBoard'),{can:()=>false});TV.tick=setInterval(()=>{if(!TV.P||!TV.turn)return;const p=TV.P.find(x=>x.color[0]===TV.turn);if(p&&p.seconds>0){p.seconds--;const el=document.querySelector(`[data-tvc="${TV.turn}"]`);if(el){el.textContent=tvClk(p.seconds);el.classList.toggle('low',p.seconds<20)}}},1000);
  const ctl=new AbortController();TV.ctl=ctl;
@@ -5290,7 +5290,7 @@ auStars(bLearn,$('#bLearn'));
  el.addEventListener('pointerup',e=>{const s=st;st=null;if(!s||!s.sq||e.button>0)return;const t=auSqAt(el,bLearn,e);if(!t||t===s.sq||Math.hypot(e.clientX-s.x,e.clientY-s.y)<10)return;if(!mine(s.sq)||!bLearn.dests(s.sq).length||bLearn.dests(s.sq).includes(t))return;auIllegal(s.sq,t)})}
 lrStarPop=(o=>function(sq){if(!auFly(bLearn,sq))o(sq)})(lrStarPop);
 {const _mv=lrMove;lrMove=function(f,t){const ex=LR.ex,tr=LR.tries,k=LR.k,sv=LR.solved,nb=LR.c?0:Object.values(LR.P||{}).filter(x=>x[0]==='b').length;const r=_mv.apply(this,arguments);
- try{if(ex){if(LR.tries>tr){auSqFx(bLearn,t,'bad');const e=bLearn.els[t];if(e&&auOn())e.animate([{translate:'0 0'},{translate:'-4px 0',offset:.2},{translate:'4px 0',offset:.45},{translate:'-3px 0',offset:.7},{translate:'0 0'}],{duration:250,easing:'ease-in-out',delay:140})}
+ try{if(ex){if(LR.tries>tr){auSqFx(bLearn,t,'bad');}
   else if(LR.k>k||(LR.solved&&!sv)||(!LR.c&&Object.values(LR.P||{}).filter(x=>x[0]==='b').length<nb))auSqFx(bLearn,t,'ok')}}catch(e){}return r}}
 {const _s=snd;snd=function(k){try{if(curView==='aberturas'&&!$('#learnRun').hidden){if(k==='wrong')auLumi('no');else if(k==='correct')auLumi('ok')}}catch(e){}return _s.apply(this,arguments)}}
 {const _st=lrStep;lrStep=function(){const r=_st.apply(this,arguments);try{auTally()}catch(e){}return r}}
@@ -9370,6 +9370,217 @@ setTimeout(()=>{try{if(localStorage.getItem('bc__wipenote')){localStorage.remove
   window.__bcUI={BOTS,CATORD,mkBot,PL,showTrail:()=>lrTrail()};
   window.__bcCoachContext={get S(){return S},LUMIAV,learnCoach,esc,icon,modal,save,vol};
 })();
+/* ===== au4: Aulas — trilha isométrica por curso, lição com balão do treinador, fim de aula e de curso ===== */
+const A4={cc:{base:'#e8532f',mates:'#d6455d',tat:'#3b8be0',fin:'#d29a26',peoes:'#25a58c',foco:'#8b63d9'},hint:0,rv:null,rvP:null,snap:null,snapCur:-1,sel:-1,tok:0,ranges:[],pos:{},sig:'',opT:0,clkT:0,okHead:'',inStep:0,viaClick:0,t0:0,msg:''};
+const A4ART='dev/lesson-art/icons/';
+const A4PC={K:'king',Q:'queen',R:'rook',B:'bishop',N:'knight',P:'pawn'};
+const A4STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
+const A4PAT=[0,1,2,1,0,-1,-2,-1];
+const a4An=()=>{try{return ltAnim()}catch(e){return false}};
+const a4Col=k=>A4.cc[k]||'#e8532f';
+const a4Name=()=>{const n=String(S.name||'').trim();return n&&!/^(você|jogador|convidado)$/i.test(n)?n:''};
+const a4St=id=>Math.max(0,Math.min(3,((S.lstars||{})[id])||0));
+const a4Coach=()=>{try{const c=window.bcCoachCurrent&&bcCoachCurrent();if(c)return{src:c.src(),name:c.name}}catch(e){}return{src:'av/lumi_n.webp',name:'Profa. Lumi'}};
+function a4Courses(){S.learn=S.learn||{};const out=[];LMODS.forEach(([k,n,d])=>{const L=LESSONS.map((l,i)=>({l,i})).filter(o=>lmod(o.l)===k);if(!L.length)return;out.push({k,n,d,L,u:out.length,dn:L.filter(o=>S.learn[o.l.id]).length,c:a4Col(k)})});return out}
+const a4Next=()=>{S.learn=S.learn||{};return LESSONS.findIndex(l=>!S.learn[l.id])};
+const a4Tip=l=>{let t='';try{t=ltTip(l,LMODS.find(m=>m[0]===lmod(l))||['','',''])}catch(e){t=String(l.t||'').replace(/<[^>]+>/g,'')}t=(t.split(/(?<=[.!?])\s/)[0]||'').trim();return t.length>96?t.slice(0,93).replace(/\s\S*$/,'')+'…':t};
+/* posição do conteúdo (fixo) entre o cabeçalho e a barra do app */
+function a4Rect(){const m=document.querySelector('main');if(!m)return;const r=m.getBoundingClientRect(),hd=$('#mtop'),bar=$('#bar'),D=document.documentElement.style;
+ const top=hd&&hd.offsetHeight?Math.max(0,Math.round(hd.getBoundingClientRect().bottom)):0;
+ const bh=bar&&bar.offsetHeight&&getComputedStyle(bar).position==='fixed'&&!document.body.classList.contains('a4l')?bar.offsetHeight:0;
+ D.setProperty('--a4T',top+'px');D.setProperty('--a4X',Math.round(r.left)+'px');D.setProperty('--a4W',Math.round(r.width)+'px');D.setProperty('--a4B',bh+'px')}
+function a4Sync(){const V=$('#v-aberturas'),B=document.body;const inV=typeof curView!=='undefined'&&curView==='aberturas'&&V&&!V.hidden;
+ const les=inV&&!$('#learnRun').hidden&&!!$('#a4L'),pth=inV&&!les&&!V.classList.contains('lslist')&&$('#opRun').hidden&&!!$('#lrTrail.a4t');
+ B.classList.toggle('a4l',!!les);B.classList.toggle('a4p',!!pth);if(les||pth)a4Rect();if(!les)$('.a4m')&&!inV&&$('.a4m').remove()}
+/* ---------- trilha ---------- */
+function a4Tile(cls,st,inner,lab,data){return `<button type="button" class="a4-t ${cls}" ${data} style="${st}" aria-label="${esc(lab)}"><svg class="a4-tb" viewBox="0 0 100 78" aria-hidden="true"><use href="#a4tile"/></svg><span class="a4-ti" aria-hidden="true">${inner}</span><i class="a4-hit"></i></button>`}
+function a4Trail(force){const V=$('#v-aberturas');if(!V)return;let T=$('#lrTrail');
+ if(!T){V.insertAdjacentHTML('afterbegin','<button class="btn sm lt-back" id="ltBack" type="button">'+icon('arrow-left')+'Trilha</button><div id="lrTrail"></div>');T=$('#lrTrail');$('#ltBack').onclick=()=>{V.classList.remove('lslist');snd('click');a4Trail(1)}}
+ if(!$('#a4defs'))document.body.insertAdjacentHTML('beforeend','<svg id="a4defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="a4tile" viewBox="0 0 100 78"><path class="r" d="M50 60 97 32.5V45.5L50 73Z"/><path class="l" d="M3 32.5 50 60V73L3 45.5Z"/><path class="t" d="M50 5 97 32.5 50 60 3 32.5Z"/><path class="e" d="M50 11 86.5 32.5 50 54 13.5 32.5Z"/></symbol></defs></svg>');
+ S.learn=S.learn||{};const sig=LESSONS.map(l=>S.learn[l.id]?1:0).join('')+'|'+innerWidth+'x'+innerHeight+'|'+Object.keys(S.lstars||{}).length;
+ if(!force&&T.classList.contains('a4t')&&A4.sig===sig&&!A4.snap&&T.querySelector('.a4-t')){a4Sync();return}
+ A4.sig=sig;const tk=++A4.tok;const C=a4Courses(),nx=a4Next(),N=LESSONS.length,dnT=LESSONS.filter(l=>S.learn[l.id]).length,stT=LESSONS.reduce((a,l)=>a+(S.learn[l.id]?a4St(l.id):0),0);
+ const co=a4Coach(),cur=nx<0?null:LESSONS[nx];
+ const msg=A4.msg||(cur?(dnT?`Próxima aula: <b>${esc(cur.n)}</b>. ${esc(a4Tip(cur))}`:`Vamos começar do zero: <b>${esc(cur.n)}</b>. ${esc(a4Tip(cur))}`):'Você concluiu todas as aulas. Toque numa aula para revisar e buscar as 3 estrelas.');A4.msg='';
+ T.className='a4t';T._away=0;
+ T.innerHTML=`<div class="a4-tint" aria-hidden="true"></div><section class="a4-main" aria-label="Trilha de aulas">
+ <header class="a4-h"><span class="a4-hi">${icon('graduation-cap')}</span><b>Aulas</b><span class="a4-hp" title="Estrelas conquistadas"><i>${A4STAR}</i>${stT}<small>/${N*3}</small></span><span class="a4-hp" title="Aulas concluídas">${icon('check')}${dnT}<small>/${N}</small></span></header>
+ <div class="a4-co"><img src="${co.src}" alt="${esc(co.name)}" width="52" height="52" decoding="async"><p class="a4-bub" aria-live="polite"><span>${msg}</span></p></div>
+ <div class="a4-sc" id="a4Sc" tabindex="-1"><div class="a4-pth" id="a4P"></div></div>
+ <div class="a4-cn" id="a4Cn" aria-hidden="true"><small></small><b></b></div>
+ <footer class="a4-f"><button type="button" class="a4-ls" id="a4Ls" aria-label="Lista de aulas" title="Lista de aulas">${icon('list')}</button><button type="button" class="a4-go" id="a4Go">${!cur?'Revisar aulas':dnT?'Próxima aula':'Começar'}</button></footer></section>
+ <aside class="a4-pv" id="a4Pv" aria-label="Prévia da aula"><div class="a4-pvb"><div class="lt-bd" id="ltBd"></div></div><div class="a4-pvc" id="a4Pvc"></div></aside>`;
+ a4Sync();
+ const sc=$('#a4Sc'),P=$('#a4P');const W=Math.max(300,sc.clientWidth||360),desk=T.offsetWidth>=760;
+ /* tabuleiro de prévia só no PC */
+ if(desk){const bd=$('#ltBd');try{if(!LTB){LTB=mkBoard(bd,{static:true});LTB._h=bd}else bd.replaceWith(LTB._h);LTB._h.classList.add('lt-bd');auStars(LTB,LTB._h)}catch(e){console.warn(e)}}
+ const TW=Math.round(Math.max(76,Math.min(104,W*.25))),dx=Math.max(34,Math.min(TW*.68,(W-TW-24)/4)),dy=Math.round(TW*.56),cx=Math.round(W/2),TH=TW*.78;
+ let y=24,g=0,h='';const pos={},ranges=[],prev=A4.snap,newly=prev?LESSONS.map((l,i)=>i).filter(i=>S.learn[LESSONS[i].id]&&!prev[LESSONS[i].id]):[];
+ const anim=a4An()&&newly.length===1,j0=anim?newly[0]:-1,oldCur=A4.snapCur;A4.snap=null;
+ const deco=['R','N','B','Q','K','P'];let di=0;
+ C.forEach((c,ci)=>{const y0=y,all=c.dn===c.L.length,lock=!c.dn&&ci>0&&C[ci-1].dn<C[ci-1].L.length&&!c.L.some(o=>o.i===nx);
+  h+=`<div class="a4-cb${all?' ok':''}${lock?' lk':''}" data-u="${ci}" style="top:${y}px;--c:${c.c}"><span class="a4-cbi">${all?icon('check'):lock?icon('lock'):`<b>${ci+1}</b>`}</span><span class="a4-cbt"><small>Curso ${ci+1}</small><b>${esc(c.n)}</b></span><em>${c.dn}/${c.L.length}</em></div>`;
+  y+=Math.round(56+TW*1.2);
+  const items=c.L.map(o=>({...o,rv:0})).concat([{rv:1}]);
+  items.forEach(o=>{const p=A4PAT[g%8],x=Math.round(cx+p*dx);g++;
+   if(Math.abs(p)===2&&W>=330){const k=deco[di++%deco.length],dw=Math.round(TW*.5);h+=`<span class="a4-dc" style="left:${Math.round(cx-p*dx*.95-dw/2)}px;top:${Math.round(y-dw*1.25)}px;width:${dw}px;height:${Math.round(dw*1.2)}px"><img src="${A4ART}piece-${A4PC[k]}.webp" alt="" decoding="async" loading="lazy"></span>`}
+   const st=`left:${x-TW/2}px;top:${Math.round(y-TH*.42)}px;width:${TW}px;height:${Math.round(TH)}px`;
+   if(o.rv){const ok=!!(S.a4rv||{})[c.k],on=c.dn>=2;h+=a4Tile((ok?'s-done':on?'s-rv':'s-fut')+' rvt',st+';--c:'+c.c,icon(on||ok?'rotate-ccw':'lock'),`Revisão do curso ${c.n}`,`data-rv="${ci}" data-x="${x}" data-y="${y}"`);
+    if(ok){const s=(S.a4rv||{})[c.k];h+=`<span class="a4-st" style="left:${x}px;top:${Math.round(y+TH*.5)}px">${[0,1,2].map(q=>`<i class="${q<s?'on':''}">${A4STAR}</i>`).join('')}</span>`}pos['r'+ci]=[x,y];return}
+   const{l,i}=o,dn=!!S.learn[l.id],cu=i===nx,p2=EMBEDPIECES[l.p]?l.p:'wP';let cls=dn?'s-done':cu?'s-cur':'s-fut';
+   if(i===j0)cls+=' a4-pre';if(anim&&cu&&oldCur!==nx)cls+=' a4-wait';
+   h+=a4Tile(cls,st+';--c:'+c.c,`<i class="a4-ic lq-i${p2}"></i>`,`${l.n}, ${dn?'concluída':cu?'próxima aula':'ainda não feita'}`,`data-lt="${i}" data-x="${x}" data-y="${y}"`);
+   if(dn){const s=a4St(l.id);h+=`<span class="a4-st${i===j0?' a4-pop':''}" style="left:${x}px;top:${Math.round(y+TH*.5)}px">${[0,1,2].map(q=>`<i class="${q<s?'on':''}">${A4STAR}</i>`).join('')}</span>`}
+   pos[i]=[x,y];y+=dy});
+  y+=Math.round(dy*.9);ranges.push([y0,y,c])});
+ const curP=nx>=0?pos[nx]:null,fromP=anim&&oldCur>=0&&pos[oldCur]&&oldCur!==nx?pos[oldCur]:curP;
+ if(curP)h+=`<div class="a4-tok${anim&&fromP!==curP?' a4-wait':''}" id="a4Tok" style="left:${fromP[0]}px;top:${fromP[1]}px;--h:${Math.round(TW*.62)}px"><span class="a4-nx">Seguinte</span><img src="${A4ART}piece-pawn.webp" alt="" decoding="async"></div>`;
+ P.style.height=(y+40)+'px';P.innerHTML=h;A4.pos=pos;A4.ranges=ranges;A4.TW=TW;A4.sel=-1;
+ const ctr=(p,sm)=>{if(!p)return;const t=Math.max(0,p[1]-sc.clientHeight*.5);if(sm&&a4An())sc.scrollTo({top:t,behavior:'smooth'});else sc.scrollTop=t};
+ ctr(fromP||pos[j0]||(nx<0?[0,y]:null),false);a4Spy();
+ sc.onscroll=()=>{if(sc._r)return;sc._r=requestAnimationFrame(()=>{sc._r=0;a4Spy()})};
+ /* animação de progresso: a casa feita se pinta, as estrelas surgem, o peão pula para a próxima */
+ if(anim){const done=P.querySelector('.a4-pre'),wt=P.querySelector('.a4-t.a4-wait'),tokE=$('#a4Tok');
+  setTimeout(()=>{if(tk!==A4.tok)return;done&&done.classList.replace('a4-pre','a4-unl');snd('pop')},350);
+  if(tokE&&fromP!==curP)setTimeout(()=>{if(tk!==A4.tok)return;const ddx=curP[0]-fromP[0],ddy=curP[1]-fromP[1],K=[];for(let s=0;s<=8;s++){const u=s/8;K.push({transform:`translate(${(ddx*u).toFixed(1)}px,${(ddy*u-Math.sin(Math.PI*u)*Math.max(46,A4.TW*.6)).toFixed(1)}px)`})}
+   ctr(curP,true);const a=tokE.animate(K,{duration:620,easing:'cubic-bezier(.45,.05,.35,1)'});const fin=()=>{if(tk!==A4.tok||!tokE.isConnected)return;tokE.style.left=curP[0]+'px';tokE.style.top=curP[1]+'px';tokE.classList.remove('a4-wait');wt&&wt.classList.remove('a4-wait');snd('move')};a.onfinish=fin;a.oncancel=fin},1150);
+  else{tokE&&tokE.classList.remove('a4-wait');wt&&wt.classList.remove('a4-wait')}
+  setTimeout(()=>{if(tk===A4.tok)a4CourseCheck(j0)},2100)}
+ else{if(newly.length)a4CourseCheck(newly[newly.length-1])}
+ a4Sel(desk?(nx<0?0:nx):-1,false);
+ T.onclick=a4Click;
+ sc.onkeydown=e=>{const b=e.target.closest('.a4-t');if(!b||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const L=[...P.querySelectorAll('.a4-t')],k=L.indexOf(b)+(e.key==='ArrowDown'?1:-1);if(L[k]){L[k].focus({preventScroll:true});const p=[+L[k].dataset.x,+L[k].dataset.y];ctr(p,true)}};
+ if(desk){let ht=0;P.onmouseover=e=>{const b=e.target.closest('.a4-t[data-lt]');clearTimeout(ht);if(b)ht=setTimeout(()=>a4Prev(+b.dataset.lt),110)};P.onmouseleave=()=>{clearTimeout(ht);ht=setTimeout(()=>a4Prev(A4.sel>=0?A4.sel:Math.max(0,a4Next())),200)}}}
+function a4Spy(){const sc=$('#a4Sc'),cn=$('#a4Cn'),T=$('#lrTrail');if(!sc||!cn)return;const m=sc.scrollTop+sc.clientHeight*.55;let r=A4.ranges[0];for(const q of A4.ranges)if(q[0]<=m)r=q;if(!r)return;const c=r[2];
+ if(cn.dataset.k!==c.k){cn.dataset.k=c.k;cn.querySelector('small').textContent=`Curso ${c.u+1} · ${c.dn}/${c.L.length} aulas`;cn.querySelector('b').textContent=c.n;T.style.setProperty('--c',c.c)}}
+function a4Click(e){const T=$('#lrTrail');if(e.target.closest('#a4Ls')){snd('click');a4Pop(-1);const V=$('#v-aberturas');V.classList.add('lslist');try{lessonList()}catch(x){}a4Sync();window.scrollTo(0,0);return}
+ if(e.target.closest('#a4Go')){snd('click');const nx=a4Next();a4OpenL(nx<0?0:nx);return}
+ const g=e.target.closest('[data-a4go]');if(g){snd('click');const v=g.dataset.a4go;if(v[0]==='r')a4Review(+v.slice(1));else a4OpenL(+v);return}
+ const b=e.target.closest('.a4-t');if(b){const k=b.dataset.rv!=null?'r'+b.dataset.rv:+b.dataset.lt;if(A4.sel===k&&!(typeof k==='string'&&b.classList.contains('s-fut'))){snd('click');if(typeof k==='string')a4Review(+k.slice(1));else a4OpenL(k);return}snd('click');a4Sel(k,true);return}
+ if(!e.target.closest('.a4-pop'))a4Sel(-1,false)}
+function a4OpenL(i){const t=performance.now();if(t-A4.opT<500)return;A4.opT=t;lrOpen(i)}
+function a4Sel(k,user){const P=$('#a4P');if(!P)return;P.querySelectorAll('.a4-t.sel').forEach(x=>x.classList.remove('sel'));a4Pop(-1);A4.sel=k;if(k===-1||k==null)return;
+ const b=typeof k==='string'?P.querySelector(`[data-rv="${k.slice(1)}"]`):P.querySelector(`[data-lt="${k}"]`);if(!b)return;b.classList.add('sel');
+ const desk=$('#lrTrail').offsetWidth>=760;if(desk){if(typeof k==='number')a4Prev(k,1);else a4PrevRv(+k.slice(1));return}if(user)a4Pop(k,b)}
+function a4Info(k){const C=a4Courses();if(typeof k==='string'){const c=C[+k.slice(1)],ok=(S.a4rv||{})[c.k],on=c.dn>=2;
+  return{pc:`<span class="a4-pc${ok?' ok':on?' nx':''}">${ok?icon('check')+'Revisada':'Revisão'}</span>`,ti:'Revisão: '+c.n,tx:on?'Cinco desafios misturados das aulas que você já fez neste curso. Cada dica custa uma estrela.':'Conclua pelo menos duas aulas deste curso para liberar a revisão.',mt:on?'5 desafios · ~4 min':`${c.dn}/2 aulas`,bt:on?(ok?'Revisar de novo':'Começar revisão'):'',go:'r'+c.u,c:c.c}}
+ const l=LESSONS[k],dn=!!S.learn[l.id],nx=a4Next(),c=C.find(q=>q.k===lmod(l));let st=[];try{st=lrSteps(l)}catch(e){}const E=st.filter(s=>s.ex).length,s=a4St(l.id);
+ return{pc:`<span class="a4-pc${dn?' ok':k===nx?' nx':''}">${dn?`<i class="a4-mst">${[0,1,2].map(q=>`<i class="${q<s?'on':''}">${A4STAR}</i>`).join('')}</i>Concluída`:k===nx?'Próxima aula':`Aula ${c.L.findIndex(o=>o.i===k)+1} de ${c.L.length}`}</span>`,ti:l.n,tx:a4Tip(l),mt:`${E||1} ${E>1?'desafios':'desafio'} · ~${lqMin(l)} min · +${ltXP(l)} XP`,bt:dn?(s<3?'Buscar 3 estrelas':'Revisar'):k===nx?'Começar':'Pular para cá',go:String(k),c:c.c}}
+function a4Pop(k,b){document.querySelectorAll('.a4-pop').forEach(x=>x.remove());if(k===-1||!b)return;const P=$('#a4P'),sc=$('#a4Sc'),I=a4Info(k),x=+b.dataset.x,y=+b.dataset.y,W=P.clientWidth,pw=Math.min(300,W-24);
+ const d=document.createElement('div');d.className='a4-pop';d.setAttribute('role','dialog');d.setAttribute('aria-label',I.ti);d.style.setProperty('--c',I.c);
+ const up=y-sc.scrollTop>sc.clientHeight*.52;const lf=Math.max(12,Math.min(W-pw-12,x-pw/2));d.style.cssText+=`;left:${lf}px;width:${pw}px;${up?`bottom:${P.offsetHeight-(y-A4.TW*.38)}px`:`top:${Math.round(y+A4.TW*.52)}px`};--ax:${x-lf}px`;d.classList.add(up?'up':'dn');
+ d.innerHTML=`${I.pc}<b>${esc(I.ti)}</b><p>${esc(I.tx)}</p><div class="a4-pf"><span>${I.mt}</span>${I.bt?`<button type="button" class="a4-pg" data-a4go="${I.go}">${I.bt}</button>`:''}</div>`;
+ P.appendChild(d);if(a4An())d.animate([{opacity:0,transform:`translateY(${up?6:-6}px)`},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});
+ requestAnimationFrame(()=>{if(!d.isConnected)return;const r=d.getBoundingClientRect(),Q=sc.getBoundingClientRect();if(r.bottom>Q.bottom-8)sc.scrollBy({top:r.bottom-Q.bottom+16,behavior:'smooth'});else if(r.top<Q.top+8)sc.scrollBy({top:r.top-Q.top-16,behavior:'smooth'})})}
+function a4Prev(i,an){const pc=$('#a4Pvc');if(!pc||!LESSONS[i])return;const I=a4Info(i);pc.style.setProperty('--c',I.c);
+ pc.innerHTML=`${I.pc}<b>${esc(I.ti)}</b><p>${esc(I.tx)}</p><div class="a4-pf"><span>${I.mt}</span><button type="button" class="a4-pg" data-a4go="${I.go}">${I.bt}</button></div>`;
+ if(LTB&&LTB._p!==i){LTB._p=i;try{ltShow(i,an?2:1)}catch(e){}}}
+function a4PrevRv(u){const pc=$('#a4Pvc');if(!pc)return;const I=a4Info('r'+u);pc.style.setProperty('--c',I.c);pc.innerHTML=`${I.pc}<b>${esc(I.ti)}</b><p>${esc(I.tx)}</p><div class="a4-pf"><span>${I.mt}</span>${I.bt?`<button type="button" class="a4-pg" data-a4go="${I.go}">${I.bt}</button>`:''}</div>`}
+/* curso concluído: estrela grande e próximo curso */
+function a4CourseCheck(i){const l=LESSONS[i];if(!l)return;const k=lmod(l),C=a4Courses(),c=C.find(q=>q.k===k);if(!c||c.dn<c.L.length)return;S.a4cc=S.a4cc||{};if(S.a4cc[k])return;S.a4cc[k]=1;save();
+ const T=$('#lrTrail');if(!T||!T.classList.contains('a4t'))return;const nc=C[c.u+1];const o=document.createElement('div');o.className='a4cc';o.style.setProperty('--c',c.c);o.setAttribute('role','dialog');o.setAttribute('aria-label','Curso concluído');
+ o.innerHTML=`<div class="a4cc-in"><div class="a4cc-st"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="a" d="M60 8l15.6 31.6 34.9 5.1-25.2 24.6 5.9 34.7L60 87.6 28.8 104l5.9-34.7L9.5 44.7l34.9-5.1z"/><path class="b" d="M60 8l15.6 31.6 34.9 5.1L60 60z"/><path class="c" d="M60 60l31.2 44-31.2-16.4z"/></svg></div><small>Você completou</small><h2>${esc(c.n)}</h2><p>${c.L.length} aulas concluídas. ${nc?`Próximo curso: <b>${esc(nc.n)}</b>.`:'Era o último curso da trilha.'}</p><button type="button" class="a4-go" data-cc="go">${nc?'Próximo curso':'Ver a trilha'}</button><button type="button" class="a4cc-x" data-cc="x">Fechar</button></div>`;
+ T.appendChild(o);snd('win');o.onclick=e=>{const b=e.target.closest('[data-cc]');if(!b)return;snd('click');o.classList.add('out');setTimeout(()=>o.remove(),200);
+  if(b.dataset.cc==='go'&&nc){const cb=$(`.a4-cb[data-u="${nc.u}"]`),sc=$('#a4Sc');if(cb&&sc)sc.scrollTo({top:Math.max(0,parseFloat(cb.style.top)-24),behavior:a4An()?'smooth':'auto'});const f=nc.L.find(q=>!S.learn[q.l.id])||nc.L[0];setTimeout(()=>a4Sel(f.i,true),a4An()?420:0)}};
+ setTimeout(()=>{const g=o.querySelector('.a4-go');g&&g.focus({preventScroll:true})},50)}
+/* ---------- revisão do curso: desafios misturados + perguntas geradas ---------- */
+function a4Seed(s){let x=s|0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return((x>>>0)%1e6)/1e6}}
+function a4Reach(p,sq){const f=FILES.indexOf(sq[0]),r=+sq[1]-1,O=[[1,0],[-1,0],[0,1],[0,-1]],D=[[1,1],[1,-1],[-1,1],[-1,-1]],J=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+ const dirs=p==='R'?O:p==='B'?D:p==='Q'?O.concat(D):p==='K'?O.concat(D):J,max=p==='K'||p==='N'?1:8,out=[];for(const[a,b]of dirs){let x=f+a,y=r+b,n=0;while(x>=0&&x<8&&y>=0&&y<8&&n<max){out.push(FILES[x]+(y+1));x+=a;y+=b;n++}}return out}
+function a4RvSteps(c){const R=a4Seed(Date.now()/864e5|0^c.u*977),pool=[];
+ c.L.filter(o=>S.learn[o.l.id]).forEach(o=>{let st=[];A4.rvOff=1;try{st=lrSteps(o.l)}catch(e){}A4.rvOff=0;st.forEach(s=>{if(!s.ex)return;const L=o.l,b={...s,ex:{...s.ex},k:'Revisão',ok:s.ok||L.ok,flip:s.flip!=null?s.flip:L.flip};
+  if(s.fen||L.fen){b.fen=s.fen||L.fen}else{b.P={...(s.P||L.P||{})};b.stars=[...(s.stars||L.stars||[])]}
+  b.t=`<b>${esc(L.n)}.</b> `+String(s.t||'').replace(/^(Agora é com você\.|Sua vez\.)\s*/i,'');pool.push(b)})});
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ let pick=[],ns=0;for(const s of pool){if(s.ex.goal==='stars'){if(ns)continue;ns=1}pick.push(s);if(pick.length>=4)break}
+ if(c.k==='base'||pick.length<4){const T=[['R','a torre','sozinha'],['B','o bispo','sozinho'],['N','o cavalo','sozinho'],['Q','a dama','sozinha'],['K','o rei','sozinho']][Math.floor(R()*5)],sq=FILES[1+Math.floor(R()*6)]+(2+Math.floor(R()*5)),ds=a4Reach(T[0],sq),n=ds.length;
+  let op=[n,n+2,Math.max(1,n-3),n+5].filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);for(let i=op.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[op[i],op[j]]=[op[j],op[i]]}const hl={};ds.forEach(d=>hl[d]='dst');hl[sq]='pul';
+  pick.push({k:'Pergunta',P:{[sq]:'w'+T[0]},stars:[],hl:{[sq]:'pul'},t:`Olhe ${T[1]} em <b>${sq}</b>, ${T[2]} no tabuleiro.`,ex:{goal:'choice',q:`Quantas casas ${T[1]} em ${sq} ataca?`,opts:op.map(v=>v+' casas'),ans:op.indexOf(n),hint:'Conte direção por direção, até a borda do tabuleiro.',show:{hl}},ok:`<b>${n} casas.</b> Os pontos mostram todas elas. Peças no centro alcançam mais casas.`})}
+ pick=pick.slice(0,5);if(!pick.length)return null;const f=pick[0];
+ return [{k:'Revisão',t:`Revisão de <b>${esc(c.n)}</b>: ${pick.length} desafios das aulas que você já fez, misturados. Cada dica custa uma estrela.`,...(f.fen?{fen:f.fen}:{P:{...f.P},stars:[]}),flip:f.flip},...pick]}
+function a4Review(u){const c=a4Courses()[u];if(!c||c.dn<2){toast('Revisão bloqueada','Conclua duas aulas deste curso primeiro.','info');return}const st=a4RvSteps(c);if(!st)return;const o=c.L.find(q=>S.learn[q.l.id]);A4.rvP={u,k:c.k,n:c.n,i:o.i,steps:st};a4OpenL(o.i)}
+/* ---------- lição ---------- */
+function a4Shell(){let L=$('#a4L');if(L)return L;const R=$('#learnRun');if(!R)return null;L=document.createElement('div');L.id='a4L';
+ L.innerHTML=`<header class="a4l-h"><button type="button" class="a4l-ib" id="a4Bk" aria-label="Voltar para a trilha" title="Voltar para a trilha">${icon('arrow-left')}</button><div class="a4l-tt"><small id="a4Ks"></small><b id="a4Tt"></b></div><span id="a4Ck"></span><button type="button" class="a4l-ib" id="a4Sd" aria-label="Voz do treinador" title="Voz do treinador">${icon('volume-2')}</button></header>
+ <div class="a4l-co" id="a4Co"></div><div class="a4l-bd" id="a4Bd"></div>
+ <div class="a4l-p" id="a4Pn"><div class="a4l-q" id="a4Q"></div><div class="a4l-pg"><span id="a4Dn"></span><div class="a4l-bar"><i id="a4Br"></i></div><span class="a4l-gem" id="a4Gm" title="Estrelas possíveis"></span></div><div class="a4l-bt" id="a4Bt"></div></div>`;
+ R.appendChild(L);const mv=(s,t)=>{const e=$(s);if(e)$(t).appendChild(e)};
+ mv('#learnCoach','#a4Co');const bw=$('#bLearn')&&$('#bLearn').closest('.boardwrap');bw&&$('#a4Bd').appendChild(bw);mv('#lrQ','#a4Q');mv('#learnBtns','#a4Bt');mv('#lrClock','#a4Ck');
+ const cb=$('#learnCoach .cb');if(cb&&!cb.querySelector('.a4-tk')){const t=document.createElement('div');t.className='a4-tk';t.innerHTML='<i class="a4-ckb"></i><span></span>';cb.prepend(t)}
+ $('#a4Bk').onclick=()=>{snd('click');a4Back()};$('#a4Sd').onclick=()=>{const m=$('#lvM');if(m)m.click();a4SndUI()};
+ /* toques rápidos: o mesmo botão não dispara duas vezes (pulava etapas) */
+ $('#a4Bt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=performance.now();if(t-A4.clkT<420){e.stopPropagation();e.preventDefault();return}A4.clkT=t;if(b.id==='lrNx'&&LR.si>=LR.S.length-1)A4.viaClick=1},true);
+ a4SndUI();return L}
+function a4SndUI(){const b=$('#a4Sd');if(!b)return;let on=true;try{on=lvOn()}catch(e){}b.innerHTML=icon(on?'volume-2':'volume-x');b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on?'true':'false')}
+function a4Back(){$('.a4m')&&$('.a4m').remove();const b=$('#learnBack');if(b)b.click();A4.rv=null}
+function a4Fit(){const L=$('#a4L');if(!L||$('#learnRun').hidden)return;a4Rect();const bw=$('#a4Bd .boardwrap');if(!bw)return;const W=L.clientWidth,H=L.clientHeight;if(!W||!H)return;const desk=W>=860&&W/H>1.15;L.classList.toggle('dk',desk);
+ let s;if(desk){const pw=Math.round(Math.min(460,Math.max(360,W*.34)));L.style.setProperty('--pw',pw+'px');s=Math.min(H-48,W-pw-72,920);s=Math.max(200,Math.floor(s/8)*8);L.style.paddingTop=L.style.paddingBottom=Math.max(24,Math.floor((H-s)/2))+'px'}
+ else{L.style.paddingTop=L.style.paddingBottom='';const pn=$('#a4Pn'),cs=getComputedStyle(pn),kids=[...pn.children].filter(k=>k.offsetHeight);let need=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+kids.reduce((a,k)=>a+k.offsetHeight,0)+Math.max(0,kids.length-1)*parseFloat(cs.rowGap||10);
+  need=Math.max(need,118);const hh=L.querySelector('.a4l-h').offsetHeight,coMin=H<700?78:96;s=Math.min(W,H-hh-need-coMin)}
+ s=Math.max(200,Math.floor(s/8)*8);if(bw._a4!==s){bw._a4=s;bw.style.setProperty('width',s+'px','important');bw.style.setProperty('height',s+'px','important');try{bLearn.render()}catch(e){}}}
+const a4FitQ=()=>{cancelAnimationFrame(A4.fr);A4.fr=requestAnimationFrame(()=>{try{a4Fit()}catch(e){}})};
+function a4Kind(st){if(!st)return['',''];const ex=st.ex;if(ex){if(ex.goal==='choice')return['q','Pergunta'];if(ex.goal==='stars')return['x','Pegue todas as estrelas'];if(ex.goal==='capture')return['x','Capture as peças pretas'];
+  let w='w';try{if(LR.c)w=LR.c.turn();else if(st.fen)w=st.fen.split(' ')[1]||'w'}catch(e){}return['x',w==='b'?'Jogam as pretas':'Jogam as brancas']}
+ return['i',st.k||lrKind(st)]}
+function a4Head(mode,txt){const c=$('#learnCoach');if(!c)return;const tk=c.querySelector('.a4-tk');if(!tk)return;const st=LR.S&&LR.S[LR.si];let[k,t]=a4Kind(st);
+ if(mode==='ok'){k='ok';t=txt||'Correto'}else if(mode==='no'){k='no';t=txt||'Incorreto'}else if(mode==='hint'){k='hint';t='Dica'}else if(mode==='fin'){k='ok';t=txt||'Aula concluída'}
+ c.dataset.a4=k;tk.querySelector('span').innerHTML=t;tk.querySelector('i').innerHTML=k==='ok'?icon('check'):k==='no'?icon('x'):k==='hint'?icon('lightbulb'):k==='q'?icon('circle-help'):k==='i'?icon(st&&(st.mv||st.ar)?'play':'book-open'):''}
+function a4Prog(){const N=LR.S?LR.S.length:1,E=(LR.S||[]).filter(s=>s.ex).length,si=LR.si||0,d=LR.fin?N:si+(LR.solved?1:0);
+ const e=(LR.S||[]).slice(0,si+1).filter(s=>s.ex).length,cur=LR.S&&LR.S[si]&&LR.S[si].ex;const dn=$('#a4Dn');if(!dn)return;
+ dn.innerHTML=LR.fin?'<b>Aula concluída</b>':E?`<b>Desafio ${Math.max(1,cur?e:Math.min(E,e+1))}/${E}</b>`:`<b>Etapa ${si+1}/${N}</b>`;
+ $('#a4Br').style.width=Math.round(d*100/N)+'%';const g=a4Potential();$('#a4Gm').innerHTML=`${A4STAR}<b>${g}</b>`;$('#a4Gm').dataset.n=g}
+function a4Mist(){return Math.max(0,(LR.tt||0)+(LR.solved?0:(LR.tries||0))-A4.hint)}
+function a4Potential(){return Math.max(1,3-Math.min(2,A4.hint)-(a4Mist()>=3?1:0))}
+function a4Title(){const L=LESSONS[LR.i];if(!L)return;const c=a4Courses().find(q=>q.k===lmod(L));if(A4.rv){$('#a4Tt').textContent='Revisão: '+A4.rv.n;$('#a4Ks').textContent=`Curso ${c.u+1} · ${c.n}`}
+ else{$('#a4Tt').textContent=L.n;$('#a4Ks').textContent=`${c.n} · Aula ${c.L.findIndex(o=>o.i===LR.i)+1} de ${c.L.length}`}$('#a4L').style.setProperty('--c',c.c)}
+function a4Btns(){const B=$('#learnBtns');if(!B)return;const nx=$('#lrNx');if(nx){const last=LR.si>=LR.S.length-1;nx.innerHTML=(last?'Encerrar':'Seguinte')+icon(last?'check':'arrow-right')}
+ const h=$('#lrHint');if(h&&!h.querySelector('em')&&A4.hint<2)h.insertAdjacentHTML('beforeend',`<em class="a4-cost" title="Cada dica custa uma estrela">−1${A4STAR}</em>`);
+ B.classList.toggle('a4-one',B.children.length===1);a4FitQ()}
+/* fim de aula: cartão central */
+function a4Fin(L,xp,st,sec){$('.a4m')&&$('.a4m').remove();const c=a4Courses().find(q=>q.k===lmod(L)),nm=a4Name(),rv=A4.rv;let sk=0;try{sk=streak()}catch(e){}
+ const E=LR.S.filter(s=>s.ex).length,mm=Math.floor(sec/60),ss=sec%60;
+ const o=document.createElement('div');o.className='a4m';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',rv?'Revisão concluída':'Aula concluída');o.style.setProperty('--c',c.c);
+ o.innerHTML=`${sk>=2?`<div class="a4m-sk">${icon('flame')}<b>${sk} dias consecutivos!</b></div>`:''}<div class="a4m-c"><div class="a4m-ic"><svg viewBox="0 0 100 78" aria-hidden="true"><use href="#a4tile"/></svg><span>${icon(rv?'rotate-ccw':'graduation-cap')}</span></div>
+ <h2>${rv?'Revisão concluída!':'Aula concluída!'}</h2><p>${rv?`Bom trabalho${nm?', '+esc(nm):''}. O curso <b>${esc(rv.n)}</b> está fresco na cabeça.`:`Bom trabalho${nm?', '+esc(nm):''}. Você dominou <b>${esc(L.n)}</b>.`}</p>
+ <div class="a4m-st">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="--i:${i}">${A4STAR}</i>`).join('')}</div>
+ <p class="a4m-why">${st===3?'Sem dicas e sem tropeços. Perfeito.':A4.hint?`Você usou ${A4.hint} ${A4.hint>1?'dicas':'dica'}. Refaça sem dicas para as 3 estrelas.`:'Alguns tropeços no caminho. Refaça para buscar as 3 estrelas.'}</p>
+ <dl><div><dd>${E}</dd><dt>Desafios</dt></div><div><dd>${A4.hint}</dd><dt>Dicas</dt></div><div><dd>${mm?mm+'m'+String(ss).padStart(2,'0'):ss+'s'}</dd><dt>Tempo</dt></div><div><dd>${xp?'+'+xp:'—'}</dd><dt>XP</dt></div></dl>
+ <button type="button" class="a4-go" data-m="go">Encerrar</button><button type="button" class="a4m-x" data-m="re">${icon('rotate-ccw')}${rv?'Refazer revisão':'Repetir aula'}</button></div>`;
+ document.body.appendChild(o);fillIcons&&fillIcons(o);const tk=A4.tok;
+ o.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;snd('click');const k=b.dataset.m;o.remove();if(k==='re'){if(rv){A4.rvP={...rv,steps:a4RvSteps(a4Courses()[rv.u])||rv.steps};a4OpenL(rv.i)}else a4OpenL(LR.i)}else a4Back()};
+ o.addEventListener('keydown',e=>{if(e.key==='Escape'){o.remove();a4Back()}});
+ [0,1,2].forEach(i=>i<st&&setTimeout(()=>{if(o.isConnected)snd('pop')},380+i*170));setTimeout(()=>{const g=o.querySelector('.a4-go');g&&g.focus({preventScroll:true})},60)}
+function a4Init(){
+ /* layout: a lição não usa o travamento antigo (painel lateral); usa a casca própria */
+ {const _t=layTarget;layTarget=function(){const r=_t.apply(this,arguments);if(r[0]==='lesson'&&$('#a4L')&&!$('#learnRun').hidden)return['',null];return r}}
+ lrTrail=a4Trail;
+ lrEndCard=function(){};
+ {const _c=confetti;confetti=function(){try{if(curView==='aberturas')return}catch(e){}return _c.apply(this,arguments)}}
+ {const _s=lrSteps;lrSteps=function(L){if(A4.rv&&!A4.rvOff&&LESSONS[A4.rv.i]===L)return A4.rv.steps;return _s.apply(this,arguments)}}
+ {const _o=lrOpen;lrOpen=function(i){$('.a4m')&&$('.a4m').remove();document.querySelectorAll('.a4cc').forEach(x=>x.remove());A4.rv=A4.rvP||null;A4.rvP=null;A4.hint=0;A4.viaClick=0;A4.okHead='';A4.t0=Date.now();
+  if(!A4.snap){A4.snap={...(S.learn||{})};A4.snapCur=a4Next()}A4.tok++;a4Shell();const r=_o.apply(this,arguments);try{a4Title();a4Sync();a4Fit();requestAnimationFrame(a4Fit);a4Prog()}catch(e){console.warn(e)}return r}}
+ {const _b=$('#learnBack');if(_b){const f=_b.onclick;_b.onclick=function(){$('.a4m')&&$('.a4m').remove();const r=f&&f.apply(this,arguments);A4.rv=null;a4Sync();return r}}}
+ {const _st=lrStep;lrStep=function(){A4.inStep=1;let r;try{r=_st.apply(this,arguments)}finally{A4.inStep=0}try{a4Head('');a4Prog();a4FitQ()}catch(e){}return r}}
+ {const _p=lrProg;lrProg=function(){const r=_p.apply(this,arguments);try{a4Prog()}catch(e){}return r}}
+ {const _b=lrBtns;lrBtns=function(){const r=_b.apply(this,arguments);try{a4Btns()}catch(e){}return r}}
+ {const _q=lrQ;lrQ=function(ex){const r=_q.apply(this,arguments);try{if(ex){a4Head('');const el=$('#lrQ');el.querySelectorAll('.lqo .btn').forEach((b,i)=>{if(!b.querySelector('.a4-ol'))b.insertAdjacentHTML('afterbegin',`<span class="a4-ol">${'ABCDE'[i]}</span>`)})}a4FitQ()}catch(e){}return r}}
+ {const _h=lrHint;lrHint=function(){if(LR.ex&&!LR.solved&&A4.hint<9){A4.hint++;try{a4Btns()}catch(e){}}const r=_h.apply(this,arguments);try{a4Head('hint');a4Prog();const h=$('#lrHint em');if(h&&A4.hint>=2)h.remove()}catch(e){}return r}}
+ {const _sv=lrSolved;lrSolved=function(m){let t='Correto';try{const ex=LR.ex;if(m&&m.san)t=`${m.san} é correto`;else if(ex&&ex.goal==='choice')t='Resposta certa';else if(ex&&ex.goal==='stars')t='Todas as estrelas';else if(ex&&ex.goal==='capture')t='Todas capturadas'}catch(e){}A4.okHead=t;const r=_sv.apply(this,arguments);try{a4Head('ok',t);a4Prog()}catch(e){}A4.okHead='';return r}}
+ {const _mv=lrMove;lrMove=function(){const tr=LR.tries;const r=_mv.apply(this,arguments);try{if(LR.tries>tr&&!LR.solved){a4Head('no');a4Prog()}}catch(e){}return r}}
+ {const _d=lrDone;lrDone=function(){const L=LESSONS[LR.i],first=L&&!(S.learn||{})[L.id],via=A4.viaClick;A4.viaClick=0;const r=_d.apply(this,arguments);
+  try{const rv=A4.rv,mist=Math.max(0,(LR.tt||0)-A4.hint),st=Math.max(1,3-Math.min(2,A4.hint)-(mist>=3?1:0)),sec=Math.round((Date.now()-(A4.t0||Date.now()))/1000);let xp=0;
+   if(rv){S.a4rv=S.a4rv||{};if(!S.a4rv[rv.k]){xp=10;gainXP(10,'Revisão: '+rv.n)}S.a4rv[rv.k]=Math.max(S.a4rv[rv.k]||0,st)}else{S.lstars=S.lstars||{};if(st>(S.lstars[L.id]||0))S.lstars[L.id]=st;xp=first?(L.m==='foco'?15:10):0;A4.msg=`Agora você domina <b>${esc(L.n)}</b>.`+(st<3?' Volte depois para buscar as 3 estrelas.':'')}save();
+   a4Head('fin',rv?'Revisão concluída':(A4.okHead||'Aula concluída'));a4Prog();
+   const B=$('#learnBtns');B.innerHTML=`<button class="btn pri" id="a4End">Encerrar${icon('check')}</button>`;B.classList.add('a4-one');$('#a4End').onclick=()=>{snd('click');a4Fin(L,xp,st,sec)};
+   if(via)a4Fin(L,xp,st,sec);a4FitQ()}catch(e){console.warn(e)}return r}}
+ {const _u=lvUI;lvUI=function(){const r=_u.apply(this,arguments);try{a4SndUI()}catch(e){}return r}}
+ setTimeout(()=>{const o=learnCoach.say;learnCoach.say=function(h,m,tone){const r=o.apply(this,arguments);try{if(!$('#learnRun').hidden&&!A4.inStep){if(tone==='bad'&&LR.ex){a4Head('no');a4Prog()}else if(tone==='good'&&A4.okHead)a4Head('ok',A4.okHead);else if(tone==='info'&&LR.ex&&!LR.solved)a4Head('hint')}}catch(e){}return r}},0);
+ addEventListener('hashchange',()=>setTimeout(a4Sync,40));
+ addEventListener('resize',()=>{clearTimeout(A4.rz);A4.rz=setTimeout(()=>{a4Rect();a4FitQ();const T=$('#lrTrail');if(T&&T.classList.contains('a4t')&&T.offsetParent&&!A4.snap)a4Trail()},120)});
+ new MutationObserver(()=>a4Sync()).observe($('#v-aberturas'),{attributes:true,attributeFilter:['class','hidden']});
+ a4Shell()}
+try{a4Init()}catch(e){console.warn('au4',e)}
+/* ===== /au4 ===== */
 }
 
 /* atualização do APK */
