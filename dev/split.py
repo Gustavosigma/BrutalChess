@@ -16,5 +16,16 @@ if os.path.exists(T):
 h=hashlib.md5(js.encode()).hexdigest()[:8]
 open(os.path.join(R,'app.js'),'w').write(js)
 out=s[:m.start()]+f'<script src="app.js?v={h}"></script>'+s[m.end():]
+# estilos depois dos scripts fariam a tela aparecer sem formatação: sobem para antes do primeiro <script src>, na mesma ordem
+i=out.index('<script src=');late=re.findall(r'<style[^>]*>.*?</style>',out[i:],re.S)
+out=out[:i]+'\n'.join(late)+'\n'+re.sub(r'<style[^>]*>.*?</style>\n?','',out[i:],flags=re.S)
+# ?v= vem do conteúdo: o cache do app nunca mistura arquivo novo com antigo
+def stamp(m):
+    f=os.path.join(R,m[2])
+    return m[1]+m[2]+'?v='+hashlib.md5(open(f,'rb').read()).hexdigest()[:8]+'"' if os.path.exists(f) else m[0]
+out=re.sub(r'((?:src|href)=")((?!https?:)[\w./-]+\.(?:js|css))(?:\?v=[\w.]+)?"',stamp,out)
+out=out.rstrip()+'\n'
+b=hashlib.md5(out.encode()).hexdigest()[:10]
+out=out.replace('<meta charset="utf-8">',f'<meta charset="utf-8"><meta name="bc-build" content="{b}">',1)
 open(os.path.join(R,'index.html'),'w').write(out)
 print('ok',len(out),len(js),h)
