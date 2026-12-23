@@ -403,3 +403,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12: desempenho 2ª rodada: tela não é mais remedida a cada lance; bot escolhe lance com metade do custo (PERF.md)
 - 23/12 Perfis refeitos (código `pv*` antes de `maxRun` e estilo `hz-perfil` em dev/index.full.html). Novo: `S.crh` (histórico do rating contra bots) e `S.pfCv` (capa). Corrigido: botões de Treino e coleções do Perfil não faziam nada.
 - 23/12: chat com UI otimista, digitando, reações, picker de emojis, prévia/não lidas, banner; push em paralelo, Web Push via sw.js, /test /request /accepted; limites no Durable Object. Regras e Worker aguardam deploy manual
+- 23/12 Aulas v3: caminho único de losangos no estilo do vídeo do chess.com (`a4Map`/`a4Draw`/`a4Light`), sem abas; peças ilustradas do conjunto Celtic em `dev/lesson-art/path/`; toque abre a aula direto; lição sem moldura 3D e com balão.

@@ -121,3 +121,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: aulas simples demais e tela da lição sem harmonia → v2 publicada.
 - [ ] 23/12 Dono: publicar sempre sem perguntar e seguir caçando bugs. Rodada 2: Voltar com janela aberta, celular deitado, avisos sobre o texto, copiar PGN.
 - [ ] 23/12: chat amigos sem delay + avisos fora do app (Web Push + APK) + painel/chat profissional com emojis; falta dono publicar regras Firestore e Worker
+- [x] 23/12 Dono: 3D das aulas feio, divisão confusa; caminho estilo chess.com mais detalhado e acesso fácil → v3.
