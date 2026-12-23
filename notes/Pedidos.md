@@ -418,3 +418,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Bots v4 (`hz-bots4`): retrato de 96px em círculo grafite, nome e Elo no topo, miniaturas em `av/hd/s` (`bcThumb`), zoom por arte (`BCZ`), troca só com o retrato pronto. As fontes têm 192px: não ampliar retrato acima de ~100px CSS.
 - 23/12 APK novo com chave nova (ambiente `android-release` no GitHub). Até a v86 a chave era outra: o app abre `bcApkSwap` e explica a reinstalação única.
 - 23/12 Início v5 (`hz-home5`): cartaz `.hp` com `av/ui/cavalo.svg`, sem retrato nem foto; modos `.hp-m`; puzzle `.hz-pz`. Abertura da partida com retratos de 112px.
+- 23/12 Aulas com relevo leve: casas, faixa, placas e botões com espessura e luz, chão de losangos (`a4Floor`, vira bitmap em `a4FloorTo`), peças em volume (`a4Pz`), luz que segue o anel; rolagem mais leve.

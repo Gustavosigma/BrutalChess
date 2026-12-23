@@ -137,3 +137,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: peças exageradas (rei, dama), quer minimalista; caminho mais fluido e interativo; corrigir ícones.
 - [x] 23/12 Dono: bots sem qualidade, muito grandes e tela cheia de bugs → retratos em círculo no tamanho nítido, bordas limpas, cabeçalho baixo (bots v4)
 - [x] 23/12 Dono: Início horrorosa, pixelizada, tirar os bots dela → cartaz em vetor, modos em uma linha e puzzle do dia em destaque (Início v5)
+- [x] 23/12 Dono: gostou do 2D, achou simples demais; quer efeitos 3D leves como no chess.com, fundo com profundidade e detalhe, fluido e leve.
