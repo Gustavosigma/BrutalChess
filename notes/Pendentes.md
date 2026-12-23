@@ -140,3 +140,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Progresso: reinstalar ou entrar em aparelho vazio não pode apagar a nuvem → gravação em transação, conta prevalece em aparelho novo.
 - [ ] 23/12 Dono: notificação com foto, nick e mensagem, ícone melhor, e notificação da análise bonita → num APK só.
 - [x] 23/12 Dono: Início horrorosa, pixelizada, tirar os bots dela → cartaz em vetor, modos em uma linha e puzzle do dia em destaque (Início v5)
+- [x] 23/12 Dono: barra do Personalizado mais bonita como antes e transição estranha → barra elétrica de volta, troca de pose sem sobreposição
+- [ ] 23/12 Dono: não mexer nos bots que já eram sem fundo, corrigir só os que tinham fundo → thread "Corrigir as fotos de perfil dos bots"

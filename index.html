@@ -5938,7 +5938,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="app.js?v=6b08fcb5"></script>
+<script src="app.js?v=6e810b9c"></script>
 <script src="push/client.js?v=c4fd4b24555e"></script>
 <script src="dev/experience.js?v=2"></script>
 <script src="dev/learning-ui.js?v=7"></script>
@@ -6866,19 +6866,18 @@ html body #playSetup>#botStage#botStage .bh .bh-p .ac-p>img:not(.bc-cutout):not(
 @keyframes bh3{from{opacity:0;transform:translateX(calc(var(--d,1)*44px))}to{opacity:1;transform:none}}
 .bh-n small{white-space:normal}
 /* personalizado */
-.cx{padding:2px 4px 14px}
-.cx-r{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px}
-.cx-r>button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:#1e252f;color:#fff;cursor:pointer;touch-action:manipulation}.cx-r svg{width:18px;height:18px}
-.cx-r>button:active{background:#2c3541}
-html body #cxR{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y;outline:0}
-#cxR::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#ff8a52 var(--cx),#2a323e var(--cx))!important}
-#cxR::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#ff8a52 var(--cx),#2a323e var(--cx))!important}
-#cxR::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border:0;border-radius:50%;background:#fff}
-#cxR::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff}
-#cxR:focus-visible::-webkit-slider-thumb{outline:2px solid #ff8a52;outline-offset:2px}
-.cx-l{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:4px}
-.cx-l>button{min-height:36px;padding:0;border:0;background:none;color:#9aa5b4;font:600 12.5px/1 var(--font);cursor:pointer;white-space:nowrap}
-.cx-l>button[aria-pressed=true]{color:#ff8a52}
+.cx{padding:0 4px 14px}
+.cx .mux-rg{height:44px;display:flex;align-items:center}
+.cx .mux-rg #muxCr{height:44px!important;margin:0;background:none!important;touch-action:pan-y}
+.cx #muxCr{position:relative}
+.cx .mux-rg::before,.cx .mux-rg::after{content:'';position:absolute;left:0;top:50%;height:10px;margin-top:-5px;border-radius:8px;pointer-events:none}
+.cx .mux-rg::before{width:100%;background:var(--s4)}
+.cx .mux-rg::after{width:calc(13px + (100% - 26px)*var(--f,0));background:var(--tc)}
+.cx .mux-rg #muxCr,.cx .mux-tk{z-index:2}
+.cx .mux-tk{pointer-events:none}
+.cx #muxCr:focus-visible{outline:2px solid #fff!important;outline-offset:-2px;border-radius:12px}
+.cx-n{position:relative;height:16px;margin-top:-2px}.cx-n span{position:absolute;transform:translateX(-50%);font:500 12px/1.2 var(--font);color:#8d98a8;font-variant-numeric:tabular-nums}
+.cx-n span:first-child{transform:translateX(-13px)}.cx-n span:last-child{transform:translateX(calc(-100% + 13px))}
 #botList .bnx.on .bnx-t>b{color:#ff8a52}
 /* lista */
 #botList .bq{margin:0 0 24px}
@@ -6906,7 +6905,7 @@ html body #botList .bpk.bt>.mux-bst{position:static!important;display:flex!impor
  .bh-q{right:0}
  .cx{padding:0 16px 12px}
 }
-@media(max-width:700px) and (max-height:700px){.bh .bh-cv{height:calc(172px + env(safe-area-inset-top,0px))}.bh .bh-p{width:132px;height:132px}.bh .bh-b{left:132px;top:calc(54px + env(safe-area-inset-top,0px));bottom:26px}.cx-l{display:none}}
+@media(max-width:700px) and (max-height:700px){.bh .bh-cv{height:calc(172px + env(safe-area-inset-top,0px))}.bh .bh-p{width:132px;height:132px}.bh .bh-b{left:132px;top:calc(54px + env(safe-area-inset-top,0px));bottom:26px}}
 </style>
 <style id="hz-bots4">
 /* Tela dos bots: cabeçalho baixo, retratos em círculo grafite no tamanho em que a arte fica nítida, lista logo abaixo */
