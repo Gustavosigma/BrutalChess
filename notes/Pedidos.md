@@ -468,3 +468,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Ambiente musical: `dev/sons/musica.py` gera `sounds/ambiente` (laço de 64 s, fá maior, mesma escala do tema `sereno`). Riacho e chuva sem pios nem estalos. Com música ligada, o ambiente musical pausa. Mudou um mp3 em `sounds/`: subir o `?v=` nos dois fetch.
 - 23/12 Início v9: 70 frases fortes em 7 cenas (`HMC`), cartaz maior que o puzzle, quatro blocos iguais; baú virou bônus nas missões.
 - 23/12: caminho dos Puzzles em 2D (direção Anoitecer, escolhida por ele): `dev/trilha2d.js`, seis fases, torre, fotos dos amigos nas casas; o 3D saiu.
+
+- 23/12 Reforma geral (5 partes): contraste das coordenadas, resultado sem cobrir a partida, tabuleiro que não muda de tamanho, treino por tema (`S.pzt`, `pzPonto`), partidas prontas para revisar (`anNovas`), aula no PC em painel único, lance mais curto e xeque sem tremor. Detalhes em `notes/Reforma.md`.

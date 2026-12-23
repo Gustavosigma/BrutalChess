@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="24ee0386db"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="81b4d0d7fd"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -7898,6 +7898,25 @@ html.noanim :is(.ge-rw>*,.gr-x s){animation:none}
  #v-inicio#v-inicio>.hm-row:has(>.hm-side:only-child):not(#_a){grid-column:1/-1}
  #v-inicio .hm-side #socSide .sc-card{max-width:none}
  #v-inicio#v-inicio .hm-side #socSide .btn{width:auto;min-width:160px;align-self:flex-start}
+}
+/* ---- toque e leitura no celular ---- */
+@media(max-width:900px){
+ #anSrchF#anSrchF button{min-height:40px!important}
+ .a2rst{min-height:40px}#apReset{min-height:40px}
+ html body #bar .nav .ns{font-size:12px!important;letter-spacing:-.01em}
+ #v-puzzles .side #bcPuzzleProgress .bc-puzzle-trail{display:none}
+ #pcHead .pcLvl,#pcHead #pcLvl{min-height:40px}
+}
+@media(max-width:380px){html body #v-puzzles .side #pzModes#pzModes button{padding:0 3px!important;letter-spacing:-.01em}}
+@media(min-width:901px) and (max-width:1366px){html body.pzcc #v-puzzles .side #pzModes#pzModes button{font-size:12.5px!important;letter-spacing:-.01em}}
+/* ---- resultado em tela curta: não cobre mais que o necessário do tabuleiro ---- */
+@media(max-width:900px) and (max-height:760px){
+ .modal.gom .gx-co.gx-co{margin-top:8px!important;min-height:0!important}
+ .modal.gom .gx-co.gx-co .ge-f{min-height:32px!important}
+ .modal.gom .gx-co.gx-co img{width:32px!important;height:32px!important}
+ .modal.gom .ge-n.ge-n{margin-top:8px!important}
+ .modal.gom .ge-rw.ge-rw{margin-top:7px}.modal.gom .ge-rw p{margin-top:4px}
+ .modal.gom .btn.pri.wide.wide{margin-top:10px!important}
 }
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
