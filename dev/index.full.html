@@ -5733,7 +5733,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
   <section class="view" id="v-analise" hidden>
    <div id="anInput">
     <h1>Análise</h1>
-    <p class="sub">O Stockfish revisa cada lance e o Fenrir explica: brilhantes, ótimos lances, imprecisões e erros. Seus erros viram puzzles para treinar.</p>
+    <p class="sub">Veja, lance a lance, onde a partida virou. Seus erros viram puzzles.</p>
     <div class="seg" id="anMode" style="max-width:460px"><button class="on" data-m="game">Uma partida</button><button data-m="prof">Raio-X de conta</button></div>
     <div id="anProf" hidden>
      <div class="card xhero">
@@ -15288,6 +15288,14 @@ setTimeout(()=>{try{if(localStorage.getItem('bc__wipenote')){localStorage.remove
  document.head.appendChild(style);
  const finishExtra=document.createElement('style');finishExtra.id='bc-finish-extra';finishExtra.textContent="#botList.bc-trainer-mode > :not(.bc-trainer-tabs):not(.bc-trainer-grid){display:none!important}\n#botList .bc-trainer-tabs{position:relative;z-index:1}\n#botStage .bc-voice-preview{margin-top:10px;display:inline-flex;align-items:center;gap:6px}\n\n\n.bc-pz-trend{margin:14px 0 0;padding:12px 0 2px;border-top:1px solid var(--ln,#343b49)}\n.bc-pz-trend-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--ink,#fff);font-size:13px}\n.bc-pz-trend-head small{color:var(--mut,#a9b2c0);font-size:11px}\n.bc-pz-trend .pz-chart{position:relative;display:block!important}\n.bc-pz-trend #pzSpark{width:100%;height:64px;margin-top:6px!important;overflow:visible}\nhtml body.pzcc #pcTop #pcBub{background:#202631!important;color:#f0f2f5!important;border:1px solid #343d4c!important}\nhtml body.pzcc #pcTop #pcBub .ms{color:#c1c8d2!important}\nhtml body.pzcc #pzModes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}\nhtml body.pzcc #pzModes button{min-width:0!important;min-height:36px;white-space:normal!important;font-size:13px!important}\n#pfActivityList .sc-p{margin-top:10px}\n@media(max-width:680px){.bc-pz-trend{margin-top:8px;padding-top:8px}.bc-pz-trend #pzSpark{height:48px}.bc-trainer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}";document.head.appendChild(finishExtra);finishExtra.textContent+="\n#learnBox{background:var(--s1,#191d25)!important;border:1px solid var(--ln,#343b49)!important;border-radius:16px!important;padding:clamp(14px,2.5vw,24px)!important}\n#learnBox>.row{align-items:flex-start;gap:14px}\n#lessonList.lmods{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\n#lessonList .bc-lesson-progress{grid-column:1/-1;padding:12px 14px;border-radius:10px;background:var(--s2,#252b35)}\n.bc-lesson-progress>div:first-child{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px}\n.bc-lesson-progress small{color:var(--mut,#a9b2c0)}.bc-lesson-track{height:5px;background:var(--ln,#343b49);border-radius:10px;overflow:hidden;margin-top:9px}\n.bc-lesson-track i{display:block;height:100%;background:#81b64c;border-radius:inherit}\n#lessonList .lmod{min-width:0;align-self:start;background:var(--s1,#191d25);border:1px solid var(--ln,#343b49);border-radius:12px;padding:10px}\n#lessonList .lmh{width:100%;display:flex;align-items:center;gap:10px;background:transparent;color:var(--ink,#fff);border:0;text-align:left;padding:4px;cursor:pointer}\n#lessonList .lmt{flex:1;min-width:0;display:grid;gap:3px}#lessonList .lmt small{font-size:12px;color:var(--mut,#a9b2c0);font-weight:400}\n#lessonList .bc-lm-arrow{display:flex;color:var(--mut,#a9b2c0)}#lessonList .lmod.open .bc-lm-arrow{transform:rotate(180deg)}\n#lessonList .lmod:not(.open) .lessons{display:none!important}#lessonList .lmp{margin:8px 4px}\n#lessonList .lessons{grid-template-columns:1fr!important;gap:6px!important}#lessonList .lesson{min-width:0;border-radius:8px!important;transform:none!important}\n#opGrid .opc{border-radius:12px!important;border:1px solid var(--ln,#343b49)!important}\n@media(max-width:760px){#lessonList.lmods{grid-template-columns:1fr!important}#learnBox>.row{flex-wrap:wrap}#learnBox #learnGo{width:100%}}";
  const motion=document.createElement('style');motion.id='bc-coach-motion';motion.textContent='.bc-trainer-card{position:relative}.bc-trainer-card.is-speaking .bc-trainer-pick,.bc-trainer-card.on .bc-trainer-pick{color:var(--ink)}.bc-trainer-card.is-speaking::after,.bc-go-coach.is-speaking .bc-go-av::after{content:"";position:absolute;inset:-3px;border:1px solid color-mix(in srgb,var(--br) 72%,transparent);border-radius:13px;pointer-events:none;animation:bcCoachAura 1.25s ease-in-out infinite}.bc-trainer-card.is-speaking::after{inset:-2px}.bc-trainer-pick{display:grid;gap:6px;align-content:start;width:100%;padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}.bc-go-coach{position:relative;animation:bcCoachEnter .38s cubic-bezier(.2,.75,.25,1) both}.bc-go-coach .bc-go-av{position:relative;display:grid;place-items:center;overflow:visible}.bc-go-coach .bc-go-av img{border-radius:50%}.bc-go-coach .bc-go-av::before{content:"";position:absolute;inset:-3px;border:1px solid #ffffff1c;border-radius:50%}.bc-go-coach .bc-go-av::after{content:"";position:absolute;inset:-3px;border:1px solid transparent;border-radius:50%;pointer-events:none}.bc-go-coach.is-speaking .bc-go-av::after{border-color:color-mix(in srgb,var(--br) 72%,transparent);animation:bcCoachAura 1.25s ease-in-out infinite}.bc-go-coach .bc-go-name{position:absolute;left:62px;top:5px;color:var(--mut);font:700 10px/1 var(--font);letter-spacing:.04em;text-transform:uppercase}.bc-go-coach p{padding-top:8px}.bc-go-coach button{transition:background .16s,border-color .16s,color .16s}.bc-go-coach button:hover{border-color:var(--br);color:var(--br)}@keyframes bcCoachEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes bcCoachAura{0%,100%{opacity:.28;transform:scale(.98)}50%{opacity:.8;transform:scale(1.035)}}@media(prefers-reduced-motion:reduce){.bc-go-coach,.bc-go-coach.is-speaking .bc-go-av::after,.bc-trainer-card.is-speaking::after{animation:none!important;transition:none!important}}';document.head.appendChild(motion);
+ /* cada aba mostra só o que é dela; #pfIns tem cartões próprios por id (CSS) */
+ function showTab(k){const v=document.getElementById('v-perfil');if(!v)return;v.dataset.tab=k;
+  document.querySelectorAll('#pfNav [data-pf]').forEach(x=>x.setAttribute('aria-current',x.dataset.pf===k?'true':'false'));
+  const det={games:'#pfBots',stats:'#pfNums'}[k],d=det&&document.querySelector(det)?.closest('details');if(d)d.open=true;
+  const n=document.getElementById('pfNav');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:'start'})}
+ function tagTabs(){const g={'#pfTrophy':'overview','#acct':'overview','#setName':'overview','#rankList':'stats','#pfGames':'games','#pfBots':'games','#pfTl':'games','#pfRec':'stats','#pfNums':'stats','#pfActivity':'posts','#pfAch':'awards'};
+  for(const q in g){const e=document.querySelector(q),b=e&&(e.closest('.pfgrid .card')||e);if(b)b.dataset.g=g[q]}
+  const c=document.getElementById('bcProfileCoach'),w=document.querySelector('#v-perfil .pfgrid');if(c&&w&&w.nextElementSibling!==c)w.after(c)}
  function profileTabs(){
   const view=document.getElementById('v-perfil'),head=document.getElementById('pfHead');if(!view||!head)return;
   let nav=document.getElementById('pfNav');
@@ -15296,9 +15304,10 @@ setTimeout(()=>{try{if(localStorage.getItem('bc__wipenote')){localStorage.remove
   if(!activity){activity=document.createElement('section');activity.id='pfActivity';activity.className='card pfsec';activity.innerHTML='<div class="pfsec-h"><h2><svg class="i" data-i="activity"></svg>Publicações recentes</h2><a class="sc-lk" href="#inicio">Abrir feed</a></div><form class="sc-cmp" id="pfPostForm"><textarea maxlength="140" rows="2" aria-label="Nova publicação" placeholder="Conte algo para seus amigos…"></textarea><button class="btn pri" type="submit">Publicar</button></form><div id="pfActivityList"></div>';activity.querySelector("form").onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,t=f.querySelector("textarea"),b=f.querySelector("button");if(!t.value.trim()||!window.socProfilePost)return;b.disabled=true;try{if(await window.socProfilePost(t.value))t.value=""}finally{b.disabled=false}};const g=document.getElementById('pfGames');if(g&&g.closest('.card'))g.closest('.card').after(activity);else view.querySelector('.pfgrid')?.append(activity)}
   const fill=()=>{const out=document.getElementById('pfActivityList');if(out)out.innerHTML=window.socProfileHTML?window.socProfileHTML():'<p class="mut small">Suas publicações aparecem aqui.</p>'};
   fill();
-  nav.onclick=e=>{const b=e.target.closest('[data-pf]');if(!b)return;const k=b.dataset.pf;nav.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-current',x===b?'true':'false'));if(k==='friends'){location.hash='amigos';return}if(k==='posts'){window.socProfileOpen?.();fill()}const map={overview:'#pfHead',games:'#pfGames',stats:'#pfNums',posts:'#pfActivity',awards:'#pfAch'};if(k==='games'){const d=document.querySelector('#pfBots');if(d)d.open=true}if(k==='stats'){const d=document.querySelector('#pfNums')?.closest('details');if(d)d.open=true}const t=document.querySelector(map[k]);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+  nav.onclick=e=>{const b=e.target.closest('[data-pf]');if(!b)return;const k=b.dataset.pf;nav.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-current',x===b?'true':'false'));if(k==='friends'){location.hash='amigos';return}if(k==='posts'){window.socProfileOpen?.();fill()}showTab(k)};
  }
- const pf=VIEWS&&VIEWS.perfil;if(pf&&!pf._bcTabs){const enter=pf.enter;pf.enter=function(){const r=enter.apply(this,arguments);requestAnimationFrame(profileTabs);return r};pf._bcTabs=1}
+ const openTabs=()=>requestAnimationFrame(()=>{profileTabs();tagTabs();showTab('overview');setTimeout(tagTabs,60)});
+ const pf=VIEWS&&VIEWS.perfil;if(pf&&!pf._bcTabs){if(curView==='perfil')openTabs();const enter=pf.enter;pf.enter=function(){const r=enter.apply(this,arguments);openTabs();return r};pf._bcTabs=1}
  let trainerMode=false;
  let speechToken=0;
  function speak(id,text){
@@ -16042,6 +16051,95 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 @media (prefers-reduced-motion:reduce){.a4-nx,.a4m *,.a4m,.a4cc,.a4cc *,#a4L #learnBtns .btn.pri{animation:none!important}.a4-t,#a4tile *,.a4l-bar i{transition:none!important}}
 html.noanim .a4-nx{animation:none}
 /* ===== /au4 ===== */
+</style>
+<style id="hz-screens">
+/* Mesma linguagem da Início nas outras telas: linhas finas no lugar de cartões, um laranja por tela */
+/* Perfil */
+#v-perfil[data-tab] .pfcol,#v-perfil[data-tab] .pfins{display:contents}
+#v-perfil[data-tab] .pfgrid{display:block;columns:2;column-gap:44px}
+#v-perfil[data-tab] .pfgrid .card{break-inside:avoid;display:none;margin:0 0 26px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+#v-perfil[data-tab=overview] .pfgrid .card:is([data-g=overview],#piWeek),
+#v-perfil[data-tab=games] .pfgrid .card[data-g=games],
+#v-perfil[data-tab=stats] .pfgrid .card:is([data-g=stats],#piTrend,#piOpen,#piPhase,#piTrain),
+#v-perfil[data-tab=posts] .pfgrid .card[data-g=posts],
+#v-perfil[data-tab=awards] .pfgrid .card[data-g=awards]{display:block}
+#v-perfil:is([data-tab=posts],[data-tab=awards],[data-tab=games]) .pfgrid{columns:1;max-width:760px}
+#v-perfil[data-tab]:not([data-tab=overview]) #bcProfileCoach{display:none}
+#v-perfil .pfgrid .card h2>svg{display:none}
+#v-perfil .pfgrid .card h2{font:700 17px/1.3 var(--wm)!important;letter-spacing:-.015em;text-transform:none}
+#v-perfil .pfgrid details.card{border-top:1px solid #ffffff14!important;padding-top:14px!important}
+#v-perfil #pfHead{padding:6px 0 0!important;border:0!important;background:none!important;box-shadow:none!important}
+#v-perfil #pfNav{margin:22px 0 24px;padding:0;gap:0;border:0;border-bottom:1px solid #ffffff14;border-radius:0;background:var(--bg);top:0}
+#v-perfil #pfNav button{min-height:46px;padding:0 15px;border-radius:0;background:none;font:600 14px/1 var(--font);color:#9aa5b4}
+#v-perfil #pfNav button[aria-current=true]{background:none;color:#fff;box-shadow:inset 0 -2px 0 #ff8a52}
+#v-perfil #bcProfileCoach{margin:4px 0 26px!important;padding:22px 0 0!important;border:0!important;border-top:1px solid #ffffff14!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+#v-perfil #bcProfileCoach .bc-profile-heading small,#v-perfil .bc-profile-note{display:none}
+#v-perfil #bcProfileCoach .bc-profile-heading :is(h2,h3){font:700 17px/1.3 var(--wm)!important;letter-spacing:-.015em}
+@media(max-width:900px){
+ #v-perfil[data-tab] .pfgrid{columns:1}
+ #v-perfil #pfNav{top:var(--hdr,57px);margin-inline:calc(var(--gut,16px)*-1);padding-inline:calc(var(--gut,16px) - 13px)}
+ #v-perfil #pfNav button{padding:0 13px}
+}
+/* Arena */
+#v-arena .arhead{margin-bottom:10px}
+#arGrid .art small,#arGrid .arc .art em{color:#9aa5b4!important}
+#arGrid .art em{font-weight:600!important;font-size:13px!important}
+@media(min-width:901px){
+ #arGrid.argrid{gap:28px;border:0!important}
+ #arGrid .arc{border:0!important;padding:0!important;background:none!important}
+ #arGrid .arc>.i{display:none}
+ #arGrid .arv{border:0;background:#151a21;transition:background .18s}
+ #arGrid .arc:hover .arv{background:#1e2530}
+ #arGrid .art b{font-size:19px!important}
+}
+@media(max-width:900px){
+ #arGrid.argrid{border:0!important}
+ #arGrid .arc{grid-template-columns:84px minmax(0,1fr)!important;gap:16px;padding:14px 30px 14px 0!important;border:0!important;border-bottom:1px solid #ffffff14!important;border-radius:0!important;background:none!important}
+ #arGrid .arc:last-child{border-bottom:0!important}
+ #arGrid .arc>.i{right:2px;top:50%;margin-top:-9px}
+ #arGrid .arc .arv{width:84px;height:84px;aspect-ratio:1;border:0;background:#151a21}
+ #arGrid .art small{display:none}
+ #arGrid .art b{font-size:17px!important;margin:0 0 3px!important}
+ #arGrid .art span{font-size:13.5px!important;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ #arGrid .art em{margin-top:4px!important}
+}
+/* Assistir */
+#v-assistir #tvBox{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#v-assistir h2>svg{display:none}
+#v-assistir #legGrid .legend{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important}
+#v-assistir #legGrid{gap:28px}
+@media(max-width:900px){
+ #v-assistir #legGrid{gap:0}
+ #v-assistir #legGrid .legend{grid-template-columns:64px minmax(0,1fr);align-items:center;padding:12px 0!important;border-bottom:1px solid #ffffff14!important}
+ #v-assistir #legGrid .legend:last-child{border-bottom:0!important}
+ #v-assistir #legGrid .legend>:is(p.small,.btn){display:none!important}
+ #v-assistir #legGrid .legend h3{font-size:15px}
+}
+/* Análise */
+#v-analise #anInput .hsr-chips button{border-radius:8px;opacity:1;color:#9aa5b4}
+#v-analise #anInput .hsr-chips button.on{background:var(--s4);color:#fff}
+#v-analise #anInput .acct .btn.pri{background:#232a34!important;color:#eef1f5!important;box-shadow:none!important}
+/* Bots */
+#botList .mux-sec{padding:0!important;background:none!important;border:0!important;border-bottom:1px solid #ffffff14!important;border-radius:0!important;margin:0!important}
+#botList .mux-sec.open{padding-bottom:10px!important}
+#botList .mux-sec>.mux-sh,#botList .mux-sec.open>.mux-sh{height:66px!important;min-height:66px!important;padding:0 6px 0 2px!important;gap:12px}
+#botList .mux-sha{align-self:center!important}
+#botList .mux-sht{flex:1}
+#botList .mux-sec .mux-grid{padding:4px 0 8px!important}
+/* Puzzles */
+html body.pzcc #v-puzzles #pcBub .hd{color:var(--ink)}
+html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pcBub .ms b{color:var(--ink)}
+#pcHist:has(.dots.emp){display:none}
+#pzTrail .tr-st>.d.z{display:none}
+@media(min-width:901px){
+ #v-puzzles .side #pzModes{display:flex!important;flex-wrap:nowrap!important;gap:2px;padding:0 6px;justify-content:space-between}
+ #v-puzzles .side #pzModes button{flex:0 1 auto!important;width:auto!important;min-width:0;padding:0 6px!important;font-size:12px!important;white-space:nowrap!important}
+ html body #v-puzzles .side #pzModes#pzModes button{flex:0 1 auto!important;width:auto!important;max-width:none!important;white-space:nowrap!important}
+}
+#v-puzzles .bc-pz-trend:not(:has(polyline,path,circle)){display:none}
+@media(max-width:900px){#arGrid .arv .fxdt-art{gap:8px}#arGrid .arv .fxdt-art::before,#arGrid .arv .fxdt-art::after{width:32px;height:32px;border-radius:4px;outline-offset:1px;outline-width:2px}}
+@media(min-width:901px){#v-perfil .ix-w{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+#v-perfil #pfTrophy p,#v-perfil #pfTrophy{text-align:left;justify-content:flex-start}
 </style>
 <style id="hz-home">
 /* Início: uma decisão principal (jogar), uma lista de treino e o tabuleiro. Cartão só no próximo jogo. */

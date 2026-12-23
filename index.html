@@ -5733,7 +5733,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
   <section class="view" id="v-analise" hidden>
    <div id="anInput">
     <h1>Análise</h1>
-    <p class="sub">O Stockfish revisa cada lance e o Fenrir explica: brilhantes, ótimos lances, imprecisões e erros. Seus erros viram puzzles para treinar.</p>
+    <p class="sub">Veja, lance a lance, onde a partida virou. Seus erros viram puzzles.</p>
     <div class="seg" id="anMode" style="max-width:460px"><button class="on" data-m="game">Uma partida</button><button data-m="prof">Raio-X de conta</button></div>
     <div id="anProf" hidden>
      <div class="card xhero">
@@ -5925,7 +5925,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="app.js?v=d99d9a1c"></script>
+<script src="app.js?v=549a8b39"></script>
 <script src="push/client.js?v=7d39c2e164af"></script>
 <script src="dev/experience.js?v=2"></script>
 <script src="dev/learning-ui.js?v=6"></script>
@@ -6312,6 +6312,95 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 @media (prefers-reduced-motion:reduce){.a4-nx,.a4m *,.a4m,.a4cc,.a4cc *,#a4L #learnBtns .btn.pri{animation:none!important}.a4-t,#a4tile *,.a4l-bar i{transition:none!important}}
 html.noanim .a4-nx{animation:none}
 /* ===== /au4 ===== */
+</style>
+<style id="hz-screens">
+/* Mesma linguagem da Início nas outras telas: linhas finas no lugar de cartões, um laranja por tela */
+/* Perfil */
+#v-perfil[data-tab] .pfcol,#v-perfil[data-tab] .pfins{display:contents}
+#v-perfil[data-tab] .pfgrid{display:block;columns:2;column-gap:44px}
+#v-perfil[data-tab] .pfgrid .card{break-inside:avoid;display:none;margin:0 0 26px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+#v-perfil[data-tab=overview] .pfgrid .card:is([data-g=overview],#piWeek),
+#v-perfil[data-tab=games] .pfgrid .card[data-g=games],
+#v-perfil[data-tab=stats] .pfgrid .card:is([data-g=stats],#piTrend,#piOpen,#piPhase,#piTrain),
+#v-perfil[data-tab=posts] .pfgrid .card[data-g=posts],
+#v-perfil[data-tab=awards] .pfgrid .card[data-g=awards]{display:block}
+#v-perfil:is([data-tab=posts],[data-tab=awards],[data-tab=games]) .pfgrid{columns:1;max-width:760px}
+#v-perfil[data-tab]:not([data-tab=overview]) #bcProfileCoach{display:none}
+#v-perfil .pfgrid .card h2>svg{display:none}
+#v-perfil .pfgrid .card h2{font:700 17px/1.3 var(--wm)!important;letter-spacing:-.015em;text-transform:none}
+#v-perfil .pfgrid details.card{border-top:1px solid #ffffff14!important;padding-top:14px!important}
+#v-perfil #pfHead{padding:6px 0 0!important;border:0!important;background:none!important;box-shadow:none!important}
+#v-perfil #pfNav{margin:22px 0 24px;padding:0;gap:0;border:0;border-bottom:1px solid #ffffff14;border-radius:0;background:var(--bg);top:0}
+#v-perfil #pfNav button{min-height:46px;padding:0 15px;border-radius:0;background:none;font:600 14px/1 var(--font);color:#9aa5b4}
+#v-perfil #pfNav button[aria-current=true]{background:none;color:#fff;box-shadow:inset 0 -2px 0 #ff8a52}
+#v-perfil #bcProfileCoach{margin:4px 0 26px!important;padding:22px 0 0!important;border:0!important;border-top:1px solid #ffffff14!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+#v-perfil #bcProfileCoach .bc-profile-heading small,#v-perfil .bc-profile-note{display:none}
+#v-perfil #bcProfileCoach .bc-profile-heading :is(h2,h3){font:700 17px/1.3 var(--wm)!important;letter-spacing:-.015em}
+@media(max-width:900px){
+ #v-perfil[data-tab] .pfgrid{columns:1}
+ #v-perfil #pfNav{top:var(--hdr,57px);margin-inline:calc(var(--gut,16px)*-1);padding-inline:calc(var(--gut,16px) - 13px)}
+ #v-perfil #pfNav button{padding:0 13px}
+}
+/* Arena */
+#v-arena .arhead{margin-bottom:10px}
+#arGrid .art small,#arGrid .arc .art em{color:#9aa5b4!important}
+#arGrid .art em{font-weight:600!important;font-size:13px!important}
+@media(min-width:901px){
+ #arGrid.argrid{gap:28px;border:0!important}
+ #arGrid .arc{border:0!important;padding:0!important;background:none!important}
+ #arGrid .arc>.i{display:none}
+ #arGrid .arv{border:0;background:#151a21;transition:background .18s}
+ #arGrid .arc:hover .arv{background:#1e2530}
+ #arGrid .art b{font-size:19px!important}
+}
+@media(max-width:900px){
+ #arGrid.argrid{border:0!important}
+ #arGrid .arc{grid-template-columns:84px minmax(0,1fr)!important;gap:16px;padding:14px 30px 14px 0!important;border:0!important;border-bottom:1px solid #ffffff14!important;border-radius:0!important;background:none!important}
+ #arGrid .arc:last-child{border-bottom:0!important}
+ #arGrid .arc>.i{right:2px;top:50%;margin-top:-9px}
+ #arGrid .arc .arv{width:84px;height:84px;aspect-ratio:1;border:0;background:#151a21}
+ #arGrid .art small{display:none}
+ #arGrid .art b{font-size:17px!important;margin:0 0 3px!important}
+ #arGrid .art span{font-size:13.5px!important;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ #arGrid .art em{margin-top:4px!important}
+}
+/* Assistir */
+#v-assistir #tvBox{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#v-assistir h2>svg{display:none}
+#v-assistir #legGrid .legend{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important}
+#v-assistir #legGrid{gap:28px}
+@media(max-width:900px){
+ #v-assistir #legGrid{gap:0}
+ #v-assistir #legGrid .legend{grid-template-columns:64px minmax(0,1fr);align-items:center;padding:12px 0!important;border-bottom:1px solid #ffffff14!important}
+ #v-assistir #legGrid .legend:last-child{border-bottom:0!important}
+ #v-assistir #legGrid .legend>:is(p.small,.btn){display:none!important}
+ #v-assistir #legGrid .legend h3{font-size:15px}
+}
+/* Análise */
+#v-analise #anInput .hsr-chips button{border-radius:8px;opacity:1;color:#9aa5b4}
+#v-analise #anInput .hsr-chips button.on{background:var(--s4);color:#fff}
+#v-analise #anInput .acct .btn.pri{background:#232a34!important;color:#eef1f5!important;box-shadow:none!important}
+/* Bots */
+#botList .mux-sec{padding:0!important;background:none!important;border:0!important;border-bottom:1px solid #ffffff14!important;border-radius:0!important;margin:0!important}
+#botList .mux-sec.open{padding-bottom:10px!important}
+#botList .mux-sec>.mux-sh,#botList .mux-sec.open>.mux-sh{height:66px!important;min-height:66px!important;padding:0 6px 0 2px!important;gap:12px}
+#botList .mux-sha{align-self:center!important}
+#botList .mux-sht{flex:1}
+#botList .mux-sec .mux-grid{padding:4px 0 8px!important}
+/* Puzzles */
+html body.pzcc #v-puzzles #pcBub .hd{color:var(--ink)}
+html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pcBub .ms b{color:var(--ink)}
+#pcHist:has(.dots.emp){display:none}
+#pzTrail .tr-st>.d.z{display:none}
+@media(min-width:901px){
+ #v-puzzles .side #pzModes{display:flex!important;flex-wrap:nowrap!important;gap:2px;padding:0 6px;justify-content:space-between}
+ #v-puzzles .side #pzModes button{flex:0 1 auto!important;width:auto!important;min-width:0;padding:0 6px!important;font-size:12px!important;white-space:nowrap!important}
+ html body #v-puzzles .side #pzModes#pzModes button{flex:0 1 auto!important;width:auto!important;max-width:none!important;white-space:nowrap!important}
+}
+#v-puzzles .bc-pz-trend:not(:has(polyline,path,circle)){display:none}
+@media(max-width:900px){#arGrid .arv .fxdt-art{gap:8px}#arGrid .arv .fxdt-art::before,#arGrid .arv .fxdt-art::after{width:32px;height:32px;border-radius:4px;outline-offset:1px;outline-width:2px}}
+@media(min-width:901px){#v-perfil .ix-w{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+#v-perfil #pfTrophy p,#v-perfil #pfTrophy{text-align:left;justify-content:flex-start}
 </style>
 <style id="hz-home">
 /* Início: uma decisão principal (jogar), uma lista de treino e o tabuleiro. Cartão só no próximo jogo. */
