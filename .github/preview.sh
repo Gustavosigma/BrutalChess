@@ -14,4 +14,16 @@ adb shell dumpsys notification --noredact | grep -A60 "pkg=$P" > shots/dump.txt
 adb shell uiautomator dump /sdcard/u.xml; adb shell cat /sdcard/u.xml > shots/u.xml
 adb shell input tap $(python3 .github/preview.py); sleep 9; adb exec-out screencap -p > shots/tap.png
 adb logcat -d | grep -iE "AndroidRuntime|$P|FirebaseMessaging|RemoteViews" | tail -150 > shots/log.txt
-exit 0
+set +x
+bad=0; need(){ if ! grep -qE "$2" "$1"; then echo "::error::faltou $3"; bad=1; fi; }
+need shots/u.xml 'text="Gustavo"' 'nick na notificacao'
+need shots/u.xml 'Te espero na sala' 'texto da mensagem'
+need shots/u.xml 'Nina desafiou' 'desafio'
+need shots/u.xml 'text="Raio-X"' 'titulo da analise'
+need shots/u.xml 'text="42%"' 'porcentagem da analise'
+need shots/dump.txt 'MessagingStyle' 'estilo de conversa'
+need shots/dump.txt 'android.largeIcon=Icon|largeIcon=Icon' 'foto grande'
+need shots/dump.txt 'DecoratedCustomViewStyle' 'barra propria'
+if adb logcat -d | grep -A3 'FATAL EXCEPTION' | grep -q "$P"; then echo '::error::o app fechou com erro'; bad=1; fi
+adb shell dumpsys activity activities | grep -E 'ResumedActivity' | grep -q "$P" || { echo '::error::toque nao abriu o app'; bad=1; }
+exit $bad
