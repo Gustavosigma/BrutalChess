@@ -1,8 +1,15 @@
 const ORIGIN = 'https://gustavosigma.github.io';
 const PROJECT_ID = 'brutalchess';
+/* Public address of this Worker; sw.js and the APK accept photos only from here. */
+const SELF = 'https://brutalchess-push.rutal-hess-repo.workers.dev';
 const TOKEN_TTL = 60 * 60 * 24 * 60;
 const MAX_TOKENS_PER_USER = 5;
 const MAX_BODY_BYTES = 8192;
+const MAX_PHOTO_BODY = 48 * 1024;
+const PHOTO_TTL = 60 * 60 * 24 * 120;
+/* Tokens of APKs that draw the notification themselves are stored with this prefix (a space never occurs in a token). */
+const RICH = 'rich ';
+const bare = value => value.startsWith(RICH) ? value.slice(RICH.length) : value;
 const enc = new TextEncoder();
 let cachedAccessToken = null;
 
@@ -64,15 +71,16 @@ async function saveTokens(env, uid, tokens) {
   return clean;
 }
 
-async function register(uid, token, env) {
+async function register(uid, token, env, rich = false) {
   const index = await tokenKey(token);
   const oldUid = await env.PUSH_TOKENS.get(index);
   if (oldUid && oldUid !== uid && validUid(oldUid)) {
     const previous = await readTokens(env, oldUid);
-    await saveTokens(env, oldUid, previous.filter(value => value !== token));
+    await saveTokens(env, oldUid, previous.filter(value => bare(value) !== token));
   }
-  const next = await saveTokens(env, uid, [...await readTokens(env, uid), token]);
-  if (!next.includes(token)) return false;
+  const entry = rich ? RICH + token : token;
+  const next = await saveTokens(env, uid, [...(await readTokens(env, uid)).filter(value => bare(value) !== token), entry]);
+  if (!next.includes(entry)) return false;
   await env.PUSH_TOKENS.put(index, uid, { expirationTtl: TOKEN_TTL });
   return true;
 }
@@ -81,7 +89,7 @@ async function unregister(uid, token, env) {
   const index = await tokenKey(token);
   const owner = await env.PUSH_TOKENS.get(index);
   if (owner !== uid) return;
-  await saveTokens(env, uid, (await readTokens(env, uid)).filter(value => value !== token));
+  await saveTokens(env, uid, (await readTokens(env, uid)).filter(value => bare(value) !== token));
   await env.PUSH_TOKENS.delete(index);
 }
 
@@ -140,9 +148,47 @@ async function hasRequest(auth, recipientUid) {
   return fields?.f?.stringValue === auth.uid && fields?.to?.stringValue === recipientUid;
 }
 
-/* Chat text never goes to FCM: only the sender's public name. */
+/* A preview of the message, only ever sent to a confirmed friend. One line, no control characters. */
+function cleanText(value) {
+  if (typeof value !== 'string' || value.startsWith('!bc-')) return '';
+  const chars = [...value.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim()];
+  return chars.length > 240 ? chars.slice(0, 239).join('') + '…' : chars.join('');
+}
+
+/* Sender photo: a small picture the sender's own app uploads. The address carries a hash of the
+   content, reaches only friends inside a push, and stops working when the photo changes. */
+const photoKey = uid => `photo:${uid}`;
+async function readPhoto(env, uid) {
+  try { const value = JSON.parse(await env.PUSH_TOKENS.get(photoKey(uid)) || 'null'); return value?.h && value?.b ? value : null; }
+  catch { return null; }
+}
+function imageType(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
+  if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return 'image/png';
+  return '';
+}
+async function savePhoto(env, uid, base64) {
+  let bytes;
+  try { bytes = Uint8Array.from(atob(base64), char => char.charCodeAt(0)); } catch { return false; }
+  if (bytes.length < 64 || !imageType(bytes)) return false;
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  const h = [...digest.slice(0, 12)].map(value => value.toString(16).padStart(2, '0')).join('');
+  await env.PUSH_TOKENS.put(photoKey(uid), JSON.stringify({ h, b: base64 }), { expirationTtl: PHOTO_TTL });
+  return true;
+}
+async function servePhoto(url, env) {
+  const [, uid, h] = url.pathname.match(/^\/photo\/([A-Za-z0-9_-]{1,128})\/([a-f0-9]{24})$/) || [];
+  const photo = uid ? await readPhoto(env, uid) : null;
+  if (!photo || photo.h !== h) return new Response(null, { status: 404, headers: { 'cache-control': 'no-store' } });
+  const bytes = Uint8Array.from(atob(photo.b), char => char.charCodeAt(0));
+  return new Response(bytes, { headers: {
+    'content-type': imageType(bytes), 'cache-control': 'public, max-age=604800, immutable',
+    'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'", 'cross-origin-resource-policy': 'cross-origin',
+  } });
+}
+
 const TEXT = {
-  message: name => ({ title: name || 'Nova mensagem', body: name ? 'Mandou uma mensagem para você.' : 'Seu amigo enviou uma mensagem no BrutalChess.' }),
+  message: (name, text) => ({ title: name || 'Nova mensagem', body: text || (name ? 'Mandou uma mensagem para você.' : 'Seu amigo enviou uma mensagem no BrutalChess.') }),
   challenge: name => ({ title: name ? `${name} desafiou você` : 'Novo desafio de xadrez', body: 'Toque para ver o convite de partida.' }),
   accepted: name => ({ title: 'Pedido aceito', body: name ? `${name} agora é seu amigo no BrutalChess.` : 'Vocês agora são amigos no BrutalChess.' }),
   request: name => ({ title: 'Novo pedido de amizade', body: name ? `${name} quer ser seu amigo no BrutalChess.` : 'Alguém quer ser seu amigo no BrutalChess.' }),
@@ -173,16 +219,20 @@ async function accessToken(env) {
   return cachedAccessToken.value;
 }
 
-async function sendActivity(type, fromUid, recipientUid, token, env, extra = {}) {
+async function sendActivity(type, fromUid, recipientUid, entry, env, extra = {}) {
+  const token = bare(entry), rich = entry !== token;
   const bearer = await accessToken(env);
-  const text = (TEXT[type] || TEXT.message)(extra.name || '');
+  const text = (TEXT[type] || TEXT.message)(extra.name || '', extra.text || '');
+  const photo = extra.photo || '';
   const response = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT_ID}/messages:send`, {
     method: 'POST', headers: { authorization: `Bearer ${bearer}`, 'content-type': 'application/json' },
     body: JSON.stringify({ message: {
       token,
-      notification: text,
-      data: { type, fromUid, route: 'amigos', ...(validChallengeId(extra.challengeId) ? { challengeId: extra.challengeId } : {}) },
-      android: { priority: 'high', notification: { channel_id: 'brutalchess-social', sound: 'default', color: '#ff5a3a', tag: `${type}-${fromUid}` } },
+      // Rich tokens get data only: the APK draws photo, name and conversation by itself.
+      ...(rich ? {} : { notification: text }),
+      data: { type, fromUid, route: 'amigos', ...(validChallengeId(extra.challengeId) ? { challengeId: extra.challengeId } : {}), ...(photo ? { photo } : {}),
+        ...(rich ? { rich: '1', title: text.title, body: text.body, name: extra.name || '' } : {}) },
+      android: { priority: 'high', ...(rich ? {} : { notification: { channel_id: 'brutalchess-social', sound: 'default', color: '#e8532f', tag: `${type}-${fromUid}`, ...(type === 'message' ? { visibility: 'PRIVATE' } : {}), ...(photo ? { image: photo } : {}) } }) },
       webpush: { headers: { Urgency: 'high', TTL: '86400' }, fcm_options: { link: `${ORIGIN}/BrutalChess/#amigos` } },
     } }),
   });
@@ -194,6 +244,8 @@ async function sendActivity(type, fromUid, recipientUid, token, env, extra = {})
 }
 async function sendAll(type, fromUid, recipientUid, tokens, env, extra = {}) {
   if (!tokens.length) return 0;
+  const photo = type === 'test' ? null : await readPhoto(env, fromUid);
+  if (photo) extra = { ...extra, photo: `${SELF}/photo/${fromUid}/${photo.h}` };
   const results = await Promise.all(tokens.map(token => sendActivity(type, fromUid, recipientUid, token, env, extra).catch(() => false)));
   return results.filter(Boolean).length;
 }
@@ -277,6 +329,9 @@ export class ChallengeHub {
 }
 
 async function handle(request, env) {
+  const here = new URL(request.url);
+  // Loaded by Android and by the browser's notification, which send no Origin.
+  if (request.method === 'GET' && here.pathname.startsWith('/photo/')) return servePhoto(here, env);
   const origin = request.headers.get('origin');
   if (origin !== ORIGIN) return json({ error: 'origin_not_allowed' }, 403);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: {
@@ -284,21 +339,30 @@ async function handle(request, env) {
     'access-control-allow-headers': 'authorization, content-type', 'access-control-max-age': '600', vary: 'Origin',
   } });
   if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
-  if (Number(request.headers.get('content-length') || 0) > MAX_BODY_BYTES) return json({ error: 'body_too_large' }, 413);
+  const path = here.pathname.replace(/\/$/, '');
+  const maxBody = path === '/photo' ? MAX_PHOTO_BODY : MAX_BODY_BYTES;
+  if (Number(request.headers.get('content-length') || 0) > maxBody) return json({ error: 'body_too_large' }, 413);
   const auth = await authUid(request, env);
   if (!auth) return json({ error: 'unauthorized' }, 401);
   let body;
   try {
     const raw = await request.text();
-    if (enc.encode(raw).byteLength > MAX_BODY_BYTES) return json({ error: 'body_too_large' }, 413);
+    if (enc.encode(raw).byteLength > maxBody) return json({ error: 'body_too_large' }, 413);
     body = JSON.parse(raw);
   } catch { return json({ error: 'invalid_json' }, 400); }
-  const path = new URL(request.url).pathname.replace(/\/$/, '');
+  if (path === '/photo') {
+    const data = body?.data;
+    if (typeof data !== 'string') return json({ error: 'invalid_photo' }, 400);
+    if (!await takeRate(env, auth.uid, 'photo', 10)) return json({ error: 'rate_limited' }, 429);
+    if (!data) await env.PUSH_TOKENS.delete(photoKey(auth.uid));
+    else if (!await savePhoto(env, auth.uid, data)) return json({ error: 'invalid_photo' }, 400);
+    return json({ ok: true });
+  }
   if (path === '/register' || path === '/unregister') {
     if (!validToken(body?.token)) return json({ error: 'invalid_token' }, 400);
     if (path === '/register') {
       if (!await takeRate(env, auth.uid, 'register', 10)) return json({ error: 'rate_limited' }, 429);
-      if (!await register(auth.uid, body.token, env)) return json({ error: 'token_limit' }, 409);
+      if (!await register(auth.uid, body.token, env, body.rich === 1)) return json({ error: 'token_limit' }, 409);
     } else {
       if (!await takeRate(env, auth.uid, 'unregister', 10)) return json({ error: 'rate_limited' }, 429);
       await unregister(auth.uid, body.token, env);
@@ -352,7 +416,7 @@ async function handle(request, env) {
   if (!allowed) return json({ error: type === 'request' ? 'request_required' : 'friendship_required' }, 403);
   if (!await takeRate(env, auth.uid, type, { message: 120, challenge: 20, accepted: 20, request: 20 }[type])) return json({ error: 'rate_limited' }, 429);
   const tokens = await readTokens(env, recipientUid);
-  return json({ ok: true, delivered: await sendAll(type, auth.uid, recipientUid, tokens, env, { name }) });
+  return json({ ok: true, delivered: await sendAll(type, auth.uid, recipientUid, tokens, env, { name, text: type === 'message' ? cleanText(body.text) : '' }) });
 }
 
 export default {

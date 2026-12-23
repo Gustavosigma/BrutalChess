@@ -138,7 +138,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: bots sem qualidade, muito grandes e tela cheia de bugs → retratos em círculo no tamanho nítido, bordas limpas, cabeçalho baixo (bots v4)
 - [x] 23/12 Dono: pedidos, amigos, contadores e sinais do chat em tempo real; convite de notificação na primeira entrada → feito e testado com contas simultâneas (`tests/amigos/run.js`).
 - [x] 23/12 Progresso: reinstalar ou entrar em aparelho vazio não pode apagar a nuvem → gravação em transação, conta prevalece em aparelho novo.
-- [ ] 23/12 Dono: notificação com foto, nick e mensagem, ícone melhor, e notificação da análise bonita → num APK só.
+- [x] 23/12 Dono: notificação com foto, nick e mensagem, ícone melhor, e notificação da análise bonita → num APK só; falta o dono conferir no aparelho.
 - [x] 23/12 Dono: Início horrorosa, pixelizada, tirar os bots dela → cartaz em vetor, modos em uma linha e puzzle do dia em destaque (Início v5)
 - [x] 23/12 Dono: gostou do 2D, achou simples demais; quer efeitos 3D leves como no chess.com, fundo com profundidade e detalhe, fluido e leve.
 - [x] 23/12 Dono: barra do Personalizado mais bonita como antes e transição estranha → barra elétrica de volta, troca de pose sem sobreposição
@@ -150,3 +150,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono (print): quadrado branco preso sobre a casa da Torre ao arrastar para baixo na primeira aula → corrigido.
 - [x] 23/12 Dono: Início no PC mais harmoniosa, bonita e profissional → cartaz largo e três colunas alinhadas, cabendo na janela
 - [x] 23/12 Dono: aulas com muita cara de IA, formato sem simetria, principalmente no celular → tabuleiro simétrico e acabamento sólido.
+- [x] 23/12 Dono: ainda há cara de IA em Puzzles, Bots e Aulas → trilha em tabuleiro, Modos com descrição, Corrida, Bots e Jogar online limpos; Aulas com a thread delas.
