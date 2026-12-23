@@ -461,3 +461,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Abertura em 2D (`vsIntro`, `.vsx`): lados com silhuetas de peças, retratos, tabuleiro do jogador e peças do kit 2D (`av/ui/pecas2d.svg`, fonte em `dev/pecas2d`). As peças 3D saíram.
 - 23/12 Bots: Atlas novo (8 expressões, `dev/art/bots/atlas.png`). Lista parada; retrato do topo se move só após interação (`bcLive`); na partida saíram os gestos aleatórios.
 - 23/12: Início v8: cartaz, baú, semana e peças no kit 2D (`K2D` em dev/index.full.html); no PC só o puzzle do dia como tabuleiro; contorno branco do cartaz corrigido; cenas 3D removidas.
+
+- 23/12: mais modelos de peças e animações das peças (thread "Criar mais peças e animações"): entregue.

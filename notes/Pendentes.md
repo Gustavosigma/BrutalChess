@@ -181,3 +181,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: 3D realista não combina com o site; quer 2D detalhado, animado e maduro → abertura da partida refeita em tons chapados: os dois lados se chocam e o tabuleiro abre entre eles
 - [x] 23/12 Dono: arte nova do Atlas; bots parados na lista, animar só o que a pessoa toca.
 - 23/12: Início sem 3D realista: 2D trabalhado, um tabuleiro só no PC (aguardando a opinião do dono sobre o estilo 2D).
+- [x] 23/12 Dono: mais modelos de peças e animações melhores → 6 conjuntos novos (gerados por `dev/pecas-jogo/gerar.js`), cavalo salta, captura com 4 estilos, roque, promoção e xeque animados, estilos Salto e Impacto. Falta ele avaliar; conjuntos de artistas de fora dependem de liberar a rede.
