@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [ ] 23/12 (vídeo dos bots do chess.com) Tela dos bots refeita e efeitos da revisão: publicado; falta conferir em aparelho real.
 - [ ] 23/12 Caça de bugs das partidas no celular (thread própria): correções no PR da branch claude/project-thread-8bnppt; falta conferir no APK/aparelho real.
 - [x] 17/12 (vídeo lv_0_20261217231654) Animações das peças/prévias/brilhantes não funcionavam e ícones 3D: causa = 'reduzir movimento' do Windows (bc-rm + matchMedia) matava tudo → agora só vale se ligar em Personalizar › Animação; lance padrão 'Natural'; ícones de classificação chapados; rótulos do rodapé da Análise sobrepostos → <span>. [ ] Conferir ao vivo: rodapé da Análise (Virar/Automático/Aparência) e tom azul/IA do painel.
 - [ ] 17/12 ATENÇÃO: editar só dev/index.full.html (src.html está velho). Próximos do QA: Assistir mobile muito longo (~3500 px); puzzles/aulas/amigos mobile; calibrar classificações do motor com revisões reais do chess.com (não feito).
@@ -109,6 +110,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 20/12: primeira revisão de Início, Puzzles, Bots, Aulas e Análise; corrigidos retry de puzzles, timer em segundo plano, seleção de bots e cache do service worker.
 - [ ] 20/12: completar inspeção manual de Torneios, Assistir, Arena, Perfil e Amigos, incluindo aparelhos reais.
 - Aulas no estilo do vídeo (caminho isométrico com peças, fluxo desafio n/5, conclusão), melhor e mais profundo
+- [x] 23/12 Dono: partidas no app do celular mal otimizadas → lance 10x mais leve (ver PERF.md). Falta confirmar em aparelho real.
 - [x] 23/12 Dono: Início poluído/enfileirado → redesenhada; mesma linguagem em Perfil (abas de verdade), Arena, Assistir, Bots, Análise (entrada) e Puzzles.
 - [ ] 23/12 Redesenho: conferir em aparelho real e com conta logada; Torneios e Aulas não mudaram (já estavam limpas).
 - [ ] 23/12 Dono: bugs e travamentos nas telas depois da partida → corrigidos no PR 4; conferir em aparelho real.
