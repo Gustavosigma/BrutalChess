@@ -109,3 +109,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 20/12: completar inspeção manual de Torneios, Assistir, Arena, Perfil e Amigos, incluindo aparelhos reais.
 - Aulas no estilo do vídeo (caminho isométrico com peças, fluxo desafio n/5, conclusão), melhor e mais profundo
 - [x] 23/12 Dono: partidas no app do celular mal otimizadas → lance 10x mais leve (ver PERF.md). Falta confirmar em aparelho real.
+- [x] 23/12 Dono: Início poluído/enfileirado → redesenhada; mesma linguagem em Perfil (abas de verdade), Arena, Assistir, Bots, Análise (entrada) e Puzzles.
+- [ ] 23/12 Redesenho: conferir em aparelho real e com conta logada; Torneios e Aulas não mudaram (já estavam limpas).
