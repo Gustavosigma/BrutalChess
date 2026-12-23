@@ -443,4 +443,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Varredura geral: Torneios, Assistir, Minigames, Arena e Personalizar sem ícones em botão, rótulos repetidos, subtítulos de enchimento e caixas.
 - 23/12: Jogar ilustrada (`JG:BEGIN`, `hz-jogar`): vale com luz da hora, tabuleiro 3D jogando a Partida da Ópera, cartões com arte própria.
 - 23/12 Bugs, rodada 4: listas de brilhantes e armadilhas sem "undefined", aviso curto quando várias conquistas saem juntas (testes em `tests/partida/fim.js`).
+- 23/12 Aulas, avanço no caminho: peão em volume salta de aula em aula (`a4Walk`/`a4Hop`), casas do chão acendem conforme o lance da peça (`a4Floor`), lascas (`a4Chips`), próxima casa vira (`a4Flip`), placa reage (`a4Plate`), silhuetas nas casas de fora, casas pousam ao subir; na aula, Lumi reage (`a4Nod`), progresso salta e lascas no acerto e no fim.
 - 23/12 Bugs, rodada 4: resultado, novo nível e taça não abrem mais empilhados (`festa`).
