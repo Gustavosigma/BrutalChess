@@ -9,8 +9,18 @@ sys.path.insert(0,os.path.dirname(__file__))
 from recorte import hd
 FUNDO=set('bia caio dante duda edu gustavo kenji l_beethoven l_napoleao l_npc m_nano m_titan neide skynet l_vlad ze l_davinci lucia vitor l_ki l_farmer'.split())
 NOVOS={'custom','c_denis','c_nico','c_saulo','c_teo','l_viking','jade'}
-# expressões em que o mapa furou o rosto (bigode ou olhos escuros como o fundo)
-FUROS={'kenji_n','kenji_t','l_vlad_h'}
+# o mapa às vezes fura olhos, sobrancelhas e roupa da cor do fundo: buracos fechados são preenchidos, menos os vãos de verdade
+VAO={'lucia_h','glitch_s','m_titan_n','m_titan_h','m_nano_n','m_nano_h'}
+BRINCO=('carla','fernanda')  # argola: buraco abaixo da altura dos olhos fica
+BORDA={'fernanda_t','f_alien_t','hugo_h','l_alekhine_h','l_ferro_h','l_sigma_h','helena_h','helena_t'}  # roupa vazada até a beira do quadro
+def fura(f,a):
+    if f in VAO:return a
+    N=len(a);s=np.pad(a>.5,1)
+    if f in BORDA:s[-1]=True;s[int(N*.72):,[0,-1]]=True
+    ch=nd.binary_fill_holes(s);h=ch&~s
+    if f.split('_')[0] in BRINCO:
+        l,n=nd.label(h);k=[i for i in range(1,n+1) if N*.58<np.where(l==i)[0].mean()<N*.75 and abs(np.where(l==i)[1].mean()-N/2)>N*.1];ch&=~nd.binary_dilation(np.isin(l,k),iterations=2)
+    ch=ch[1:-1,1:-1];return np.where(nd.binary_erosion(ch,iterations=3,border_value=1),1,a)
 def ombros(rgb,a):
     """a arte do Gustavo tem dois remendos quadrados do fundo por cima dos ombros: completa a camisa"""
     k=512/600;E=[(122,470),(96,482),(74,502),(58,526),(46,560),(35,600)];D=[(600-x,y) for x,y in E];D[-1]=(568,600)
@@ -25,8 +35,7 @@ def ombros(rgb,a):
 def recorta(src,mapa,S,nitido):
     N=512;rgb=np.array(Image.open(src).convert('RGB').resize((N,N),Image.LANCZOS)).astype(np.float32)
     a=np.clip((mapa.astype(np.float32)-.3)/.6,0,1)
-    if os.path.basename(src)[:-5] in FUROS:
-        ch=nd.binary_fill_holes(a>.5);a=np.where(nd.binary_erosion(ch,iterations=3),1,a)
+    a=fura(os.path.basename(src)[:-5],a)
     if 'gustavo_n' in src:rgb,a=ombros(rgb,a)
     lb,n=nd.label(a>.5)
     if n>1:
