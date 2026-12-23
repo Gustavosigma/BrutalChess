@@ -16154,7 +16154,7 @@ function a4Draw(j,last){const P=$('#a4P'),sc=$('#a4Sc');if(!P)return;const tk=A4
 /* anel do jogador: k é o tamanho (1 em volta da casa, menor enquanto corre pela faixa) */
 function a4Ring(n,k){const e=$('#tvRg'),g=A4.g;if(!e||!g)return;e.hidden=!n;if(!n)return;g.ru=n.w!=null?n.w:n.u;const[x,y]=a4At(g.M.W,g.ru);e.style.transform=`translate3d(${g.X(x).toFixed(2)}px,${g.Y(y).toFixed(2)}px,0) scale(${(k||1).toFixed(3)})`;const w=$('#tvGw');if(w){w.style.transform=`translate3d(${g.X(x).toFixed(1)}px,${g.Y(y).toFixed(1)}px,0)`;const c=a4Col(g.M.W[Math.round(g.ru)].c.k)[0];if(w._c!==c)w.style.setProperty('--c',w._c=c)}e.classList.toggle('rv',!!n.rv);e.classList.toggle('run',k<.62)}
 /* corrida do anel de a até b (paradas), com a tela acompanhando e os trechos acendendo no mesmo quadro */
-function a4Ride(b,dur,cam){const g=A4.g,sc=$('#a4Sc'),P=$('#a4P'),tk=A4.tok,u0=g.ru,du=b.w-u0,s0=sc.scrollTop,o=sc.clientHeight*(b.q===0?.44:.56),y0=g.Y(a4At(g.M.W,u0)[1])-o,mx=P.offsetHeight-sc.clientHeight;if(!du)return Promise.resolve(1);
+function a4Ride(b,dur,cam){const g=A4.g,sc=$('#a4Sc'),P=$('#a4P'),tk=A4.tok,u0=g.ru,du=b.w-u0,s0=sc.scrollTop,o=sc.clientHeight*(b.q===0?.44:.56),y0=g.Y(a4At(g.M.W,u0)[1])-o,mx=P.offsetHeight-sc.clientHeight;if(Math.abs(du)<.02){a4Ring(b);return Promise.resolve(1)}
  return new Promise(ok=>{let t0=0,last=Math.round(u0);const lim=Math.min(1,Math.abs(du)),f=t=>{if(tk!==A4.tok||!sc.isConnected)return ok(0);t0=t0||t;const p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,u=u0+du*e,k=1-.72*lim*Math.min(1,Math.sin(Math.PI*e)*2.2);
   a4Ring({u,rv:p===1&&b.rv},p===1?1:k);if(cam)sc.scrollTop=Math.max(0,Math.min(mx,g.Y(a4At(g.M.W,u)[1])-o+(s0-y0)*(1-e)));
   if(du>0)for(let i=Math.floor(u0);i<=Math.floor(u)&&i<b.w;i++){const r=P.querySelector(`.tv-rd[data-rd="${i}"]`);if(!r||r.dataset.f||r.classList.contains('on')&&!r.dataset.go)continue;if(!g.lit(i,1))continue;r.dataset.go=1;r.classList.add('on');const q=Math.max(0,Math.min(1,u-i));if(q<1&&p<1)r.style.strokeDasharray=q.toFixed(4)+' 2';else{r.style.strokeDasharray='';r.dataset.f=1}}
@@ -16166,7 +16166,7 @@ function a4Drag(e){const g=A4.g,sc=$('#a4Sc'),b=e.target.closest('.tv-n.nx');if(
  const near=u=>g.M.N.filter(n=>!n.rv||n.c.dn>1).reduce((p,n)=>Math.abs(n.w-u)<Math.abs(p.w-u)?n:p),el=n=>document.querySelector(`#a4P .tv-n[data-k="${n.k}"]`);
  const tick=()=>{if(!on||tk!==A4.tok)return;const r=sc.getBoundingClientRect(),t=cy-r.top,h=r.height;if(t<170)sc.scrollTop-=(170-t)*.09;else if(t>h-90)sc.scrollTop+=(t-h+90)*.09;const u=at(),m=g.ru+(u-g.ru)*.38;a4Ring({u:m},.6);const n=near(m);if(n.w!==last){last=n.w;document.querySelectorAll('#a4P .tv-n.ho').forEach(x=>x.classList.remove('ho'));el(n).classList.add('ho');try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}raf=requestAnimationFrame(tick)};
  const mv=x=>{cy=x.clientY;if(!on&&Math.abs(cy-y0)>9){on=1;b.classList.add('dg');$('#tvRg').innerHTML=a4Gf('P');raf=requestAnimationFrame(tick)}},end=x=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',end);b.removeEventListener('pointercancel',end);if(!on)return;on=0;cancelAnimationFrame(raf);A4.dgT=performance.now();b.classList.remove('dg');$('#tvRg').innerHTML='';document.querySelectorAll('#a4P .tv-n.ho').forEach(z=>z.classList.remove('ho'));if(tk!==A4.tok)return;const n=x.type==='pointercancel'?n0:near(at());
-  if(n===n0){a4Ride(n0,360,0);return}snd('move');a4Pick(n.k,()=>n.rv?a4Review(n.c.u):a4OpenL(n.o.i))};
+  if(n===n0){a4Ride(n0,360,0);return}snd('move');A4.enT=0;a4Pick(n.k,()=>n.rv?a4Review(n.c.u):a4OpenL(n.o.i))};
  try{b.setPointerCapture(e.pointerId)}catch(x){}b.addEventListener('pointermove',mv);b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end)}
 /* toque numa aula: o anel corre até ela e a cor da casa abre a aula */
 async function a4Pick(k,fn){const g=A4.g,sc=$('#a4Sc'),n=g&&g.M.N.find(n=>n.k===k),b=document.querySelector(`#a4P .tv-n[data-k="${k}"]`);if(!a4An()||!n||!b||!sc)return fn();const now=performance.now();if(now-(A4.enT||0)<1400)return;A4.enT=now;const tk=A4.tok;
@@ -16719,7 +16719,7 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 .tv-dc::before{content:'';position:absolute;left:4%;right:-34%;bottom:-3%;height:26%;border-radius:50%;background:radial-gradient(closest-side,#000b,#0000);transform:skewX(-24deg)}
 .tv-gw{position:absolute;left:calc(-230px*var(--k));top:calc(-190px*var(--k));width:calc(460px*var(--k));height:calc(380px*var(--k));background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 34%,transparent),transparent);pointer-events:none;will-change:transform}
 /* treinadora */
-.tv-co{position:absolute;z-index:5;left:0;right:0;top:0;padding:12px 14px 30px 6px;display:flex;align-items:flex-end;gap:2px;pointer-events:none;background:linear-gradient(var(--tv-bg) 62%,transparent)}
+.tv-co{position:absolute;z-index:5;left:0;right:0;top:0;padding:12px 14px 30px 6px;display:flex;align-items:flex-end;gap:2px;pointer-events:none;background:linear-gradient(var(--tv-bg) calc(100% - 34px),transparent)}
 .tv-av{flex:none;width:74px;height:74px;overflow:hidden;align-self:flex-end}.tv-av img{width:74px;display:block}
 .tv-co.rd .tv-av{border-radius:18px;margin:0 8px}
 .tv-bb{position:relative;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:#f3efe7;color:#33302c;font:500 14.5px/1.36 var(--font);max-width:340px}
@@ -17719,7 +17719,8 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 @media(min-width:901px) and (max-width:1240px){#v-inicio .hp-n{right:0}#v-inicio .hp-m svg{display:none}#v-inicio .hp-m button{padding:0 11px}#v-inicio .hz-pt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(min-width:901px) and (max-width:1060px){#v-inicio .hz-coach,#v-inicio .hz-rs .hz-th{display:none}#v-inicio .hz-pt{padding-right:0}#v-inicio .hz-pt em,#v-inicio .hz-stage .hx-cap-go{display:none}}
 /* com imagem de fundo escolhida pelo jogador: um véu parelho deixa a imagem discreta e o texto legível */
-@media(min-width:901px){body.cbg:has(#v-inicio:not([hidden]))::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a0c10b8;pointer-events:none}body.cbg:has(#v-inicio:not([hidden])){isolation:isolate}}
+@media(min-width:901px){body.cbg[data-view=inicio]::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a0c10b8;pointer-events:none}body.cbg[data-view=inicio]{isolation:isolate}}
+</style>
 <style id="hz-fim">
 /* Fim de partida, desistir e abortar: painel único. No celular sobe da base e deixa o tabuleiro à vista; no PC fica sobre o painel lateral. */
 .modalbg.ge-bg{background:#05070a33!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
