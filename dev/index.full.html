@@ -5818,7 +5818,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 
   <!-- TORNEIOS -->
   <section class="view" id="v-torneios" hidden>
-   <h1>Torneios</h1><p class="sub">Mata-mata contra bots, todos contra todos com amigos ou eventos online.</p>
+   <h1>Torneios</h1>
    <div class="seg" id="trTabs" style="max-width:560px"><button class="on" data-t="cup">Copa contra bots</button><button data-t="fr">Com amigos</button><button data-t="on">Online</button></div>
    <div id="tr_cup"><div class="card" style="margin-bottom:14px"><div class="row" style="gap:16px;align-items:flex-end"><div style="flex:1;min-width:220px"><label class="f" style="margin-top:0">Divisão</label><div class="seg" id="cupTier" style="margin:0"><button class="on" data-t="ini">Iniciante</button><button data-t="int">Intermediário</button><button data-t="adv">Avançado</button><button data-t="mes">Mestres</button></div></div><div style="min-width:220px"><label class="f" style="margin-top:0">Tempo</label><div class="seg" id="cupTc" style="margin:0"><button class="on" data-t="0">Livre</button><button data-t="180">3 min</button><button data-t="600">10 min</button></div></div><button class="btn pri" id="cupNewBtn"><svg class="i" data-i="trophy"></svg>Criar copa</button></div></div><div class="card" id="cupBox"></div></div>
    <div id="tr_fr" hidden><div class="card" id="frBox"></div></div>
@@ -5827,7 +5827,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 
   <!-- ASSISTIR -->
   <section class="view" id="v-assistir" hidden>
-   <h1>Assistir</h1><p class="sub">Partidas lendárias comentadas e xadrez ao vivo.</p>
+   <h1>Assistir</h1>
    <div class="tvcard" id="tvBox"></div>
    <h2><svg class="i" data-i="crown" style="color:var(--gold)"></svg>Partidas lendárias</h2>
    <div class="grid g3" id="legGrid" style="margin-bottom:20px"></div>
@@ -6712,7 +6712,7 @@ function openSettings(tab='pieces'){if(tab==='sound'){apPanel2.tab='sound';tab='
   const nm=(L,k)=>(L.find(x=>x[0]===k)||[,k==='custom'?'Minhas cores':''])[1];
   body.innerHTML=`<div class="seg lktabs">${[['board','Tabuleiros'],['pieces','Peças'],['bg','Plano de fundo'],['preset','Pré-definido']].map(([k,n])=>`<button data-lkt="${k}" class="${D.tab===k?'on':''}">${n}</button>`).join('')}</div>
    <div class="lk"><div class="lkl"><div class="lkgrid" data-t="${D.tab}">${grid}</div>${extra}</div><div class="lkpv" style="${D.cbg&&bg?`background:url(${bg}) center/cover`:''}"><div class="lk3${!cb.img&&lumH(cb.dk)<.11?' dkb':''}" style="${cb.img?`background:url(${cb.img}) 0 100%/266.67%`:''}">${pv}</div><small>${nm(PSETS,D.pieces)} · ${nm(BTH.concat(BIMG),D.board)}</small></div></div>
-   <div class="lkft"><button class="btn ghost" data-lkc>Cancelar</button><button class="btn pri" data-lks>${icon('check')}Salvar</button></div>`;
+   <div class="lkft"><button class="btn ghost" data-lkc>Cancelar</button><button class="btn pri" data-lks>Salvar</button></div>`;
   const ng=body.querySelector('.lkgrid');if(ng&&gs)ng.scrollTop=gs;
   const need=new Set([D.pieces]);body.querySelectorAll('[data-lkn]').forEach(e=>need.add(e.dataset.lkn));
   need.forEach(k=>loadSet(k).then(d=>{body.querySelectorAll(`[data-lkn="${k}"]`).forEach(e=>e.style.backgroundImage=`url("${d.wN}")`);if(LKD&&k===LKD.pieces)body.querySelectorAll('[data-lkq]').forEach(e=>e.style.backgroundImage=`url("${d[e.dataset.lkq]}")`)}).catch(()=>{}))}
@@ -6814,7 +6814,7 @@ function apPanel(body,M){let bg='';try{bg=localStorage.getItem('bc_bg')||''}catc
  const sel=(k,label,L,sub)=>`<label class="apr"><span>${label}${sub?`<small>${sub}</small>`:''}</span><select data-k="${k}">${opt(L,D[k])}</select></label>`;
  const tg=(k,label,sub)=>`<button class="apr${D[k]?' on':''}" data-t="${k}" type="button"><span>${label}${sub?`<small>${sub}</small>`:''}</span><span class="sw"></span></button>`;
  const boards=[...BTH.map(([k,n])=>[k,n]),...BIMG.map(([k,n])=>[k,n]),['custom','Minhas cores']];
- body.innerHTML=`<div class="ap"><div class="apv" id="apV"><div class="apbd"><div id="apB"></div></div><div class="apcap"><b id="apNm"></b><div class="apnt" id="apNt"></div><small>Teste aqui: arraste, toque, faça o roque. Nada muda até você salvar.</small><div class="apbtns"><button class="apmini" type="button" id="apDemo">${icon('play')}Ver lance</button><button class="apmini" type="button" id="apReset">${icon('rotate-ccw')}Reiniciar</button></div></div></div>
+ body.innerHTML=`<div class="ap"><div class="apv" id="apV"><div class="apbd"><div id="apB"></div></div><div class="apcap"><b id="apNm"></b><div class="apnt" id="apNt"></div><small>Teste aqui: arraste, toque, faça o roque. Nada muda até você salvar.</small><div class="apbtns"><button class="apmini" type="button" id="apDemo">Ver lance</button><button class="apmini" type="button" id="apReset">${icon('rotate-ccw')}Reiniciar</button></div></div></div>
  <div class="aph" style="margin-top:8px">Temas</div><div class="apsp" id="apSp">${APSP.map(([k,n,bd,ps,tag])=>`<button type="button" data-sp="${k}"><span class="sw4" data-swb="${bd}"><i data-swp="${ps}" data-c="w"></i><i data-swp="${ps}" data-c="b"></i></span>${n}${tag?`<em>${tag}</em>`:''}</button>`).join('')}</div>
  <div class="aph">Tabuleiro e peças</div>${sel('pieces','Peças',PSETS)}${sel('board','Tabuleiro',boards)}
  <div class="apr" id="apCol"${D.board==='custom'?'':' hidden'}><span>Cores das casas</span><span class="apcol"><input type="color" id="apLt" value="${D.lt}" aria-label="Casas claras"><input type="color" id="apDk" value="${D.dk}" aria-label="Casas escuras"></span></div>
@@ -6823,7 +6823,7 @@ function apPanel(body,M){let bg='';try{bg=localStorage.getItem('bc_bg')||''}catc
  <div class="aph">Jogo</div>${sel('atype','Animação das peças',ATYPES)}${sel('mmeth','Método de movimento',[['both','Arrastar/clicar'],['drag','Só arrastar'],['click','Só clicar']])}${sel('castle','Método de roque',[['both','Os dois jeitos'],['two','Rei 2 casas'],['rook','Rei na torre']],'Rei 2 casas ou solto sobre a torre')}
  ${tg('lmhl','Destacar último lance')}${tg('dots','Mostrar lances permitidos')}${tg('wbot','Brancas sempre embaixo','Na partida e na análise')}${tg('autoq','Sempre promover para dama')}
  <div class="aph">Som</div>${tg('sndOn','Reproduzir sons')}${sel('sound','Tema de som',SPACKS.filter(x=>x[0]!=='mudo'))}
- <div class="apft"><button class="btn ghost" type="button" data-apc>Cancelar</button><button class="btn pri" type="button" data-aps>${icon('check')}Salvar</button></div></div>`;
+ <div class="apft"><button class="btn ghost" type="button" data-apc>Cancelar</button><button class="btn pri" type="button" data-aps>Salvar</button></div></div>`;
  const V=body.querySelector('#apV'),host=body.querySelector('#apB');let tok=0;
  const pb=Board(host,{can:()=>true,fxAll:true,onMove:(f,t,p)=>{tok++;mv(f+t+(p||''))}});host.classList.add('apb');
  const mv=u=>{const c=new Chess(pb.fen);const m=c.move(uciObj(u));if(!m)return false;const keep=S.set.sound;S.set.sound=D.sndOn?D.sound:'mudo';try{sndMove(m,c)}catch(e){}S.set.sound=keep;pb.badge=null;pb.set(c.fen(),[m.from,m.to]);return true};
@@ -6879,9 +6879,9 @@ function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add
  const hint=(id,t)=>`<p class="a2hint"${id?` id="${id}"`:''}>${t}</p>`;
  const dep=(k,h)=>`<div class="a2dep${D[k]?'':' off'}" data-dep="${k}">${h}</div>`;
  const tab=A2TABS.some(t=>t[0]===apPanel2.tab)?apPanel2.tab:'pieces';
- body.innerHTML=`<div class="ap2"><aside class="apv a2v" id="apV"><div class="a2bd"><div id="apB"></div></div><div class="a2cap"><div class="a2nm"><b id="apNm"></b><span id="apSub"></span></div><div class="a2act"><button class="a2mini" type="button" id="apDemo">${icon('play')}Ver lance</button><button class="a2mini ic" type="button" id="apReset" aria-label="Reiniciar prévia" title="Reiniciar prévia">${icon('rotate-ccw')}</button></div></div></aside>
+ body.innerHTML=`<div class="ap2"><aside class="apv a2v" id="apV"><div class="a2bd"><div id="apB"></div></div><div class="a2cap"><div class="a2nm"><b id="apNm"></b><span id="apSub"></span></div><div class="a2act"><button class="a2mini" type="button" id="apDemo">Ver lance</button><button class="a2mini ic" type="button" id="apReset" aria-label="Reiniciar prévia" title="Reiniciar prévia">${icon('rotate-ccw')}</button></div></div></aside>
   <section class="a2r"><nav class="a2seg" id="a2Seg" role="tablist">${A2TABS.map(([k,n])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${k===tab}" class="${k===tab?'on':''}">${n}</button>`).join('')}</nav><div class="a2sc" id="a2Sc"></div>
-  <footer class="a2ft"><span class="a2dirty" id="a2Dirty" aria-live="polite"></span><button class="btn ghost" type="button" data-apc>Cancelar</button><button class="btn pri" type="button" data-aps>${icon('check')}Salvar</button></footer></section></div>`;
+  <footer class="a2ft"><span class="a2dirty" id="a2Dirty" aria-live="polite"></span><button class="btn ghost" type="button" data-apc>Cancelar</button><button class="btn pri" type="button" data-aps>Salvar</button></footer></section></div>`;
  /* atalho para Configurações (música, dados e app) */
  if(!MD.querySelector('.a2cfg')){const x=MD.querySelector(':scope>.x');if(x)x.insertAdjacentHTML('afterend',`<button class="iconbtn a2cfg" type="button" aria-label="Configurações: música, dados e app" title="Configurações: música, dados e app">${icon('settings')}</button>`)}
  const V=body.querySelector('#apV'),host=body.querySelector('#apB'),SC=body.querySelector('#a2Sc');let tok=0,cur=tab;
@@ -9269,7 +9269,7 @@ const LEGENDS=[
 
 
 const onWeb=!/claude|anthropic/i.test(location.hostname)&&location.protocol.startsWith('http');
-function legGrid(){$('#legGrid').innerHTML=LEGENDS.map(g=>`<div class="card legend" data-lg="${g.id}"><div class="mini" data-lgb="${g.id}"></div><div><h3 style="margin:0">${g.n}</h3><div class="small mut">${esc(g.w)} × ${esc(g.b)} · ${g.y}</div></div><p class="small mut" style="margin:0">${g.d}</p><span class="btn sm pri" style="align-self:flex-start">${icon('play')}Assistir com comentários</span></div>`).join('');
+function legGrid(){$('#legGrid').innerHTML=LEGENDS.map(g=>`<div class="card legend" data-lg="${g.id}"><div class="mini" data-lgb="${g.id}"></div><div><h3 style="margin:0">${g.n}</h3><div class="small mut">${esc(g.w)} × ${esc(g.b)} · ${g.y}</div></div><p class="small mut" style="margin:0">${g.d}</p></div>`).join('');
  /* perf: posições finais em cache (localStorage) e tabuleiros montados um por tarefa, sem travar a troca de aba */
  let FC={};try{FC=JSON.parse(localStorage.getItem('bc_legfen')||'{}')}catch(e){}let dirty=false;const els=[...$$('#legGrid [data-lgb]')];
  const one=()=>{const el=els.shift();if(!el){if(dirty)try{localStorage.setItem('bc_legfen',JSON.stringify(FC))}catch(e){}return}if(!el.isConnected)return;const g=LEGENDS.find(x=>x.id===el.dataset.lgb);const k=g.id+':'+g.m.length;let f=FC[k];if(!f){const c=new Chess();g.m.split(' ').forEach(m=>c.move(m));f=FC[k]=c.fen();dirty=true}
@@ -17875,6 +17875,13 @@ html body #mCta .mux-k,html body .mux-k{position:relative;overflow:hidden}
 .mux-k.b i.mk img,.mux-k.r i.mk img:last-child{filter:drop-shadow(0 0 .7px #cfd6df) drop-shadow(0 0 .7px #cfd6df)}
 .mux-k.on{background:#ffffff14!important;box-shadow:inset 0 0 0 2px var(--ac-pri)!important}
 @media(min-width:981px){#v-puzzles #pzOver #rushGo{display:none}}
+/* varredura geral: rótulos repetidos, caixas e estado sem conexão */
+#mgGrid .mgk-b small,#arGrid .arc .art>small,#cupNewBtn svg,.apwide h2 svg{display:none!important}
+#v-torneios h1,#v-assistir h1{margin-bottom:16px}
+#v-torneios #cupBox{background:none!important;border:0!important;border-top:1px solid var(--ac-ln)!important;border-radius:0!important;box-shadow:none!important;padding:18px 0 0!important}
+.legend{cursor:pointer}
+.tvoff #tvCh,.tvoff .tvnarimg,.tvoff .cb .who{display:none!important}
+.tvoff .tvnar .cb{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}.tvoff .tvnar .cb::before,.tvoff .tvnar .cb::after{content:none!important}.tvoff #tvRe{margin-top:10px}
 </style>
 <style id="hz-pc">
 /* Início no PC: cartaz largo em cima e três colunas alinhadas embaixo (puzzle, partida em destaque, continuar). Tudo cabe na janela */
