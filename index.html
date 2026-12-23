@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="93359f73df"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="29c58b842f"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -7095,9 +7095,55 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 #v-torneios :is(#tr_on,#tr_fr) .card{border-radius:0!important;content-visibility:visible!important;contain:none!important}
 #v-perfil #bcProfileCoach .chosen{border-color:var(--ac-pri)!important;box-shadow:none!important}
 </style>
+<style id="hz-pc">
+/* Início no PC: cartaz largo em cima e três colunas alinhadas embaixo (puzzle, partida em destaque, continuar). Tudo cabe na janela */
+@media(min-width:901px){
+ #v-inicio.hz:not([hidden]){--ph:clamp(188px,30dvh,330px);--g:clamp(22px,2.4vw,40px);gap:48px var(--g)}
+ #v-inicio.hz{container-type:inline-size}
+ #v-inicio .hz-top{--bs:clamp(200px,min(calc(100dvh - var(--ph) - 168px),calc((100cqw - 2*var(--g) - clamp(270px,27cqw,380px))/2)),560px)}
+ #v-inicio .hz-top{position:relative;grid-template-columns:var(--bs) var(--bs) minmax(0,1fr);grid-template-rows:var(--ph) auto auto;gap:0 var(--g);padding-top:6px}
+ #v-inicio .hz-copy,#v-inicio .hz-day,#v-inicio #hzList{display:contents}
+ #v-inicio #hzDayT{position:absolute;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%)}
+ /* cartaz */
+ #v-inicio .hz-next{position:relative;grid-column:1/-1;grid-row:1;max-width:none;margin:0}
+ #v-inicio .hp{height:var(--ph);border-radius:20px}
+ #v-inicio .hp::before{background-size:calc(var(--ph)*.5) calc(var(--ph)*.5);background-position:100% 0;-webkit-mask:linear-gradient(90deg,#0000 42%,#000 88%);mask:linear-gradient(90deg,#0000 42%,#000 88%)}
+ #v-inicio .hp-n{right:clamp(36px,6vw,110px);bottom:calc(var(--ph)*-.1);width:calc(var(--ph)*1.02);height:calc(var(--ph)*1.02)}
+ #v-inicio .hp-t{left:clamp(24px,2.4vw,40px);top:clamp(20px,3.4dvh,38px);width:60%}
+ #v-inicio .hp-t h2{margin-top:6px!important;font-size:clamp(32px,calc(var(--ph)*.17),54px)!important;white-space:nowrap}
+ #v-inicio .hp-t small{margin-top:6px;font-size:15px}
+ html body #v-inicio .hp .hp-go.hp-go{left:clamp(24px,2.4vw,40px);right:auto;bottom:clamp(20px,3.2dvh,36px);width:clamp(170px,15vw,230px);min-height:52px!important;border-radius:12px!important}
+ #v-inicio .hp-m{position:absolute;left:calc(clamp(24px,2.4vw,40px) + clamp(170px,15vw,230px) + 14px);bottom:clamp(20px,3.2dvh,36px);display:flex;gap:2px;margin:0;animation:none}
+ #v-inicio .hp-m button{padding:0 14px;color:#fff;border-radius:12px;transition:background .15s}#v-inicio .hp-m button::before{display:none}#v-inicio .hp-m svg{color:#fff}
+ /* colunas: as duas de tabuleiro têm a mesma medida e a legenda na mesma linha */
+ #v-inicio .hz-pz{grid-column:1;grid-row:2/4;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--bs) auto;gap:14px;align-items:start;align-self:start;margin-top:26px;padding:0;border:0}
+ #v-inicio .hz-pb,#v-inicio .hz-pb .fth{width:var(--bs);height:var(--bs)}
+ /* mesma moldura fina nos dois; o da partida continua inclinando com o mouse */
+ #v-inicio .hz-pb,#v-inicio .hz-stage #hxBoard.hx-board{padding:0!important;border:0!important;border-radius:12px!important;background:#1b2028!important;box-shadow:0 0 0 1px #ffffff14,0 5px 0 #20262f,0 16px 30px -18px #000!important}
+ #v-inicio .hz-stage #hxBoard.hx-board{width:var(--bs);height:var(--bs)}
+ #v-inicio .hz-stage #demoBoard{width:100%;height:100%;border-radius:12px;overflow:hidden;box-shadow:none!important}
+ #v-inicio .hz-pt{position:relative;min-height:44px;padding-right:104px}
+ #v-inicio .hz-pt b{font:700 16px/1.35 var(--wm)}#v-inicio .hz-pt small{margin-top:1px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #v-inicio .hz-pt em{position:absolute;right:0;top:2px;margin:0;min-height:40px}#v-inicio .hz-pt i{display:none}
+ #v-inicio .hz-stage.hz-stage{grid-column:2;grid-row:2/4;justify-self:stretch;align-self:start;width:var(--bs);margin:26px 0 0!important;perspective:1100px}
+ #v-inicio .hz-stage .hx-cap{margin:14px 0 0;min-height:44px;padding:0!important;align-items:flex-start}
+ #v-inicio .hz-stage .hx-cap-t{display:block;min-width:0}
+ #v-inicio .hz-stage .hx-cap-t>*{display:block;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ #v-inicio .hz-stage .hx-cap-t b{font:700 16px/1.35 var(--wm)}#v-inicio .hz-stage .hx-cap-t span{margin-top:1px;font:500 13px/1.4 var(--font);color:var(--z-mu)}
+ #v-inicio .hz-pt small span,#v-inicio .hz-stage .hx-cap-go svg{display:none}
+ #v-inicio .hz-stage .hx-cap-go{margin-top:2px;border:0;background:#252d38;color:#fff;font:700 14px/1 var(--font)}
+ #v-inicio .hz-rs{grid-column:3;grid-row:2;display:flex;flex-direction:column;height:var(--bs);margin-top:26px;border-top:1px solid var(--z-ln)}
+ #v-inicio .hz-rs .hz-row{flex:1;min-height:0;max-height:132px;border-bottom:1px solid var(--z-ln)!important}
+ #v-inicio .hz-coach{grid-column:3;grid-row:3;margin:14px 0 0;padding:0;border:0}
+}
+@media(min-width:901px) and (max-width:1240px){#v-inicio .hp-n{right:0}#v-inicio .hp-m svg{display:none}#v-inicio .hp-m button{padding:0 11px}#v-inicio .hz-pt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(min-width:901px) and (max-width:1060px){#v-inicio .hz-coach,#v-inicio .hz-rs .hz-th{display:none}#v-inicio .hz-pt{padding-right:0}#v-inicio .hz-pt em,#v-inicio .hz-stage .hx-cap-go{display:none}}
+/* com imagem de fundo escolhida pelo jogador: um véu parelho deixa a imagem discreta e o texto legível */
+@media(min-width:901px){body.cbg:has(#v-inicio:not([hidden]))::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a0c10b8;pointer-events:none}body.cbg:has(#v-inicio:not([hidden])){isolation:isolate}}
+</style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=46f277da"></script>
+<script src="app.js?v=69ceb472"></script>
 <script src="push/client.js?v=5d765b99"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=f4cd7f44"></script>

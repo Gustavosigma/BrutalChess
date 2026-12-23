@@ -424,3 +424,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Abertura do app: `#bcBoot` (cobertura), fontes em `fonts/`, SDK da conta sem bloquear, `dev/split.py` sobe os estilos e carimba `?v=`/`bc-build` pelo conteúdo, atualização compara `bc-build`. Teste: tests/partida/abertura.js
 - 23/12 Início e bots: cavalo sem faixa laranja, títulos sem ponto, "Com amigo", lista de bots abre no título do grupo do bot escolhido.
 - 23/12 Cara de IA: bloco `hz-acabamento` no fim de `dev/index.full.html` (laranja `--ac-pri`, `.cb` sem borda lateral, avisos cobrindo o topo, Damas/Torneios/Assistir/Minigames/Arena). `tvOff()` trata a TV sem conexão.
+- 23/12 Início no PC (`hz-pc`, só a partir de 901px): cartaz `--ph`, dois tabuleiros iguais `--bs` e lista `.hz-rs`; véu quando há imagem de fundo (`body.cbg`).
