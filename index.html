@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="60b264fd29"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="b7ad2e0d1a"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -5818,7 +5818,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 
   <!-- TORNEIOS -->
   <section class="view" id="v-torneios" hidden>
-   <h1>Torneios</h1><p class="sub">Mata-mata contra bots, todos contra todos com amigos ou eventos online.</p>
+   <h1>Torneios</h1>
    <div class="seg" id="trTabs" style="max-width:560px"><button class="on" data-t="cup">Copa contra bots</button><button data-t="fr">Com amigos</button><button data-t="on">Online</button></div>
    <div id="tr_cup"><div class="card" style="margin-bottom:14px"><div class="row" style="gap:16px;align-items:flex-end"><div style="flex:1;min-width:220px"><label class="f" style="margin-top:0">Divisão</label><div class="seg" id="cupTier" style="margin:0"><button class="on" data-t="ini">Iniciante</button><button data-t="int">Intermediário</button><button data-t="adv">Avançado</button><button data-t="mes">Mestres</button></div></div><div style="min-width:220px"><label class="f" style="margin-top:0">Tempo</label><div class="seg" id="cupTc" style="margin:0"><button class="on" data-t="0">Livre</button><button data-t="180">3 min</button><button data-t="600">10 min</button></div></div><button class="btn pri" id="cupNewBtn"><svg class="i" data-i="trophy"></svg>Criar copa</button></div></div><div class="card" id="cupBox"></div></div>
    <div id="tr_fr" hidden><div class="card" id="frBox"></div></div>
@@ -5827,7 +5827,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 
   <!-- ASSISTIR -->
   <section class="view" id="v-assistir" hidden>
-   <h1>Assistir</h1><p class="sub">Partidas lendárias comentadas e xadrez ao vivo.</p>
+   <h1>Assistir</h1>
    <div class="tvcard" id="tvBox"></div>
    <h2><svg class="i" data-i="crown" style="color:var(--gold)"></svg>Partidas lendárias</h2>
    <div class="grid g3" id="legGrid" style="margin-bottom:20px"></div>
@@ -7031,36 +7031,30 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 #v-damas #dmLive .cb{background:none!important;padding:0!important;min-height:0;font-weight:500}
 #v-torneios :is(#tr_on,#tr_fr) .card{border-radius:0!important;content-visibility:visible!important;contain:none!important}
 #v-perfil #bcProfileCoach .chosen{border-color:var(--ac-pri)!important;box-shadow:none!important}
-/* Puzzles: trilha em tabuleiro */
+/* Puzzles: caminho ilustrado */
 #pzTrail{background:var(--bg)}
-#pzTrail .tr-sc{background:none;overscroll-behavior:contain}
-#pzTrail .tr-sc::before,#pzTrail .tr-sc::after{content:none!important}
-.tb{max-width:720px;margin:0 auto;padding:16px 16px 20px;display:grid;gap:22px}
-.tb-l header{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font:500 14px/1.3 var(--font);color:#7f8996}
-.tb-l header b{font-weight:600;color:#aab3c0}.tb-l header em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums}
-.tb-l.on header b{font:700 19px/1.2 var(--wm);letter-spacing:-.015em;color:var(--ink)}.tb-l.on header{color:#aab3c0}
-.tb-g{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));border-radius:6px;overflow:hidden}
-.tb-c{position:relative;display:block;aspect-ratio:1;margin:0;padding:0;border:0;font-style:normal;min-width:0}
-.tb-c.l{background:var(--lt);color:var(--dk)}.tb-c.d{background:var(--dk);color:var(--lt)}
-.tb-c.fut.l{background:#262c36}.tb-c.fut.d{background:#1a1f27}.tb-c.fut{color:#76808e}
-.tb-c.cur{background:var(--ac-pri);color:#fff;cursor:pointer}
-.tb-c>em{position:absolute;left:6px;bottom:5px;font:600 12px/1 var(--font);font-variant-numeric:tabular-nums}
-.tb-c>img{position:absolute;inset:12%;width:76%;height:76%}
-.tb-c.fut>img{filter:invert(1);opacity:.32}
-.tb-c.end>em{left:auto;right:5px}
-.tb-me{position:absolute;inset:16%;z-index:2;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:#12161d;color:#fff;font:700 18px/1 var(--wm)}
-.tb-c.cur>em{display:none}
-.tb-me>*{width:100%!important;height:100%!important;border-radius:0!important;object-fit:cover}
-.tb-me>span{background:none!important;font-size:20px!important}
-.tb-c.cur:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-.tb-fr{position:absolute;right:4px;top:4px;z-index:3;width:26px;height:26px;border-radius:50%;background:#2b3440;color:#fff;font:700 11px/26px var(--font);text-align:center;cursor:pointer;box-shadow:0 0 0 2px #0c0f14}
-.tb-fr img{width:100%;height:100%;border-radius:50%;object-fit:cover}.tb-fr i{position:absolute;left:-8px;bottom:-4px;padding:0 4px;border-radius:7px;background:#0c0f14;font:600 10px/14px var(--font)}
-.tb-old{justify-self:center}
+#pzTrail .tr-top{gap:0;padding:0;background:var(--bg);box-shadow:none;border:0}
+#pzTrail.short .tr-top{gap:0;padding:0}#pzTrail .tr-rk{padding:10px 16px}#pzTrail.short .tr-rk{padding:7px 16px}
+#pzTrail .tr-rk .g{width:36px;height:36px;background:none;box-shadow:none}#pzTrail .tr-rk .g img{width:34px;height:34px}
+#pzTrail .tr-rk b{font:700 18px/1.2 var(--wm);letter-spacing:-.015em}
+#pzTrail .tr-rk small{margin:2px 0 0;font:500 13.5px/1.25 var(--font);letter-spacing:0;text-transform:none;color:#9aa4b1}
+#pzTrail .tr-rk .lv{padding:0;border:0;background:none;font:600 14px/1 var(--font);color:#c3cbd6}
+#pzTrail .tr-bar{height:3px;border-radius:0;background:#ffffff14}#pzTrail .tr-bar i{border-radius:0;background:var(--ac-pri)}
+#pzTrail .tr-num{font:700 19px/1 var(--wm)}#pzTrail .tr-lt,#pzTrail .tr-rg{font:600 13.5px/1 var(--font)}
+#pzTrail .tr-me .b{box-shadow:0 0 0 3px var(--ac-pri),0 6px 14px #0006}#pzTrail .tr-me .b:after{border-top-color:var(--ac-pri)}#pzTrail .tr-me .b>span>*{font:700 24px/1 var(--wm)!important}
+/* distância: a cor do horizonte clareia o alto da cena; sombras de nuvem passam devagar */
+#pzTrail .tr-air{position:absolute;z-index:2;left:0;right:0;top:0;bottom:0;pointer-events:none;overflow:hidden}
+#pzTrail .tr-air::before{content:"";position:absolute;left:0;right:0;top:57px;height:120px;background:linear-gradient(var(--hz),transparent);opacity:.24}
+#pzTrail .tr-air i{position:absolute;left:0;width:300px;height:130px;border-radius:50%;background:radial-gradient(closest-side,#0a1a1228,#0a1a1218 60%,transparent);animation:trCl 70s linear infinite}
+#pzTrail .tr-air i:nth-child(1){top:24%}#pzTrail .tr-air i:nth-child(2){top:58%;width:220px;height:100px;animation-duration:96s;animation-delay:-50s}
+#pzTrail.sky .tr-air i{display:none}
+@keyframes trCl{from{transform:translateX(-320px)}to{transform:translateX(760px)}}
+@media(prefers-reduced-motion:reduce){#pzTrail .tr-air i{animation:none;transform:translateX(60px)}}
 #pzTrail .tr-ft{background:var(--bg);box-shadow:0 -1px 0 var(--ac-ln);padding:12px 16px 14px}
 #pzTrail .tr-st{margin-bottom:12px;align-items:baseline}
 #pzTrail .bc-pz-history{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0!important;color:#aab3c0!important;font:600 14px/1 var(--font)!important;text-decoration:underline;text-decoration-color:#ffffff33;text-underline-offset:4px}
 #pzTrail .bc-pz-history svg{display:none}
-@media(min-width:981px){#pzTrail{max-width:760px;box-shadow:none!important;border-radius:0!important}.tb{padding:4px 0 24px;max-width:none}#pzTrail .tr-ft{padding:14px 0 0}#pzTrail .tr-st{margin-bottom:14px}}
+@media(min-width:981px){#pzTrail{max-width:760px;box-shadow:none!important;border-radius:12px!important}#pzTrail .tr-ft{padding:14px 0 0}#pzTrail .tr-st{margin-bottom:14px}#pzTrail .tr-rk{padding:4px 0 12px}}
 /* Puzzles: modos e painel */
 .bc-pz-modes button{display:grid!important;gap:3px;justify-items:start;width:100%;min-height:60px;padding:10px 2px!important;border:0!important;border-bottom:1px solid var(--ac-ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ink);text-align:left;font:600 16px/1.3 var(--font);cursor:pointer}
 .bc-pz-modes button:last-child{border-bottom:0!important}
@@ -7093,6 +7087,13 @@ html body #mCta .mux-k,html body .mux-k{position:relative;overflow:hidden}
 .mux-k.b i.mk img,.mux-k.r i.mk img:last-child{filter:drop-shadow(0 0 .7px #cfd6df) drop-shadow(0 0 .7px #cfd6df)}
 .mux-k.on{background:#ffffff14!important;box-shadow:inset 0 0 0 2px var(--ac-pri)!important}
 @media(min-width:981px){#v-puzzles #pzOver #rushGo{display:none}}
+/* varredura geral: rótulos repetidos, caixas e estado sem conexão */
+#mgGrid .mgk-b small,#arGrid .arc .art>small,#cupNewBtn svg,.apwide h2 svg{display:none!important}
+#v-torneios h1,#v-assistir h1{margin-bottom:16px}
+#v-torneios #cupBox{background:none!important;border:0!important;border-top:1px solid var(--ac-ln)!important;border-radius:0!important;box-shadow:none!important;padding:18px 0 0!important}
+.legend{cursor:pointer}
+.tvoff #tvCh,.tvoff .tvnarimg,.tvoff .cb .who{display:none!important}
+.tvoff .tvnar .cb{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}.tvoff .tvnar .cb::before,.tvoff .tvnar .cb::after{content:none!important}.tvoff #tvRe{margin-top:10px}
 </style>
 <style id="hz-pc">
 /* Início no PC: cartaz largo em cima e três colunas alinhadas embaixo (puzzle, partida em destaque, continuar). Tudo cabe na janela */
@@ -7477,7 +7478,7 @@ html.noanim .fd-p.new,html.noanim .fd-f .on.pop svg{animation:none}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=589e5f31"></script>
+<script src="app.js?v=6ea8a3a0"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
