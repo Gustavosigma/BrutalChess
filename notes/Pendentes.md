@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [ ] 23/12 "a tela dos bots tá muito feia": refeita no estilo do Perfil novo e do vídeo; falta a opinião dele no app.
 - [ ] 23/12 (vídeo dos bots do chess.com) Tela dos bots refeita e efeitos da revisão: publicado; falta conferir em aparelho real.
 - [ ] 23/12 Caça de bugs das partidas no celular (thread própria): correções no PR da branch claude/project-thread-8bnppt; falta conferir no APK/aparelho real.
 - [x] 17/12 (vídeo lv_0_20261217231654) Animações das peças/prévias/brilhantes não funcionavam e ícones 3D: causa = 'reduzir movimento' do Windows (bc-rm + matchMedia) matava tudo → agora só vale se ligar em Personalizar › Animação; lance padrão 'Natural'; ícones de classificação chapados; rótulos do rodapé da Análise sobrepostos → <span>. [ ] Conferir ao vivo: rodapé da Análise (Virar/Automático/Aparência) e tom azul/IA do painel.
