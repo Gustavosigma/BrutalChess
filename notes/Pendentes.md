@@ -169,3 +169,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: revisão esticada e sumindo sozinha → o app recarregava para se atualizar logo após a partida; agora só no Início.
 - [ ] 23/12 Dono: Jogar menos infantil e sem cara de IA (peças e itens).
 - [x] 23/12 Dono: Início mais interessante, com agentes estudando, e muitas variações do "Hora da revanche" → Início v6: cartaz com cenas de peças e 221 mensagens por momento, semana em casas, baú com missões e saldo de material da última partida. Notificações com a outra thread.
+- [x] 23/12 Dono: caminho dos Puzzles "sem graça"; quer algo melhor, mais bonito e insano → mundo 3D.
