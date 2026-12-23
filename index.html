@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="b51b006310"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="2c240b7fec"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -7716,9 +7716,46 @@ html.noanim :is(#toasts .toast,body>.am-mt.np){animation-duration:1ms!important}
 @media(prefers-reduced-motion:reduce){.fd-p.new,.fd-f .on.pop svg{animation:none}}
 html.noanim .fd-p.new,html.noanim .fd-f .on.pop svg{animation:none}
 </style>
+<style id="hz-treinador">
+/* Treinador escolhido: rosto recortado em círculo, no lugar do Fenrir */
+.tr-i,.cobot{object-fit:cover;object-position:50% 0;border-radius:50%;background:#29303b}
+html body #anRun#anRun#anRun #anCoach>img.cobot{width:64px!important;height:64px!important;flex:none;border-radius:50%!important;box-shadow:none!important;outline:0!important;object-fit:cover;background:#29303b!important}
+#anCoach>.bx-old,#pcTop .bx-old,#playCoach>.bx-old{position:absolute;z-index:2;border-radius:50%;object-fit:cover;object-position:50% 0;pointer-events:none;background:#29303b}
+#anCoach>img,#pcTop .av{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#pcTop .av{position:relative}html body #pcTop .av img.cobot{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#29303b}
+#anCoach.trbot.rvtalk>img.cobot{animation:trTalk .62s ease-in-out infinite alternate}
+@keyframes trTalk{from{translate:0 0;rotate:-.6deg}to{translate:0 -2px;rotate:1deg}}
+#anCoach.trbot .rveq{display:none}
+.avs-say .tr-tap{flex:none;margin-left:auto;height:36px;padding:0 4px 0 10px;border:0;background:none;color:#9fb0c6;font:700 13px/1 var(--font);cursor:pointer}.avs-say .tr-tap:hover{color:#fff}
+.avs-say img.tr-i{width:40px;height:40px;object-fit:cover}
+#playCoach.troff{display:none!important}.gmfen img.tr-i{border-radius:50%}
+#trOn .tr-m{width:28px;height:28px;flex:none;border-radius:50%;overflow:hidden;background:#29303b}#trOn .tr-m img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+#trOn small{margin-left:auto;font:600 14px/1 var(--font);color:#9aa5b4}#trOn>svg:last-child{width:18px;height:18px;color:#9aa5b4}
+/* escolha */
+.modal.sheet.trp{display:flex;flex-direction:column;overflow:hidden;height:min(640px,88dvh);padding-bottom:0!important}
+.trp .msh-hd{flex:none}.trp-s{flex:none;display:flex;align-items:center;gap:14px;min-height:104px}
+.trp-f{position:relative;flex:none;width:92px;height:92px;border-radius:50%;overflow:hidden;background:#29303b}.trp-f img{position:absolute;inset:0;width:100%;height:100%}
+.trp-s>div{min-width:0}.trp-s b{font:700 20px/1.15 var(--wm);letter-spacing:-.02em;color:#fff}.trp-s small{margin-left:8px;font:500 13.5px/1 var(--font);color:#9aa5b4}.trp-s p{margin:6px 0 0;font:500 14.5px/1.38 var(--font);color:#ccd4df;text-wrap:pretty}
+.trp-c{flex:none;position:relative;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin:6px -18px 0;padding:0 18px;border-bottom:1px solid #ffffff14}.trp-c::-webkit-scrollbar{display:none}
+.trp-c button{flex:none;height:42px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:#9aa5b4;font:600 14px/1 var(--font);cursor:pointer}.trp-c button[aria-selected=true]{color:#fff;border-color:#fff}
+.trp-g{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px 6px;align-content:start;padding:14px 0}
+.trp-g button{display:grid;justify-items:center;gap:7px;padding:2px 0;border:0;background:none;color:#b7c0cc;font:600 12.5px/1.2 var(--font);cursor:pointer;min-width:0;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.trp-g span{width:60px;height:60px;border-radius:50%;overflow:hidden;background:#29303b;transition:box-shadow .16s,transform .16s}.trp-g img{display:block;width:100%;height:100%}
+.trp-g button[aria-checked=true]{color:#fff}.trp-g button[aria-checked=true] span{box-shadow:0 0 0 2px #171b22,0 0 0 4px #fff}.trp-g button:active span{transform:scale(.94)}
+.trp-g button:focus-visible span{box-shadow:0 0 0 2px #171b22,0 0 0 4px #7db2ff}
+.trp footer{flex:none;display:flex;gap:10px;margin:0 -18px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid #ffffff14}.trp footer .btn{flex:1;min-height:48px;margin:0}
+.trp img[data-c=pipo],#trOn img:not(.tr-i){object-fit:contain;object-position:50% 50%}
+@media(min-width:701px){.modalbg:has(>.modal.trp){place-items:center}.modal.sheet.trp{border-radius:14px!important;height:min(640px,86dvh)}}
+@media(max-width:900px){html body #anRun#anRun#anRun #anCoach>img.cobot{width:52px!important;height:52px!important}}
+/* fala longa rola dentro do balão; as ações ficam sempre à vista */
+@media(max-width:900px){#anCoach.trbot #avChips:not(:empty){position:sticky;bottom:-10px;margin:4px 0 -10px;padding-bottom:4px;background:#1a1e26}}
+@media(max-width:380px){.trp footer .btn{font-size:14px;padding:0 8px}}
+@media(prefers-reduced-motion:reduce){#anCoach.trbot.rvtalk>img.cobot{animation:none}}
+html.noanim #anCoach.trbot.rvtalk>img.cobot{animation:none}
+</style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=1103cd72"></script>
+<script src="app.js?v=7e3f5c3a"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
