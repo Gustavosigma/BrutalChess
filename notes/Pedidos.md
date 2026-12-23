@@ -396,4 +396,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Início redesenhado (`#v-inicio.hz`, estilos em `<style id="hz-home">`, JS `hzDay`/`hzSheet`/`hmRender`).
 - 23/12 Outras telas na linguagem da Início (`<style id="hz-screens">`; abas do Perfil: `showTab`/`tagTabs`).
 - 23/12 Depois da partida: resultado não congela, revisão rápida no celular (`evalEco`, 2 passadas), gráfico do resumo, explicações com formatação (`coachHTML`), avisos sem repetição e fora do tabuleiro. Teste: tests/partida/fim.js
+- 23/12 Tela dos bots: catálogo contínuo com retratos, palco com fala, próximo desafio (`muxList`/`muxHero`, `<style id="hz-bots">`). Revisão: balão troca com `rvSwap`, selo chega com a peça, rastro no toque, gráfico desenha, carregamento sem estourar (`<style id="hz-review">`).
 - 23/12: desempenho 2ª rodada: tela não é mais remedida a cada lance; bot escolhe lance com metade do custo (PERF.md)
