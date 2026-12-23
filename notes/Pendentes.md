@@ -176,3 +176,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: arte nova do Arthur, no mesmo padrão dos outros.
 - [x] 23/12 Dono: escolher um bot como treinador (tipo Coach do Chess.com, melhor) na revisão, nos puzzles e no online → pronto.
 - [x] 23/12 Dono: cards da Início "muito feios e muito simples" → Início v7: 18 cenas de xadrez renderizadas em 3D (dia, vitória, noite), semana em casas de madeira e baú em 3D.
+- [x] 23/12 Dono: arte nova do Atlas; bots parados na lista, animar só o que a pessoa toca.
