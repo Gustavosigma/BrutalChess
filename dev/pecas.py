@@ -38,7 +38,7 @@ def body(z0,r0,z1,r1):return curve([(z0,r0),(z0+(z1-z0)*.10,r0*.985),(z0+(z1-z0)
 def pawn():
     L=lathe(FOOT+body(.52,.755,1.42,.40)+bulge(1.42,1.64,.62,.11)+[(1.66,.36)]);return lambda x,y,z:smin(L(x,y,z),sph(x,y,z,(0,0,2.08),.56),.07),2.66
 def bishop():
-    L=lathe(FOOT+body(.52,.755,1.86,.35)+bulge(1.86,2.08,.60,.11)+bulge(2.08,2.22,.44,.07)+curve([(2.24,.34),(2.42,.49),(2.64,.53),(2.92,.40),(3.14,.17),(3.2,.05)])) 
+    L=lathe(FOOT+body(.52,.755,1.86,.35)+bulge(1.86,2.08,.60,.11)+bulge(2.08,2.22,.44,.07)+curve([(2.24,.34),(2.42,.49),(2.64,.53),(2.92,.40),(3.14,.17),(3.2,.05)]))
     def f(x,y,z):
         d=L(x,y,z);a=np.radians(38);u=(x-.24)*np.cos(a)+(z-2.88)*np.sin(a);v=-(x-.24)*np.sin(a)+(z-2.88)*np.cos(a)
         cut=np.maximum(np.abs(u*0+(-(x-.27)*np.sin(np.radians(60))+(z-2.86)*np.cos(np.radians(60))))-.055,-(x+.02));cut=np.maximum(cut,-(z-2.52))
@@ -64,7 +64,7 @@ def king():
     def f(x,y,z):
         d=L(x,y,z);q=np.sqrt(x*x+y*y);a=np.arctan2(y,x);s=np.pi/4;b=(a+s/2)%s-s/2
         g=np.maximum(np.maximum(np.abs(q*np.sin(b))-.035,z-3.10),2.70-z);d=smax(d,-(np.maximum(g,-(d+.05))),.05)
-        
+
         for w in (np.radians(20),np.radians(110)):
             X=x*np.cos(w)+y*np.sin(w);Y=-x*np.sin(w)+y*np.cos(w);R=np.sqrt((X/1.0)**2+((z-3.16)/.80)**2+1e-9);rb=np.sqrt((R-.575)**2*.7+Y*Y)-.075;d=np.where(z>3.12,smin(d,rb,.03),d)
         d=smin(d,sph(x,y,z,(0,0,3.66),.14),.04);c=np.minimum(box(x,y,z,(0,0,3.96),(.085,.075,.30),.045),box(x,y,z,(0,0,4.0),(.24,.075,.085),.045));return np.minimum(d,c)
