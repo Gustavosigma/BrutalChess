@@ -6241,7 +6241,7 @@ function toastPut(el,d){const k=d.kind;
  if(k==='info'){const[,ic,tn]=TICO.find(x=>x[0].test(d.title))||[0,'info',''];el.className='toast tu '+tn;el.innerHTML=`<i class="tu-i">${icon(ic)}</i><div><b>${esc(d.title)}</b>${d.sub?`<span>${esc(tCut(d.sub))}</span>`:''}</div>`;return}
  const all=d.title+' '+d.sub,h=(TPC.find(x=>x[0].test(all))||[0,k==='xp'?'horse':k==='ach'?'wK':'wR'])[1],
   art=h==='horse'?'<img src="av/ui/cavalo.svg" alt="">':h==='flame'?icon('flame'):`<img src="${EMBEDPIECES[h]}" alt="">`;
- const flip=d.sub&&/^(Conquista desbloqueada|Missão concluída|Missão da semana)/.test(d.title),big=flip?d.sub:d.title,sm=flip?d.title:d.sub,n=k==='xp'&&/^\+(\d+) XP$/.exec(d.title);
+ const flip=d.sub&&/^(Conquista desbloqueada|Missão concluída|Missão da semana)/.test(d.title),big=flip?tCut(d.sub.replace(/Conquista desbloqueada: /g,'')):d.title,sm=flip?d.title:d.sub,n=k==='xp'&&/^\+(\d+) XP$/.exec(d.title);
  let bar='';if(n){const L=lvlOf(S.xp),lo=need(L),w=need(L+1)-lo,to=Math.min(1,(S.xp-lo)/w),fr=Math.max(0,(S.xp-n[1]-lo)/w);bar=`<div class="tr-b"><u><s style="--a:${fr.toFixed(3)};--b:${to.toFixed(3)}"></s></u><em>Faltam ${need(L+1)-S.xp} para o nível ${L+1}</em></div>`}
  el.className='toast tr t-'+k;el.innerHTML=`<i class="tr-c" aria-hidden="true"></i><i class="tr-p p-${h}" aria-hidden="true">${art}</i><div class="tr-t${flip?' flip':''}"><b>${esc(big)}</b>${sm?`<span>${esc(tCut(sm))}</span>`:''}${bar}</div>${d.xp?`<strong class="tr-x">+${d.xp} XP</strong>`:''}`;
  if(n&&!tCalm()){const b=el.querySelector('b'),t0=performance.now(),N=+n[1],f=t=>{const q=Math.max(0,Math.min(1,(t-t0-120)/600));b.textContent=`+${Math.round(N*(1-Math.pow(1-q,3)))} XP`;if(q<1&&b.isConnected)requestAnimationFrame(f)};b.textContent='+0 XP';requestAnimationFrame(f)}}
@@ -9591,7 +9591,7 @@ const MGCAT={vis:['Visão','eye'],mem:['Memória','brain'],tat:['Tática','sword
 const MG=[
 {id:'coord',n:'Coordenadas',cat:'vis',d:'Toque na casa pedida antes do tempo acabar.',how:['A casa aparece em cima do tabuleiro, sem coordenadas nas bordas','Acertos seguidos multiplicam os pontos (x2, x3)','Do nível 3 em diante o tabuleiro gira de vez em quando'],t:30,i:'target',c:'#4a8bd1',md:[15,32,50],lv:8},
 {id:'color',n:'Clara ou Escura',cat:'vis',d:'Diga a cor da casa sem ver o tabuleiro.',how:['O tabuleiro fica apagado','Visualize a casa e responda clara ou escura','Chute errado tira 1 ponto'],t:45,i:'eye',c:'#9b6b3d',md:[12,26,40],lv:8},
-{id:'knight',n:'Rota do Cavalo',cat:'vis',d:'Leve o cavalo até a estrela no menor número de pulos.',how:['Arraste o cavalo até a estrela','Rota mínima vale o dobro','A partir do nível 2, peões pretos vigiam casas: as vermelhas são proibidas'],t:60,i:'route',c:'#d9534a',md:[12,26,42],lv:4},
+{id:'knight',n:'Rota do Cavalo',cat:'vis',d:'Leve o cavalo até a casa dourada no menor número de pulos.',how:['Arraste o cavalo até a casa dourada','Rota mínima vale o dobro','A partir do nível 2, peões pretos vigiam casas: as vermelhas são proibidas'],t:60,i:'route',c:'#d9534a',md:[12,26,42],lv:4},
 {id:'follow',n:'Siga o Cavalo',cat:'mem',d:'Veja o cavalo pular e repita o caminho de memória.',how:['Observe os pulos do cavalo','Toque nas casas na mesma ordem','O caminho cresce e acelera a cada acerto. 3 vidas'],t:0,lives:3,i:'footprints',c:'#5b7bd5',md:[12,30,55],lv:1,nw:1},
 {id:'memory',n:'Memória',cat:'mem',d:'Grave a posição. Depois diga o que havia em cada casa.',how:['Memorize as peças enquanto a barra corre','O tabuleiro apaga e uma casa acende','Responda 3 perguntas por rodada. São 6 rodadas, cada uma com mais peças'],t:0,i:'brain',c:'#8e62c9',md:[9,14,18],lv:99},
 {id:'mate',n:'Mate Relâmpago',cat:'tat',d:'Mate em 1 contra o relógio. O tempo encurta a cada nível.',how:['Ache o xeque-mate em um lance','Cada posição tem o seu próprio relógio','3 vidas: lance errado ou tempo esgotado custam uma'],t:0,lives:3,i:'zap',c:'#d8a01f',md:[8,20,36],lv:3},
@@ -12883,6 +12883,7 @@ function rvGet(){let R=S.rv;if(R&&BOTS.some(b=>b.id===R.id))return R;
  const P=pool.length?pool:BOTS.filter(b=>['Iniciantes','Intermediários'].includes(b.cat));const B=P[hashStr('rv'+(S.name||'')+(S.rst||''))%P.length]||botById('carla');
  S.rv={id:B.id,e:Math.max(250,Math.min(2400,base)),w:0,l:0,d:0,h:[],at:today(),last:'new'};save();return S.rv}
 function rvApply(){const R=rvGet(),B=botById(R.id);if(!B||B.id!==R.id)return;if(!RV.orig)RV.orig={id:B.id,e:B.e,rand:B.rand,sk:B.sk,d:B.d,mp:B.mp,tol:B.tol,pb:B.pb};const M=mkBot(B.id,B.n,R.e);for(const k of ['e','rand','sk','d','mp','tol','pb'])B[k]=M[k]}
+window.rvRestore=rvRestore;
 function rvRestore(){if(!RV.orig)return;const B=BOTS.find(b=>b.id===RV.orig.id);if(B)for(const k of ['e','rand','sk','d','mp','tol','pb'])B[k]=RV.orig[k];RV.orig=null}
 function rvPlay(){const R=rvGet();snd('click');const live=PL.c&&!PL.over&&!q('#playLive').hidden;if(live){toast('Termine a partida atual','Depois desafie o rival','info');return}RV.pend=1;PL.cup=null;PL.fr=null;PL.bot=R.id;if(curView!=='jogar')location.hash='jogar';setTimeout(()=>startGame(false),curView==='jogar'?0:120)}
 function rvResult(r){const R=rvGet(),B=botById(R.id),e0=R.e;R[r]=(R[r]||0)+1;R.e=Math.max(250,Math.min(2600,R.e+(r==='w'?40:r==='l'?-20:10)));R.last=r==='w'?'won':r==='l'?'lost':'draw';R.h=[{r,d:today(),e:e0},...(R.h||[])].slice(0,20);save();
@@ -15197,6 +15198,7 @@ function startGhost(r0){ghostOff();const nm=nick(),r=r0||ghostR();
 {const _go=gameOver;gameOver=function(){const was=PL.over,gh=PL.bot==='ghost';const r=_go.apply(this,arguments);try{if(gh&&!was&&PL.over&&PL.lastGO&&!PL.lastGO.abort){const o=PL.lastGO;let ls=+localStorage.getItem('bc_olls')||0;ls=o.youWin||o.draw?0:ls+1;localStorage.setItem('bc_olls',String(ls))}}catch(e){}return r}}
 /* busca */
 let S2=null;
+window.stopSearch=stopSearch;/* usado também fora deste bloco */
 function stopSearch(restoreHub){const active=S2;if(!active){document.body.classList.remove('bc-online-matching');if(restoreHub&&innerWidth<900&&curView==='jogar'&&window.playHub)window.playHub(true);return}S2=null;clearTimeout(active.gt);clearInterval(active.iv);(active.T||[]).forEach(t=>clearTimeout(t));const x=active.h&&active.h.querySelector('#qmX');if(x&&!PL.net)x.click();active.h&&active.h.remove();if(active.box&&active.box.isConnected){active.box.innerHTML='<button id="on2Go">Começar partida</button>';active.box.closest('.on2')?.classList.remove('matching')}document.body.classList.remove('bc-online-matching');if(restoreHub&&innerWidth<900&&curView==='jogar'&&window.playHub)window.playHub(true)}
 /* pessoas reais têm prioridade: RW ms só procurando gente (anel mostra a janela); depois oferece um bot do seu nível com contagem (pausa com a aba oculta) e segue procurando */
 const RW=25000;
@@ -16270,7 +16272,7 @@ function a4Topple(){try{if(!a4An()||!LR.c||!LR.c.in_checkmate())return;const B=L
 const a4Stand=()=>{try{A4.kf&&A4.kf.cancel()}catch(e){}A4.kf=null};
 /* dedo-guia: se a pessoa não jogar em 1,8 s, mostra o gesto */
 function a4Guide(){clearTimeout(A4.gd);$('#bLearn .tv-gd')&&$('#bLearn .tv-gd').remove();const st=LR.S&&LR.S[LR.si],tk=LR.tok;if(!st||!st.dots||!st.ex||!a4An())return;
- A4.gd=setTimeout(()=>{if(tk!==LR.tok||LR.solved||!LR.P||!LR.P[st.dots]||!LR.stars[0])return;const el=$('#bLearn'),[x,y]=a4Cell(st.dots),[X,Y]=a4Cell(LR.stars[0]),u=el.clientWidth/100,g=document.createElement('i');g.className='tv-gd';g.style.cssText=`width:${f.offsetWidth}px;height:${f.offsetHeight}px;left:${x}%;top:${y}%`;el.appendChild(g);
+ A4.gd=setTimeout(()=>{if(tk!==LR.tok||LR.solved||!LR.P||!LR.P[st.dots]||!LR.stars[0])return;const el=$('#bLearn'),[x,y]=a4Cell(st.dots),[X,Y]=a4Cell(LR.stars[0]),u=el.clientWidth/100,g=document.createElement('i');g.className='tv-gd';g.style.cssText=`left:${x}%;top:${y}%`;el.appendChild(g);
   const dx=(X-x)*u,dy=(Y-y)*u;g.animate([{opacity:0,transform:'scale(1.5)'},{opacity:1,transform:'scale(1)',offset:.16},{opacity:1,transform:'scale(1)',offset:.26},{opacity:1,transform:`translate(${dx}px,${dy}px) scale(1)`,offset:.74},{opacity:0,transform:`translate(${dx}px,${dy}px) scale(1.5)`,offset:.9},{opacity:0,transform:`translate(${dx}px,${dy}px) scale(1.5)`}],{duration:2300,iterations:3,easing:'cubic-bezier(.45,0,.25,1)'}).onfinish=()=>g.remove()},1800)}
 const a4GuideOff=()=>{clearTimeout(A4.gd);const g=$('#bLearn .tv-gd');g&&g.remove()};
 /* a treinadora reage: salto no acerto, inclinada no erro */
@@ -16646,7 +16648,7 @@ async function bcApk(){const st=document.querySelector('#bcApkS'),say=t=>{if(st)
 const BC_KEY_CUT=86;
 async function bcApkGo(a,say){try{const i=await Capacitor.Plugins.App.getInfo();if(+i.build&&+i.build<=BC_KEY_CUT){say('Esta atualização pede para reinstalar uma vez.');bcApkSwap(a);return}}catch(e){}const P=Capacitor.Plugins||{},FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO){say('Esta versão do app ainda não instala por dentro. Use o link e instale uma vez.');setTimeout(()=>{try{window.open(a.browser_download_url,'_blank','noopener')}catch(e){location.href=a.browser_download_url}},700);return}
- const help=err=>{const st=document.querySelector('#bcApkS');if(!st)return;st.innerHTML=`Não deu para abrir o instalador${err?` <small>(${esc(String(err).slice(0,70))})</small>`:''}.<br>1) No celular: Configurações › Apps › ⋮ › Acesso especial › <b>Instalar apps desconhecidos</b> › BrutalChess › Permitir.<br>2) Ou baixe pelo navegador: <a href="${esc(a.browser_download_url)}" target="_blank" rel="noopener" style="color:var(--br);font-weight:800">Baixar APK</a>`};
+ const E=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');const help=err=>{const st=document.querySelector('#bcApkS');if(!st)return;st.innerHTML=`Não deu para abrir o instalador${err?` <small>(${E(String(err).slice(0,70))})</small>`:''}.<br>1) No celular: Configurações › Apps › ⋮ › Acesso especial › <b>Instalar apps desconhecidos</b> › BrutalChess › Permitir.<br>2) Ou baixe pelo navegador: <a href="${E(a.browser_download_url)}" target="_blank" rel="noopener" style="color:var(--br);font-weight:800">Baixar APK</a>`};
  try{if(FS.downloadFile){say('Baixando…');const d=await FS.downloadFile({url:a.browser_download_url,path:'BrutalChess.apk',directory:'CACHE'});const p=d&&(d.path||d.uri);if(p){say('Abrindo o instalador…');await FO.open({filePath:p,contentType:'application/vnd.android.package-archive',openWithDefault:true});say('Toque em Instalar. Sua conta é mantida.');return}}}catch(e){help(e&&(e.message||e.code));return}
  try{const r=await fetch(a.browser_download_url);if(!r.ok||!r.body)throw 0;const tot=+r.headers.get('content-length')||a.size||0,rd=r.body.getReader(),ch=[];let got=0;
   for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;say('Baixando… '+(tot?Math.min(99,Math.round(got*100/tot))+'%':Math.round(got/1048576)+' MB'))}
@@ -18593,4 +18595,22 @@ html body #anRun#anRun#anRun #anCoach>img.cobot{width:64px!important;height:64px
 @media(max-width:380px){.trp footer .btn{font-size:14px;padding:0 8px}}
 @media(prefers-reduced-motion:reduce){#anCoach.trbot.rvtalk>img.cobot{animation:none}}
 html.noanim #anCoach.trbot.rvtalk>img.cobot{animation:none}
+/* capa do minigame no celular: demonstração grande, passos e Começar no alcance do polegar */
+@media(max-width:700px) and (orientation:portrait) and (min-height:680px){
+ #mgRun:has(#mgOver .mgin) .play{display:flex!important;flex-direction:column!important;gap:0!important;min-height:calc(100dvh - 158px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+ #mgRun:has(#mgOver .mgin) .side{order:-1;margin:0!important;padding:0!important;min-height:0!important}
+ #mgRun:has(#mgOver .mgin) #mgBack{margin:0 0 4px -10px;padding:0 10px;height:44px;background:none!important;border:0!important;box-shadow:none!important;color:#aab3c0}
+ #mgRun:has(#mgOver .mgin) .play>div:not(.side),#mgRun:has(#mgOver .mgin) .boardwrap,#mgRun:has(#mgOver .mgin) #mgOver{flex:1;display:flex!important;flex-direction:column;width:100%!important;max-width:none!important}
+ #mgRun:has(#mgOver .mgin) #mgHud{display:none!important}
+ html body #mgOver .card.mgin{flex:1;display:flex;flex-direction:column;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+ #mgOver .mgin-top{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+ #mgOver .mgin-top .mgd.big{width:min(62vw,32dvh)!important;height:auto!important;aspect-ratio:1;margin:0 auto}
+ #v-minigames #mgOver .mgin-top h2{font-size:24px!important;margin:4px 0 6px}#mgOver .mgin-top p{font-size:15.5px}
+ #mgOver .mghow{margin:16px 0 14px}#mgOver .mghow li{font-size:14.5px}
+ #mgOver .mgin-md{margin-top:auto}
+}
+/* Damas no celular: a fala do adversário numa linha só, para Desfazer e Desistir caberem na tela */
+@media(max-width:700px) and (orientation:portrait){
+ #v-damas #dmLive>.card{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0 0!important;margin:0!important}
+}
 </style>
