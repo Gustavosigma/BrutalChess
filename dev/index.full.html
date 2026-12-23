@@ -11902,7 +11902,7 @@ function botCurve2(e){const T=BKT;e=Math.max(T[0][0],Math.min(T[T.length-1][0],+
 const BPV={p:1,n:3,b:3,r:5,q:9,k:0};
 /* troca estática de 2 lances: quanto material o lance m entrega (em peões) */
 function botLossAfter(fen,m){const c=new Chess(fen);const mv=c.move(m);if(!mv)return 99;let worst=0;
- for(const r of c.moves({verbose:true})){c.move(r);if(c.in_checkmate()){c.undo();return 99}let g=r.captured?BPV[r.captured]:0;if(g){const back=c.moves({verbose:true}).some(x=>x.to===r.to);if(back)g-=BPV[r.piece]}if(r.promotion)g+=8;c.undo();if(g>worst)worst=g}
+ for(const r of c.moves({verbose:true,nosan:true})){c.move(r);if(c.in_checkmate()){c.undo();return 99}let g=r.captured?BPV[r.captured]:0;if(g){const back=c.moves({verbose:true,nosan:true}).some(x=>x.to===r.to);if(back)g-=BPV[r.piece]}if(r.promotion)g+=8;c.undo();if(g>worst)worst=g}
  return worst-(mv.captured?BPV[mv.captured]:0)}
 /* lance "natural" que perde entre lo e hi cp (conferido no motor) */
 async function botSlip(B,fen,ms,best,lo,hi,K,eng,seen){const nat=m=>{let s=Math.random()*1.6;const f=m.to.charCodeAt(0)-97,rk=+m.to[1];if(f>=2&&f<=5)s+=.8;if(rk>=3&&rk<=6)s+=.6;if(m.piece==='n'||m.piece==='b')s+=.8;if(m.captured)s+=1.2;if(/\+/.test(m.san))s+=1;if(m.piece==='q')s+=B.e<900?.6:-.6;if(m.piece==='k')s-=2;return s};
@@ -12156,7 +12156,8 @@ function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.m
 let layRaf=0;function layQ(){if(layRaf)return;layRaf=requestAnimationFrame(()=>{layRaf=0;try{layFit()}catch(e){}})}
 addEventListener('resize',layQ);addEventListener('orientationchange',()=>setTimeout(layQ,250));addEventListener('hashchange',()=>setTimeout(layQ,30));
 if(window.visualViewport)visualViewport.addEventListener('resize',layQ);
-new MutationObserver(layQ).observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['hidden']});
+/* perf: só remede quando algo aparece/some de verdade; reescrever hidden igual e a caixa de promoção (flutua sobre o tabuleiro) não mudam o layout */
+new MutationObserver(L=>{if(L.some(m=>(m.oldValue===null)===m.target.hasAttribute('hidden')&&!m.target.classList.contains('promo')))layQ()}).observe(document.querySelector('main'),{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['hidden']});
 {let fm=null;new MutationObserver(()=>{const f=document.body.classList.contains('focusmode');if(f!==fm){fm=f;layQ()}}).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(layQ).observe(document.body,{attributes:true,attributeFilter:['data-view']})}
 addEventListener('resize',()=>{clearTimeout(bgBake._t);bgBake._t=setTimeout(()=>{if(document.body.classList.contains('cbg'))applyBg()},300)});
 setTimeout(layQ,0);

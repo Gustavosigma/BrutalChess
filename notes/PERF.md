@@ -76,3 +76,10 @@ Emulação Android 390x844, CPU 4x mais lenta, mesma partida de 80 lances. Antes
 - `#playMoves` (lista do PC) não é mais montada no celular, onde fica escondida; a faixa `#gmStrip` mede e rola uma vez por quadro.
 - Arraste: uma escrita por quadro, com o retângulo medido no início. Já estava em ~60 fps; ganho não mensurável.
 - Não medido em aparelho real.
+
+## 2ª rodada (23/12/2026)
+Partida real contra bot de 1550 (emulação, CPU 4x mais lenta; número de lances varia um pouco entre execuções).
+
+- `layFit` (remedir a tela inteira, ~55 ms) rodava a cada lance: reescrever `hidden` com o mesmo valor na caixa de promoção disparava o MutationObserver. Agora só roda quando algo aparece ou some de verdade. Posições na tela idênticas em 6 situações (início, capturas, deitado, tela pequena, fim, revanche).
+- `botLossAfter` sem SAN: 4,5 → 2,1 ms por chamada, mesmo resultado em 268 casos.
+- Travadas acima de 50 ms: 24 em 16 lances → 4 em 11 lances.
