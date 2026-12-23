@@ -125,3 +125,8 @@ Emulação Android 390x844, CPU 4x mais lenta. "Parado" = uso do processador sem
 - Entrar em Puzzles com a tela nova (PR 40): 351 → 151 ms de processamento.
 - Aulas, 1ª abertura: 428 → 328 ms; maior travada 274 → 192 ms (medianas de 6). Os tabuleiros da lista de aberturas, escondidos atrás da trilha, esperam o app ficar livre; o motor de áudio é criado depois de a tela responder ao primeiro toque.
 - Jogar, 1ª abertura: cerca de 0,3 s, sem ganho medido nesta rodada.
+
+## 23/12, 3ª rodada
+
+- Rolagem (Puzzles, 3 s): código executado 506 → 328 ms (mediana de 3). Um ouvinte de rolagem procurava `.ia-pop` na página inteira a cada evento, em todas as telas; agora usa coleção viva (`iaPops`).
+- Medido na trilha do PR 45, que vai ser trocada: canvas de partículas do tamanho da tela a 30 fps gastava 44 a 55% do processador com a tela parada (CPU 4x mais lenta). Evitar canvas de tela cheia em laço contínuo.
