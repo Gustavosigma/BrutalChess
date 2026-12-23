@@ -391,6 +391,8 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 20/12: primeira rodada de revisão; retry de puzzles, timer pausado, seleção de bots e cache do SW restrito a assets públicos; validado em navegador móvel/desktop e testes do servidor → concluída. Próxima rodada: restante das telas e dispositivos reais.
 - 23/12: fonte dev/index.full.html ressincronizada com app.js/index.html (7 commits do Codex editaram só os gerados)
 - 23/12: Aulas no estilo do vídeo: trilha isométrica, lição com balão, estrelas, revisão, fim de aula/curso
+- 23/12 Bugs das partidas: retomada da partida contra bot, bot parado após online, pré-lance de roque, Dica, empate no tempo sem material, promoção aberta, revanche (modal, bot do dia, finais), copa, resultado fora da tela, empate nas damas. Teste: tests/partida/run.js
 - 23/12 Início redesenhado (`#v-inicio.hz`, estilos em `<style id="hz-home">`, JS `hzDay`/`hzSheet`/`hmRender`).
 - 23/12 Outras telas na linguagem da Início (`<style id="hz-screens">`; abas do Perfil: `showTab`/`tagTabs`).
 - 23/12 Aulas refeitas (vídeo do chess.com como referência, identidade própria): trilha 'travessia do peão' (`a4Trail`/`a4Capture`/`a4Promo`), lição sem balão, nota !!/!/✓, 16 aulas curtas com 2 a 4 desafios (`LS3`). Estilos em `<style id="au4">` (`tv-*`).
+- 23/12 Depois da partida: resultado não congela, revisão rápida no celular (`evalEco`, 2 passadas), gráfico do resumo, explicações com formatação (`coachHTML`), avisos sem repetição e fora do tabuleiro. Teste: tests/partida/fim.js

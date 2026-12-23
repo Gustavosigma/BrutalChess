@@ -4837,6 +4837,10 @@ html body.cockpit[data-lay=an] #anRun #anTabs button,html body #anRun #anTabs bu
 html body .mux-cus .mux-sht{min-width:0}html body .mux-cus .mux-sht b{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}@media (min-width:701px){html body .mux-cus .mux-sht b{font-size:15px!important}}
 /* bugs 17/12: toasts fora dos controles (topo no celular, canto superior direito no PC) */
 html body #toasts{top:calc(66px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important;width:min(92vw,380px)!important}
+@media (max-width:980px){html body.lock[data-lay=an] #anRun .lockplay>.side{align-self:stretch!important;width:100%!important}}
+html body[data-lay=an] #anRun #anCoach.coach .rvph,html body[data-lay=an] #anRun #anCoach.rvexp .rvph,html body.cockpit[data-lay=an] #anRun #anCoach .rvph{display:block!important;overflow:visible!important}
+@media (max-width:980px) and (max-height:760px){html body #anRun #anCoach:not(.rvexp) :is(.rvtech,.rvbl){display:none!important}html body #anRun:has(#anCoach.rvexp) #anTabs{display:none!important}}
+@media (max-width:980px){html body:has(#v-analise:not([hidden]) #anRun:not([hidden])) #toasts{top:calc(4px + env(safe-area-inset-top,0px))!important}html body:has(.modalbg>.modal.gom) #toasts{top:auto!important;bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}}
 @media (min-width:981px){html body #toasts{top:16px!important;left:auto!important;right:16px!important;transform:none!important;align-items:flex-end!important;width:auto!important}}
 html body #toasts .toast{max-width:min(92vw,380px)}
 
@@ -5925,10 +5929,10 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="app.js?v=5c595cc5"></script>
+<script src="app.js?v=ca776a72"></script>
 <script src="push/client.js?v=7d39c2e164af"></script>
 <script src="dev/experience.js?v=2"></script>
-<script src="dev/learning-ui.js?v=6"></script>
+<script src="dev/learning-ui.js?v=7"></script>
 
 <style id="bc-online-search-wait">.bc-match-wait{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#080a0dd9;backdrop-filter:blur(8px)}.bc-match-wait-card{width:min(360px,100%);display:grid;justify-items:center;gap:12px;padding:24px;border:1px solid #ffffff18;border-radius:20px;background:linear-gradient(145deg,#1a1e25,#11141a);box-shadow:0 22px 70px #0009;text-align:center}.bc-match-wait-card .livedot{width:12px;height:12px;border-radius:50%;background:#70c994;box-shadow:0 0 0 7px #70c99420;animation:bcWaitPulse 1.2s ease-in-out infinite}.bc-match-wait-card b{font-size:20px}.bc-match-wait-card small{color:var(--mut);font-size:14px}.bc-match-wait-card .btn{margin-top:4px}@keyframes bcWaitPulse{50%{opacity:.55;transform:scale(.82)}}@media(prefers-reduced-motion:reduce){.bc-match-wait-card .livedot{animation:none}}</style>
 <style id="bc-recap-brilliant">.vd2-p.vd2-brilliant{border-color:#46c7b34d;background:linear-gradient(120deg,#15332f,#171c23)}.vd2-p.vd2-brilliant svg{color:#46c7b3}.vd2-p+.vd2-p{display:flex!important}</style>
