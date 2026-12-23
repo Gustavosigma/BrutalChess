@@ -4513,7 +4513,11 @@ async function cloudInit(){CLD.tried=true;setTimeout(()=>{SREADY=true},9000);try
  window.bcCloudChanged&&bcCloudChanged();
  let snap;try{snap=await (CLD.fs?d.doc(CLD.pth(id)).get({source:'server'}):d.doc(CLD.pth(id)).get())}catch(e){/* falha ao ler o progresso não derruba a conta: tenta de novo e não grava por cima antes disso */SREADY=true;renderAcct();clearTimeout(CLD.rt);CLD.rt=setTimeout(()=>{if(CLD.id===id&&!CLD.loaded)cloudInit().catch(()=>{})},15000);return}
  if(CLD.id!==id)return;CLD.last='';
- if(snap.exists){const v=snap.data();if(v&&v.json){const cs=JSON.parse(v.json);cs.t=cs.t||v.t||0;CLD.seenT=v.t||0;const more=(cs.xp||0)>(S.xp||0)||(cs.ps||0)>(S.ps||0)||(cs.t||0)>(S.t||0);applyCloud(cs);CLD.loaded=true;SREADY=true;applyBoard();applyPieces();hdr();if(VIEWS[curView]&&VIEWS[curView].enter&&curView!=='jogar')VIEWS[curView].enter();if(more)toast('Progresso carregado','Da sua conta, somado ao deste aparelho','info')}}S.cu=id;CLD.loaded=true;SREADY=true;cloudSave();
+ if(S.cu&&S.cu!==id&&cloudSwap(id))return;
+ if(snap.exists){const v=snap.data();if(v&&v.json){const cs=JSON.parse(v.json);cs.t=cs.t||v.t||0;CLD.seenT=v.t||0;const more=(cs.xp||0)>(S.xp||0)||(cs.ps||0)>(S.ps||0)||(cs.t||0)>(S.t||0);applyCloud(cs);CLD.loaded=true;SREADY=true;applyBoard();applyPieces();hdr();if(VIEWS[curView]&&VIEWS[curView].enter&&curView!=='jogar')VIEWS[curView].enter();if(more)toast('Progresso carregado','Da sua conta, somado ao deste aparelho','info')}}S.cu=id;
+ /* voltou para uma conta já usada neste aparelho: soma o que tinha ficado guardado */
+ try{const k='bc_prog_'+id,g=localStorage.getItem(k);if(g){applyCloud(JSON.parse(g));localStorage.removeItem(k);hdr()}}catch(e){}
+ CLD.loaded=true;SREADY=true;cloudSave();
   renderAcct();loadRank();window.bcCloudChanged&&bcCloudChanged()}catch(e){if(CLD.id&&CLD.db){console.warn('[conta]',e);SREADY=true;renderAcct();return}CLD.authState='error';CLD.error=String(e&&((e.code)||(e.message))||'firestore_error').replace(/[^a-zA-Z0-9_/-]/g,'').slice(0,48);CLD.db=null;CLD.fs=0;CLD.id=null;SREADY=true;renderAcct();window.bcCloudChanged&&bcCloudChanged()}}
 /* o documento aceita até 1 MiB: se passar, a cópia da nuvem perde só as partidas mais antigas do arquivo (o aparelho guarda tudo) */
 function cloudBody(){let o=S,j=JSON.stringify(o);const big=()=>new Blob([j]).size>98e4;if(big()){o=Object.assign({},S);for(const[k,min]of[['gArc',20],['botHist',10],['games',10],['mypz',20]])while(big()&&(o[k]||[]).length>min){o[k]=k==='botHist'?o[k].slice(0,Math.floor(o[k].length*.7)):o[k].slice(-Math.floor(o[k].length*.7));j=JSON.stringify(o)}}return j}
@@ -4527,6 +4531,10 @@ function cloudSaveFs(){const db=CLD.db,id=CLD.id;clearTimeout(CLD.st);CLD.q=CLD.
 /* envia agora e diz se a nuvem confirmou */
 async function cloudFlush(){if(!CLD.db||!CLD.id||!CLD.loaded||!SREADY)return false;clearTimeout(cloudT);await Promise.race([Promise.resolve(cloudSave()),new Promise(ok=>setTimeout(()=>{CLD.saveErr='tempo';ok()},12000))]);return !CLD.saveErr}
 addEventListener('online',()=>{if(CLD.saveErr)cloudSave()});
+/* outra conta neste aparelho: guarda o progresso da anterior e começa com o da nova, sem misturar as duas */
+function cloudSwap(id){try{localStorage.setItem('bc_prog_'+S.cu,JSON.stringify(S))}catch(e){return false}
+ const N=Object.assign(clone(DEF),{t:1});for(const k of['acc','g','acct','tour','set','name','avatar','avImg','gaPopup'])if(S[k]!==undefined)N[k]=S[k];if(S.acc&&S.acc.u===S.uname){N.uname=S.uname;N.unameD=S.unameD;N.unameT=S.unameT}
+ for(const k of Object.keys(S))delete S[k];Object.assign(S,N);clearTimeout(cloudT);try{localStorage.setItem('brutalchess2',JSON.stringify(S))}catch(e){}location.reload();return true}
 function cloudSave(){if(!CLD.db||!CLD.id||!SREADY||!CLD.loaded)return;if(CLD.fs)return cloudSaveFs();CLD.q=CLD.q.then(async()=>{try{const sn=await CLD.db.doc(CLD.pth()).get();const v=sn&&sn.exists&&sn.data();if(v&&v.json&&(v.t||0)>(CLD.seenT||0)&&(v.t||0)!==(S.t||0)){const cs=JSON.parse(v.json);cs.t=cs.t||v.t;applyCloud(cs);hdr()}}catch(e){}CLD.seenT=Math.max(CLD.seenT||0,S.t||0)});const body0=()=>({json:JSON.stringify(S),t:S.t||Date.now()});const rk={nick:String(S.name||'').slice(0,20),xp:S.xp,lvl:lvlOf(S.xp),pr:Math.round(S.pr),ps:S.ps,br:S.cls.brilliant,gr:S.cls.great,t:Date.now()};
  CLD.q=CLD.q.then(()=>{const body=body0();CLD.seenT=Math.max(CLD.seenT||0,body.t);return CLD.db.doc(CLD.pth()).set(body)}).then(()=>CLD.fs||CLD.db.doc(`ranking/${CLD.id}`).set(rk)).catch(()=>{})}
 function renderAcct(){const el=$('#acct');if(!el)return;
@@ -8356,10 +8364,10 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
 .am-tabs button svg{width:17px;height:17px;flex:none}@media(max-width:400px){.am-tabs button svg{display:none}}
 .am-tabs button.on{background:#2a3442;color:#fff}.am-tabs b{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff6a3d;color:#fff;font:800 11px/18px var(--font)}
 .am-card{background:var(--s1,#1b2430);border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff0d;padding:6px;margin-bottom:14px}
-.am-empty{text-align:center;padding:44px 20px 40px;border-radius:14px;background:var(--s1,#1b2430);box-shadow:inset 0 0 0 1px #ffffff0d;margin-bottom:14px}
+.am-empty{padding:22px 0;border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14;margin-bottom:14px}
 .am-ei{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#ffffff0a;color:#aab3bf;margin-bottom:14px}.am-ei svg{width:26px;height:26px}
-.am-empty h3{margin:0 0 6px;font:800 18px/1.25 var(--font);color:#fff}.am-empty p{margin:0 auto 18px;max-width:380px;color:#aab3bf;font:500 14px/1.5 var(--font)}
-.am-eb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.am-eb .btn{min-width:140px;height:44px}
+.am-empty h3{margin:0 0 6px;font:800 18px/1.25 var(--font);color:#fff}.am-empty p{margin:0 0 18px;max-width:46ch;color:#aab3bf;font:500 14px/1.5 var(--font)}
+.am-eb{display:flex;gap:10px;flex-wrap:wrap}.am-eb .btn{min-width:140px;height:44px}
 .am-note{padding:14px 16px;color:#aab3bf;font:500 14px/1.45 var(--font)}.am-note b{color:#fff}
 .am-note .btn{margin-top:10px}
 .am-row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;min-width:0}
@@ -8437,7 +8445,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   const cl=()=>{if(window.CLD&&CLD.fs&&CLD.db&&CLD.id)return{db:CLD.db,id:CLD.id};try{const fb=window.firebase,u=fb&&fb.apps&&fb.apps.length&&fb.auth?fb.auth().currentUser:null;if(u&&fb.firestore)return{db:fb.firestore(),id:u.uid}}catch(e){}return null};
   const accountState=()=>cl()?'ready':CLD.authState==='error'?'error':CLD.authState==='signed_out'?'signed_out':(S.acc||S.g)?'pending':'signed_out';
   const hasAccount=()=>accountState()!=='signed_out';
-  const accountHint=()=>accountState()==='error'?'Não foi possível conectar à conta. '+(CLD.error?'Código: '+CLD.error+'. ':'')+'Tente novamente.':'Conectando à sua conta…';
+  const accountHint=()=>accountState()==='error'?'Sem conexão com sua conta. Confira a internet e tente de novo.':'Conectando à sua conta…';
  const pair=(a,b)=>a<b?a+'_'+b:b+'_'+a;
  const clip=(t,n)=>String(t==null?'':t).replace(/[\u0000-\u001f\u007f<>]/g,'').slice(0,n);
  const ON=3*60e3,isOn=p=>p&&p.t&&Date.now()-p.t<ON;
@@ -8591,10 +8599,14 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   host.querySelector('[data-push-test]')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Enviando…';try{const r=await window.BCPush.test();toast(r.delivered?'Teste enviado':'Nenhum aparelho recebeu',r.delivered?'Se o app estiver aberto, o aviso aparece aqui; feche-o e teste de novo para ver na barra de notificações.':'Ative os avisos de novo neste aparelho.','info');if(!r.delivered)await window.BCPush.enable(false)}catch(er){const code=String(er&&er.message);toast('Teste indisponível',code==='rate_limited'?'Você já testou várias vezes. Aguarde alguns minutos.':code==='not_found'?'O serviço de avisos está sendo atualizado. Tente mais tarde.':'Confira a internet e tente de novo.','info')}b.disabled=false;b.textContent='Enviar teste';pushCard(host)})}
  function render(){const c=cl(),L=list(),me=S.uname,nr=A.req.length;
   const head=`<div class="am-hd"><h1>Amigos</h1><button class="am-ib" type="button" data-inv aria-label="Convidar por link ou QR" title="Convidar por link ou QR">${icon('share-2')}</button>${me?`<button class="am-me" id="amCopy" title="Copiar seu @">${icon('at-sign')}<span class="am-me-label"><b>@${esc(me)}</b><small>${c?'Conta conectada':'Só neste aparelho'}</small></span></button>`:''}</div>
-  <div class="am-tabs" role="tablist"><button role="tab" data-t="list" class="${A.tab==='list'?'on':''}">${icon('users')}Amigos</button><button role="tab" data-t="req" class="${A.tab==='req'?'on':''}">Pedidos${nr?`<b>${nr}</b>`:''}</button><button role="tab" data-t="add" class="${A.tab==='add'?'on':''}">${icon('user-plus')}Adicionar</button></div>`;
+  <div class="am-tabs" role="tablist"><button role="tab" data-t="list" class="${A.tab==='list'?'on':''}">Amigos</button><button role="tab" data-t="req" class="${A.tab==='req'?'on':''}">Pedidos${nr?`<b>${nr}</b>`:''}</button><button role="tab" data-t="add" class="${A.tab==='add'?'on':''}">Adicionar</button></div>`;
+   /* sem conta, sem conexão, conectando ou sem amigos: cada caso com o seu texto e a sua ação */
+   const amEmpty=c=>{const st=c?'ok':hasAccount()?accountState():'out',add=(p,t)=>`<button class="btn${p?' pri':''}" data-t="add">${icon('user-plus')}${t}</button>`;
+    const[t,d,b]=st==='ok'?['Nenhum amigo ainda','Adicione pelo @usuário para ver quem está online, conversar e acompanhar a trilha de cada um.',add(1,'Adicionar amigo')]:st==='error'?['Sem conexão com sua conta','Seus amigos continuam salvos. Confira a internet e tente de novo.','<button class="btn pri" data-cloud-retry>Tentar de novo</button>']:st==='pending'?['Conectando à sua conta…','Seus amigos aparecem assim que a conexão terminar.','']:['Entre para ver seus amigos','Com uma conta você manda pedidos, conversa e vê onde cada amigo está na trilha.',`<a class="btn pri" href="#perfil">Entrar</a>${add(0,'Adicionar amigo')}`];
+    return `<div class="am-empty"><h3>${t}</h3><p>${d}</p>${b?`<div class="am-eb">${b}</div>`:''}</div>`};
    const gate=c?'':`<div class="am-card"><div class="am-note"><b>${hasAccount()?accountHint():'Entre na sua conta'}</b>${hasAccount()?(accountState()==='error'?' A lista e os avisos precisam da conexão com a conta.':' Seus amigos e pedidos vão aparecer assim que a conexão terminar.'):' para buscar perfis, mandar pedidos e conversar.'}${hasAccount()?(accountState()==='error'?'<br><button class="btn sm pri" data-cloud-retry>Tentar novamente</button>':''):'<br><a class="btn pri" href="#perfil">Entrar</a>'}</div></div>`;
   let body='';
-   if(A.tab==='list')body=(c?'<div class="am-push" id="amPush" hidden></div>':'')+(L.length?friendsHtml(L):`<div class="am-empty"><span class="am-ei">${icon('users')}</span><h3>Nenhum amigo ainda</h3><p>${c?'Adicione pelo @usuário para ver quem está online, conversar e acompanhar a trilha de cada um.':hasAccount()?accountHint()+' Seus amigos aparecerão assim que a conexão terminar.':'Adicione pelo @usuário. Entrando na conta você também manda pedidos, conversa e vê onde cada amigo está na trilha.'}</p><div class="am-eb">${c||hasAccount()?'':'<a class="btn pri" href="#perfil">Entrar</a>'}<button class="btn${c?' pri':''}" data-t="add">${icon('user-plus')}Adicionar amigo</button></div></div>`)+(L.length?gate:'');
+   if(A.tab==='list')body=(c?'<div class="am-push" id="amPush" hidden></div>':'')+(L.length?friendsHtml(L):amEmpty(c))+(L.length?gate:'');
   else if(A.tab==='req')body=c?reqHtml():gate;
    else body=`<div class="am-card"><div class="am-lookup"><div class="am-add"><input type="text" id="amIn" placeholder="Nome ou @usuário" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar perfil pelo nome ou usuário" aria-autocomplete="list" aria-controls="amSuggest" value="${esc(A.query)}"><button class="btn pri" id="amGo">${icon('user-plus')}Adicionar</button></div><div id="amSuggest" class="am-suggest">${A.query?lookupState(A.query.trim().replace(/^@/,''),A.lookupBusy,A.lookupError,A.lookupHits):''}</div></div>${me?`<div class="am-note" style="padding-top:2px">Seu @ é <b>@${esc(me)}</b>. Encontre uma pessoa acima para ver o perfil e enviar um pedido.</div>`:`<div class="am-note" style="padding-top:2px">Defina seu @ em Perfil para que as pessoas encontrem você.</div>`}</div>`+gate;
   const cloudInvites=A.tab==='list'?[...A.challengePending.values()]:[];const inviteHtml=cloudInvites.length?`<div class="am-ch-pending">${cloudInvites.slice(0,3).map(q=>`<div>${icon('swords')}<span><b>Desafio de ${esc(clip(q.from_name||'amigo',24))}</b><small> · ${q.tc?`${q.tc}+${q.inc||0}`:'tempo livre'}</small></span><button type="button" data-cloud-offer="${esc(q.id)}">Ver convite</button></div>`).join('')}</div>`:'';
@@ -9892,6 +9904,7 @@ ${lgT(['Onde','Para quê'],[
  ['<code>bc_lit</code>','Token do Lichess, só se você conectar a conta'],
   ['<code>bc_push_registration_v1</code>','Token FCM e ID da conta, só se você ativar as notificações; remoção solicitada ao sair, expiração em até 60 dias se estiver offline'],
   ['<code>bc_push_photo</code>','Marca de que a foto do perfil já foi enviada para as notificações dos amigos'],
+  ['<code>bc_prog_*</code>','Progresso de outra conta usada neste aparelho, guardado até ela entrar de novo'],
  ['IndexedDB <code>brutalchess</code> e <code>bc-evc</code>','Músicas que você importou e cache de avaliações do motor'],
  ['Cache do navegador (<code>bc-v2</code>, <code>bc-eng-*</code>)','Arquivos do site e do motor Stockfish para abrir mais rápido e offline']])}
 <p>Se você usar <b>Entrar com Google</b>, o Google e o Firebase podem gravar cookies e dados próprios nos domínios deles para manter o login. O Lichess faz o mesmo no site dele durante a autorização.</p>

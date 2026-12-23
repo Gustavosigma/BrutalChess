@@ -90,6 +90,12 @@ const convites=[];
  await D.p.evaluate(()=>0);await D.c.setOffline(true);const fl=await D.p.evaluate(()=>window.__ev('S.ps=56;save();cloudFlush()'));ok('sem rede, avisa que não salvou',fl===false);
  ok('sem rede, nuvem intacta',(await nv()).ps===55);await D.c.setOffline(false);await D.p.evaluate(()=>window.dispatchEvent(new Event('online')));const rt=await ate(async()=>(await nv()).ps===56,20000);ok('rede volta e o progresso sobe',rt>=0,rt+' ms');
  await D.p.evaluate(()=>window.__ev("S.gArc=Array.from({length:300},(_,i)=>({id:'a'+i,pgn:'x'.repeat(5000)}));save();cloudFlush()"));const gr=await nv();ok('progresso maior que o limite ainda é salvo',gr.gArc.length>20&&gr.gArc.length<300&&gr.xp>=1000,gr.gArc?.length);
+ /* outra conta no mesmo aparelho: não mistura; ao voltar, o que estava guardado reaparece */
+ await D.p.evaluate(()=>window.__ev('S.gArc=[];S.ps=70;save();cloudFlush()'));const novaU=await D.p.evaluate(async()=>{const a=firebase.auth(),e='eva'+Date.now()+'@t.dev';window.__dm=a.currentUser.email;localStorage.__dm=a.currentUser.email;const u=(await a.createUserWithEmailAndPassword(e,'senha123x')).user;window.__ev("S.g={uid:'"+u.uid+"',name:'eva'};S.name='Eva';save();cloudRe()");return u.uid});
+ const prontaEm=id=>ate(()=>D.p.evaluate(id=>window.__ev('CLD.loaded&&CLD.id')===id,id).catch(()=>false),15000);const sw=await prontaEm(novaU),e1=await st();ok('conta nova no mesmo aparelho começa limpa',sw>=0&&e1.xp<900&&e1.g===0&&e1.n==='Eva',JSON.stringify(e1));
+ await D.p.waitForTimeout(800);ok('conta anterior intacta na nuvem',(await nv()).ps===70);
+ await D.p.evaluate(async()=>{const u=(await firebase.auth().signInWithEmailAndPassword(localStorage.__dm,'senha123x')).user;window.__ev("S.g={uid:'"+u.uid+"',name:'davi'};save();cloudRe()")});
+ const vb=await prontaEm(D.uid),e2=await st();ok('voltar para a conta traz tudo de volta',vb>=0&&e2.xp>=1000&&e2.ps===70&&e2.g===2,JSON.stringify(e2));
  ok('sem erros na conta do progresso',!D.p.erros.length,D.p.erros.join(' | ').slice(0,300));
  /* leitura do progresso falha: a conta continua */
  await B.p.evaluate(()=>window.__ev("(()=>{const d=CLD.db,o=d.doc.bind(d);d.doc=p=>String(p).startsWith('saves/')?{get:()=>Promise.reject(Object.assign(Error('x'),{code:'unavailable'}))}:o(p);return cloudInit()})()"));
