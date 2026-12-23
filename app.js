@@ -7152,7 +7152,7 @@ var FRIG=(()=>{
  const AC={fs:null};window.AC=AC;
  const mailOf=u=>u+'@'+DOM;
  const ok=u=>unameOk(u)&&!RES.includes(u);
- AC.load=async()=>{const fb=await window.gaLoad();if(!fb.firestore){const V=window.GA.ver;for(const u of[`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-compat.js`,`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-firestore-compat.js`]){try{await new Promise((a,b)=>{const s=document.createElement('script');s.src=u;s.async=true;s.onload=a;s.onerror=b;document.head.appendChild(s)});if(fb.firestore)break}catch(e){}}}if(!fb.firestore)throw Object.assign(new Error('firestore_sdk_unavailable'),{code:'firestore_sdk_unavailable'});return fb};
+ AC.load=async()=>{let fb=await window.gaLoad();fb=window.firebase||fb;if(!fb.firestore){const V=window.GA.ver;for(const u of[`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-compat.js`,`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-firestore-compat.js`]){try{await new Promise((a,b)=>{const s=document.createElement('script');s.src=u;s.async=true;s.onload=a;s.onerror=b;document.head.appendChild(s)});fb=window.firebase||fb;if(fb.firestore)break}catch(e){fb=window.firebase||fb}}}if(!fb.firestore)throw Object.assign(new Error('firestore_sdk_unavailable'),{code:'firestore_sdk_unavailable'});return fb};
  AC.db=()=>{try{return firebase.firestore()}catch(e){return null}};
  AC.reg=async u=>{const db=AC.db();if(!db)throw 0;const d=await db.collection('usernames').doc(u).get();return d.exists?d.data():null};
  AC.avail=async u=>{try{await AC.load();return !(await AC.reg(u))}catch(e){return null}};
