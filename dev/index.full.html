@@ -10235,7 +10235,7 @@ function mergeProg(a,b){a=a||{};b=b||{};const has=x=>(x.xp||0)+(x.ps||0)+((x.gam
  M.t=Math.max(a.t||0,b.t||0);return M}
 function applyCloud(cs){const M=mergeProg(S,cs);const set=M.set||S.set;for(const k of Object.keys(S))if(!(k in M))delete S[k];Object.assign(S,clone(DEF),M);S.set=Object.assign(clone(DEFSET),set||{});S.cls=Object.assign(clone(DEF.cls),S.cls||{});S.beat=S.beat||{};S.ach=S.ach||{};S.mypz=S.mypz||[];S.pzday=S.pzday||{d:'',n:0};S.bot=Object.assign({w:0,l:0,d:0},S.bot||{});try{localStorage.setItem('brutalchess2',JSON.stringify(S))}catch(e){}}
 /* nuvem do site/APK: progresso salvo no Firestore em saves/{uid} (só com login) */
-async function cloudFb(){try{if(!(S.acc||S.g))return null;const fb=await (window.AC&&AC.load?AC.load():window.gaLoad());if(!fb||!fb.firestore)return null;const a=fb.auth();
+async function cloudFb(){try{const fb=await (window.AC&&AC.load?AC.load():window.gaLoad());if(!fb||!fb.firestore)return null;const a=fb.auth();
  const u=await new Promise(ok=>{let n=0;const off=a.onAuthStateChanged(x=>{if(n)return;n=1;try{off()}catch(e){}ok(x)});setTimeout(()=>{if(!n){n=1;ok(a.currentUser)}},6000)});
  if(!u)return null;CLD.fs=1;return {db:fb.firestore(),id:u.uid}}catch(e){return null}}
 function cloudRe(){setTimeout(()=>{try{CLD.db=null;cloudInit().catch(()=>{})}catch(e){}},400)}
