@@ -1201,13 +1201,27 @@ const TIPS2={"o": ["Papo reto:", "Anota aí:", "Sem enrolação:", "Escuta o lob
 function hmNext(){const H=(S.botHist||[])[0];const B0=botById(H?H.b:(S.sugBot||'lia'));
  if(H&&H.r==='w'){const nx=BOTS.filter(b=>b.e>B0.e&&b.cat===B0.cat).sort((a,b)=>a.e-b.e)[0];if(nx)return{B:nx,k:'Próximo nível'}}
  return{B:B0,k:!H?'Primeira partida':H.r==='l'?'Revanche':H.r==='d'?'Desempate':'Jogar de novo'}}
-/* abertura da partida: os dois lados entram, se encontram e abrem para o tabuleiro. Só transform/opacity, não bloqueia toques */
-const nmW=n=>Math.max(4,...String(n).split(/\s+/).map(w=>w.length));/* maior palavra: o nome diminui para caber sem quebrar no meio */
+/* abertura da partida contra bot: as duas fileiras do meio do tabuleiro se montam no lugar exato em que vão ficar, cada jogador do seu lado, e a cobertura abre a partir delas. Só transform/opacity. Um toque pula */
 document.addEventListener('click',e=>{if(e.target.closest('#startBot')&&!PL.local&&curView==='jogar')vsIntro(botById(PL.bot))},true);
 function vsIntro(B){if(!B||S.set.anim===false||document.documentElement.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('.vsx').forEach(x=>x.remove());
- const el=document.createElement('div');el.className='vsx';el.setAttribute('aria-hidden','true');
- el.innerHTML=`<div class="vsx-a"><div class="vsx-p">${bcBotPortrait(B.id,'').replace('loading="lazy"','')}</div><div class="vsx-n" style="--w:${nmW(B.n)}"><b>${esc(B.n)}</b><small>${B.e||''}</small></div></div><div class="vsx-b"><div class="vsx-n" style="--w:${nmW(S.name||'Você')}"><b>${esc(S.name||'Você')}</b><small>Nível ${lvlOf(S.xp)}</small></div><div class="vsx-p"><span class="vsx-me">${hmYou()}</span></div></div>`;
- document.body.append(el);setTimeout(()=>el.remove(),1500)}
+ const el=document.createElement('div'),c0=PL.c,q=x=>el.querySelector(x);el.className='vsx';el.setAttribute('aria-hidden','true');
+ const row=(k,pic,n,t)=>`<div class="vsx-r ${k}"><div class="vsx-p">${pic}</div><div class="vsx-n"><b>${esc(n)}</b><small>${t}</small></div></div>`;
+ el.innerHTML=`<div class="vsx-w"><i class="vsx-c a"></i><i class="vsx-c b"></i></div><div class="vsx-s">${Array.from({length:16},(_,i)=>`<i style="--i:${i<8?i:15-i}"${(i+(i>>3))%2?' class="d"':''}></i>`).join('')}</div>`+row('a',bcActor(B.id),B.n,B.e||'')+row('b',hmYou(),S.name||'Você',`Nível ${lvlOf(S.xp)}`);
+ document.body.append(el);
+ let out=0;const end=()=>{if(out)return;out=1;clearTimeout(T);el.classList.add('out');const o={duration:460,easing:'cubic-bezier(.65,0,.2,1)',fill:'forwards'};
+  [['.vsx-r.a','#plTop'],['.vsx-r.b','#plBot']].forEach(([r,p])=>{const P=q(r+' .vsx-p'),t=document.querySelector(p)?.firstElementChild,x=P.getBoundingClientRect(),y=t&&t.getBoundingClientRect();
+   if(!y||!y.width)return void P.animate([{opacity:1},{opacity:0}],{...o,duration:220});
+   const go=`translate(${y.left-x.left}px,${y.top-x.top}px) scale(${y.width/x.width})`;P.animate([{transform:'none',opacity:1},{opacity:1,offset:.8},{transform:go,opacity:0}],o)});
+  /* o tabuleiro pode ter mudado de tamanho depois da medida: as fileiras acompanham */const b=document.querySelector('#bPlay')?.getBoundingClientRect(),k=q('.vsx-s'),a=k.getBoundingClientRect();if(b&&b.width&&a.width&&(Math.abs(b.left-a.left)>1||Math.abs(b.width-a.width)>1||Math.abs(b.top+b.width*3/8-a.top)>1))k.animate([{transform:'none'},{transform:`translate(${b.left-a.left}px,${b.top+b.width*3/8-a.top}px) scale(${b.width/a.width})`}],{...o,duration:200});
+  setTimeout(()=>{el.remove();dispatchEvent(new Event('vsxout'))},480)};
+ let T=setTimeout(end,1500);el.addEventListener('pointerdown',end);
+ /* espera a partida nova existir na tela para medir o tabuleiro; se demorar, sai sem mostrar */
+ let n=0,eq=0,lk='';const ready=()=>{if(out||!el.isConnected)return;const R=document.querySelector('#bPlay')?.getBoundingClientRect(),ok=PL.c&&PL.c!==c0&&R&&R.width>120,ky=ok?[R.left,R.top,R.width].map(v=>Math.round(v/4)).join():'';/* a tela da partida se ajusta nos primeiros quadros: só mede parada */eq=ky&&ky===lk?eq+1:0;lk=ky;if(eq<3){if(++n<60)requestAnimationFrame(ready);else end();return}
+  const z=R.width/8,cs=getComputedStyle(document.querySelector('#bPlay')),y=R.top+z*4,w=PL.you==='w';
+  for(const[k,v]of Object.entries({'--x':R.left+'px','--y':y+'px','--w':R.width+'px','--z':z+'px','--l':cs.getPropertyValue('--lt'),'--d':cs.getPropertyValue('--dk')}))el.style.setProperty(k,v);
+  q('.vsx-r.a small').textContent=[B.e,w?'de pretas':'de brancas'].filter(Boolean).join(', ');q('.vsx-r.b small').textContent=`Nível ${lvlOf(S.xp)}, de ${w?'brancas':'pretas'}`;
+  el.classList.add('go');setTimeout(()=>{if(!out)bcReact(q('.vsx-r.a .ac'),window.bcHiM?.[B.id]||'f',0)},260);clearTimeout(T);T=setTimeout(end,1250)};
+ requestAnimationFrame(ready)}
 function hmQuickGo(id){try{snd('click')}catch(e){}const lv=$('#playLive');if(PL.c&&!PL.over&&lv&&!lv.hidden){location.hash='jogar';return}
  PL.cup=null;PL.fr=null;PL.bot=id;vsIntro(botById(id));const was=curView==='jogar';location.hash='jogar';setTimeout(()=>{try{startGame(false)}catch(e){console.warn(e)}},was?0:160)}
 const hmAgo=d=>{if(!d)return'';if(d===today())return'hoje';const y=new Date();y.setDate(y.getDate()-1);if(d===dkey(y))return'ontem';const p=String(d).split('-');return p.length===3?`${+p[2]}/${+p[1]}`:String(d)};
@@ -1542,7 +1556,7 @@ function startGame(local,fen,botId,youCol){PL.helps=0;bPlay.hide=false;EV.tok++;
  $('#playSetup').hidden=true;$('#playLive').hidden=false;document.body.classList.remove('pm-on','phub');if(typeof muxOpts==='function')muxOpts(false);if(typeof plSetupCls==='function')plSetupCls();$('#pUndo').hidden=!!PL.tc||!!PL.net;$('#pHint').hidden=!!PL.net;NET.drawP=0;netUI();window.scrollTo({top:0,behavior:'smooth'});
  if(['coach','bc-atlas','bc-nox'].includes(PL.bot)){const b=botById(PL.bot);playCoach.setWho(b.id,b.n)}else playCoach.setWho('pipo','Fenrir');
  PL.talkAt=-99;plPlayers();plUpdate();act();snd('start');coachPlay('start');setTimeout(()=>say('start','f'),350);
- if(!local){Eng.start();if(PL.c.turn()!==PL.you)botMove()}}
+ if(!local){Eng.start();if(PL.c.turn()!==PL.you){/* com a abertura na tela, o bot só joga quando o tabuleiro aparece */const g=PL.c,go=()=>{if(PL.c===g&&!PL.over)botMove()};if(document.querySelector('.vsx:not(.out)'))addEventListener('vsxout',go,{once:true});else go()}}}
 let lastSec=-1;
 function clockTick(){if(PL.over||!PL.c)return;if(PL.paused){PL.last=performance.now();return}const now=performance.now(),dt=now-PL.last;PL.last=now;if(!PL.c.history().length)return;const s=PL.c.turn();PL.t[s]-=dt;
  const el=document.querySelector(`[data-clk="${s}"]`);if(el){const tx=fmtT(PL.t[s]),lo=PL.t[s]<10000;if(el.textContent!==tx)el.textContent=tx;if(el.classList.contains('low')!==lo)el.classList.toggle('low',lo)}
@@ -7153,6 +7167,7 @@ function cusSet(v,done){v=Math.max(100,Math.min(3000,Math.round(v/50)*50));const
  const t=mq('#botList .bcu small');if(t)t.textContent=`Força ${v}, ${L1.toLowerCase()}`;if(done){save();if(!PL.c||PL.over)plPlayers()}}
 /* marca o bot escolhido em todas as listas sem redesenhar nada */
 function muxOn(){document.querySelectorAll('#botList .bpk').forEach(x=>{const on=x.dataset.b===PL.bot;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})}
+const muxRng=L=>{const e=L.map(b=>b.e).filter(Boolean),a=Math.min(...e),z=Math.max(...e);return e.length?`<small>${a===z?a:`${a} a ${z}`}</small>`:''};
 function muxList(searchTerm){const el=mq('#botList');if(!el)return;const prior=el.querySelector('#muxSearch'),term=searchTerm==null?(prior?prior.value:''):String(searchTerm),q=term.trim(),norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),query=norm(q),C=cusBot();const cats=CATORD.filter(c=>BOTS.some(b=>b.cat===c));
  if(!el._mxc){el._mxc=1;el.addEventListener('input',e=>{if(e.target.id!=='muxSearch')return;const v=e.target.value,pos=e.target.selectionStart;muxList(v);const n=el.querySelector('#muxSearch');if(n){n.focus();n.setSelectionRange(pos,pos)}},true);
   el.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),f=e.target.closest('[data-find]');if(f){muxFind(false);return}if(!g)return;snd('click');const sec=[...el.querySelectorAll('.bs')].find(x=>x.dataset.sec===g.dataset.go),sc=muxSc();if(!sec||!sc)return;sc.scrollTo({top:sc.scrollTop+sec.getBoundingClientRect().top-sc.getBoundingClientRect().top-58,behavior:muxCalm()?'auto':'smooth'})});
@@ -7168,7 +7183,7 @@ function muxList(searchTerm){const el=mq('#botList');if(!el)return;const prior=e
  else{body+=`<div class="bq">`;const nx=window.muxNextBot?window.muxNextBot():null,N=nx&&nx.n&&nx.B;
   if(N)body+=`<button type="button" class="bpk bnx" data-b="${esc(N.id)}"><span class="bt-p" style="--z:${BCZ[N.id]||1}">${bcThumb(N.id)}</span><span class="bnx-t"><b>Próximo desafio: ${esc(N.n)}</b><small>Elo ${N.e} · você já venceu ${nx.n} ${nx.n>1?'bots':'bot'}</small></span>${icon('chevron-right')}</button>`;
   body+=`<button type="button" class="bpk bnx bcu" data-b="custom"><span class="bt-p">${avImg('custom','n','')}</span><span class="bnx-t"><b>Personalizado</b><small>Força ${r}, ${cusLvl(r).toLowerCase()}</small></span>${icon('chevron-right')}</button></div>`;
-  body+=cats.map(c=>{const L=BOTS.filter(b=>b.cat===c),d=L.filter(b=>S.beat&&S.beat[b.id]).length;return `<section class="bs" data-sec="${esc(c)}"><header class="bs-h"><h2>${esc(CATNM[c]||c)}</h2>${c==='Treinador'?'':`<span${d===L.length?' class="ok"':''}>${d} de ${L.length} vencidos</span>`}</header><div class="bs-g">${L.map(tile).join('')}</div></section>`}).join('');
+  body+=cats.map(c=>{const L=BOTS.filter(b=>b.cat===c),d=L.filter(b=>S.beat&&S.beat[b.id]).length;return `<section class="bs" data-sec="${esc(c)}"><header class="bs-h"><h2>${esc(CATNM[c]||c)}</h2>${muxRng(L)}${c==='Treinador'?'':`<span${d===L.length?' class="ok"':''}>${d===L.length?'Todos vencidos':`${d} de ${L.length} vencidos`}</span>`}</header><div class="bs-g">${L.map(tile).join('')}</div></section>`}).join('');
  }
  /* perf: nada mudou desde a última vez? mantém a lista montada */const html=bar+body;if(el._html!==html||!el.querySelector('.bs-bar')){const top=el.firstChild?[el.scrollTop,el.parentElement.scrollTop]:[0,0];el._html=html;el.innerHTML=html;if(top[0])el.scrollTop=top[0];if(top[1])el.parentElement.scrollTop=top[1]}muxOn();
  /* ao entrar na tela com um bot lá embaixo, leva a lista até ele (uma vez por bot) */
@@ -7182,7 +7197,7 @@ function muxFind(on){const el=mq('#botList');el._find=on;snd('click');muxList(''
 /* #plTop acompanha o bot personalizado (barra do slider) */
 {let q=0;document.addEventListener('input',e=>{if(!e.target||e.target.id!=='muxCr'||q)return;q=requestAnimationFrame(()=>{q=0;try{if(PL.bot==='custom')plPlayers()}catch(_){}})},true)}
 /* expressão da saudação, quando não é a de quem está falando */
-const bcHiM={kenji:'t',c_teo:'c',c_saulo:'c',c_nico:'h',c_denis:'c',l_viking:'f',ivan:'n',jade:'c',marta:'n',l_mago:'t',bruno:'c',f_orc:'c',helena:'n'};
+const bcHiM=window.bcHiM={kenji:'t',c_teo:'c',c_saulo:'c',c_nico:'h',c_denis:'c',l_viking:'f',ivan:'n',jade:'c',marta:'n',l_mago:'t',bruno:'c',f_orc:'c',helena:'n'};
 /* toque no retrato: fala nova com a expressão que combina */
 function muxPoke(){const B=botById(PL.bot),h=mq('#botStage .bh');if(!B||!h||B.id==='custom')return;const[m,x]=bcPoke(B),y=h.querySelector('.bh-say:not(.out)');try{snd('pop')}catch(e){}bcReact(h.querySelector('.ac'),m,2200);y.textContent=x;if(!muxCalm())y.animate([{opacity:0,transform:'translateY(6px) scale(.9)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.9,.25,1.1)'})}
 function muxPick(id,dir){if(!id||id===PL.bot)return;PL.bot=id;mq('#botStage')._dir=dir||0;snd('click');try{hap&&hap('mv')}catch(x){}mq('#botList')._seen=PL.bot;muxOn();if(!PL.c||PL.over)plPlayers();
@@ -7198,11 +7213,14 @@ function muxHero(){const B=botById(PL.bot),el=mq('#botStage');if(!B||!el)return;
   el.addEventListener('pointerup',e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)<44||Math.abs(e.clientY-sy)>Math.abs(d))return;el._sw=1;setTimeout(()=>{el._sw=0},60);muxStep(d<0?1:-1)},{passive:true})}
  const cus=B.id==='custom',st=cus?cusLvl(B.e):[B.style,op&&op.n].filter(Boolean).map(esc).join(', '),greeting=(cus?cusSay[cusLvl(B.e)]:B.hi)||'Vamos jogar?';
  const R=(S.botHist||[]).filter(h=>h.b===B.id),w=R.filter(h=>h.r==='w').length,l=R.filter(h=>h.r==='l').length;
+ /* placar entre os dois; sem partidas, a distância até o seu nível */const df=S.cr&&B.e?B.e-S.cr:null,rec=w+l?`Placar: você ${w} x ${l} ${esc(B.n.split(',')[0])}`:cus||df==null?'':Math.abs(df)<=100?'No seu nível':df>0?`${df} acima do seu nível`:`${-df} abaixo do seu nível`;
  const old=el.querySelector('.bh'),swap=old&&old.dataset.id!==B.id&&el.offsetParent&&!muxCalm(),dir=el._dir||1;el._dir=0;
  const h=document.createElement('div');h.className='bh'+(swap?' in':'')+(cus?' cus':'');h.style.setProperty('--d',dir);h.dataset.id=B.id;
- h.innerHTML=`<div class="bh-n"><div class="bh-t"><b>${esc(B.n)}</b>${B.e?`<span class="bh-e">${B.e}</span>`:''}</div><small class="bh-s">${st}${cus&&w+l?`${st?' · ':''}você ${w} x ${l}`:''}</small><button type="button" class="bh-q" aria-label="Buscar bot">${icon('search')}</button></div><div class="bh-cv"><button type="button" class="bh-p" aria-label="Falar com ${esc(B.n)}"><span class="ac-z" style="--z:${BCZ[B.id]||1}">${bcActor(B.id)}</span></button><div class="bh-b"><div class="bh-say">${esc(greeting)}</div>${cus?'':`<span class="bh-rec">${w+l?`Você ${w} x ${l} ${esc(B.n.split(',')[0])}`:'Vocês ainda não jogaram'}</span>`}</div></div>${cus?cusPanel(B.e):''}`;
- el.replaceChildren(h);if(cus){cusPre();cusSet(B.e)}else if(el.offsetParent)setTimeout(()=>{if(h.isConnected)bcReact(h.querySelector('.ac'),bcHiM[B.id]||'f',1700)},swap?200:500);
+ h.innerHTML=`<div class="bh-top"><h1>Bots</h1><button type="button" class="bh-q" aria-label="Buscar bot">${icon('search')}</button></div><div class="bh-cv"><button type="button" class="bh-p" aria-label="Falar com ${esc(B.n)}"><span class="ac-z" style="--z:${BCZ[B.id]||1}">${bcActor(B.id)}</span></button><div class="bh-b"><div class="bh-n"><div class="bh-t"><b>${esc(B.n)}</b>${B.e?`<span class="bh-e">${B.e}</span>`:''}</div><small class="bh-s">${st}</small></div><div class="bh-say">${esc(greeting)}</div>${rec?`<span class="bh-rec">${rec}</span>`:''}</div></div>${cus?cusPanel(B.e):''}`;
+ const fr=swap&&el._fr;el._fr=null;el.replaceChildren(h);if(fr)muxFly(h,fr);if(cus){cusPre();cusSet(B.e)}else if(el.offsetParent)setTimeout(()=>{if(h.isConnected)bcReact(h.querySelector('.ac'),bcHiM[B.id]||'f',1700)},swap?200:500);
  window.bcCoachMount?.(el);const sb=mq('#startBot');if(sb)sb.innerHTML=`Jogar contra ${esc(B.n.length>15?B.n.split(',')[0].split(' ').slice(0,B.n.split(' ')[0].length<4?2:1).join(' '):B.n)}`;muxFoot()}
+/* o retrato tocado na lista cresce e viaja até a capa */
+function muxFly(h,a){const p=h.querySelector('.bh-p'),b=p.getBoundingClientRect();if(!b.width||!p.animate)return;const S=mq('#botStage');h.classList.add('fly');S.classList.add('fly');p.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.3,.75,.2,1)'}).onfinish=()=>{h.classList.remove('fly');if(!S.querySelector('.bh.fly'))S.classList.remove('fly')}}
 const muxCalm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function muxFoot(){const el=mq('#mCta');if(!el)return;const c=PL.color||'r';
  if(!el.dataset.mux){el.dataset.mux='1';el.addEventListener('click',e=>{const k=e.target.closest('[data-muxc]');if(k){const t=mq(`#colorTabs [data-c="${k.dataset.muxc}"]`);if(t)t.click();snd('click');return}if(e.target.closest('#muxOpt'))muxOpts(true)})}
@@ -7210,7 +7228,7 @@ function muxFoot(){const el=mq('#mCta');if(!el)return;const c=PL.color||'r';
 {const _mc=mCta;mCta=function(){const r=_mc.apply(this,arguments);try{muxFoot()}catch(e){}return r}}
 {const _bc=botCards;botCards=function(){const r=_bc.apply(this,arguments);try{muxList('');muxHero()}catch(e){}return r};window.__mux=1;try{window.botCards=botCards}catch(e){}}
 /* tocar num bot só escolhe (sem modal repetindo cor/tempo) */
-mq('#botList').onclick=e=>{const b=e.target.closest('.bpk,.bcard,.bot');if(!b||!b.dataset.b)return;const id=b.dataset.b;if(id===PL.bot){muxPoke();return}const L=[...document.querySelectorAll('#botList .bpk.bt')].map(x=>x.dataset.b);muxPick(id,L.indexOf(id)<L.indexOf(PL.bot)?-1:1);if(b.classList.contains('bt'))bcReact(b.querySelector('.bt-p'),'h',900)};
+mq('#botList').onclick=e=>{const b=e.target.closest('.bpk,.bcard,.bot');if(!b||!b.dataset.b)return;const id=b.dataset.b;if(id===PL.bot){muxPoke();return}const L=[...document.querySelectorAll('#botList .bpk.bt')].map(x=>x.dataset.b);const th=b.querySelector('.bt-p');mq('#botStage')._fr=th&&!th.closest('.bnx')?th.getBoundingClientRect():null;muxPick(id,L.indexOf(id)<L.indexOf(PL.bot)?-1:1);if(b.classList.contains('bt'))bcReact(b.querySelector('.bt-p'),'h',900)};
 /* recomendação real para o tutorial e o Fenrir */
 window.muxNextBot=()=>{const L=BOTS.filter(b=>b.e&&b.id!=='coach'),beat=L.filter(b=>S.beat&&S.beat[b.id]),r=S.cr||((botById(S.sugBot||'lia')||{}).e)||400;const top=beat.reduce((m,b)=>Math.max(m,b.e),0);if(!beat.length)return {B:botById(S.sugBot||'lia')||L[0],n:0};
  const cand=L.filter(b=>!(S.beat&&S.beat[b.id])&&b.e>=Math.min(r,top||r)-50).sort((a,b)=>Math.abs(a.e-r-60)-Math.abs(b.e-r-60));return {B:cand[0]||L.filter(b=>!(S.beat&&S.beat[b.id])).sort((a,b)=>a.e-b.e)[0]||botById('lia'),n:beat.length}};
