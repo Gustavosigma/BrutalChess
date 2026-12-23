@@ -6235,7 +6235,7 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 #a4L #bLearn{width:100%!important;max-width:none!important;border-radius:3px;box-shadow:0 0 0 1px #0006!important}
 .tv-goal{flex:none;position:relative;z-index:1;display:flex;align-items:center;gap:9px;height:50px;padding:0 14px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#343d49,#2a323d);box-shadow:0 8px 0 #1b2129;transition:background-color .3s}
 .tv-goal::before{content:'';position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .28s;background:linear-gradient(180deg,#5c9a3a,#46802a)}
-.tv-goal:empty::before{transition:none}
+.tv-goal[data-s=""]::before{transition:none}
 .tv-goal[data-s=ok]::before{opacity:1}
 .tv-goal[data-s=no]::before{opacity:1;background:linear-gradient(180deg,#b8463a,#9a352b)}
 .tv-goal[data-s=hint]::before{opacity:1;background:linear-gradient(180deg,#96702a,#7d5b1d)}
