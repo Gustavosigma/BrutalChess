@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="61d28d2e65"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="4575afd9fe"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -7178,38 +7178,76 @@ html body #playSetup>#botStage#botStage.fly{position:relative!important;z-index:
 @media(min-width:901px){body.cbg[data-view=inicio]::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a0c10b8;pointer-events:none}body.cbg[data-view=inicio]{isolation:isolate}}
 </style>
 <style id="hz-jogar">
-/* Jogar no celular: online, bots e modos numa tela só, sem caixas em volta de cada item */
+/* Jogar no celular: cenário com partida acontecendo e um desenho para cada modo */
 @media(max-width:899px){
 html body.phub #playSetup>#botStage#botStage#botStage#botStage{display:none!important}
-html body.phub main{overflow-y:auto!important;scrollbar-width:none}
+html body.phub main{overflow:hidden auto!important;scrollbar-width:none}
 html body.phub #v-jogar,html body.phub #v-jogar .play,html body.phub #v-jogar .play>.side,html body.phub #playSetup{overflow:visible!important}
-html body.phub #playSetup>#playHub#playHub#playHub{display:flex!important;flex-direction:column;gap:12px!important;width:100%;max-width:560px;height:auto!important;min-height:100%!important;max-height:none!important;margin:0 auto!important;padding:2px 0 4px!important;overflow:visible!important;box-sizing:border-box}
+html body.phub[data-view=jogar][data-hz~=setup]:not(#_a) main{padding-top:0!important}
+html body.phub #playSetup>#playHub#playHub#playHub{display:flex!important;flex-direction:column;gap:14px!important;width:100%;max-width:560px;height:auto!important;min-height:0!important;max-height:none!important;margin:0 auto!important;padding:0 0 30px!important;overflow:visible!important;box-sizing:border-box}
 }
-#playHub .jg-t{margin:0!important;padding:0!important;border:0!important;font:700 23px/1.15 var(--wm)!important;letter-spacing:-.02em;color:#fff}
-.jg-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.jg-h b{font:700 15.5px/1.2 var(--font);color:var(--ink)}.jg-h small{font:500 13px/1.2 var(--font);color:#8b95a3}
-.jg-h button{display:inline-flex;align-items:center;gap:2px;margin:-9px -4px -9px 0;padding:9px 4px;border:0;background:none;color:#aab4c2;font:600 13px/1 var(--font);cursor:pointer}.jg-h button .i{width:15px;height:15px}
-.jg-on{padding:12px;border-radius:14px;background:#15191f}
-.jg-tc{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0 9px}
-.jg-tc button{display:grid;gap:4px;justify-items:center;align-content:center;height:46px;padding:0;border:1px solid #ffffff14;border-radius:10px;background:none;color:#b9c2ce;cursor:pointer;transition:border-color .16s,background-color .16s,color .16s}
-.jg-tc b{font:700 14.5px/1 var(--font);white-space:nowrap}.jg-tc small{font:500 11.5px/1 var(--font);color:#8b95a3}
-.jg-tc .on{border-color:var(--ac-pri,#d4451f);background:#ff6a3d14;color:#fff}.jg-tc .on small{color:#d0b3a8}
-#playHub #phGo{display:block;width:100%;height:48px;border:0;border-radius:11px;background:var(--ac-pri,#d4451f);color:#fff;font:700 17px/1 var(--font);cursor:pointer;transition:transform .12s,filter .12s}#playHub #phGo:active{transform:scale(.985);filter:brightness(.93)}
-.jg-bs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:9px}
-.jg-b{display:grid;justify-items:center;min-width:0;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
-html body #playHub .jg-b img{width:clamp(54px,8.2dvh,72px)!important;height:clamp(54px,8.2dvh,72px)!important;max-width:none!important;margin:0!important;border:0!important;border-radius:50%!important;background:#20252e!important;box-shadow:none!important;object-fit:cover!important;object-position:50% 20%!important;transition:transform .18s cubic-bezier(.2,.8,.3,1)}
-html body #playHub .jg-b:active img{transform:scale(.94)}
-.jg-b b{max-width:100%;margin-top:5px;font:600 13px/1.2 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jg-b small{margin-top:2px;font:500 11.5px/1.2 var(--font);color:#8b95a3;white-space:nowrap}
-.jg-l{flex:1 1 auto;display:flex;flex-direction:column}
-.jg-r{flex:1 0 46px;max-height:72px;display:flex;align-items:center;gap:13px;width:100%;padding:0 2px;border:0;border-top:1px solid #ffffff12;background:none;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .14s}.jg-r:active{background:#ffffff0a}
-.jg-i{flex:none;width:26px;display:grid;place-items:center;color:#9fb4cc}.jg-i .i{width:22px;height:22px}
-.jg-i.fr{color:#7fc79a}.jg-i.link{color:#a9a2e0}.jg-i.x960{color:#e0ad5c}.jg-i.tor{color:#dcc06a}.jg-i.arena{color:#dd8580}
-.jg-x{flex:1;min-width:0}.jg-x b{display:block;font:600 15px/1.25 var(--font)}.jg-x small{display:block;margin-top:1px;font:500 12.5px/1.25 var(--font);color:#8b95a3}
-.jg-r>.i{flex:none;width:17px;height:17px;color:#5d6775}
-body.phub #playHub>*,body.phub .jg-r{animation:jgIn .34s cubic-bezier(.2,.8,.3,1) calc(var(--n,0)*35ms) backwards}
-@keyframes jgIn{from{opacity:0;transform:translateY(8px)}}
+#playHub>section{flex:none}
+.jg-sc{--k:1;position:relative;height:calc(256px*var(--k));margin:0 calc(-1*var(--gut,16px));overflow:hidden;contain:paint}
+.jg-st{position:absolute;left:50%;top:0;width:360px;height:262px;margin-left:-180px;transform:scale(var(--k));transform-origin:50% 0}
+.jg-sv{position:absolute;left:-140px;top:0;width:640px;height:262px;display:block}
+.jg-ps{position:absolute;inset:0}
+html body #playHub .jg-p{position:absolute;left:0;top:0;width:34px!important;height:43.5px!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;transform-origin:50% 86%}
+.jg-p.fx{scale:-1 1}
+.jg-tt{position:absolute;left:var(--gut,16px);top:13px}
+#playHub .jg-tt h2{margin:0!important;padding:0!important;border:0!important;font:700 24px/1.1 var(--wm)!important;letter-spacing:-.02em;color:#fff!important}
+.jg-tt p{margin:3px 0 0;font:600 13.5px/1.3 var(--font);color:#fff}
+.jg-tc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.jg-tc button{display:grid;justify-items:center;align-content:center;gap:4px;height:70px;padding:0;border:0;border-radius:12px;background:#1c212a;box-shadow:0 3px 0 #0e1116;color:#e6eaef;cursor:pointer;transition:transform .14s,background-color .14s,color .14s}
+.jg-tc button:active{transform:translateY(2px);box-shadow:0 1px 0 #0e1116}
+.jg-tc .i{width:19px;height:19px;color:#ffc94a}.jg-tc .t3 .i,.jg-tc .t5 .i{color:#ff8a4c}.jg-tc .t10 .i{color:#7cc576}
+.jg-tc b{font:700 14.5px/1 var(--font);white-space:nowrap}.jg-tc small{font:600 11.5px/1 var(--font);color:#94a0af}
+.jg-tc .on{background:#f3e8d2;box-shadow:0 3px 0 #bba884;color:#1c1712}.jg-tc .on small{color:#6b5d48}.jg-tc .on .i{color:#c23f17!important}
+#playHub #phGo{display:block;width:100%;height:54px;margin-top:13px;border:0;border-radius:13px;background:var(--ac-pri,#d4451f);box-shadow:0 4px 0 #962d10;color:#fff;font:700 19px/1 var(--font);cursor:pointer;transition:transform .1s,box-shadow .1s}#playHub #phGo:active{transform:translateY(3px);box-shadow:0 1px 0 #962d10}
+.jg-g{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:6px;padding-bottom:20px}
+.jg-c{position:relative;display:block;height:132px;padding:0;border:0;border-radius:15px;overflow:hidden;isolation:isolate;background:var(--c);box-shadow:0 4px 0 var(--e);color:#fff;text-align:left;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.jg-c.w{grid-column:1/-1}.jg-c:active{transform:translateY(3px);box-shadow:0 1px 0 var(--e)}
+.jg-c::before{content:"";position:absolute;z-index:-1;left:-14%;right:-14%;bottom:-34px;height:78px;border-radius:50%;background:var(--e)}
+.jg-x{position:absolute;left:13px;top:11px;right:10px;z-index:3;pointer-events:none}.jg-x b{display:block;font:700 16.5px/1.15 var(--wm);letter-spacing:-.01em}.jg-x small{display:block;margin-top:2px;font:600 12px/1.3 var(--font);color:#ffffffe0}
+.jg-a{position:absolute;inset:0;pointer-events:none}.jg-a svg{position:absolute;left:50%;bottom:9px;width:120px;margin-left:-60px}
+html body #playHub .jg-a>img,.jg-a>svg{z-index:1}html body #playHub .c-link .jg-a>svg:last-child{z-index:2}
+html body #playHub .jg-a>img{position:absolute;bottom:7px;width:52px!important;height:66px!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important}
+.jg-a .fx{scale:-1 1}
+.c-fr{--c:#4f8a45;--e:#37672f}.c-link{--c:#6c56ab;--e:#4c3a83}.c-x960{--c:#b0702a;--e:#7f4c16}.c-tor{--c:#a5394a;--e:#762334}.c-arena{--c:#38699c;--e:#264b73}.c-bots{--c:#23808a;--e:#165a62}
+.c-link .jg-a svg:first-child{z-index:0}html body #playHub .c-link .jg-a>.pp{left:50%;bottom:26px;width:44px!important;height:56px!important;margin-left:-22px!important}
+.c-x960 .jg-a{inset:auto 13px 16px;height:26px;display:grid;grid-template-columns:repeat(4,1fr)}.c-x960 .jg-a i{background:#f0dfbf}.c-x960 .jg-a i:nth-child(even){background:#c4663d}
+html body #playHub .c-x960 .jg-a>img{left:0;bottom:5px;width:25%!important;height:auto!important;aspect-ratio:100/128}html body #playHub .c-x960 .jg-a>.s1{left:25%}html body #playHub .c-x960 .jg-a>.s2{left:50%}html body #playHub .c-x960 .jg-a>.s3{left:75%}
+.c-tor .jg-a svg{bottom:0;width:132px;margin-left:-66px}.c-tor .jg-a b{position:absolute;z-index:2;left:50%;bottom:9px;width:20px;margin-left:-10px;text-align:center;font:700 14px/1 var(--wm);color:#ffffffb3}.c-tor .jg-a b:nth-of-type(2){margin-left:-43px;bottom:4px;font-size:12px}.c-tor .jg-a b:nth-of-type(3){margin-left:23px;bottom:4px;font-size:12px}
+.c-arena.w{height:104px}.c-arena .jg-a svg{left:auto;right:12px;margin:0;width:180px;bottom:8px}
+.jg-all{position:absolute;inset:0;z-index:0;border:0;background:none;cursor:pointer}
+.c-bots .jg-x small{max-width:118px}.c-bots .jg-a{inset:auto 6px 0 auto;height:126px;width:220px;display:flex;justify-content:flex-end;align-items:flex-end}
+.c-bots .jg-a button{position:relative;z-index:calc(3 - var(--j));width:84px;height:118px;margin-left:-13px;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}.c-bots .jg-a button:nth-child(2){z-index:4;width:92px;height:126px}
+html body #playHub .c-bots .jg-a img{position:absolute;left:0;bottom:0;width:100%!important;height:auto!important;max-height:100%;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;object-fit:contain!important;object-position:50% 100%!important;transform-origin:50% 100%}
+.c-bots .jg-a small{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:3px 7px;border-radius:6px;background:#0d3338;color:#fff;font:700 11.5px/1 var(--font)}
+/* movimento */
+@media(prefers-reduced-motion:no-preference){
+html:not(.noanim) body.phub #playHub>section:not(.jg-g),html:not(.noanim) body.phub .jg-c{animation:jgIn .4s cubic-bezier(.2,.8,.3,1) calc(var(--n,0)*45ms) backwards}
+html:not(.noanim) .jg-cl{animation:jgCl 46s linear infinite alternate}
+html:not(.noanim) .jg-fg{transform-box:fill-box;transform-origin:0 50%;animation:jgFg 1.5s ease-in-out infinite alternate}
+html:not(.noanim) .c-fr .a{animation:jgN1 3.4s ease-in-out infinite}html:not(.noanim) .c-fr .b{animation:jgN2 3.4s ease-in-out infinite}
+html:not(.noanim) .c-link .pp{animation:jgPp 3.8s cubic-bezier(.3,1.3,.5,1) infinite}
+html:not(.noanim) .c-x960 .s0{animation:jgS0 5s ease-in-out infinite}html:not(.noanim) .c-x960 .s2{animation:jgS2 5s ease-in-out infinite}html:not(.noanim) .c-x960 .s1{animation:jgS1 5s ease-in-out infinite}html:not(.noanim) .c-x960 .s3{animation:jgS3 5s ease-in-out infinite}
+html:not(.noanim) .c-arena .hp{animation:jgHp 3.2s ease-in-out infinite}
+html:not(.noanim) .c-bots .jg-a img{animation:jgBr 3.6s ease-in-out calc(var(--j)*-1.1s) infinite}
+#playHub.off :is(.jg-cl,.jg-fg){animation-play-state:paused!important}
+}
+@keyframes jgIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes jgCl{from{transform:translateX(34px)}to{transform:translateX(120px)}}
+@keyframes jgFg{from{transform:skewY(-7deg)}to{transform:skewY(9deg) scaleX(.88)}}
+@keyframes jgN1{0%,55%,100%{transform:none}70%{transform:translate(-6px,-3px) rotate(-5deg)}80%{transform:translate(2px,0)}}
+@keyframes jgN2{0%,30%,100%{transform:none}12%{transform:translate(-6px,-3px) rotate(-5deg)}22%{transform:translate(2px,0)}}
+@keyframes jgPp{0%,12%,100%{transform:translateY(15px)}28%,82%{transform:none}}
+@keyframes jgS0{0%,20%,100%{transform:none}30%{transform:translate(100%,-26%)}40%,90%{transform:translate(200%,0)}}
+@keyframes jgS2{0%,20%,100%{transform:none}30%{transform:translate(-100%,8%)}40%,90%{transform:translate(-200%,0)}}
+@keyframes jgS1{0%,50%,100%{transform:none}60%{transform:translate(100%,-26%)}70%,90%{transform:translate(200%,0)}}
+@keyframes jgS3{0%,50%,100%{transform:none}60%{transform:translate(-100%,8%)}70%,90%{transform:translate(-200%,0)}}
+@keyframes jgHp{0%,50%,100%{transform:none}65%{transform:translate(26px,-24px)}80%,92%{transform:translate(50px,-9px)}}
+@keyframes jgBr{0%,100%{transform:none}50%{transform:scaleY(1.018)}}
 #playHub button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){body.phub #playHub>*,body.phub .jg-r{animation:none}}
 </style>
 <style id="hz-fim">
 /* Fim de partida, desistir e abortar: painel único. No celular sobe da base e deixa o tabuleiro à vista; no PC fica sobre o painel lateral. */
@@ -7561,7 +7599,7 @@ html.noanim .fd-p.new,html.noanim .fd-f .on.pop svg{animation:none}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=5fa8296f"></script>
+<script src="app.js?v=4223249a"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
