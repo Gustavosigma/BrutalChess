@@ -785,7 +785,7 @@ function openSettings(tab='pieces'){if(tab==='sound'){apPanel2.tab='sound';tab='
   const nm=(L,k)=>(L.find(x=>x[0]===k)||[,k==='custom'?'Minhas cores':''])[1];
   body.innerHTML=`<div class="seg lktabs">${[['board','Tabuleiros'],['pieces','Peças'],['bg','Plano de fundo'],['preset','Pré-definido']].map(([k,n])=>`<button data-lkt="${k}" class="${D.tab===k?'on':''}">${n}</button>`).join('')}</div>
    <div class="lk"><div class="lkl"><div class="lkgrid" data-t="${D.tab}">${grid}</div>${extra}</div><div class="lkpv" style="${D.cbg&&bg?`background:url(${bg}) center/cover`:''}"><div class="lk3${!cb.img&&lumH(cb.dk)<.11?' dkb':''}" style="${cb.img?`background:url(${cb.img}) 0 100%/266.67%`:''}">${pv}</div><small>${nm(PSETS,D.pieces)} · ${nm(BTH.concat(BIMG),D.board)}</small></div></div>
-   <div class="lkft"><button class="btn ghost" data-lkc>Cancelar</button><button class="btn pri" data-lks>${icon('check')}Salvar</button></div>`;
+   <div class="lkft"><button class="btn ghost" data-lkc>Cancelar</button><button class="btn pri" data-lks>Salvar</button></div>`;
   const ng=body.querySelector('.lkgrid');if(ng&&gs)ng.scrollTop=gs;
   const need=new Set([D.pieces]);body.querySelectorAll('[data-lkn]').forEach(e=>need.add(e.dataset.lkn));
   need.forEach(k=>loadSet(k).then(d=>{body.querySelectorAll(`[data-lkn="${k}"]`).forEach(e=>e.style.backgroundImage=`url("${d.wN}")`);if(LKD&&k===LKD.pieces)body.querySelectorAll('[data-lkq]').forEach(e=>e.style.backgroundImage=`url("${d[e.dataset.lkq]}")`)}).catch(()=>{}))}
@@ -887,7 +887,7 @@ function apPanel(body,M){let bg='';try{bg=localStorage.getItem('bc_bg')||''}catc
  const sel=(k,label,L,sub)=>`<label class="apr"><span>${label}${sub?`<small>${sub}</small>`:''}</span><select data-k="${k}">${opt(L,D[k])}</select></label>`;
  const tg=(k,label,sub)=>`<button class="apr${D[k]?' on':''}" data-t="${k}" type="button"><span>${label}${sub?`<small>${sub}</small>`:''}</span><span class="sw"></span></button>`;
  const boards=[...BTH.map(([k,n])=>[k,n]),...BIMG.map(([k,n])=>[k,n]),['custom','Minhas cores']];
- body.innerHTML=`<div class="ap"><div class="apv" id="apV"><div class="apbd"><div id="apB"></div></div><div class="apcap"><b id="apNm"></b><div class="apnt" id="apNt"></div><small>Teste aqui: arraste, toque, faça o roque. Nada muda até você salvar.</small><div class="apbtns"><button class="apmini" type="button" id="apDemo">${icon('play')}Ver lance</button><button class="apmini" type="button" id="apReset">${icon('rotate-ccw')}Reiniciar</button></div></div></div>
+ body.innerHTML=`<div class="ap"><div class="apv" id="apV"><div class="apbd"><div id="apB"></div></div><div class="apcap"><b id="apNm"></b><div class="apnt" id="apNt"></div><small>Teste aqui: arraste, toque, faça o roque. Nada muda até você salvar.</small><div class="apbtns"><button class="apmini" type="button" id="apDemo">Ver lance</button><button class="apmini" type="button" id="apReset">${icon('rotate-ccw')}Reiniciar</button></div></div></div>
  <div class="aph" style="margin-top:8px">Temas</div><div class="apsp" id="apSp">${APSP.map(([k,n,bd,ps,tag])=>`<button type="button" data-sp="${k}"><span class="sw4" data-swb="${bd}"><i data-swp="${ps}" data-c="w"></i><i data-swp="${ps}" data-c="b"></i></span>${n}${tag?`<em>${tag}</em>`:''}</button>`).join('')}</div>
  <div class="aph">Tabuleiro e peças</div>${sel('pieces','Peças',PSETS)}${sel('board','Tabuleiro',boards)}
  <div class="apr" id="apCol"${D.board==='custom'?'':' hidden'}><span>Cores das casas</span><span class="apcol"><input type="color" id="apLt" value="${D.lt}" aria-label="Casas claras"><input type="color" id="apDk" value="${D.dk}" aria-label="Casas escuras"></span></div>
@@ -896,7 +896,7 @@ function apPanel(body,M){let bg='';try{bg=localStorage.getItem('bc_bg')||''}catc
  <div class="aph">Jogo</div>${sel('atype','Animação das peças',ATYPES)}${sel('mmeth','Método de movimento',[['both','Arrastar/clicar'],['drag','Só arrastar'],['click','Só clicar']])}${sel('castle','Método de roque',[['both','Os dois jeitos'],['two','Rei 2 casas'],['rook','Rei na torre']],'Rei 2 casas ou solto sobre a torre')}
  ${tg('lmhl','Destacar último lance')}${tg('dots','Mostrar lances permitidos')}${tg('wbot','Brancas sempre embaixo','Na partida e na análise')}${tg('autoq','Sempre promover para dama')}
  <div class="aph">Som</div>${tg('sndOn','Reproduzir sons')}${sel('sound','Tema de som',SPACKS.filter(x=>x[0]!=='mudo'))}
- <div class="apft"><button class="btn ghost" type="button" data-apc>Cancelar</button><button class="btn pri" type="button" data-aps>${icon('check')}Salvar</button></div></div>`;
+ <div class="apft"><button class="btn ghost" type="button" data-apc>Cancelar</button><button class="btn pri" type="button" data-aps>Salvar</button></div></div>`;
  const V=body.querySelector('#apV'),host=body.querySelector('#apB');let tok=0;
  const pb=Board(host,{can:()=>true,fxAll:true,onMove:(f,t,p)=>{tok++;mv(f+t+(p||''))}});host.classList.add('apb');
  const mv=u=>{const c=new Chess(pb.fen);const m=c.move(uciObj(u));if(!m)return false;const keep=S.set.sound;S.set.sound=D.sndOn?D.sound:'mudo';try{sndMove(m,c)}catch(e){}S.set.sound=keep;pb.badge=null;pb.set(c.fen(),[m.from,m.to]);return true};
@@ -952,9 +952,9 @@ function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add
  const hint=(id,t)=>`<p class="a2hint"${id?` id="${id}"`:''}>${t}</p>`;
  const dep=(k,h)=>`<div class="a2dep${D[k]?'':' off'}" data-dep="${k}">${h}</div>`;
  const tab=A2TABS.some(t=>t[0]===apPanel2.tab)?apPanel2.tab:'pieces';
- body.innerHTML=`<div class="ap2"><aside class="apv a2v" id="apV"><div class="a2bd"><div id="apB"></div></div><div class="a2cap"><div class="a2nm"><b id="apNm"></b><span id="apSub"></span></div><div class="a2act"><button class="a2mini" type="button" id="apDemo">${icon('play')}Ver lance</button><button class="a2mini ic" type="button" id="apReset" aria-label="Reiniciar prévia" title="Reiniciar prévia">${icon('rotate-ccw')}</button></div></div></aside>
+ body.innerHTML=`<div class="ap2"><aside class="apv a2v" id="apV"><div class="a2bd"><div id="apB"></div></div><div class="a2cap"><div class="a2nm"><b id="apNm"></b><span id="apSub"></span></div><div class="a2act"><button class="a2mini" type="button" id="apDemo">Ver lance</button><button class="a2mini ic" type="button" id="apReset" aria-label="Reiniciar prévia" title="Reiniciar prévia">${icon('rotate-ccw')}</button></div></div></aside>
   <section class="a2r"><nav class="a2seg" id="a2Seg" role="tablist">${A2TABS.map(([k,n])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${k===tab}" class="${k===tab?'on':''}">${n}</button>`).join('')}</nav><div class="a2sc" id="a2Sc"></div>
-  <footer class="a2ft"><span class="a2dirty" id="a2Dirty" aria-live="polite"></span><button class="btn ghost" type="button" data-apc>Cancelar</button><button class="btn pri" type="button" data-aps>${icon('check')}Salvar</button></footer></section></div>`;
+  <footer class="a2ft"><span class="a2dirty" id="a2Dirty" aria-live="polite"></span><button class="btn ghost" type="button" data-apc>Cancelar</button><button class="btn pri" type="button" data-aps>Salvar</button></footer></section></div>`;
  /* atalho para Configurações (música, dados e app) */
  if(!MD.querySelector('.a2cfg')){const x=MD.querySelector(':scope>.x');if(x)x.insertAdjacentHTML('afterend',`<button class="iconbtn a2cfg" type="button" aria-label="Configurações: música, dados e app" title="Configurações: música, dados e app">${icon('settings')}</button>`)}
  const V=body.querySelector('#apV'),host=body.querySelector('#apB'),SC=body.querySelector('#a2Sc');let tok=0,cur=tab;
@@ -3342,7 +3342,7 @@ const LEGENDS=[
 
 
 const onWeb=!/claude|anthropic/i.test(location.hostname)&&location.protocol.startsWith('http');
-function legGrid(){$('#legGrid').innerHTML=LEGENDS.map(g=>`<div class="card legend" data-lg="${g.id}"><div class="mini" data-lgb="${g.id}"></div><div><h3 style="margin:0">${g.n}</h3><div class="small mut">${esc(g.w)} × ${esc(g.b)} · ${g.y}</div></div><p class="small mut" style="margin:0">${g.d}</p><span class="btn sm pri" style="align-self:flex-start">${icon('play')}Assistir com comentários</span></div>`).join('');
+function legGrid(){$('#legGrid').innerHTML=LEGENDS.map(g=>`<div class="card legend" data-lg="${g.id}"><div class="mini" data-lgb="${g.id}"></div><div><h3 style="margin:0">${g.n}</h3><div class="small mut">${esc(g.w)} × ${esc(g.b)} · ${g.y}</div></div><p class="small mut" style="margin:0">${g.d}</p></div>`).join('');
  /* perf: posições finais em cache (localStorage) e tabuleiros montados um por tarefa, sem travar a troca de aba */
  let FC={};try{FC=JSON.parse(localStorage.getItem('bc_legfen')||'{}')}catch(e){}let dirty=false;const els=[...$$('#legGrid [data-lgb]')];
  const one=()=>{const el=els.shift();if(!el){if(dirty)try{localStorage.setItem('bc_legfen',JSON.stringify(FC))}catch(e){}return}if(!el.isConnected)return;const g=LEGENDS.find(x=>x.id===el.dataset.lgb);const k=g.id+':'+g.m.length;let f=FC[k];if(!f){const c=new Chess();g.m.split(' ').forEach(m=>c.move(m));f=FC[k]=c.fen();dirty=true}
