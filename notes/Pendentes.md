@@ -149,3 +149,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: tirar a cara de IA das telas → laranja único, fundo liso, balões sem borda lateral, textos enxutos; Damas, Torneios, Assistir, Minigames, Arena, Puzzles e menu Mais (bloco `hz-acabamento`). Pontos de Início, Aulas, Análise, Bots e Amigos foram para as threads delas.
 - [x] 23/12 Dono (print): quadrado branco preso sobre a casa da Torre ao arrastar para baixo na primeira aula → corrigido.
 - [x] 23/12 Dono: Início no PC mais harmoniosa, bonita e profissional → cartaz largo e três colunas alinhadas, cabendo na janela
+- [x] 23/12 Dono: tela de análise mais bonita, animada, funcional e precisa, sem travar → análise v5 (carregamento, resumo, revisão, motor ao vivo, montar posição). Falta conferir em aparelho real.

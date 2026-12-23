@@ -114,3 +114,9 @@ Emulação Android 390x844, CPU 4x mais lenta. "Parado" = uso do processador sem
 - Conferido: estilos calculados iguais em 13.592 elementos, 19 situações, celular e computador.
 - Personalizar pintava 27 conjuntos de peças em SVG de uma vez; agora só os cartões perto da tela, um conjunto por quadro.
 - Não ajudou, e ficou de fora: `content-visibility` em Perfil/Minigames e reaproveitar a trilha dos puzzles.
+
+## Análise v5 (23/12)
+- Antes: 1 motor; 55 lances em 481 s no PC emulado e 29 s no celular emulado. Depois: 3 motores e ~37 s no PC; 2 motores e ~26 s no celular, agora com Ótimo/Brilhante conferidos.
+- `EVBUD`: 4 etapas (leitura, aprofundar, decisivos, alternativas). O esforço alto só vai para lances que mudam a classificação.
+- Motor ao vivo: job `{live:true}` em `POOL[0]`; qualquer outra busca o interrompe. No celular vem desligado.
+- Medido só em emulação, sem aparelho real.
