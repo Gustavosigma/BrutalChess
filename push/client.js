@@ -128,11 +128,11 @@
     } catch { return false; }
   }
   async function sendChallenge(toUid) {
-    if (!endpoint() || !plugin() || !authUser() || !/^[A-Za-z0-9_-]{1,128}$/.test(String(toUid || ''))) return false;
+    if (!endpoint() || !authUser() || !/^[A-Za-z0-9_-]{1,128}$/.test(String(toUid || ''))) return false;
     try { return await api('/challenge', { toUid }); } catch { return false; }
   }
   async function sendMessage(toUid) {
-    if (!endpoint() || !plugin() || !authUser() || !/^[A-Za-z0-9_-]{1,128}$/.test(String(toUid || ''))) return false;
+    if (!endpoint() || !authUser() || !/^[A-Za-z0-9_-]{1,128}$/.test(String(toUid || ''))) return false;
     try { return await api('/message', { toUid }); } catch { return false; }
   }
   async function mountButton() {
@@ -175,7 +175,14 @@
   const style = document.createElement('style');
   style.textContent = '.bc-push-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid #ffffff16;border-radius:10px;background:#161b22;color:#b9c4d1;font:700 11px/1 var(--font,system-ui);white-space:nowrap}.bc-push-cta svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bc-push-cta.on{border-color:#62bb8b55;color:#8ddcae;background:#163026}.bc-push-cta:disabled{opacity:.65;cursor:wait}@media(max-width:380px){.bc-push-cta{padding:0 7px;font-size:10px}.bc-push-cta svg{width:14px;height:14px}}';
   document.head.append(style);
-  window.BCPush = { enable, unregister, sendChallenge, sendMessage, mountButton };
+  window.BCPush = {
+    enable, unregister, sendChallenge, sendMessage, mountButton,
+    available: () => !!(endpoint() && plugin() && authUser()),
+    registered: () => {
+      const user = authUser(), record = loadRecord();
+      return !!(user && record?.uid === user.uid && record.token && Date.now() - (+record.at || 0) < 30 * 86400_000);
+    },
+  };
   const startupPlugin = plugin();
   if (startupPlugin) wire(startupPlugin).catch(() => {});
   if (window.location.hash === '#amigos' || document.body?.dataset?.view === 'amigos') setTimeout(mountButton, 80);
