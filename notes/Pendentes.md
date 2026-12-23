@@ -160,3 +160,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: o caminho dos puzzles tinha graça; quer de volta, mais bonito e detalhado → caminho ilustrado refeito (PR da thread cara de IA).
 - [x] 23/12 Dono: tirar o que ainda tiver cara de IA (geral; bots, abertura, análise, aulas e feed estão com outras threads).
 - [ ] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
+- [x] 23/12 Dono: mais animações nas aulas e ao avançar no caminho; mais detalhado e profissional.
