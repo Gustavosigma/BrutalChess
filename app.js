@@ -403,7 +403,7 @@ var FENX=(()=>{
    if(s>=tl.length){st.end(false);return}st.raf=requestAnimationFrame(tick)};
   st.raf=requestAnimationFrame(tick);return {st,dur}}
  /* ---------- rig do lobo ---------- */
- const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const r=RG.get(e.target);if(!r)return;r.vis=e.isIntersecting;(r.idle||[]).forEach(a=>{try{r.vis?a.play():a.pause()}catch(_){}});if(r.vis)schedBlink()}),{rootMargin:'40px'}):null;
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const r=RG.get(e.target);if(!r)return;r.vis=e.isIntersecting;(r.idle||[]).forEach(a=>{try{r.vis?a.play():a.pause()}catch(_){}});if(r.vis)schedBlink()}),{rootMargin:'0px'}):null;
  function rig(img){if(!OK||!img||!img.isConnected)return null;let r=RG.get(img);if(r)return r;r={img,vis:true,idle:null,talk:null,look:{x:0,y:0,r:0,vx:0,vy:0,vr:0,tx:0,ty:0,tr:0,raf:0,on:false},busy:0};RG.set(img,r);if(io)io.observe(img);idle(r);schedBlink();return r}
  function idle(r){(r.idle||[]).forEach(a=>a.cancel());r.idle=null;if(off())return;
   /* respiração (escala) e balanço (rotação) com períodos diferentes: nunca repete igual */
@@ -3345,6 +3345,8 @@ function mgDemoPaint(el){const D=MGD[el.dataset.demo];if(!D)return;const n=5,f0=
  const seen=new Set();for(const[id,v] of Object.entries(st.p)){const[pc,sq]=v.split('@'),p=pos(sq);if(!p)continue;seen.add(id);let e=el._pc[id];if(!e){e=el._pc[id]=document.createElement('i');P.appendChild(e)}e.dataset.p=pc;/* perf: transform em vez de left/top (a placa de vídeo move, sem repintar) */e.style.transform=`translate(${p[0]*5}%,${p[1]*5}%)`;e.style.opacity=st.h?0:1}
  for(const id in el._pc)if(!seen.has(id)){el._pc[id].remove();delete el._pc[id]}
  T.textContent=st.t;T.classList.toggle('on',!!st.t)}
+/* perf: telas escondidas (bots, aulas) são montadas quando o app fica livre, não na abertura; entrar nelas monta na hora */
+function bcIdle(f){const go=()=>window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,300);setTimeout(go,1500)}
 /* perf: animações infinitas que repintam (brilho, opacidade, fundo) ficam em pausa enquanto estão fora da tela e voltam ao aparecer.
    As que movem o elemento ficam de fora: são baratas e podem entrar na tela sozinhas. */
 if('IntersectionObserver' in window&&Element.prototype.getAnimations){const MV=/^(transform|translate|rotate|scale|left|top|right|bottom|inset|margin|offset[A-Z])/;
@@ -6340,7 +6342,7 @@ function onEntry(M){const tabs=M.el.querySelector('#onTabs'),body=M.el.querySele
 
 
 
-document.documentElement.classList.toggle('noanim',!!(S.set&&S.set.anim===false));fillIcons();applyBoard();applyPieces();frzFix();hdr();dm();ambBtns();lessonList();cloudInit().catch(()=>{}).then(()=>{onbCheck();liveInit()});
+document.documentElement.classList.toggle('noanim',!!(S.set&&S.set.anim===false));fillIcons();applyBoard();applyPieces();frzFix();hdr();dm();ambBtns();bcIdle(()=>{if(curView!=='aberturas')lessonList()});cloudInit().catch(()=>{}).then(()=>{onbCheck();liveInit()});
 /* Uma volta à aba Jogar mantém exatamente um painel visível. */
 {const _route=route;route=function(){_route();const setup=$('#playSetup'),live=$('#playLive');if(curView!=='jogar'){matchWait(false);return}if(!setup||!live)return;if(NET.searching){setup.hidden=false;live.hidden=true;document.body.classList.remove('phub','pm-on');const m=document.querySelector('.modalbg:last-child');if(m&&m.querySelector('#qmX'))m.querySelector('[data-close]')?.click();matchWait(true)}else{matchWait(false);if(PL.c&&!PL.over){setup.hidden=true;live.hidden=false;document.body.classList.remove('phub')}else if(live.hidden===false){live.hidden=true;setup.hidden=false}}if(typeof plSetupCls==='function')plSetupCls()}}
 window.addEventListener('hashchange',route);
@@ -6982,7 +6984,7 @@ mq('#botList').onclick=e=>{const b=e.target.closest('.bpk,.bcard,.bot');if(!b||!
 window.muxNextBot=()=>{const L=BOTS.filter(b=>b.e&&b.id!=='coach'),beat=L.filter(b=>S.beat&&S.beat[b.id]),r=S.cr||((botById(S.sugBot||'lia')||{}).e)||400;const top=beat.reduce((m,b)=>Math.max(m,b.e),0);if(!beat.length)return {B:botById(S.sugBot||'lia')||L[0],n:0};
  const cand=L.filter(b=>!(S.beat&&S.beat[b.id])&&b.e>=Math.min(r,top||r)-50).sort((a,b)=>Math.abs(a.e-r-60)-Math.abs(b.e-r-60));return {B:cand[0]||L.filter(b=>!(S.beat&&S.beat[b.id])).sort((a,b)=>a.e-b.e)[0]||botById('lia'),n:beat.length}};
 window.muxBotTip=()=>{const x=window.muxNextBot(),B=x.B;if(!x.n)return `Toque num bot e depois em <b>Jogar</b>. Para começar: <b>${esc(B.n)}</b> (${B.e}).`;return `Você já venceu <b>${x.n}</b> bot${x.n>1?'s':''}. Próximo desafio do seu nível: <b>${esc(B.n)}</b> (${B.e}).`};
-muxSetup();try{if(PL.bot){muxList();muxHero()}}catch(e){}
+muxSetup();{const f=()=>{try{if(PL.bot){muxList();muxHero()}}catch(e){}};if(curView==='jogar')f();else bcIdle(()=>{if(curView!=='jogar')f()})}
 
 /* ---------- 2. Resultado da partida ---------- */
 const muxTc=()=>!PL.tc?'Livre':`${Math.round(PL.tc/60)}+${PL.inc||0}`;
