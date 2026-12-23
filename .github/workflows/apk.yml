@@ -92,6 +92,8 @@ jobs:
       - uses: actions/setup-java@f2beeb24e141e01a676f977032f5a29d81c9e27e # v5.1.0
         with: {distribution: temurin, java-version: 17}
       - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        # o pacote 'tools' (padrão da action) saiu do repositório do Android
+        with: {packages: platform-tools}
       - name: Sign and verify APK
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
