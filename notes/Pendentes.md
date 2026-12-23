@@ -180,4 +180,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 23/12 Dono: caminho dos puzzles em 2D simples e bonito como o do Chess.com, nada de 3D realista (prévia na thread "Definir o estilo 2D do app"; ele aprova antes).
 - [x] 23/12 Dono: 3D realista não combina com o site; quer 2D detalhado, animado e maduro → abertura da partida refeita em tons chapados: os dois lados se chocam e o tabuleiro abre entre eles
 - [x] 23/12 Dono: arte nova do Atlas; bots parados na lista, animar só o que a pessoa toca.
+- [x] 23/12 Dono: sons relaxantes de peça, natureza bem baixinha ao entrar e música opcional → 4 temas de peça, 6 cenas de natureza, música desligada até a pessoa ligar. Falta ele ouvir e avaliar.
 - 23/12: Início sem 3D realista: 2D trabalhado, um tabuleiro só no PC (aguardando a opinião do dono sobre o estilo 2D).

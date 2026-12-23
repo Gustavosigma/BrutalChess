@@ -460,4 +460,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Jogar no estilo 2D comum: `jgPc` (peças das Aulas em 4 tons), `jgScene`/`jgP` (tabuleiro de frente), `jgMesa` e `JGA` (uma situação por modo), `hz-jogar`. O 3D do PR 67 saiu.
 - 23/12 Abertura em 2D (`vsIntro`, `.vsx`): lados com silhuetas de peças, retratos, tabuleiro do jogador e peças do kit 2D (`av/ui/pecas2d.svg`, fonte em `dev/pecas2d`). As peças 3D saíram.
 - 23/12 Bots: Atlas novo (8 expressões, `dev/art/bots/atlas.png`). Lista parada; retrato do topo se move só após interação (`bcLive`); na partida saíram os gestos aleatórios.
+- 23/12 Sons calmos: `dev/sons/` gera `sounds/{feltro,bambu,gota,seixo,natureza}`. Natureza em `NAT`/`natSync` (Web Audio); ajustes `S.set.nat/natk/natv`; `calmMig` migra o padrão antigo uma vez. Teste: `tests/partida/sons.js`. Corrigido: os temas Cristal e Cartoon voltavam para Piano ao recarregar.
 - 23/12: Início v8: cartaz, baú, semana e peças no kit 2D (`K2D` em dev/index.full.html); no PC só o puzzle do dia como tabuleiro; contorno branco do cartaz corrigido; cenas 3D removidas.
