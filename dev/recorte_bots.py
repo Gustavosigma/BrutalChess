@@ -8,7 +8,7 @@ from PIL import Image
 sys.path.insert(0,os.path.dirname(__file__))
 from recorte import hd
 FUNDO=set('bia caio dante duda edu gustavo kenji l_beethoven l_napoleao l_npc m_nano m_titan neide skynet l_vlad ze l_davinci lucia vitor l_ki l_farmer'.split())
-NOVOS={'custom','c_denis','c_nico','c_saulo','c_teo','l_viking','jade'}
+NOVOS={'custom','c_denis','c_nico','c_saulo','c_teo','l_viking','jade','l_musashi','e_moai'}
 # o mapa às vezes fura olhos, sobrancelhas e roupa da cor do fundo: buracos fechados são preenchidos, menos os vãos de verdade
 VAO={'lucia_h','l_speedrun_t','turbo_t','r2_t','glitch_s','m_titan_n','m_titan_h','m_nano_n','m_nano_h'}
 BRINCO=('carla','fernanda')  # argola: buraco abaixo da altura dos olhos fica

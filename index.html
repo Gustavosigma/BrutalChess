@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="1797996db1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="61d28d2e65"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -6908,6 +6908,23 @@ html body #v-inicio .hp .hp-go.hp-go:active{transform:scale(.98)}
 @keyframes hpN{from{opacity:0;transform:translate(46px,14px) rotate(6deg)}to{opacity:1;transform:none}}
 @keyframes hpT{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
+<style id="hz-botlive">
+/* bot vivo na partida: rosto que troca com fusão, balão que cresce do nome e "pensando" no mesmo lugar */
+.player .botface{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.player .bx-old{position:absolute;z-index:1;border-radius:10px;object-fit:cover;pointer-events:none;background:#29303b}
+html body .player .bubble.bx{position:relative;flex:0 1 auto;min-width:0;max-width:min(66%,300px);margin:0 0 0 2px;padding:5px 11px;border-radius:4px 13px 13px 13px;background:#eef1f5;color:#171a20;font:600 13px/1.22 var(--font);white-space:normal;display:block;pointer-events:auto;cursor:pointer;transform-origin:0 0;animation:bxIn .24s cubic-bezier(.2,.9,.25,1.15) both}
+.bubble.bx>p{margin:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance}
+.bubble.bx span{display:inline-block;animation:bxW .18s ease-out both}
+.player .bubble.bx~.tyslot{display:none}
+.player:has(>.bubble.bx) .nm{flex:0 0 auto!important;white-space:nowrap}
+@media(max-width:900px) and (min-height:621px){body:not(#_a) #plTop .botface,body:not(#_a) #plBot .botface{width:40px!important;height:40px!important;border-radius:10px!important}}
+img[data-av^="e_"][src*="av/hd/"]:not(.bc-cutout){background:#29303b}
+@keyframes bxIn{from{opacity:0;transform:scale(.72) translateX(-8px)}}
+@keyframes bxW{from{opacity:0;transform:translateY(4px)}}
+@media(max-width:380px){html body .player .bubble.bx{font-size:12px;padding:5px 9px}}
+@media(prefers-reduced-motion:reduce){html body .player .bubble.bx,.bubble.bx span{animation:none}}
+html.noanim body .player .bubble.bx,html.noanim .bubble.bx span{animation:none}
+</style>
 <style id="hz-acabamento">
 /* Acabamento geral: um laranja só nos botões, fundo liso, sem brilho, degradê ou borda lateral de enfeite.
    Não estilizar aqui #v-inicio, #v-analise, #v-aberturas nem a lista de bots: têm bloco próprio. */
@@ -7544,7 +7561,7 @@ html.noanim .fd-p.new,html.noanim .fd-f .on.pop svg{animation:none}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=c98d1c30"></script>
+<script src="app.js?v=5fa8296f"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
