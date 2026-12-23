@@ -166,3 +166,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
 - [x] 23/12 Dono: mais animações nas aulas e ao avançar no caminho; mais detalhado e profissional.
 - [x] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
+- [x] 23/12 Dono: revisão esticada e sumindo sozinha → o app recarregava para se atualizar logo após a partida; agora só no Início.
+- [ ] 23/12 Dono: Jogar menos infantil e sem cara de IA (peças e itens).
