@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="4c02a87c7a"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="362a0c847c"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -6737,9 +6737,9 @@ html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pc
 .ac.rx>.ac-r{opacity:0;transition:opacity 0s .14s}
 .ac-p>img:not(.bc-cutout):not([data-av=custom]){object-fit:cover}
 @media(prefers-reduced-motion:no-preference){
- html:not(.noanim) .ac-r{transform-origin:50% 100%;animation:acR 3.6s ease-in-out infinite alternate}
- html:not(.noanim) .ac-h{animation:acH 7.4s ease-in-out infinite}
- html:not(.noanim) .ac-k{animation:acK 4.7s linear 1.2s infinite}
+ html:not(.noanim) .ac.live .ac-r{transform-origin:50% 100%;animation:acR 1.5s ease-in-out 4 alternate}
+ html:not(.noanim) .ac.live .ac-h{animation:acH 5.8s ease-in-out}
+ html:not(.noanim) .ac.live .ac-k{animation:acK 3s linear 2}
 }
 @keyframes acR{to{transform:scale(1.004,1.014)}}
 @keyframes acH{0%,100%{transform:none}22%{transform:rotate(-1.5deg)}40%{transform:rotate(-1.2deg) translateY(.4%)}66%{transform:rotate(1.6deg)}82%{transform:rotate(.9deg) translateY(.3%)}}
@@ -6772,7 +6772,7 @@ html body #playSetup>#botStage#botStage .bh .bh-p .ac-p>img:not(.bc-cutout):not(
 .bh .bh-b{left:196px;right:12px;bottom:46px;top:58px}
 .bh-q{background:#1a202a}
 @media(prefers-reduced-motion:no-preference){
- html:not(.noanim) .ac-p>img{transform-origin:50% 100%;animation:acR 3.6s ease-in-out infinite alternate}
+ html:not(.noanim) .ac-p.live>img{transform-origin:50% 100%;animation:acR 1.5s ease-in-out 4 alternate}
  .bh.in .bh-p>.ac{animation:bh3 .34s cubic-bezier(.2,.85,.25,1) both}
 }
 @keyframes bh3{from{opacity:0;transform:translateX(calc(var(--d,1)*44px))}to{opacity:1;transform:none}}
@@ -7272,7 +7272,7 @@ html body #v-inicio .hp-go.hp-go:focus-visible{outline:2px solid #fff!important;
  .hz-rs .hf-h>svg,.hz-rs .hf-t{display:none}.hz-rs .hf-g{height:44px;margin:0 8px 0 0}
  #v-inicio .hz-rs .hz-row{padding:14px 0 6px;min-height:0;border:0!important}#v-inicio .hz-rs .hz-th{width:48px;height:48px}#v-inicio .hz-th.hz-ic svg{width:38px!important}
 }
-@media(min-width:901px) and (max-width:1300px){#v-inicio .hs{height:64%}#v-inicio .hs-b{display:none}#v-inicio .hp-t{width:62%}}
+@media(min-width:901px) and (max-width:1300px){.hz-rs .hc-i{width:46px}.hz-rs .hc-b{gap:10px}.hz-rs .hc-b em{padding:0 14px}#v-inicio .hs{height:64%}#v-inicio .hs-b{display:none}#v-inicio .hp-t{width:62%}}
 @media(min-width:901px) and (max-width:1240px){#v-inicio .hp-m svg{display:none}.hz-rs .hc-i,.hz-rs .hf-g{display:none}.hz-rs .hf{grid-template-columns:1fr}#v-inicio .hz-rs{column-gap:22px}}
 @media(min-width:901px) and (min-height:860px){.hz-rs .hw-r{--th:40px}.hz-rs .hw-r u{display:block}.hz-rs .hw-r i{margin-bottom:26px}.hz-rs .hw-r .td svg{width:32px;margin-left:-16px;bottom:7px}.hz-rs>.hw,.hz-rs .hc{padding-bottom:18px}.hz-rs .hf,#v-inicio .hz-rs .hz-row{padding-top:18px}.hz-rs .hc-i{width:84px}}
 </style>
@@ -7772,7 +7772,7 @@ html.noanim #anCoach.trbot.rvtalk>img.cobot{animation:none}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=7774efe0"></script>
+<script src="app.js?v=cbaf0c5a"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
