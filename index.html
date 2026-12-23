@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="5ae0cd8eac"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="bb21f4d884"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -6182,7 +6182,7 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 .tv-tx b{font:700 16px/1.2 var(--font);color:#b4bcc8;text-wrap:balance}
 .tv-tx small{font:500 13.5px/1.25 var(--font);color:var(--tv-mu)}
 .tv-n.dn .tv-tx b,.tv-n.nx .tv-tx b{color:var(--tv-tx)}
-.tv-go1{position:absolute;left:50%;bottom:calc(100% + 20px*var(--k));translate:-50% 0;padding:9px 14px;border-radius:12px;background:#f3efe7;color:#1a1815;font:700 15px/1 var(--font);white-space:nowrap;animation:tvbn .5s cubic-bezier(.34,1.5,.64,1) both;transform-origin:50% 130%;z-index:3}
+.tv-go1{position:absolute;left:50%;bottom:calc(100% + 15px*var(--k));translate:-50% 0;padding:9px 14px;border-radius:12px;background:#f3efe7;color:#1a1815;font:700 15px/1 var(--font);white-space:nowrap;animation:tvbn .5s cubic-bezier(.34,1.5,.64,1) both;transform-origin:50% 130%;z-index:3}
 .tv-go1::after{content:'';position:absolute;left:50%;top:calc(100% - 1px);margin-left:-8px;width:16px;height:8px;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%)}
 @keyframes tvbn{from{transform:scale(0)}}
 .tv-du{position:absolute;width:0;height:0;pointer-events:none;z-index:9}.tv-du i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:2px;background:currentColor}
@@ -7128,11 +7128,11 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 @media(min-width:901px) and (max-width:1240px){#v-inicio .hp-n{right:0}#v-inicio .hp-m svg{display:none}#v-inicio .hp-m button{padding:0 11px}#v-inicio .hz-pt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(min-width:901px) and (max-width:1060px){#v-inicio .hz-coach,#v-inicio .hz-rs .hz-th{display:none}#v-inicio .hz-pt{padding-right:0}#v-inicio .hz-pt em,#v-inicio .hz-stage .hx-cap-go{display:none}}
 /* com imagem de fundo escolhida pelo jogador: um véu parelho deixa a imagem discreta e o texto legível */
-@media(min-width:901px){body.cbg:has(#v-inicio:not([hidden]))::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a0c10b8;pointer-events:none}body.cbg:has(#v-inicio:not([hidden])){isolation:isolate}}
+@media(min-width:901px){body.cbg[data-view=inicio]::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a0c10b8;pointer-events:none}body.cbg[data-view=inicio]{isolation:isolate}}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=46146356"></script>
+<script src="app.js?v=2c7aaf30"></script>
 <script src="push/client.js?v=5d765b99"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=f4cd7f44"></script>
