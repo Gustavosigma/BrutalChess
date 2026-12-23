@@ -192,3 +192,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 
 - [x] 23/12 Dono: reforma geral em 5 partes (0 a 4). Fases A a E feitas na branch local `claude/project-thread-tbs8lc`; registro em `notes/Reforma.md`.
 - [x] 23/12 Reforma: dono autorizou publicar (23/12, 20:42).
+- [x] 23/12 Dono: prévia da revisão e tela pós-partida "muito simples"; lances conforme a quantidade, brilhante sempre → resumo com precisão dos dois, curva, lances que houve e fala com o lance decisivo. Publicado (23/12).

@@ -471,3 +471,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12: caminho dos Puzzles em 2D (direção Anoitecer, escolhida por ele): `dev/trilha2d.js`, seis fases, torre, fotos dos amigos nas casas; o 3D saiu.
 
 - 23/12 Reforma geral (5 partes): contraste das coordenadas, resultado sem cobrir a partida, tabuleiro que não muda de tamanho, treino por tema (`S.pzt`, `pzPonto`), partidas prontas para revisar (`anNovas`), aula no PC em painel único, lance mais curto e xeque sem tremor. Detalhes em `notes/Reforma.md`.
+- 23/12 Resultado inteligente: `gvFill`, `gvOrd`, `gvPos`, `gvMarcas` e `gxCount` (sacrifícios conferidos com mais profundidade, para o brilhante não escapar). Teste `tests/partida/resumo.js`. `aborto.js` deixou de exigir as três contagens fixas (Livro, Imprecisões, Chances perdidas), porque o pedido mudou.

@@ -6268,7 +6268,7 @@ function gxRw(title,sub,kind){if(kind==='info'||curView!=='jogar'||!PL.c||!PL.ov
  const x=/^\+(\d+) XP$/.exec(title);if(x)R.xp+=+x[1];else{const t=/^(Missão|Conquista)/.test(title)&&sub?`${title.replace(/ (concluída|desbloqueada)$/,'')}: ${sub}`:[title,sub].filter(Boolean).join(' · ');if(!R.it.includes(t))R.it.push(t)}
  gxRwPaint();return true}
 function gxRwPaint(){const el=document.getElementById('gxRw'),R=PL.rw;if(!el||!R||R.c!==PL.c)return;const L=lvlOf(S.xp),lo=need(L),w=need(L+1)-lo,to=Math.min(1,(S.xp-lo)/w),fr=Math.max(0,Math.min(to,(S.xp-R.xp-lo)/w));
- el.innerHTML=`${R.xp?`<div class="gr-x"><b>+${R.xp} XP</b><u><s style="--a:${fr.toFixed(3)};--b:${to.toFixed(3)}"></s></u><small>Nível ${L}</small></div>`:''}${R.it.slice(0,2).map(t=>`<p>${icon('check')}<span>${esc(t)}</span></p>`).join('')}${R.it.length>2?`<p class="gr-m">e mais ${R.it.length-2}</p>`:''}`;el.classList.toggle('on',!!(R.xp||R.it.length))}
+ el.innerHTML=`${R.xp?`<div class="gr-x"><b>+${R.xp} XP</b><u><s style="--a:${fr.toFixed(3)};--b:${to.toFixed(3)}"></s></u><small>${R.it.length?`<span class="gr-i">${icon('check')}${esc(R.it.length>1?R.it.length+' conquistas':R.it[0].split(':')[0])}</span>`:''}Nível ${L}</small></div>`:''}${R.it.slice(0,2).map(t=>`<p>${icon('check')}<span>${esc(t)}</span></p>`).join('')}${R.it.length>2?`<p class="gr-m">e mais ${R.it.length-2}</p>`:''}`;el.classList.toggle('on',!!(R.xp||R.it.length))}
 function toast(title,sub='',kind='xp'){if(window.__htOn)return;if(gxRw(String(title),String(sub||''),kind))return;const T=$('#toasts');if(!T)return;title=String(title);sub=String(sub||'');
  const out=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.add('tgo');el._b=setTimeout(()=>el.remove(),260)},life=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.remove('tgo');el._a=setTimeout(()=>out(el),el._d.kind==='info'?3000:3900)};
  const lt=T.lastElementChild,now=Date.now(),xpn=d=>d.kind==='xp'&&+((/^\+(\d+) XP$/.exec(d.title)||[])[1]||0);
@@ -12467,10 +12467,12 @@ function gmStrip(force){const el=$('#gmStrip');if(!el)return;if(!PL.c){el.innerH
 function gmNum(i){const sf=PL.start?+(PL.start.split(' ')[5]||1):1,blk=PL.start&&PL.start.split(' ')[1]==='b';return sf+Math.floor((i+(blk?1:0))/2)}
 
 /* ---------- barra única de controles (celular) ---------- */
+function gmEndDet(w,n){const v=VD.st,c=v&&v.pgn===PL.pgn&&v.all&&v.all[PL.you];if(!c)return esc([w,n?n+(n===1?' lance':' lances'):''].filter(Boolean).join(' · '));
+ return `<span class="gv-e"><u>Precisão <b>${v.accY}%</b></u>${gvOrd(c).filter(k=>k!=='book').slice(0,4).map(k=>`<i title="${GVN[k][c[k]>1?1:0]}">${ic(k,16)}${c[k]}</i>`).join('')}</span>${innerHeight-innerWidth>=450?`<span class="gv-g mini">${gvSvg(v.ev,v.n,v.cls)}</span>`:''}`}
 function gmEndPaint(){const el=$('#gmEnd');if(!el)return;const o=PL.lastGO,on=!!(PL.c&&PL.over&&o&&!o.abort&&!o.away&&!$('#playLive').hidden);el.hidden=!on;if(!on){el._h='';return}
  const loc=PL.local&&!PL.net,opp=PL.net?(PL.net.opp||'Adversário'):(botById(PL.bot)||{}).n||'Adversário',t=o.res==='*'?'Partida encerrada':o.draw||o.res==='1/2-1/2'?'Empate':loc?(o.res==='1-0'?'Brancas venceram':'Pretas venceram'):o.youWin?'Você venceu':opp+' venceu';
  let w=(gmHow(o)[1]||'').trim();if(w==='empate')w='';else if(w&&!/^(por|no|pela|pelo)\b/.test(w))w='por '+w;const n=Math.ceil(PL.c.history().length/2),d=!loc&&!PL.net&&PL.lastDR;
- const h=`<button type="button" aria-label="Ver o resultado"><img src="${MASCOT[o.youWin?'h':o.draw||loc?'n':'s']||MASCOT.n}" alt=""><span><b>${esc(t)}</b><small>${esc([w,n?n+(n===1?' lance':' lances'):''].filter(Boolean).join(' · '))}</small></span>${d?`<em class="${d>0?'up':'dn'}"><b>${S.cr}</b>${d>0?'+':'−'}${Math.abs(d)}</em>`:''}</button>`;if(el._h!==h){el._h=h;el.innerHTML=h}}
+ const h=`<button type="button" aria-label="Ver o resultado"><img src="${MASCOT[o.youWin?'h':o.draw||loc?'n':'s']||MASCOT.n}" alt=""><span><b>${esc(t)}</b><small>${gmEndDet(w,n)}</small></span>${d?`<em class="${d>0?'up':'dn'}"><b>${S.cr}</b>${d>0?'+':'−'}${Math.abs(d)}</em>`:''}</button>`;if(el._h!==h){el._h=h;el.innerHTML=h}}
 function gmBarPaint(){try{gmEndPaint()}catch(e){}const el=$('#gmBar');if(!el)return;const live=gmLive();document.body.classList.toggle('gmlive',(live||!!(PL.c&&PL.over&&!$('#playLive').hidden))&&curView==='jogar');
  if(!PL.c){el.innerHTML='';return}
  const B=(k,ic,t,dis,cls='')=>`<button type="button" data-gm="${k}" class="${cls}"${dis?' disabled':''} aria-label="${t}">${icon(ic)}<span>${t}</span></button>`;
@@ -12554,7 +12556,7 @@ verdictRun=async function(){const t=++VD.tok;const C=PL.c;if(!C)return;const hv=
  const E=await pool(SMALLDEV?2:3);if(t!==VD.tok)return;const c=new Chess(PL.start||undefined),fens=[c.fen()];hv.forEach(m=>{c.move(m);fens.push(c.fen())});
  const N=Math.min(fens.length,SMALLDEV?110:170),dep=SMALLDEV?9:11,EVs=[],LN=[];let k=0;
  const one=async eng=>{while(k<N){const i=k++;if(t!==VD.tok)return;const cc=new Chess(fens[i]),tn=cc.turn();if(cc.in_checkmate()){EVs[i]=tn==='w'?0:1;continue}if(cc.game_over()){EVs[i]=.5;continue}
-  let r=null;if(eng)try{r=await eng.search(fens[i],{depth:dep})}catch(e){}if(!r||!r.lines||!r.lines[0])continue;EVs[i]=wp(toW(r.lines[0],tn));LN[i]={...r.lines[0],best:r.best,tn}}};
+  let r=null;if(eng)try{r=await eng.search(fens[i],{depth:dep})}catch(e){}if(!r||!r.lines||!r.lines[0])continue;EVs[i]=wp(toW(r.lines[0],tn));LN[i]={...r.lines[0],best:r.best,tn};gvVivo(EVs,N)}};
  await Promise.all((E.length?E:[null]).map(one));if(t!==VD.tok)return;for(let i=0;i<N;i++)if(EVs[i]==null)EVs[i]=i?EVs[i-1]:.5;
  /* perdas por lance, para os dois lados */
  const S2={you:[],opp:[]},mv=[];for(let i=0;i<N-1;i++){const m=hv[i];if(!m)continue;const w=m.color==='w';const b=w?EVs[i]:1-EVs[i],a=w?EVs[i+1]:1-EVs[i+1],loss=Math.max(0,b-a);
@@ -12578,17 +12580,21 @@ verdictRun=async function(){const t=++VD.tok;const C=PL.c;if(!C)return;const hv=
  if(res==='*')head='Partida interrompida, mas ainda dá para aprender com ela.';
  else if(win)head=!bl.length?(er.length?`Vitória sem erros graves, só ${er.length===1?'um deslize':'alguns deslizes'} que o adversário não aproveitou.`:'Vitória limpa, sem nenhum erro grave.'):`Vitória com sustos: ${bl.length===1?'um erro grave':bl.length+' erros graves'} que o adversário não puniu.`;
  else if(draw)head=worst&&worst.b>=.6?`Empate que podia ser vitória: a vantagem escapou no ${tag(worst)}.`:'Empate justo, sem erro grave decisivo.';
+ else if(!worst&&/^(resign|time)$/.test((PL.lastGO||{}).why||'')&&N&&(you==='w'?EVs[N-1]:1-EVs[N-1])>=.35)head=PL.lastGO.why==='time'?'O relógio decidiu: no tabuleiro a posição ainda era jogável.':'Você desistiu numa posição ainda jogável. Dava para continuar.';
  else head=worst?`A partida virou no ${tag(worst)}${wd?`: ${wd}`:worst.a<.2?': depois dele a posição ficou perdida':''}.`:'Derrota sem erro grosseiro: o adversário foi mais preciso nos detalhes.';
  const pts=[];
- if(worst){const bt=bestTxt(worst);pts.push({k:worst.loss>=.2?'blunder':'mistake',h:`O lance mais caro foi o ${tag(worst)}${wd?` (${wd})`:''}.${bt}`})}
- const otherBad=bl.concat(er).filter(x=>x!==worst).sort((a,b)=>b.loss-a.loss)[0];if(otherBad){const why2=why(otherBad);pts.push({k:otherBad.loss>=.2?'blunder':'mistake',h:`Outro lance importante: ${tag(otherBad)}${why2?` (${why2})`:''}.${bestTxt(otherBad)}`})}
- if(miss)pts.push({k:'miss',h:`No ${gmOrd(gmNum(miss.prev.i))} lance o adversário errou (${gmFig(miss.prev.m.san,miss.prev.m.color)}) e você deixou passar.${bestTxt(miss.x)}`});
+ if(worst){const bt=bestTxt(worst);pts.push({k:worst.loss>=.2?'blunder':'mistake',h:`O lance mais caro foi o ${tag(worst)}${wd?` (${wd})`:''}.${bt}`,ply:worst.i+1})}
+ const otherBad=bl.concat(er).filter(x=>x!==worst).sort((a,b)=>b.loss-a.loss)[0];if(otherBad){const why2=why(otherBad);pts.push({k:otherBad.loss>=.2?'blunder':'mistake',h:`Outro lance importante: ${tag(otherBad)}${why2?` (${why2})`:''}.${bestTxt(otherBad)}`,ply:otherBad.i+1})}
+ if(miss)pts.push({k:'miss',h:`No ${gmOrd(gmNum(miss.prev.i))} lance o adversário errou (${gmFig(miss.prev.m.san,miss.prev.m.color)}) e você deixou passar.${bestTxt(miss.x)}`,ply:miss.x.i+1});
  if(top)pts.push({k:top.mate||top.punish>=.2?'great':'best',h:topTxt(top),ply:top.x.i+1});
  const errs=mine.filter(x=>x.loss>=.1&&LN[x.i]&&LN[x.i].best&&LN[x.i].best!==x.m.from+x.m.to+(x.m.promotion||'')).map(x=>({fen:fens[x.i],best:LN[x.i].best}));
- let cnt=null;try{cnt=await gxCount(fens,hv,LN,N,you,C)}catch(e){}if(t!==VD.tok)return;
+ let cnt=null;try{cnt=await gxCount(fens,hv,LN,N,you,C,E[0],()=>t===VD.tok)}catch(e){}if(t!==VD.tok)return;
  const br=cnt&&cnt.brilliantMoves&&cnt.brilliantMoves[0];if(br){const brText=`Lance brilhante no ${gmOrd(gmNum(br.ply-1))}: <b class="vdmv">${gmFig(br.san,br.color)}</b>.`;pts.push({k:'brilliant',h:brText,ply:br.ply})}
  const recapPts=br?pts.filter(p=>p.k!=='brilliant').slice(0,2).concat(pts.slice(-1)):pts.slice(0,3);
- VD.st={head,cnt,pts:recapPts,accY,accO,nBl:bl.length,nEr:er.length,pgn:PL.pgn,you:PL.local?'n':you,errs,best:top?{ply:top.x.i+1}:null,ms:Math.round(performance.now()-T0)};vdPaint()};
+ /* fala curta do painel de resultado, com o lance que ela cita */
+ const fg=x=>`<b class="vdmv">${gmFig(x.san,x.color)}</b>`,ruim=worst&&`${worst.loss>=.2?'Seu pior momento':'Seu maior deslize'}: ${fg(worst.m)}, no ${gmOrd(gmNum(worst.i))} lance.`;
+ const say=br?{h:`Lance brilhante no ${gmOrd(gmNum(br.ply-1))}: ${fg(br)}. ${ruim||'E nenhum erro grave na partida.'}`,ply:br.ply}:win&&top?{h:`${bl.length?`Vitória com ${bl.length===1?'um susto':bl.length+' sustos'}`:er.length?'Vitória segura':'Vitória limpa'}. ${top.mate?'O mate':'O lance que decidiu'}: ${fg(top.x.m)}, no ${gmOrd(gmNum(top.x.i))}.`,ply:top.x.i+1}:{h:head,ply:worst?worst.i+1:0};
+ VD.st={head,say,ev:EVs.slice(0,N),n:N,cls:cnt&&cnt.cls,all:cnt&&cnt.all,cnt,pts:recapPts,accY,accO,nBl:bl.length,nEr:er.length,pgn:PL.pgn,you:PL.local?'n':you,errs,best:top?{ply:top.x.i+1}:null,ms:Math.round(performance.now()-T0)};vdPaint()};
 vdHtml2=function(){const v=VD.st;if(!v)return'';const fen=`<img class="vd2-f" src="${MASCOT.full||MASCOT.h}" alt="">`;
  if(v.wait)return `<div class="vd2">${fen}<div class="vd2-t"><div class="vd2-k">Veredito do Fenrir</div><p class="vd2-h vd2-w">Revendo sua partida<span class="vdw"></span></p><i class="vd2-sk"></i></div></div>`;
  const B=botById(PL.bot)||{},on=PL.net?(PL.net.opp||'adversário'):B.n||'adversário';const E=v.errs||[];
@@ -12866,7 +12872,7 @@ function layTarget(){const q=s=>document.querySelector(s),on=s=>{const e=q(s);re
 function layReset(){while(LAYS.length){const[e,p]=LAYS.pop();e.style.removeProperty(p)}document.querySelectorAll('.lockplay,.lockwrap').forEach(e=>e.classList.remove('lockplay','lockwrap'))}
 function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.matches,desk=LAYD.matches;if(document.body.classList.contains('focusmode'))m='';
  const want=play&&(mob||(desk&&(m==='game'||m==='an')))?m:'';layReset();
- B.classList.remove('gm-bb');B.classList.toggle('gm-over',want==='game'&&mob&&!!PL.over);B.classList.toggle('gm-1l',want==='game'&&mob&&!!PL.over&&innerHeight-innerWidth<350);B.classList.toggle('gm-0f',innerHeight-innerWidth<312);B.classList.toggle('gm-alto',want==='game'&&mob&&innerHeight-innerWidth>=372);B.classList.toggle('lock',!!want&&mob);B.classList.toggle('cockpit',!!want&&desk);if(want)B.dataset.lay=want;else delete B.dataset.lay;if(!want)return;
+ B.classList.remove('gm-bb');B.classList.toggle('gm-over',want==='game'&&mob&&!!PL.over);B.classList.toggle('gm-1l',want==='game'&&mob&&!!PL.over&&innerHeight-innerWidth<358);B.classList.toggle('gm-0f',innerHeight-innerWidth<312);B.classList.toggle('gm-alto',want==='game'&&mob&&innerHeight-innerWidth>=372);B.classList.toggle('lock',!!want&&mob);B.classList.toggle('cockpit',!!want&&desk);if(want)B.dataset.lay=want;else delete B.dataset.lay;if(!want)return;
  const main=document.querySelector('main'),view=play.closest('.view');play.classList.add('lockplay');for(let e=play.parentElement;e&&e!==view;e=e.parentElement)e.classList.add('lockwrap');
  if(scrollY)scrollTo(0,0);const bar=$('#bar');const barH=mob&&bar&&getComputedStyle(bar).display!=='none'?bar.offsetHeight:0;
  const H=Math.floor(innerHeight-Math.max(0,main.getBoundingClientRect().top)-barH);lset(main,'height',H+'px');
@@ -13491,15 +13497,16 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  else if(!loc){if(o.youWin&&PL.lastStars)mt.push(`<span class="gx-st" aria-label="${PL.lastStars} de 3 estrelas">${[1,2,3].map(i=>`<i class="${i<=PL.lastStars?'on':''}">${icon('star')}</i>`).join('')}</span>`);
   if(PL.lastDR)mt.push(`Rating <b class="gx-cu" data-to="${S.cr}" data-from="${S.cr-PL.lastDR}">${S.cr}</b> <span class="gx-dr ${PL.lastDR>0?'up':'dn'}">${PL.lastDR>0?'+':'−'}${Math.abs(PL.lastDR)}</span>`);else if(o.youWin&&PL.capped)mt.push(`Rating <b>${S.cr}</b> · máximo`);else if((PL.helps||0)>0&&!PL.start)mt.push('Sem rating: você usou ajuda')}
  const meta=mt.map(x=>`<span>${x}</span>`).join('');
- const vd=!loc&&n>=6,nl=Math.ceil(n/2),chip=(k,t)=>`<div data-k="${k}"><b>–</b><small>${ic(k,14)}${t}</small></div>`;
+ const vd=!loc&&n>=6,nl=Math.ceil(n/2),quem=esc(opp.split(/[ ,]/)[0]);
  const share=n>=4?`<button class="iconbtn ge-ib" type="button" data-fxcard="go" aria-label="Compartilhar" title="Compartilhar">${icon('share-2')}</button>`:'';
  const sec=PL.trBack?`<button class="btn" id="goTr">Torneio</button>`:`<button class="btn" id="goAgain">Revanche</button>`;
  const M=modal(`${geHead(title,esc(why||(n?`${nl} lance${nl===1?'':'s'}`:''))+(meta?`<span class="ge-m">${meta}</span>`:''),share)}
+  ${vd?gvHtml(quem,1):''}
   <div class="gx-co"><img src="${MASCOT.full||MASCOT.h}" alt=""><p id="gxSay">${vd?'<span class="ge-w">Revendo a partida…</span>':n<6&&!loc?'Partida curta. Na revisão você vê cada lance.':'Na revisão eu mostro onde a partida virou.'}</p></div>
-  ${vd?`<div class="ge-n" id="gxChips">${chip('book','De livro')}${chip('inaccuracy','Imprecisões')}${chip('miss','Chances perdidas')}</div>`:''}
+  ${vd?'<div class="gv-m" id="gvM"></div>':''}
   ${loc?'':'<div class="ge-rw" id="gxRw" role="status"></div>'}
-  <button class="btn pri wide" id="goAn">Revisão da partida</button>
-  <div class="gx-b"><button class="btn" id="goNew">${loc?'Novo jogo':PL.net?'Nova online':'Novo bot'}</button>${sec}</div>`,'gom ge');{const e=M.el.querySelector('.gx-st'),t=M.el.querySelector('.ge-t');if(e&&t){const w=e.parentNode;t.append(e);if(w&&!w.textContent)w.remove()}}geDock(M);document.body.classList.remove('ge-wait');gmKings({res,how:gmHow(o)[0]});
+  <div class="gv-b"><button class="btn pri wide" id="goAn">Revisão<span class="gv-x"> da partida</span></button>
+  <div class="gx-b"><button class="btn" id="goNew">${loc?'Novo jogo':PL.net?'Nova online':'Novo bot'}</button>${sec}</div></div>`,'gom ge');{const e=M.el.querySelector('.gx-st'),t=M.el.querySelector('.ge-t');if(e&&t){const w=e.parentNode;t.append(e);if(w&&!w.textContent)w.remove()}}geDock(M);document.body.classList.remove('ge-wait');gmKings({res,how:gmHow(o)[0]});
  bcResultCoach(M.el,B,o);PL.goC=PL.c;gxRwPaint();
  const q=s=>M.el.querySelector(s);q('#goAn').onclick=()=>{M.close();goAn()};const ga=q('#goAgain');if(ga)ga.onclick=()=>{M.close();goAgain()};const gt=q('#goTr');if(gt)gt.onclick=()=>{M.close();location.hash='torneios'};
  q('#goNew').onclick=()=>{M.close();if(PL.net){netClose();onlineModal()}else{goNew();if(!loc)setTimeout(()=>{const g=mq('#botList');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},120)}};
@@ -13513,12 +13520,50 @@ try{gxSeq(M.el)}catch(e){}
 /* a janela já abre no tamanho final; só o rating conta, e os números entram no lugar reservado */
 function gxSeq(m){const cu=m.querySelector('.gx-cu');if(!cu||muxCalm())return;const a=+cu.dataset.from,b=+cu.dataset.to,t0=performance.now()+320,D=700;cu.textContent=a;
  const step=n=>{const k=Math.max(0,Math.min(1,(n-t0)/D));cu.textContent=Math.round(a+(b-a)*(1-Math.pow(1-k,3)));if(k<1&&cu.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
-function gxPaint(){const el=document.getElementById('gxSay');if(!el)return false;const v=VD.st;if(!v||v.wait)return true;
- if(v.head&&el.dataset.h!==v.head){el.dataset.h=v.head;el.innerHTML=v.head;el.classList.add('ge-f');fillIcons&&fillIcons(el)}
- const ch=document.getElementById('gxChips');if(ch&&!ch.dataset.ok&&v.cnt){ch.dataset.ok=1;ch.querySelectorAll('[data-k]').forEach(d=>{const b=d.querySelector('b');b.textContent=v.cnt[d.dataset.k]||0;b.classList.add('ge-f')})}return true}
+/* ---- resumo da partida: precisão dos dois, curva de vantagem e os lances que de fato aconteceram ---- */
+const GVN={brilliant:['Brilhante','Brilhantes'],great:['Ótimo','Ótimos'],best:['Melhor','Melhores'],excellent:['Excelente','Excelentes'],good:['Bom','Bons'],book:['De livro','De livro'],inaccuracy:['Imprecisão','Imprecisões'],mistake:['Erro','Erros'],miss:['Chance perdida','Chances perdidas'],blunder:['Erro grave','Erros graves'],tricky:['Armadilha','Armadilhas']},GVK=['brilliant','great','miss','mistake','blunder'];
+/* só o que teve; brilhante primeiro, depois por quantidade */
+const gvOrd=c=>Object.keys(c||{}).filter(k=>c[k]>0&&GVN[k]).sort((a,b)=>(b==='brilliant')-(a==='brilliant')||c[b]-c[a]||CLORD.indexOf(a)-CLORD.indexOf(b));
+window.GVN=GVN;window.gvOrd=gvOrd;
+/* curva do ponto de vista da pessoa: para cima é vantagem dela */
+function gvSvg(ev,n,cls){const me=PL.you==='b'?-1:1,W=200,H=48,X=i=>(n>1?i/(n-1)*W:0),Y=w=>3+(H-6)*(1-(me>0?w:1-w));const L=[];for(let i=0;i<n;i++){if(ev[i]==null)break;L.push([X(i),Y(ev[i])])}if(!L.length)return'';
+ const d='M'+L.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),fim=L[L.length-1][0].toFixed(1);
+ const hv=cls&&PL.c?PL.c.history({verbose:true}):[],mk=cls?cls.map((k,i)=>GVK.includes(k)&&hv[i]&&hv[i].color===PL.you&&ev[i+1]!=null?`<i style="left:${(X(i+1)/W*100).toFixed(1)}%;top:${(Y(ev[i+1])/H*100).toFixed(1)}%;background:${CCOL[k]}"${k==='brilliant'?' class="br"':''}></i>`:'').join(''):'';
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gvgr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop offset=".5" stop-color="#7cb342"/><stop offset=".5" stop-color="#e0533d"/></linearGradient></defs><path class="ar" d="${d}L${fim} ${H/2}L0 ${H/2}Z"/><path class="md"d="M0 ${H/2}H${W}"/><path class="ln" d="${d}"/></svg>${mk}`}
+let gvQ=0;function gvVivo(ev,n){if(gvQ)return;gvQ=requestAnimationFrame(()=>{gvQ=0;const g=document.querySelector('.modal.gom .gv-g');if(g&&VD.st&&VD.st.wait)g.innerHTML=gvSvg(ev,n)})}
+/* na largura que houver: primeiro tira os nomes do fim, depois os menos importantes */
+function gvFit(box){const L=[...box.children],cabe=()=>box.scrollWidth<=box.clientWidth+1;if(!box.clientWidth)return;L.forEach(e=>e.classList.remove('so','fora'));for(let i=L.length-1;i>0&&!cabe();i--)L[i].classList.add('so');for(let i=L.length-1;i>1&&!cabe();i--)L[i].classList.add('fora')}
+const gvRO=window.ResizeObserver&&new ResizeObserver(E=>E.forEach(e=>{const w=Math.round(e.contentRect.width);if(e.target._w!==w){e.target._w=w;gvFit(e.target)}}));
+function gvFill(root){const v=VD.st,g=root&&root.querySelector('.gv');if(!g||!v||v.wait||!v.ev||g.dataset.ok)return false;g.dataset.ok=1;const q=x=>root.querySelector(x),c=v.all&&v.all[PL.you],C=q('.gv-c'),G=q('.gv-g');
+ q('[data-gva=you]').textContent=v.accY!=null?v.accY+'%':'–';q('[data-gva=opp]').textContent=v.accO!=null?v.accO+'%':'–';
+ G.innerHTML=gvSvg(v.ev,v.n,v.cls);G.onclick=e=>{const hv=PL.c.history({verbose:true}),r=G.getBoundingClientRect(),x=e.clientX?(e.clientX-r.left)/r.width:1;let p=Math.max(1,Math.min(v.n-1,Math.round(x*(v.n-1))));
+  /* perto de um lance marcado, vai nele */const k=(v.cls||[]).map((k,i)=>GVK.includes(k)&&hv[i].color===PL.you?i+1:0).filter(Boolean).sort((a,b)=>Math.abs(a-p)-Math.abs(b-p))[0];if(k&&Math.abs(k-p)/(v.n-1)*r.width<=16)p=k;gvIr(p)};
+ if(C&&c){C.innerHTML=gvOrd(c).map(k=>`<span data-k="${k}" title="${c[k]} ${GVN[k][c[k]>1?1:0]}">${ic(k,18)}<b>${c[k]}</b><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');C.classList.add('ge-f');C.dataset.ok=1;gvFit(C);gvRO&&gvRO.observe(C)}return true}
+const gvHtml=(quem,id='')=>`<div class="gv"${id&&' id="gv"'}><div class="gv-a"><b data-gva="you">–</b><small>Você</small></div><button type="button" class="gv-g" aria-label="Gráfico da partida. Toque num ponto para rever o lance"></button><div class="gv-a op"><b data-gva="opp">–</b><small>${quem}</small></div></div><div class="gv-c"${id&&' id="gxChips"'} aria-label="Seus lances"></div>`;
+function gvPaint(){const v=VD.st,M=document.getElementById('gvM');if(!v||v.wait||!v.ev)return;const m=document.querySelector('.modal.gom');
+ if(m&&gvFill(m)&&M){M.innerHTML=(v.pts||[]).filter(p=>p.ply&&!(v.say&&p.ply===v.say.ply)).slice(0,3).map(p=>`<button type="button" data-gvp="${p.ply}">${ic(p.k,20)}<span>${p.h}</span>${icon('chevron-right')}</button>`).join('');fillIcons&&fillIcons(M)}
+ if(v._pt)return;v._pt=1;try{gvPos();gvMarcas();gmEndPaint();layQ()}catch(e){}}
+/* painel do PC depois de fechar o resultado: a mesma curva e os mesmos lances */
+function gvPos(){const pl=document.getElementById('playLive'),pr=document.getElementById('postRow'),v=VD.st;let el=document.getElementById('gvPos');const on=pl&&pr&&PL.over&&PL.c&&v&&v.ev&&v.pgn===PL.pgn&&innerWidth>980;if(!on){el&&el.remove();return}
+ if(el&&el._v===v)return;el&&el.remove();el=document.createElement('div');el.id='gvPos';el._v=v;const o=PL.net?(PL.net.opp||'Adversário'):(botById(PL.bot)||{}).n||'Adversário';el.innerHTML=gvHtml(esc(o.split(/[ ,]/)[0]));pr.before(el);gvFill(el);if(v.say)playCoach.say(v.say.h,PL.lastGO&&PL.lastGO.youWin?'h':'n',PL.lastGO&&PL.lastGO.youWin?'good':'info')}
+function gvIr(ply){const v=VD.st;if(!v)return;snd('click');document.querySelectorAll('.modalbg').forEach(m=>{if(m.querySelector('#goAn'))m.remove()});AN.pending={pgn:v.pgn,you:v.you,ply};location.hash='analise'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gvp]');if(b)gvIr(+b.dataset.gvp)});
+/* depois da partida, os lances que importam ganham o selo na faixa e na lista */
+function gvMarcas(){const v=VD.st;if(!PL.over||!v||!v.cls||v.pgn!==PL.pgn)return;document.querySelectorAll('#gmStrip [data-pv],#playMoves [data-pv]').forEach(b=>{const k=v.cls[+b.dataset.pv-1];if(GVK.includes(k)&&!b.querySelector('.ic'))b.insertAdjacentHTML('beforeend',ic(k,14))});
+ if(PL.vi==null)requestAnimationFrame(()=>{const e=document.getElementById('gmStrip');if(e)e.scrollLeft=e.scrollWidth})}
+{const a=gmStrip;gmStrip=function(){const r=a.apply(this,arguments);try{gvMarcas()}catch(e){}return r}}
+{const a=plUpdate;plUpdate=function(){const r=a.apply(this,arguments);try{gvPos();gvMarcas()}catch(e){}return r}}
+function gxPaint(){try{gvPaint()}catch(e){}const el=document.getElementById('gxSay');if(!el)return !!document.getElementById('gv');const v=VD.st;if(!v||v.wait)return true;
+ if(v.say&&el.dataset.h!==v.say.h){el.dataset.h=v.say.h;el.innerHTML=v.say.h;const co=el.closest('.gx-co');if(co&&v.say.ply){co.dataset.gvp=v.say.ply;co.setAttribute('role','button');co.tabIndex=0;co.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();gvIr(v.say.ply)}};if(!co.querySelector('.gv-ir'))co.insertAdjacentHTML('beforeend',`<span class="gv-ir">${icon('chevron-right')}</span>`)}el.classList.add('ge-f');fillIcons&&fillIcons(el)}
+ return true}
 /* contagem rápida (Livro, Imprecisão, Chance perdida) com a mesma classificação da revisão, sobre a análise rápida do veredito */
-window.gxCount=async function(fens,hv,LN,N,you,C){const ev=[];for(let i=0;i<N;i++){const L=LN[i];if(L){const e=toW(L,L.tn);ev[i]={e,lines:[{e,pv:L.pv||[]}],best:L.best}}else{const c=new Chess(fens[i]);ev[i]=c.in_checkmate()?{e:{cp:c.turn()==='w'?-10000:10000},lines:[]}:c.game_over()?{e:{cp:0},lines:[]}:{e:ev[i-1]?ev[i-1].e:{cp:0},lines:[]}}}
- const moves=hv.slice(0,N-1),D={fens:fens.slice(0,N),moves,evs:ev,H:C.header()};await clsWarm(D);classify(D);const k={book:0,inaccuracy:0,miss:0,brilliantMoves:[]};moves.forEach((m,i)=>{if(m.color!==you)return;if(k[D.cls[i]]!=null)k[D.cls[i]]++;if(D.cls[i]==='brilliant')k.brilliantMoves.push({ply:i+1,san:m.san,color:m.color,loss:D.loss&&D.loss[i]||0})});k.brilliantMoves.sort((a,b)=>b.loss-a.loss);return k};
+window.gxCount=async function(fens,hv,LN,N,you,C,eng,vivo){const mk=()=>{const ev=[];for(let i=0;i<N;i++){const L=LN[i];if(L){const e=toW(L,L.tn);ev[i]={e,lines:[{e,pv:L.pv||[]}],best:L.best}}else{const c=new Chess(fens[i]);ev[i]=c.in_checkmate()?{e:{cp:c.turn()==='w'?-10000:10000},lines:[]}:c.game_over()?{e:{cp:0},lines:[]}:{e:ev[i-1]?ev[i-1].e:{cp:0},lines:[]}}}return ev};
+ const moves=hv.slice(0,N-1),D={fens:fens.slice(0,N),moves,evs:mk(),H:C.header()};await clsWarm(D);classify(D);
+ /* sacrifícios são poucos: confere cada um com mais profundidade, para o brilhante não escapar nem aparecer à toa */
+ if(eng)try{const q=moves.map((m,i)=>i).filter(i=>!D._F[i].book&&D._F[i].sac>=3&&(D.cls[i]==='brilliant'||(D.loss&&D.loss[i]||0)<=12)).sort((a,b)=>(moves[b].color===you)-(moves[a].color===you)).slice(0,5),P=[...new Set(q.flatMap(i=>[i,i+1]))].filter(i=>LN[i]);
+  for(const i of P){if(vivo&&!vivo())break;const r=await eng.search(fens[i],{depth:SMALLDEV?12:14});if(r&&r.lines&&r.lines[0])LN[i]={...r.lines[0],best:r.best,tn:LN[i].tn}}
+  if(P.length){D.evs=mk();D._F=null;await clsWarm(D);classify(D)}}catch(e){}
+ const k={book:0,inaccuracy:0,miss:0,brilliantMoves:[],cls:D.cls.slice(),all:{w:{},b:{}}};moves.forEach((m,i)=>{const c=D.cls[i],A=k.all[m.color];A[c]=(A[c]||0)+1;if(m.color!==you)return;if(k[c]!=null)k[c]++;if(c==='brilliant')k.brilliantMoves.push({ply:i+1,san:m.san,color:m.color,loss:D.loss&&D.loss[i]||0})});k.brilliantMoves.sort((a,b)=>b.loss-a.loss);return k};
 function muxAcc(){const el=mq('#goAcc');if(!el||el.textContent==='—'&&!el.querySelector('.mux-sk'))return;const v=VD.st;if(!v||v.wait)return;el.textContent=v.accY!=null?v.accY+'%':'—'}
 {const _vp=vdPaint;vdPaint=function(){const r=_vp.apply(this,arguments);try{muxAcc()}catch(e){}return r}}
 goModal=muxGo;window.goModal=muxGo;
@@ -18713,4 +18758,38 @@ html.noanim :is(.ge-rw>*,.gr-x s){animation:none}
  .modal.gom .ge-rw.ge-rw{margin-top:7px}.modal.gom .ge-rw p{margin-top:4px}
  .modal.gom .btn.pri.wide.wide{margin-top:10px!important}
 }
+/* ---- resultado: precisão, curva e lances ---- */
+.gv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:12px}
+.gv-a{min-width:44px}.gv-a.op{text-align:right}
+.gv-a b{display:block;font:700 19px/1.1 var(--wm);color:#fff;font-variant-numeric:tabular-nums}.gv-a.op b{color:#aab4c2}
+.gv-a small{display:block;margin-top:3px;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 12px/1.2 var(--font);color:#9aa5b4}
+.gv-g{position:relative;display:block;width:100%;height:52px;padding:0;border:0;border-radius:8px;background:#262c36;cursor:pointer}
+.gv-g svg{display:block;width:100%;height:100%;border-radius:8px}
+.gv-g .ar{fill:url(#gvgr);opacity:.55}.gv-g .ln{fill:none;stroke:#e8edf3;stroke-width:1.5;vector-effect:non-scaling-stroke}.gv-g .md{stroke:#8b96a6;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;opacity:.7}
+.gv-g i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid #15181e;box-sizing:border-box}.gv-g i.br{width:14px;height:14px;margin:-7px 0 0 -7px}
+.gv-g:focus-visible,.gx-co[role=button]:focus-visible,.gv-m button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gv-c{display:flex;align-items:center;gap:14px;height:24px;margin-top:10px;overflow:hidden;white-space:nowrap}
+.gv-c span{display:inline-flex;align-items:center;gap:5px;flex:none}.gv-c .ic{flex:none}
+.gv-c b{font:700 14px/1 var(--font);color:#fff;font-variant-numeric:tabular-nums}.gv-c small{font:500 12.5px/1 var(--font);color:#9aa5b4}.gv-c .so small,.gv-c .fora{display:none}
+.ge .gx-co[role=button]{cursor:pointer}.gv-ir{flex:none;display:grid;color:#7a8597}.gv-ir svg{width:18px;height:18px}
+.gv-m{display:none}
+.gv-m button{display:flex;align-items:flex-start;gap:10px;width:100%;padding:9px 0;border:0;border-top:1px solid #ffffff12;background:none;text-align:left;font:500 13.5px/1.4 var(--font);color:#cfd6df;cursor:pointer}
+.gv-m button:hover{color:#fff}.gv-m span{flex:1;min-width:0}.gv-m b{color:#fff}.gv-m svg{flex:none;width:16px;height:16px;margin-top:2px;color:#7a8597}.gv-m .fg{filter:brightness(0) invert(1)}
+.gr-i{display:inline-flex;align-items:center;gap:4px;margin-right:10px;color:#cfd6df}.gr-i svg{width:14px;height:14px;color:#8fc355}
+.gv-b{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr);gap:8px;margin-top:12px}
+html body .modal.ge .gv-b #goAn{margin:0!important;min-height:48px}.modal.ge .gv-b .gx-b{margin:0}html body .modal.ge .gv-b .gx-b .btn{min-height:48px;padding:0 6px;font-size:14px}
+.gv-x{white-space:pre}.gv-e{display:flex;align-items:center;gap:10px;min-width:0}.gv-e u{text-decoration:none}.gv-e b{color:#fff!important;display:inline!important;font:700 13px/1 var(--font)!important}.gv-e i{display:inline-flex;align-items:center;gap:3px;font:700 13px/1 var(--font);color:#cfd6df}
+#gmEnd .gv-e img.ic{width:16px;height:16px}
+.gmstrip button .ic{margin-left:4px}#playMoves [data-pv] .ic{margin-left:5px;vertical-align:-2px}
+@media(max-width:980px){.gv-x{display:none}.ge-rw p{display:none}}
+@media(max-width:350px){.gv{gap:9px}html body .modal.ge .gv-b .gx-b .btn{font-size:13px;padding:0 3px}.gr-i{margin-right:6px}}
+@media(max-width:900px) and (max-height:760px){.gv{margin-top:9px}.gv-g{height:44px}.gv-c{margin-top:7px;height:22px}}
+@media(min-width:981px){.gv-g{height:64px}.gv-m{display:block;margin-top:10px}.gv-x{display:none}}
+@media(min-width:981px) and (max-height:800px){.gv-m button:nth-child(n+2){display:none}.gv-g{height:52px}}
+/* fala em até duas linhas no celular: o painel não muda de altura */
+@media(max-width:980px){.modal.gom .gx-co.gx-co{min-height:40px!important}.modal.gom .gx-co #gxSay#gxSay{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:0}}
+@media(max-width:350px){.modal.gom .gx-co #gxSay#gxSay{font-size:13px;line-height:18px}}
+.gr-x small{display:inline-flex;align-items:center}
+@media(min-width:981px){.gr-i{display:none}body.ge-dk #playLive#playLive>#postRow,body.ge-dk #gvPos{display:none!important}#gvPos{margin:2px 0 14px}#playLive>#gvPos{order:-1}body.cockpit #playLive>#gvPos{order:-2}#gvPos .gv-g{height:56px}}
+.gv-g.mini{height:34px;margin-top:8px;border-radius:6px}.gv-g.mini svg{border-radius:6px}
 </style>
