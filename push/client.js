@@ -136,7 +136,7 @@
     try { return await api('/message', { toUid }); } catch { return false; }
   }
   async function mountButton() {
-    if (!endpoint() || !plugin() || !authUser()) return;
+    if (!endpoint() || !plugin()) return;
     const header = document.querySelector('#v-amigos .am-hd');
     if (!header) return;
     let button = header.querySelector('[data-bc-push]');
@@ -149,6 +149,11 @@
       button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Ativar avisos</span>';
       header.append(button);
       button.onclick = async () => {
+        if (!authUser()) {
+          window.toast?.('Entre na conta', 'Entre para ativar avisos de mensagens e desafios.', 'info');
+          window.location.hash = 'perfil';
+          return;
+        }
         button.disabled = true;
         const label = button.querySelector('span');
         if (label) label.textContent = 'Ativando…';
@@ -159,6 +164,11 @@
         button.classList.toggle('on', ok);
         if (ok) window.toast?.('Avisos ativados', 'Você receberá desafios e mensagens de amigos mesmo com o app fechado.', 'info');
       };
+    }
+    if (!authUser()) {
+      button.querySelector('span').textContent = 'Entrar para avisos';
+      button.classList.remove('on');
+      return;
     }
     const record = loadRecord();
     let permitted = false;
