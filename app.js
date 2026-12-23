@@ -3326,12 +3326,19 @@ function mgDemoPaint(el){const D=MGD[el.dataset.demo];if(!D)return;const n=5,f0=
  let mh='';if(st.z){const a=pos(st.z[0]),b=pos(st.z[1]);if(a&&b)mh+=`<span class="z" style="left:${a[0]}%;top:${b[1]}%;width:${b[0]-a[0]+20}%;height:${a[1]-b[1]+20}%"></span>`}
  for(const[sq,c] of Object.entries(st.m)){const p=pos(sq);if(p)mh+=`<span class="${c}" style="left:${p[0]}%;top:${p[1]}%"></span>`}
  for(const[sq,v] of Object.entries(st.u)){const p=pos(sq);if(p)mh+=`<span class="u" style="left:${p[0]}%;top:${p[1]}%">${v}</span>`}M.innerHTML=mh;
- const seen=new Set();for(const[id,v] of Object.entries(st.p)){const[pc,sq]=v.split('@'),p=pos(sq);if(!p)continue;seen.add(id);let e=el._pc[id];if(!e){e=el._pc[id]=document.createElement('i');e.style.left=p[0]+'%';e.style.top=p[1]+'%';P.appendChild(e)}e.dataset.p=pc;e.style.left=p[0]+'%';e.style.top=p[1]+'%';e.style.opacity=st.h?0:1}
+ const seen=new Set();for(const[id,v] of Object.entries(st.p)){const[pc,sq]=v.split('@'),p=pos(sq);if(!p)continue;seen.add(id);let e=el._pc[id];if(!e){e=el._pc[id]=document.createElement('i');P.appendChild(e)}e.dataset.p=pc;/* perf: transform em vez de left/top (a placa de vídeo move, sem repintar) */e.style.transform=`translate(${p[0]*5}%,${p[1]*5}%)`;e.style.opacity=st.h?0:1}
  for(const id in el._pc)if(!seen.has(id)){el._pc[id].remove();delete el._pc[id]}
  T.textContent=st.t;T.classList.toggle('on',!!st.t)}
+/* perf: animações infinitas que repintam (brilho, opacidade, fundo) ficam em pausa enquanto estão fora da tela e voltam ao aparecer.
+   As que movem o elemento ficam de fora: são baratas e podem entrar na tela sozinhas. */
+if('IntersectionObserver' in window&&Element.prototype.getAnimations){const MV=/^(transform|translate|rotate|scale|left|top|right|bottom|inset|margin|offset[A-Z])/;
+ const loops=el=>el.getAnimations({subtree:true}).filter(a=>{const f=a.effect;return f&&f.target===el&&a.animationName&&f.getTiming().iterations===Infinity&&!f.getKeyframes().some(k=>Object.keys(k).some(p=>MV.test(p)))});
+ const io=new IntersectionObserver(L=>{for(const e of L){const r=e.boundingClientRect,on=e.isIntersecting||!r.width||!r.height;for(const a of loops(e.target)){if(on){if(a._off){a._off=0;a.play()}}else if(a.playState==='running'){a._off=1;a.pause()}}}},{rootMargin:'120px'});
+ document.addEventListener('animationstart',e=>{const t=e.target;try{if(t&&t.nodeType===1&&loops(t).length){io.unobserve(t);io.observe(t)}}catch(_){}},true)}
 let MGDT=null;
 function mgDemoTick(){const els=$$('.mgd[data-demo]').filter(e=>e.offsetParent);if(!els.length){clearInterval(MGDT);MGDT=null;return}if(document.hidden)return;
- for(const el of els){const D=MGD[el.dataset.demo];if(!D)continue;el.dataset.i=((+el.dataset.i||0)+1)%D.f.length;mgDemoPaint(el)}}
+ /* perf: só anima as miniaturas que estão na tela; lê todas as posições antes de escrever */const vis=els.filter(e=>{const r=e.getBoundingClientRect();return r.bottom>-40&&r.top<innerHeight+40});
+ for(const el of vis){const D=MGD[el.dataset.demo];if(!D)continue;el.dataset.i=((+el.dataset.i||0)+1)%D.f.length;mgDemoPaint(el)}}
 function mgDemoMount(){$$('.mgd[data-demo]').forEach(el=>{if(!el._b){el.dataset.i=0;mgDemoPaint(el)}});if(!MGDT&&S.set.anim!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches)MGDT=setInterval(mgDemoTick,950)}
 
 /* ---- lista ---- */
