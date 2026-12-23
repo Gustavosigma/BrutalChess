@@ -56,5 +56,14 @@ const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS 
  let g=await pgn('1. e4 e5 2. Nf3 Nf6 3. Bc4 Be7 4. 0-0 0-0 1-0');ok('PGN com roque 0-0 é lido inteiro',g==='8 1-0 ',g);
  g=await pgn('1. f3 e5 2. g4 Qh4# 0-1');ok('PGN sem cabeçalho traz o resultado',g==='4 0-1 ',g);
  g=await pgn('1. e4 {a} e5 (1... c5 2. Nf3 (2. c3)) 2. Qxz9');ok('PGN com lance inválido avisa onde parou',/^2  ?Qxz9$/.test(g.trim()),g);
+ await ev("S.games=[{id:'a',date:'01/12/2026',w:'Teste',b:'Lia',you:'w',acc:90,cnt:{brilliant:1,tricky:2},pgn:'1. e4 e5 1-0'}];S.cls={brilliant:1,tricky:2}");
+ for(const [k,t] of [['brilliant','1 lance brilhante'],['tricky','2 armadilhas']]){const r=await ev(`(()=>{document.querySelectorAll('.modalbg').forEach(m=>m.remove());colList('${k}');return document.querySelector('.modalbg').innerText})()`);ok('lista de '+t,r.includes(t)&&!r.includes('undefined'),r.slice(0,120))}
+ await ev("document.querySelectorAll('.modalbg').forEach(m=>m.remove());document.querySelector('#toasts').innerHTML='';for(let i=0;i<9;i++)toast('Conquista '+i,'Nome '+i,'ach')");
+ const av=await p.evaluate(()=>document.querySelector('#toasts').innerText);ok('várias conquistas juntas viram um aviso curto',av.includes('e mais')&&av.length<120,av);
+ await ev("document.querySelectorAll('.modalbg').forEach(m=>m.remove());location.hash='jogar'");await espera(700);
+ await ev("botPick=()=>new Promise(()=>{});PL.tc=0;startGame(false,'7k/8/5KQ1/8/8/8/8/8 w - - 0 1','lia','w');S.xp=need(9)-1;S.frz=0;playMove({from:'g6',to:'g7'})");await espera(4200);
+ const jan=()=>p.evaluate(()=>[...document.querySelectorAll('.modalbg')].map(m=>/Você chegou ao nível/.test(m.innerText)?'nivel':/venceu/.test(m.innerText)?'fim':'?').join());
+ const j1=await jan();await p.evaluate(()=>document.querySelector('.modalbg [data-close]').click());await espera(3200);const j2=await jan();
+ ok('novo nível espera o resultado fechar',j1==='fim'&&j2==='nivel',j1+' depois '+j2);
  ok('sem erros de JavaScript',!erros.length,erros.join(' | '));
  await b.close();process.exit(falhas?1:0)})();

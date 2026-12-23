@@ -153,7 +153,24 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: recorte refeito só nos 21 bots que tinham fundo; os 51 que já vinham sem fundo voltaram ao original; Jade nova com 8 expressões, falas e bio.
 - [x] 23/12 Dono: aulas com muita cara de IA, formato sem simetria, principalmente no celular → tabuleiro simétrico e acabamento sólido.
 - [x] 23/12 Dono: ainda há cara de IA em Puzzles, Bots e Aulas → trilha em tabuleiro, Modos com descrição, Corrida, Bots e Jogar online limpos; Aulas com a thread delas.
+- [x] 23/12 Dono: tela dos bots mais bonita e fluida; abertura da partida contra bot mais bonita, sem exagero e sem cara de IA → capa num bloco só, retrato voa da lista até a capa, abertura montada sobre o próprio tabuleiro
+- [x] 23/12 Dono: aulas começam lá em cima, devem começar embaixo; espaço sobrando embaixo; mais detalhe, animação e fluidez.
+- [x] 23/12 Dono: telas depois da partida ficaram grandes e bugadas → resumo compacto na base antiga, resultado sem cobrir o tabuleiro, botões inteiros. Falta ele avaliar no aparelho.
+- [x] 23/12 Dono: tela Jogar mais bonita e sem a sobra embaixo → tela nova (online, bots, modos).
 - [x] 23/12 Dono: o caminho dos puzzles tinha graça; quer de volta, mais bonito e detalhado → caminho ilustrado refeito (PR da thread cara de IA).
 - [ ] 23/12 Dono: tirar o que ainda tiver cara de IA (geral; bots, abertura, análise, aulas e feed estão com outras threads).
 - [x] 23/12 Dono: avisos dentro do app mais bonitos e interessantes → pílula com ícone do assunto, mini cartaz de recompensa com peça e barra de nível, aviso de pessoa com foto e botões.
 - [x] 23/12 Conferir se trocar de conta, sair ou atualizar zera o progresso → não zera; troca restaura na hora, não mostra 0 enquanto baixa, avisa que mudou de conta.
+- [x] 23/12 Dono: artes novas do Musashi e do Moai (igualar roupa e fundo) e interação com os bots mais bonita e fluida.
+- [x] 23/12 Dono: tirar o que ainda tiver cara de IA (geral; bots, abertura, análise, aulas e feed estão com outras threads).
+- [x] 23/12 Dono: tela Jogar "feia e sem graça" → cenário ilustrado com partida animada e um desenho por modo. Falta ele avaliar.
+- [ ] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
+- [ ] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
+- [x] 23/12 Dono: mais animações nas aulas e ao avançar no caminho; mais detalhado e profissional.
+- [x] 23/12 Dono: procurar bugs de novo no app todo (thread de bugs, rodada 4).
+- [x] 23/12 Dono: "Não gostei dessa tela de iniciando a partida… tem que ser algo muito foda" → abertura em 3D: bot do outro lado da mesa, peças 3D caindo, câmera sobe até o tabuleiro
+- [x] 23/12 Dono: revisão esticada e sumindo sozinha → o app recarregava para se atualizar logo após a partida; agora só no Início.
+- [ ] 23/12 Dono: Jogar menos infantil e sem cara de IA (peças e itens).
+- [x] 23/12 Dono: Início mais interessante, com agentes estudando, e muitas variações do "Hora da revanche" → Início v6: cartaz com cenas de peças e 221 mensagens por momento, semana em casas, baú com missões e saldo de material da última partida. Notificações com a outra thread.
+- [x] 23/12 Dono: caminho dos Puzzles "sem graça"; quer algo melhor, mais bonito e insano → mundo 3D.
+- [x] 23/12 Dono: arte nova do Arthur, no mesmo padrão dos outros.
