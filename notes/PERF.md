@@ -60,3 +60,19 @@ Antes = 0b49f47+main, depois = este commit; 390x844 com UA Android, CPU 4x, exec
 - Início: as brasas do herói pausam fora da tela (IntersectionObserver), usam um sprite pronto em vez de um gradiente por partícula e rodam a ~20 fps no celular. O loop não pede quadro a 60 Hz para pular. A demonstração do tabuleiro faz um lance a cada ~2 s (antes ~1,1 s); ela já pausava fora da tela e com a aba oculta.
 - sw.js: na instalação, guarda `app.js?v=` e `chess.min.js` no cache, o que permite o code cache do Chrome. Num teste com o SW ativo (host simulado), a tarefa de parse oscilou entre 290 e 510 ms nas duas versões: **ganho não comprovado**.
 - Split preguiçoso do app.js por rota: não foi feito. O arquivo é um script único, com estado global entre as views, e o risco é alto. Fica como próximo passo.
+
+# Partida no celular (23/12/2026)
+Emulação Android 390x844, CPU 4x mais lenta, mesma partida de 80 lances. Antes = 85f53cf. Rodar de novo: `tests/perf/partida-celular.js` (tempos) e `tests/perf/partida-fluxo.js` (regras e toque).
+
+| métrica | antes | depois |
+|---|---|---|
+| processamento por lance, lances 41-80 (mediana) | 83 ms | 8 ms |
+| até o quadro seguinte, lances 41-80 (mediana / p95) | 121 / 142 ms | 36 / 46 ms |
+| tarefas longas em 80 lances | 62 (4,8 s) | 0 |
+| CPU só com o relógio correndo, no lance 80 | 9,9% | 3,4% |
+
+- Causa principal: `PL.c.history()` do chess.js desfazia e refazia a partida inteira a cada chamada. O relógio chamava isso a cada 100 ms e cada lance chamava ~10 vezes, então piorava conforme a partida avançava. Agora `chess.min.js` guarda o SAN na pilha de lances (saída idêntica à antiga em 34 mil comparações).
+- `moves({verbose:true,nosan:true})`: destinos da peça tocada sem calcular SAN (1,48 → 0,08 ms).
+- `#playMoves` (lista do PC) não é mais montada no celular, onde fica escondida; a faixa `#gmStrip` mede e rola uma vez por quadro.
+- Arraste: uma escrita por quadro, com o retângulo medido no início. Já estava em ~60 fps; ganho não mensurável.
+- Não medido em aparelho real.
