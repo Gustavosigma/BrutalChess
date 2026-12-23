@@ -176,6 +176,8 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: arte nova do Arthur, no mesmo padrão dos outros.
 - [x] 23/12 Dono: escolher um bot como treinador (tipo Coach do Chess.com, melhor) na revisão, nos puzzles e no online → pronto.
 - [x] 23/12 Dono: cards da Início "muito feios e muito simples" → Início v7: 18 cenas de xadrez renderizadas em 3D (dia, vitória, noite), semana em casas de madeira e baú em 3D.
+- [x] 23/12 Dono: caminho dos puzzles com menos fases e, depois, modo livre com todos os modos; textos passando por cima das casinhas.
+- [ ] 23/12 Dono: caminho dos puzzles em 2D simples e bonito como o do Chess.com, nada de 3D realista (prévia na thread "Definir o estilo 2D do app"; ele aprova antes).
 - [x] 23/12 Dono: 3D realista não combina com o site; quer 2D detalhado, animado e maduro → abertura da partida refeita em tons chapados: os dois lados se chocam e o tabuleiro abre entre eles
 - [x] 23/12 Dono: arte nova do Atlas; bots parados na lista, animar só o que a pessoa toca.
 - 23/12: Início sem 3D realista: 2D trabalhado, um tabuleiro só no PC (aguardando a opinião do dono sobre o estilo 2D).
