@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="6c3623b38a"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="b47dc32f6c"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -5637,6 +5637,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
     <div class="hz-copy">
      <header class="hz-hd"><p class="hz-hi" id="hxHi">Bom treino.</p><h1 class="hz-h1" id="hzH1">Jogue. Erre.<br><em>Entenda por quê.</em></h1></header>
      <div class="hz-next" id="hmCta"></div>
+     <div id="hzWeek"></div>
      <section class="hz-day" id="hzDay" aria-labelledby="hzDayT"><h2 id="hzDayT">Treino de hoje</h2><div id="hzList"></div></section>
      <div class="hz-coach" id="hxCoachM"><div class="coach" id="homeCoach"></div></div>
     </div>
@@ -7177,6 +7178,97 @@ html body #playSetup>#botStage#botStage.fly{position:relative!important;z-index:
 /* com imagem de fundo escolhida pelo jogador: um véu parelho deixa a imagem discreta e o texto legível */
 @media(min-width:901px){body.cbg[data-view=inicio]::after{content:'';position:fixed;inset:0;z-index:-1;background:#0a0c10b8;pointer-events:none}body.cbg[data-view=inicio]{isolation:isolate}}
 </style>
+<style id="hz-home6">
+@media(max-width:900px){#v-inicio.hz{padding-bottom:12px}}
+/* Início v6: o cartaz é um palco. Texto em cima, peças no chão, botão embaixo; nada se cruza. Cor chapada por momento (--hc) */
+#v-inicio .hz-next{margin-bottom:26px}#v-inicio .hz-copy>#hzWeek{order:1}
+.hp{height:330px;background:var(--hc,#c2410c)}
+.hp::before{inset:auto 0 0;height:88px;background:#0000002e;-webkit-mask:none;mask:none;z-index:0}
+.hp::after{content:'';position:absolute;left:0;right:0;bottom:80px;height:8px;background:repeating-linear-gradient(90deg,#fff3 0 41px,#0003 41px 82px)}
+.hp-t{z-index:2;width:auto;right:20px}
+.hp-t h2{max-width:202px;font-size:27px!important}
+.hp-t small{max-width:154px;color:#fff;text-wrap:balance}.hp-t p{color:#fff}
+.hp-n{right:0;bottom:70px;width:174px;height:174px;z-index:1}
+.hp-n.hp-k,.hp-n.hp-q{width:158px;height:158px;bottom:72px}.hp-n.hp-b{width:172px;height:172px}.hp-n.hp-r{width:168px;height:168px;bottom:71px}.hp-n.hp-p{width:182px;height:182px}
+.hp-n:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:16px}
+.hp-s{position:absolute;left:10px;bottom:88px;display:flex;align-items:flex-end;pointer-events:none}
+.hp-s img{display:block;width:var(--z);height:var(--z);margin:0 calc(var(--z)*-.04) calc(var(--z)*-.1)}
+.hp-s img.dn{rotate:-90deg;margin-bottom:calc(var(--z)*-.08)}
+.hp-sky{position:absolute;right:22px;top:20px;width:30px;height:30px;border-radius:50%;background:#ffd98a}
+.hp-sky.lua{background:none;box-shadow:inset -9px -3px 0 0 #ffe7b8;rotate:-20deg}
+.hp-go svg{display:none}
+html body #v-inicio .hp .hp-go.hp-go{z-index:2}
+.hp-m{grid-template-columns:auto auto auto;justify-content:space-between;margin-top:6px}
+.hp-m button{padding:0 10px}.hp-m button+button::before{left:-6px}
+/* semana */
+.hw{display:block;width:100%;margin:0 0 32px;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hw-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.hw-h b{font:700 18px/1.2 var(--wm);letter-spacing:-.02em}.hw-h small{font:500 13.5px/1.3 var(--font);color:#9aa5b4;text-align:right}
+.hw-r{display:grid;grid-template-columns:repeat(7,1fr);border-radius:12px;overflow:hidden}
+.hw-r i{position:relative;display:grid;place-items:center;height:64px;padding-bottom:18px;background:#232a34;font-style:normal;color:#fff}
+.hw-r i:nth-child(even){background:#1a2029}
+.hw-r i.on{background:#d4441f}.hw-r i.on:nth-child(even){background:#b93814}
+.hw-r u{position:absolute;left:0;right:0;bottom:7px;text-align:center;text-decoration:none;font:600 12px/1 var(--font);color:#9aa5b4}.hw-r .on u,.hw-r .td u{color:#fff}
+.hw-r svg{width:18px;height:18px;stroke-width:3}
+.hw-r img{width:44px;height:44px;margin:-2px 0 -4px}
+.hw:focus-visible,.hf:focus-visible,.hc button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:10px}
+.hz-rs>.hw{display:none}
+/* baú e missões */
+.hc{padding:18px 0;border-bottom:1px solid #ffffff14}
+.hc button{border:0;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hc-b{display:flex;align-items:center;gap:16px;width:100%;padding:0}
+.hc-i{flex:none;width:88px}.hc-i svg{display:block;width:100%;overflow:visible}
+.hc .hz-tx{flex:1;min-width:0}.hc .hz-tx b{font:700 18px/1.2 var(--wm)!important;letter-spacing:-.02em}
+.hc-b em{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 22px;border-radius:10px;background:#f4b73a;color:#1d1405;font:700 14px/1 var(--font);font-style:normal}
+.hc-b>svg{flex:none;width:20px;height:20px;color:#7d8896}
+.hc-b:active .hc-i{transform:scale(.96)}
+.hc-m{margin-top:12px}
+.hc-m button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 2px;font:500 15px/1.3 var(--font)}
+.hc-m i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 2px #46505f}
+.hc-m .ok i{background:#4f9a3a;box-shadow:none}.hc-m i svg{width:15px;height:15px;stroke-width:3;color:#fff}
+.hc-m span{flex:1}.hc-m small{font:600 13px/1 var(--font);color:#f4b73a}.hc-m .ok{color:#9aa5b4;cursor:default;opacity:1}.hc-m .ok small{color:#9aa5b4}
+/* última partida */
+.hf{display:block;width:100%;padding:18px 0;border:0;border-bottom:1px solid #ffffff14;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hf-h{display:flex;align-items:center;gap:12px}.hf-h .hz-tx{flex:1;min-width:0}#v-inicio .hf .hz-tx b{font:700 18px/1.2 var(--wm);letter-spacing:-.02em}
+.hf-h>svg{flex:none;width:20px;height:20px;color:#7d8896}
+.hf-g{position:relative;display:block;height:64px;margin:14px 6px 10px 0}.hf-g svg{display:block;width:100%;height:100%}
+.hf-g path{fill:none;vector-effect:non-scaling-stroke}.hf-g .a{fill:#262e39}.hf-g .z{stroke:#ffffff2e;stroke-width:1}.hf-g .l{stroke:#eef1f5;stroke-width:2;stroke-linejoin:round}
+.hf-g i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#e2553f;box-shadow:0 0 0 3px #0a0c10}.hf-g i.up{background:#7cc04b}
+.hf-t{display:block;font:500 14px/1.35 var(--font);color:#c5cdd8}
+#v-inicio .hz-th.hz-ic{background:#2b3440}.hz-th.hz-ic img{object-fit:contain!important;width:88%!important;height:88%!important}
+@media(max-width:350px){.hp-t h2{font-size:25px!important}.hp-n,.hp-n.hp-p,.hp-n.hp-b,.hp-n.hp-r{width:154px;height:154px;right:-4px;bottom:72px}.hp-n.hp-k,.hp-n.hp-q{width:138px;height:138px;right:0}.hp-t small{max-width:140px}.hp-s{left:4px;zoom:.9}.hc-i{width:68px}.hp-m button{padding:0 4px}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.noanim) .hp-s img{animation:hpS .36s cubic-bezier(.2,.85,.25,1) calc(.12s + var(--i)*.07s) both}
+ html:not(.noanim) .hp-s img.dn{animation:hpD .55s cubic-bezier(.5,0,.7,1) .3s both}
+ html:not(.noanim) .hc:not(.open) .hc-i{animation:hcW .6s ease .7s 1 both;transform-origin:50% 90%}
+ html:not(.noanim) .hc.pop .hc-i{animation:hcP .42s cubic-bezier(.2,.9,.3,1.3) both;transform-origin:50% 90%}
+}
+@keyframes hpS{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes hpD{0%{rotate:0deg}70%{rotate:-90deg}82%{rotate:-83deg}100%{rotate:-90deg}}
+@keyframes hcW{0%,100%{transform:none}20%{transform:rotate(-4deg)}45%{transform:rotate(4deg)}70%{transform:rotate(-2deg)}}
+@keyframes hcP{from{transform:scale(.88,1.06)}to{transform:none}}
+@media(min-width:901px){
+ #v-inicio .hp::before{display:none}
+ #v-inicio .hp::after{bottom:0;height:8px;background-size:auto}
+ #v-inicio .hp-t{width:56%;right:auto}#v-inicio .hp-t h2{max-width:none}#v-inicio .hp-t small{max-width:none;font-size:16px}
+ #v-inicio .hp-n.hp-n{right:clamp(20px,4vw,76px);bottom:calc(8px - var(--ph)*.092);width:calc(var(--ph)*.92);height:calc(var(--ph)*.92)}
+ #v-inicio .hp-s{left:auto;right:calc(clamp(20px,4vw,76px) + var(--ph)*.96);bottom:8px;zoom:1.2}
+ #v-inicio .hp-sky{right:18px;top:18px}
+ #v-inicio #hzWeek{display:none}
+ .hz-rs>.hw{display:block;flex:none;margin:0;padding:0 0 14px;border-bottom:1px solid #ffffff14}
+ .hz-rs>.hw .hw-h{margin-bottom:8px}.hz-rs .hw-h b,#v-inicio .hz-rs .hf .hz-tx b,#v-inicio .hz-rs .hc .hz-tx b{font-size:16px!important}
+ .hz-rs .hw-r i{height:44px;padding-bottom:14px}.hz-rs .hw-r u{bottom:4px;font-size:11px}.hz-rs .hw-r img{width:32px;height:32px}.hz-rs .hw-r svg{width:15px;height:15px}
+ #v-inicio .hz-rs{border-top:0}
+ .hz-rs .hf{flex:1;min-height:0;max-height:112px;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 38%;align-items:center;gap:16px}
+ .hz-rs .hf-h>svg,.hz-rs .hf-t{display:none}.hz-rs .hf-g{height:44px;margin:0 8px 0 0}
+ .hz-rs .hc{flex:1;min-height:0;max-height:112px;padding:0;display:flex;align-items:center}.hz-rs .hc-m{display:none}.hz-rs .hc-i{width:56px}.hz-rs .hc-b em{min-height:38px}
+}
+@media(min-width:901px) and (max-width:1400px){.hp-s img:nth-child(n+2){display:none}}
+@media(min-width:901px) and (max-width:1240px){.hp-s,#v-inicio .hz-rs .hw-h small{display:none}}
+@media(min-width:901px) and (max-width:1120px){.hz-rs>.hf{display:none}}
+@media(min-width:901px) and (max-width:1300px){.hz-rs .hw-h small{display:none}}
+@media(min-width:901px) and (min-height:860px){.hz-rs .hw-r i{height:60px;padding-bottom:18px}.hz-rs .hw-r img{width:42px;height:42px}.hz-rs .hc{max-height:none;flex:none;display:block;padding:14px 0}.hz-rs .hc-m{display:block;margin-top:6px}.hz-rs .hc-m button{min-height:34px;font-size:14px}}
+</style>
 <style id="hz-jogar">
 /* Jogar no celular: cenário com partida acontecendo e um desenho para cada modo */
 @media(max-width:899px){
@@ -7599,7 +7691,7 @@ html.noanim .fd-p.new,html.noanim .fd-f .on.pop svg{animation:none}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=e2e317bf"></script>
+<script src="app.js?v=03f34fd8"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=417998f3"></script>
