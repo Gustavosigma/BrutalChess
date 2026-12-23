@@ -111,3 +111,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - Aulas no estilo do vídeo (caminho isométrico com peças, fluxo desafio n/5, conclusão), melhor e mais profundo
 - [x] 23/12 Dono: Início poluído/enfileirado → redesenhada; mesma linguagem em Perfil (abas de verdade), Arena, Assistir, Bots, Análise (entrada) e Puzzles.
 - [ ] 23/12 Redesenho: conferir em aparelho real e com conta logada; Torneios e Aulas não mudaram (já estavam limpas).
+- [ ] 23/12 Dono: bugs e travamentos nas telas depois da partida → corrigidos no PR 4; conferir em aparelho real.

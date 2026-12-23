@@ -394,3 +394,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Bugs das partidas: retomada da partida contra bot, bot parado após online, pré-lance de roque, Dica, empate no tempo sem material, promoção aberta, revanche (modal, bot do dia, finais), copa, resultado fora da tela, empate nas damas. Teste: tests/partida/run.js
 - 23/12 Início redesenhado (`#v-inicio.hz`, estilos em `<style id="hz-home">`, JS `hzDay`/`hzSheet`/`hmRender`).
 - 23/12 Outras telas na linguagem da Início (`<style id="hz-screens">`; abas do Perfil: `showTab`/`tagTabs`).
+- 23/12 Depois da partida: resultado não congela, revisão rápida no celular (`evalEco`, 2 passadas), gráfico do resumo, explicações com formatação (`coachHTML`), avisos sem repetição e fora do tabuleiro. Teste: tests/partida/fim.js

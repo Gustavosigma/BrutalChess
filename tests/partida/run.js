@@ -6,7 +6,7 @@ const BASE=process.env.BASE||'http://localhost:8080';
 let falhas=0;
 const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS ':'FAIL ')+nome+(passou?'':' → '+extra))};
 (async()=>{
- const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block'});
+ const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,userAgent:'Mozilla/5.0 (Linux; Android 13; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36',serviceWorkers:'block'});
  await c.addInitScript(()=>{if(!localStorage.brutalchess2)localStorage.brutalchess2=JSON.stringify({acct:1,tour:1,name:'Teste'})});
  const p=await c.newPage(),erros=[];p.on('pageerror',e=>erros.push(String(e)));
  const ev=x=>p.evaluate(x=>window.__ev(x),x),espera=ms=>p.waitForTimeout(ms);
