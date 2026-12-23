@@ -945,7 +945,11 @@ function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add
  const demo=()=>{reset();const my=tok;let i=0;const step=()=>{if(my!==tok||!host.isConnected)return;if(i>=APDEMO.length){if(D.clsty!=='none'){pb.badge={sq:'g1',c:'best'};pb.render()}return}mv(APDEMO[i++]);setTimeout(step,i===1?520:600)};setTimeout(step,200)};
  const thumbBd=k=>{const b=apBd(k,D);return b.img?`background:url(${b.img}) 0 0/200% 200%`:`background:conic-gradient(${b.lt} 25%,${b.dk} 0 50%,${b.lt} 0 75%,${b.dk} 0) 0 0/50% 50%`};
  const pcsVars=()=>{const b=apBd(D.board,D);return `--lt:${b.lt};--dk:${b.dk};${b.img?`--img:url(${b.img})`:''}`};
- const loadThumbs=()=>{const need=new Set();SC.querySelectorAll('[data-tp]').forEach(e=>need.add(e.dataset.ts));need.forEach(k=>loadSet(k).then(d=>{if(!SC.isConnected)return;SC.querySelectorAll(`[data-ts="${k}"]`).forEach(e=>{e.style.backgroundImage=`url("${d[e.dataset.tp]}")`})}).catch(()=>{}))};
+ /* perf: cada peça é um SVG inteiro; pintar os 27 conjuntos de uma vez congelava a tela. Só os cartões perto da tela, um conjunto por quadro */
+ let thIO=null;const thQ=[];let thOn=0;
+ const thRun=()=>{const b=thQ.shift();if(!b||!SC.isConnected){thOn=0;thQ.length=0;return}const L=b.querySelectorAll('[data-tp]');if(L.length)loadSet(L[0].dataset.ts).then(d=>L.forEach(e=>{e.style.backgroundImage=`url("${d[e.dataset.tp]}")`})).catch(()=>{});requestAnimationFrame(thRun)};
+ const loadThumbs=()=>{if(thIO)thIO.disconnect();thQ.length=0;const B=SC.querySelectorAll('[data-pc]');if(!B.length)return;const add=b=>{thQ.push(b);if(!thOn){thOn=1;requestAnimationFrame(thRun)}};if(!window.IntersectionObserver){B.forEach(add);return}
+  thIO=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){thIO.unobserve(e.target);add(e.target)}}),{root:SC.scrollHeight>SC.clientHeight+4&&/auto|scroll/.test(getComputedStyle(SC).overflowY)?SC:null,rootMargin:'260px 0px'});B.forEach(b=>thIO.observe(b))};
  const ambTxt=()=>{const tr=S.set.track||'mix',mx=TMIX.find(x=>x[0]===tr),t=TRACKS.find(x=>x[0]===tr),my=(typeof MYM!=='undefined'&&MYM||[]).find(x=>x.id===tr);return S.set.amb?'Ligada · '+(mx?mx[1]:t?t[1]:my?my.name:'Todas'):'Desligada'};
  const rst=`<button class="a2rst" type="button" data-rst>${icon('rotate-ccw')}Restaurar o padrão desta aba</button>`;
  const draw=()=>{let h='';
@@ -3395,7 +3399,9 @@ function bcIdle(f){const go=()=>window.requestIdleCallback?requestIdleCallback(f
 if('IntersectionObserver' in window&&Element.prototype.getAnimations){const MV=/^(transform|translate|rotate|scale|left|top|right|bottom|inset|margin|offset[A-Z])/;
  const loops=el=>el.getAnimations({subtree:true}).filter(a=>{const f=a.effect;return f&&f.target===el&&a.animationName&&f.getTiming().iterations===Infinity&&!f.getKeyframes().some(k=>Object.keys(k).some(p=>MV.test(p)))});
  const io=new IntersectionObserver(L=>{for(const e of L){const r=e.boundingClientRect,on=e.isIntersecting||!r.width||!r.height;for(const a of loops(e.target)){if(on){if(a._off){a._off=0;a.play()}}else if(a.playState==='running'){a._off=1;a.pause()}}}},{rootMargin:'120px'});
- document.addEventListener('animationstart',e=>{const t=e.target;try{if(t&&t.nodeType===1&&loops(t).length){io.unobserve(t);io.observe(t)}}catch(_){}},true)}
+ /* junta os avisos do quadro e só examina uma vez cada animação; as finitas (entradas de tela) nem são consultadas */
+ const once=new Set(),pend=new Map();let pr=0;const look=()=>{pr=0;for(const [t,N] of pend){try{if(!t.isConnected)continue;const L=t.getAnimations({subtree:true}).filter(a=>N.has(a.animationName)&&a.effect);if(L.length&&L.every(a=>a.effect.getTiming().iterations!==Infinity)){N.forEach(n=>once.add(n));continue}if(loops(t).length){io.unobserve(t);io.observe(t)}}catch(_){}}pend.clear()};
+ document.addEventListener('animationstart',e=>{const t=e.target,n=e.animationName;if(!t||t.nodeType!==1||once.has(n))return;let N=pend.get(t);if(!N)pend.set(t,N=new Set());N.add(n);if(!pr)pr=setTimeout(look,120)},true)}
 let MGDT=null;
 function mgDemoTick(){const els=$$('.mgd[data-demo]').filter(e=>e.offsetParent);if(!els.length){clearInterval(MGDT);MGDT=null;return}if(document.hidden)return;
  /* perf: só anima as miniaturas que estão na tela; lê todas as posições antes de escrever */const vis=els.filter(e=>{const r=e.getBoundingClientRect();return r.bottom>-40&&r.top<innerHeight+40});
