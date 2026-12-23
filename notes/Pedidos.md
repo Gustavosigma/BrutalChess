@@ -409,3 +409,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 23/12 Avisos: cartão/convites de notificação só no app (`inApp`: nativo ou instalado); aba Avisos (`newsHtml`) sem mensagens de chat, com ações do dia, curtidas, comentários, desafios e conquistas dos amigos. A bolinha das mensagens só some ao abrir a conversa (`SO.nm`).
 - 23/12: fluidez geral: pausa de animações fora da tela, Assistir 3x mais rápido, bots sem remontar lista (PERF.md)
 - 23/12 Início v2: cartaz do próximo duelo (`hmRender`, `<style id="hz-poster">`), tabuleiro joga sozinho no celular por 40 lances (`HC.left`), abertura da partida com os dois lados (`vsIntro`).
+- 23/12 Início v3: placar do duelo (`hmRender`, `hmRivals`), sem tabuleiro no celular. Retratos HD com expressões em `av/hd` (`BCHD`), movimento e piscar por `bcActor`/`BCRIG`, reação por `bcReact`. Bots novos `c_*` e Viking novo.
