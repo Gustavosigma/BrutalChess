@@ -134,3 +134,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 23/12 Dono: avisos com o app fechado. O APK publicado (v86, 17/12) não tem o plugin de push, que entrou em 22/12: falta publicar APK novo (chave de assinatura e SHA-1, ver SECURITY.md), Worker e regras Firestore.
 - [ ] 23/12 Dono: app mais fluido no geral, sem perder detalhe → feito em Jogar, Minigames, Arena, Assistir e lances; falta Início, Aulas e carga inicial (após o redesenho)
 - [x] 23/12 Dono: peças das aulas horrorosas e caminho mais bem feito e detalhado → peças novas e caminho refeito.
+- [x] 23/12 Dono: bots sem qualidade, muito grandes e tela cheia de bugs → retratos em círculo no tamanho nítido, bordas limpas, cabeçalho baixo (bots v4)
