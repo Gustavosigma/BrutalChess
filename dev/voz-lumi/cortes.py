@@ -43,7 +43,7 @@ def run(rate):
 rate=(end-st)/sum(W)
 for _ in range(4):
   c,seg=run(rate);rate=float(np.median([(b-a)/w_ for (a,b),w_ in zip(seg,W)]))
-json.dump(seg,open(f'PASTA/b{n}.json','w'))
+json.dump(seg,open(f'{PASTA}/b{n}.json','w'))
 gaps=[seg[i+1][0]-seg[i][1] for i in range(N-1)];used={round(s[1],2) for s in seg[:-1]}
 rest=sorted([(round(t-s,2),round(s,2)) for s,t in S if round(s,2) not in used],reverse=True)[:6]
 print('custo',round(c,1),'taxa',round(rate,3),'menor pausa usada',round(min(gaps),2),'maiores pausas internas',rest)
