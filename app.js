@@ -2485,7 +2485,7 @@ function pzMove(f,t,p){const exp=PS.sol[PS.step];const c2=new Chess(PS.c.fen());
   pzCoach.say(rnd(['Não é esse. Observe as peças do adversário.','Quase. Comece por xeques e capturas.','Não funciona. Tente outra ideia.']),'s','bad');
   {const c0=PS.c;setTimeout(()=>{if(PS.c!==c0)return;bPz.badge=null;const h=PS.c.history({verbose:true}),l=h[h.length-1];bPz.set(PS.c.fen(),l&&[l.from,l.to]);PS.busy=false},800)}}}
 /* caminho dos puzzles: 6 fases de 24 puzzles; depois da última, modo livre. O total resolvido (S.ps) continua contando */
-const PZF={N:24,L:[['Campos do Vale','P'],['Bosque do Rio','N'],['Cânion Rubro','B'],['Picos Nevados','R'],['Templo das Nuvens','Q'],['Mar de Estrelas','K']]};PZF.T=PZF.N*PZF.L.length;
+const PZF={V:['','Seu peão vira cavalo','Seu cavalo vira bispo','Seu bispo vira torre','Sua torre vira dama','Sua dama vira rei'],N:24,L:[['Campos do Vale','P'],['Bosque do Rio','N'],['Cânion Rubro','B'],['Picos Nevados','R'],['Templo das Nuvens','Q'],['Mar de Estrelas','K']]};PZF.T=PZF.N*PZF.L.length;
 const pzFase=ps=>{ps=Math.max(0,+ps||0);const fim=ps>=PZF.T,k=Math.min(PZF.L.length-1,Math.floor(ps/PZF.N));return {k,fim,nome:PZF.L[k][0],peca:PZF.L[k][1],i:fim?PZF.N:ps%PZF.N,txt:fim?'Modo livre':`Fase ${k+1} de ${PZF.L.length}`}};
 function pzRate(score){const R=PS.p[2],e=1/(1+10**((R-S.pr)/400)),K=S.ps+S.pf<30?40:20,d=K*(score-e);S.pr=Math.max(400,S.pr+d);S.prMax=Math.max(S.prMax||0,S.pr);S.prh.push(Math.round(S.pr));S.prh=S.prh.slice(-200);PS.delta=d;save();pzStats();floatTxt($('#pzRating'),(d>0?'+':'')+Math.round(d),d>0?'var(--g)':'var(--red)')}
 function pzRevFens(){const p=PS.p,own=p[4]==='mine';const c=new Chess(p[0]);const L=[{fen:p[0],last:null}];p[1].split(' ').forEach(u=>{const m=c.move(uciObj(u));if(m)L.push({fen:c.fen(),last:[m.from,m.to],san:m.san})});return L}
@@ -8320,7 +8320,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  const load=()=>ld||(ld=new Promise(ok=>{if(window.Trilha2D)return ok(1);const s=document.createElement('script');s.src=(document.getElementById('tr2dSrc')||{}).href||'dev/trilha2d.js';s.onload=()=>ok(1);s.onerror=()=>{ld=null;s.remove();ok(0)};document.head.appendChild(s)}));
  /* amigos: foto na casa em que cada um parou (dados de window.FRT, módulo Amigos) */
  function amigos(){let F=[];const m=new Map();try{F=window.FRT?window.FRT():[]}catch(e){}
-  F.forEach(x=>{const i=Math.max(0,Math.min(TOT-1,+x.ps||0)),a=m.get(i),nm=x.n||x.u||'?';if(a){a.q++;a.n+=', '+nm}else m.set(i,{id:x.id,n:nm,q:1,h:x.av&&typeof avImg==='function'?avImg(x.av,'n',''):`<b>${esc((nm+'')[0].toUpperCase())}</b>`})});return m}
+  F.forEach(x=>{/* quem ainda não resolveu nada não entrou no caminho */if(!(+x.ps>0))return;const i=Math.min(TOT-1,+x.ps),a=m.get(i),nm=x.n||x.u||'?';if(a){a.q++;a.n+=', '+nm}else m.set(i,{id:x.id,n:nm,q:1,h:x.av&&typeof avImg==='function'?avImg(x.av,'n',''):`<b>${esc((nm+'')[0].toUpperCase())}</b>`})});return m}
  const conta=(q,d)=>{const e=box.querySelector('.tr-st .d'),b=box.querySelector('.tr-bar i');if(e)e.textContent=q+' de '+PZF.N;if(b)b.style.width=q/PZF.N*100+'%'};
  function draw(){const n=Math.min(TOT,S.ps||0),tk=++DRAWN,mob=innerWidth<981,bar=$('#bar');HOP=0;
   /* leituras de layout primeiro, escritas depois */
@@ -8341,15 +8341,16 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   const cor=(k,c)=>{box.style.setProperty('--fb',c.b);box.style.setProperty('--fg',c.g);const t=box.querySelector('.tr-top');t.firstChild.textContent=c.n;t.lastChild.textContent='Fase '+(k+1)+' de 6'};
   load().then(r=>{if(tk!==DRAWN||!vp.isConnected||!view.classList.contains('trail'))return;
    if(!r){sc.innerHTML='<p class="tr-off">O caminho não carregou. Você pode resolver normalmente.</p>';return}
-   W2=window.Trilha2D(sc,{n:from,pin:Math.min(TOT-1,from),w:vp.clientWidth,h:vp.clientHeight,calm:RM.matches,amigos:amigos(),fase:cor,tocar:go,amigo:id=>{try{snd('click')}catch(_){}window.frOpen&&window.frOpen(id)}});
+   /* sem tamanho ainda (troca rápida de aba): espera a tela assentar */if(vp.clientWidth<80||vp.clientHeight<80)return trailResize();
+   W2=window.Trilha2D(sc,{n:from,pin:Math.min(TOT-1,from),w:vp.clientWidth,h:vp.clientHeight,calm:RM.matches,abre:keep==null&&from===n,amigos:amigos(),peca:k=>hmPc(PZF.L[k][1]),fase:cor,tocar:go,amigo:id=>{try{snd('click')}catch(_){}window.frOpen&&window.frOpen(id)}});
    W2._n=n;W2._w=box.clientWidth;if(keep!=null)W2.poeY(keep);
    const lg=()=>{if(HOP||!W2)return;const v=!W2.longe();if(bk.hidden!==v)bk.hidden=v};sc.addEventListener('scroll',lg,{passive:true});lg();
    bk.onclick=()=>{snd('click');bk.hidden=true;W2.vai()};
    if(from<n)avanca(from,n,tk,W2)})}
- /* avanço: a casa afunda e ganha o visto, a torre salta; no fim da fase as 24 casas fazem uma onda */
+ /* avanço: a casa afunda e ganha o visto, a peça salta; no fim da fase as 24 casas fazem uma onda e a peça sobe de posto */
  async function avanca(from,n,tk,w){HOP=1;const ok=()=>tk===DRAWN&&w===W2&&view.classList.contains('trail')&&!view.hidden,nap=ms=>new Promise(r=>setTimeout(r,ms));await nap(420);
   for(let i=from;i<n&&ok();i++){const big=(i+1)%PZF.N===0,F=pzFase(i+1);conta(big?PZF.N:F.i);try{hap&&hap(big?'win':'tap')}catch(e){}
-   if(big){const s=document.createElement('div');s.className='tr-win';s.setAttribute('role','status');s.innerHTML=`<b>${F.fim?'Caminho completo':`Fase ${(i+1)/PZF.N} completa`}</b><span>${F.fim?'O modo livre está aberto':'Agora<br>'+F.nome}</span>`;box.querySelector('.tr-top').appendChild(s);await w.festa(Math.floor(i/PZF.N));s.classList.add('out');setTimeout(()=>s.remove(),300);if(!ok())break;if(F.fim)break;conta(0)}
+   if(big){const s=document.createElement('div');s.className='tr-win';s.setAttribute('role','status');s.innerHTML=`<b>${F.fim?'Caminho completo':`Fase ${(i+1)/PZF.N} completa`}</b><span>${F.fim?'O modo livre está aberto':PZF.V[F.k]}</span>`;box.querySelector('.tr-top').appendChild(s);await w.festa(Math.floor(i/PZF.N));s.classList.add('out');setTimeout(()=>s.remove(),300);if(!ok())break;if(!F.fim)conta(0)}
    await w.passo(i,()=>{try{snd('move')}catch(e){}});await nap(120)}
   const r=HOP===2;HOP=0;if((r||n>=TOT)&&ok())draw()}
  window.trFr=()=>{if(W2&&!HOP&&view.classList.contains('trail')&&!view.hidden)W2.amigos(amigos())};
