@@ -16,6 +16,7 @@ O dono achou que "não mudou absolutamente nada". CSS novo em `<style id="hz-r2"
 | Tela | O que mudou | Onde |
 |---|---|---|
 | Início | Treino do dia jogado no próprio tabuleiro do Início: puzzle do dia, até dois erros das partidas da pessoa, tema mais fraco (ou sugestão geral) e a próxima aula. Explica por que a solução funciona. Evolução com gráfico e o que treinar. Meta de dias por semana, opcional e sem punição | `TP`, `tpPlan`, `porque()`, `evPaint`, `wkPaint` |
+| Jogar e bots | No PC a lista virou um salão no lugar do tabuleiro parado, e o painel mostra adversário, cores e tempos sem abrir menu. "Para você": revanche, próximo desafio e bots do nível da pessoa (sem partidas, sugestão geral). Placar contra o bot, distância de nível e a abertura dele | `muxVoce`, `salaPos`, `muxHero`, `puxFootSetup` |
 
 - `porque(fen, ucis, temas)` só afirma o que confere no tabuleiro (garfo, cravada, material). Conferido por outra conta em `tests/puzzles/porque.js`.
 - Recomendação sem amostra suficiente aparece como sugestão geral, nunca como ponto fraco.
