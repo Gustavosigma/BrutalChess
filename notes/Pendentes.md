@@ -213,3 +213,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 24/12 Varredura no modo mobile: Aulas, Perfil, Torneios, Amigos, Arcade, Assistir, Ajustes, Puzzles
 - [x] 24/12 12:20 Feed de atividade "mil vezes mais bonito, legal e interativo" (print do Chess.com)
 - [x] 24/12 Bots com braço cortado (Moai etc.); aparência nova de Napoleão, Einstein e Sherlock; dama menos cabeçuda e bispo melhor; telas dos bots mais limpas e fáceis de ver
+- [x] 24/12 12:37 Feed "porcaria, gigantesco, ícones feios": só a atividade da própria pessoa, lista compacta, sem peça/avatar, Perfil igual
