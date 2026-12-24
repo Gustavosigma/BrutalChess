@@ -1,4 +1,4 @@
-/* Bots calmos: na partida só falam no começo, no que decide o jogo e no fim; tocar num bot nunca provoca reação.
+/* Bots calmos: na partida só falam no começo, no que decide o jogo e no fim. Na escolha, o rosto acompanha a frase; tocar de novo não provoca reação.
    Uso: NODE_PATH=$(npm root -g) node tests/bots/calmo.js [url] */
 const {chromium}=require('playwright');const BASE=process.argv[2]||'http://localhost:8080';let falhas=0;
 const ok=(n,c,x='')=>{if(!c)falhas++;console.log(c?'PASS':'FAIL',n,c?'':x)};
@@ -25,7 +25,7 @@ const OLHO=`(()=>{const R=window.__r={rosto:0,fala:[],gesto:0,pontos:0};const A=
   await linha('f3 e5 g4 Qh4#','lia');await zera();await joga(4);await p.waitForTimeout(900);x=await r();ok(rot+' fala no fim da partida',x.fala.length===1,JSON.stringify(x));};
  const escolha=rot=>async({p,ev,ate,r,zera,m})=>{await zera();
   const alvo=await p.evaluate(()=>{const L=[...document.querySelectorAll('#botList .bpk.bt')],i=L.findIndex(x=>x.dataset.b==='caio');L[i].click();return L[i].dataset.b});await ate(`document.querySelector('#botStage .bh')?.dataset.id==='${alvo}'`);await p.waitForTimeout(900);let x=await r();
-  ok(rot+' escolher troca o bot sem reação',!x.rosto&&!x.gesto&&!(await p.evaluate(()=>!!document.querySelector('#botStage .live,#botStage .rx'))),JSON.stringify(x));
+  await p.waitForTimeout(500);ok(rot+' bot escolhido fala com expressão, sem mexer nos outros',await p.evaluate(()=>/_[^n]\.webp/.test(document.querySelector('#botStage .ac-x.on')?.src||'')&&!document.querySelector('#botList .live,#botList .rx')),JSON.stringify(x));
   const antes=await p.evaluate(()=>document.querySelector('#botStage .bh-say').textContent);await zera();await p.evaluate(()=>{document.querySelector('#botList .bpk.bt.on').click();const h=document.querySelector('#botStage .bh-p');h.click();h.querySelector('.ac').click()});await p.waitForTimeout(700);x=await r();
   ok(rot+' tocar no bot escolhido não muda fala nem rosto',!x.rosto&&!x.gesto&&antes===await p.evaluate(()=>document.querySelector('#botStage .bh-say').textContent),JSON.stringify(x));
   ok(rot+' retrato não se apresenta como botão',await p.evaluate(()=>{const h=document.querySelector('#botStage .bh-p');return h.tagName!=='BUTTON'&&getComputedStyle(h).cursor!=='pointer'}))};
