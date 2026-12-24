@@ -9,4 +9,4 @@ O Moodist declara dois tipos de licença para os sons, sem dizer qual vale para 
 
 As duas permitem o uso dentro do app. A do Pixabay não permite vender ou distribuir o som avulso.
 
-Os sons de peça em `sounds/feltro`, `bambu`, `gota` e `seixo` são sintetizados por `dev/sons/pecas.py`, sem gravação de terceiros.
+Os sons de peça e avisos têm origem própria: veja `sounds/tabuleiro/LICENCAS.md`.
