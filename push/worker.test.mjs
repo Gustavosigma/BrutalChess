@@ -372,3 +372,73 @@ test('a message push carries text and photo to friends, and data only to rich to
     assert.deepEqual(JSON.parse(kv.values.get('user:bob')), [plain]);
   } finally { globalThis.fetch = oldFetch; }
 });
+
+test('a message is marked delivered only when the friend device confirms it', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { ChallengeHub } = await import('./worker.mjs');
+  const hubs = new Map();
+  const CHALLENGES = { idFromName: name => name, get: name => {
+    if (!hubs.has(name)) {
+      const db = new DatabaseSync(':memory:'), store = new Map();
+      const hub = new ChallengeHub({ storage: {
+        sql: { exec: (query, ...args) => { const stmt = db.prepare(query); const rows = /^\s*SELECT/i.test(query) ? stmt.all(...args) : (stmt.run(...args), []); return { toArray: () => rows }; } },
+        get: async key => store.get(key), put: async (key, value) => { store.set(key, value); },
+      } });
+      hubs.set(name, { fetch: (url, init) => hub.fetch(new Request(url, init)) });
+    }
+    return hubs.get(name);
+  } };
+  const oldFetch = globalThis.fetch;
+  const kv = new FakeKV(), sent = [];
+  const plain = 'p'.repeat(40), rich = 'r'.repeat(40);
+  const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs8', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
+  const env = { ...envWith(kv), CHALLENGES, FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({ client_email: 'x@y.z', private_key: privateKey, project_id: 'brutalchess' }) };
+  let friends = ['alice', 'bob'];
+  globalThis.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes('identitytoolkit')) return Response.json({ users: [{ localId: JSON.parse(options.body).idToken.replace('id-token-for-user-', '') }] });
+    if (target.includes('/documents/fr/')) return Response.json({ fields: { m: { arrayValue: { values: friends.map(stringValue => ({ stringValue })) } } } });
+    if (target.includes('/documents/profiles/')) return Response.json({ fields: { n: { stringValue: 'Alice' } } });
+    if (target.includes('oauth2')) return Response.json({ access_token: 'test-access-token', expires_in: 3600 });
+    if (target.includes('fcm.googleapis.com')) { sent.push(JSON.parse(options.body).message); return Response.json({}); }
+    throw new Error('unexpected URL ' + target);
+  };
+  const delivered = async () => (await (await __test.handle(makeRequest('/delivered', { toUid: 'bob' }), env)).json()).t;
+  const load = address => __test.handle(new Request(address), env);
+  try {
+    await __test.handle(makeRequest('/register', { token: plain }, 'bob'), env);
+    await __test.handle(makeRequest('/register', { token: rich, rich: 1 }, 'bob'), env);
+    const t = Date.now() - 5000;
+    await __test.handle(makeRequest('/message', { toUid: 'bob', text: 'oi', t }), env);
+    const a = sent.find(item => item.token === plain), b = sent.find(item => item.token === rich);
+    // Accepted by Google is not delivered: nothing changes until a device loads the address.
+    assert.equal(await delivered(), 0);
+    // Works without a profile photo, for the APK that draws the notice, the older one and the site.
+    assert.equal(b.data.photo, a.data.receipt);
+    assert.equal(a.android.notification.image, a.data.receipt);
+    assert.equal(a.data.photo, undefined);
+    assert.match(a.data.receipt, /^https:\/\/brutalchess-push\.rutal-hess-repo\.workers\.dev\/photo\/[A-Za-z0-9_-]{1,128}\/[a-f0-9]{24}\?r=[A-Za-z0-9_.-]{1,200}$/);
+    // Forged time or recipient is ignored.
+    await load(b.data.photo.replace(String(t), String(t + 1000)));
+    await load(b.data.photo.replace('bob.', 'eve.'));
+    assert.equal(await delivered(), 0);
+    assert.equal((await load(b.data.photo)).status, 404);
+    assert.equal(await delivered(), t);
+    // App open: the recipient confirms by itself, never goes back in time, and only friends can.
+    assert.equal((await __test.handle(makeRequest('/received', { fromUid: 'alice', t: t + 2000 }, 'bob'), env)).status, 200);
+    await __test.handle(makeRequest('/received', { fromUid: 'alice', t: t + 1000 }, 'bob'), env);
+    assert.equal(await delivered(), t + 2000);
+    friends = ['alice', 'carol'];
+    assert.equal((await __test.handle(makeRequest('/received', { fromUid: 'alice', t: t + 3000 }, 'bob'), env)).status, 403);
+    assert.equal((await __test.handle(makeRequest('/received', { fromUid: 'alice', t: 'x' }, 'bob'), env)).status, 400);
+    friends = ['alice', 'bob'];
+    // With a photo the same address serves the picture and confirms.
+    const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(900, 7)]).toString('base64');
+    await __test.handle(makeRequest('/photo', { data: jpeg }), env);
+    sent.length = 0;
+    await __test.handle(makeRequest('/message', { toUid: 'bob', text: 'oi', t: t + 4000 }), env);
+    assert.equal((await load(sent.find(item => item.token === rich).data.photo)).status, 200);
+    assert.equal(await delivered(), t + 4000);
+    assert.match(sent.find(item => item.token === plain).data.photo, /\/[a-f0-9]{24}$/);
+  } finally { globalThis.fetch = oldFetch; }
+});

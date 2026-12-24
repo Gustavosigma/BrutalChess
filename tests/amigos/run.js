@@ -9,7 +9,7 @@ const val=v=>Array.isArray(v)?{arrayValue:{values:v.map(val)}}:typeof v==='numbe
 const put=(path,d)=>fetch(`${FS}/${path}`,{method:'PATCH',headers:{authorization:'Bearer owner','content-type':'application/json'},body:JSON.stringify({fields:Object.fromEntries(Object.entries(d).map(([k,v])=>[k,val(v)]))})}).then(r=>{if(!r.ok)throw Error(path+' '+r.status)});
 const get=path=>fetch(`${FS}/${path}`,{headers:{authorization:'Bearer owner'}}).then(r=>r.json());
 const ate=async(f,ms=12000)=>{const t=Date.now();while(Date.now()-t<ms){if(await f())return Date.now()-t;await new Promise(r=>setTimeout(r,40))}return -1};
-const convites=[];
+const convites=[],chegou={};
 (async()=>{const b=await chromium.launch();
  /* cada SDK liga o seu emulador, tenha o app sido iniciado antes ou depois dele carregar */
  const EMU=liga=>`;(()=>{const on=()=>{${liga}},i=firebase.initializeApp;if(firebase.apps.length)on();else firebase.initializeApp=function(){const a=i.apply(this,arguments);on();return a}})();`;
@@ -18,7 +18,7 @@ const convites=[];
   await c.route('**/*',async r=>{const q=r.request(),u=q.url();if(u.startsWith(BASE)||u.startsWith('http://127.0.0.1'))return r.continue();
    const m=u.match(/firebasejs\/[\d.]+\/(.*)$/);if(m&&SDK){const fs=require('fs');let t=fs.readFileSync(SDK+'/'+m[1],'utf8');for(const k in LIGA)if(m[1].includes(k))t+=EMU(LIGA[k]);return r.fulfill({body:t,contentType:'text/javascript'})}
    if(u.includes('brutalchess-push')){const h={'access-control-allow-origin':'*','access-control-allow-headers':'*'};if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:h});const d=q.postDataJSON()||{},p=new URL(u).pathname;let o={ok:true};
-    if(p==='/challenge/list')o.challenges=convites.filter(x=>x.to_uid===uid);return r.fulfill({json:o,headers:h})}
+    if(p==='/received')chegou[d.fromUid+'>'+uid]=Math.max(chegou[d.fromUid+'>'+uid]||0,d.t);if(p==='/delivered')o.t=chegou[uid+'>'+d.toUid]||0;if(p==='/challenge/list')o.challenges=convites.filter(x=>x.to_uid===uid);return r.fulfill({json:o,headers:h})}
    return r.abort()});
   await c.addInitScript(n=>{if(!localStorage.brutalchess2)localStorage.brutalchess2=JSON.stringify({acct:1,tour:1,name:n,uname:n})},nome);
   const p=await c.newPage();p.erros=[];p.on('pageerror',e=>p.erros.push(String(e)));await p.goto(BASE+'/#inicio');
@@ -35,11 +35,17 @@ const convites=[];
  const envs=[],avs=[];for(let i=1;i<=3;i++){const t='mensagem '+i;await A.p.fill('.am-chat textarea',t);await A.p.click('.am-chat .am-sb');const [e,a]=await Promise.all([ate(()=>servidor(t)),recebe(t)]);envs.push(e);avs.push(a);await A.p.waitForTimeout(3400)}
  ok('mensagem chega ao servidor',envs.every(v=>v>=0&&v<1500),envs.join(', ')+' ms');ok('aviso aparece no outro aparelho fora de Amigos',avs.every(v=>v>=0&&v<2000),avs.join(', ')+' ms');
  const antes=await get('saves/'+A.uid);await A.p.waitForTimeout(3500);const depois=await get('saves/'+A.uid);ok('conversar não regrava o progresso inteiro',antes.updateTime===depois.updateTime);
+ /* entregue: B está com o app aberto em outra tela; depois com o app fechado, só o aparelho confirma */
+ const entr=()=>A.p.evaluate(()=>[...document.querySelectorAll('.am-chat .am-m.out')].map(e=>e.querySelector('.rd')?'L':e.querySelector('.dl')?'E':'1').join(''));
+ const en1=await ate(async()=>await entr()==='EEE');ok('mensagem recebida com o app aberto vira entregue',en1>=0,en1+' ms '+await entr());
+ await B.p.goto(BASE+'/manifest.json');await A.p.fill('.am-chat textarea','com o app fechado');await A.p.click('.am-chat .am-sb');await A.p.waitForTimeout(3500);const en2=await entr();ok('sem o aparelho confirmar, fica um traço',en2==='EEE1',en2);
+ chegou[A.uid+'>'+B.uid]=Date.now();const en3=await ate(async()=>await entr()==='EEEE');ok('app fechado: aparelho confirma e viram dois traços',en3>=0&&en3<9000,en3+' ms');if(process.env.FOTO)await A.p.screenshot({path:process.env.FOTO+'/entregue.png'});
+ await B.p.goto(BASE+'/#inicio');await ate(()=>B.p.evaluate(()=>!!window.__ev('CLD.id')).catch(()=>false));
  /* sinais: enviada -> lida para quem enviou, com a conversa aberta */
  const lidas=()=>A.p.evaluate(()=>[...document.querySelectorAll('.am-chat .am-m.out')].map(e=>e.querySelector('.rd')?1:0).join(''));
  ok('antes de abrir, mensagem fica como enviada',!/1/.test(await lidas()),await lidas());
- await B.p.evaluate(id=>window.AMG.load().then(()=>window.AMG.openChat(id)),A.uid);const lv=await ate(async()=>/^1+$/.test(await lidas()));ok('sinal de lida aparece sozinho para quem enviou',lv>=0&&lv<2500,lv+' ms');
- await A.p.fill('.am-chat textarea','mensagem ao vivo');await A.p.click('.am-chat .am-sb');const l2=await ate(async()=>/^1{4}$/.test(await lidas()));ok('mensagem nova vira lida sem reabrir',l2>=0&&l2<1500,l2+' ms');
+ await B.p.evaluate(id=>window.AMG.load().then(()=>window.AMG.openChat(id)),A.uid);const lv=await ate(async()=>/^1+$/.test(await lidas()));ok('sinal de lida aparece sozinho para quem enviou',lv>=0&&lv<2500,lv+' ms');if(process.env.FOTO)await A.p.screenshot({path:process.env.FOTO+'/lida.png'});
+ await A.p.fill('.am-chat textarea','mensagem ao vivo');await A.p.click('.am-chat .am-sb');const l2=await ate(async()=>/^1{5}$/.test(await lidas()));ok('mensagem nova vira lida sem reabrir',l2>=0&&l2<1500,l2+' ms');
  await B.p.fill('.am-chat textarea','di');const dg=await ate(()=>A.p.evaluate(()=>document.querySelector('.am-chat .am-chd small').textContent.includes('digitando')));ok('digitando aparece sozinho',dg>=0&&dg<1500,dg+' ms');
  await B.p.evaluate(()=>window.AMG.A.chatClose());await B.p.waitForTimeout(300);
  /* desafio */
@@ -72,6 +78,7 @@ const convites=[];
  /* digitando na busca, o campo não perde o foco nem o texto */
  await B.p.evaluate(()=>document.querySelector('#v-amigos [data-t="add"]').click());await B.p.fill('#amIn','cai');await B.p.focus('#amIn');await pede();await B.p.waitForTimeout(900);
  ok('busca mantém foco e texto quando chega pedido',await B.p.evaluate(()=>document.activeElement.id==='amIn'&&document.activeElement.value==='cai'&&/1/.test(document.querySelector('#v-amigos [data-t="req"]').innerText)));
+ await B.p.evaluate(()=>window.AMG.load());ok('recarregar a lista não derruba o teclado da busca',await B.p.evaluate(()=>document.activeElement.id==='amIn'&&document.activeElement.value==='cai'));
  ok('sem erros na terceira conta',!C.p.erros.length,C.p.erros.join(' | ').slice(0,300));
  /* progresso: aparelho reinstalado entra na conta e nada se perde nem é gravado por cima */
  const dia=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10),nv=async()=>JSON.parse((await get('saves/'+D.uid)).fields.json.stringValue);
