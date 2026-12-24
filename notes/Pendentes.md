@@ -210,4 +210,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 24/12 02:07 Início: frase troca por tempo, não a cada clique; frases "Sigma" melhores
 - [x] 24/12 02:10 Tela de duelo contra o bot: menos exagerada, retratos grandes demais perdem qualidade, tabuleiro deve ser o mesmo da partida
 - [x] 24/12 Análise › Raio-X: entrada, andamento e resultado no desenho da aba Partida
-- [ ] 24/12 Varredura no modo mobile: Aulas, Perfil, Torneios, Amigos, Arcade, Assistir, Ajustes, Puzzles
+- [x] 24/12 Varredura no modo mobile: Aulas, Perfil, Torneios, Amigos, Arcade, Assistir, Ajustes, Puzzles

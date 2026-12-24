@@ -9779,7 +9779,7 @@ $('#mgList').onclick=e=>{const f=e.target.closest('[data-mgf]');if(f){MGF=f.data
 $('#mgBack').onclick=()=>{mgStop();G.g=null;G.ended=true;$('#mgList').hidden=false;$('#mgRun').hidden=true;mgGrid()};
 
 /* ---- intro ---- */
-function mgOpen(id){G.g=MG.find(m=>m.id===id);if(!G.g)return;G.ended=true;$('#mgList').hidden=true;$('#mgRun').hidden=false;mgReset();bMg.set(EMPTY,null,{anim:false});$('#mgBar').hidden=!G.g.t;$('#mgBar i').style.width='100%';
+function mgOpen(id){G.g=MG.find(m=>m.id===id);if(!G.g)return;G.ended=true;$('#mgList').hidden=true;$('#mgRun').hidden=false;$('#mgRun').dataset.g=id;mgReset();bMg.set(EMPTY,null,{anim:false});$('#mgBar').hidden=!G.g.t;$('#mgBar i').style.width='100%';
  const best=S.mg[id]||0,X=mgSt(),dy=mgDaily().id===id&&X.dd!==today();
  $('#mgOver').hidden=false;$('#mgOver').innerHTML=`<div class="card mgin" style="--c:${G.g.c}"><div class="mgin-top"><div class="mgd big" data-demo="${id}"></div><div><small>${MGCAT[G.g.cat][0]}${G.g.t?` · ${G.g.t} s`:G.g.lives?' · 3 vidas':''}</small><h2>${G.g.n}</h2><p>${G.g.d}</p></div></div>
  <ol class="mghow">${G.g.how.map(h=>`<li>${h}</li>`).join('')}</ol>
@@ -9844,7 +9844,7 @@ MGRUN.coord=function(){bMg.setFlip(G.flip);$('#bMg').classList.add('nocoord');bM
 /* ---- Clara ou escura ---- */
 MGRUN.color=function(){$('#bMg').classList.add('nocoord','blind');bMg.set(EMPTY,null,{anim:false});
  const nx=()=>{let t;do{t=rnd(allSq())}while(t===G.data.sq);G.data.sq=t;G.hudX=`<div class="prompt">${t}</div>`;mgHud()};
- mgPanel(`<p class="mgq-t">A casa é clara ou escura?</p><div class="row"><button class="btn lg" data-a="l" style="flex:1;background:#f0d9b5;color:#3a2a1a">Clara</button><button class="btn lg" data-a="d" style="flex:1;background:#7a5235;color:#fff">Escura</button></div><p class="mut small" style="margin:8px 0 0">Dica: some a coluna (a=1, b=2…) com a fileira. Soma par: escura.</p>`);
+ mgPanel(`<p class="mgq-t">A casa é clara ou escura?</p><div class="row"><button class="btn lg" data-a="l" style="flex:1"><i class="mgq-c" style="background:#f0d9b5"></i>Clara</button><button class="btn lg" data-a="d" style="flex:1"><i class="mgq-c" style="background:#7a5235"></i>Escura</button></div><p class="mut small" style="margin:8px 0 0">Dica: some a coluna (a=1, b=2…) com a fileira. Soma par: escura.</p>`);
  $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||G.ended)return;const s=G.data.sq,fi=FILES.indexOf(s[0])+1,light=(fi+(+s[1]))%2===1,ok=(b.dataset.a==='l')===light;flashSq(s,ok?'ok':'bad');if(ok)mgOk(1,s);else mgBad(s,`${s}: ${fi}+${s[1]}=${fi+(+s[1])}, ${light?'ímpar, clara':'par, escura'}.`,1);nx()};nx()};
 /* ---- Rota do Cavalo ---- */
 MGRUN.knight=function(){G.lvTxt='Mais peões vigiando casas';
@@ -9945,7 +9945,7 @@ MGRUN.square=function(){G.lvTxt='Casos no limite do quadrado';
    const n=py===1?5:7-py,d=ch(bk,SQ(px,7));est=d-(turn==='b'?n+1:n);if(G.lvl<=2?(est>-2&&est<2):(Math.abs(est)>1&&Math.random()<.75))continue;
    let prom2;try{prom2=solve(pw,bk,wk,turn,{})}catch(e){continue}prom=prom2;catches=!prom;break}
   G.data={pw,bk,wk,turn,catches};const P={[pw]:'wP',[bk]:'bK',[wk]:'wK'};bMg.setFlip(false);bMg.marks={};bMg.arrows=[];bMg.set(mapFen(P,turn),null,{anim:false});
-  mgQ(`<p class="mgq-t">Jogam as <b>${turn==='w'?'brancas':'pretas'}</b>.</p><p style="margin:0 0 8px">O rei preto alcança o peão?</p><div class="row"><button class="btn lg" data-a="1" style="flex:1">${icon('shield')}Pega</button><button class="btn lg gold" data-a="0" style="flex:1">${icon('crown')}Vira dama</button></div>`);
+  mgQ(`<p class="mgq-t">Jogam as <b>${turn==='w'?'brancas':'pretas'}</b>.</p><p style="margin:0 0 8px">O rei preto alcança o peão?</p><div class="row"><button class="btn lg" data-a="1" style="flex:1">${icon('shield')}Pega</button><button class="btn lg" data-a="0" style="flex:1">${icon('crown')}Vira dama</button></div>`);
   $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-a]');const D=G.data;if(!b||!D.pw||G.ended)return;const ok=(b.dataset.a==='1')===D.catches;
    const[px,py]=XY(D.pw),sy=(py===1?2:py)+(D.turn==='w'?1:0),side=XY(D.bk)[0]>=px?1:-1,len=7-sy,m={};for(let y=Math.min(7,sy);y<=7;y++)for(let x=px;Math.abs(x-px)<=len;x+=side)if(x>=0&&x<8)m[SQ(x,y)]='zone';m[D.bk]=ok?'ok':'bad';bMg.marks=m;bMg.render();D.pw=null;
    const why=`${D.catches?'O rei entra no quadrado e pega.':'O rei fica fora do quadrado: o peão corre.'}${D.turn==='w'?' Brancas jogam: conte o quadrado depois do avanço do peão.':' Pretas jogam: o rei ganha um tempo.'}`;
@@ -9958,7 +9958,7 @@ MGRUN.legal=function(){const nx=()=>{if(!mgAlive('legal'))return;let c,mv,legal,
   if(!mv){legal=true;mv=rnd(c.moves({verbose:true}))}
   why=legal?'Lance legal: nada impede.':c.in_check()?'Ilegal: o rei está em xeque e esse lance não resolve.':mv.piece==='k'?'Ilegal: o rei iria para uma casa atacada.':'Ilegal: a peça está cravada, o rei ficaria em xeque.';
   G.data={legal,why,mv};bMg.setFlip(c.turn()==='b');bMg.arrows=[[mv.from,mv.to,'#4f8fd6']];bMg.marks={};bMg.set(c.fen(),null,{anim:false});
-  mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0 0 8px">O lance da seta é permitido?</p><div class="row"><button class="btn pri lg" data-a="1" style="flex:1">${icon('check')}Legal</button><button class="btn red lg" data-a="0" style="flex:1">${icon('x')}Ilegal</button></div>`);
+  mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0 0 8px">O lance da seta é permitido?</p><div class="row"><button class="btn lg" data-a="1" style="flex:1">${icon('check')}Legal</button><button class="btn lg" data-a="0" style="flex:1">${icon('x')}Ilegal</button></div>`);
   $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-a]');const D=G.data;if(!b||!D.mv||G.ended)return;const ok=(b.dataset.a==='1')===D.legal;const to=D.mv.to;D.mv=null;if(ok)mgOk(1,to,D.why);else{bMg.flash();mgBad(to,D.why,1)}setTimeout(nx,ok?500:1500)}};
  mgPanel('');nx()};
 /* ---- Caça aos xeques ---- */
@@ -9974,7 +9974,7 @@ MGRUN.capbr=function(){const LN={ok:['Olho de águia.','Lobo aprova.','Visão de
    const ms=c.moves({verbose:true}).filter(m=>m.from+m.to+(m.promotion||'')!==best&&m.from+m.to!==best.slice(0,4));const tempt=ms.filter(m=>m.captured||/\+/.test(m.san));const pool=tempt.length?tempt:ms;if(pool.length){const m=rnd(pool);alt=m.from+m.to;break}}
   if(!alt)return setTimeout(nx,0);const sw=Math.random()<.5,A=sw?alt:best,B=sw?best:alt;G.data={good:sw?'b':'a',best,fen:c.fen()};bMg.setFlip(c.turn()==='b');bMg.marks={};bMg.badge=null;bMg.set(c.fen(),null,{anim:false});
   bMg.arrows=[[A.slice(0,2),A.slice(2,4),'#f2a33a'],[B.slice(0,2),B.slice(2,4),'#4f8fd6']];bMg.render();
-  mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0 0 8px">Uma seta ganha. Qual é o brilhante?</p><div class="row" style="gap:8px"><button class="btn lg" style="flex:1;background:#f2a33a;color:#1a1208" data-cb="a">Laranja ${esc(san(c.fen(),A))}</button><button class="btn lg" style="flex:1;background:#4f8fd6;color:#fff" data-cb="b">Azul ${esc(san(c.fen(),B))}</button></div>`);
+  mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0 0 8px">Uma seta ganha. Qual é o brilhante?</p><div class="row" style="gap:8px"><button class="btn lg" style="flex:1" data-cb="a" aria-label="Seta laranja"><i class="mgq-c" style="background:#f2a33a"></i>${esc(san(c.fen(),A))}</button><button class="btn lg" style="flex:1" data-cb="b" aria-label="Seta azul"><i class="mgq-c" style="background:#4f8fd6"></i>${esc(san(c.fen(),B))}</button></div>`);
   $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-cb]');const D=G.data;if(!b||D.done||G.ended)return;D.done=1;const ok=b.dataset.cb===D.good;bMg.arrows=[[D.best.slice(0,2),D.best.slice(2,4),'#7cb342']];bMg.badge={sq:D.best.slice(2,4),c:ok?'brilliant':'best'};bMg.render();
    if(ok)mgOk(1,D.best.slice(2,4),rnd(LN.ok));else mgBad(D.best.slice(2,4),`${rnd(LN.bad)} O certo era <b>${esc(san(D.fen,D.best))}</b>.`,1);setTimeout(nx,ok?700:1700)}};
  mgPanel('');nx()};
@@ -12879,6 +12879,8 @@ function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.m
  const sideMin=!mob?0:m==='game'?vis('#postRow')+vis('#liveRow')+vis('#plNav')+vis('#netRow'):m==='an'?(typeof rvSideMin==='function'?rvSideMin():52):m==='lesson'?Math.round(Math.min(230,Math.max(176,H*.31))):0;
  const sw=desk&&m==='an'?Math.round(Math.min(460,Math.max(340,(main.clientWidth-ph)*.36))):0;if(sw)lset(play,'--sw',sw+'px');
  const availW=main.clientWidth-ph-(desk?(sw?sw+24:Math.min(460,Math.max(380,(main.clientWidth-ph)*.32))+28):0),availH=H-pv-(mob?6:0)-sideMin;
+ /* puzzle em pé: fala, dados e botões usam a largura toda; o tabuleiro ocupa a altura que sobra */
+ if(m==='pz'&&mob&&innerHeight>innerWidth){const W=main.clientWidth,mh=col.style.minHeight;lset(col,'width','100%');lset(col,'max-width','none');col.style.minHeight='0';const bs=Math.max(180,Math.min(W,Math.floor(availH-(col.offsetHeight-bw.offsetHeight))));col.style.minHeight=mh;lset(bw,'width',bs+'px');lset(bw,'margin-inline',(W-ph-bs)/2+'px');return}
  for(let pass=0;pass<2;pass++){const other=col.offsetHeight-bw.offsetHeight;let bs=Math.floor(Math.min(availW-ex,availH-other,desk?980:9999));bs=Math.max(bs,mob?180:320);if(B.classList.contains('rv-on')){bs=Math.min(main.clientWidth,Math.floor(availH-54));lset(col,'--rvb',bs+'px');lset(col,'width','100%');break}lset(col,'width',(bs+ex)+'px');lset(col,'max-width','none');
   /* partida em pé: se sobra altura, o tabuleiro vai de borda a borda */
   if(pass&&mob&&m==='game'&&!row&&bs>=Math.floor(availW)&&innerHeight>innerWidth){const W=main.clientWidth;if(availH-other-W>=0){lset(bw,'width',W+'px');lset(bw,'max-width','none');lset(bw,'margin-inline',-(W-bs)/2+'px');B.classList.add('gm-bb')}}}
@@ -15613,7 +15615,7 @@ function sqXY0(sq){const bw=V().querySelector('.boardwrap');const bd=document.ge
 function kingSq(c,col){const B=c.board();for(let r=0;r<8;r++)for(let f=0;f<8;f++){const p=B[r][f];if(p&&p.type==='k'&&p.color===col)return String.fromCharCode(97+f)+(8-r)}return null}
 function fx(clean,last){const fxl=V().querySelector('.pcFx');if(!fxl||!PS.c)return;fxl.innerHTML='';const add=h=>fxl.insertAdjacentHTML('beforeend',h);
  const mate=PS.c.in_checkmate(),me=PS.side,op=me==='w'?'b':'w';let d=0;
- if(last){const p=sqXY(last);add(`<span class="pcTag ok" style="left:${p.x}px;top:${p.y+4}px;--d:${d}ms">${ic('check')}Resolvido</span>`);d+=140}
+ if(last&&clean){const p=sqXY(last);add(`<span class="pcTag ok" style="left:${p.x}px;top:${p.y+4}px;--d:${d}ms">${ic('check')}Resolvido</span>`);d+=140}
  if(mate){const k=kingSq(PS.c,op);if(k){const p=sqXY(k);add(`<span class="pcBadge mate" style="left:${p.x+p.s*.36}px;top:${p.y+p.s*.16}px;--d:${d}ms">#</span><span class="pcTag mate" style="left:${p.x}px;top:${p.y+4}px;--d:${d+60}ms">Xeque-mate</span>`);d+=160}
   const w=kingSq(PS.c,me);if(w){const p=sqXY(w);add(`<span class="pcBadge win" style="left:${p.x+p.s*.36}px;top:${p.y+p.s*.16}px;--d:${d}ms">${ic('crown')}</span><span class="pcTag win" style="left:${p.x}px;top:${p.y+4}px;--d:${d+60}ms">Vencedor</span>`)}}
  typeof fillIcons==='function'&&fillIcons(fxl);
@@ -16275,7 +16277,9 @@ const A4T='dev/lesson-art/tv/';
 /* treinadora em busto, atrás da borda do tabuleiro */
 function a4Bust(){const b=$('#tvBust');if(!b)return;let c=null;try{c=window.bcCoachCurrent&&bcCoachCurrent()}catch(e){}const own=!c||c.id==='coach',src=own?A4T+'lumi.webp':c.src(),im=b.querySelector('img');if(im.getAttribute('src')!==src)im.src=src;b.classList.toggle('rd',!own)}
 /* fala: palavras entram em sequência; textos longos encolhem o busto */
-function a4Words(){const tx=$('#learnCoach .tx');if(!tx)return;const n=tx.textContent.length;$('#a4Co').dataset.len=n>190?'xl':n>112?'l':'m';if(!a4An())return;
+/* a fala inteira cabe no balão: a letra diminui até 13,5 px antes de rolar */
+function a4Cabe(){const c=$('#a4Co'),b=c&&c.querySelector('.cb'),t=b&&b.querySelector('.tx');if(!t)return;c.style.removeProperty('--a4f');let f=parseFloat(getComputedStyle(t).fontSize);while(f>13.5&&b.scrollHeight>b.clientHeight+1)c.style.setProperty('--a4f',(f=Math.max(13.5,f-.5))+'px')}
+function a4Words(){const tx=$('#learnCoach .tx');if(!tx)return;const n=tx.textContent.length;$('#a4Co').dataset.len=n>190?'xl':n>112?'l':'m';requestAnimationFrame(a4Cabe);if(!a4An())return;
  const W=document.createTreeWalker(tx,NodeFilter.SHOW_TEXT),L=[];while(W.nextNode())L.push(W.currentNode);let i=0;const st=Math.min(26,620/Math.max(1,n/6));
  L.forEach(t=>{const f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='tv-w';s.textContent=w;s.style.animationDelay=Math.round(i++*st)+'ms';f.append(s)});t.replaceWith(f)})}
 /* barra do objetivo: o que fazer, o que falta e o resultado do lance */
@@ -17026,8 +17030,8 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 #a4L #learnCoach .cb::before,#a4L #learnCoach .cb::after{display:none!important}
 #a4L #learnCoach .cb::-webkit-scrollbar{display:none}
 #learnRun #a4L #learnCoach .cb .who{display:none!important}
-#a4L #learnCoach .cb .tx,#a4L #learnCoach .cb .tx .sn{display:inline!important;font:500 17px/1.4 var(--font)!important;color:#33302c!important;background:none!important;box-shadow:none!important;-webkit-line-clamp:unset!important;max-height:none!important;overflow:visible!important;opacity:1!important}
-#a4L .a4l-co[data-len=xl] #learnCoach .cb .tx,#a4L .a4l-co[data-len=xl] #learnCoach .cb .tx .sn,#a4L.lo #learnCoach .cb .tx,#a4L.lo #learnCoach .cb .tx .sn{font-size:15px!important;line-height:1.36!important}
+#a4L #learnCoach .cb .tx,#a4L #learnCoach .cb .tx .sn{display:inline!important;font:500 var(--a4f,17px)/1.4 var(--font)!important;color:#33302c!important;background:none!important;box-shadow:none!important;-webkit-line-clamp:unset!important;max-height:none!important;overflow:visible!important;opacity:1!important}
+#a4L .a4l-co[data-len=xl] #learnCoach .cb .tx,#a4L .a4l-co[data-len=xl] #learnCoach .cb .tx .sn,#a4L.lo #learnCoach .cb .tx,#a4L.lo #learnCoach .cb .tx .sn{font-size:var(--a4f,15px)!important;line-height:1.36!important}#learnRun #a4L.lo #learnCoach .cb.cb{padding:8px 12px 9px!important}
 #a4L #learnCoach .cb .tx b{color:#1a1815!important;font-weight:800!important}
 .tv-w{display:inline-block;animation:tvw .36s cubic-bezier(.2,.8,.2,1) both}
 @keyframes tvw{0%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:none}}
@@ -18400,7 +18404,18 @@ html:not(.noanim) .ul-g svg{animation:ulRisca .7s cubic-bezier(.3,.7,.3,1) backw
 .xr-f{display:grid;margin-top:20px;border-top:1px solid #ffffff14}.xr-f>*{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 2px;border:0;border-bottom:1px solid #ffffff0f;background:none;color:#dfe5ec;font:600 15px/1.2 var(--font);text-decoration:none;cursor:pointer}.xr-f svg{width:18px;height:18px;color:#aab6c4}.xr-f [aria-pressed=true] svg{color:#a2dc6c}
 .xr-a header{display:flex;align-items:center;justify-content:space-between;gap:12px}.xr-a h2{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 20px/1.2 var(--font);letter-spacing:-.02em}html body #v-analise .xr-a .btn{height:44px;min-height:44px;margin:0}.xr-b{height:8px;margin:12px 0 10px;border-radius:4px;background:#ffffff14;overflow:hidden}.xr-b i{display:block;height:100%;border-radius:4px;background:#ff8a52;transform:scaleX(0);transform-origin:0 0;transition:transform .3s}.xr-a p{margin:0;font:600 14.5px/1.4 var(--font);font-variant-numeric:tabular-nums}.xr-a .xr-t{margin-bottom:20px;font-weight:500;font-size:13.5px;color:var(--mut)}.xr-a .er{color:#ff968c}
 @media(min-width:1000px){#anProf{max-width:620px}#anProf.res{max-width:none}.xr-d{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 44px;align-items:start}.xr-d>div:last-child>.xr-s:first-child{margin-top:0}}
-@media(max-width:340px){.xr-n b{font-size:22px}.xr-n>div{padding-left:10px}.xr-l{grid-template-columns:20px minmax(0,116px) minmax(0,1fr) 42px}}
+/* resolver puzzle no celular em pé: fala em uma faixa, tabuleiro grande e botões sempre à vista */
+@media(max-width:900px) and (orientation:portrait){
+ #v-puzzles #pcStats .bc-pz-trend{display:none}
+ html body.pzcc #v-puzzles:not(.trail) #pcTop#pcTop{align-items:center;gap:12px;height:80px;min-height:0;margin:0;padding:2px 0 8px}
+ html body.pzcc #v-puzzles #pcTop#pcTop .av{width:52px;height:56px}html body.pzcc #v-puzzles #pcTop#pcTop .av :is(img,.fen){width:52px!important;height:56px!important}
+ html body.pzcc #v-puzzles #pcTop #pcBub#pcBub{padding:0;background:none!important;border:0!important;box-shadow:none!important;border-radius:0}html body.pzcc #v-puzzles #pcStats#pcStats .dl{align-self:center;min-height:0;height:auto;padding:5px 7px}html body.pzcc #v-puzzles #pcTop #pcBub#pcBub::before{display:none}
+ html body.pzcc #v-puzzles #pcBub#pcBub .hd{font-size:17px;margin-bottom:3px}html body.pzcc #v-puzzles #pcBub#pcBub .ms{font-size:14.5px;line-height:1.4}
+ html body.pzcc #v-puzzles:not(.trail) #pcStats#pcStats{margin:10px 0 6px}
+}
+@media(max-width:900px) and (max-height:660px) and (orientation:portrait){html body.pzcc #v-puzzles:not(.trail) #pcStats#pcStats{margin:8px 0 4px}#v-puzzles #pcStats .r2{display:none!important}#pcStats#pcStats .r1{margin:0}}
+.mgq-c{flex:none;width:18px;height:18px;border-radius:4px}
+@media(max-width:340px){#mgOver .seg button{font-size:13px!important;padding:0 4px!important}#mgOver .mghow li{font-size:13.5px!important}#pcAct#pcAct .go{padding:0 6px;font-size:14px}#pcAct#pcAct .go .i{display:none}.xr-n b{font-size:22px}.xr-n>div{padding-left:10px}.xr-l{grid-template-columns:20px minmax(0,116px) minmax(0,1fr) 42px}}
 @media(max-width:340px){.ul{padding:10px}.ul-c{--b:118px;gap:11px}.ul-n{font-size:18px}.hsl-f{grid-template-columns:repeat(4,minmax(0,1fr)) 34px 36px}.im-l{grid-template-columns:minmax(0,1fr) 84px}html body #v-analise .im-c textarea{padding-left:12px}.im-c .im-b{width:38px}.im-s button{padding:0 9px}}
 /* montador de posição: a fileira de peças de cada lado usa a cor das casas e a largura das colunas */
 .mt{--u:41px;width:calc(var(--u)*8);margin:0 auto;display:flex;flex-direction:column;gap:6px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -18658,18 +18673,24 @@ html body #anRun#anRun#anRun #anCoach>img.cobot{width:64px!important;height:64px
 @media(prefers-reduced-motion:reduce){#anCoach.trbot.rvtalk>img.cobot{animation:none}}
 html.noanim #anCoach.trbot.rvtalk>img.cobot{animation:none}
 /* capa do minigame no celular: demonstração grande, passos e Começar no alcance do polegar */
-@media(max-width:700px) and (orientation:portrait) and (min-height:680px){
+@media(max-width:700px) and (orientation:portrait){
  #mgRun:has(#mgOver .mgin) .play{display:flex!important;flex-direction:column!important;gap:0!important;min-height:calc(100dvh - 158px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
  #mgRun:has(#mgOver .mgin) .side{order:-1;margin:0!important;padding:0!important;min-height:0!important}
  #mgRun:has(#mgOver .mgin) #mgBack{margin:0 0 4px -10px;padding:0 10px;height:44px;background:none!important;border:0!important;box-shadow:none!important;color:#aab3c0}
  #mgRun:has(#mgOver .mgin) .play>div:not(.side),#mgRun:has(#mgOver .mgin) .boardwrap,#mgRun:has(#mgOver .mgin) #mgOver{flex:1;display:flex!important;flex-direction:column;width:100%!important;max-width:none!important}
  #mgRun:has(#mgOver .mgin) #mgHud{display:none!important}
  html body #mgOver .card.mgin{flex:1;display:flex;flex-direction:column;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
- #mgOver .mgin-top{display:flex;flex-direction:column;align-items:stretch;gap:18px}
- #mgOver .mgin-top .mgd.big{width:min(62vw,32dvh)!important;height:auto!important;aspect-ratio:1;margin:0 auto}
- #v-minigames #mgOver .mgin-top h2{font-size:24px!important;margin:4px 0 6px}#mgOver .mgin-top p{font-size:15.5px}
+ #mgOver .mgin-top{display:grid;grid-template-columns:min(40vw,21dvh) minmax(0,1fr);align-items:center;gap:16px}
+ #mgOver .mgin-top .mgd.big{width:100%!important;height:auto!important;aspect-ratio:1;margin:0}
+ #mgRun:has(#mgOver .mgin) #mgOver{z-index:auto!important}
+ #v-minigames #mgOver .mgin-top h2{font-size:22px!important;line-height:1.15!important;margin:4px 0 6px}#mgOver .mgin-top p{font-size:14.5px}
  #mgOver .mghow{margin:16px 0 14px}#mgOver .mghow li{font-size:14.5px}
  #mgOver .mgin-md{margin-top:auto}
+ /* durante o jogo: a pergunta e as respostas logo abaixo do tabuleiro, acima do menu */
+ #mgRun:has(#mgOver[hidden]) .side{display:flex!important;flex-direction:column;gap:14px;margin-top:0!important}#mgRun:has(#mgOver[hidden]) #mgBack{order:1}
+ #mgRun:has(#mgOver[hidden]) #mgSide#mgSide{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}#mgRun:has(#mgOver[hidden]) #mgSide .mgsh{display:none}
+ #mgSide .mgq-t{margin:0 0 2px!important;font-size:16px!important}#mgSide .mgq>p{font-size:14.5px}#mgSide .mgq .btn{min-height:52px;margin:0}#mgSide .mgq .row{flex-wrap:nowrap}#mgSide .mgq .row .btn{min-width:0;padding-inline:6px}
+ #mgRun:is([data-g=color],[data-g=square],[data-g=legal],[data-g=checks],[data-g=capbr],[data-g=queen]):has(#mgOver[hidden]) .boardwrap{width:min(100%,calc(100dvh - 366px))!important;margin-inline:auto!important}
 }
 /* Damas no celular: a fala do adversário numa linha só, para Desfazer e Desistir caberem na tela */
 @media(max-width:700px) and (orientation:portrait){
@@ -18883,7 +18904,7 @@ html body .tp-a .btn{flex:1;min-height:48px!important;margin:0;border:0!importan
 html body .tp-a .btn.pri{background:var(--ac-pri,#d4451f)!important}
 html body .tp-a .btn:active{transform:scale(.98)}
 /* evolução */
-.ev,.wk,.ms{padding:26px 0 0}
+#v-inicio :is(.ev,.wk,.ms){padding:26px 0 0}
 .ev-t{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 0;border-bottom:1px solid #ffffff1a}
 .ev-t button{position:relative;display:grid;gap:3px;justify-items:start;min-width:0;padding:6px 6px 12px 0;border:0;background:none;color:#aab4c1;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ev-t button::after{content:'';position:absolute;left:0;right:14px;bottom:-1px;height:3px;border-radius:2px;background:transparent;transition:background .15s}
