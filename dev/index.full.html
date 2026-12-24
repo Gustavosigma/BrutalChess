@@ -8412,7 +8412,7 @@ function pzMove(f,t,p){const exp=PS.sol[PS.step];const c2=new Chess(PS.c.fen());
   pzCoach.say(rnd(['Não é esse. Observe as peças do adversário.','Quase. Comece por xeques e capturas.','Não funciona. Tente outra ideia.']),'s','bad');
   {const c0=PS.c;setTimeout(()=>{if(PS.c!==c0)return;bPz.badge=null;const h=PS.c.history({verbose:true}),l=h[h.length-1];bPz.set(PS.c.fen(),l&&[l.from,l.to]);PS.busy=false},800)}}}
 /* caminho dos puzzles: 6 fases de 24 puzzles; depois da última, modo livre. O total resolvido (S.ps) continua contando */
-const PZF={N:24,L:[['Campos do Vale','P'],['Bosque do Rio','N'],['Cânion Rubro','B'],['Picos Nevados','R'],['Templo das Nuvens','Q'],['Mar de Estrelas','K']]};PZF.T=PZF.N*PZF.L.length;
+const PZF={V:['','Seu peão vira cavalo','Seu cavalo vira bispo','Seu bispo vira torre','Sua torre vira dama','Sua dama vira rei'],N:24,L:[['Campos do Vale','P'],['Bosque do Rio','N'],['Cânion Rubro','B'],['Picos Nevados','R'],['Templo das Nuvens','Q'],['Mar de Estrelas','K']]};PZF.T=PZF.N*PZF.L.length;
 const pzFase=ps=>{ps=Math.max(0,+ps||0);const fim=ps>=PZF.T,k=Math.min(PZF.L.length-1,Math.floor(ps/PZF.N));return {k,fim,nome:PZF.L[k][0],peca:PZF.L[k][1],i:fim?PZF.N:ps%PZF.N,txt:fim?'Modo livre':`Fase ${k+1} de ${PZF.L.length}`}};
 function pzRate(score){const R=PS.p[2],e=1/(1+10**((R-S.pr)/400)),K=S.ps+S.pf<30?40:20,d=K*(score-e);S.pr=Math.max(400,S.pr+d);S.prMax=Math.max(S.prMax||0,S.pr);S.prh.push(Math.round(S.pr));S.prh=S.prh.slice(-200);PS.delta=d;save();pzStats();floatTxt($('#pzRating'),(d>0?'+':'')+Math.round(d),d>0?'var(--g)':'var(--red)')}
 function pzRevFens(){const p=PS.p,own=p[4]==='mine';const c=new Chess(p[0]);const L=[{fen:p[0],last:null}];p[1].split(' ').forEach(u=>{const m=c.move(uciObj(u));if(m)L.push({fen:c.fen(),last:[m.from,m.to],san:m.san})});return L}
@@ -14247,7 +14247,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
  const load=()=>ld||(ld=new Promise(ok=>{if(window.Trilha2D)return ok(1);const s=document.createElement('script');s.src=(document.getElementById('tr2dSrc')||{}).href||'dev/trilha2d.js';s.onload=()=>ok(1);s.onerror=()=>{ld=null;s.remove();ok(0)};document.head.appendChild(s)}));
  /* amigos: foto na casa em que cada um parou (dados de window.FRT, módulo Amigos) */
  function amigos(){let F=[];const m=new Map();try{F=window.FRT?window.FRT():[]}catch(e){}
-  F.forEach(x=>{const i=Math.max(0,Math.min(TOT-1,+x.ps||0)),a=m.get(i),nm=x.n||x.u||'?';if(a){a.q++;a.n+=', '+nm}else m.set(i,{id:x.id,n:nm,q:1,h:x.av&&typeof avImg==='function'?avImg(x.av,'n',''):`<b>${esc((nm+'')[0].toUpperCase())}</b>`})});return m}
+  F.forEach(x=>{/* quem ainda não resolveu nada não entrou no caminho */if(!(+x.ps>0))return;const i=Math.min(TOT-1,+x.ps),a=m.get(i),nm=x.n||x.u||'?';if(a){a.q++;a.n+=', '+nm}else m.set(i,{id:x.id,n:nm,q:1,h:x.av&&typeof avImg==='function'?avImg(x.av,'n',''):`<b>${esc((nm+'')[0].toUpperCase())}</b>`})});return m}
  const conta=(q,d)=>{const e=box.querySelector('.tr-st .d'),b=box.querySelector('.tr-bar i');if(e)e.textContent=q+' de '+PZF.N;if(b)b.style.width=q/PZF.N*100+'%'};
  function draw(){const n=Math.min(TOT,S.ps||0),tk=++DRAWN,mob=innerWidth<981,bar=$('#bar');HOP=0;
   /* leituras de layout primeiro, escritas depois */
@@ -14268,15 +14268,16 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   const cor=(k,c)=>{box.style.setProperty('--fb',c.b);box.style.setProperty('--fg',c.g);const t=box.querySelector('.tr-top');t.firstChild.textContent=c.n;t.lastChild.textContent='Fase '+(k+1)+' de 6'};
   load().then(r=>{if(tk!==DRAWN||!vp.isConnected||!view.classList.contains('trail'))return;
    if(!r){sc.innerHTML='<p class="tr-off">O caminho não carregou. Você pode resolver normalmente.</p>';return}
-   W2=window.Trilha2D(sc,{n:from,pin:Math.min(TOT-1,from),w:vp.clientWidth,h:vp.clientHeight,calm:RM.matches,amigos:amigos(),fase:cor,tocar:go,amigo:id=>{try{snd('click')}catch(_){}window.frOpen&&window.frOpen(id)}});
+   /* sem tamanho ainda (troca rápida de aba): espera a tela assentar */if(vp.clientWidth<80||vp.clientHeight<80)return trailResize();
+   W2=window.Trilha2D(sc,{n:from,pin:Math.min(TOT-1,from),w:vp.clientWidth,h:vp.clientHeight,calm:RM.matches,abre:keep==null&&from===n,amigos:amigos(),peca:k=>hmPc(PZF.L[k][1]),fase:cor,tocar:go,amigo:id=>{try{snd('click')}catch(_){}window.frOpen&&window.frOpen(id)}});
    W2._n=n;W2._w=box.clientWidth;if(keep!=null)W2.poeY(keep);
    const lg=()=>{if(HOP||!W2)return;const v=!W2.longe();if(bk.hidden!==v)bk.hidden=v};sc.addEventListener('scroll',lg,{passive:true});lg();
    bk.onclick=()=>{snd('click');bk.hidden=true;W2.vai()};
    if(from<n)avanca(from,n,tk,W2)})}
- /* avanço: a casa afunda e ganha o visto, a torre salta; no fim da fase as 24 casas fazem uma onda */
+ /* avanço: a casa afunda e ganha o visto, a peça salta; no fim da fase as 24 casas fazem uma onda e a peça sobe de posto */
  async function avanca(from,n,tk,w){HOP=1;const ok=()=>tk===DRAWN&&w===W2&&view.classList.contains('trail')&&!view.hidden,nap=ms=>new Promise(r=>setTimeout(r,ms));await nap(420);
   for(let i=from;i<n&&ok();i++){const big=(i+1)%PZF.N===0,F=pzFase(i+1);conta(big?PZF.N:F.i);try{hap&&hap(big?'win':'tap')}catch(e){}
-   if(big){const s=document.createElement('div');s.className='tr-win';s.setAttribute('role','status');s.innerHTML=`<b>${F.fim?'Caminho completo':`Fase ${(i+1)/PZF.N} completa`}</b><span>${F.fim?'O modo livre está aberto':'Agora<br>'+F.nome}</span>`;box.querySelector('.tr-top').appendChild(s);await w.festa(Math.floor(i/PZF.N));s.classList.add('out');setTimeout(()=>s.remove(),300);if(!ok())break;if(F.fim)break;conta(0)}
+   if(big){const s=document.createElement('div');s.className='tr-win';s.setAttribute('role','status');s.innerHTML=`<b>${F.fim?'Caminho completo':`Fase ${(i+1)/PZF.N} completa`}</b><span>${F.fim?'O modo livre está aberto':PZF.V[F.k]}</span>`;box.querySelector('.tr-top').appendChild(s);await w.festa(Math.floor(i/PZF.N));s.classList.add('out');setTimeout(()=>s.remove(),300);if(!ok())break;if(!F.fim)conta(0)}
    await w.passo(i,()=>{try{snd('move')}catch(e){}});await nap(120)}
   const r=HOP===2;HOP=0;if((r||n>=TOT)&&ok())draw()}
  window.trFr=()=>{if(W2&&!HOP&&view.classList.contains('trail')&&!view.hidden)W2.amigos(amigos())};
@@ -17849,31 +17850,28 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 #pzTrail .tr-cta button:focus-visible,#pzTrail .tr-bk2:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(hover:hover){#pzTrail .tr-go:hover{background:#F7C450}}
 @media(min-width:981px){#pzTrail{max-width:1180px;border-radius:14px}#pzTrail .tr-ft{display:grid;grid-template-columns:1fr 420px;grid-template-rows:auto auto;gap:0 28px;align-items:center;padding:14px 20px 20px}#pzTrail .tr-cta{grid-area:1/2/3/3}#pzTrail .tr-bar{margin:11px 0 0}}
-/* cenário */
+/* cenário: estrada em curva regular sobre camadas chapadas */
 .t2{position:relative;width:100%;overflow:hidden}.t2 .q-fa{position:absolute;left:0;right:0;overflow:hidden;contain:strict}.t2 .q-in{position:absolute;top:0;width:360px;height:0;transform-origin:0 0}
-.t2 .q-df{position:absolute;width:0;height:0}.t2 .q-bo{position:absolute;left:0;top:-1px}.t2 svg{display:block;overflow:visible}
-.t2 .q-in>*{position:absolute}.t2 .q-o{pointer-events:none}.t2 .q-pq{position:absolute;width:0;height:0}.t2 .q-pq div{transform-origin:0 0}
-.t2 .q-ca{width:60px;height:74px;padding:0;border:0;background:none;color:inherit;font:700 17px/1 var(--wm)}.t2 button.q-ca{cursor:pointer}
-.t2 .q-ck{fill:none;stroke:#F2C14E;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
-.t2 .q-ft{position:absolute;left:8px;top:9.500px;width:44px;height:41px;overflow:hidden;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);color:#26343a}.t2 .q-ft img{width:100%;height:100%;object-fit:cover;display:block}
-.t2 .q-ca em{position:absolute;right:0;top:2px;padding:3px 5px;border-radius:7px;background:#F2B632;color:#2A1E05;font:800 11px/1 var(--font)}
-.t2 button.q-ca:focus-visible,.t2 .q-to:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12px}
-.t2 .q-to{left:0;top:0;width:0;height:0;cursor:pointer}.t2 .q-to>*{position:absolute}.t2 .q-so{left:-17px;top:-12px}.t2 .q-vo{transform-origin:0 0}.t2 .q-id{position:absolute;transform-origin:50% 100%}
-.t2 .q-ve,.t2 .q-fg{transform-origin:50% 100%}.t2 .q-lz{opacity:.15}.t2 .q-nu{opacity:.1;left:0}
-.t2 .q-fu,.t2 .q-ar{pointer-events:none;opacity:0}
+.t2 svg{display:block;overflow:visible}.t2 .q-in>*,.t2 .q-vi>*,.t2 .q-fr>*,.t2 .q-es>*{position:absolute}.t2 .q-vi,.t2 .q-fr{left:0;top:0;width:0;height:0}.t2 .q-vi{z-index:1}.t2 .q-fr{z-index:2}.t2 .q-es{left:0;width:0;height:0}
+.t2 .q-nm{width:0;height:0;pointer-events:none}.t2 .q-nm>*{position:absolute;transition:opacity .2s}.t2 .q-nm b{left:-24px;top:-12px;width:48px;text-align:center;font:700 16.5px/24px var(--wm);letter-spacing:-.01em}
+.t2 .q-nm svg{left:-11px;top:-9px;opacity:0}.t2 .q-nm path{fill:none;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
+.t2 .q-nm[data-s=si] b,.t2 .q-nm[data-s=at] b{opacity:0}.t2 .q-nm[data-s=si] svg{opacity:1}
+.t2 .q-am{width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer}.t2 .q-am span{display:grid;place-items:center;width:32px;height:32px;margin:6px;border-radius:50%;overflow:hidden;background:#EDE6D8;color:#26343a;box-shadow:0 0 0 3px var(--fb);font:800 14px/1 var(--wm)}.t2 .q-am img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.t2 .q-am em{position:absolute;right:-4px;top:0;padding:3px 5px;border-radius:7px;background:#EDE6D8;color:#26343a;font:800 11px/1 var(--font)}
+.t2 .q-cx{pointer-events:none;opacity:0}.t2 .q-on2{width:60px;height:60px;margin:-30px 0 0 -30px;border:3px solid;border-radius:50%;pointer-events:none;opacity:0}
+.t2 .q-to{left:0;top:0;width:0;height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.t2 .q-to::before{content:'';position:absolute;left:-34px;top:-58px;width:68px;height:88px}.t2 .q-to>*{position:absolute}
+.t2 .q-so{left:-23px;top:2px;width:46px;height:20px;border-radius:50%;background:#000;opacity:.3}.t2 .q-vo{width:0;height:0}.t2 .q-id{position:absolute;left:-27px;bottom:-21px;width:54px;transform-origin:50% 92%}.t2 .q-id svg{width:54px;height:auto}
+.t2 .q-am:focus-visible,.t2 .q-to:focus-visible::before{outline:3px solid #fff;outline-offset:2px;border-radius:14px}.t2 .q-to:focus-visible{outline:0}
+.t2 .q-ar{pointer-events:none;opacity:0}
 /* movimento: só transform e opacity, e só na fase que está na tela */
-.t2 .q-on .q-ve{animation:t2ve 3.6s ease-in-out infinite alternate}.t2 .q-on .q-fg{animation:t2fg .52s ease-in-out infinite alternate}.t2 .q-on .q-nv{animation:t2nv 1.75s ease-in-out infinite alternate}
-.t2 .q-on .q-gi{animation:t2gi 7s linear infinite}.t2 .q-on .q-lz{animation:t2lz .9s ease-in-out infinite alternate}.t2 .q-on .q-nu{animation:t2nu 46s linear infinite alternate}
-.t2 .q-on .q-fu{animation:t2fu 3.3s linear infinite}.t2 .q-on .q-neve,.t2 .q-on .q-folha{animation:t2ne 30s linear infinite}.t2 .q-on .q-folha svg{animation:t2gi 5s linear infinite}.t2 .q-on .q-folha svg{transform-origin:50% 50%}
-.t2 .q-on .q-po{animation:t2po 20s linear infinite}.t2 .q-on .q-estrela{animation:t2es 3s ease-in-out infinite alternate}
-.t2 .q-to:not(.q-mv) .q-id{animation:t2id 3s linear infinite}
-@keyframes t2ve{from{transform:skewX(-2.6deg)}to{transform:skewX(2.6deg)}}@keyframes t2fg{from{transform:skewX(-5deg) scaleY(.95)}to{transform:skewX(5deg) scaleY(1.1)}}
-@keyframes t2nv{from{transform:translateY(-10px)}to{transform:translateY(-2px)}}@keyframes t2gi{to{transform:rotate(360deg)}}@keyframes t2lz{from{opacity:.12}to{opacity:.19}}
-@keyframes t2nu{to{transform:translateX(190px)}}@keyframes t2fu{0%{opacity:0;transform:none}12%{opacity:.45}100%{opacity:0;transform:translate(14px,-42px) rotate(50deg) scale(1.9)}}
-@keyframes t2ne{0%{opacity:0;transform:none}4%{opacity:.7}25%{transform:translate(14px,272px)}50%{transform:translate(-8px,544px)}75%{transform:translate(12px,816px)}96%{opacity:.7}100%{opacity:0;transform:translate(0,1090px)}}
-@keyframes t2po{0%{opacity:0;transform:none}12%,85%{opacity:.5}100%{opacity:0;transform:translate(190px,-14px)}}@keyframes t2es{from{opacity:.2}to{opacity:.95}}
-@keyframes t2id{0%,88%,100%{transform:none}94%{transform:translateY(-5px)}}
-.t2.q-calm *{animation:none!important}.t2.q-calm .q-estrela{opacity:.6}
+.t2 .q-on .q-neve,.t2 .q-on .q-folha{animation:t2ne 30s linear infinite}.t2 .q-on .q-folha svg{animation:t2gi 6s linear infinite;transform-origin:50% 50%}.t2 .q-on .q-po{animation:t2po 20s linear infinite}.t2 .q-on .q-estrela{animation:t2es 3s ease-in-out infinite alternate}
+.t2 .q-cv .q-cx{animation:t2cv 3.6s linear infinite}.t2 .q-to:not(.q-mv) .q-id{animation:t2id 3.6s ease-in-out infinite}.t2 .q-to:not(.q-mv) .q-so{animation:t2so 3.6s ease-in-out infinite}
+@keyframes t2cv{0%,8%{opacity:0}16%{opacity:.3}34%,100%{opacity:0}}
+@keyframes t2id{0%,6%{transform:none}10%{transform:scale(1.06,.93)}19%{transform:translateY(-11px) scale(.97,1.04)}28%{transform:scale(1.05,.95)}35%,100%{transform:none}}@keyframes t2so{0%,8%,28%,100%{transform:none}19%{transform:scale(.78)}}
+@keyframes t2gi{to{transform:rotate(360deg)}}
+@keyframes t2ne{0%{opacity:0;transform:none}4%{opacity:.6}25%{transform:translate(14px,272px)}50%{transform:translate(-8px,544px)}75%{transform:translate(12px,816px)}96%{opacity:.6}100%{opacity:0;transform:translate(0,1090px)}}
+@keyframes t2po{0%{opacity:0;transform:none}12%,85%{opacity:.45}100%{opacity:0;transform:translate(190px,-14px)}}@keyframes t2es{from{opacity:.15}to{opacity:.8}}
+.t2.q-calm *{animation:none!important}.t2.q-calm .q-estrela{opacity:.5}
 /* Puzzles: modos e painel */
 .bc-pz-modes button{display:grid!important;gap:3px;justify-items:start;width:100%;min-height:60px;padding:10px 2px!important;border:0!important;border-bottom:1px solid var(--ac-ln)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ink);text-align:left;font:600 16px/1.3 var(--font);cursor:pointer}
 .bc-pz-modes button:last-child{border-bottom:0!important}

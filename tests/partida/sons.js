@@ -7,7 +7,7 @@ const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS 
  const b=await chromium.launch({args:['--autoplay-policy=user-gesture-required']});
  const abre=async(set,vp)=>{const c=await b.newContext({viewport:vp||{width:390,height:844},hasTouch:!vp,isMobile:!vp,deviceScaleFactor:process.env.SHOT?2:1});
   await c.addInitScript(set=>{if(!localStorage.brutalchess2)localStorage.brutalchess2=JSON.stringify(Object.assign({acct:1,tour:1,name:'Teste'},set?{set}:{}))},set);
-  const p=await c.newPage();p.erros=[];p.pedidos=[];/* a trilha de puzzles falha ao abrir sem altura (trilha2d.js, cor): defeito dela, fora deste teste */p.on('pageerror',e=>/trilha2d\.js/.test(e.stack||'')||p.erros.push(String(e.stack||e).slice(0,400)));p.on('request',r=>/\.mp3/.test(r.url())&&p.pedidos.push(r.url().replace(BASE,'')));
+  const p=await c.newPage();p.erros=[];p.pedidos=[];p.on('pageerror',e=>p.erros.push(String(e.stack||e).slice(0,400)));p.on('request',r=>/\.mp3/.test(r.url())&&p.pedidos.push(r.url().replace(BASE,'')));
   p.ev=x=>p.evaluate(x=>window.__ev(x),x);await p.goto(BASE+'/#jogar');await p.waitForTimeout(2500);return p};
  const p=await abre();
  ok('nada toca antes do primeiro toque',!p.pedidos.length&&!await p.ev('NAT.k'),p.pedidos.join());

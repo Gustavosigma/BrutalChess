@@ -1,0 +1,30 @@
+/* Caminho dos Puzzles: curva regular, peça no centro da casa, avanço, troca de fase e troca rápida de aba.
+   Uso: NODE_PATH=$(npm root -g) node tests/puzzles/caminho.js [url] */
+const {chromium}=require('playwright');const BASE=process.argv[2]||'http://localhost:8080';let falhas=0;
+const ok=(n,c,x='')=>{if(!c)falhas++;console.log(c?'PASS':'FAIL',n,c?'':x)};
+(async()=>{const b=await chromium.launch(),erros=[];
+ const abre=async(w,h,ps,aba='puzzles')=>{const m=w<=900,c=await b.newContext({viewport:{width:w,height:h},hasTouch:m,isMobile:m,serviceWorkers:'block'});await c.route(u=>!/^(localhost|127\.)/.test(u.hostname),r=>r.abort());
+  await c.addInitScript(ps=>{if(!localStorage.brutalchess2)localStorage.brutalchess2=JSON.stringify({acct:1,tour:1,name:'G',cr:1000,ps,trLast:ps,pr:1300})},ps);const p=await c.newPage();p.on('pageerror',e=>erros.push(w+'x'+h+' '+(e.stack||e)));
+  const ev=x=>p.evaluate(x=>{const r=window.__ev(x);return r&&r.nodeType?null:r},x),ate=async(x,ms=15000)=>{for(const t=Date.now();Date.now()-t<ms;await p.waitForTimeout(60))if(await p.evaluate(x).catch(()=>0))return true;throw Error(w+'x'+h+' não chegou em '+x)};
+  await p.goto(BASE+'/#'+aba);if(!m&&aba==='puzzles'){const q=p.getByRole('button',{name:'Ver trilha'});await q.waitFor();await q.click()}if(aba==='puzzles'){await ate("!!document.querySelector('.t2 .q-to')");await p.waitForTimeout(900)}return{p,ev,ate,c}};
+ /* centro de cada casa montada, na ordem do caminho */
+ const casas=p=>p.evaluate(()=>[...document.querySelectorAll('.t2 .q-es')].map(e=>[...e.querySelectorAll('.q-nm')].map(n=>{const r=n.getBoundingClientRect();return[r.left,r.top]})));
+ const forma=async(w,h,ps)=>{const e=await abre(w,h,ps),r=w+'x'+h,F=(await casas(e.p)).filter(f=>f.length===24);
+  const d=F.flatMap(f=>f.slice(1).map((q,i)=>Math.hypot(q[0]-f[i][0],q[1]-f[i][1]))),mn=Math.min(...d),mx=Math.max(...d);ok(r+' casas do mesmo tamanho',F.length&&mx/mn<1.06,mn+' a '+mx);
+  const g=F.flatMap(f=>f.slice(2).map((q,i)=>{const a=Math.atan2(f[i+1][1]-f[i][1],f[i+1][0]-f[i][0]),z=Math.atan2(q[1]-f[i+1][1],q[0]-f[i+1][0]);return Math.abs(Math.atan2(Math.sin(z-a),Math.cos(z-a)))}));ok(r+' curva sem quina',Math.max(...g)<.75,Math.max(...g));
+  const X=F.flat().map(q=>q[0]),meio=await e.p.evaluate(()=>{const v=document.querySelector('.tr-vp').getBoundingClientRect();return[v.left,v.right]});ok(r+' curva simétrica e dentro da tela',Math.abs((Math.min(...X)+Math.max(...X))/2-(meio[0]+meio[1])/2)<2&&Math.min(...X)-meio[0]>30,[Math.min(...X),Math.max(...X),...meio].join());
+  const t=await e.p.evaluate(ps=>{const v=document.querySelector('.tr-vp').getBoundingClientRect(),a=document.querySelector('.t2 .q-id svg').getBoundingClientRect(),z=document.querySelector('.t2 .q-vz path:last-child').getBoundingClientRect();return{cx:(a.left+a.right)/2-(z.left+z.right)/2,w:a.width,h:a.height,vis:a.top>=v.top&&a.bottom<=v.bottom,pe:a.bottom<=z.bottom+2&&a.bottom>z.top}},ps);
+  ok(r+' peça grande, no centro da casa e à vista',Math.abs(t.cx)<9&&t.w>=40&&t.vis&&t.pe,JSON.stringify(t));
+  ok(r+' nada solto no cenário',await e.p.evaluate(()=>![...document.querySelectorAll('.t2 .q-o,.t2 image,.t2 [class*=obj]')].length));ok(r+' sem rolagem lateral',await e.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));ok(r+' abrir não muda o progresso',await e.ev('S.ps')===ps);await e.c.close()};
+ const avanca=async()=>{const e=await abre(360,711,14),pos=()=>e.p.evaluate(()=>document.querySelector('.t2 .q-to').style.transform),a=await pos();
+  await e.p.evaluate(()=>{window.__ev('S.ps=15');document.querySelector('#pzToTrail').click()});await e.ate("document.querySelector('.tr-st .d').textContent==='15 de 24'");await e.p.waitForTimeout(1900);
+  ok('peça anda uma casa ao resolver',a!==await pos()&&await e.p.evaluate(()=>document.querySelectorAll('.t2 .q-es')[0]&&[...document.querySelectorAll('.t2 .q-nm[data-s=at] b')].map(b=>b.textContent).join()==='16'),await e.p.evaluate(()=>[...document.querySelectorAll('.t2 .q-nm[data-s=at] b')].map(b=>b.textContent).join()));
+  ok('casa resolvida ganha o visto',await e.p.evaluate(()=>document.querySelectorAll('.t2 .q-nm[data-s=si]').length)===15);
+  {const r=await (await e.p.$('.t2 .q-id svg')).boundingBox();await e.p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2)}await e.p.waitForTimeout(400);ok('tocar na peça abre o puzzle',!await e.p.evaluate(()=>document.querySelector('#v-puzzles').classList.contains('trail')));await e.c.close()};
+ const fase=async()=>{const e=await abre(393,782,23),arte=()=>e.p.evaluate(()=>document.querySelector('.t2 .q-id').innerHTML.replace(/k2\d+/g,'')),a=await arte();await e.p.evaluate(()=>{window.__ev('S.ps=24');document.querySelector('#pzToTrail').click()});
+  await e.ate("document.querySelector('.tr-win')");ok('fim de fase diz no que a peça vira',/peão vira cavalo/.test(await e.p.innerText('.tr-win')));await e.ate("/Bosque/.test(document.querySelector('.tr-top b').textContent)");await e.p.waitForTimeout(1200);ok('peça sobe de posto na fase nova',a!==await arte());await e.c.close()};
+ /* entrar e sair da aba antes de a tela ter tamanho */
+ const troca=async()=>{const e=await abre(360,711,30,'inicio');await e.ate("typeof window.__ev==='function'");const n=erros.length;for(let i=0;i<7;i++){await e.p.evaluate(()=>{location.hash='puzzles'});await e.p.waitForTimeout([0,20,60,120,200,320,10][i]);await e.p.evaluate(i=>{location.hash=['inicio','jogar','aulas'][i%3]},i);await e.p.waitForTimeout([30,0,90,10,150,0,40][i])}
+  await e.p.evaluate(()=>{location.hash='puzzles'});await e.ate("!!document.querySelector('.t2 .q-to')");ok('trocar de aba depressa não quebra o caminho',erros.length===n,erros.slice(n).join(' | ').slice(0,300));await e.c.close()};
+ for(const L of [[()=>forma(360,711,2),()=>forma(320,568,40),()=>forma(1366,640,80),troca],[()=>forma(430,870,143),()=>forma(360,711,0),avanca,fase]])await Promise.all(L.map(f=>f().catch(x=>ok('sem travar',false,x.message.split('\n')[0]))));
+ ok('sem erros de JavaScript',!erros.length,erros.join(' | ').slice(0,600));await b.close();process.exit(falhas?1:0)})();
