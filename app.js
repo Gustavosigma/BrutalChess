@@ -9184,59 +9184,58 @@ const ic=n=>`<svg class="i" data-i="${n}"></svg>`;
 /* ===== /rest_ui (js) ===== */
 /*==JG:BEGIN==*/
 const TN={1:'Bala',3:'Blitz',5:'Blitz',10:'Rápida'};
-/* peças de Jogar, no estilo 2D comum do app: silhuetas das aulas com luz, face, sombra seguindo a forma, espessura e sombra no chão.
-   w = claras, b = escuras do tabuleiro, g = escuras dos cartões; M = cavalo virado para a direita. Tons: luz, face, sombra, lado */
-const JGC={w:['#fbf9f5','#efe8db','#dfd2b8','#b9a67f'],b:['#46545f','#2b3640','#1d262e','#0f151a'],g:['#63727f','#46525f','#343e48','#222930']},JGS={};
-function jgPc(k,c){const q=k+c;if(JGS[q])return JGS[q];const[l,m,d,e]=JGC[c],K=k==='M'?'N':k,D=`<path d="${A4PZ[K]}"${k==='M'?' transform="matrix(-1 0 0 1 100 0)"':''}/>`,B=`<path d="${A4BS}"/>`,g=(f,x,y,z)=>`<g fill="${f}" transform="translate(${x} ${y})">${z}</g>`,sb=K==='N'?24:19;
- return JGS[q]='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 134"><clipPath id="p">${D}</clipPath><clipPath id="b">${B}</clipPath><path d="M10 116h80a6 6 0 0 1 6 6v3a6 6 0 0 1-6 6H18a8 8 0 0 1-8-8Z" opacity=".3"/>${g(e,0,8,B)}${g(e,0,4,B)}${g(l,0,0,B)}<g clip-path="url(#b)">${g(m,3,2,B)}${g(d,46,5,B)}</g>${g(l,0,0,D)}<g clip-path="url(#p)">${g(m,4,3,D)}${g(d,sb,2,D)}</g><path d="M27 95h46l3 7H24Z" fill="${e}"/>${K==='N'?`<circle cx="${k==='M'?57:43}" cy="33" r="3.200" fill="${e}"/>`:''}</svg>`)}
-const jgI=(k,c,cls='',st='')=>`<img class="${cls}" style="${st}" src="${jgPc(k,c)}" alt="" draggable="false">`;
-/* tabuleiro deitado, de frente e sem ponto de fuga: u = coluna 0..8, t = fileira 0..8 a partir do fundo */
-const jgP=(u,t)=>[180+(u-4)*39,90+t*17.5,1];
-const jgCell=(f,r)=>`M${24+f*39} ${90+r*17.5}h39v17.500h-39Z`;
-function jgScene(){let A='',B='';for(let r=0;r<8;r++)for(let f=0;f<8;f++)(f+r)%2?B+=jgCell(f,r):A+=jgCell(f,r);
- const R=(x,y,w,h,c,r=0,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"${o}/>`,far=(k,x,y,z)=>`<path d="${A4PZ[k]}" transform="translate(${x} ${y}) scale(${z})"/>`;
- return `<svg class="jg-sv" viewBox="-140 0 640 262" aria-hidden="true">${R(-140,0,640,262,'#0d1217')}<g fill="#171d24">${far('R',-128,-10,1.5)}${far('B',-40,12,1.3)}${far('N',190,-14,1.3)}${far('K',268,-38,1.7)}${far('Q',378,-22,1.55)}</g>
- ${R(-140,126,640,136,'#1d252d')}${R(-140,126,640,4,'#2a343e')}${R(16,88,328,166,'#000',6,' opacity=".3"')}${R(16,83,328,164,'#151b21',6)}${R(16,83,328,153,'#3a4652',6)}
- <path d="${A}" fill="#c6b89c"/><path d="${B}" fill="#5c6b78"/><path class="jg-hl" fill="#e39a4a"/></svg>`}
-/* partida de verdade no tabuleiro: Morphy, Paris, 1858 (casas já resolvidas, sem gerar lances a cada passo) */
-const JGG='e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8 d7b8 d1d8'.split(' ');
-const JG={t:0,i:0,on:null,vis:true};
 const jgCalm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||S.set.anim===false;
-const jgT=q=>{const f=q.charCodeAt(0)-97,r=8-q[1],[x,y,k]=jgP(f+.5,r+.62);return{x:x-19,y:y-43,z:r*2,k}},jgCss=o=>`translate(${o.x}px,${o.y}px) scale(${o.k})`;
-function jgPut(q,k,c){const e=document.createElement('img');e.src=jgPc(k,c);e.alt='';e.className='jg-p';e.draggable=false;const t=jgT(q);e.style.transform=jgCss(t);e.style.zIndex=t.z;e._t=t;e._k=k;JG.el.append(e);JG.on[q]=e}
-function jgMv(i){const m=JGG[i];return[m.slice(0,2),m.slice(2)]}
-function jgReset(to){const M={};[...'abcdefgh'].forEach((f,j)=>{const k='RNBQKBNR'[j];M[f+1]=[k,'w'];M[f+2]=['P','w'];M[f+7]=['P','b'];M[f+8]=[k,'b']});JG.i=0;JG.on={};JG.el.textContent='';for(;JG.i<to;JG.i++){const[a,b]=jgMv(JG.i);M[b]=M[a];delete M[a]}for(const q in M)jgPut(q,...M[q]);jgHl(null)}
-function jgHl(m){const h=JG.box.querySelector('.jg-hl');if(h)h.setAttribute('d',m?m.map(q=>jgCell(q.charCodeAt(0)-97,8-q[1])).join(''):'')}
-function jgGo(a,b,hop){const e=JG.on[a];if(!e)return;const x=JG.on[b];if(x){x.animate([{opacity:1},{opacity:0,transform:jgCss({...x._t,y:x._t.y-12})}],{duration:260,delay:240,fill:'forwards'}).onfinish=()=>x.remove()}
- const s=e._t,t=jgT(b),up=hop?22:7;e.style.zIndex=Math.max(s.z,t.z)+(hop?16:0);e.style.transform=jgCss(t);e.animate([{transform:jgCss(s)},{transform:jgCss({x:(s.x+t.x)/2,y:(s.y+t.y)/2-up,k:(s.k+t.k)/2})},{transform:jgCss(t)}],{duration:560,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{e.style.zIndex=t.z};e._t=t;delete JG.on[a];JG.on[b]=e}
-function jgStep(){clearTimeout(JG.t);if(!JG.el||!JG.el.isConnected||!document.body.classList.contains('phub'))return;if(document.hidden||!JG.vis){JG.t=setTimeout(jgStep,900);return}
- if(JG.i>=JGG.length){JG.el.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).onfinish=()=>{if(!JG.el)return;JG.el.getAnimations().forEach(a=>a.cancel());jgReset(0);JG.el.animate([{opacity:0},{opacity:1}],{duration:400});JG.t=setTimeout(jgStep,1500)};return}
- const m=jgMv(JG.i++),e=JG.on[m[0]];jgGo(m[0],m[1],e&&e._k==='N');jgHl(m);if(m[0]==='e1')jgGo('a1','d1');
- if(JG.i===JGG.length){const k=JG.on.e8;setTimeout(()=>k.isConnected&&k.animate([{transform:jgCss(k._t)},{transform:jgCss({...k._t,x:k._t.x+4})+' rotate(82deg)'}],{duration:620,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'}),700)}
- JG.t=setTimeout(jgStep,JG.i>=JGG.length?4200:1350)}
+/* a cena é um relógio de xadrez: a peça salta, cai no próprio botão e passa a vez; o campo claro corre para o lado de quem joga.
+   O tempo escolhido troca a cor, a peça e o ritmo. Por tempo: fundo, campo da vez, corpo do relógio, botões, peça, pausa entre lances (ms) */
+const JGR={1:['#4a1d15','#67291c','#8b4030','#b5644f','N',260],3:['#4d2f0b','#6d4310','#94621f','#c08a3e','B',560],5:['#152f2b','#20473f','#38685c','#5c907f','R',900],10:['#15304a','#1f4666','#35678c','#5d92b6','K',1350]};
+const JG={t:0,c:0,box:null,vis:true,vez:0,s:[0,0],m:10,i:0};
+const jgTx=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return`${s/60|0}:${String(s%60).padStart(2,'0')}`};
+/* a da esquerda é a sua e olha para o adversário */
+const jgPec=(k,l)=>`<i></i><div class="jr-p"><svg viewBox="0 0 100 134">${K2D.peca(k,50,122,116,l?'#303c48':K2D.C2.creme,{semchao:1,vira:!l&&k==='N'})}</svg></div>`;
+const jgCena=()=>`<i class="jr-v"></i><div class="jg-st"><div class="jr-l e"></div><div class="jr-l d"></div><div class="jr-c"><b></b><i></i><b></b></div></div>`;
+function jgMos(){JG.box.querySelectorAll('.jr-c b').forEach((b,l)=>{const t=jgTx(JG.s[l]);if(b.textContent!==t)b.textContent=t})}
+function jgZera(){JG.s=[JG.m*6e4,JG.m*6e4];jgMos()}
+function jgPara(){clearTimeout(JG.t);clearInterval(JG.c)}
+/* troca o tempo: as peças descem, as novas sobem e o relógio volta ao início */
+function jgTempo(m,i,ja){const R=JGR[m]||JGR[10],b=JG.box;if(!b)return;jgPara();JG.m=m;JG.i=i;JG.vez=0;b.dataset.vez=0;['--r0','--r1','--r2','--r3'].forEach((v,j)=>b.style.setProperty(v,R[j]));jgZera();
+ b.querySelectorAll('.jr-l').forEach((e,l)=>{const v=e.querySelector('.jr-p'),poe=()=>{e.innerHTML=jgPec(R[4],l);jgCalm()||e.lastChild.animate([{transform:'scale(.7,0)'},{transform:'scale(.95,1.08)',offset:.6},{transform:'none'}],{duration:420,delay:l*70,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'})};
+  if(!v||ja||jgCalm())poe();else v.animate([{transform:'none'},{transform:'scale(.7,0)'}],{duration:150,easing:'ease-in',fill:'forwards'}).onfinish=poe});
+ if(!jgCalm())JG.t=setTimeout(jgLance,ja?1100:800),JG.c=setInterval(jgTique,250)}
+function jgTique(){if(document.hidden||!JG.vis)return;JG.s[JG.vez]-=250;jgMos()}
+const jgOk=()=>JG.box&&JG.box.isConnected&&document.body.classList.contains('phub');
+function jgLance(){clearTimeout(JG.t);if(!jgOk())return jgPara();if(document.hidden||!JG.vis){JG.t=setTimeout(jgLance,700);return}
+ const l=JG.vez,p=JG.box.querySelectorAll('.jr-p')[l],g=l?-4:4;if(!p)return;
+ p.animate([{transform:'none',easing:'ease-out'},{transform:'scale(1.06,.92)',offset:.24,easing:'cubic-bezier(.2,.7,.4,1)'},{transform:`translateY(-24px) rotate(${g}deg) scale(.97,1.04)`,offset:.66,easing:'cubic-bezier(.6,0,.9,.6)'},{transform:'none'}],{duration:460}).onfinish=()=>{if(!jgOk())return;
+  p.animate([{transform:'none'},{transform:'scale(1.07,.91)',offset:.3},{transform:'none'}],{duration:300,easing:'ease-out'});JG.s[l]+=JG.i*1000;JG.vez=1-l;JG.box.dataset.vez=JG.vez;jgMos();if(Math.min(...JG.s)<JG.m*3e4)jgZera();JG.t=setTimeout(jgLance,JGR[JG.m][5]+260)}}
 function jgFit(){const b=JG.box;if(b&&b.isConnected&&b.clientWidth)b.style.setProperty('--k',Math.min(1.3,b.clientWidth/360))}
 addEventListener('resize',jgFit);
-function jgStart(h){clearTimeout(JG.t);JG.box=h.querySelector('.jg-sc');JG.el=h.querySelector('.jg-ps');jgFit();jgReset(8);if(JG.io)JG.io.disconnect();JG.io=new IntersectionObserver(L=>{JG.vis=L[L.length-1].isIntersecting});JG.io.observe(JG.box);if(!jgCalm())JG.t=setTimeout(jgStep,1100)}
-/* quem aparece no cartão dos bots: o último e os próximos do seu nível, só retratos em alta */
-function rivals(){try{const r=(window.muxNextBot&&muxNextBot().B.e)||S.cr||400,L=BOTS.filter(b=>b.e&&b.id!=='coach'&&BCHD[b.id]&&BCHD[b.id].length>1&&b.id!=='l_npc').sort((a,b)=>Math.abs(a.e-r)-Math.abs(b.e-r)).slice(0,3),h=(S.botHist||[])[0],l=h&&botById(h.b);if(l&&BCHD[l.id]&&l.id!=='custom'&&!L.some(b=>b.id===l.id))L[2]=l;return L}catch(e){return[]}}
-/* cada cartão mostra uma situação de xadrez que explica o modo, sobre a mesma mesa */
-const jgMesa=(n,l,w,h,y,H)=>{let a='',b='';for(let i=0;i<l;i++)for(let j=0;j<n;j++)(i+j)%2?b+=`M${j*w} ${y+i*h}h${w}v${h}h${-w}Z`:a+=`M${j*w} ${y+i*h}h${w}v${h}h${-w}Z`;return `<path d="M0 ${y-5}h${n*w}v${H}H0Z" fill="#3a4652"/><path d="${a}" fill="#c6b89c"/><path d="${b}" fill="#4a5966"/><path d="M0 ${y+l*h}h${n*w}v12H0Z" fill="#151b21"/>`};
-const jgBase=n=>`<svg class="ms" viewBox="0 0 ${n*32} 47" preserveAspectRatio="none">${jgMesa(n,2,32,15,5,42)}</svg>`;
-const JGA={
- fr:()=>jgBase(5)+jgI('M','w','a')+jgI('N','g','b'),
- link:()=>`${jgBase(5)}${jgI('K','w','a')}<i class="dt"><u></u><u></u><u></u><u></u></i>${jgI('K','g','b')}`,
- 960:()=>jgBase(5)+['B','R','K','N','Q'].map((k,j)=>jgI(k,'w','s'+j)).join(''),
- tor:()=>{const b=(x,y,w,f,l,d)=>`<path d="M${x} ${y}h${w}V47H${x}Z" fill="${d}"/><path d="M${x} ${y}h${w}v7H${x}Z" fill="${l}"/><path d="M${x} ${y+7}h${w-7}V47H${x}Z" fill="${f}"/>`;return `${jgBase(5)}<svg class="pd" viewBox="0 0 132 47">${b(3,24,42,'#3a4652','#4d5c6a','#2a343e')}${b(87,30,42,'#3a4652','#4d5c6a','#2a343e')}${b(43,10,46,'#46525f','#63727f','#343e48')}</svg>${jgI('R','g','p2')}${jgI('N','g','p3')}${jgI('Q','w','p1')}`},
- arena:()=>{const d=(x,y,c,k='')=>{const[l,m,f,e]=JGC[c],E=(y,c)=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="7" fill="${c}"/>`,t=y+7;return `<g class="${k}"><path d="M${x-17} ${t}a17 7 0 0 0 34 0v4a17 7 0 0 1-34 0Z" opacity=".3"/><path d="M${x-17} ${y}v7a17 7 0 0 0 34 0v-7Z" fill="${e}"/>${E(y,l)}<path d="M${x-15.5} ${y+2.8}A17 7 0 0 0 ${x+17} ${y}a17 7 0 0 0-9-6.200Q${x+14} ${y+4} ${x-15.5} ${y+2.8}Z" fill="${m}"/><ellipse cx="${x}" cy="${y}" rx="10" ry="3.900" fill="${f}"/><ellipse cx="${x}" cy="${y+1}" rx="9" ry="3" fill="${m}"/></g>`};
-  return `<svg viewBox="0 0 168 88">${jgMesa(4,3,42,22,14,79)}${d(63,21,'b')}${d(21,43,'b')}${d(105,43,'b','ct')}${d(63,65,'w','hp')}${d(147,65,'w')}${d(147,58,'w')}</svg>`}};
+/* cartões: um objeto em cada um e só um se mexe por vez, entre os que estão à vista */
+const JGV=new Set;let jgVt=0,jgVi=-1;
+function jgVai(c){const o=c.querySelector('.jg-o');if(!o||jgCalm())return;if(c.dataset.k==='960')return jgSorteia(o);c.classList.remove('vai');void c.offsetWidth;c.classList.add('vai')}
+/* Xadrez 960: a fita corre e para em outra peça */
+function jgSorteia(o){const f=o.querySelector('.jr-f');if(f.getAnimations().length)return;const L='KQRBNP'.replace(o.dataset.p,''),n=[0,0,0].map((_,j)=>L[(Math.random()*L.length|0)]);n[1]=n[1]===n[2]?L[(L.indexOf(n[2])+1)%L.length]:n[1];f.innerHTML=[o.dataset.p,...n].map(k=>hmPc(k)).join('');o.dataset.p=n[2];
+ f.animate([{transform:'none'},{transform:'translateY(-75%)'}],{duration:1050,easing:'cubic-bezier(.3,.9,.3,1)'}).onfinish=()=>{f.innerHTML=hmPc(o.dataset.p)}}
+function jgRoda(){clearTimeout(jgVt);if(!jgOk())return;if(!document.hidden&&JGV.size){const L=[...JG.box.parentNode.querySelectorAll('.jg-c[data-k]')].filter(c=>JGV.has(c));if(L.length)jgVai(L[jgVi=(jgVi+1)%L.length])}jgVt=setTimeout(jgRoda,1700)}
+function jgStart(h){jgPara();JG.box=h.querySelector('.jg-sc');jgFit();jgTempo(tc[0],tc[1],1);if(JG.io)JG.io.disconnect();JGV.clear();JG.io=new IntersectionObserver(L=>L.forEach(e=>{if(e.target===JG.box)JG.vis=e.isIntersecting;else JGV[e.intersectionRatio>.7?'add':'delete'](e.target)}),{threshold:[0,.7,1]});JG.io.observe(JG.box);h.querySelectorAll('.jg-c[data-k]').forEach(c=>JG.io.observe(c));clearTimeout(jgVt);if(!jgCalm())jgVt=setTimeout(jgRoda,2200)}
+/* quem aparece no cartão dos bots: o próximo desafio, ou o mais perto do seu nível com retrato em alta */
+function rival(){try{const ok=b=>b&&b.e&&b.id!=='coach'&&b.id!=='l_npc'&&BCHD[b.id]&&BCHD[b.id].length>1,n=window.muxNextBot&&muxNextBot().B;if(ok(n))return n;const r=(n&&n.e)||S.cr||400;return BOTS.filter(ok).sort((a,b)=>Math.abs(a.e-r)-Math.abs(b.e-r))[0]}catch(e){}}
+/* o objeto de cada modo */
+const jgElo=(x,c,k)=>{const r=(y,w,q,o='')=>`<rect x="${x}" y="${y}" width="50" height="30" rx="15" fill="none" stroke="${q}" stroke-width="${w}"${o}/>`;return`<g class="${k}">${r(29,10,K2D.tom(c,-20))}${r(24,10,c)}${r(22.500,2.500,K2D.tom(c,8))}</g>`};
+const jgDisco=(y,c,k)=>{const E=(y,rx,ry,q)=>`<ellipse cx="50" cy="${y}" rx="${rx}" ry="${ry}" fill="${q}"/>`,L=K2D.tom(c,-19),d=K2D.tom(c,-8),u=K2D.tom(c,7);return`<g class="${k}"><path d="M8 ${y}v13a42 17 0 0 0 84 0v-13Z" fill="${L}"/>${E(y,42,17,u)}${E(y+1.5,42,15.5,c)}${E(y,27,10.5,d)}${E(y+2,25.5,8.7,c)}</g>`};
+const JGO={
+ fr:()=>hmPc('N'),
+ link:()=>`<svg viewBox="0 0 100 84"><g transform="rotate(-32 50 42)">${jgElo(6,'#EFE8DB','ea')}${jgElo(44,'#7f909f','eb')}<path d="M41 24a15 15 0 0 1 15 15" fill="none" stroke="#EFE8DB" stroke-width="10"/></g></svg>`,
+ 960:()=>`<span class="jr-f">${hmPc('B')}</span>`,
+ tor:()=>hmPc('Q','#f0b13a'),
+ arena:()=>`<svg viewBox="0 0 100 78"><ellipse cx="52" cy="58" rx="43" ry="17" fill="#000" fill-opacity=".28"/>${jgDisco(42,'#55636f','da')}${jgDisco(24,'#EFE8DB','db')}</svg>`};
 function build(){const S0=document.getElementById('playSetup');if(!S0)return;let h=document.getElementById('playHub');if(!h){h=document.createElement('div');h.id='playHub';S0.prepend(h)}
  const nb=(typeof BOTS!=='undefined'&&BOTS.length)||0;let n=2;
- const card=(k,t,s)=>`<button type="button" class="jg-c c-${k==='960'?'x960':k}" data-k="${k}" style="--n:${n++}"><span class="jg-x"><b>${t}</b><small>${s}</small></span><span class="jg-a" aria-hidden="true">${JGA[k]()}</span></button>`;
- h.innerHTML=`<section class="jg-sc" style="--n:0"><div class="jg-st">${jgScene()}<div class="jg-ps" aria-hidden="true"></div></div><div class="jg-tt"><h2>Partida online</h2><p>Contra outra pessoa</p></div></section>
+ const card=(k,t,s,w)=>`<button type="button" class="jg-c c-${k==='960'?'x960':k}${w?' w':''}" data-k="${k}" style="--n:${n++}"><span class="jg-x"><b>${t}</b><small>${s}</small></span><span class="jg-o"${k==='960'?' data-p="B"':''} aria-hidden="true">${JGO[k]()}</span></button>`,R=rival();
+ h.innerHTML=`<section class="jg-sc" style="--n:0" data-vez="0"><div class="jg-cn" aria-hidden="true">${jgCena()}</div><h2>Online</h2></section>
  <section class="jg-on" style="--n:1"><div class="jg-tc" role="group" aria-label="Tempo">${TC.map(([m,i,t])=>{const on=tc[0]===m&&tc[1]===i;return `<button type="button" data-tc="${m},${i}" class="${on?'on':''} t${m}" aria-pressed="${on}"><b>${t}</b><small>${TN[m]}</small></button>`}).join('')}</div>
  <button type="button" id="phGo">Jogar</button></section>
- <section class="jg-g"><div class="jg-c c-bots w" style="--n:${n++}"><button type="button" class="jg-all" data-k="bots" aria-label="Ver os ${nb} bots"></button><span class="jg-x"><b>Bots</b><small>${nb} adversários</small></span><span class="jg-a">${rivals().map((b,j)=>`<button type="button" data-bot="${b.id}" style="--j:${j}" aria-label="Jogar contra ${esc(b.n)}, ${b.e}">${bcBotPortrait(b.id)}<small>${b.e}</small></button>`).join('')}</span></div>
- ${card('fr','Amigo','Desafie pelo @')}${card('link','Sala por link','Convide no WhatsApp')}${card('960','Xadrez 960','Peças sorteadas')}${card('tor','Torneios','Arenas e eventos')}${card('arena','Damas e mais','Outros jogos').replace('class="jg-c','class="jg-c w')}</section>`;
+ <section class="jg-g"><div class="jg-c c-bots w" style="--n:${n++}"><button type="button" class="jg-all" data-k="bots" aria-label="Ver os ${nb} bots"></button><span class="jg-x"><b>Bots</b><small>${nb} adversários</small></span>${R?`<button type="button" class="jg-r" data-bot="${R.id}" aria-label="Jogar contra ${esc(R.n)}, ${R.e}">${bcBotPortrait(R.id)}<small>${esc(R.n)} <b>${R.e}</b></small></button>`:''}</div>
+ ${card('fr','Amigo','Desafie pelo @')}${card('link','Sala por link','Envie o convite')}${card('960','Xadrez 960','Peças sorteadas')}${card('tor','Torneios','Arenas e eventos')}${card('arena','Damas e mais','Outros jogos',1)}</section>`;
  typeof fillIcons==='function'&&fillIcons(h);jgStart(h)}
 function show(on){if(on&&live())on=false;if(on&&window.innerWidth>=900){document.body.classList.remove('phub');window.pmSet&&pmSet('on');return}if(on){const qm=document.querySelector('#qmX');if(qm)qm.click();else if(NET.searching){NET.searchToken++;NET.searching=false;netClose()}try{typeof stopSearch==='function'&&stopSearch()}catch(e){}const dlg=document.querySelector('.modalbg:has(.onm)');if(dlg)dlg.querySelector('[data-close]')?.click();matchWait(false);document.body.classList.remove('pm-on');const setup=document.getElementById('playSetup'),playing=document.getElementById('playLive');if(setup)setup.hidden=false;if(playing)playing.hidden=true}document.body.classList.toggle('phub',!!on);if(on){build();window.scrollTo(0,0)}}
 window.playHub=show;
@@ -9244,7 +9243,7 @@ function leave(){document.body.classList.remove('phub')}
 document.addEventListener('click',e=>{
  const nav=e.target.closest('.nav[data-v="jogar"],a[href="#jogar"].nav');
  if(nav){window.__phNext=1;if(location.hash==='#jogar')setTimeout(()=>show(true),0);return}
- const t=e.target.closest('#playHub [data-tc]');if(t){tc=t.dataset.tc.split(',').map(Number);try{localStorage.setItem('bc_phtc',JSON.stringify(tc))}catch(x){}document.querySelectorAll('#playHub [data-tc]').forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-pressed',b===t)});snd&&snd('click');return}
+ const t=e.target.closest('#playHub [data-tc]');if(t){tc=t.dataset.tc.split(',').map(Number);try{localStorage.setItem('bc_phtc',JSON.stringify(tc))}catch(x){}document.querySelectorAll('#playHub [data-tc]').forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-pressed',b===t)});jgTempo(tc[0],tc[1]);snd&&snd('click');return}
  const bt=e.target.closest('#playHub [data-bot]');if(bt){snd&&snd('click');leave();window.scrollTo(0,0);pmSet('bots');muxPick(bt.dataset.bot,1);return}
  if(e.target.closest('#phGo')){snd&&snd('click');leave();window.scrollTo(0,0);pmSet('on');if(window.ONLP)ONLP.tc=tc.slice();setTimeout(()=>{window.on2Go&&on2Go([tc[0]*60,tc[1]])},30);return}
  const r=e.target.closest('#playHub [data-k]');if(r){snd&&snd('click');const k=r.dataset.k;
