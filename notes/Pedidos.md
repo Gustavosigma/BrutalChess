@@ -484,3 +484,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 24/12 Jogar: o relógio joga uma abertura real (`JGA`), com pausa entre os lances; cartão Bots com trio/dupla/um só (`JGT`), troca a cada 7 s; 960 sem caixa escura; um tom por cartão. Teste: tests/partida/jogar.js
 - 24/12 Dama, bispo e rei redesenhados em `A4PZ` (anel e saia comuns, corte do bispo menor).
 - 24/12 Duelo (`vsIntro`): faixa com os dois retratos (até 136 px), sem tabuleiro próprio; abre e mostra o da partida. 1,6 s, toque pula. Teste: tests/partida/duelo.js
+- 24/12 Início: frase troca sozinha a cada 20 s (`HMT`), toque não muda; 70 frases novas em `HMSG.forte`. Teste: tests/geral/frases.js
+- 24/12 Revisão: no celular o tabuleiro vai de borda a borda (`body.rv-on`, `--rvb`), texto do treinador inteiro; resumo com ícone em coluna própria; fim de partida com até 4 colunas iguais (ícone, número, nome), brilhante primeiro e depois por quantidade; avisos amarelos saíram de cima da revisão; no PC baixo a fala do Fenrir não cobre mais o gráfico. Teste: tests/analysis/revisao.js
