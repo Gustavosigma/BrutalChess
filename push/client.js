@@ -235,10 +235,19 @@
       return true;
     } catch { return false; }
   }
-  const send = path => async (toUid, text) => {
+  const send = path => async (toUid, text, t) => {
     if (!endpoint() || !authUser() || !UID_RE.test(String(toUid || ''))) return false;
-    try { return await api(path, text ? { toUid, text: String(text).slice(0, 500) } : { toUid }); } catch { return false; }
+    try { return await api(path, text ? { toUid, text: String(text).slice(0, 500), ...(t ? { t } : {}) } : { toUid }); } catch { return false; }
   };
+  /* Chat ticks. delivered: newest message of mine that reached this friend's device. received: tells the sender it got here. */
+  async function delivered(toUid) {
+    if (!endpoint() || !authUser() || !UID_RE.test(String(toUid || ''))) throw new Error('push_not_configured');
+    return +(await api('/delivered', { toUid })).t || 0;
+  }
+  async function received(fromUid, t) {
+    if (!endpoint() || !authUser() || !UID_RE.test(String(fromUid || ''))) return false;
+    return api('/received', { fromUid, t }).then(() => true, () => false);
+  }
   const validPeerId = value => /^brutalchess-u-[a-z0-9_]{3,16}-[a-z0-9]{8,16}$/.test(String(value || ''));
   async function createChallenge(toUid, peerId, tc = 0, inc = 0, fromName = '') {
     if (!endpoint() || !authUser() || !UID_RE.test(String(toUid || '')) || !validPeerId(peerId)) throw new Error('challenge_unavailable');
@@ -308,7 +317,7 @@
     } catch {}
   }
   window.BCPush = {
-    photo, clear,
+    photo, clear, delivered, received,
     enable, unregister, status, kind, permission, opted, activate, createChallenge, listChallenges, challengeStatus, acceptChallenge, declineChallenge, cancelChallenge,
     sendMessage: send('/message'), sendChallenge: send('/challenge'), sendAccepted: send('/accepted'), sendRequest: send('/request'),
     test: () => api('/test', {}),

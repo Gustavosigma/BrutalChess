@@ -211,6 +211,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 24/12 02:10 Tela de duelo contra o bot: menos exagerada, retratos grandes demais perdem qualidade, tabuleiro deve ser o mesmo da partida
 - [x] 24/12 Análise › Raio-X: entrada, andamento e resultado no desenho da aba Partida
 - [x] 24/12 Varredura no modo mobile: Aulas, Perfil, Torneios, Amigos, Arcade, Assistir, Ajustes, Puzzles
+- [x] 24/12 Dono: chat com dois traços quando a mensagem chega no celular da pessoa, mesmo com o app fechado (hoje só muda ao visualizar).
 - [x] 24/12 12:20 Feed de atividade "mil vezes mais bonito, legal e interativo" (print do Chess.com)
 - [x] 24/12 Bots com braço cortado (Moai etc.); aparência nova de Napoleão, Einstein e Sherlock; dama menos cabeçuda e bispo melhor; telas dos bots mais limpas e fáceis de ver
 - [x] 24/12 12:37 Feed "porcaria, gigantesco, ícones feios": só a atividade da própria pessoa, lista compacta, sem peça/avatar, Perfil igual

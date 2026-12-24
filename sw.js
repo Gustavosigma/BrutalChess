@@ -20,9 +20,12 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  e.respondWith(caches.match(r).then(hit=>{if(hit&&/^\?v=[0-9a-f]{8}$/.test(u.search))return hit;const net=fetch(r).then(x=>{void store(r,x,u);return x}).catch(()=>hit);return hit||net}))});
 /* Web Push (FCM): avisos de amigos com o site fechado. O trecho da mensagem só chega para o amigo que a recebeu. */
 const PHOTO=/^https:\/\/brutalchess-push\.rutal-hess-repo\.workers\.dev\/photo\/[A-Za-z0-9_-]{1,128}\/[a-f0-9]{24}$/;
+/* confirma ao remetente que a mensagem chegou neste aparelho, mesmo com o site fechado */
+const RECEIPT=/^https:\/\/brutalchess-push\.rutal-hess-repo\.workers\.dev\/photo\/[A-Za-z0-9_-]{1,128}\/[a-f0-9]{24}\?r=[A-Za-z0-9_.-]{1,200}$/;
 const APP=new URL('./',self.registration.scope).href;
 self.addEventListener('push',e=>{let p={};try{p=e.data?e.data.json():{}}catch(x){}const d=p.data||{},n=p.notification||{};
  if(!/^(message|challenge|accepted|request|test)$/.test(d.type||''))return;
+ if(RECEIPT.test(d.receipt||''))e.waitUntil(fetch(d.receipt,{mode:'no-cors',credentials:'omit',cache:'no-store'}).catch(()=>{}));
  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{
   /* com o app visível, ele mesmo mostra o aviso (sem duplicar) */
   const live=list.find(c=>c.visibilityState==='visible'&&c.url.startsWith(APP));if(live&&d.type!=='test'){live.postMessage({bcPush:d});return}

@@ -14329,7 +14329,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
 .am-m{position:relative;display:flex;flex-direction:column;align-items:flex-start;max-width:min(80%,420px);margin-top:8px}.am-m.cont{margin-top:2px}.am-m.out{align-self:flex-end;align-items:flex-end}
 .am-b{position:relative;padding:7px 10px 6px 12px;border-radius:18px;background:#262f3b;color:#e9eef5;font:500 14.5px/1.4 var(--font);white-space:pre-wrap;overflow-wrap:anywhere;-webkit-touch-callout:none}
 .am-m.tail:not(.out) .am-b{border-bottom-left-radius:6px}.am-m.out .am-b{background:#cc4a25;color:#fff}.am-m.out.tail .am-b{border-bottom-right-radius:6px}.am-m.cont:not(.out) .am-b{border-top-left-radius:6px}.am-m.out.cont .am-b{border-top-right-radius:6px}
-.am-meta{display:inline-flex;align-items:center;gap:3px;float:right;margin:7px 0 -3px 10px;font:600 10.5px/1 var(--font);color:#ffffff80;font-variant-numeric:tabular-nums;white-space:nowrap}.am-meta svg{width:14px;height:14px}.am-meta .rd{color:#fff}.am-m:not(.out) .am-meta{color:#8d97a5}
+.am-meta{display:inline-flex;align-items:center;gap:3px;float:right;margin:7px 0 -3px 10px;font:600 10.5px/1 var(--font);color:#ffffff80;font-variant-numeric:tabular-nums;white-space:nowrap}.am-meta svg{width:14px;height:14px}.am-m.out .am-meta .dl{color:#ffffffc4}.am-m.out .am-meta .rd{color:#a6ebff}.am-m.out .am-meta :is(.rd,.dl) svg{stroke-width:2.8}.am-m:not(.out) .am-meta{color:#8d97a5}
 .am-m.jumbo .am-b{background:none!important;padding:0 2px;font-size:46px;line-height:1.12}.am-m.jumbo.n2 .am-b{font-size:40px}.am-m.jumbo.n3 .am-b{font-size:34px}.am-m.jumbo .am-meta{float:none;display:flex;justify-content:flex-end;margin:2px 0 0;color:#8d97a5}
 .am-m.pend .am-meta{color:#ffffffb3}.am-m.fail .am-b{background:#5a2a22}.am-fail{display:inline-flex;align-items:center;gap:5px;min-height:32px;margin-top:2px;padding:0 4px;border:0;background:none;color:#ff9b8a;font:650 12px/1 var(--font);cursor:pointer}.am-fail svg{width:14px;height:14px}
 .am-ch-card{display:flex;align-items:center;gap:8px}.am-ch-card svg{width:18px;height:18px}
@@ -14466,10 +14466,10 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   const me=JSON.stringify([S.uname,S.name,S.avatar,!!(PL.net&&!PL.over)&&typeof NETX!=='undefined'&&NETX.code||'']);if(cl()&&me!==lastMe){if(lastMe)pub(true);lastMe=me}},2000);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)rtOff();else rtOn()});
  async function load(){const c=cl();if(!c){rtOff();render();return}
-  rtOn();if(RT.ready){await Promise.race([RT.ready,new Promise(r=>setTimeout(r,8000))]);await RT.work;render();return}
+  rtOn();if(RT.ready){await Promise.race([RT.ready,new Promise(r=>setTimeout(r,8000))]);await RT.work;live();return}
   /* reserva: sem os listeners, lê uma vez */
   try{const [fr,inq,outq]=await Promise.all([c.db.collection('fr').where('m','array-contains',c.id).get(),c.db.collection('freq').where('to','==',c.id).get(),c.db.collection('freq').where('f','==',c.id).get()]);const D=q=>q.docs.map(d=>Object.assign({id:d.id},d.data()));RT.id=c.id;RT.fr=D(fr);RT.req=D(inq);RT.out=D(outq);await rtApply()}catch(e){A.err=1}
-  render()}
+  live()}
  function requestError(e){const code=String(e&&e.code||e&&e.message||'').toLowerCase();if(code.includes('permission-denied'))return'O Firestore recusou o pedido (permission-denied). As regras de amizade publicadas não permitem esta operação.';if(code.includes('unauthenticated'))return'Sua sessão da conta expirou. Entre novamente e tente de novo.';if(code.includes('unavailable')||code.includes('deadline-exceeded'))return'O Firebase está temporariamente indisponível. Confira a internet e tente novamente.';if(code.includes('failed-precondition'))return'O Firebase precisa de uma configuração de índice para esta consulta.';return'Falha do Firebase: '+clip(code||'erro desconhecido',80)+'. Tente de novo.'}
  async function remoteRelationship(c,uid){const [friends,sent,received]=await Promise.all([
    c.db.collection('fr').where('m','array-contains',c.id).get(),
@@ -14634,10 +14634,15 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   const nearBottom=()=>box.scrollHeight-box.scrollTop-box.clientHeight<80;
   const toBottom=smooth=>{box.scrollTo({top:box.scrollHeight,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});ch.unseen=0;jump.hidden=true};
   const typing=()=>{const ty=+ch.peer.ty||0;return ty>Date.now()-7000&&ty>ch.lastIn};
+  /* entregue: o aparelho da pessoa confirma ao servidor de avisos, mesmo com o app fechado. Só pergunta enquanto a última mensagem minha está com um traço */
+  const dl=()=>+(S.chd||{})[id]||0,DLW=[1200,1500,2500,4000,8000,15000,30000,60000];let dlT=0,dlN=0;
+  const dlMine=()=>Math.max(0,...ch.msgs.filter(m=>m.f===c.id&&!m.pend).map(m=>+m.t||0));
+  function dlAsk(reset){if(reset)dlN=0;clearTimeout(dlT);const P=window.BCPush;if(!P?.delivered||document.hidden||!el.isConnected||dlMine()<=Math.max(dl(),+ch.peer.rd||0))return;
+   dlT=setTimeout(async()=>{let t=-1;try{t=await P.delivered(id)}catch(e){}if(!el.isConnected||A.chatClose!==close)return;if(t<0)dlN=DLW.length;else if(t>dl()){(S.chd=S.chd||{})[id]=t;saveLocal();paint()}dlAsk()},reset===2?0:DLW[Math.min(dlN++,DLW.length-1)])}
   function head(){const pr=ch.prof||p,on=isOn(pr);st.className=typing()?'ty':on?'on':'';st.textContent=typing()?'digitando…':pr.g&&on?'Jogando agora':on?'Online agora':ago(pr.t)}
   function msgHtml(m,prev,next){const me=m.f===c.id,dk=dayOf(m.t),cont=prev&&prev.f===m.f&&m.t-prev.t<180e3&&dayOf(prev.t)===dk,tail=!next||next.f!==m.f||next.t-m.t>=180e3||dayOf(next.t)!==dk,x=String(m.x||''),isCh=x.startsWith(CHAL),big=isCh?0:bigEmoji(x);
-   const state=m.fail?'fail':m.pend?'pend':me&&(+ch.peer.rd||0)>=m.t?'read':'sent';
-   const tick=!me?'':state==='pend'?`<span title="Enviando" aria-label="Enviando">${icon('clock')}</span>`:state==='fail'?'':state==='read'?`<span class="rd" title="Lida" aria-label="Lida">${icon('check-check')}</span>`:`<span title="Enviada" aria-label="Enviada">${icon('check')}</span>`;
+   const state=m.fail?'fail':m.pend?'pend':me&&(+ch.peer.rd||0)>=m.t?'read':me&&dl()>=m.t?'got':'sent';
+   const tick=!me?'':state==='pend'?`<span title="Enviando" aria-label="Enviando">${icon('clock')}</span>`:state==='fail'?'':state==='read'?`<span class="rd" title="Lida" aria-label="Lida">${icon('check-check')}</span>`:state==='got'?`<span class="dl" title="Entregue" aria-label="Entregue">${icon('check-check')}</span>`:`<span title="Enviada" aria-label="Enviada">${icon('check')}</span>`;
    const rx={};for(const[u,e]of Object.entries(m.r||{}))if(typeof e==='string'&&e)(rx[e]=rx[e]||[]).push(u);
    const body=isCh?`<span class="am-ch-card">${icon('swords')}Convite de partida</span>`:esc(clip(x,500));
    return`<div class="am-m${me?' out':''}${cont?' cont':''}${tail?' tail':''}${big?' jumbo n'+big:''}${state==='pend'?' pend':''}${state==='fail'?' fail':''}" data-id="${esc(m.id)}"><div class="am-b">${body}<span class="am-meta"><time datetime="${new Date(m.t).toISOString()}">${hm(m.t)}</time>${tick}</span></div>${Object.keys(rx).length?`<div class="am-rx">${Object.entries(rx).map(([e,us])=>`<button type="button" data-rx="${e}" class="${us.includes(c.id)?'mine':''}" aria-label="${e} ${us.length}${us.includes(c.id)?', sua reação':''}"><em>${e}</em>${us.length>1?us.length:''}</button>`).join('')}</div>`:''}${state==='fail'?`<button class="am-fail" type="button" data-retry>${icon('triangle-alert')}Não enviada · tocar para reenviar</button>`:m.pend?'':`<button class="am-rb" type="button" data-rbar aria-label="Reagir à mensagem">${icon('smile')}</button>`}</div>`}
@@ -14659,13 +14664,13 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   function markRead(){if(document.hidden||!el.isConnected)return;const t=ch.lastIn;if(t>ch.lastRd){ch.lastRd=t;state({rd:t})}window.socSeen&&socSeen('m_'+id)}
   try{ch.offs.push(ref.orderBy('t','desc').limit(60).onSnapshot({includeMetadataChanges:true},sn=>{ch.msgs=sn.docs.map(d=>Object.assign({id:d.id},d.data(),{pend:d.metadata.hasPendingWrites})).filter(m=>m.t);for(const m of ch.msgs)if(!m.pend)ch.fail.delete(m.id);
     ch.lastIn=Math.max(0,...ch.msgs.filter(m=>m.f!==c.id).map(m=>+m.t||0));const last=ch.msgs[0];if(last){S.chl=S.chl||{};const prev=S.chl[id];if(!prev||prev.t!==last.t){S.chl[id]={x:clip(last.x,80),t:last.t,me:last.f===c.id};saveLocal()}}
-    paint();head();markRead()},e=>{console.warn('[chat]',e);box.innerHTML='<div class="em">Não foi possível carregar as mensagens agora.</div>'}))}catch(e){}
+    paint();head();markRead();const mt=dlMine();if(mt>(ch.dlFor||0)){dlAsk(ch.dlFor?1:2);ch.dlFor=mt}},e=>{console.warn('[chat]',e);box.innerHTML='<div class="em">Não foi possível carregar as mensagens agora.</div>'}))}catch(e){}
   /* se o canal de lida/digitando cair, religa sozinho enquanto a conversa estiver aberta */
   const peerOn=()=>{try{ch.offs.push(sref.doc(id).onSnapshot(d=>{ch.peer=d.data()||{};paint();head()},()=>{setTimeout(()=>{if(A.chatClose===close&&el.isConnected)peerOn()},15000)}))}catch(e){}};peerOn();
   try{ch.offs.push(c.db.collection('profiles').doc(id).onSnapshot(d=>{if(d.exists){ch.prof=Object.assign({},p,{t:+d.data().t||p.t,g:d.data().g||''});head()}},()=>{}))}catch(e){}
   const tick=setInterval(()=>{if(!el.isConnected){close();return}head();if(ch.lastIn>ch.lastRd)markRead();if(ch.peer.ty&&!typing()&&ch.nodes.has('typing'))paint()},2000);
-  const onVis=()=>{if(!document.hidden)markRead()};document.addEventListener('visibilitychange',onVis);
-  function close(){clearInterval(tick);document.removeEventListener('visibilitychange',onVis);ch.offs.forEach(o=>{try{o()}catch(e){}});ch.offs=[];if(A.open===id)A.open=null;if(A.chatClose===close)A.chatClose=null;if(el.isConnected)M.close();if(curView==='amigos'&&A.tab==='list')render()}
+  const onVis=()=>{if(!document.hidden){markRead();dlAsk(2)}};document.addEventListener('visibilitychange',onVis);
+  function close(){clearInterval(tick);clearTimeout(dlT);document.removeEventListener('visibilitychange',onVis);ch.offs.forEach(o=>{try{o()}catch(e){}});ch.offs=[];if(A.open===id)A.open=null;if(A.chatClose===close)A.chatClose=null;if(el.isConnected)M.close();if(curView==='amigos'&&A.tab==='list')render()}
   A.chatClose=close;
   async function write(mid,m){try{await ref.doc(mid).set(m);ch.fail.delete(mid)}catch(er){console.warn('[chat] envio',er);ch.fail.set(mid,Object.assign({id:mid,fail:1},m));paint()}}
   function send(text){const x=clip(text,500).trim();if(!x)return;const mid=ref.doc().id,m={f:c.id,x,t:Date.now()};
@@ -14779,7 +14784,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   try{const B=c.db.batch();B.set(c.db.collection('rl').doc(c.id),{p:t},{merge:true});B.set(c.db.collection('posts').doc(),d);await B.commit();SO.lp=t;save();return true}catch(er){console.warn(er);if(manual)toast('Não publicou','Tente de novo em instantes','info');return false}}
  async function notify(to,k,x,pid,noPush){const c=cl();if(!c||!to||to===c.id||to.indexOf('u:')===0)return;const me=myP(),d={k,f:c.id,u:clip(me.u,16),n:clip(me.n,24),x:clip(x||'',140),t:Date.now()};if(pid)d.p=clip(pid,40);
    // push sai já, em paralelo com o aviso no Firestore (antes: esperava 2 gravações em série)
-   const P=window.BCPush,push=noPush?null:k==='m'?(String(x||'').startsWith('!bc-challenge:')?P?.sendChallenge:P?.sendMessage):k==='a'?P?.sendAccepted:null;if(push)Promise.resolve(push(to,k==='m'&&push===P.sendMessage?x:'')).catch(()=>{});
+   const P=window.BCPush,push=noPush?null:k==='m'?(String(x||'').startsWith('!bc-challenge:')?P?.sendChallenge:P?.sendMessage):k==='a'?P?.sendAccepted:null;if(push)Promise.resolve(push(to,k==='m'&&push===P.sendMessage?x:'',d.t)).catch(()=>{});
    try{const r=c.db.collection('nt').doc(to).collection('n');k==='m'?await r.doc('m_'+c.id).set(d):await r.add(d)}catch(e){console.warn('[avisos]',e&&e.code||e)}}
  window.socNotify=notify;window.socBadge=()=>badge();window.socFeedRestart=()=>{if(L.off){feedOff();if(curView==='inicio')feedOn()}};
  window.socSeen=id=>{SO.rd=SO.rd||{};SO.rd[id]=Date.now();saveLocal();badge()};
@@ -14796,11 +14801,14 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1500);
   const q=c.db.collection('posts').where('a','in',ids);const ok=sn=>{const incoming=sn.docs.map(d=>norm(Object.assign({id:d.id},d.data())));if(L.ready){const known=new Set(L.feed.map(p=>p.id));incoming.forEach(p=>{if(!known.has(p.id))L.fresh.add(p.id);else if(L.open[p.id]&&(L.feed.find(x=>x.id===p.id)||{}).nc!==p.nc)loadCm(p)})}L.feed=incoming.sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,L.lim);L.ready=true;L.fe=0;if(curView==='inicio')draw();if(curView==='perfil')window.socProfileRefresh?.()};
   try{L.off=q.orderBy('t','desc').limit(L.lim).onSnapshot(ok,()=>{L.off=null;try{L.off=q.limit(60).onSnapshot(ok,()=>{L.fe=1;draw()})}catch(e){}})}catch(e){}}
  function feedOff(){try{L.off&&L.off()}catch(e){}L.off=null}
- function ntOn(){const c=cl();if(!c||L.noff)return;let first=true;try{L.noff=c.db.collection('nt').doc(c.id).collection('n').orderBy('t','desc').limit(30).onSnapshot(sn=>{L.nts=sn.docs.map(d=>Object.assign({id:d.id},d.data()));
+ function ntOn(){const c=cl();if(!c||L.noff)return;let first=true;try{L.noff=c.db.collection('nt').doc(c.id).collection('n').orderBy('t','desc').limit(30).onSnapshot(sn=>{L.nts=sn.docs.map(d=>Object.assign({id:d.id},d.data()));gotAll();
    if(!first)sn.docChanges().forEach(ch=>{const n=Object.assign({id:ch.doc.id},ch.doc.data());if(ch.type!=='removed'&&n.k==='m'&&!ch.doc.metadata.hasPendingWrites&&n.t>Date.now()-120e3&&!((SO.rd||{})[n.id]>=n.t)){if(String(n.x||'').startsWith('!bc-challenge:')&&!document.hidden)window.AMG?.pollChallenges?.();else msgBanner(n)}});first=false;
    badge();if(DW.el)dwDraw();if(curView==='amigos'&&G()?.A.tab==='list'&&!document.querySelector('#v-amigos input:focus'))G().render()},()=>{})}catch(e){}}
+ /* avisa a quem mandou que a mensagem chegou aqui (dois traços), com o app aberto em qualquer tela */
+ const GOT={};
+ async function gotAll(){const c=cl(),P=window.BCPush;if(!c||!P?.received)return;SO.gt=SO.gt||{};for(const n of L.nts.filter(n=>isMsg(n)&&n.f&&n.t>Date.now()-14*864e5&&n.t>(SO.gt[n.f]||0)&&n.t>(GOT[n.f]||0)).slice(0,8)){GOT[n.f]=n.t;const ok=await P.received(n.f,n.t);if(cl()?.id!==c.id)return;if(ok){SO.gt[n.f]=n.t;saveLocal()}else setTimeout(()=>{if(GOT[n.f]===n.t)delete GOT[n.f]},60e3)}}
  function ntOff(){try{L.noff&&L.noff()}catch(e){}L.noff=null}
- async function ntOnce(){const c=cl();if(!c||L.noff)return;try{const sn=await c.db.collection('nt').doc(c.id).collection('n').orderBy('t','desc').limit(30).get();L.nts=sn.docs.map(d=>Object.assign({id:d.id},d.data()));badge()}catch(e){}}
+ async function ntOnce(){const c=cl();if(!c||L.noff)return;try{const sn=await c.db.collection('nt').doc(c.id).collection('n').orderBy('t','desc').limit(30).get();L.nts=sn.docs.map(d=>Object.assign({id:d.id},d.data()));gotAll();badge()}catch(e){}}
  window.socCloudChanged=()=>{if(cl()){ntOn();if(curView==='inicio')feedOn();if(curView==='amigos'||DW.el)ntOnce()}else{feedOff();ntOff()}if(DW.el)dwDraw()};
  const isCh=n=>n.k==='m'&&String(n.x||'').startsWith('!bc-challenge:'),isMsg=n=>n.k==='m'&&!isCh(n);
  function unread(){const s=SO.ns||0,rd=SO.rd||{};if(SO.nm==null)SO.nm=s;return L.nts.filter(n=>isMsg(n)?n.t>Math.max(SO.nm,rd[n.id]||0):n.t>s&&!(n.k==='m'&&rd[n.id]>=n.t)).length+((G()&&G().A.req.length)||0)}
