@@ -9,7 +9,7 @@ python3 dev/split.py          # gera ../index.html e ../app.js
 node --check app.js && git diff --check
 ```
 
-`dev/learning-ui.js`, `dev/learning-ui.css` e `dev/trilha2d.js` são carregados à parte: ao mudar, suba o `?v=` em `index.full.html`. O fluxo antigo (`src.html` + `build.py`) está parado.
+`dev/learning-ui.js`, `dev/learning-ui.css`, `dev/trilha2d.js` e `dev/porque.js` (explicação dos puzzles) são carregados à parte: ao mudar, suba o `?v=` em `index.full.html`. O fluxo antigo (`src.html` + `build.py`) está parado.
 
 ## Voz do Fenrir
 

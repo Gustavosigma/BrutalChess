@@ -10,6 +10,16 @@ Especificação do dono em 5 partes. CSS novo em `<style id="hz-reforma">`, no f
 | D Complementares | Análise lista partidas contra bots ainda não revisadas; Amigos na mesma margem das outras telas; bloco Amigos do Início na largura toda | `anNovas` | Validado sem login |
 | E Refinamento | Lance Natural até 320 ms; xeque com uma inclinação, sem tremor; mesmo som não repete em 60 ms; ambiente abaixa 3 s no resultado; filtros e barra do celular maiores | `MVT`, `pecaXeque`, `SNDT`, `sndBaixa` | Movimento validado; som não ouvido |
 
+## Segunda rodada (24/12/2026)
+O dono achou que "não mudou absolutamente nada". CSS novo em `<style id="hz-r2">`.
+
+| Tela | O que mudou | Onde |
+|---|---|---|
+| Início | Treino do dia jogado no próprio tabuleiro do Início: puzzle do dia, até dois erros das partidas da pessoa, tema mais fraco (ou sugestão geral) e a próxima aula. Explica por que a solução funciona. Evolução com gráfico e o que treinar. Meta de dias por semana, opcional e sem punição | `TP`, `tpPlan`, `porque()`, `evPaint`, `wkPaint` |
+
+- `porque(fen, ucis, temas)` só afirma o que confere no tabuleiro (garfo, cravada, material). Conferido por outra conta em `tests/puzzles/porque.js`.
+- Recomendação sem amostra suficiente aparece como sugestão geral, nunca como ponto fraco.
+
 ## Mantido de propósito
 - "Reduzir movimento" do sistema só vale com a opção ligada em Personalizar › Animação (decisão de 17/12, depois de queixa do dono). Essa opção não tinha efeito, porque o estado `S` não é visível fora do `app.js`; corrigida com `window.__rmos`.
 - Trilha 3D continua no repositório até o dono validar a 2D. Serena é opção.
