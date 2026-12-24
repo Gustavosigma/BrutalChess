@@ -11,7 +11,7 @@ const BR='e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#',ER='e4 e5 Nf3 Nc
  await Promise.all([caso(360,711,BR,'mate',async(p,ev)=>{const k=await ks(p);ok('brilhante aparece primeiro',k[0]&&k[0][0]==='brilliant',JSON.stringify(k));ok('nenhuma classificação zerada',k.every(x=>x[1]>0),JSON.stringify(k));
    ok('resto em ordem de quantidade',k.slice(1).every((x,i,a)=>!i||a[i-1][1]>=x[1]),JSON.stringify(k));ok('fala cita o brilhante',/brilhante no 5º/.test(await p.innerText('#gxSay')));
    ok('soma confere com os lances',await ev("Object.values(VD.st.all.w).reduce((a,b)=>a+b,0)===7"));
-   await p.click('.modal.gom [data-close]');await p.waitForTimeout(500);ok('faixa depois da partida mostra o brilhante',await p.evaluate(()=>!!document.querySelector('#gmEnd i[title=Brilhante]')&&!!document.querySelector('#gmStrip [data-pv="9"] .ic')))}),
+   await p.click('.modal.gom [data-close]');await p.waitForTimeout(500);ok('faixa depois da partida mostra o brilhante',await p.evaluate(()=>/\d brilhantes?/.test(document.querySelector('#gmEnd .gv-e')?.textContent||'')&&!!document.querySelector('#gmStrip [data-pv="9"] .ic')))}),
   caso(1280,720,ER,'resign',async(p,ev)=>{const k=await ks(p);ok('sem brilhante quando não teve',!k.some(x=>x[0]==='brilliant'),JSON.stringify(k));const ply=await p.evaluate(()=>+document.querySelector('.modal.gom [data-gvp]').dataset.gvp);
    await p.click('.modal.gom [data-gvp]');await p.waitForTimeout(600);ok('tocar na fala abre a análise no lance',await p.evaluate(()=>location.hash)==='#analise'&&ply>0)})]);
  ok('sem erros de JavaScript',!erros.length,erros.join(' | '));await b.close();process.exit(falhas?1:0)})();
