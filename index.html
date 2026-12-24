@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="e46a8fa6a0"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="39fd83d052"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -7636,7 +7636,31 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anKey .li{padding:1
 .fd-w b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15px/1.25 var(--font);color:#fff}
 .fd-w small{display:block;margin-top:2px;font:500 12.5px/1.2 var(--font);color:#8d97a5}
 .fd-v{position:relative;display:flex;align-items:center;gap:14px;padding:16px 14px;min-height:150px;box-sizing:border-box;overflow:hidden;background:#1d232d;color:#fff}
-.fd-p.k-br .fd-v{background:#0f665b}.fd-p.k-pz .fd-v,.fd-p.k-rt .fd-v{background:#2c4a2a}.fd-p.k-ws .fd-v,.fd-p.k-sk .fd-v{background:#54391a}.fd-p.k-ls .fd-v,.fd-p.k-lv .fd-v{background:#23405f}
+.fd-p.k-br .fd-v{background:#0b5a52}.fd-p.k-pz .fd-v,.fd-p.k-rt .fd-v{background:#21402f}.fd-p.k-ws .fd-v,.fd-p.k-sk .fd-v{background:#4d3018}.fd-p.k-ls .fd-v,.fd-p.k-lv .fd-v{background:#213a5a}
+/* lance e partida: texto, tabuleiro grande e ações */
+.fd-v.fd-big{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0;min-height:0}
+.fd-big>.fd-c{padding:16px 14px 14px}.fd-big>.fd-b{width:100%}.fd-big>.fd-b .fth{border-radius:0}
+.fd-b img.fd-bd{z-index:4}.fd-big>.fd-b img.fd-bd{width:8.5%;height:8.5%}.fd-big>.fd-b img.fd-bd.c7{transform:translate(-100%,-20%)}.fd-big>.fd-b img.fd-bd.r0{transform:translate(-62%,0)}.fd-big>.fd-b img.fd-bd.c7.r0{transform:translate(-100%,0)}
+.fd-wm{position:absolute;right:-6px;top:-34px;font:800 190px/1 var(--wm);letter-spacing:-.06em;color:#ffffff12;transform:rotate(12deg);pointer-events:none;user-select:none}
+.fd-bar{display:flex;flex-wrap:wrap;gap:8px}.fd-big>.fd-bar{padding:10px}.fd-bar .fd-go{flex:1;justify-content:center;margin:0;min-width:max-content;min-height:44px;white-space:nowrap}.fd-go:disabled{opacity:.45}
+.fd-go.hi{background:#fff;color:#0b3f3a}.fd-go.hi:hover{background:#e6f2f0}.fd-go:active{transform:scale(.97)}
+.fd-rw{display:flex;align-items:center;gap:10px;margin-top:9px}.fd-rw .fd-res,.fd-rw p{margin:0}
+.fd-fb{transition:color .2s}.fd-c p.fd-fb.no{color:#ffc65c}
+[data-qb]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fd-sq,.fd-dt{position:absolute;width:12.5%;height:12.5%;pointer-events:none;z-index:1}.fd-sq{box-shadow:inset 0 0 0 3px #ffc65c}.fd-sq.h{animation:fdHint 1.1s ease-in-out infinite alternate}@keyframes fdHint{to{opacity:.35}}
+.fd-dt::after{content:'';position:absolute;inset:35%;border-radius:50%;background:#0b5a52b8}.fd-dt.c::after{inset:6%;background:none;border:4px solid #0b5a52b8}
+.fd-bt{position:absolute;width:10px;height:10px;background:#ffc65c;pointer-events:none;z-index:4}.fd-bt:nth-of-type(even){background:#fff}
+.fd-rg{display:block;width:calc(100% - 24px);height:36px;margin:4px 12px 0;accent-color:#ffc65c;cursor:pointer}
+/* marca: número grande, peça e régua com vocês dois */
+.fd-v.fd-sv{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px 10px;min-height:0;padding:16px 14px 12px}.fd-sv>.fd-c{grid-area:1/1}.fd-sv>.fd-dl{grid-column:1/-1}
+.fd-dl>p{margin:0 0 12px;font:600 14px/1.35 var(--font);color:#ffffffd9}.fd-ls{font-size:18px!important;font-weight:700!important;color:#fff!important}
+.fd-rl{position:relative;padding:44px 0;margin-bottom:12px}.fd-rl.so{padding:4px 0 26px}.fd-rl .tk{display:block;height:8px;border-radius:4px;background:#00000047;overflow:hidden}.fd-rl .tk>i{display:block;height:100%;border-radius:4px;background:#ffc65c;transform-origin:0 0}
+.fd-rl em{position:absolute;right:0;bottom:2px;font:600 12.5px/1.2 var(--font);color:#ffffffc4}
+.fd-pin{position:absolute;display:flex;align-items:center;gap:6px;transform:translateX(-50%);font-variant-numeric:tabular-nums}.fd-pin.fd-pa{top:6px}.fd-pin.fd-pb{bottom:6px}.fd-pin b{font:700 13px/1 var(--font)}.fd-pin .am-av{width:30px;height:30px;font-size:13px}
+/* quem apareceu no feed */
+.fd-ppl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px 0 8px;padding:4px 0}.fd-ppl::-webkit-scrollbar{display:none}
+.fd-ppl button{flex:none;width:66px;padding:4px 0;border:0;background:none;color:#aab4c1;font:600 12px/1.2 var(--font);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px}.fd-ppl span:last-child{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-ppl .am-av{width:48px;height:48px;font-size:18px;transition:transform .16s}.fd-ppl .nw .am-av{outline:2px solid #ffc65c;outline-offset:2px}.fd-ppl [aria-pressed=true]{color:#fff}.fd-ppl [aria-pressed=true] .am-av{outline:2px solid #fff;outline-offset:2px}.fd-ppl button:active .am-av{transform:scale(.93)}
 .fd-c{position:relative;z-index:1;flex:1;min-width:0}
 .fd-c h4{margin:0;font:700 18px/1.22 var(--font);letter-spacing:-.01em;color:#fff;text-wrap:balance;overflow-wrap:anywhere}
 .fd-c p{margin:6px 0 0;font:500 13.5px/1.4 var(--font);color:#ffffffc4}
@@ -7655,10 +7679,8 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anKey .li{padding:1
 .fd-st{display:flex;align-items:center;gap:6px;padding:8px}.fd-st>span{flex:1;min-width:0;text-align:center;font:700 15px/1.25 var(--font)}.fd-st>span small{display:block;font:500 12.5px/1.3 var(--font);color:#ffffffc4}
 .fd-st button{flex:none;width:52px;height:46px;display:grid;place-items:center;border:0;border-radius:10px;background:#0000003d;color:#fff;cursor:pointer}.fd-st button:disabled{opacity:.35}.fd-st svg{width:22px;height:22px}
 .fd-xa{display:flex;gap:6px;padding:0 8px 8px}.fd-xa .fd-go{flex:1;justify-content:center;margin:0;padding:0 6px}
-/* peça sobre as casas: puzzles, sequências, aulas e nível */
-.fd-a{position:relative;flex:none;width:clamp(104px,34%,150px);aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border-radius:9px;overflow:hidden;background:#ffffff14}
-.fd-a u{background:#00000026}.fd-a u:nth-of-type(2),.fd-a u:nth-of-type(3){background:none}
-.fd-a i{position:absolute;inset:9%;background-size:100% 100%}
+/* peça da marca */
+.fd-a{grid-area:1/2;position:relative;height:96px}.fd-a u{display:none}.fd-a i{position:absolute;inset:0;background-size:100% 100%}
 .fd-pp{display:flex;flex-wrap:wrap;gap:4px;margin-top:11px}.fd-pp i{width:16px;height:16px;border-radius:4px;background:#ffc65c}
 .fd-tx{margin:0;padding:2px 14px 14px;font:500 16px/1.45 var(--font);color:#e9edf2;white-space:pre-wrap;overflow-wrap:anywhere}
 .fd-f{display:flex;align-items:center;gap:2px;padding:4px 6px}
@@ -7681,10 +7703,10 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anKey .li{padding:1
 .fd-gs button{flex:none;width:104px;padding:0;border:0;background:none;color:#e4e9ef;text-align:left;font:600 12.5px/1.3 var(--font);cursor:pointer}.fd-gs .fth{width:104px;height:104px;margin-bottom:6px;box-shadow:none}.fd-gs button[aria-pressed=true] .fth{outline:3px solid var(--ac-pri-h)}.fd-gs small{display:block;color:#8d97a5;font-weight:500}
 .fd-pk{display:flex;align-items:center;gap:14px;margin:8px 0 4px}.fd-pk .fd-b{width:148px;cursor:default}.fd-pk>div:last-child{flex:1;min-width:0}.fd-pk input{width:100%;height:44px;accent-color:var(--ac-pri-h)}.fd-pk b{display:block;font:700 17px/1.2 var(--font)}
 .fd-nf{display:flex;align-items:center;gap:12px;margin-top:14px}.fd-nf small{flex:1;color:#8d97a5}
-@media(min-width:561px){.fd-v{padding:20px;min-height:200px}.fd-c h4{font-size:21px}.fd-san{font-size:30px}.fd-x{padding:0}.fd-x .fd-b{max-width:min(460px,58vh);margin:0 auto}}
+@media(min-width:561px){.fd-v.fd-big{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto}.fd-big>.fd-c{padding:22px 20px}.fd-big>.fd-b{grid-area:1/2/3/3}.fd-big>.fd-bar{padding:0 20px 20px;flex-wrap:wrap}.fd-wm{right:auto;left:-14px;top:auto;bottom:-40px;font-size:260px}.fd-big>.fd-bar{position:relative;z-index:1}.fd-v.fd-sv{padding:20px}.fd-c h4{font-size:21px}.fd-san{font-size:30px}.fd-x{padding:0}.fd-x .fd-b{max-width:min(460px,58vh);margin:0 auto}}
 @media(max-width:350px){.fd-b{width:124px}.fd-c h4{font-size:16px}.fd-go{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){.fd-p.new,.fd-f .on.pop svg{animation:none}}
-html.noanim .fd-p.new,html.noanim .fd-f .on.pop svg{animation:none}
+html.noanim .fd-p.new,html.noanim .fd-f .on.pop svg,html.noanim .fd-sq.h{animation:none}
 </style>
 <style id="hz-treinador">
 /* Treinador escolhido: rosto recortado em círculo, no lugar do Fenrir */
@@ -7834,7 +7856,7 @@ html.noanim :is(.ge-rw>*,.gr-x s){animation:none}
 /* ---- PC: mesma margem esquerda em todas as telas ---- */
 @media(min-width:901px){
  #v-amigos{margin-inline:0!important;max-width:860px}
- #v-inicio#v-inicio>.hm-row:has(>.hm-side:only-child):not(#_a){grid-column:1/-1}
+ #v-inicio#v-inicio[data-hz~=feed0]>.hm-row:has(>.hm-side:only-child):not(#_a){grid-column:1/-1}
  #v-inicio .hm-side #socSide .sc-card{max-width:none}
  #v-inicio#v-inicio .hm-side #socSide .btn{width:auto;min-width:160px;align-self:flex-start}
 }
@@ -8219,7 +8241,7 @@ html body #v-jogar .player .bf-p>.botface,html body:not(#_a) #v-jogar .player .b
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=37fb1e7a"></script>
+<script src="app.js?v=4493a592"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
