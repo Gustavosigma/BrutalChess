@@ -138,7 +138,9 @@
   window.bcProfileCoach=()=>{
     const head=$('#pfHead');if(!head)return;
     let box=$('#bcProfileCoach');
-    if(!box){box=document.createElement('section');box.id='bcProfileCoach';box.className='bc-profile-coach';head.after(box)}
+    if(!box){box=document.createElement('section');box.id='bcProfileCoach';box.className='bc-profile-coach'}
+    /* sempre depois dos ajustes da conta: entre o topo e as abas ele empurrava as abas */
+    const grade=document.querySelector('#v-perfil .pfgrid')||head;if(grade.nextElementSibling!==box)grade.after(box);
     const c=current();
     box.innerHTML='<div class="bc-profile-heading"><div><small>PERSONALIZAÇÃO</small><h2>Seu treinador</h2><p>Escolha quem acompanha suas aulas e aparece nos bots.</p></div></div>'+
       '<div class="bc-profile-options" role="radiogroup" aria-label="Escolher treinador">'+coaches.map(x=>

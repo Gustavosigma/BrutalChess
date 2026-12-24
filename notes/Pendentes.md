@@ -217,6 +217,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 24/12 12:37 Feed: só atividades da própria pessoa, menor, ícones feios fora; bugs no feed e no perfil (feed: thread do feed)
 - [x] 24/12 Bots no PC: cara de IA; gostava do tabuleiro ao lado
 - [x] 24/12 Caminho dos puzzles: bom só no PC, muito simples, só cores; cenário do final "muito lixo"
-- [ ] 24/12 Revisar o site inteiro
+- [x] 24/12 Revisar o site inteiro (PC e celular, tela a tela; perfil com bugs corrigidos)
 - [x] 24/12 12:37 Feed "porcaria, gigantesco, ícones feios": só a atividade da própria pessoa, lista compacta, sem peça/avatar, Perfil igual
 - [x] 24/12 12:47 Bots: retratos muito grandes, tortos e fora do centro; ao falar, cara séria
