@@ -1,11 +1,11 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="7d4c1e1716"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="918b4eb098"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
 <link rel="stylesheet" href="dev/experience.css?v=78480e36">
 <link rel="stylesheet" href="dev/learning-ui.css?v=93256399">
-<link id="tr2dSrc" rel="prefetch" as="script" href="dev/trilha2d.js?v=2ac06c9f">
+<link id="tr2dSrc" rel="prefetch" as="script" href="dev/trilha2d.js?v=dae52b3f">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -6707,7 +6707,7 @@ html body #botList .bpk.bt>.mux-bst{position:static!important;display:flex!impor
 .bh .bh-cv{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:18px;height:auto;margin:0;padding:0 0 16px;border:0;overflow:visible;touch-action:pan-y}
 .bh .bh-p{position:relative;left:auto;bottom:auto;width:96px;height:96px;border-radius:50%;background:var(--rb,#566473);overflow:hidden}
 .bh .bh-p>.ac{position:absolute;inset:0;transform-origin:50% 100%}
-.bh .bh-p .ac-z{position:absolute;inset:0;transform:scale(var(--z,1));transform-origin:50% 100%}
+.bh .bh-p .ac-z{position:absolute;inset:0;transform:translate(var(--zx,0%),var(--zy,0%)) scale(var(--z,1));transform-origin:50% 100%}
 html body #playSetup>#botStage#botStage .bh .bh-p .ac-p img:not(.bc-cutout):not([data-av=custom]){inset:0!important;width:100%!important;height:100%!important;border-radius:0!important}
 .bh .bh-b{position:relative;left:auto;right:auto;top:auto;bottom:auto;min-height:78px;display:flex;align-items:center}
 .bh .bh-say{padding:11px 15px;font-size:15px;line-height:1.35}
@@ -6720,7 +6720,7 @@ html body #playSetup>#botStage#botStage .bh .bh-p .ac-p img:not(.bc-cutout):not(
 #botList .bs-g{gap:20px 8px}
 #botList .bs{content-visibility:auto;contain-intrinsic-size:auto 300px}
 html body #botList .bpk.bt>.bt-p{width:68px;max-width:100%;margin-inline:auto;aspect-ratio:1;height:auto;border:0;border-radius:50%;background:#232a34;overflow:hidden;transition:background .16s,transform .16s ease}
-html body #botList .bpk .bt-p>img.bc-cutout.bc-cutout{inset:0!important;width:100%!important;height:100%!important;transform:scale(var(--z,1))!important;transform-origin:50% 100%}
+html body #botList .bpk .bt-p>img.bc-cutout.bc-cutout{inset:0!important;width:100%!important;height:100%!important;transform:translate(var(--zx,0%),var(--zy,0%)) scale(var(--z,1))!important;transform-origin:50% 100%}
 html body #botList .bpk .bt-p>img:not(.bc-cutout):not([data-av=custom]){inset:0!important;width:100%!important;height:100%!important;border-radius:0!important}
 html body #botList .bpk.bt.on>.bt-p{background:#3a4350;box-shadow:0 0 0 3px var(--bhb,#12151b),0 0 0 5px #ff8a52}
 html body #botList .bpk.bt:active>.bt-p{transform:scale(.95)}
@@ -6903,8 +6903,11 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 .t2 .q-so{left:-23px;top:2px;width:46px;height:20px;border-radius:50%;background:#000;opacity:.3}.t2 .q-vo{width:0;height:0}.t2 .q-id{position:absolute;left:-27px;bottom:-21px;width:54px;transform-origin:50% 92%}.t2 .q-id svg{width:54px;height:auto}
 .t2 .q-am:focus-visible,.t2 .q-to:focus-visible::before{outline:3px solid #fff;outline-offset:2px;border-radius:14px}.t2 .q-to:focus-visible{outline:0}
 .t2 .q-ar{pointer-events:none;opacity:0}
+.t2 .q-ob{pointer-events:none;background-repeat:no-repeat;transform-origin:50% 96%}
 /* movimento: só transform e opacity, e só na fase que está na tela */
 .t2 .q-on .q-neve,.t2 .q-on .q-folha{animation:t2ne 30s linear infinite}.t2 .q-on .q-folha svg{animation:t2gi 6s linear infinite;transform-origin:50% 50%}.t2 .q-on .q-po{animation:t2po 20s linear infinite}.t2 .q-on .q-estrela{animation:t2es 3s ease-in-out infinite alternate}
+.t2 .q-on .q-vt{animation:t2vt 5.5s ease-in-out infinite alternate}.t2 .q-on .q-fg{animation:t2fg .9s ease-in-out infinite alternate}.t2 .q-on .q-ag{animation:t2ag 9s linear infinite}.t2 .q-on .q-bd{animation:t2bd 1.6s ease-in-out infinite alternate;transform-origin:1px 0}
+@keyframes t2vt{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}@keyframes t2fg{from{transform:scale(1.04,.94)}to{transform:scale(.96,1.06)}}@keyframes t2ag{to{stroke-dashoffset:-160}}@keyframes t2bd{from{transform:skewY(-5deg)}to{transform:skewY(6deg) scaleX(.93)}}
 .t2 .q-cv .q-cx{animation:t2cv 3.6s linear infinite}.t2 .q-to:not(.q-mv) .q-id{animation:t2id 3.6s ease-in-out infinite}.t2 .q-to:not(.q-mv) .q-so{animation:t2so 3.6s ease-in-out infinite}
 @keyframes t2cv{0%,8%{opacity:0}16%{opacity:.3}34%,100%{opacity:0}}
 @keyframes t2id{0%,6%{transform:none}10%{transform:scale(1.06,.93)}19%{transform:translateY(-11px) scale(.97,1.04)}28%{transform:scale(1.05,.95)}35%,100%{transform:none}}@keyframes t2so{0%,8%,28%,100%{transform:none}19%{transform:scale(.78)}}
@@ -8041,6 +8044,7 @@ html body #v-inicio #socSide .sc-hd h3{font:700 21px/1.2 var(--wm)!important;let
  .tp-r:focus-visible{outline:2px solid #fff;outline-offset:3px}
 }
 /* cena do celular: a peça fica, o tabuleiro corre por baixo dela */
+@media(min-width:901px){#v-inicio .hp .hw{height:100%;aspect-ratio:780/600}#v-inicio .hp:has(.hw){background:#18222b}.hw::before{content:'';position:absolute;inset:0 0 0 -1600px;background:var(--sc)}.hw .hs-s{overflow:visible}#v-inicio .hp .hs-x{height:min(88%,520px)}}
 .hp .hq{left:0;width:100%;height:100%;aspect-ratio:auto;background:var(--sc);container-type:inline-size;overflow:hidden}
 .hq-r{position:absolute;left:0;bottom:0;width:125%;height:22px;background:repeating-linear-gradient(90deg,var(--c1) 0 10%,var(--c2) 10% 20%)}
 .hq-z{position:absolute;left:81.25%;bottom:7px;width:var(--w,27.5%);translate:-50% 0;transform-origin:50% 100%}.hq-z svg{position:relative;display:block;width:100%;height:auto;transform-origin:50% 96%}
@@ -8118,48 +8122,45 @@ html body #botList .bpk.bvi:active .bt-p{transform:scale(.95)}
 .bv-t{min-width:0}.bv-t b{display:block;font:700 15px/1.25 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bv-t i{font-style:normal;font-weight:500;color:#aab4c1;font-variant-numeric:tabular-nums}
 .bv-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font:500 12.5px/1.25 var(--font);color:#97a2b0}
 html body #botList .bpk.bcu .bt-p img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
-#botSala,.pf-l,#puxFoot .mux-k span{display:none}
+.pf-l,#puxFoot .mux-k span{display:none}
 html body #botList .bpk.bcu{grid-column:1/-1}
 @media(max-width:900px){.bh .bh-bio{display:none}.bh-f{margin:0 16px}}
 @media(max-width:350px){.bv-t i{display:block}}
 @media(max-width:900px) and (max-height:660px){.bh-f{display:none}}
 @media(min-width:901px){
- /* a lista vira o salão: ocupa o lugar do tabuleiro até a partida começar */
- body:not(.pm-on) #v-jogar.setup .play>div:first-child>*{display:none!important}
- body:not(.pm-on) #v-jogar.setup .play>div:first-child>#botSala{display:flex!important;flex-direction:column}
- html body[data-view=jogar]:not(.pm-on) #v-jogar.setup .play{grid-template-columns:minmax(0,1fr) 372px!important;gap:32px;max-width:1240px;margin-inline:auto}
- html body:not(.pm-on) #v-jogar.setup .play>div:first-child{width:100%!important;max-width:none!important}
- #botSala{--bhb:var(--bg);height:calc(100dvh - 60px);min-height:420px}body.cbg #botSala{--bhb:#0d1116;padding:8px 18px 0;border-radius:18px;background:rgba(13,16,21,.9)}
- .sala-h{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:4px}
- html body .sala-h h1{margin:0;padding:0;border:0;font:800 27px/1.15 var(--wm);letter-spacing:-.03em;color:#fff;text-transform:none}
- .sala-q{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#c3ccd7;cursor:pointer}.sala-q:hover{background:#ffffff12;color:#fff}.sala-q svg{width:20px;height:20px}
- html body #botSala#botSala>#botList#botList{flex:1!important;min-height:0!important;max-height:none!important;overflow:hidden auto!important;padding-top:0!important;margin-top:0!important;scrollbar-width:thin;scrollbar-color:#36414d transparent}
- #botSala .bs-g{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))!important}
- #botSala .bv-g{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
- html body #botList .bpk.bcu{grid-column:auto}
- html body #botSala #botList .bpk.bt>.bt-p{width:76px}
- .botstage .bh-q{display:none!important}
- /* painel do adversário: tudo o que decide a partida à vista, sem abrir menu */
- body:not(.pm-on) #v-jogar.setup #playSetup{height:calc(100dvh - 60px);max-height:660px}
- body:not(.pm-on) #v-jogar.setup #playSetup>.card{flex:1;display:flex;flex-direction:column}
- .setup .bh .bh-cv{grid-template-columns:124px minmax(0,1fr);padding-bottom:12px}.setup .bh .bh-p{width:124px;height:124px}
- .setup .bh .bh-n{padding-right:0}.setup .bh .bh-n .bh-t>b{font-size:25px}.setup .bh.cus .bh-n .bh-t>b{font-size:22px}.setup .bh .bh-n .bh-t{padding:0}
- body:not(.pm-on) .setup #puxFoot#puxFoot#puxFoot{position:static;display:flex;flex-direction:column;flex:1;margin:0;padding:0;border:0;background:none}
- body:not(.pm-on) .setup #puxFoot .pf-r{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;margin:0 0 auto}body:not(.pm-on) .setup #puxFoot :is(.pf-l:first-child,.pf-col,.pf-tw){grid-column:1/-1}
- body:not(.pm-on) .setup #puxFoot .pf-l{display:block;font:600 13px/1.2 var(--font);font-style:normal;color:#aab4c1}.setup #puxFoot .pf-col+.pf-l{margin-top:7px}
- body:not(.pm-on) .setup #puxFoot .pf-col{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0;background:none;box-shadow:none}
- body:not(.pm-on) .setup #puxFoot .mux-k.mux-k{display:flex;align-items:center;justify-content:center;gap:8px;width:auto;height:40px;border:0;border-radius:10px;background:#212b36;box-shadow:none;color:#dfe5ec;font:600 14px/1 var(--font)}
- body:not(.pm-on) .setup #puxFoot .mux-k span{display:inline}body:not(.pm-on) .setup #puxFoot .mux-k:not(.on):hover{background:#2b3744}
- body:not(.pm-on) .setup #puxFoot .mux-k.on,body:not(.pm-on) .setup #puxFoot .pf-pop button.on{background:#f7f2e9!important;color:#171d24!important;box-shadow:none!important}
- body:not(.pm-on) .setup #puxFoot .pf-tc{display:none}
- body:not(.pm-on) .setup #puxFoot .pf-pop{position:static;display:grid!important;gap:6px;padding:0;background:none;box-shadow:none;animation:none}
- body:not(.pm-on) .setup #puxFoot .pf-pop button{height:38px;border-radius:10px;background:#212b36;color:#dfe5ec}body:not(.pm-on) .setup #puxFoot .pf-pop button:not(.on):hover{background:#2b3744}
- body:not(.pm-on) .setup #puxFoot .pf-tw{order:2}body:not(.pm-on) .setup #puxFoot .pf-mo{height:30px;margin:4px -8px -4px 0;padding:0 8px;background:none;box-shadow:none;color:#ff9166}body:not(.pm-on) .setup #puxFoot .pf-mo svg{display:none}
- html body:not(.pm-on) .setup #puxFoot#puxFoot #startBot{margin-top:12px!important}
- /* abas do modo em uma linha */
- html body[data-view=jogar] .setup #playSetup>#pMode#pMode#pMode{height:auto!important;min-height:0!important;margin-bottom:14px!important}html body[data-view=jogar] .setup #pMode#pMode#pMode>button:not(.pmb){flex-direction:row!important;gap:8px!important;height:40px!important;min-height:0!important;font-size:14px!important}html body[data-view=jogar] .setup #pMode#pMode#pMode svg{width:18px!important;height:18px!important}body:not(.pm-on) .setup #puxFoot .pf-mo:hover{color:#fff}
+ /* escolha do adversário ao lado do tabuleiro: capa na cor do grupo, lista que rola e o que decide a partida embaixo */
+ /* mesmo tamanho e lugar da partida: ao começar, o tabuleiro não se mexe */
+ html body[data-view=jogar]:not(.pm-on) #v-jogar.setup .play{--bw:min(calc(100dvh - 36px),calc(100vw - 762px))!important;grid-template-columns:var(--bw) clamp(388px,23vw,430px)!important;justify-content:center;align-items:start;gap:24px;margin-top:-12px}
+ html body:not(.pm-on) #v-jogar.setup .play>div:first-child{width:var(--bw)!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important}
+ body:not(.pm-on) #v-jogar.setup .play>div:first-child>:is(#plTop,#plBot){display:none!important}
+ body:not(.pm-on) #v-jogar.setup #playSetup{display:flex;flex-direction:column;height:calc(100dvh - 36px);width:100%!important;max-width:none!important}
+ body:not(.pm-on) #v-jogar.setup #playSetup>.card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:0!important}
+ body:not(.pm-on) .setup #botStage{flex:none}
+ html body:not(.pm-on) #v-jogar.setup #playSetup #botList#botList{flex:1!important;min-height:0!important;max-height:none!important;overflow:hidden auto!important;margin:0!important;padding:0 2px 16px 0!important;scrollbar-width:thin;scrollbar-color:#36414d transparent}
+ .setup .bh:not(.cus) .bh-cv{position:relative;grid-template-columns:136px minmax(0,1fr);align-items:center;gap:14px;height:150px;margin:0 0 4px;padding:0 16px 0 8px;border-radius:14px;background:color-mix(in srgb,var(--rb,#566473) 72%,#0b0e12);overflow:hidden}
+ .setup .bh:not(.cus) .bh-p{align-self:end;width:136px;height:142px;border-radius:0;background:none;overflow:visible}
+ .setup .bh:not(.cus) .bh-b{min-height:0;padding:0}.setup .bh:not(.cus) .bh-n{padding:0 30px 0 0}
+ .setup .bh .bh-n .bh-t>b{font-size:23px}.setup .bh .bh-n small.bh-s,.setup .bh .bh-n .bh-e{color:#e6e9ee}.setup .bh:not(.cus) .bh-say{color:#fff!important}
+ .setup .bh-bio,.setup .bh-f{display:none}
+ .setup .bh .bh-top .bh-q{right:4px;top:4px;color:#fff}
+ .setup #botList nav.bs-bar{display:none!important}
+ .setup #botList .bs-h{position:sticky;top:0;z-index:3;margin:0!important;padding:14px 0 12px!important;background:var(--bhb,#12151b)}
+ .setup #botList .bs-h small{display:none}
+ .setup #botList .bs-g,.setup .bv-g{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px 6px}
+ .setup #botList .bs{padding:0!important;margin:0 0 6px!important}
+ .setup #botList :is(.bs-g,.bv-g){padding:5px 4px 0}
+ html body .setup #botList .bpk.bvi:not(.bcu){flex-direction:column;gap:8px;padding:0;text-align:center}
+ html body .setup #botList .bpk.bvi:not(.bcu) .bt-p,html body .setup #botList .bpk.bt>.bt-p{width:72px;height:72px;aspect-ratio:1}
+ .setup .bvi:not(.bcu) .bv-t{width:100%}.setup .bvi:not(.bcu) .bv-t :is(i,small:not(.bv-c)){display:none}.setup .bvi .bv-t .bv-c{display:block!important;margin-top:3px;font-size:13.5px;color:#b9c3cf}
+ body:not(.pm-on) .setup #puxFoot#puxFoot#puxFoot{flex:none;position:static;margin:0!important;padding:12px 0 14px!important;background:none;border-top:1px solid #ffffff17}
+ .setup #puxFoot .pf-tc,.setup #puxFoot .pf-mo{height:42px;border-radius:10px;background:#212b36;box-shadow:none}
+ .setup #puxFoot .pf-col{gap:4px;padding:0;background:none;box-shadow:none}.setup #puxFoot .mux-k.mux-k{width:42px;height:42px;border-radius:10px;background:#212b36}
+ .setup #puxFoot .pf-pop button.on{background:#f7f2e9;color:#171d24}
+ .setup #puxFoot .pf-mo span{display:none}.setup #puxFoot .pf-mo{width:42px;padding:0;justify-content:center}
+ html body[data-view=jogar] .setup #playSetup>#pMode#pMode#pMode{height:auto!important;min-height:0!important;margin-bottom:12px!important}html body[data-view=jogar] .setup #pMode#pMode#pMode>button:not(.pmb){flex-direction:row!important;gap:8px!important;height:40px!important;min-height:0!important;font-size:14px!important}html body[data-view=jogar] .setup #pMode#pMode#pMode svg{width:18px!important;height:18px!important}
 }
-@media(min-width:901px) and (max-height:700px){.setup .bh .bh-cv{grid-template-columns:96px minmax(0,1fr);padding-bottom:9px}.setup .bh .bh-p{width:96px;height:96px}.bh .bh-bio{margin-bottom:8px}.bh-f{padding:8px 0 10px}body:not(.pm-on) .setup #puxFoot .pf-pop button{height:32px}body:not(.pm-on) .setup #puxFoot .pf-r{gap:6px}body:not(.pm-on) .setup #puxFoot .mux-k.mux-k{height:35px}html body:not(.pm-on) .setup #puxFoot#puxFoot #startBot{height:46px;margin-top:9px!important}}
+@media(min-width:901px) and (max-width:1200px){html body[data-view=jogar]:not(.pm-on) #v-jogar.setup .play{--bw:min(calc(100dvh - 36px),calc(100vw - 656px))!important;grid-template-columns:var(--bw) 330px!important;gap:16px}html body .setup #botList .bpk.bvi:not(.bcu) .bt-p,html body .setup #botList .bpk.bt>.bt-p{width:62px;height:62px}}
+@media(min-width:901px) and (max-height:700px){.setup .bh:not(.cus) .bh-cv{height:122px;grid-template-columns:112px minmax(0,1fr)}.setup .bh:not(.cus) .bh-p{width:112px;height:116px}}
 /* ===== Partida ===== */
 /* o que está acontecendo: abertura e ideia, depois fase e material */
 .sit{display:flex;align-items:flex-start;gap:10px;min-width:0}.sit:empty{display:none}
@@ -8169,8 +8170,8 @@ html body #botList .bpk.bcu{grid-column:1/-1}
 #gmSai,#gmSit{display:none}
 /* rosto do bot em círculo, como na escolha do adversário */
 .bf-p{position:relative;flex:none;display:block;width:44px;height:44px;border-radius:50%;background:#28313c;overflow:hidden}
-html body #v-jogar .player .bf-p>.botface,html body:not(#_a) #v-jogar .player .bf-p>.botface{display:block;width:100%!important;height:100%!important;margin:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:cover;scale:var(--z,1);transform-origin:50% 100%;animation:none!important}
-.player .bf-p>.bx-old{border-radius:0;background:none;scale:var(--z,1);transform-origin:50% 100%}
+html body #v-jogar .player .bf-p>.botface,html body:not(#_a) #v-jogar .player .bf-p>.botface{display:block;width:100%!important;height:100%!important;margin:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:cover;scale:var(--z,1);translate:var(--zx,0%) var(--zy,0%);transform-origin:50% 100%;animation:none!important}
+.player .bf-p>.bx-old{border-radius:0;background:none;scale:var(--z,1);translate:var(--zx,0%) var(--zy,0%);transform-origin:50% 100%}
 #v-jogar .player .pav{border-radius:50%!important;overflow:hidden}
 /* de quem é a vez */
 #v-jogar .player :is(.bf-p,.pav){box-shadow:0 0 0 2px var(--mesa,var(--bg)),0 0 0 4px transparent!important;transition:box-shadow .18s ease}
@@ -8245,27 +8246,28 @@ html body #botList .bpk.bt>b{font:700 15px/1.2 var(--font);color:#fff}html body 
 html body #botList .bpk.bt.on>b{color:#ff9a6b}
 .bv-c{display:none!important}
 @media(max-width:700px){
- #botList .bs-g{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px 10px}
- html body #botList .bpk.bt>.bt-p{width:min(92px,100%)}
+ #botList .bs-g{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px 6px}
+ html body #botList .bpk.bt>.bt-p{width:min(64px,100%)}
+ #botList .bpk.bt>b{margin-top:7px!important;font-size:13px!important;line-height:1.2!important}
  #botList .bs-h small{display:none}
  #botList .bs[style]{contain-intrinsic-size:auto calc(var(--n)*51px + 62px)}
  #botList .bs-h{margin-bottom:14px}
  .bv-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
  html body #botList .bpk.bvi:not(.bcu){flex-direction:column;gap:9px;padding:0;text-align:center}
- html body #botList .bpk.bvi:not(.bcu) .bt-p{width:min(92px,100%);height:auto;aspect-ratio:1}
+ html body #botList .bpk.bvi:not(.bcu) .bt-p{width:min(76px,100%);height:auto;aspect-ratio:1}
  .bvi:not(.bcu) .bv-t{width:100%}.bvi:not(.bcu) .bv-t :is(i,small:not(.bv-c)){display:none}.bvi .bv-t .bv-c{display:block!important;margin-top:3px;font-size:14px;color:#b9c3cf}
  #botList .bvi:not(.bcu):nth-child(n+4){display:none}
  html body #botList .bpk.bcu{margin-top:16px;padding:10px 14px 10px 10px;border-radius:14px;background:#1a222b}
- .bh .bh-cv{grid-template-columns:108px minmax(0,1fr);padding-bottom:14px}.bh .bh-p{width:108px;height:108px}
+ .bh .bh-cv{grid-template-columns:84px minmax(0,1fr);gap:16px;padding-bottom:12px}.bh .bh-p{width:84px;height:84px}
  .bh-n .bh-t>b{font-size:24px}.bh-n small.bh-s{color:#b9c3cf}
  .bh-f{display:block;padding:10px 0 12px}.bh-f.zero,.bh-f div:nth-child(n+2){display:none}.bh-f div{display:flex;align-items:center;gap:10px}.bh-f dt{font-size:14px;color:#b9c3cf}.bh-f dd{margin:0}
 }
-@media(max-width:700px) and (max-height:700px){.bh .bh-cv{grid-template-columns:88px minmax(0,1fr)}.bh .bh-p{width:88px;height:88px}.bh-f{display:none}}
+@media(max-width:700px) and (max-height:700px){.bh .bh-cv{grid-template-columns:76px minmax(0,1fr)}.bh .bh-p{width:76px;height:76px}.bh-f{display:none}}
 html body .player .bf-p,html body .bf-p{background-color:var(--rb,#566473)}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=6d7e8f92"></script>
+<script src="app.js?v=c0630174"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
