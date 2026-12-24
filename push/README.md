@@ -46,6 +46,13 @@ O app usa Firebase Cloud Messaging (FCM) para entrega e um Cloudflare Worker + K
 - Ao tocar na notificação, o app abre Amigos e a conversa de quem enviou o desafio ou a mensagem.
 - O Worker permite chamadas apenas a partir de `https://gustavosigma.github.io`. Para trocar o domínio público do app, altere `ORIGIN` em `worker.mjs` e publique de novo.
 
+## Entregue (dois traços)
+
+- Cada push de mensagem leva um endereço assinado (`/photo/{remetente}/{hash}?r=…`). O aparelho que recebe o push abre esse endereço, mesmo com o app fechado, e isso marca a mensagem como entregue. O APK v102 já abre o endereço da foto ao receber, então não precisa de versão nova; no site quem abre é o `sw.js`.
+- Com o app aberto, ele confirma por `/received`. O remetente consulta `/delivered` só enquanto a última mensagem está com um traço e a conversa está à vista.
+- Aceite do FCM não conta como entregue. Quem não ativou os avisos só confirma ao abrir o app.
+- O Durable Object do remetente guarda apenas a hora da última mensagem entregue a cada amigo.
+
 ## Verificações locais
 
 Na raiz do repositório: `node --test push/worker.test.mjs`. O teste usa mocks e não envia notificações reais.

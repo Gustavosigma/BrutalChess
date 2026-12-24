@@ -176,9 +176,33 @@ async function savePhoto(env, uid, base64) {
   await env.PUSH_TOKENS.put(photoKey(uid), JSON.stringify({ h, b: base64 }), { expirationTtl: PHOTO_TTL });
   return true;
 }
+/* Delivery receipt. Each message push carries an address signed for (sender, recipient, message time).
+   The device that receives the push loads it, even with the app closed, and that marks the message as
+   delivered for the sender. The installed APK already loads the photo address on arrival, so the
+   signature travels there; sw.js loads it on its own. */
+const NO_PHOTO = '0'.repeat(24);
+let receiptKey = null;
+async function sign(env, text) {
+  if (!env.FIREBASE_SERVICE_ACCOUNT_JSON) return '';
+  if (receiptKey?.from !== env.FIREBASE_SERVICE_ACCOUNT_JSON) {
+    const seed = await crypto.subtle.digest('SHA-256', enc.encode('receipt:' + env.FIREBASE_SERVICE_ACCOUNT_JSON));
+    receiptKey = { from: env.FIREBASE_SERVICE_ACCOUNT_JSON, key: await crypto.subtle.importKey('raw', seed, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']) };
+  }
+  return b64url(await crypto.subtle.sign('HMAC', receiptKey.key, enc.encode(text))).slice(0, 32);
+}
+const validTime = value => Number.isSafeInteger(value) && value > 0 && value < Date.now() + 86400_000;
+async function receiptQuery(env, fromUid, toUid, t) {
+  const signature = env.CHALLENGES ? await sign(env, `${fromUid}|${toUid}|${t}`) : '';
+  return signature ? `?r=${toUid}.${t}.${signature}` : '';
+}
+async function takeReceipt(url, fromUid, env) {
+  const [, toUid, time, signature] = url.searchParams.get('r')?.match(/^([A-Za-z0-9_-]{1,128})\.(\d{10,16})\.([A-Za-z0-9_-]{32})$/) || [];
+  if (!toUid || !env.CHALLENGES || await sign(env, `${fromUid}|${toUid}|${time}`) !== signature) return;
+  await challengeHub(env, fromUid, '/received', { actorUid: toUid, t: Number(time) });
+}
 async function servePhoto(url, env) {
   const [, uid, h] = url.pathname.match(/^\/photo\/([A-Za-z0-9_-]{1,128})\/([a-f0-9]{24})$/) || [];
-  const photo = uid ? await readPhoto(env, uid) : null;
+  const [photo] = await Promise.all([uid ? readPhoto(env, uid) : null, uid ? takeReceipt(url, uid, env).catch(() => {}) : null]);
   if (!photo || photo.h !== h) return new Response(null, { status: 404, headers: { 'cache-control': 'no-store' } });
   const bytes = Uint8Array.from(atob(photo.b), char => char.charCodeAt(0));
   return new Response(bytes, { headers: {
@@ -223,16 +247,18 @@ async function sendActivity(type, fromUid, recipientUid, entry, env, extra = {})
   const token = bare(entry), rich = entry !== token;
   const bearer = await accessToken(env);
   const text = (TEXT[type] || TEXT.message)(extra.name || '', extra.text || '');
-  const photo = extra.photo || '';
+  const photo = extra.photo || '', receipt = extra.receipt || '';
+  // Android loads this one when the push arrives. Without a photo it answers 404 and only the receipt counts.
+  const arrival = receipt ? (photo || `${SELF}/photo/${fromUid}/${NO_PHOTO}`) + receipt : photo;
   const response = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT_ID}/messages:send`, {
     method: 'POST', headers: { authorization: `Bearer ${bearer}`, 'content-type': 'application/json' },
     body: JSON.stringify({ message: {
       token,
       // Rich tokens get data only: the APK draws photo, name and conversation by itself.
       ...(rich ? {} : { notification: text }),
-      data: { type, fromUid, route: 'amigos', ...(validChallengeId(extra.challengeId) ? { challengeId: extra.challengeId } : {}), ...(photo ? { photo } : {}),
+      data: { type, fromUid, route: 'amigos', ...(validChallengeId(extra.challengeId) ? { challengeId: extra.challengeId } : {}), ...(rich ? (arrival ? { photo: arrival } : {}) : { ...(photo ? { photo } : {}), ...(receipt ? { receipt: arrival } : {}) }),
         ...(rich ? { rich: '1', title: text.title, body: text.body, name: extra.name || '' } : {}) },
-      android: { priority: 'high', ...(rich ? {} : { notification: { channel_id: 'brutalchess-social', sound: 'default', color: '#e8532f', tag: `${type}-${fromUid}`, ...(type === 'message' ? { visibility: 'PRIVATE' } : {}), ...(photo ? { image: photo } : {}) } }) },
+      android: { priority: 'high', ...(rich ? {} : { notification: { channel_id: 'brutalchess-social', sound: 'default', color: '#e8532f', tag: `${type}-${fromUid}`, ...(type === 'message' ? { visibility: 'PRIVATE' } : {}), ...(arrival ? { image: arrival } : {}) } }) },
       webpush: { headers: { Urgency: 'high', TTL: '86400' }, fcm_options: { link: `${ORIGIN}/BrutalChess/#amigos` } },
     } }),
   });
@@ -270,6 +296,7 @@ export class ChallengeHub {
       accepted_peer TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
       expires_at INTEGER NOT NULL
     )`);
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS receipts (peer TEXT PRIMARY KEY, t INTEGER NOT NULL)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS rates (scope TEXT PRIMARY KEY, start INTEGER NOT NULL, count INTEGER NOT NULL)');
   }
   async fetch(request) {
@@ -290,6 +317,16 @@ export class ChallengeHub {
       if (!fresh && row.count >= data.limit) return json({ ok: false });
       this.ctx.storage.sql.exec('INSERT OR REPLACE INTO rates (scope,start,count) VALUES (?,?,?)', data.scope, fresh ? now : row.start, fresh ? 1 : row.count + 1);
       return json({ ok: true });
+    }
+    // This object belongs to the sender: newest message of theirs that reached each friend's device.
+    if (path === '/received') {
+      if (!validUid(actor) || actor === ownerUid || !validTime(data.t)) return json({ error: 'invalid_receipt' }, 400);
+      this.ctx.storage.sql.exec('INSERT INTO receipts (peer,t) VALUES (?,?) ON CONFLICT(peer) DO UPDATE SET t = excluded.t WHERE excluded.t > receipts.t', actor, data.t);
+      return json({ ok: true });
+    }
+    if (path === '/delivered') {
+      if (actor !== ownerUid || !validUid(data.peer)) return json({ error: 'forbidden' }, 403);
+      return json({ ok: true, t: this.ctx.storage.sql.exec('SELECT t FROM receipts WHERE peer = ?', data.peer).toArray()[0]?.t || 0 });
     }
     if (path === '/offer') {
       if (data.toUid !== ownerUid || !validUid(actor) || actor === ownerUid || !validChallengeId(data.id) || !validPeerId(data.peerId)
@@ -402,6 +439,16 @@ async function handle(request, env) {
     if (op === '/cancel') return challengeHub(env, toUid, '/cancel', { actorUid: auth.uid, id: body.id });
     return json({ error: 'not_found' }, 404);
   }
+  if (path === '/delivered' || path === '/received') {
+    if (!env.CHALLENGES) return json({ error: 'receipts_not_configured' }, 503);
+    const peer = path === '/delivered' ? body?.toUid : body?.fromUid;
+    if (!validUid(peer) || peer === auth.uid) return json({ error: 'invalid_recipient' }, 400);
+    if (path === '/delivered') return challengeHub(env, auth.uid, '/delivered', { actorUid: auth.uid, peer });
+    if (!validTime(body.t)) return json({ error: 'invalid_receipt' }, 400);
+    if (!await isFriend(auth, peer)) return json({ error: 'friendship_required' }, 403);
+    if (!await takeRate(env, auth.uid, 'received', 600)) return json({ error: 'rate_limited' }, 429);
+    return challengeHub(env, peer, '/received', { actorUid: auth.uid, t: body.t });
+  }
   if (path === '/test') {
     if (!await takeRate(env, auth.uid, 'test', 6)) return json({ error: 'rate_limited' }, 429);
     const tokens = await readTokens(env, auth.uid);
@@ -416,7 +463,8 @@ async function handle(request, env) {
   if (!allowed) return json({ error: type === 'request' ? 'request_required' : 'friendship_required' }, 403);
   if (!await takeRate(env, auth.uid, type, { message: 120, challenge: 20, accepted: 20, request: 20 }[type])) return json({ error: 'rate_limited' }, 429);
   const tokens = await readTokens(env, recipientUid);
-  return json({ ok: true, delivered: await sendAll(type, auth.uid, recipientUid, tokens, env, { name, text: type === 'message' ? cleanText(body.text) : '' }) });
+  const receipt = type === 'message' && tokens.length ? await receiptQuery(env, auth.uid, recipientUid, validTime(body.t) ? body.t : Date.now()) : '';
+  return json({ ok: true, delivered: await sendAll(type, auth.uid, recipientUid, tokens, env, { name, receipt, text: type === 'message' ? cleanText(body.text) : '' }) });
 }
 
 export default {
