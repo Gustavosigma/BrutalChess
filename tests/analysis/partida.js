@@ -1,0 +1,25 @@
+// Análise, aba Partida: campo único, linha do tempo, filtros e lista. Uso: node tests/analysis/partida.js [url]
+const {chromium}=require('playwright');const url=process.argv[2]||'http://localhost:8080/';
+const dia=n=>{const d=new Date(Date.now()-n*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const M=['e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7','d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6','e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5'],pg=m=>m.split(' ').map((x,j)=>(j%2?'':j/2+1+'. ')+x).join(' ');
+const S={acct:1,tour:1,tourMin:1,name:'Teste',xp:620,days:[dia(0)],chest:dia(0),bot:{w:1,l:1,d:0},games:M.map((m,i)=>({id:'g'+i,date:dia(5-i).split('-').reverse().join('/'),w:'Teste',b:'Lia',res:['1-0','0-1','1/2-1/2'][i],you:'w',acc:70+i*5,cnt:{brilliant:i===1?1:0,best:4},br:[],pgn:pg(m),ph:[[1,1,8],[1,1,14],[3,1,13]],ts:Date.now()-(5-i)*864e5})),botHist:[{b:'jade',r:'l',d:dia(0),n:7,c:'b',tc:600,pgn:pg('e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6'),why:'mate'}]};
+const P=(w,b,m)=>`[White "${w}"]\n[Black "${b}"]\n[Result "1-0"]\n\n${pg(m)} 1-0`;
+(async()=>{const b=await chromium.launch();let ruim=0;const ok=(n,v,x='')=>{if(!v)ruim++;console.log((v?'PASS ':'FAIL ')+n+(v?'':' '+JSON.stringify(x)))};
+await Promise.all([[320,568],[360,711],[430,870],[1366,640]].map(async([w,h])=>{const c=await b.newContext({viewport:{width:w,height:h},isMobile:w<900,hasTouch:w<900,serviceWorkers:'block',bypassCSP:true}),e=[];await c.route(u=>!/^(localhost|127\.)/.test(u.hostname),r=>{const u=r.request().url();
+  if(/archives$/.test(u))return r.fulfill({json:{archives:['https://api.chess.com/pub/player/x/games/2026/12']}});if(/games\/2026/.test(u))return r.fulfill({json:{games:[{rules:'chess',url:'a',time_class:'blitz',end_time:1766000000,white:{username:'fulano'},black:{username:'Rival'},pgn:P('fulano','Rival',M[0])}]}});if(/lichess\.org\/api/.test(u))return r.fulfill({status:404,body:''});return r.abort()});
+ await c.addInitScript(s=>{localStorage.brutalchess2=JSON.stringify(s)},S);const p=await c.newPage();p.on('pageerror',x=>e.push(x.message));await p.goto(url+'#analise');await p.waitForSelector('#anUlt .ul-n');await p.waitForTimeout(500);const T=q=>p.locator(q).innerText(),go=v=>p.fill('#pgnIn',v),t=`${w}px: `;
+ ok(t+'a mais nova primeiro, sem revisão',await T('.ul-n')==='Jade'&&await T('.ul-v')==='Revisar',await T('.ul-n'));
+ ok(t+'contagem dos filtros',(await p.locator('#anSrchF b').allInnerTexts()).join()==='4,1,1,2,1',await p.locator('#anSrchF b').allInnerTexts());
+ ok(t+'sem sobra para os lados',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('#anGame .btn,.hsl-f button,.ul-t>*')].every(x=>x.scrollWidth<=x.clientWidth+1||getComputedStyle(x).textOverflow==='ellipsis')));
+ await p.locator('.ul-g').focus();await p.keyboard.press('ArrowLeft');await p.waitForTimeout(300);ok(t+'seta escolhe a anterior',await T('.ul-n')==='Lia'&&/80%/.test(await T('.ul-l em')),await T('.ul-l em'));
+ const r=await p.locator('.ul-g').boundingBox();await p.mouse.click(r.x+14,r.y+50);await p.waitForTimeout(300);ok(t+'toque no início escolhe a mais antiga',/70%/.test(await T('.ul-l em')),await T('.ul-l em'));
+ await p.click('#anSrchF [data-f=l]');ok(t+'filtro de derrotas',await p.locator('#anHist [data-hg]').count()===2);await p.click('#anSrchF [data-f=""]');
+ await p.click('#anLupa');await p.fill('#anSrch','jade');await p.waitForTimeout(250);ok(t+'busca',await p.locator('#anHist [data-hg]').count()===1);await p.click('#anSrchX');
+ await go('https://lichess.org/abcdefgh');ok(t+'link reconhecido',/Partida do Lichess/.test(await T('#anDet'))&&await T('#anGo')==='Analisar',await T('#anDet'));
+ await go(P('Morphy, Paul','Duque',M[0]));ok(t+'PGN mostra os nomes',/Paul Morphy × Duque/.test(await T('#anDet')),await T('#anDet'));
+ await go('fulano');ok(t+'usuário pede a plataforma',await T('#anGo')==='Buscar'&&await p.locator('#siteTabs button').count()===2);await p.click('#anGo');await p.waitForSelector('#userGames [data-ug]');ok(t+'partidas do usuário',/^V\s+Rival/.test(await T('#userGames [data-ug]')),await T('#userGames [data-ug]'));await p.click('#imRx');
+ await go('lichess.org/@/ninguem');await p.click('#anGo');await p.waitForFunction(()=>document.querySelector('#anErr').textContent);ok(t+'usuário que não existe',/Não existe ninguem/.test(await T('#anErr')),await T('#anErr'));
+ await go(P('A','B',M[0])+'\n\n'+P('C','D',M[1]));ok(t+'duas partidas: escolher',await p.locator('#userGames [data-ug]').count()===2&&await p.locator('#anMulti').isVisible());
+ await go('4k3/8/8/8/8/8/8/R3K3 w - - 0 1');await p.click('#anGo');await p.waitForTimeout(200);ok(t+'FEN vai para a aba Posição',await p.locator('#anPos').isVisible()&&/^4k3/.test(await p.evaluate(()=>__ev('AP.fen'))));
+ await p.click('#anMode [data-m=game]');await p.click('#imX');await p.click('.ul-v');await p.waitForTimeout(300);ok(t+'botão abre a revisão',await p.locator('#anRun').isVisible());if(e.length)ok(t+'sem erros',0,e.slice(0,3));await c.close()}));
+await b.close();process.exit(ruim?1:0)})();
