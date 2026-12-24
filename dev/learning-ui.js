@@ -223,17 +223,4 @@
   }
   addEventListener('hashchange',()=>setTimeout(enhanceTrail,350));
   setTimeout(enhanceTrail,450);
-
-  window.bcXrayPanel=(R,continueRun)=>{
-    const out=$('#xOut');if(!out||!R?.next||!R?.more||!continueRun)return;
-    out.querySelector('.bc-xray-next')?.remove();
-    const box=document.createElement('section');box.className='bc-xray-next';
-    box.innerHTML='<div><small>RAIO-X DA CONTA</small><h3>'+R.n+' partidas salvas</h3><p>Você pode continuar em grupos de até 50. Uma nova etapa usa tempo e memória do dispositivo.</p></div>'+
-      '<button type="button" class="btn pri bc-xray-continue">Continuar +50 partidas</button>';
-    out.prepend(box);
-    box.querySelector('button').onclick=()=>{
-      const m=modal('<div class="bc-confirm"><h2>Continuar o Raio-X?</h2><p>As '+R.n+' partidas já analisadas ficam salvas neste dispositivo. A próxima etapa pode levar vários minutos e usar memória adicional.</p><div class="row"><button type="button" class="btn ghost" data-close>Agora não</button><button type="button" class="btn pri" data-bc-confirm>Confirmar +50</button></div></div>','bc-xray-confirm');
-      m.el.querySelector('[data-bc-confirm]').onclick=()=>{m.close();continueRun()};
-    };
-  };
 })();

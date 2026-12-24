@@ -3152,8 +3152,8 @@ function Foco(el,o={}){const U={L:[],i:-1,b:null},q=s=>el.querySelector(s),pc=x=
  U.paint=(T,k,dica)=>{if(k===key){if(U.L[U.i])filme(U.L[U.i],0);return}key=k;U.L=T;U.i=-1;el.hidden=false;
   if(!T.length){const m=((LEGENDS.find(g=>g.id==='century')||{}).m||'').split(' ').slice(0,34);el.innerHTML='<div class="ul-c ex"><div class="ul-b" aria-hidden="true"></div><div class="ul-t"><span class="ul-k">Nenhuma partida ainda</span><b class="ul-n">Jogue uma, ou veja como fica a revisão</b><span class="ul-o">Partida do Século, 1956</span><button type="button" class="btn pri" data-fxanq="ex">Ver exemplo</button></div></div>';tab();try{const c=new Chess();m.forEach(v=>c.move(v));const h=c.history({verbose:true}).pop();U.b.setFlip(true);U.b.set(c.fen(),[h.from,h.to],{anim:false})}catch(e){}return}
   const v=T.filter(x=>x.acc!=null).map(x=>x.acc),lo=Math.min(...v),hi=Math.max(...v),pd=Math.max(3,(hi-lo)*.12),md=v.reduce((a,b)=>a+b,0)/(v.length||1);y=a=>(1-(a-lo+pd)/(hi-lo+2*pd))*86;
-  const R=T.map((x,i)=>x.acc==null?null:xy(i)).filter(Boolean).reverse(),baixo=R.slice(0,Math.ceil(R.length/3)).reduce((a,p)=>a+p.y-y(md),0)<0;
-  el.innerHTML=`<div class="ul-c"><div class="ul-b" aria-hidden="true"></div><div class="ul-t"><span class="ul-k"></span><b class="ul-n"></b><span class="ul-o"></span><p class="ul-p"></p><button type="button" class="btn pri ul-v">Rever</button></div></div>${T.length>1?`<div class="ul-g${T.length>30?' mt':''}" role="slider" tabindex="0" aria-label="Partidas ao longo do tempo" aria-valuemin="1" aria-valuemax="${T.length}"><div>${R.length>2?`<s style="top:${y(md)}%"${baixo?' class="b"':''}><span>média ${Math.round(md)}%</span></s>`:''}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${R.length>1?`<polyline points="${R.map(p=>`${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ')}"/>`:''}</svg>${T.map((x,i)=>{const p=xy(i);return`<u class="${x.r}${x.acc==null?' n':''}" data-i="${i}" style="left:${p.x}%;top:${p.y}%;--d:${T.length-i}"></u>`}).join('')}<i class="ul-l"><em></em></i></div></div>`:''}`;tab();
+  const R=T.map((x,i)=>x.acc==null?null:xy(i)).filter(Boolean).reverse();
+  el.innerHTML=`<div class="ul-c"><div class="ul-b" aria-hidden="true"></div><div class="ul-t"><span class="ul-k"></span><b class="ul-n"></b><span class="ul-o"></span><p class="ul-p"></p><button type="button" class="btn pri ul-v">Rever</button></div></div>${T.length>1?`<div class="ul-g${T.length>30?' mui':''}" role="slider" tabindex="0" aria-label="Partidas ao longo do tempo" aria-valuemin="1" aria-valuemax="${T.length}"><div>${R.length>2?`<s style="top:${y(md)}%"></s><span class="ul-m">média ${Math.round(md)}%</span>`:''}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${R.length>1?`<polyline points="${R.map(p=>`${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ')}"/>`:''}</svg>${T.map((x,i)=>{const p=xy(i);return`<u class="${x.r}${x.acc==null?' n':''}" data-i="${i}" style="left:${p.x}%;top:${p.y}%;--d:${T.length-i}"></u>`}).join('')}<i class="ul-l"><em></em></i></div></div>`:''}`;tab();
   if(dica){el.insertAdjacentHTML('beforeend',`<button type="button" class="ul-d"><span>${dica.h}</span><b>${dica.b}${icon('chevron-right')}</b></button>`);q('.ul-d').onclick=()=>{snd('click');dica.go()}}
   q('.ul-c').onclick=()=>{const x=U.L[U.i];if(x)o.abre(x)};const g=q('.ul-g');
   if(g){let on=0;const n=T.length,vai=e=>{const r=g.firstChild.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,n-1-Math.round((e.clientX-r.left)/r.width*(n-1))));if(i!==U.i){hap('mv');U.vai(i,{corre:1})}};
@@ -4722,14 +4722,15 @@ $('#pfYes').onclick=()=>{const set=S.set;S=clone(DEF);S.set=set;S.rst=Date.now()
 const XS={site:'chesscom',n:50,per:'all',depth:15,tok:0};
 const XKEY='bc_xcache';let XC={};try{XC=JSON.parse(localStorage.getItem(XKEY)||'{}')}catch(e){XC={}}
 const xcSave=()=>{const ks=Object.keys(XC);if(ks.length>6000){ks.sort((a,b)=>(XC[a].d||'').localeCompare(XC[b].d||''));ks.slice(0,ks.length-6000).forEach(k=>delete XC[k])}const recent=ks.slice().sort((a,b)=>(XC[b].d||'').localeCompare(XC[a].d||''));recent.forEach((k,i)=>{const g=XC[k];if(g&&g.pgn&&i>250&&!(g.cnt&&(g.cnt.brilliant||g.cnt.great)))delete g.pgn});try{localStorage.setItem(XKEY,JSON.stringify(XC))}catch(e){try{for(const k in XC)delete XC[k].pgn;localStorage.setItem(XKEY,JSON.stringify(XC))}catch(_){}}};
-seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m!=='game';$('#anPos').hidden=d.m!=='pos';if(d.m==='pos')apOpen();if(d.m==='prof'&&S.xray&&!$('#xOut').children.length)renderXray(S.xray);if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xAccs();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
-seg('#xSite',d=>{XS.site=d.s;xLink();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')});seg('#xN',()=>{XS.n=50;setSeg('#xN','n','50')});seg('#xPer',d=>{XS.per=d.p;xLink()});
+seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m!=='game';$('#anPos').hidden=d.m!=='pos';if(d.m==='pos')apOpen();if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xAccs();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
+seg('#xSite',d=>{XS.site=d.s;xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')});$('#xPer').onchange=e=>{XS.per=e.target.value;snd('click')};
 const perStart=()=>{const d=new Date();const m={'1m':0,'3m':2,'6m':5,'12m':11}[XS.per];if(m==null)return null;return new Date(d.getFullYear(),d.getMonth()-m,1)};
-const xLink=()=>{const u=$('#xUser').value.trim();const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0');const st=perStart();
- $('#xDl').href=!u?'#':XS.site==='chesscom'?`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/${y}/${m}/pgn`:`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${XS.n}&clocks=false&evals=false${st?'&since='+st.getTime():''}`};
-$('#xUser').oninput=xLink;
-$('#xDl').onclick=e=>{if(!$('#xUser').value.trim()){e.preventDefault();$('#xMsg').innerHTML='<span style="color:var(--red)">Digite seu usuário primeiro.</span>'}};
-$('#xFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const tx=String(r.result);const ms=tx.match(/\[Site "([^"]*)"/);if(ms&&typeof XS!=='undefined'){if(/lichess/i.test(ms[1]))XS.site='lichess';else if(/chess\.com/i.test(ms[1]))XS.site='chesscom'}runXray(tx,$('#xUser').value.trim())};r.readAsText(f);e.target.value=''};
+/* sem resposta do serviço: oferece baixar as partidas e abrir o arquivo aqui */
+const xBaixa=()=>{const u=$('#xUser').value.trim(),d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),st=perStart();return XS.site==='chesscom'?`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/${y}/${m}/pgn`:`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${XS.n}&clocks=false&evals=false${st?'&since='+st.getTime():''}`};
+const xDiz=(t,er)=>{const m=$('#xMsg');m.classList.toggle('er',!!er);m.textContent=t},xFalha=e=>{if(!(e instanceof TypeError))return xDiz(e.message||'Não foi possível buscar as partidas.',1);const nm=XS.site==='lichess'?'Lichess':'Chess.com';xDiz('',1);$('#xMsg').innerHTML=`<span>O ${nm} não respondeu. <a href="${esc(xBaixa())}" target="_blank" rel="noopener">Baixe suas partidas</a> e abra o arquivo no botão ao lado do nome.</span>`};
+/* a aba mostra uma coisa por vez: a entrada, a análise em andamento (rod) ou o resultado (res) */
+const xTela=t=>{const p=$('#anProf');p.classList.toggle('rod',t==='rod');p.classList.toggle('res',t==='res');if(!t){$('#xOut').innerHTML='';xAccs()}};
+$('#xFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const tx=String(r.result);runXray(tx,$('#xUser').value.trim())};r.readAsText(f);e.target.value=''};
 $('#anMulti').onclick=()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true;runXray($('#pgnIn').value,'')};
 async function bcFetchXBatch(u,cursor,site){
  const st=perStart(),since=st?st.getTime():0,ps=[];
@@ -4772,14 +4773,14 @@ let bcXFetching=false;
 async function bcContinueXray(R){
  if(window.__xrRun||bcXFetching||!R?.next)return;
  bcXFetching=true;
- const msg=$('#xMsg');if(msg)msg.textContent='Buscando a próxima etapa…';
+ xDiz('Buscando mais partidas…');
  try{
   XS.site=R.site;XS.per=R.per||'all';XS.n=50;XS.quick=false;
   const b=await bcFetchXBatch(R.user,R.next,R.site);
-  if(!b.text){R.more=false;R.next=null;const k=R.site+':'+R.user.toLowerCase();if(S.xs?.[k]){S.xs[k].more=false;S.xs[k].next=null}save();renderXray(R);if(msg)msg.textContent='Nenhuma outra partida disponível.';return}
-  if(msg)msg.textContent='';
+  if(!b.text){R.more=false;R.next=null;const k=R.site+':'+R.user.toLowerCase();if(S.xs?.[k]){S.xs[k].more=false;S.xs[k].next=null}save();renderXray(R);xDiz('Não há mais partidas nesse período.');return}
+  xDiz('');
   await runXray(b.text,R.user,true,{next:b.next,more:b.more,priorKey:R.site+':'+R.user.toLowerCase()});
- }catch(e){if(msg)msg.textContent=e.message||'Não foi possível continuar agora.'}
+ }catch(e){xFalha(e)}
  finally{bcXFetching=false}
 }
 function bcMergeXray(R,prior,meta){
@@ -4807,16 +4808,17 @@ function bcMergeXray(R,prior,meta){
   ops:Object.entries(opStats).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([n,o])=>({n,g:o.n,sc:Math.round(o.pts/o.n*100)}))};
 }
 $('#xAuto').onclick=async()=>{
- const u=$('#xUser').value.trim(),msg=$('#xMsg');
- if(!u){msg.textContent='Digite seu usuário.';return}
+ const u=$('#xUser').value.trim();
+ if(!u){xDiz('Digite o nome de usuário.',1);$('#xUser').focus();return}
  if(window.__xrRun)return;
- XS.n=50;XS.quick=false;msg.textContent='Buscando as primeiras 50 partidas…';
+ XS.n=50;XS.quick=false;xDiz('Buscando as partidas…');
  try{
   const b=await bcFetchXBatch(u,null,XS.site);
-  if(!b.text){msg.textContent='Nenhuma partida encontrada nesse período.';return}
-  msg.textContent='';await runXray(b.text,u,true,{next:b.next,more:b.more});
- }catch(e){msg.textContent=e.message||'Não foi possível buscar as partidas.'}
+  if(!b.text){xDiz('Nenhuma partida nesse período.',1);return}
+  xDiz('');await runXray(b.text,u,true,{next:b.next,more:b.more});
+ }catch(e){xFalha(e)}
 };
+$('#xUser').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#xAuto').click()}});
 
 /* feat_motor: pré-análise da partida seguinte no Raio-X */
 const XPRE=new Map();
@@ -4839,12 +4841,14 @@ const openName=H=>{let n=H.Opening||'';if(!n&&H.ECOUrl){n=decodeURIComponent(H.E
 const gDate=H=>{const s=(H.UTCDate||H.Date||'').replace(/\./g,'-');return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:''};
 const gidOf=(moves,H)=>'g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+(H.White||'')+(H.Black||'')+(H.UTCTime||H.EndTime||''));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];const mLabel=k=>{const[y,m]=k.split('-');return MES[+m-1]+'/'+y};
-function xLive(g,G,n){const L=$('#xLive');if(!L)return;if(G.length===1)L.innerHTML='';const rt={w:['V','var(--g)'],d:['E','var(--mut)'],l:['D','var(--red)'],'?':['–','var(--mut)']}[g.res]||['–','var(--mut)'];
- L.insertAdjacentHTML('afterbegin',`<button class="li xrow" data-xg="${g.gid}"><span><b>vs ${esc(g.opp||'?')}</b><br><span class="small mut">${esc((g.d||'').split('-').reverse().join('/'))} · ${esc(g.op||'')}</span></span><span class="row" style="flex-wrap:nowrap;gap:6px">${g.cnt.brilliant?`<span class="row" style="gap:3px;flex-wrap:nowrap">${ic('brilliant',18)}<b>${g.cnt.brilliant}</b></span>`:''}${g.cnt.blunder?`<span class="row" style="gap:3px;flex-wrap:nowrap">${ic('blunder',18)}<b>${g.cnt.blunder}</b></span>`:''}<b style="color:${rt[1]}">${rt[0]}</b><span class="tag">${g.acc??'–'}%</span></span></button>`);
- while(L.children.length>200)L.lastChild.remove();$('#xLN').textContent=`${G.length} de ${n}`;
- const br=G.reduce((a,x)=>a+(x.cnt.brilliant||0),0),bl=G.reduce((a,x)=>a+(x.cnt.blunder||0),0),ac=Math.round(G.reduce((a,x)=>a+(x.acc||0),0)/G.length),w=G.filter(x=>x.res==='w').length;
- $('#xLS').innerHTML=`<div><b>${br}</b><span>brilhantes</span></div><div><b>${ac}%</b><span>precisão média</span></div><div><b>${w}/${G.length}</b><span>vitórias</span></div><div><b>${bl}</b><span>gafes</span></div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('#xLive [data-xg]');if(!b)return;const g=XC[b.dataset.xg];if(!g||!g.pgn)return;const go=()=>{AN.pending={pgn:g.pgn,you:g.you,noRec:true,xg:g.gid};setSeg('#anMode','m','game');$('#anProf').hidden=$('#anPos').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()};
+function xLive(g,G,n){const L=$('#xLive');if(!L)return;L.insertAdjacentHTML('afterbegin',hsLi(xJ(g)));L.firstChild.classList.add('xrow');
+ while(L.children.length>200)L.lastChild.remove();
+ const br=G.reduce((a,x)=>a+(x.cnt.brilliant||0),0),bl=G.reduce((a,x)=>a+(x.cnt.blunder||0),0),ac=Math.round(G.reduce((a,x)=>a+(x.acc||0),0)/G.length);
+ $('#xLS').innerHTML=xNums([[ac+'%','Precisão','até aqui'],[br,'Brilhantes',''],[xVirg(bl/G.length),'Erros graves','por partida']])}
+/* partida do Raio-X no formato da lista de partidas da aba Partida */
+const xVirg=v=>v.toFixed(1).replace('.',','),xJ=g=>{const id='x'+g.gid;if(!g.pgn)HSO[id]=g.op||'';return{id,gid:g.gid,pgn:g.pgn,you:g.you,r:g.res==='?'?'':g.res,nm:g.opp||'?',acc:g.acc??null,g,br:(g.cnt&&g.cnt.brilliant)||0,d:g.d||'',op:g.op}};
+const xNums=L=>L.map(([v,n,o])=>`<div><b>${v}</b><span>${n}</span>${o?`<small>${o}</small>`:''}</div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('#xLive [data-hg]');if(!b)return;const g=XC[b.dataset.hg.slice(1)];if(!g||!g.pgn)return;const go=()=>{AN.pending={pgn:g.pgn,you:g.you,noRec:true,xg:g.gid};setSeg('#anMode','m','game');$('#anProf').hidden=$('#anPos').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()};
  const M=modal(`<div class="big" style="font-size:22px">Abrir esta partida?</div><p class="sub">O Raio-X pausa enquanto você vê a partida. Tudo que já foi analisado fica salvo e não é refeito.</p><div class="row"><button class="btn pri" style="flex:1" id="xoY">Abrir</button><button class="btn" style="flex:1" data-close>Continuar analisando</button></div>`);M.el.querySelector('#xoY').onclick=()=>{M.close();XS.tok++;POOL.forEach(x=>x.cancel());xPill(0,0);go()}});
 /* pílulas flutuantes (Raio-X e análise): arrastáveis, posição salva; padrão escolhe o canto que menos tampa botões. Segurar 0,7 s sem mexer restaura */
 function pillDrag(el,key){
@@ -4895,25 +4899,25 @@ const pgnBatch=games=>new Promise((res,rej)=>{const w=pgnW();if(!w)return rej();
 async function pgnParseAll(list,prog){const out=[];let t=performance.now();for(let i=0;i<list.length;){const B=list.slice(i,i+8);let r=null;try{r=await pgnBatch(B.map(x=>x.g))}catch(e){r=null}
  if(!r){r=[];for(const x of B){let o=null;try{o=pgnOne(x.g)}catch(e){}r.push(o);if(performance.now()-t>12){await bcYield();t=performance.now()}}}
  B.forEach((x,j)=>{const o=r[j];if(o)out.push({H:o.H,hist:o.hist,fens:o.fens,pgn:x.g.replace(/\{[^}]*\}/g,'')})});i+=B.length;prog&&prog(Math.min(i,list.length),list.length)}return out}
-async function runXray(text,u,fromApi,meta){XS.depth=15;const xSite=XS.site,xPer=XS.per;if(IS_MOB)XS.n=50;XS.mine=!!($('#xMine')&&$('#xMine').classList.contains('on')&&(fromApi?isVer(XS.site,u):anyVer(u)));const pasted=!u&&!fromApi;const games=splitPgn(text);const out=$('#xOut');if(!games.length){$('#xMsg').innerHTML='<span style="color:var(--red)">Não achei partidas.</span>';return}
+async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fromApi){const q=(String(text).match(/\[Site "([^"]*)"/)||[])[1]||'';if(/lichess/i.test(q))XS.site='lichess';else if(/chess\.com/i.test(q))XS.site='chesscom'}const xSite=XS.site;if(IS_MOB)XS.n=50;XS.mine=!!($('#xMine')&&$('#xMine').classList.contains('on')&&(fromApi?isVer(XS.site,u):anyVer(u)));let pasted=!u&&!fromApi;const games=splitPgn(text);const out=$('#xOut');if(!games.length){xDiz('Não achei partidas nesse arquivo.',1);return}
  const parsed=games.map(g=>({g,H:pgnHdr(g)}));
- if(!u){const cnt={};parsed.forEach(p=>[p.H.White,p.H.Black].forEach(n=>{if(n)cnt[n.toLowerCase()]=(cnt[n.toLowerCase()]||0)+1}));u=(Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]||[''])[0]}
+ if(!u){const cnt={};parsed.forEach(p=>[p.H.White,p.H.Black].forEach(n=>{if(n)cnt[n.toLowerCase()]=(cnt[n.toLowerCase()]||0)+1}));const[nm,q]=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]||['',0];u=nm;/* o mesmo nome em todas as partidas: é a conta de quem mandou o arquivo */if(q>1&&q===parsed.length)pasted=false}
  const ul=u.toLowerCase(),st=perStart();
  let list=pasted?parsed:parsed.filter(p=>(p.H.White||'').toLowerCase()===ul||(p.H.Black||'').toLowerCase()===ul);
  if(st&&!fromApi&&!pasted)list=list.filter(p=>{const d=gDate(p.H);return !d||new Date(d)>=st});
- list.sort((a,b)=>gDate(b.H).localeCompare(gDate(a.H)));list=list.slice(0,XS.n+20);{const xm=$('#xMsg'),nn=list.length;list=(await pgnParseAll(list,(a,n)=>{if(xm)xm.innerHTML=`<span class="mut">Lendo partidas… ${a}/${n}</span>`})).slice(0,XS.n);if(xm&&list.length)xm.innerHTML=`<span class="mut">${list.length} partidas lidas. Analisando…</span>`}
+ list.sort((a,b)=>gDate(b.H).localeCompare(gDate(a.H)));list=list.slice(0,XS.n+20);{list=(await pgnParseAll(list,(a,n)=>{xDiz(`Lendo partidas… ${a} de ${n}`)})).slice(0,XS.n);xDiz('')}
  if(meta?.priorKey){
   const prior=S.xs?.[meta.priorKey],known=new Set(prior?.gids||[]);
   list=list.filter(p=>!known.has(gidOf(p.hist,p.H)));
-  if(!list.length&&prior){prior.next=meta.next;prior.more=!!meta.more;save();renderXray(prior);$('#xMsg').textContent='Nenhuma partida nova nesta etapa.';return}
+  if(!list.length&&prior){prior.next=meta.next;prior.more=!!meta.more;save();renderXray(prior);xDiz('Nenhuma partida nova nesta etapa.');return}
  }
- if(!list.length){$('#xMsg').innerHTML=`<span style="color:var(--red)">Nenhuma partida de "${esc(u)}" nesse período.</span>`;return}
+ if(!list.length){xTela();xDiz(`Nenhuma partida de ${u} nesse período.`,1);return}
  const tok=++XS.tok,dead=()=>tok!==XS.tok;POOL.forEach(e=>e.cancel());
- out.innerHTML=`<div class="card"><div class="coach" id="xCoach"></div><div class="xbar" style="margin-top:14px"><span id="xP" style="min-width:70px">0/${list.length}</span><div class="prog"><i id="xBar" style="width:0"></i></div><button class="btn sm ghost" id="xStop">Parar</button></div><div class="xnote">${icon('info')}<span>Varredura na profundidade 15. No celular, ela pausa quando o aplicativo fica em segundo plano. Os brilhantes são candidatos para revisão.</span></div><div class="xlivestats" id="xLS"></div></div><div class="card" style="margin-top:14px"><div class="row between" style="margin-bottom:8px"><h2 style="margin:0">${icon('activity')}Analisadas agora</h2><span class="small mut" id="xLN">0</span></div><div class="list" id="xLive" style="max-height:420px;overflow:auto"><p class="small mut" style="margin:0">As partidas aparecem aqui conforme ficam prontas.</p></div></div>`;const xc=Coach($('#xCoach'),'pipo','Fenrir');
- $('#xStop').onclick=()=>{XS.tok++;POOL.forEach(e=>e.cancel());xc.say('Análise interrompida. As partidas já analisadas ficaram salvas e não serão refeitas.','n')};
- const cached=list.filter(p=>XC[gidOf(p.hist,p.H)]).length;
- xc.say(`${list.length>300?'Muitas partidas! Pode levar vários minutos; deixe a aba aberta. ':''}Analisando <b>${list.length} partidas</b> de <b>${esc(u)}</b>${cached?` (${cached} já estavam salvas)`:''}. Partidas longas levam alguns segundos cada. <b>Pode deixar rodando e aproveitar o site</b> (jogar, puzzles, aulas): o progresso fica no canto da tela e eu aviso quando terminar.`,'t');out.scrollIntoView({behavior:'smooth',block:'start'});
- const engs=await pool(nEng());if(!engs.length){xc.say('O motor não carregou. Atualize a página.','s','bad');return}
+ const cached=list.filter(p=>XC[gidOf(p.hist,p.H)]).length,xt=(t,er)=>{const e=$('#xTx');if(e){e.textContent=t;e.classList.toggle('er',!!er)}};
+ xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-n" id="xLS"></div><div class="list" id="xLive"></div>`;
+ $('#xStop').onclick=()=>{const f=XL.n;XS.tok++;POOL.forEach(e=>e.cancel());xTela();xDiz(f?`Parado na partida ${f} de ${list.length}. O que ficou pronto está salvo.`:'Análise parada.')};
+ const XL={n:0};window.scrollTo({top:0});
+ const engs=await pool(nEng());if(!engs.length){xt('O motor não carregou. Feche e abra o app.',1);return}
  const G=[];
  for(let gi=0;gi<list.length;gi++){if(dead())return;if(gi%4===3)await bcYield();const p=list[gi];const hist=p.hist;const gid=gidOf(hist,p.H);const you=pasted||(p.H.White||'').toLowerCase()===ul?'w':'b';
   let rec=XC[gid];
@@ -4922,7 +4926,7 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xSite=XS.site,xPer
    const cnt={},best=[];moves.forEach((m,i)=>{if(m.color!==you)return;cnt[D.cls[i]]=(cnt[D.cls[i]]||0)+1;if(D.cls[i]==='brilliant'||D.cls[i]==='great')best.push([D.cls[i],i+1,m.san])});
    const res=p.H.Result==='1/2-1/2'?'d':p.H.Result==='*'?'?':(p.H.Result==='1-0')===(you==='w')?'w':'l';
    rec=XC[gid]={dp:XS.depth,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(p.H),you,res,acc:D.acc[you],cnt,best,lnk:p.H.Link||p.H.Site||'',opp:you==='w'?p.H.Black:p.H.White,op:openName(p.H),elo:+(you==='w'?p.H.WhiteElo:p.H.BlackElo)||null,pgn:p.pgn,tc:p.H.TimeControl||''};if(gi%3===2)xcSave()}
-  G.push(rec);xLive(rec,G,list.length);$('#xP').textContent=`${gi+1}/${list.length}`;$('#xBar').style.width=((gi+1)/list.length*100)+'%';xPill(gi+1,list.length);if(gi%6===5)xc.say(`${gi+1} de ${list.length} partidas analisadas…`,'t');if(gi+1<list.length)await new Promise(r=>setTimeout(r,50))}
+  G.push(rec);xLive(rec,G,list.length);XL.n=gi+1;$('#xP').textContent=`${gi+1} de ${list.length} partidas`;$('#xPb').setAttribute('aria-valuenow',gi+1);$('#xBar').style.transform=`scaleX(${(gi+1)/list.length})`;xPill(gi+1,list.length);if(gi+1<list.length)await new Promise(r=>setTimeout(r,50))}
  xcSave();xPill(0,0);if(curView!=='analise')toast('Raio-X pronto',`${list.length} partidas analisadas`,'ach');
  const cnt=Object.fromEntries(CL.map(k=>[k,0]));G.forEach(g=>{for(const k in g.cnt)cnt[k]+=g.cnt[k]});
  const ops={};G.forEach(g=>{const o=ops[g.op]||(ops[g.op]={n:0,pts:0});o.n++;o.pts+=g.res==='w'?1:g.res==='d'?.5:0});
@@ -4962,45 +4966,39 @@ async function xPf(site,u){const k=site+':'+u.toLowerCase();if(XPF[k])return XPF
   else{const [a,b]=await Promise.all(['','/stats'].map(x=>fetch('https://api.chess.com/pub/player/'+encodeURIComponent(u.toLowerCase())+x).then(r=>r.json())));pf={n:a.username||u,name:a.name||'',title:a.title||'',av:a.avatar||'',url:a.url||('https://www.chess.com/member/'+u),r:[['Blitz',b.chess_blitz&&b.chess_blitz.last.rating],['Rápida',b.chess_rapid&&b.chess_rapid.last.rating],['Bala',b.chess_bullet&&b.chess_bullet.last.rating]].filter(x=>x[1])}}
   pf.t=Date.now();if(S.xs&&S.xs[k]){S.xs[k].pf=pf;save()}return XPF[k]=pf}catch(e){return null}}
 const xAvH=(pf,u,cls='xpfav')=>pf&&pf.av?`<img class="${cls}" src="${esc(pf.av)}" alt="" referrerpolicy="no-referrer">`:`<span class="${cls} xpfmono">${esc((u||'?')[0].toUpperCase())}</span>`;
-async function xPfCard(R){const out=$('#xOut');if(!out||!R.user)return;out.querySelectorAll('.xpf').forEach(x=>x.remove());const site=R.site||XS.site,k=site+':'+R.user.toLowerCase();
- const card=document.createElement('div');card.className='card xpf';out.prepend(card);
- const draw=pf=>{const pin=S.xpin===k;card.innerHTML=`${xAvH(pf,R.user)}<div class="xpfi"><div class="row" style="gap:8px;align-items:center">${pf&&pf.title?`<span class="xttl">${esc(pf.title)}</span>`:''}<b class="xpfn">${esc(pf?pf.n:R.user)}</b><span class="tag">${site==='lichess'?'Lichess':'Chess.com'}</span></div>
-  ${pf&&pf.name?`<div class="small mut">${esc(pf.name)}</div>`:''}<div class="row xpfr">${(pf&&pf.r||[]).map(([n,v])=>`<span><b>${v}</b> ${n}</span>`).join('')}</div>
-  <div class="small mut" style="margin-top:6px">Os brilhantes e números abaixo são desta conta.</div></div>
-  <div class="xpfb"><a class="btn sm" href="${esc(pf?pf.url:'#')}" target="_blank" rel="noopener">${icon('external-link')}Perfil oficial</a><button class="btn sm" data-xre="${esc(k)}">${icon('refresh-cw')}Reanalisar</button><button class="btn sm${pin?' pri':''}" id="xPin">${icon(pin?'check':'pin')}${pin?'Destacada no perfil':'Destacar no meu perfil'}</button></div>`;
-  card.querySelector('#xPin').onclick=()=>{S.xpin=pin?null:k;save();snd('click');toast(pin?'Removida do perfil':'Conta destacada',pin?'':'Aparece no seu perfil com foto e link oficial','info');draw(pf)}};
- draw(null);const pf=await xPf(site,R.user);if(pf&&card.isConnected)draw(pf);xAccs()}
 function pfPinCard(){const k=S.xpin,r=k&&S.xs&&S.xs[k];let el=$('#pfPin');if(!r){if(el)el.remove();return}
  if(!el){el=document.createElement('div');el.id='pfPin';el.className='card xpf';el.style.marginBottom='14px';const t=$('#pfTrophy');if(!t)return;t.closest('.card').before(el)}
  const pf=r.pf;el.innerHTML=`${xAvH(pf,r.user)}<div class="xpfi"><span class="small mut">Conta em destaque</span><div class="row" style="gap:8px;align-items:center">${pf&&pf.title?`<span class="xttl">${esc(pf.title)}</span>`:''}<b class="xpfn">${esc(pf?pf.n:r.user)}</b><span class="tag">${r.site==='lichess'?'Lichess':'Chess.com'}</span></div>
  <div class="row xpfr"><span>${ic('brilliant',18)}<b>${r.cnt.brilliant}</b> brilhantes</span><span><b>${r.acc}%</b> precisão</span><span><b>${r.n}</b> partidas</span>${(pf&&pf.r||[]).slice(0,2).map(([n,v])=>`<span><b>${v}</b> ${n}</span>`).join('')}</div></div>
  <div class="xpfb"><a class="btn sm" href="${esc(pf?pf.url:'#')}" target="_blank" rel="noopener">${icon('external-link')}Perfil oficial</a><button class="btn sm" data-xacc="${esc(k)}" onclick="location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true},50)">${icon('scan-search')}Ver Raio-X</button><button class="btn sm" data-xre="${esc(k)}">${icon('refresh-cw')}Reanalisar</button></div>`;
  if(!pf)xPf(r.site,r.user).then(p=>{if(p)pfPinCard()})}
-function xAccs(){const el=$('#xAccs');if(!el)return;const L=Object.entries(S.xs||{}).sort((a,b)=>b[1].at-a[1].at);if(!L.length){el.innerHTML='';return}
- el.innerHTML=`<span class="small mut">Contas já analisadas</span><div class="row" style="gap:6px;margin-top:6px">${L.map(([k,r])=>`<button class="xacc" data-xacc="${esc(k)}">${xAvH(r.pf,r.user,'xaccav')}<span class="xacct"><b>${esc(r.pf?r.pf.n:r.user)}</b><span>${r.site==='lichess'?'Lichess':'Chess.com'} · ${r.n} partidas</span></span><span class="xaccbr">${ic('brilliant',16)}<b>${(r.cnt&&r.cnt.brilliant)||0}</b></span><span class="xaccre" data-xre="${esc(k)}" title="Reanalisar (só as partidas novas)">${icon('refresh-cw')}</span></button>`).join('')}</div>`}
-function xRe(k){const r=(S.xs||{})[k];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;xLink();location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true;XS.quick=true;$('#xAuto').click();toast('Reanalisando '+r.user,'Partidas já analisadas não são refeitas, só as novas','info')},80)}
-document.addEventListener('click',e=>{const re=e.target.closest('[data-xre]');if(re){e.stopPropagation();xRe(re.dataset.xre);return}const b=e.target.closest('[data-xacc]');if(!b)return;const r=(S.xs||{})[b.dataset.xacc];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;xLink();renderXray(r);$('#xOut').scrollIntoView({behavior:'smooth',block:'start'})});
-function renderXray(R){setTimeout(()=>{xPfCard(R);window.bcXrayPanel?.(R,()=>bcContinueXray(R))},0);const out=$('#xOut');const G=(R.gids||[]).map(id=>XC[id]).filter(Boolean);const tot=CL.reduce((a,k)=>a+R.cnt[k],0)||1;const tcK=tc=>{if(!tc||tc==='-')return '';if(tc.includes('/'))return 'daily';const[b,i]=tc.split('+').map(Number);const t=(b||0)+40*(i||0);return t<180?'bullet':t<600?'blitz':'rapid'};const TCN={bullet:'Bala',blitz:'Blitz',rapid:'Rápida',daily:'Diária'};
- const byTc={};G.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||'')).forEach(g=>{const k=tcK(g.tc);if(!k||!g.elo)return;(byTc[k]=byTc[k]||[]).push(g.elo)});const tcs=Object.entries(byTc).sort((a,b)=>b[1].length-a[1].length);const ES=tcs.length?tcs[0][1]:R.elo,mainTc=tcs.length?TCN[tcs[0][0]]:'';
- const e0=ES[0],e1=ES[ES.length-1];
- const spark=(arr,col,mn,mx)=>{if(arr.length<2)return'';const W=300,H=60;mn=mn??Math.min(...arr)-10;mx=mx??Math.max(...arr)+10;const pts=arr.map((v,i)=>[i*W/(arr.length-1),H-4-(v-mn)/((mx-mn)||1)*(H-8)]);return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:60px;display:block"><path d="M0 ${H} ${pts.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')} L${W} ${H}Z" fill="${col}22"/><polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}" vector-effect="non-scaling-stroke"/></svg>`};
- const resTxt={w:'Vitória',d:'Empate',l:'Derrota','?':'—'},resCol={w:'var(--g)',d:'var(--mut)',l:'var(--red)','?':'var(--mut)'};
- const maxBr=Math.max(1,...R.months.map(m=>m.br));const perTxt={'1m':'este mês','3m':'últimos 3 meses','6m':'últimos 6 meses','12m':'último ano','all':'todo o período'}[R.per]||'';
- out.innerHTML=`<div class="card" style="margin-bottom:14px"><div class="coach" id="xCoach2"></div></div>
- <div class="xgrid" style="margin-bottom:14px"><div><div class="mut small">Partidas</div><div class="num">${R.n}</div><div class="small"><b style="color:var(--g)">${R.w}V</b> · ${R.d}E · <b style="color:var(--red)">${R.l}D</b></div></div><div><div class="mut small">Precisão média</div><div class="num">${R.acc}%</div></div><div><div class="mut small">Brilhantes</div><div class="num" style="color:#26c2a3">${R.cnt.brilliant}</div></div><div><div class="mut small">Ótimos</div><div class="num" style="color:var(--blue)">${R.cnt.great}</div></div><div><div class="mut small">Erros graves</div><div class="num" style="color:var(--red)">${R.cnt.blunder}</div><div class="small mut">${(R.cnt.blunder/R.n).toFixed(1)} por partida</div></div>${e1?`<div><div class="mut small">Rating${mainTc?' · '+mainTc:''}</div><div class="num">${e1}</div><div class="small" style="color:${e1>=e0?'var(--g)':'var(--red)'}">${e1>=e0?'+':''}${e1-e0} no período</div>${tcs.length>1?`<div class="small mut">${tcs.slice(1).map(([k,a])=>`${TCN[k]} ${a[a.length-1]}`).join(' · ')}</div>`:''}</div>`:''}</div>
- <div class="card" style="margin-bottom:14px"><h2>${icon('calendar-days')}Mês a mês</h2><div style="overflow-x:auto"><table class="mtab"><thead><tr><th>Mês</th><th>Partidas</th><th>V/E/D</th><th>Precisão</th><th>Brilhantes</th><th>Ótimos</th><th>Erros graves</th></tr></thead><tbody>${R.months.map(m=>`<tr><td><b>${m.k.includes('?')?'Sem data':mLabel(m.k)}</b></td><td>${m.n}</td><td><span style="color:var(--g)">${m.w}</span>/${m.d}/<span style="color:var(--red)">${m.l}</span></td><td>${m.acc}%</td><td><div class="row" style="flex-wrap:nowrap;gap:8px">${ic('brilliant',18)}<b>${m.br}</b><span class="mbar"><i style="width:${m.br/maxBr*100}%"></i></span></div></td><td>${m.gr}</td><td>${m.bl}</td></tr>`).join('')}</tbody></table></div></div>
- <div class="grid g2"><div class="side">
-  <div class="card"><h2>${icon('sparkles')}Seus lances</h2>${CLORD.map(k=>`<div class="row" style="flex-wrap:nowrap;margin-bottom:7px">${ic(k)}<span style="width:118px">${CN[k]}</span><div class="prog" style="flex:1"><i style="width:${R.cnt[k]/tot*100}%;background:${CCOL[k]}"></i></div><b style="width:34px;text-align:right">${R.cnt[k]}</b></div>`).join('')}</div>
-  <div class="card"><h2>${icon('chart-line')}Precisão por partida</h2>${spark(R.accs,'#7cb342',0,100)}${ES.length>1?`<h2 style="margin-top:14px">${icon('trending-up')}Rating${mainTc?' · '+mainTc:''}</h2>${spark(ES,'#f4b73a')}`:''}</div>
-  <div class="card"><h2>${icon('book-open')}Suas aberturas</h2><div class="list">${R.ops.map(o=>`<div class="li" style="cursor:default"><span><b>${esc(o.n)}</b><br><span class="small mut">${o.g} partida${o.g>1?'s':''}</span></span><span class="tag" style="background:${o.sc>=60?'#2f4a20':o.sc<40?'#4a2420':'var(--s3)'}">${o.sc}% pontos</span></div>`).join('')}</div></div>
- </div><div class="side">
-  <div class="card"><div class="row between" style="margin-bottom:10px"><h2 style="margin:0">${icon('list-checks')}Partidas</h2><button class="toggle" id="xOnlyBr" style="width:auto;padding:6px 10px"><span class="small">Só com brilhante</span><span class="sw"></span></button></div><div class="list" id="xGames" style="max-height:620px;overflow:auto"></div></div>
- </div></div>`;
- const drawGames=only=>{$('#xGames').innerHTML=G.filter(g=>!only||(g.cnt.brilliant||0)>0).slice(0,150).map(g=>`<button class="li" data-xg="${g.gid}"><span><b>vs ${esc(g.opp||'?')}</b><br><span class="small mut">${esc(g.d.split('-').reverse().join('/'))} · ${esc(g.op)}</span></span><span class="row" style="flex-wrap:nowrap;gap:6px">${g.cnt.brilliant?`<span class="row" style="gap:3px;flex-wrap:nowrap">${ic('brilliant',18)}<b>${g.cnt.brilliant}</b></span>`:''}${g.cnt.great?`<span class="row" style="gap:3px;flex-wrap:nowrap">${ic('great',18)}<b>${g.cnt.great}</b></span>`:''}<b style="color:${resCol[g.res]}">${resTxt[g.res]}</b><span class="tag">${g.acc??'–'}%</span></span></button>`).join('')||'<p class="mut small" style="margin:0">Nenhuma partida com brilhante nesse período.</p>'};
- let only=false;drawGames(false);$('#xOnlyBr').onclick=()=>{only=!only;$('#xOnlyBr').classList.toggle('on',only);snd('click');drawGames(only)};
- const best=R.months.slice().sort((a,b)=>b.br-a.br)[0],fav=R.ops[0];const c=Coach($('#xCoach2'),'pipo','Fenrir');
- c.say(`<b>Raio-X de ${esc(R.u)}</b> (${perTxt}): ${R.n} partidas, <b>${R.cnt.brilliant} brilhante${R.cnt.brilliant===1?'':'s'}</b> e ${R.cnt.great} ótimo${R.cnt.great===1?'':'s'}, precisão média de <b>${R.acc}%</b>.${best&&best.br?` Seu melhor mês foi <b>${mLabel(best.k)}</b>, com ${best.br} brilhante${best.br>1?'s':''}.`:''}${fav?` Abertura mais jogada: <b>${esc(fav.n)}</b> (${fav.sc}% de aproveitamento).`:''}`,R.cnt.brilliant?'w':'h','good');
- out.onclick=e=>{const b=e.target.closest('[data-xg]');if(!b)return;const g=XC[b.dataset.xg];if(g&&!g.pgn){toast('Partida antiga sem cópia salva','Analise de novo pelo Raio-X para abrir','info');return}if(g&&g.pgn){const first=g.best&&g.best.find(x=>x[0]==='brilliant');AN.pending={pgn:g.pgn,you:g.you,ply:first?first[1]:0,noRec:!R.mine,xg:g.gid};setSeg('#anMode','m','game');$('#anProf').hidden=$('#anPos').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()}}}
+const xSit=r=>r.site==='lichess'?'Lichess':'Chess.com';
+function xAccs(){const el=$('#xAccs');if(!el)return;const L=Object.entries(S.xs||{}).sort((a,b)=>b[1].at-a[1].at),P=S.xray&&S.xray.user==='PGNs importados'?S.xray:null;
+ el.innerHTML=L.length||P?`<h2>Contas analisadas</h2><div class="list">${L.map(([k,r])=>`<div class="xr-c"><button type="button" class="li avh" data-xacc="${esc(k)}">${xAvH(r.pf,r.user,'xr-v')}<span class="avh-m"><b>${esc(r.pf?r.pf.n:r.user)}</b><small>${xSit(r)} · ${r.n} partida${r.n===1?'':'s'}</small></span><span class="avh-a">${r.acc}<small>%</small></span></button><button type="button" class="im-b" data-xre="${esc(k)}" aria-label="Buscar partidas novas de ${esc(r.user)}">${icon('refresh-cw')}</button></div>`).join('')}${P?`<div class="xr-c"><button type="button" class="li avh" data-xarq><span class="xr-v">${icon('file-text')}</span><span class="avh-m"><b>Partidas do arquivo</b><small>${P.n} partida${P.n===1?'':'s'}</small></span><span class="avh-a">${P.acc}<small>%</small></span></button></div>`:''}</div>`:''}
+function xRe(k){const r=(S.xs||{})[k];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true;XS.quick=true;$('#xAuto').click();},80)}
+document.addEventListener('click',e=>{const re=e.target.closest('[data-xre]');if(re){e.stopPropagation();xRe(re.dataset.xre);return}if(e.target.closest('[data-xarq]')){snd('click');renderXray(S.xray);return}const b=e.target.closest('[data-xacc]');if(!b)return;const r=(S.xs||{})[b.dataset.xacc];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;xDiz('');renderXray(r);window.scrollTo({top:0})});
+function renderXray(R){const out=$('#xOut'),G=(R.gids||[]).map(id=>XC[id]).filter(Boolean),site=R.site||XS.site,conta=R.user!=='PGNs importados',k=site+':'+String(R.user||'').toLowerCase();
+ const T=G.map(xJ).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0),ritmo=tc=>{if(!tc||tc==='-')return'';if(tc.includes('/'))return'Diária';const[b,i]=tc.split('+').map(Number),t=(b||0)+40*(i||0);return t<180?'Bala':t<600?'Blitz':'Rápida'};
+ /* rating do ritmo mais jogado, da primeira à última partida */
+ const E={};T.slice().reverse().forEach(x=>{const n=ritmo(x.g.tc);if(n&&x.g.elo)(E[n]=E[n]||[]).push(x.g.elo)});const [rn,re]=Object.entries(E).sort((a,b)=>b[1].length-a[1].length)[0]||[],dif=re&&re[re.length-1]-re[0];
+ const N=[[R.acc+'%','Precisão','média'],re?[re[re.length-1],rn,re.length>1?(dif>0?'+':dif<0?'−':'')+Math.abs(dif)+' pontos':'']:[Math.round((R.w+R.d/2)/R.n*100)+'%','Pontos','ganhos'],[xVirg(R.cnt.blunder/R.n),'Erros graves','por partida']];
+ /* aberturas pelo nome em português, juntando as variantes */
+ let O=R.ops||[];if(T.length&&T.every(x=>x.pgn)){const o={};T.forEach(x=>{const n=hsOp(x).split(/[:,·]/)[0].trim();if(!n)return;const q=o[n]||(o[n]={n,g:0,p:0});q.g++;q.p+=x.r==='w'?1:x.r==='d'?.5:0});O=Object.values(o).sort((a,b)=>b.g-a.g).slice(0,6).map(q=>({n:q.n,g:q.g,sc:Math.round(q.p/q.g*100)}))}
+ const C=CLORD.filter(c=>R.cnt[c]),mc=Math.max(1,...C.map(c=>R.cnt[c])),st={f:'',n:8},bar=(v,c)=>`<i class="xr-g"><u style="--v:${v}${c?`;background:${c}`:''}"></u></i>`;
+ xTela('res');
+ out.innerHTML=`<header class="xr-h"><button type="button" class="im-b" id="xVolta" aria-label="Voltar para as contas">${icon('arrow-left')}</button><span id="xAv">${conta?xAvH(R.pf,R.user,'xr-v'):`<span class="xr-v">${icon('file-text')}</span>`}</span><div><h2>${esc(conta?R.pf?R.pf.n:R.user:'Partidas do arquivo')}</h2><small>${conta?xSit({site})+' · ':''}${R.n} partida${R.n===1?'':'s'}</small></div>${conta?`<button type="button" class="im-b" data-xre="${esc(k)}" aria-label="Buscar partidas novas">${icon('refresh-cw')}</button>`:''}</header>
+ <div class="xr-d"><div><div class="xr-n">${xNums(N)}</div><section class="ul" id="xFoco" aria-label="Partidas ao longo do tempo" hidden></section>
+  <section class="xr-s"><h2>Seus lances</h2>${C.map(c=>`<div class="xr-l">${ic(c,20)}<span>${CN[c]}</span>${bar(R.cnt[c]/mc,CCOL[c])}<b>${R.cnt[c]}</b></div>`).join('')}</section>
+  ${O.length?`<section class="xr-s"><h2>Aberturas <small>pontos ganhos</small></h2>${O.map(o=>`<div class="xr-l ab"><span>${esc(o.n)}<small>${o.g} partida${o.g===1?'':'s'}</small></span>${bar(o.sc/100)}<b>${o.sc}%</b></div>`).join('')}</section>`:''}</div>
+ <div><section class="xr-s"><h2>Partidas</h2><div class="hsl-f" role="group" aria-label="Filtrar partidas"></div><div class="list" id="xGames"></div>${R.next&&R.more?`<button type="button" class="btn wide" id="xMais">Analisar mais 50</button>`:''}</section>
+  ${R.months.length>1?`<section class="xr-s"><h2>Mês a mês <small>precisão</small></h2>${R.months.map(m=>`<div class="xr-l mm"><span>${m.k.includes('?')?'Sem data':mLabel(m.k).replace('/',' ')}<small>${m.w} V · ${m.d} E · ${m.l} D</small></span><i class="xr-g tr" aria-hidden="true">${[['w','81b64c'],['d','6d7887'],['l','d9574c']].filter(([q])=>m[q]).map(([q,c])=>`<u style="flex:${m[q]};background:#${c}"></u>`).join('')}</i><b>${m.acc}%</b></div>`).join('')}</section>`:''}
+  ${conta?`<div class="xr-f"><button type="button" id="xPin" aria-pressed="${S.xpin===k}"></button><a id="xPf" href="${esc((R.pf&&R.pf.url)||(site==='lichess'?'https://lichess.org/@/':'https://www.chess.com/member/')+encodeURIComponent(R.user))}" target="_blank" rel="noopener">${icon('external-link')}Abrir no ${xSit({site})}</a></div>`:''}</div></div>`;
+ const lista=()=>{$('#xOut .hsl-f').innerHTML=hsFiltro(T,st.f);$('#xGames').innerHTML=T.length?hsLista(T.filter(x=>hsVe(x,st.f)),st.n):'<p class="hsl-v">As cópias dessas partidas não estão mais neste aparelho. Toque em buscar para refazer.</p>'};lista();
+ const abre=x=>{if(!x.pgn){toast('Partida sem cópia salva','Busque a conta de novo para abrir','info');return}const p=x.g.best&&x.g.best.find(q=>q[0]==='brilliant');snd('click');AN.pending={pgn:x.pgn,you:x.you,ply:p?p[1]:0,noRec:!R.mine,xg:x.gid};setSeg('#anMode','m','game');$('#anProf').hidden=$('#anPos').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()};
+ const pino=()=>{const e=$('#xPin');if(!e)return;const on=S.xpin===k;e.setAttribute('aria-pressed',on);e.innerHTML=`${icon(on?'check':'pin')}${on?'No seu perfil':'Mostrar no meu perfil'}`};pino();
+ out.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='xVolta'){snd('click');xDiz('');xTela()}else if(b.id==='xMais')bcContinueXray(R);else if(b.id==='xPin'){snd('click');S.xpin=S.xpin===k?null:k;save();pino()}else if(b.dataset.f!=null){snd('click');st.f=b.dataset.f;st.n=8;lista()}else if('mais' in b.dataset){snd('click');st.n+=20;lista()}else if(b.dataset.hg){const x=T.find(x=>x.id===b.dataset.hg);if(x)abre(x)}};
+ const F=T.filter(x=>x.pgn&&x.r).slice(0,innerWidth>900?36:22);if(F.length>1)Foco($('#xFoco'),{abre}).paint(F,k+R.n);
+ if(conta)xPf(site,R.user).then(p=>{const a=$('#xAv');if(p&&a&&a.isConnected){a.innerHTML=xAvH(p,R.user,'xr-v');$('#xOut .xr-h h2').textContent=p.n;$('#xPf').href=p.url}})}
 
 /* ======================= CONTA / NUVEM / RANKING ======================= */
 const CLD={pth:id=>CLD.fs?`saves/${id||CLD.id}`:`data/users/${id||CLD.id}/profile2`,db:null,user:null,id:null,me:null,q:Promise.resolve(),tried:false,seenT:0,authState:'idle',error:''};
@@ -6411,7 +6409,7 @@ function fzUpd(pulse){const n=streak(),t=fzDay().n,l=t?Math.min(6,t):(n?1:0);['#
 
 /* ---- 1. home: Raio-X, puzzle do dia jogável ---- */
 function xGo(site,u,run){location.hash='analise';setTimeout(()=>{if($('#anRun')&&!$('#anRun').hidden&&$('#anNew'))$('#anNew').click();const b=$('#anMode [data-m="prof"]');if(b&&!b.classList.contains('on'))b.click();else{$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true}
- if(site){XS.site=site;setSeg('#xSite','s',site)}if(u!=null&&u!=='')$('#xUser').value=u;try{xLink();xAccs();xMineSync()}catch(e){}
+ if(site){XS.site=site;setSeg('#xSite','s',site)}if(u!=null&&u!=='')$('#xUser').value=u;try{xAccs();xMineSync()}catch(e){}
  if(run&&$('#xUser').value.trim()){$('#xAuto').click()}else{const k=(site||XS.site)+':'+String(u||'').toLowerCase();if(u&&S.xs&&S.xs[k]){try{renderXray(S.xs[k])}catch(e){}}if(!SMALLDEV||!u)$('#xUser').focus()}window.scrollTo(0,0)},90)}
 function homeXr(){const el=$('#homeXr');if(!el)return;const xs=S.xs||{},ks=Object.keys(xs).sort((a,b)=>(xs[b].at||0)-(xs[a].at||0)),last=ks[0]&&xs[ks[0]];
  const site=(last&&last.site)||XS.site||'chesscom',u=(S.myAcc&&S.myAcc[site])||(last&&last.user)||'';
@@ -6446,9 +6444,6 @@ $('#potdRe').onclick=()=>{snd('click');PH.id=null;potdHome()};
 
 /* ---- 3. motor: padrões leves no celular + aviso discreto ---- */
 /* análise única (16/12): sem escolha de profundidade; a Revisão usa um orçamento fixo de nós (ANB) igual em todo aparelho */
-function dnUpd(){const sx=$('#xAdvS');if(sx){const per=($('#xPer button.on')||{}).textContent||'',n=($('#xN button.on')||{}).textContent||'';sx.textContent=[per,n==='Sem limite'?'sem limite':n+' partidas'].filter(Boolean).join(' · ')}}
-if(SMALLDEV){XS.n=50;setSeg('#xN','n','50')}
-['#xN','#xPer'].forEach(q=>{const e=$(q);if(e)e.addEventListener('click',()=>setTimeout(dnUpd,0))});dnUpd();
 
 /* ---- 5. Arena Arcade ---- */
 let AR960=null,AR960EL=null;
