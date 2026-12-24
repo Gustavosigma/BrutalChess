@@ -194,3 +194,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Reforma: dono autorizou publicar (23/12, 20:42).
 - [x] 23/12 Dono: prévia da revisão e tela pós-partida "muito simples"; lances conforme a quantidade, brilhante sempre → resumo com precisão dos dois, curva, lances que houve e fala com o lance decisivo. Publicado (23/12).
 - [ ] 24/12 Dono: "você não mudou absolutamente nada" → reforma reaberta, segunda rodada com mudança visível em cada tela: Início (feito), Jogar e bots (feito), partida (feito), Perfil, Puzzles, Análise, Aulas, primeiro acesso, tema claro e transições.
+- [x] 24/12 Dono: sons de abas e ações com cara de IA e som de peça "de água" → peças e avisos só com gravação real (madeira e marimba); abas, botões e texto digitado sem som. Falta ele ouvir.
