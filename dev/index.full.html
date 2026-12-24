@@ -2177,6 +2177,7 @@ body.cbg .rail{background:rgba(10,12,16,.94)!important}
 .mgd-p i{position:absolute;width:20%;height:20%;left:0;top:0;transition:transform .42s var(--ease),opacity .3s;filter:drop-shadow(0 2px 2px #0006)}
 .mgd-t{position:absolute;right:5%;top:5%;padding:2px 8px;border-radius:7px;background:#0b0e13e6;color:#fff;font:400 9.5cqw/1.25 var(--disp);letter-spacing:.02em;opacity:0;transform:translateY(-4px) scale(.9);transition:opacity .25s,transform .3s var(--ease);white-space:nowrap}
 .mgd-t.on{opacity:1;transform:none}
+.mgd[data-k^=l] .mgd-t{right:auto;left:5%}.mgd[data-k$=b] .mgd-t{top:auto;bottom:5%}
 #mgTop{margin:6px 0 4px}
 .mgday{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;width:100%;text-align:left;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 65%);border:0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);padding:16px 8px;color:var(--ink)}
 .mgday:hover .mgd{transform:translateY(-2px) rotate(-1deg)}
@@ -3809,10 +3810,8 @@ html,body{overflow-x:clip}
 /* menos poluição: sequência já aparece no Início; Detector com miniatura de dois tabuleiros */
 #rail .streakbox{display:none!important}
 .fxdt-art{display:flex!important;flex-direction:row!important;gap:18px;align-items:center;justify-content:center;width:100%;height:100%}
-.fxdt-art>svg{display:none}
-.fxdt-art::before,.fxdt-art::after{content:"";width:120px;height:120px;flex:none;background-size:50% 50%!important;border-radius:8px;background:conic-gradient(#ebecd0 25%,#779556 0 50%,#ebecd0 0 75%,#779556 0) 0 0/25% 25%;box-shadow:0 8px 20px #0007}
-.fxdt-art::after{outline:3px solid #ff6a2b;outline-offset:3px;animation:fxdtP 2.4s ease-in-out infinite}
-.fxdt-art::before{animation:fxdtP 2.4s ease-in-out 1.2s infinite}
+.fxdt-art>*{flex:none;width:min(120px,40%)!important;height:auto!important;aspect-ratio:1;margin:0!important;border-radius:8px;overflow:hidden}
+.fxdt-art>:last-child{outline:3px solid var(--ac-pri,#ff6a2b);outline-offset:3px}
 /* @css-rest: inserir código novo desta área logo abaixo */
 /* ===== rest_ui: Torneios, Assistir, Arena, Perfil, Mais, modais e toasts ===== */
 .modal:not(.apwide)>.x+h2{text-transform:none!important;letter-spacing:-.005em!important;font:800 22px/1.2 var(--wm)!important;padding:0 40px;text-wrap:balance;justify-content:center}
@@ -3874,7 +3873,6 @@ html,body{overflow-x:clip}
  #arGrid .art span{font-size:14px}
  #arGrid .art small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
-.fxdt-art::before,.fxdt-art::after{width:min(120px,40%);height:auto;aspect-ratio:1}
 #pfAch{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
 #pfAch .pa{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;text-align:left;gap:4px 10px;padding:8px 10px;border-radius:8px}
 #pfAch .pa:hover{transform:none}
@@ -5805,7 +5803,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
     <button class="pv-guest" id="pfGuest" type="button" hidden><svg class="i" data-i="cloud-off"></svg><span><b>Você joga sem conta</b><small>Entre para não perder seu progresso e adicionar amigos</small></span><svg class="i" data-i="chevron-right"></svg></button>
     <div class="pv-rt" id="pfHSt"></div>
    </div>
-   <div class="pv-ov" id="pfOv"><div class="pv-main"><section class="pv-s" id="pvGames"></section><section class="pv-s" id="pvBest"></section></div><div class="pv-side"><section class="pv-s" id="pvFr"></section><section class="pv-s" id="pvAw"></section><section class="pv-s" id="pvCal"></section></div></div>
+   <div class="pv-ov" id="pfOv"><div class="pv-main"><section class="pv-s" id="pvGames"></section><section class="pv-s" id="pvBest"></section><section class="pv-s" id="pvCal"></section></div><div class="pv-side"><section class="pv-s" id="pvFr"></section><section class="pv-s" id="pvAw"></section></div></div>
    <div class="pfgrid">
     <div class="pfcol">
      <section class="card pfsec"><div class="pfsec-h"><h2><svg class="i" data-i="sparkles"></svg>Classificação dos seus lances</h2></div><div class="trophy" id="pfTrophy"></div></section>
@@ -9751,6 +9749,8 @@ function mgDemoState(D,idx){const st={p:{},m:{},u:{},t:'',h:0,z:null};for(let i=
 function mgDemoPaint(el){const D=MGD[el.dataset.demo];if(!D)return;const n=5,f0=FILES.indexOf(D.w[0]),r0=+D.w[1];const pos=sq=>{const f=FILES.indexOf(sq[0])-f0,r=+sq[1]-r0;return f<0||r<0||f>=n||r>=n?null:[f*20,(n-1-r)*20]};
  if(!el._b){let sq='';for(let r=n-1;r>=0;r--)for(let f=0;f<n;f++){const lt=(f0+f+r0+r-1)%2===1;sq+=`<i class="${lt?'l':'d'}">${f===0?`<em class="rk">${r0+r}</em>`:''}${r===0?`<em class="fl">${FILES[f0+f]}</em>`:''}</i>`}
   el.innerHTML=`<div class="mgd-b${D.dim?' dim':''}">${sq}</div><div class="mgd-m"></div><div class="mgd-p"></div><b class="mgd-t"></b>`;el._b=1;el._pc={}}
+ /* o rótulo vai para o canto que nenhuma peça ou casa marcada usa enquanto ele aparece */
+ if(D.k==null){const N={rt:0,rb:0,lt:0,lb:0};D.f.forEach((_,i)=>{const q=mgDemoState(D,i);if(!q.t)return;[...(q.h?[]:Object.values(q.p).map(v=>v.split('@')[1])),...Object.keys(q.m),...Object.keys(q.u)].map(pos).forEach(p=>{if(!p)return;const w=q.t.length>5?3:2;for(const c in N)if((c[0]==='r'?p[0]>=100-20*w:p[0]<20*w)&&(c[1]==='t'?p[1]===0:p[1]===80))N[c]++})});D.k=Object.keys(N).reduce((a,c)=>N[c]<N[a]?c:a,'rt')}el.dataset.k=D.k;
  const st=mgDemoState(D,+el.dataset.i||0),M=el.querySelector('.mgd-m'),P=el.querySelector('.mgd-p'),T=el.querySelector('.mgd-t');
  let mh='';if(st.z){const a=pos(st.z[0]),b=pos(st.z[1]);if(a&&b)mh+=`<span class="z" style="left:${a[0]}%;top:${b[1]}%;width:${b[0]-a[0]+20}%;height:${a[1]-b[1]+20}%"></span>`}
  for(const[sq,c] of Object.entries(st.m)){const p=pos(sq);if(p)mh+=`<span class="${c}" style="left:${p[0]}%;top:${p[1]}%"></span>`}
@@ -10497,7 +10497,7 @@ function pvEnter(){const L=lvlOf(S.xp),st=(()=>{try{return playStyle()[0]}catch(
  $('#pfGuest').hidden=!!(S.g||S.acc||CLD.id);$('#pfGuest').onclick=()=>{snd('click');pfTab('account');$('#acct').scrollIntoView({block:'center'})};
  $('#pfShare').onclick=pvShare;$('#pfEdit').onclick=()=>{snd('click');pfTab('account')};
  pvCover();pvRatings();pvFriends();pvAll();
- const G=pvGames(),g=$('#pvGames');g.innerHTML=G.length?pvHead('Partidas recentes','<button type="button" data-all>Ver todas</button>')+G.slice(0,6).map(pvRow).join(''):'';g.onclick=e=>{const b=e.target.closest('[data-pvg]');if(b)pvOpen(G[+b.dataset.pvg]);else if(e.target.closest('[data-all]')){snd('click');pfTab('games')}};
+ const G=pvGames(),g=$('#pvGames');g.innerHTML=G.length?pvHead('Partidas recentes','<button type="button" data-all>Ver todas</button>')+G.slice(0,6).map(pvRow).join(''):pvHead('Partidas recentes','')+'<p class="pv-e">Suas partidas aparecem aqui, com precisão e revisão.</p><button type="button" class="btn" data-jogar style="margin-top:14px">Jogar contra um bot</button>';g.onclick=e=>{if(e.target.closest('[data-jogar]')){snd('click');location.hash='jogar';return}const b=e.target.closest('[data-pvg]');if(b)pvOpen(G[+b.dataset.pvg]);else if(e.target.closest('[data-all]')){snd('click');pfTab('games')}};
  const B=pvBrs(),b=$('#pvBest');b.innerHTML=B.length?pvHead('Seus melhores lances','<button type="button" data-all>Ver todos</button>')+`<div class="pv-shelf">${B.slice(0,8).map((x,i)=>`<button type="button" data-b="${i}">${fenThumb(x.b.f,x.b.u,x.g.you==='b')}<b><img src="${CLSICONS.brilliant}" alt="Brilhante">${esc(x.b.san)}</b><small>${esc(x.g.you==='w'?x.g.b:x.g.w)} · ${pvDay(gTs(x.g))}</small></button>`).join('')}</div>`:'';b.onclick=e=>{const q=e.target.closest('[data-b]');if(q)pvReplay(B[+q.dataset.b]);else if(e.target.closest('[data-all]'))brList()};
  const A=ACH(),[on,off]=pvSplit(A),w=$('#pvAw');w.innerHTML=pvHead(`Conquistas (${on.length} de ${A.length})`,'<button type="button" data-all>Ver todas</button>')+off.slice(0,2).map(x=>pvAw(x,0)).join('')+on.slice(0,2).map(x=>pvAw(x,1)).join('');w.onclick=e=>{if(e.target.closest('[data-all]')){snd('click');pfTab('awards')}};
  $('#pvCal').innerHTML=pvCal()}
@@ -10505,7 +10505,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-pv=cover]'))pvC
 function maxRun(days){const s=[...new Set(days||[])].sort();let best=0,cur=0,prev=null;for(const d of s){const t=new Date(d+'T12:00:00');cur=prev&&Math.round((t-prev)/864e5)===1?cur+1:1;best=Math.max(best,cur);prev=t}return best}
 function pfExtra(){const G=S.games||[];const acc=Math.max(S.recAcc||0,...G.map(g=>+g.acc||0)),br=Math.max(S.recBr||0,...G.map(g=>(g.cnt&&g.cnt.brilliant)||0)),prM=Math.max(S.prMax||0,Math.round(S.pr),...(S.prh||[]).map(Number));
  const strong=Object.keys(S.beat||{}).map(id=>BOTS.find(b=>b.id===id)).filter(Boolean).sort((a,b)=>b.e-a.e)[0];
- const R=[['flame','Vitórias seguidas',S.wstBest||0],['target','Melhor precisão',acc?acc+'%':'–'],['sparkles','Brilhantes numa partida',br],['puzzle','Pico no rating de puzzles',Math.round(prM)],['swords','Pico de rating contra bots',S.crMax||S.cr||'–'],['zap','Recorde no Rush',S.rush||0],['calendar-days','Mais dias seguidos',Math.max(maxRun(S.days),streak())],['trophy','Bot mais forte vencido',strong?`${esc(strong.n)} <span class="small mut">${strong.e}</span>`:'–']];
+ const R=[['flame','Vitórias seguidas',Math.max(S.wstBest||0,(S.botHist||[]).reduce((q,h)=>h.r==='w'?[q[0]+1,Math.max(q[1],q[0]+1)]:[0,q[1]],[0,0])[1])],['target','Melhor precisão',acc?acc+'%':'–'],['sparkles','Brilhantes numa partida',br],['puzzle','Pico no rating de puzzles',Math.round(prM)],['swords','Pico de rating contra bots',S.crMax||S.cr||'–'],['zap','Recorde no Rush',S.rush||0],['calendar-days','Mais dias seguidos',Math.max(maxRun(S.days),streak())],['trophy','Bot mais forte vencido',strong?`${esc(strong.n)} <span class="small mut">${strong.e}</span>`:'–']];
  $('#pfRec').innerHTML=R.map(([i,a,b])=>`<div class="rec"><span class="ri">${icon(i)}</span><span class="small mut">${a}</span><b>${b}</b></div>`).join('');
  const A=ACH(),ev=[];for(const [id,d] of Object.entries(S.ach||{})){const a=A.find(x=>x[0]===id);if(a&&typeof d==='string')ev.push([d,999,'award',a[1],a[2]])}for(const [L,d] of Object.entries(S.lvh||{}))if(typeof d==='string')ev.push([d,+L,'crown','Nível '+L,titleOf(+L)]);
  ev.sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:b[1]-a[1]);
@@ -13352,7 +13352,7 @@ function fxHooks(){
  {const _a=anShow;anShow=window.anShow=function(){const r=_a.apply(this,arguments);try{fxReview();fxInPlay()}catch(e){}return r}}
  {const _r=route;route=window.route=function(){const r=_r.apply(this,arguments);try{fxInPlay();if(curView==='perfil')setTimeout(fxPf,0)}catch(e){}return r}}
  {const _p=VIEWS.perfil.enter;VIEWS.perfil.enter=function(){const r=_p.apply(this,arguments);setTimeout(fxPf,0);return r}}
- {const _ar=arRender;arRender=window.arRender=function(){const r=_ar.apply(this,arguments);try{const g=$('#arGrid');if(g&&!g.querySelector('[data-fxdt]')&&FXDT.length){g.insertAdjacentHTML('beforeend',`<button class="arc" data-fxdt><div class="arv"><div class="fxdt-art">${icon('scan-eye')}</div></div><div class="art"><small>Leitura de partida</small><b>Detector de Trapaça</b><span>Duas partidas, uma com ajuda do motor. Descubra qual.</span><em>${FXDS.n?`Seu placar: ${FXDS.ok}/${FXDS.n}`:`${FXDT.length} pares para treinar o olho`}</em></div>${icon('chevron-right')}</button>`)}}catch(e){}return r}}
+ {const _ar=arRender;arRender=window.arRender=function(){const r=_ar.apply(this,arguments);try{const g=$('#arGrid');if(g&&!g.querySelector('[data-fxdt]')&&FXDT.length){g.insertAdjacentHTML('beforeend',`<button class="arc" data-fxdt><div class="arv"><div class="fxdt-art">${fenThumb('r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R')}${fenThumb('r1b1r1k1/ppp2ppp/2n2q2/3p4/8/2P2N2/PP2BPPP/R1BQ1RK1')}</div></div><div class="art"><small>Leitura de partida</small><b>Detector de Trapaça</b><span>Duas partidas, uma com ajuda do motor. Descubra qual.</span><em>${FXDS.n?`Seu placar: ${FXDS.ok}/${FXDS.n}`:`${FXDT.length} pares para treinar o olho`}</em></div>${icon('chevron-right')}</button>`)}}catch(e){}return r}}
  {const _g=gmSheet;gmSheet=window.gmSheet=function(){const r=_g.apply(this,arguments);try{const L=[...document.querySelectorAll('.gmsheet .msh-g.gms')].pop();if(L&&!L.querySelector('[data-fxn]')){const m=fxMode();L.insertAdjacentHTML('beforeend',`<button type="button" class="gms-i${m?' on':''}" data-fxn><span class="msh-ic">${icon('mic')}</span><span class="msh-t"><b>Narrador</b><small class="fxnl">${m?FXNL[m]:'Desligado'}</small></span></button>${FX.recOk&&FX.log?`<button type="button" class="gms-i" data-fxrec><span class="msh-ic">${icon('video')}</span><span class="msh-t"><b>Gravar lance</b><small>Clipe narrado</small></span></button>`:''}${PL.over?`<button type="button" class="gms-i" data-fxcard="go"><span class="msh-ic">${icon('share-2')}</span><span class="msh-t"><b>Cartão</b><small>Imagem da partida</small></span></button>`:''}`)}}catch(e){}return r}}
  {const _gm=goModal;goModal=window.goModal=function(){const M=_gm.apply(this,arguments);try{const gb=M&&M.el&&M.el.querySelector('.go-b');if(gb&&!gb.querySelector('[data-fxcard]')&&PL.c&&PL.c.history().length>=4)gb.insertAdjacentHTML('beforeend',`<button class="btn" type="button" data-fxcard="go" aria-label="Cartão para compartilhar" title="Cartão para compartilhar">${icon('share-2')}</button>`)}catch(e){}return M}}
  {const _s=anSummary;anSummary=window.anSummary=function(){const r=_s.apply(this,arguments);try{const k=$('#anKey');if(k&&!k.querySelector('[data-fxcard]'))k.insertAdjacentHTML('beforeend',`<button class="btn wide" type="button" data-fxcard="an" style="margin-top:10px">${icon('share-2')}Cartão da revisão</button>`)}catch(e){}return r}}
@@ -16786,7 +16786,7 @@ setTimeout(async()=>{try{if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capa
 <script src="dev/porque.js?v=1"></script>
 <script src="dev/aberturas.js?v=1"></script>
 <script src="dev/experience.js?v=2"></script>
-<script src="dev/learning-ui.js?v=10"></script>
+<script src="dev/learning-ui.js?v=11"></script>
 
 <style id="bc-online-search-wait">.bc-match-wait{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#080a0dd9;backdrop-filter:blur(8px)}.bc-match-wait-card{width:min(360px,100%);display:grid;justify-items:center;gap:12px;padding:24px;border:1px solid #ffffff18;border-radius:20px;background:linear-gradient(145deg,#1a1e25,#11141a);box-shadow:0 22px 70px #0009;text-align:center}.bc-match-wait-card .livedot{width:12px;height:12px;border-radius:50%;background:#70c994;box-shadow:0 0 0 7px #70c99420;animation:bcWaitPulse 1.2s ease-in-out infinite}.bc-match-wait-card b{font-size:20px}.bc-match-wait-card small{color:var(--mut);font-size:14px}.bc-match-wait-card .btn{margin-top:4px}@keyframes bcWaitPulse{50%{opacity:.55;transform:scale(.82)}}@media(prefers-reduced-motion:reduce){.bc-match-wait-card .livedot{animation:none}}</style>
 <style id="bc-recap-brilliant">.vd2-p.vd2-brilliant{border-color:#46c7b34d;background:linear-gradient(120deg,#15332f,#171c23)}.vd2-p.vd2-brilliant svg{color:#46c7b3}.vd2-p+.vd2-p{display:flex!important}</style>
@@ -17261,7 +17261,8 @@ html body .mux-pan.mux-pan.sheet.sheet #tcTabs#tcTabs button.on{background:#fff!
 #v-perfil[data-tab=stats] .pfgrid .card:is([data-g=stats],#piWeek,#piTrend,#piOpen,#piPhase,#piTrain),
 #v-perfil[data-tab=posts] .pfgrid .card[data-g=posts],
 #v-perfil[data-tab=awards] .pfgrid .card[data-g=awards]{display:block}
-#v-perfil:is([data-tab=posts],[data-tab=awards],[data-tab=games]) .pfgrid{columns:1;max-width:820px}
+#v-perfil:is([data-tab=posts],[data-tab=awards],[data-tab=games]) .pfgrid{columns:1}
+@media(min-width:901px){#v-perfil[data-tab=posts] .pfgrid{max-width:820px}#v-perfil[data-tab=awards] #pfAch#pfAch{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}#v-perfil #pfAch>.pv-sub{grid-column:1/-1}}
 #v-perfil[data-tab]:not([data-tab=account]) #bcProfileCoach,#v-perfil[data-tab]:not([data-tab=overview]) #pfOv{display:none}
 #v-perfil .pfgrid .card h2>svg{display:none}
 #v-perfil .pfgrid .card h2{font:700 17px/1.3 var(--wm)!important;letter-spacing:-.015em;text-transform:none}
@@ -17272,6 +17273,7 @@ html body .mux-pan.mux-pan.sheet.sheet #tcTabs#tcTabs button.on{background:#fff!
 #v-perfil #pfNav button[aria-current=true]{background:none;color:#fff;box-shadow:inset 0 -2px 0 #ff8a52}
 #v-perfil #bcProfileCoach{margin:4px 0 26px!important;padding:22px 0 0!important;border:0!important;border-top:1px solid #ffffff14!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 #v-perfil #bcProfileCoach .bc-profile-heading small,#v-perfil .bc-profile-note{display:none}
+#v-perfil .bc-profile-option>button:first-child{display:flex;align-items:center;gap:12px;min-width:0}#v-perfil .bc-profile-option img{flex:none;margin:0}#v-perfil .bc-profile-option span{display:grid;gap:3px;min-width:0}#v-perfil .bc-profile-voice{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0}
 #v-perfil #bcProfileCoach .bc-profile-heading :is(h2,h3){font:700 17px/1.3 var(--wm)!important;letter-spacing:-.015em}
 @media(max-width:900px){
  #v-perfil[data-tab] .pfgrid{columns:1}
@@ -17326,7 +17328,7 @@ html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pc
  html body #v-puzzles .side #pzModes#pzModes button{flex:0 1 auto!important;width:auto!important;max-width:none!important;white-space:nowrap!important}
 }
 #v-puzzles .bc-pz-trend:not(:has(polyline,path,circle)){display:none}
-@media(max-width:900px){#arGrid .arv .fxdt-art{gap:8px}#arGrid .arv .fxdt-art::before,#arGrid .arv .fxdt-art::after{width:32px;height:32px;border-radius:4px;outline-offset:1px;outline-width:2px}}
+@media(max-width:900px){#arGrid .arv .fxdt-art{gap:8px}#arGrid .arv .fxdt-art>*{width:32px!important;border-radius:4px;outline-offset:1px;outline-width:2px}}
 @media(min-width:901px){#v-perfil .ix-w{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 #v-perfil #pfTrophy p,#v-perfil #pfTrophy{text-align:left;justify-content:flex-start}
 </style>
@@ -17386,6 +17388,7 @@ html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pc
 .pv-g .pv-br{width:20px;height:20px;flex:none}
 .pv-ac{min-width:44px;text-align:right;font:700 15px/1.2 var(--font);font-variant-numeric:tabular-nums}.pv-ac small{display:block;font:500 12px/1.3 var(--font);color:#9aa5b4}
 .pv-m{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;flex:none;font:800 14px/1 var(--font);background:#39424f;color:#dfe5ec}.pv-m.w{background:#7cb342;color:#0d1a05}.pv-m.l{background:#d9483b;color:#fff}
+#pvCal{max-width:520px}
 .pv-e{margin:4px 0 0;font:500 14px/1.5 var(--font);color:#9aa5b4}
 .pv-shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px 0 4px}.pv-shelf::-webkit-scrollbar{display:none}
 .pv-shelf button{flex:none;width:148px;padding:0;border:0;background:none;color:#eef1f5;text-align:left;cursor:pointer;scroll-snap-align:start}
@@ -17784,6 +17787,7 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 #v-damas #dmSetup>.card+.card{margin-top:24px;padding-top:20px!important;border-top:1px solid var(--ac-ln)!important}
 #v-damas #dmSetup h2>svg{display:none}
 #v-damas #dmOpp .bcard.on .bimg,#v-damas #dmOpp .bcard.on .bimg *{box-shadow:none!important;filter:none!important}
+@media(min-width:901px){#v-damas #dmOpp#dmOpp{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 #v-damas #dmOpp .bcard.on .bimg{outline:2px solid var(--ac-pri);outline-offset:2px;border-radius:50%}
 #v-damas #dmQuit{background:none!important;border:1px solid #ffffff1f!important;color:#f0a093!important;box-shadow:none!important}
 /* Minigames */
@@ -17795,12 +17799,10 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 @media(min-width:901px){#v-minigames .mgcards{gap:30px 24px!important;border:0!important}#v-minigames .mgk{border:0!important;padding:0!important;background:none!important}}
 /* Arena */
 .dmart{transform:none}
-.fxdt-art::before,.fxdt-art::after{animation:none;box-shadow:none}
-.fxdt-art::after{outline-color:var(--ac-pri)}
 /* Torneios */
 #v-torneios .ia-pv .bm{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 #v-torneios .ia-pv .bp{min-height:36px;border:0;border-bottom:1px solid #ffffff1c;border-radius:0;background:none}
-#v-torneios .ia-pv .bp.ia-e :is(i,s){display:none}
+#v-torneios .ia-pv .bp.ia-e s{display:none}#v-torneios .ia-pv .bp.ia-e i{width:26px;height:26px;border-radius:50%;background:#1b232c}
 #v-torneios .ia-pv .bme .bp:first-child{border-bottom-color:var(--ac-pri)}
 #v-torneios h2>svg{display:none}
 #v-torneios #tr_on .card,#v-torneios #tr_fr .card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
@@ -18462,7 +18464,7 @@ html body .modal.ed{width:fit-content;max-width:calc(100vw - 48px)}.modal.ed .ed
  html body .modalbg:has(>.modal.ed){padding:6px!important}html body .modal.ed{padding:14px 14px 16px;width:min(100%,480px);max-width:none;max-height:calc(100dvh - 12px)}html body .modal.ed h2{margin:6px 0 12px!important}.modal.ed .edwrap{grid-template-columns:1fr;gap:8px}.modal.ed .ape-r{gap:8px}.modal.ed .mt{--u:min(calc((100vw - 44px)/8),calc((100dvh - 298px)/10))}
 }
 @media(min-width:1025px){
- #anGame.anGame,#v-analise #anGame:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:44px;max-width:1080px;align-items:start}
+ #anGame.anGame,#v-analise #anGame:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:44px;max-width:none;align-items:start}
  #v-analise #anGame>#anHistBox{grid-column:2;grid-row:1/3;border-top:0;padding-top:0}
  #anPos:not([hidden]){display:grid;grid-template-columns:auto minmax(280px,360px);justify-content:start;gap:40px;align-items:center}#apM{--u:min(66px,calc((100vh - 214px)/10))}
  .ape-r{gap:16px}.ape-fen{display:block;margin-top:14px}.ape-fen span{display:block;margin-bottom:8px;font:700 14px/1.3 var(--font)}#apFen{width:100%;box-sizing:border-box;min-height:44px;font-size:14px}#apTxt{display:none!important}
