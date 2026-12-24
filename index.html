@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="3aa455d5ee"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="2ab844adfc"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -246,20 +246,6 @@ img.ic{width:22px;height:22px;flex:none;display:inline-block;vertical-align:midd
 .ach .medal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--s3);color:var(--dim);flex:none}
 .ach.done .medal{background:radial-gradient(circle at 35% 30%,#ffe08a,var(--gold) 60%,var(--goldd));color:#3a2600;box-shadow:0 0 0 3px #f4b73a33}
 .list{display:flex;flex-direction:column;gap:6px}
-.hsr{margin-top:14px;border-top:1px solid var(--line,rgba(255,255,255,.08));padding-top:12px}
-.hsr-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
-.hsr-in{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid transparent;border-radius:12px;padding:0 10px;transition:border-color .15s}
-.hsr-in:focus-within{border-color:var(--acc,#f58a1f)}
-.hsr-in>.i{width:18px;height:18px;opacity:.6;flex:none}
-.hsr-in input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;font-size:16px;padding:11px 0}
-.hsr-in input::-webkit-search-cancel-button{display:none}
-.hsr-x{background:none;border:0;color:inherit;opacity:.6;padding:4px;cursor:pointer;display:flex}
-.hsr-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0}
-.hsr-chips::-webkit-scrollbar{display:none}
-.hsr-chips button{flex:none;background:var(--s2);border:0;color:inherit;font:inherit;font-size:13px;padding:6px 11px;border-radius:999px;cursor:pointer;opacity:.75}
-.hsr-chips button.on{background:var(--acc,#f58a1f);color:#111;opacity:1;font-weight:600}
-.hsr mark{background:rgba(245,138,31,.28);color:inherit;border-radius:3px;padding:0 1px}
-.hsr .tag.w{color:var(--g)}.hsr .tag.l{color:var(--red)}
 .li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 13px;background:var(--s2);border-radius:14px;cursor:pointer;border:0;text-align:left;width:100%;transition:background .15s}
 .li:hover{background:var(--s3)}
 .mini{width:100%}.mini .bd{box-shadow:none}
@@ -1854,7 +1840,7 @@ body.lvparty::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 @media not all{.fzchip .fz .fo,.fzchip .fz .fi,.fzchip.pulse .fz{animation:none}}
 html.noanim .fzchip .fz .fo,html.noanim .fzchip .fz .fi{animation:none}
 /* análise: conta em destaque + opções avançadas */
-#anGame,#anProf>.xhero{max-width:760px}
+#anProf>.xhero{max-width:760px}
 .xhero .acct{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:4px 0 12px}
 .xhero .acct .seg{margin:0;flex:0 0 auto}
 .xhero .acct input{flex:1 1 200px;min-width:0;font-size:16px;font-weight:700;min-height:48px}
@@ -2947,42 +2933,10 @@ html body.cockpit[data-lay=an] #anRun .rvmore button[data-pgn]{overflow:hidden;w
 @media (max-width:360px){.rvbar{gap:4px}.rvbar>.rvb{flex-basis:36px;border-radius:9px}.rvb.pri{font-size:14px;padding:0 6px}#anCoach .rvh .hl{font-size:13px}#anCoach .rvh .hl b{font-size:15.5px}#anCoach .evc{font-size:12px;padding:4px 5px}}
 /* ===== Análise v2 (visual): importação limpa, resumo alinhado, revisão sem duplicidade ===== */
 html:not(#_) body[data-view=analise]{background:var(--bg)!important}
-#anGame{display:flex;flex-direction:column;gap:20px;max-width:680px}
-#anGame>.fx-anq{display:none!important}
-#anGame>.anv-sec+.anv-sec,#anGame>.hsr{margin:0;border-top:1px solid var(--line,#ffffff12);padding-top:20px}
-#anGame .anv-h{display:block;margin:0 0 10px;padding:0;font:700 15px/1.3 var(--font);color:var(--ink);letter-spacing:0;text-transform:none}
-#anGame h2.anv-h svg{display:none}
-#anGame .anv-ta{position:relative}
-#v-analise #pgnIn{display:block;width:100%;min-height:92px;max-height:42vh;padding:12px 14px;border:1px solid #ffffff1c;border-radius:12px;background:var(--s1,#11141a);font:500 14px/1.5 var(--font);resize:vertical;outline:none;box-shadow:none;transition:border-color .15s}
-#v-analise #pgnIn::placeholder{color:#7b8390}
-#v-analise #pgnIn:focus{border-color:var(--br)}
-#v-analise input[type=text]:focus,#v-analise input[type=search]:focus{border-color:var(--br)}
-#v-analise input:focus-visible,#v-analise textarea:focus-visible{outline:none}
-#anGame .anv-det{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#1c2129;color:#9cc97a;font:600 12px/1.2 var(--font);pointer-events:none;animation:anvIn .25s var(--ease,ease) both}
-#anGame .anv-det[hidden]{display:none}#anGame .anv-det svg{width:13px;height:13px}#anGame .anv-det.bad{color:#e9a25c}
-#anGame .anv-acts{display:flex;gap:8px;margin-top:10px}
-#anGame .anv-acts .btn{min-height:46px;min-width:0;justify-content:center;white-space:nowrap}
-#anGame .anv-acts #anGo{flex:1 1 auto}
-#anGame .anv-acts .btn.ghost{flex:0 0 auto;padding-left:14px;padding-right:14px}
-#anGame .anv-acts #anGo[disabled]{opacity:.6;cursor:progress}
-#anGame .anv-msg{display:flex;align-items:center;gap:8px;margin:10px 0 0;color:var(--mut)}
-#anGame .anv-msg[hidden]{display:none}
 .anv-spin{width:14px;height:14px;flex:none;border-radius:50%;border:2px solid #ffffff2a;border-top-color:var(--br);animation:spin .8s linear infinite}
 #anGame #anErr:empty{display:none}
 #anGame .adv{margin-top:10px;border-top:0}
 #anGame .adv>summary{padding:8px 2px;font-size:13.5px;color:var(--mut)}
-#anAdvS{display:none!important}
-#anGame .acct{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:0}
-#anGame .acct .seg{margin:0;flex:0 0 auto}
-#anGame .acct input{flex:1 1 200px;min-width:0;font-size:16px;font-weight:600;min-height:46px}
-#anGame .acct .btn{flex:0 0 auto;min-height:46px}
-#anGame #userGo{background:var(--s3,#212734);border:1px solid #ffffff14;color:var(--ink);box-shadow:none}#anGame #userGo:hover{background:var(--s4,#2b3242)}
-#anGame #userMsg:empty{display:none}#anGame #userGames:empty{display:none}
-#v-analise #anSrchF{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;padding-right:20px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-#v-analise #anSrchF::-webkit-scrollbar{display:none}
-#v-analise #anSrchF button{flex:none}
-@media (max-width:520px){#anGame .acct .seg{flex:1 1 100%}#anGame .acct input{flex:1 1 60%}#anGame .anv-acts .btn.ghost{padding-left:12px;padding-right:12px}}
-@media (max-width:370px){#anGame .anv-acts .btn.ghost svg{display:none}}
 @keyframes anvIn{from{opacity:0;transform:translateY(6px)}}
 /* jogadores na revisão */
 #anRun .pav.anv-me{overflow:hidden;padding:0;background:#262a33}
@@ -3051,7 +3005,7 @@ body #toasts .toast.tgo{animation:anvTout .3s ease forwards!important}
  body #toasts{top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px))}
  body[data-hz~=resumo][data-hz~=resumo][data-hz~=resumo]:not(#_a):not(#_a) #toasts{bottom:calc(196px + env(safe-area-inset-bottom,0px))}
 }
-@media not all{body #toasts .toast,#anRun.rvsum,#anSum .rvs,#anGame .anv-det{animation-name:anvFade!important}body #toasts .toast.tgo{animation-name:anvFadeOut!important}}
+@media not all{body #toasts .toast,#anRun.rvsum,#anSum .rvs{animation-name:anvFade!important}body #toasts .toast.tgo{animation-name:anvFadeOut!important}}
 @keyframes anvFade{from{opacity:0}}@keyframes anvFadeOut{to{opacity:0}}
 /* feat_online */
 .modal.onm{text-align:left;width:min(100%,460px)}.modal.onm h2{text-align:center}
@@ -3674,7 +3628,6 @@ body.arcplay{overscroll-behavior:none}
 .frig>.fm{z-index:0}.frig>i{z-index:1}.frig>.fe{z-index:2}
 @media not all{.frig>i,.frig>.fm{display:none}}
 /* /m_voz */
-.fx-anq{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}.fx-anq .btn{min-width:0;justify-content:center;gap:8px;white-space:nowrap;overflow:hidden}.fx-anq .btn svg{flex:none}
 
 /* PC: lista de bots com espaço de verdade */
 @media (min-width:901px){
@@ -4303,11 +4256,9 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 .hx-cap-t{flex-wrap:wrap;row-gap:2px}.hx-cap-t span,#hxCapP{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 #hxDcGo .hx-mp,#hxDcGo .hx-mp span,#hxDcGo b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 #hmQuick small{letter-spacing:.02em!important;white-space:nowrap}
-#siteTabs button{flex:1 1 auto!important}
 #arGrid small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}#hmQuick span{min-width:0}
 #mLvl{flex:none!important}
-#siteTabs button{padding-left:7px!important;padding-right:7px!important}
-#anSrchF,#tvCh{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}
+#tvCh{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}
 @media(max-width:420px){#depthTabs button{font-size:12px!important;padding-left:4px!important;padding-right:4px!important}#tvBot b{font-size:14px!important}#tvBot .tvrt{font-size:14px!important;flex:none}}
 /* ===== design-pass (agente) ===== */
 /* Personalizar e Configurações: 4 tamanhos (12/14/18/32), raios 8/14, sombras sh1/sh2, rótulos em caixa normal, grade de 4/8px */
@@ -4586,7 +4537,6 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 #v-analise #anSrchF{flex-wrap:wrap!important;overflow:visible!important;padding-right:0!important;-webkit-mask-image:none!important;mask-image:none!important;row-gap:6px}
 #v-assistir .tvboard{grid-template-columns:32px minmax(0,1fr)!important}
 #v-assistir .tvbar span{font-size:13px!important;font-weight:800!important;letter-spacing:-.04em!important}
-.antr{display:flex;align-items:center;gap:10px;margin:4px 0 8px;font-size:12.5px;color:var(--mut)}.antr svg{flex:none;width:96px;height:24px}.antr polyline{fill:none;stroke:#81b64c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.antr b{color:var(--ink)}.antr i{font-style:normal;font-weight:700}.antr i.up{color:#81b64c}.antr i.dn{color:#f0846f}
 /* ===== feat_legal + a11y ===== */
 .modalbg.lgbg{z-index:9100}
 .modal.lgx{width:min(100%,760px);text-align:left;padding:0;display:flex;flex-direction:column;overflow:hidden}
@@ -4644,11 +4594,6 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 @media (min-width:1101px){
  #v-inicio,#v-torneios,#v-assistir,#v-perfil,#v-arena,#v-aberturas,#v-minigames,#v-damas,#v-analise{max-width:1240px;margin-inline:auto}
  #v-analise #anInput{max-width:none}#v-analise #anInput>.sub{max-width:720px}
-}
-@media (min-width:1201px){
- #v-analise #anGame{display:grid;max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;align-items:start}
- #v-analise #anGame>*{grid-column:1}
- #v-analise #anGame>#anHistBox{grid-column:2;grid-row:1/span 6;margin-top:0;border-top:0;padding-top:0}
 }
 /* ===== Análise PC v3: estilo Game Review (board grande + painel largo) ===== */
 @media (min-width:1025px){
@@ -5740,27 +5685,23 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
      <div id="xOut" style="margin-top:14px"></div>
     </div>
     <div id="anGame">
-     <section class="anv-sec anv-paste">
-      <label class="anv-h" for="pgnIn">Colar link ou PGN</label>
-      <div class="anv-ta"><textarea id="pgnIn" rows="3" placeholder="Link da partida (Chess.com ou Lichess) ou o PGN" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><span class="anv-det" id="anDet" hidden></span></div>
-      <div class="bc-analysis-quality" hidden><label for="anQuality">Profundidade da análise</label><select id="anQuality"><option value="deep">Profunda</option><option value="free">Livre, até profundidade 99</option></select><small>A busca livre pode levar muito tempo. Você pode concluí-la a qualquer momento.</small></div><div class="anv-acts"><button class="btn pri" id="anGo"><svg class="i" data-i="search"></svg>Analisar</button><label class="btn ghost" for="pgnFile"><svg class="i" data-i="upload"></svg>Arquivo</label><input type="file" id="pgnFile" accept=".pgn,.txt" hidden><button class="btn ghost" type="button" data-fxanq="ex">Exemplo</button><button class="btn sm" id="ex1" hidden>Exemplo: Morphy</button><button class="btn sm" id="ex2" hidden>Exemplo: A Imortal</button></div>
-      <p class="small anv-msg" id="anMsg" hidden></p><p class="small" id="anErr" style="color:var(--red);margin:8px 0 0"></p>
-      <button class="btn ghost wide" id="anMulti" style="margin-top:8px" hidden><svg class="i" data-i="scan-search"></svg>Fazer Raio-X destas partidas</button>
-      <div class="anv-side" id="anAdv"><span>Você jogou de</span>
-       <div class="seg" id="youTabs"><button class="on" data-c="w">Brancas</button><button data-c="b">Pretas</button><button data-c="n">Nenhum</button></div>
+     <section class="im" id="anAdv" aria-label="Abrir uma partida">
+      <div class="im-l">
+       <div class="im-c"><textarea id="pgnIn" rows="1" placeholder="Link, PGN ou usuário" aria-label="Link da partida, PGN ou nome de usuário" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><label class="im-b" id="imF" for="pgnFile" title="Abrir arquivo .pgn"><svg class="i" data-i="upload"></svg><span class="so">Abrir arquivo .pgn</span></label><input type="file" id="pgnFile" accept=".pgn,.txt" hidden><button type="button" class="im-b" id="imX" aria-label="Limpar" hidden><svg class="i" data-i="x"></svg></button></div>
+       <button type="button" class="btn" id="anGo">Colar</button>
       </div>
+      <div class="im-d" id="anDet" hidden></div>
+      <p class="im-m" id="anMsg" role="status" hidden></p><p class="im-m er" id="anErr" role="alert"></p>
+      <button type="button" class="btn wide" id="anMulti" hidden>Raio-X de todas</button>
+      <div class="bc-analysis-quality" hidden><label for="anQuality">Profundidade da análise</label><select id="anQuality"><option value="deep">Profunda</option><option value="free">Livre, até profundidade 99</option></select><small>A busca livre pode levar muito tempo. Você pode concluí-la a qualquer momento.</small></div>
+      <div class="im-r" id="imR" hidden><header><h2 id="userMsg"></h2><button type="button" class="im-b" id="imRx" aria-label="Fechar lista"><svg class="i" data-i="x"></svg></button></header><div class="list" id="userGames"></div></div>
      </section>
-     <section class="anv-sec">
-      <h2 class="anv-h">Buscar por perfil</h2>
-      <div class="acct"><div class="seg" id="siteTabs"><button class="on" data-s="chesscom">Chess.com</button><button data-s="lichess">Lichess</button></div><input type="text" id="userIn" placeholder="nome de usuário" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nome de usuário"><button class="btn pri" id="userGo">Buscar</button></div>
-      <div class="small" id="userMsg" style="margin-top:10px"></div>
-      <div class="list" id="userGames" style="margin-top:8px"></div>
+     <section class="ul" id="anUlt" aria-label="Sua partida" hidden></section>
+     <section class="hsl" id="anHistBox" aria-label="Suas partidas" hidden>
+      <div class="hsl-f" id="anSrchF" role="group" aria-label="Filtrar partidas"></div>
+      <label class="hsl-s" id="anSrchL" hidden><svg class="i" data-i="search"></svg><input type="search" id="anSrch" placeholder="Adversário, abertura ou data" autocomplete="off" spellcheck="false" aria-label="Buscar partida"><button type="button" class="im-b" id="anSrchX" aria-label="Fechar busca"><svg class="i" data-i="x"></svg></button></label>
+      <div class="list" id="anHist"></div>
      </section>
-      <div class="hsr" id="anHistBox"><div class="hsr-h"><b>Histórico</b><span class="mut small" id="anHistN"></span></div>
-       <div class="antr" id="anTrend" hidden></div>
-       <label class="hsr-in"><svg class="i" data-i="search"></svg><input type="search" id="anSrch" placeholder="Buscar partida" autocomplete="off" spellcheck="false" aria-label="Buscar partida"><button type="button" class="hsr-x" id="anSrchX" hidden aria-label="Limpar"><svg class="i" data-i="x"></svg></button></label>
-       <div class="hsr-chips" id="anSrchF"><button data-f="" class="on">Todas</button><button data-f="w">Vitórias</button><button data-f="l">Derrotas</button><button data-f="d">Empates</button><button data-f="br">Com brilhante</button></div>
-       <div class="list" id="anHist"></div></div>
     </div>
    </div>
    <div id="anRun" hidden>
@@ -6432,8 +6373,6 @@ html body .mux-pan.mux-pan.sheet.sheet #tcTabs#tcTabs button.on{background:#fff!
  #v-assistir #legGrid .legend h3{font-size:15px}
 }
 /* Análise */
-#v-analise #anInput .hsr-chips button{border-radius:8px;opacity:1;color:#9aa5b4}
-#v-analise #anInput .hsr-chips button.on{background:var(--s4);color:#fff}
 #v-analise #anInput .acct .btn.pri{background:#232a34!important;color:#eef1f5!important;box-shadow:none!important}
 /* Bots */
 /* Puzzles */
@@ -7513,14 +7452,52 @@ body.ge-wait :is(#gmBar,#gmEnd,#playLive>#postRow){visibility:hidden}
 #v-analise #anInput h1{margin:4px 0 14px}
 #v-analise #anInput #anMode{max-width:420px;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,1fr);padding:0;gap:0;background:none;border:0;border-bottom:1px solid #ffffff17;border-radius:0}
 #v-analise #anInput #anMode button{min-height:46px;padding:0 4px;border-radius:0;background:none;box-shadow:none;color:var(--mut);font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}#v-analise #anInput #anMode button.on{color:#fff;border-bottom-color:#fff}
-#anGame .anv-side{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:14px;color:var(--mut)}#anGame .anv-side .seg{margin:0;flex:0 1 auto}#anGame .anv-side .seg button{min-height:38px;padding:0 12px;font-size:13px}
-#anGame .anv-side>span{white-space:nowrap}
-#anGame #anHistBox{padding-inline:0;background:none;box-shadow:none}
-#v-analise .avh.avh{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 2px;border:0;border-top:1px solid #ffffff0f;border-radius:0;background:none;box-shadow:none;text-align:left}#v-analise .avh:first-child{border-top:0}#v-analise .avh:hover{background:#ffffff06}
-.avh-r{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font:700 13px/1 var(--font);font-style:normal;background:#262b34;color:#c5cdd8}.avh-r.w{background:#23391f;color:#a2dc6c}.avh-r.l{background:#41211f;color:#ff968c}
-.avh-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.avh-m b,.avh-m small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avh-m b{font-size:15px}.avh-m small{font-size:12.5px;color:var(--mut)}
-.avh-c{flex:none;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#cdd5df}.avh-c :is(img,svg){width:16px!important;height:16px!important}
-.avh-a{flex:none;min-width:48px;text-align:right;font:700 19px/1 var(--wm);letter-spacing:-.03em;color:#fff}.avh-a small{font-size:12px;color:var(--mut);margin-left:1px}
+/* lista de partidas */
+#v-analise .avh.avh{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 2px;border:0;border-top:1px solid #ffffff0f;border-radius:0;background:none;box-shadow:none;text-align:left}#v-analise .avh:first-child{border-top:0}#v-analise .avh:active{background:#ffffff0a}
+.avh-r{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font:700 13px/1 var(--font);font-style:normal;background:#2d3540;color:#cdd5df}.avh-r.w{background:#23391f;color:#a2dc6c}.avh-r.l{background:#41211f;color:#ff968c}
+.avh-f{position:relative;flex:none;width:44px;height:44px;border-radius:10px;background:#1d252d}.avh-f>em{position:absolute;inset:0;display:grid;place-items:center;font:700 17px/1 var(--font);font-style:normal;color:#aab6c4}html body #v-analise .avh-f>img{position:absolute;left:0;bottom:0;width:44px!important;height:48px!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0 0 10px 10px!important;background:none!important;object-fit:cover!important;object-position:50% 0!important}
+.avh-f>.avh-r{position:absolute;right:-6px;bottom:-4px;width:20px;height:20px;border-radius:6px;font-size:11px;box-shadow:0 0 0 2px var(--bg)}
+.avh-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.avh-m b,.avh-m small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avh-m b{font:700 15.5px/1.2 var(--font)}.avh-m small{font:500 13px/1.25 var(--font);color:var(--mut)}.avh mark{background:#f2b33d3d;color:inherit;border-radius:3px}
+.avh-c{flex:none;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#cdd5df}.avh-c :is(img,svg){width:18px!important;height:18px!important}
+.avh-a{flex:none;min-width:48px;text-align:right;font:700 18px/1 var(--wm);letter-spacing:-.03em;color:#fff}.avh-a small{font-size:12px;color:var(--mut);margin-left:1px}
+.avh-g{flex:none;font:700 14px/1 var(--font);color:#ff8a52}.avh>svg{flex:none;width:18px;height:18px;color:var(--mut)}
+/* abrir partida: um campo só */
+.im{display:grid;gap:8px}.im-l{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px}
+.im-c{display:flex;align-items:center;height:48px;border-radius:12px;background:#171e26;transition:box-shadow .14s}.im-c:focus-within{box-shadow:inset 0 0 0 2px #ff8a52}
+html body #v-analise .im-c :is(textarea,input[type=text]){flex:1;display:block;width:100%;min-width:0;height:48px;min-height:0;margin:0;padding:14px 4px 14px 16px;border:0;border-radius:12px;background:none;box-shadow:none;outline:none;color:var(--ink);font:500 16px/20px var(--font);resize:none;overflow:hidden;white-space:pre}.im-c ::placeholder{color:#8e9aab!important;opacity:1}@media(max-width:340px){.im-c ::placeholder{font-size:14px;letter-spacing:-.01em}}
+.im-b{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:none;color:#aab6c4;cursor:pointer}.im-b svg{width:19px;height:19px}.im-b:active{background:#ffffff14;color:#fff}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html body #v-analise .im-l .btn{width:100%;min-width:0;height:48px;min-height:0;margin:0;padding:0 8px;justify-content:center;border:0;border-radius:12px;font:700 16px/1 var(--font);box-shadow:none;transition:background-color .16s,color .16s}html body #v-analise .im-l .btn:not(.pri){background:#262f3a!important;border:0!important;color:#fff!important}html body #v-analise .im-l .btn:disabled{opacity:.55}
+.im-d{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;font:500 13.5px/1.35 var(--font);color:var(--mut)}.im-d>span{flex:1 1 90px;min-width:0}.im-d>b{flex:1 0 100%;margin-bottom:-3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15px/1.3 var(--font);color:var(--ink)}.im-d.ini{justify-content:flex-start}
+.im-s{display:flex;gap:2px;flex:none;padding:3px;border-radius:11px;background:#171e26}.im-s button{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 13px;border:0;border-radius:9px;background:none;color:#b3bdca;font:600 14px/1 var(--font);cursor:pointer;transition:background-color .14s,color .14s}.im-s .on{background:#33404e;color:#fff}.im-s i{width:22px;height:22px;margin-left:-5px;border-radius:5px;background-color:var(--lt)}
+.im-a{display:flex;align-items:center;gap:7px;height:38px;padding:0 13px 0 10px;border:0;border-radius:10px;background:#171e26;color:#b3bdca;font:500 13.5px/1 var(--font);cursor:pointer}.im-a svg{width:16px;height:16px}.im-a b{color:#fff}
+.im-m{display:flex;align-items:center;gap:8px;margin:0;font:600 13.5px/1.4 var(--font);color:var(--mut)}.im-m.er{color:#ff968c;display:block}.im-m:empty{display:none}.im-m a{color:inherit;text-decoration:underline}
+.im-r header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 2px}.im-r h2{margin:0;font:700 17px/1.2 var(--font);letter-spacing:-.01em}.im-r h2 small{font:500 14px/1 var(--font);color:var(--mut)}#v-analise .im-r .list,#v-analise .hsl .list{gap:0}
+#anGame.busca>:is(.ul,.hsl),#anGame.proc>.ul{display:none}
+/* partida em foco e linha do tempo */
+.ul{border-radius:16px;background:#141b22;padding:12px;overflow:hidden}
+.ul-c{--b:142px;cursor:pointer;display:grid;grid-template-columns:var(--b) minmax(0,1fr);gap:14px;align-items:stretch}.ul-b{width:var(--b);height:var(--b);border-radius:6px;overflow:hidden;pointer-events:none}html body .ul-b.bd{border-radius:6px;box-shadow:none}
+.ul-t{display:flex;flex-direction:column;min-width:0}.ul-k{display:flex;align-items:center;gap:6px;font:700 13px/1 var(--font);color:#cdd5df}.ul-k i{width:9px;height:9px;border-radius:50%;background:#aab4c2}.ul-k span{font-weight:500;color:var(--mut)}.ul-k.w{color:#a2dc6c}.ul-k.w i{background:#8fc765}.ul-k.l{color:#ff968c}.ul-k.l i{background:none;box-shadow:inset 0 0 0 2.5px #e8776a}.ul-k.d i{border-radius:2px;transform:rotate(45deg) scale(.85)}
+.ul-n{margin:6px 0 0;font:700 19px/1.15 var(--font);letter-spacing:-.01em;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ul-o{margin-top:3px;font:500 13px/1.3 var(--font);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ul-p{margin:5px 0 0;font:500 13.5px/1.28 var(--font);color:#d5dce5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:18px}
+html body #v-analise .ul .btn{width:100%;min-width:0;height:42px;min-height:0;margin:auto 0 0;padding:0 10px;justify-content:center;border-radius:11px;font:700 16px/1 var(--font);box-shadow:none}
+.ex .ul-n{white-space:normal;font-size:16px;line-height:1.25}
+.ul-g{position:relative;margin:10px -4px 0;padding:26px 10px 13px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}.ul-g>div{position:relative;height:54px;container-type:size}.ul-g svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ul-g polyline{fill:none;stroke:#6f8298;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ul-g s{position:absolute;left:0;right:0;border-top:1px dashed #ffffff2e;text-decoration:none}.ul-g s span{position:absolute;left:0;bottom:3px;padding-right:5px;font:600 11.5px/1 var(--font);color:#93a0b2;background:#141b22}
+.ul-g s.b span{bottom:auto;top:4px}.ul-g u{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#8fc765;box-shadow:0 0 0 2px #141b22;transition:transform .16s}.ul-g u.l{background:#141b22;box-shadow:inset 0 0 0 2.5px #e8776a,0 0 0 2px #141b22}.ul-g u.d{border-radius:2px;background:#aab4c2;rotate:45deg;scale:.85}.ul-g u.n{opacity:.6;scale:.72}.ul-g u.on{transform:scale(1.55);opacity:1}
+.ul-l{position:absolute;left:0;top:0;width:0;height:100%;transform:translateX(calc(var(--x)*1cqw));transition:transform .16s cubic-bezier(.2,.8,.2,1);pointer-events:none}.ul-l::before{content:"";position:absolute;left:-.5px;top:calc(var(--y)*1%);bottom:-6px;width:1px;background:#ffffff38}
+.ul-l em{position:absolute;left:0;bottom:calc(100% - var(--y)*1% + 10px);transform:translateX(-50%);padding:4px 7px;border-radius:7px;background:#e8edf3;color:#11171d;font:800 13px/1 var(--font);font-style:normal;white-space:nowrap}.ul-l[data-l=e] em{transform:translateX(-12px)}.ul-l[data-l=d] em{transform:translateX(calc(-100% + 12px))}.ul-l.n em{bottom:calc(100% - var(--y)*1% + 12px);background:#33404e;color:#fff;font-weight:700}
+.ul-g.mt u{width:6px;height:6px;margin:-3px;box-shadow:none}.ul-g.mt u.l{box-shadow:inset 0 0 0 1.5px #e8776a}.ul-g.mt u.on{transform:scale(2);box-shadow:0 0 0 1.5px #141b22}.ul-g:focus-visible{border-radius:10px;box-shadow:inset 0 0 0 2px #fff}
+.ul-d{display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% + 24px);margin:4px -12px -12px;padding:12px 12px 13px 14px;border:0;border-top:1px solid #ffffff12;background:none;color:#c3ccd6;text-align:left;font:500 13.5px/1.35 var(--font);cursor:pointer}.ul-d span b{color:#fff}.ul-d>b{display:flex;align-items:center;gap:2px;flex:none;color:#ff8a52;font:700 14px/1 var(--font)}.ul-d svg{width:16px;height:16px}.ul-d:active{background:#ffffff0a}
+/* filtros com número */
+.hsl-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 46px 44px;gap:0;margin:0 0 4px;border-bottom:1px solid #ffffff17}.hsl-f button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:52px;padding:0;border:0;background:none;color:#aab6c4;cursor:pointer}.hsl-f b{font:700 17px/1 var(--wm);letter-spacing:-.02em;color:#dfe5ec}.hsl-f span{font:600 12px/1 var(--font)}.hsl-f :is(img,svg){width:16px;height:16px}.hsl-f .hsl-l svg{width:19px;height:19px}
+.hsl-f .on{color:#fff}.hsl-f .on b{color:#fff}.hsl-f .on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:#ff8a52}.hsl-f button:disabled{opacity:.4;cursor:default}
+.hsl-s{display:flex;align-items:center;height:46px;margin:10px 0 4px;padding-left:14px;border-radius:12px;background:#171e26}.hsl-s>svg{flex:none;width:18px;height:18px;color:#93a0b2}html body #v-analise .hsl-s input{flex:1;width:100%;min-width:0;height:46px;margin:0;padding:0 10px;border:0;background:none;box-shadow:none;outline:none;color:var(--ink);font:500 16px/1 var(--font)}.hsl-s input::-webkit-search-cancel-button{display:none}.hsl-s:focus-within{box-shadow:inset 0 0 0 2px #ff8a52}
+.hsl-m{width:100%;height:48px;border:0;border-top:1px solid #ffffff0f;background:none;color:#c3ccd6;font:600 14.5px/1 var(--font);cursor:pointer}.hsl-m:active{background:#ffffff0a}.hsl-v{margin:0;padding:22px 0;text-align:center;font:500 14px/1.4 var(--font);color:var(--mut)}
+#anGame :is(button,label):focus-visible{outline:2px solid #fff;outline-offset:-2px}
+html:not(.noanim) .ul-g svg{animation:ulRisca .7s cubic-bezier(.3,.7,.3,1) backwards}html:not(.noanim) .ul-g u{animation:ulPonto .22s calc(var(--d)*18ms + 80ms) backwards}@keyframes ulRisca{from{clip-path:inset(-9px 100% -9px -9px)}to{clip-path:inset(-9px)}}@keyframes ulPonto{from{opacity:0;transform:scale(0)}}
+#v-analise #anGame:not([hidden]){display:grid;gap:14px;max-width:none}
+@media(min-width:1000px){#v-analise #anGame{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px 44px;align-items:start}#anGame>:is(.im,.ul){grid-column:1}#anGame>.hsl{grid-column:2;grid-row:1/span 3}.ul{padding:16px}.ul-c{--b:208px;gap:20px}.ul-n{font-size:26px;margin-top:12px}.ul-k,.ul-o{font-size:14.5px}.ul-p{font-size:15px;margin-top:12px}.ul-g{margin-top:14px}.ul-g>div{height:84px}.ul-d{width:calc(100% + 32px);margin:4px -16px -16px;padding:14px 16px}.avh:hover,.hsl-m:hover,.ul-d:hover{background:#ffffff08}html body #v-analise .ul-v{max-width:220px}.im-l{grid-template-columns:minmax(0,1fr) 128px}#anGame.busca .im{grid-column:1}}
+@media(max-width:340px){.ul{padding:10px}.ul-c{--b:118px;gap:11px}.ul-n{font-size:18px}.hsl-f{grid-template-columns:repeat(4,minmax(0,1fr)) 34px 36px}.im-l{grid-template-columns:minmax(0,1fr) 84px}html body #v-analise .im-c textarea{padding-left:12px}.im-c .im-b{width:38px}.im-s button{padding:0 9px}}
 /* montador de posição: a fileira de peças de cada lado usa a cor das casas e a largura das colunas */
 .mt{--u:41px;width:calc(var(--u)*8);margin:0 auto;display:flex;flex-direction:column;gap:6px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .mt-t{order:1;width:100%;aspect-ratio:1}html body .mt .mt-t.bd{touch-action:pan-y}.mt-t .pcs>.pc{pointer-events:auto;touch-action:none;cursor:grab}
@@ -7815,9 +7792,6 @@ html.noanim :is(.ge-rw>*,.gr-x s){animation:none}
 .pz-pt>div{flex:1;min-width:0}.pz-pt b{display:block;font:700 14.5px/1.3 var(--font);color:var(--ink)}.pz-pt small{display:block;margin-top:3px;font:500 13px/1.35 var(--font);color:var(--mut)}
 .pz-pt .btn{flex:none;min-height:40px;padding:0 14px}
 /* ---- análise: prontas para revisar ---- */
-.an-nov{margin-bottom:22px}.an-nov[hidden]{display:none!important}
-.an-go{flex:none;font:700 13.5px/1 var(--font);color:var(--hx-or,#ff8a52)}
-@media(max-width:1024px){.an-nov{border-top:1px solid var(--ln);padding-top:20px;margin-top:20px}}
 @media(min-width:1025px){#v-analise #anGame>#anNov:not([hidden]){grid-column:2;grid-row:1}#v-analise #anGame>#anNov:not([hidden])~#anHistBox{grid-row:2/4}#v-analise #anGame:has(>#anNov:not([hidden])){grid-template-rows:auto auto 1fr}}
 /* ---- PC: mesma margem esquerda em todas as telas ---- */
 @media(min-width:901px){
@@ -8198,7 +8172,7 @@ html body #v-jogar .player .bf-p>.botface,html body:not(#_a) #v-jogar .player .b
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=98de30d8"></script>
+<script src="app.js?v=e4108c07"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>

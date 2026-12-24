@@ -52,7 +52,7 @@ const ev=e=>!e?'–':e.m!=null?'#'+e.m:(e.cp>0?'+':'')+(e.cp/100).toFixed(2);
 const mv=(r,i)=>r.san[i]+' = '+r.cls[i]+(r.det[i]?` (perda PE ${r.det[i].l.toFixed(3)}, antes ${r.det[i].b.toFixed(3)} → depois ${r.det[i].a.toFixed(3)}${r.det[i].cf!=null?', confiança '+r.det[i].cf:''})`:'');
 const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
 
-(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+(async()=>{const b=await chromium.launch();const p=await b.newPage({bypassCSP:true});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>localStorage.setItem('brutalchess2',JSON.stringify({acct:Date.now(),tour:1,name:'Teste'})));
  await p.goto(BASE,{waitUntil:'load'});await p.waitForTimeout(1500);
 

@@ -202,3 +202,10 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 23/12 Dono: prévia da revisão e tela pós-partida "muito simples"; lances conforme a quantidade, brilhante sempre → resumo com precisão dos dois, curva, lances que houve e fala com o lance decisivo. Publicado (23/12).
 - [ ] 24/12 Dono: "você não mudou absolutamente nada" → reforma reaberta, segunda rodada com mudança visível em cada tela: Início (feito), Jogar e bots (feito), partida (feito), Perfil, Puzzles, Análise, Aulas, primeiro acesso, tema claro e transições.
 - [x] 24/12 Dono: sons de abas e ações com cara de IA e som de peça "de água" → peças e avisos só com gravação real (madeira e marimba); abas, botões e texto digitado sem som. Falta ele ouvir.
+- [ ] 24/12 02:07 Jogar: menos peças pulando, animação do relógio mais estratégica, tela melhor
+- [ ] 24/12 02:07 Jogar: trio de bots de volta, mais bots, variando 3/2/1, trocas fluidas
+- [ ] 24/12 02:07 Jogar: Xadrez 960 sem fundo escuro atrás da peça
+- [ ] 24/12 02:07 Peças 2D: dama ruim, bispo com corte grande demais, rei com proporção estranha
+- [ ] 24/12 02:07 Revisão: telas cortadas, ícones das classificações descentralizados e só alguns com texto, poluição visual
+- [ ] 24/12 02:07 Início: frase troca por tempo, não a cada clique; frases "Sigma" melhores
+- [ ] 24/12 02:10 Tela de duelo contra o bot: menos exagerada, retratos grandes demais perdem qualidade, tabuleiro deve ser o mesmo da partida
