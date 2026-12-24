@@ -1,0 +1,315 @@
+# lances|nome|ideia em uma frase. Gera dev/aberturas.js com: node dev/aberturas-gerar.js
+# Cada linha vale para a posição, não para a ordem dos lances. Sem ideia, a tela mostra só o nome.
+e4|Peão do Rei|Ocupa o centro e abre caminho para a dama e o bispo.
+e4 e5|Jogo Aberto|Os dois disputam o centro de igual para igual.
+e4 e5 Nf3|Cavalo do Rei|O cavalo sai atacando o peão de e5.
+e4 e5 Nf3 Nc6|Cavalo do Rei|O cavalo de c6 defende o peão de e5.
+e4 e5 Nf3 Nc6 Bc4|Italiana|O bispo mira f7, a casa que só o rei defende.
+e4 e5 Nf3 Nc6 Bc4 Bc5|Italiana · Giuoco Piano|Os dois bispos miram o ponto fraco do rival.
+e4 e5 Nf3 Nc6 Bc4 Bc5 c3|Italiana · Giuoco Piano|c3 prepara d4 para tomar o centro.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O|Italiana · Giuoco Piano|Rei seguro antes de abrir o jogo.
+e4 e5 Nf3 Nc6 Bc4 Bc5 d3|Italiana · Giuoco Pianissimo|Jogo de manobra: desenvolver tudo antes de atacar.
+e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3|Italiana · Giuoco Pianissimo|Jogo de manobra: desenvolver tudo antes de atacar.
+e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4|Italiana · Ataque ao centro|As brancas abrem o centro com c3 e d4.
+e4 e5 Nf3 Nc6 Bc4 Bc5 b4|Italiana · Gambito Evans|Um peão em troca de tempo para dominar o centro.
+e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4|Italiana · Gambito Evans aceito|As pretas ficam com o peão e as brancas ganham tempo.
+e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6|Italiana · Gambito Evans recusado|As pretas recusam o peão e mantêm o bispo ativo.
+e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+|Italiana · Ataque Jerome|Sacrifício arriscado para puxar o rei.
+e4 e5 Nf3 Nc6 Bc4 Nf6|Dois Cavalos|As pretas contra-atacam o peão de e4.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5|Dois Cavalos · Ataque a f7|Cavalo e bispo atacam f7 ao mesmo tempo.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5|Dois Cavalos · Ataque a f7|d5 fecha a mira do bispo em f7.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5|Dois Cavalos · Defesa Polerio|O cavalo cobra o bispo que atacava f7.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7|Dois Cavalos · Fegatello|Sacrifício do cavalo que puxa o rei para o centro.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5|Dois Cavalos · Contra-ataque Traxler|As pretas deixam f7 e atacam f2.
+e4 e5 Nf3 Nc6 Bc4 Nf6 d3|Dois Cavalos · Linha moderna|e4 defendido e jogo sem pressa.
+e4 e5 Nf3 Nc6 Bc4 Nf6 d4|Dois Cavalos · Centro aberto|As brancas abrem o centro com o rei preto ainda no meio.
+e4 e5 Nf3 Nc6 Bc4 Nd4|Italiana · Gambito Blackburne|O cavalo salta ao centro e deixa e5 no ar.
+e4 e5 Nf3 Nc6 Bc4 Be7|Italiana · Defesa Húngara|Sólida: evita as linhas agudas da Italiana.
+e4 e5 Nf3 Nc6 Bc4 d6|Italiana · Defesa Paris|e5 defendido, com posição mais fechada.
+e4 e5 Nf3 Nc6 Bb5|Ruy López|O bispo pressiona o cavalo que defende e5.
+e4 e5 Nf3 Nc6 Bb5 a6|Ruy López · Defesa Morphy|a6 pergunta ao bispo: troca ou recua?
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O|Ruy López · Defesa Morphy|O roque vem antes de defender e4.
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7|Ruy López · Fechada|Centro fechado e luta longa de manobras.
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5|Ruy López · Ataque Marshall|Um peão em troca de ataque ao rei branco.
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4|Ruy López · Aberta|As pretas capturam e4 e buscam peças ativas.
+e4 e5 Nf3 Nc6 Bb5 a6 Bxc6|Ruy López · Trocas|As brancas dobram os peões pretos na coluna c.
+e4 e5 Nf3 Nc6 Bb5 Nf6|Ruy López · Berlinense|Contra-ataque em e4, muito sólido.
+e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8|Ruy López · Muro de Berlim|Sem damas já no oitavo lance: jogo de final.
+e4 e5 Nf3 Nc6 Bb5 d6|Ruy López · Defesa Steinitz|e5 defendido com o peão, posição mais apertada.
+e4 e5 Nf3 Nc6 Bb5 f5|Ruy López · Gambito Schliemann|As pretas atacam e4 de imediato, com risco.
+e4 e5 Nf3 Nc6 Bb5 Bc5|Ruy López · Defesa Clássica|O bispo preto sai mirando f2.
+e4 e5 Nf3 Nc6 Bb5 Nd4|Ruy López · Defesa Bird|O cavalo propõe a troca no centro.
+e4 e5 Nf3 Nc6 Bb5 Nge7|Ruy López · Defesa Cozio|Um cavalo protege o outro.
+e4 e5 Nf3 Nc6 Bb5 g6|Ruy López · Defesa Smyslov|O bispo preto vai para g7.
+e4 e5 Nf3 Nc6 d4|Escocesa|As brancas abrem o centro no terceiro lance.
+e4 e5 Nf3 Nc6 d4 exd4|Escocesa|O centro se abre cedo.
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4|Escocesa|Cavalo forte no centro e linhas abertas.
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5|Escocesa · Clássica|O bispo cobra o cavalo de d4.
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6|Escocesa · Variante Schmidt|O cavalo ataca o peão de e4.
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5|Escocesa · Variante Mieses|e5 expulsa o cavalo e ganha espaço.
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4|Escocesa · Variante Steinitz|A dama sai cedo para atacar e4.
+e4 e5 Nf3 Nc6 d4 exd4 Bc4|Gambito Escocês|Um peão em troca de desenvolvimento rápido.
+e4 e5 Nf3 Nc6 d4 exd4 c3|Gambito Göring|Um peão em troca de linhas abertas.
+e4 e5 Nf3 Nc6 Nc3|Três Cavalos|Desenvolvimento simples e sólido.
+e4 e5 Nf3 Nc6 Nc3 Nf6|Quatro Cavalos|Posição simétrica: os quatro cavalos em jogo.
+e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5|Quatro Cavalos · Espanhola|O bispo pressiona o cavalo de c6.
+e4 e5 Nf3 Nc6 Nc3 Nf6 d4|Quatro Cavalos · Escocesa|O centro se abre com os quatro cavalos em jogo.
+e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5|Gambito Halloween|Um cavalo inteiro em troca do centro.
+e4 e5 Nf3 Nc6 c3|Ponziani|c3 prepara d4 com apoio.
+e4 e5 Nf3 Nf6|Petrov|As pretas respondem atacando e4.
+e4 e5 Nf3 Nf6 Nxe5|Petrov|As brancas capturam primeiro; e4 também fica no ar.
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4|Petrov · Clássica|Material igual e posição simétrica.
+e4 e5 Nf3 Nf6 Nxe5 Nc6|Petrov · Gambito Stafford|Um peão em troca de peças ativas e armadilhas.
+e4 e5 Nf3 Nf6 d4|Petrov · Ataque Steinitz|As brancas abrem o centro em vez de capturar.
+e4 e5 Nf3 d6|Philidor|Defende e5 com o peão: sólida, mas apertada.
+e4 e5 Nf3 d6 d4|Philidor|d4 cobra o centro.
+e4 e5 Nf3 d6 d4 Nd7|Philidor · Hanham|As pretas mantêm o peão em e5.
+e4 e5 Nf3 d6 d4 exd4|Philidor · Trocas|As pretas cedem o centro e ganham espaço para as peças.
+e4 e5 Nf3 f6|Defesa Damiano|Defende e5, mas abre o caminho até o rei.
+e4 e5 Nf3 f5|Gambito Letão|Contra-ataque arriscado em e4.
+e4 e5 Nf3 d5|Gambito Elefante|As pretas oferecem um peão para abrir o centro.
+e4 e5 Nf3 Qe7|Defesa Gunderam|A dama defende e5 e tranca o próprio bispo.
+e4 e5 Bc4|Abertura do Bispo|O bispo mira f7 desde o segundo lance.
+e4 e5 Bc4 Nf6|Abertura do Bispo · Berlinense|O cavalo ataca o peão de e4.
+e4 e5 Bc4 Bc5|Abertura do Bispo · Clássica|Os dois bispos miram o ponto fraco do rival.
+e4 e5 Qh5|Ataque Parham|A dama sai cedo e ataca e5.
+e4 e5 Qh5 Nc6 Bc4|Ataque do Pastor|Dama e bispo miram f7.
+e4 e5 Bc4 Nc6 Qh5|Ataque do Pastor|Dama e bispo miram f7.
+e4 e5 Bc4 Nc6 Qf3|Ataque do Pastor|Dama e bispo miram f7.
+e4 e5 Qf3|Ataque Napoleão|A dama sai cedo e mira f7.
+e4 e5 d4|Jogo do Centro|As brancas abrem o centro já no segundo lance.
+e4 e5 d4 exd4 Qxd4|Jogo do Centro|A dama ocupa o centro e pode ser atacada.
+e4 e5 d4 exd4 c3|Gambito Dinamarquês|Peões em troca de bispos muito ativos.
+e4 e5 f4|Gambito do Rei|Um peão para abrir a coluna f e atacar.
+e4 e5 f4 exf4|Gambito do Rei aceito|As pretas ficam com o peão; as brancas, com o centro.
+e4 e5 f4 exf4 Nf3|Gambito do Rei aceito|O cavalo impede o xeque da dama em h4.
+e4 e5 f4 exf4 Nf3 g5|Gambito do Rei · Clássica|As pretas protegem o peão extra.
+e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5|Gambito do Rei · Kieseritzky|O cavalo ataca f7 e g4.
+e4 e5 f4 exf4 Nf3 g5 Bc4 g4 O-O|Gambito do Rei · Muzio|Um cavalo inteiro em troca de ataque a f7.
+e4 e5 f4 exf4 Nf3 d6|Gambito do Rei · Defesa Fischer|Prepara g5 sem deixar o cavalo ir a e5.
+e4 e5 f4 exf4 Bc4|Gambito do Rei · Gambito do Bispo|O bispo mira f7 antes de o cavalo sair.
+e4 e5 f4 Bc5|Gambito do Rei recusado|O bispo impede o roque pequeno por enquanto.
+e4 e5 f4 d5|Contra-gambito Falkbeer|As pretas respondem com outro golpe no centro.
+e4 e5 Nc3|Vienense|Defende e4 e prepara f4.
+e4 e5 Nc3 Nf6|Vienense · Falkbeer|O cavalo sai mirando e4.
+e4 e5 Nc3 Nf6 f4|Gambito Vienense|Como o Gambito do Rei, com e4 já defendido.
+e4 e5 Nc3 Nc6 f4|Gambito Vienense|Como o Gambito do Rei, com e4 já defendido.
+e4 e5 Ke2|Bongcloud|O rei passeia no segundo lance: só de brincadeira.
+e4 c5|Siciliana|As pretas disputam d4 sem copiar o peão.
+e4 c5 Nf3|Siciliana|O cavalo prepara d4.
+e4 c5 Nf3 d6|Siciliana|d6 controla e5 e libera o bispo.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4|Siciliana · Aberta|As brancas têm espaço; as pretas, a coluna c.
+e4 c5 Nf3 d6 d4 cxd4 Qxd4|Siciliana · Chekhover|A dama recaptura e pode ser atacada.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3|Siciliana · Aberta|As brancas têm espaço; as pretas, a coluna c.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6|Siciliana · Najdorf|a6 tira b5 do cavalo e prepara o avanço em b5.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5|Siciliana · Najdorf, linha principal|O bispo pressiona o cavalo de f6.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3|Siciliana · Najdorf, Ataque Inglês|O plano é f3, dama em d2 e roque grande.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2|Siciliana · Najdorf, Opocensky|Jogo posicional, com roque pequeno.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4|Siciliana · Najdorf, Fischer-Sozin|O bispo mira e6 e f7.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6|Siciliana · Dragão|O bispo de g7 vai mandar na grande diagonal.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3|Siciliana · Dragão, Ataque Iugoslavo|Roques opostos e corrida de ataques.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6|Siciliana · Clássica|Os dois cavalos pretos em casas naturais.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5|Siciliana · Richter-Rauzer|O bispo pressiona f6 e prepara o roque grande.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6|Siciliana · Scheveningen|Centro pequeno em d6 e e6, muito flexível.
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4|Siciliana · Ataque Keres|As brancas avançam para expulsar o cavalo de f6.
+e4 c5 Nf3 d6 Bb5+|Siciliana · Ataque de Moscou|Xeque cedo para fugir das linhas mais teóricas.
+e4 c5 Nf3 Nc6|Siciliana|O cavalo reforça a luta por d4.
+e4 c5 Nf3 Nc6 d4 cxd4 Nxd4|Siciliana · Aberta|As brancas têm espaço; as pretas, a coluna c.
+e4 c5 Nf3 Nc6 Bb5|Siciliana · Rossolimo|O bispo pode trocar no cavalo e dobrar peões.
+e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6|Siciliana · Dragão Acelerado|Bispo em g7 e a chance de jogar d5 de uma vez.
+e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4|Siciliana · Muro de Maroczy|Peões em c4 e e4 travam o avanço d5.
+e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5|Siciliana · Sveshnikov|As pretas ganham espaço e deixam d5 fraca.
+e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5|Siciliana · Kalashnikov|As pretas expulsam o cavalo e deixam d5 fraca.
+e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e6|Siciliana · Taimanov|Flexível: a dama costuma ir a c7.
+e4 c5 Nf3 e6|Siciliana · Variante Francesa|e6 prepara d5.
+e4 c5 Nf3 e6 d4 cxd4 Nxd4|Siciliana · Aberta|As brancas têm espaço; as pretas, a coluna c.
+e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6|Siciliana · Kan|a6 tira b5 do cavalo e mantém tudo flexível.
+e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6|Siciliana · Taimanov|Flexível: a dama costuma ir a c7.
+e4 c5 Nf3 a6|Siciliana · O'Kelly|a6 espera para ver o plano das brancas.
+e4 c5 Nf3 g6|Siciliana · Dragão Hiperacelerado|O bispo vai para g7 o quanto antes.
+e4 c5 Nf3 Nf6|Siciliana · Nimzowitsch|O cavalo provoca o avanço e5.
+e4 c5 c3|Siciliana · Alapin|c3 prepara d4 para montar um centro de peões.
+e4 c5 Nc3|Siciliana · Fechada|Sem d4: jogo mais lento, com ataque no lado do rei.
+e4 c5 Nc3 Nc6 f4|Siciliana · Ataque Grand Prix|f4 e f5 vêm em cima do rei preto.
+e4 c5 f4|Siciliana · Ataque McDonnell|f4 busca espaço no lado do rei.
+e4 c5 d4|Siciliana · Gambito Smith-Morra|Um peão em troca de linhas abertas.
+e4 c5 d4 cxd4 c3|Siciliana · Gambito Smith-Morra|Um peão em troca de linhas abertas.
+e4 c5 b4|Siciliana · Gambito da Ala|Um peão para tirar o peão c do centro.
+e4 c5 Bc4|Siciliana · Ataque Bowdler|O bispo mira f7, mas e6 fecha a diagonal.
+e4 c6|Caro-Kann|Prepara d5 sem trancar o bispo de c8.
+e4 c6 d4 d5|Caro-Kann|As pretas cobram o peão de e4.
+e4 c6 d4 d5 Nc3|Caro-Kann|As brancas defendem e4 e desenvolvem.
+e4 c6 d4 d5 Nc3 dxe4 Nxe4|Caro-Kann|As pretas trocam no centro e soltam o bispo.
+e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5|Caro-Kann · Clássica|O bispo sai antes de e6 e ataca o cavalo.
+e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7|Caro-Kann · Karpov|Prepara o outro cavalo em f6 sem dobrar peões.
+e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6|Caro-Kann · Tartakower|Peões dobrados, mas com peças livres.
+e4 c6 d4 d5 e5|Caro-Kann · Avanço|As brancas ganham espaço e fecham o centro.
+e4 c6 d4 d5 e5 Bf5|Caro-Kann · Avanço|O bispo sai antes de e6: a vantagem sobre a Francesa.
+e4 c6 d4 d5 e5 c5|Caro-Kann · Avanço com c5|As pretas atacam a base do centro branco.
+e4 c6 d4 d5 exd5 cxd5|Caro-Kann · Trocas|Estrutura equilibrada, com planos claros.
+e4 c6 d4 d5 exd5 cxd5 c4|Caro-Kann · Ataque Panov|As brancas buscam jogo aberto e peças ativas.
+e4 c6 d4 d5 f3|Caro-Kann · Fantasia|f3 segura e4 com um peão.
+e4 c6 Nf3 d5 Nc3|Caro-Kann · Dois Cavalos|Desenvolvimento rápido, com d4 guardado.
+e4 c6 Bc4|Caro-Kann · Ataque Hillbilly|O bispo sai cedo e d5 vem com ganho de tempo.
+e4 e6|Francesa|Prepara d5; o bispo de c8 fica atrás dos peões.
+e4 e6 d4 d5|Francesa|As pretas cobram o peão de e4.
+e4 e6 d4 d5 e5|Francesa · Avanço|As brancas ganham espaço; as pretas atacam d4.
+e4 e6 d4 d5 exd5 exd5|Francesa · Trocas|Posição simétrica, com os dois bispos livres.
+e4 e6 d4 d5 Nd2|Francesa · Tarrasch|O cavalo em d2 evita a cravada do bispo em b4.
+e4 e6 d4 d5 Nc3|Francesa|As brancas defendem e4 e desenvolvem.
+e4 e6 d4 d5 Nc3 Bb4|Francesa · Winawer|O bispo crava o cavalo e pressiona e4.
+e4 e6 d4 d5 Nc3 Nf6|Francesa · Clássica|O cavalo aumenta a pressão em e4.
+e4 e6 d4 d5 Nc3 Nf6 e5|Francesa · Steinitz|As brancas ganham espaço e expulsam o cavalo.
+e4 e6 d4 d5 Nc3 Nf6 Bg5|Francesa · Clássica|O bispo crava o cavalo na dama.
+e4 e6 d4 d5 Nc3 Nf6 Bg5 Bb4|Francesa · MacCutcheon|As pretas respondem à cravada com outra.
+e4 e6 d4 d5 Nc3 dxe4|Francesa · Rubinstein|As pretas trocam no centro e jogam sem pressa.
+e4 e6 d3|Francesa · Ataque Índio do Rei|Montagem lenta, com o bispo em g2.
+e4 d5|Escandinava|As pretas atacam e4 no primeiro lance.
+e4 d5 exd5|Escandinava|O centro se abre logo.
+e4 d5 exd5 Qxd5|Escandinava|A dama recaptura e vai perder um tempo.
+e4 d5 exd5 Qxd5 Nc3|Escandinava|O cavalo ganha tempo atacando a dama.
+e4 d5 exd5 Qxd5 Nc3 Qa5|Escandinava · Principal|A dama fica ativa e fora do alcance.
+e4 d5 exd5 Qxd5 Nc3 Qd6|Escandinava · Gubinsky-Melts|A dama fica no centro, atrás dos peões.
+e4 d5 exd5 Qxd5 Nc3 Qd8|Escandinava · Valenciana|A dama volta para casa: sólido, porém lento.
+e4 d5 exd5 Nf6|Escandinava · Moderna|O cavalo quer recapturar em d5.
+e4 Nf6|Alekhine|O cavalo provoca o avanço dos peões brancos.
+e4 Nf6 e5 Nd5|Alekhine|Os peões brancos avançam e viram alvo.
+e4 Nf6 e5 Nd5 d4 d6|Alekhine|d6 começa a desmontar o centro branco.
+e4 Nf6 e5 Nd5 d4 d6 Nf3|Alekhine · Moderna|As brancas apoiam o centro com peças.
+e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4|Alekhine · Quatro Peões|Centro enorme: força ou alvo?
+e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6|Alekhine · Trocas|As brancas simplificam e mantêm espaço.
+e4 d6|Pirc|As pretas deixam o centro e atacam depois.
+e4 d6 d4|Pirc|As brancas tomam o centro.
+e4 d6 d4 Nf6 Nc3 g6|Pirc|O bispo de g7 mira o centro branco.
+e4 d6 d4 Nf6 Nc3 g6 f4|Pirc · Ataque Austríaco|Três peões no centro prontos para avançar.
+e4 d6 d4 Nf6 Nc3 g6 Nf3|Pirc · Clássica|Desenvolvimento simples das brancas.
+e4 g6|Moderna|O bispo vai a g7 e o centro fica para depois.
+e4 g6 d4 Bg7|Moderna|O bispo já mira d4.
+e4 Nc6|Defesa Nimzowitsch|O cavalo sai na frente e convida os peões.
+e4 b6|Defesa Owen|O bispo vai a b7 mirar e4.
+e4 a6|Defesa St. George|Prepara b5 no lado da dama.
+e4 g5|Defesa Borg|Ganha espaço e enfraquece o próprio rei.
+e4 f5|Gambito Duras|Oferece um peão e abre o próprio rei.
+d4|Peão da Dama|Ocupa o centro com a proteção da dama.
+d4 d5|Jogo Fechado|Centro travado e jogo de estratégia.
+d4 d5 c4|Gambito da Dama|O peão c cobra d5; quem captura raramente segura o peão.
+d4 d5 c4 e6|Gambito da Dama Recusado|As pretas seguram d5 com firmeza.
+d4 d5 c4 e6 Nc3 Nf6|Gambito da Dama Recusado|Os cavalos disputam d5.
+d4 d5 c4 e6 Nc3 Nf6 Bg5|Gambito da Dama Recusado · Clássica|O bispo crava o cavalo que defende d5.
+d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5|Gambito da Dama Recusado · Trocas|O plano branco é atacar os peões do lado da dama.
+d4 d5 c4 e6 Nc3 c5|Defesa Tarrasch|Aceita um peão isolado em troca de atividade.
+d4 d5 c4 e6 Nc3 Nf6 Nf3 c5|Semi-Tarrasch|c5 cobra d4 com o cavalo já em f6.
+d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4|Defesa Ragozin|A cravada aumenta a pressão no centro.
+d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7|Gambito da Dama Recusado|As pretas preparam o roque.
+d4 d5 c4 e6 Nc3 Bb4|Gambito da Dama Recusado|O bispo crava o cavalo de c3.
+d4 d5 c4 dxc4|Gambito da Dama Aceito|As pretas devolvem o peão e ganham tempo.
+d4 d5 c4 c6|Eslava|Defende d5 sem trancar o bispo de c8.
+d4 d5 c4 c6 cxd5 cxd5|Eslava · Trocas|Posição simétrica e tranquila.
+d4 d5 c4 c6 Nf3 Nf6|Eslava|As pretas seguram d5 com calma.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4|Eslava · Aceita|As pretas pegam c4 e preparam b5.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 a6|Eslava · Chebanenko|a6 prepara b5 e espera.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 e6|Semi-Eslava|Triângulo de peões firme no centro.
+d4 d5 c4 e6 Nc3 c6|Semi-Eslava|Triângulo de peões firme no centro.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5|Semi-Eslava · Merano|As pretas ganham espaço atacando o bispo.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4|Semi-Eslava · Botvinnik|Uma das linhas mais complicadas que existem.
+d4 d5 c4 e5|Contra-gambito Albin|Um peão em troca de um avanço incômodo em d4.
+d4 d5 c4 Nc6|Defesa Chigorin|As pretas preferem peças rápidas a peões.
+d4 d5 c4 c5|Defesa Austríaca|As pretas respondem com o mesmo golpe.
+d4 d5 c4 Nf6|Defesa Marshall|O cavalo defende d5, mas pode ser desalojado.
+d4 d5 c4 Bf5|Defesa Báltica|O bispo sai antes de e6.
+d4 d5 Bf4|Sistema Londres|Montagem fixa: bispo em f4, peões em e3 e c3.
+d4 Nf6 Bf4|Sistema Londres|Montagem fixa: bispo em f4, peões em e3 e c3.
+d4 d5 Nf3 Nf6 Bf4|Sistema Londres|Montagem fixa: bispo em f4, peões em e3 e c3.
+d4 Nf6 Nf3 e6 Bf4|Sistema Londres|Montagem fixa: bispo em f4, peões em e3 e c3.
+d4 Nf6 Nf3 g6 Bf4|Sistema Londres|Montagem fixa: bispo em f4, peões em e3 e c3.
+d4 d5 Nc3 Nf6 Bf4|Ataque Jobava|Cavalo em c3 e bispo em f4 miram c7.
+d4 d5 Nc3 Nf6 Bg5|Ataque Veresov|As brancas querem jogar e4 com força.
+d4 d5 e4|Gambito Blackmar-Diemer|Um peão em troca de ataque rápido.
+d4 d5 Nf3|Peão da Dama · Zukertort|O cavalo apoia d4 e controla e5.
+d4 d5 Nf3 Nf6 e3|Sistema Colle|Montagem sólida que prepara e4.
+d4 d5 Bg5|Ataque Levitsky|O bispo sai cedo e tenta incomodar.
+d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4|Ataque Stonewall|Muro de peões e ataque no lado do rei.
+d4 Nf6|Defesa Índia|O cavalo controla e4 antes de definir os peões.
+d4 Nf6 c4|Defesa Índia|As brancas ganham espaço no centro.
+d4 Nf6 Nf3|Defesa Índia|Desenvolvimento flexível das brancas.
+d4 Nf6 c4 g6|Defesa Índia|O bispo vai para g7.
+d4 Nf6 c4 e6|Defesa Índia|e6 libera o bispo e segura d5.
+d4 Nf6 c4 g6 Nc3 Bg7 e4|Índia do Rei|As brancas tomam o centro; as pretas atacam depois.
+d4 Nf6 c4 g6 Nc3 Bg7 e4 d6|Índia do Rei|As pretas cedem o centro para atacá-lo depois.
+d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3|Índia do Rei · Sämisch|f3 dá apoio firme ao centro.
+d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4|Índia do Rei · Quatro Peões|Centro enorme e jogo agudo.
+d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2|Índia do Rei · Clássica|As brancas rocam e jogam no lado da dama.
+d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6|Índia do Rei · Mar del Plata|Cada um ataca de um lado do tabuleiro.
+d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5|Índia do Rei · Averbakh|O bispo dificulta o avanço e5.
+d4 Nf6 c4 g6 Nc3 d5|Grünfeld|As pretas atacam o centro na hora.
+d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3|Grünfeld · Trocas|Centro branco grande contra a pressão em d4.
+d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3|Grünfeld · Russa|A dama pressiona d5.
+d4 Nf6 c4 e6 Nc3 Bb4|Nimzo-Índia|A cravada controla e4 sem usar peões.
+d4 Nf6 c4 e6 Nc3 Bb4 e3|Nimzo-Índia · Rubinstein|Montagem sólida das brancas.
+d4 Nf6 c4 e6 Nc3 Bb4 Qc2|Nimzo-Índia · Clássica|A dama evita os peões dobrados.
+d4 Nf6 c4 e6 Nc3 Bb4 a3|Nimzo-Índia · Sämisch|As brancas forçam a troca e ficam com os bispos.
+d4 Nf6 c4 e6 Nc3 Bb4 f3|Nimzo-Índia · Variante f3|As brancas preparam e4.
+d4 Nf6 c4 e6 Nc3 Bb4 Bg5|Nimzo-Índia · Leningrado|Cravada contra cravada.
+d4 Nf6 c4 e6 Nf3 b6|Índia da Dama|O bispo vai a b7 controlar e4.
+d4 Nf6 c4 e6 Nf3 Bb4+|Bogo-Índia|Xeque para trocar o bispo e simplificar.
+d4 Nf6 c4 e6 g3|Catalã|O bispo de g2 pressiona a grande diagonal.
+d4 Nf6 c4 e6 g3 d5|Catalã|O bispo de g2 pressiona a grande diagonal.
+d4 d5 c4 e6 Nf3 Nf6 g3|Catalã|O bispo de g2 pressiona a grande diagonal.
+d4 Nf6 c4 c5|Benoni|As pretas cobram d4 pelo lado.
+d4 Nf6 c4 c5 d5|Benoni|As brancas ganham espaço com d5.
+d4 Nf6 c4 c5 d5 e6|Benoni Moderna|As pretas abrem o centro e usam a grande diagonal.
+d4 Nf6 c4 c5 d5 b5|Gambito Benko|Um peão em troca das colunas a e b.
+d4 Nf6 c4 c5 d5 e5|Benoni Tcheca|Centro travado e jogo de manobra.
+d4 Nf6 c4 e5|Gambito Budapeste|Um peão que as pretas costumam recuperar.
+d4 Nf6 c4 d6|Índia Antiga|Prepara e5 sem levar o bispo a g7.
+d4 Nf6 Bg5|Ataque Trompowsky|O bispo ataca o cavalo e foge da teoria.
+d4 Nf6 Nf3 e6 Bg5|Ataque Torre|O bispo crava o cavalo na dama.
+d4 Nf6 Nf3 g6 Bg5|Ataque Torre|O bispo sai cedo contra a montagem com g6.
+d4 f5|Holandesa|As pretas controlam e4 e jogam no lado do rei.
+d4 f5 c4|Holandesa|As brancas ganham espaço no centro.
+d4 f5 g3|Holandesa|O bispo de g2 vai mirar o centro.
+d4 f5 g3 Nf6 Bg2 g6|Holandesa · Leningrado|Bispo em g7 e jogo dinâmico.
+d4 f5 c4 Nf6 g3 e6 Bg2 d5|Holandesa · Stonewall|Muro de peões em casas claras.
+d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6|Holandesa · Clássica|As pretas preparam e5.
+d4 f5 e4|Holandesa · Gambito Staunton|Um peão para abrir linhas contra o rei preto.
+d4 e5|Gambito Englund|Um peão em troca de armadilhas.
+d4 c5|Benoni Antiga|As pretas cobram d4 no primeiro lance.
+d4 e6|Defesa Horwitz|Pode virar Francesa ou Gambito da Dama.
+d4 d6|Peão da Dama|Flexível: as pretas preparam e5.
+d4 g6|Moderna|O bispo vai a g7 e o centro fica para depois.
+d4 b6|Defesa Inglesa|O bispo vai a b7 mirar e4.
+d4 b5|Defesa Polonesa|Ganha espaço no lado da dama.
+d4 Nc6|Defesa Mikenas|O cavalo pressiona d4 e prepara e5.
+c4|Inglesa|Controla d5 pelo lado e guarda os peões centrais.
+c4 e5|Inglesa · Siciliana Invertida|Uma Siciliana com um tempo a mais.
+c4 e5 Nc3 Nf6 Nf3 Nc6|Inglesa · Quatro Cavalos|Os quatro cavalos brigam pelo centro.
+c4 c5|Inglesa · Simétrica|Os dois controlam o centro pelo lado.
+c4 Nf6|Inglesa · Anglo-Índia|O cavalo controla d5 e e4.
+c4 e6|Inglesa|As pretas preparam d5.
+c4 c6|Inglesa|As pretas preparam d5 com apoio.
+c4 g6|Inglesa|O bispo vai para g7.
+c4 f5|Inglesa · Anglo-Holandesa|As pretas controlam e4.
+Nf3|Réti|Controla o centro com peças antes dos peões.
+Nf3 d5|Réti|As pretas ocupam o centro.
+Nf3 Nf6|Réti|Os dois esperam para definir os peões.
+Nf3 d5 c4|Réti|O peão c ataca d5 pelo lado.
+Nf3 d5 g3|Ataque Índio do Rei|Bispo em g2, roque e só depois o centro.
+e4 e5 Nf3 Nc6 g3|Abertura Konstantinopolsky|O bispo vai para g2.
+f4|Bird|Controla e5 e joga no lado do rei.
+f4 d5|Bird|As pretas ocupam o centro.
+f4 e5|Bird · Gambito From|Um peão em troca de ataque ao rei branco.
+b3|Larsen|O bispo de b2 mira o centro de longe.
+g3|Abertura Húngara|O bispo vai para g2.
+b4|Abertura Polonesa|Ganha espaço no lado da dama.
+g4|Ataque Grob|Ganha espaço e enfraquece o próprio rei.
+Nc3|Van Geet|Cavalo primeiro, centro depois.
+e3|Van't Kruijs|Lance modesto que libera o bispo.
+d3|Abertura Mieses|Montagem lenta e flexível.
+c3|Abertura Saragoça|Prepara d4 com apoio.
+a3|Abertura Anderssen|Passa a vez e joga com as cores trocadas.
+h3|Abertura Clemenz|Passa a vez e joga com as cores trocadas.
+a4|Abertura Ware|Ganha espaço na borda.
+h4|Abertura Desprez|Ganha espaço na borda.
+f3|Abertura Barnes|Enfraquece o rei e tira f3 do cavalo.
+Na3|Abertura Durkin|O cavalo sai para a borda.
+Nh3|Abertura Amar|O cavalo sai para a borda.
