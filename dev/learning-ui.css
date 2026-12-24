@@ -74,9 +74,9 @@
 .bc-puzzle-progress{padding:14px;margin:9px 8px 12px;background:linear-gradient(135deg,#788e4b20,var(--s2) 70%)}
 .bc-puzzle-level{display:flex;align-items:center;gap:11px}
 .bc-level-piece{width:45px;height:45px;display:grid;place-items:center;background:#668b3d;border:1px solid #9bb86d;border-radius:12px;font:32px/1 Georgia,serif;color:#fff;box-shadow:inset 0 -3px 0 #0003}
-.bc-puzzle-level small,.bc-puzzle-themes>small,.bc-xray-next small{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--mut)}
-.bc-puzzle-level h3,.bc-xray-next h3{margin:3px 0;font-size:19px;letter-spacing:-.035em}
-.bc-puzzle-level p,.bc-xray-next p{margin:0;font-size:13px;line-height:1.45;color:var(--mut)}
+.bc-puzzle-level small,.bc-puzzle-themes>small{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--mut)}
+.bc-puzzle-level h3{margin:3px 0;font-size:19px;letter-spacing:-.035em}
+.bc-puzzle-level p{margin:0;font-size:13px;line-height:1.45;color:var(--mut)}
 .bc-puzzle-progress .bc-route-meter{margin:13px 0 9px}
 .bc-puzzle-trail{width:100%;justify-content:space-between}
 .bc-puzzle-themes{padding:10px 0}
@@ -100,10 +100,8 @@
 #pzTrail .tr-tip p:before{border-right-color:#344353}
 #pzTrail .tr-ft{border-top:1px solid #293644}
 @media(max-width:375px){#pzTrail .bc-pz-history{font-size:0;gap:0;padding:6px}#pzTrail .bc-pz-history svg{width:17px;height:17px}}
-.bc-xray-next{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;margin-bottom:12px;background:var(--s1)}
 .bc-confirm p{color:var(--mut);line-height:1.5}
 .bc-confirm .row{justify-content:flex-end;margin-top:16px}
-@media(max-width:700px){.bc-xray-next{align-items:stretch;flex-direction:column}.bc-xray-next .btn{min-height:44px}}
 @media(max-width:700px){
  .bc-trail-layout{display:flex;flex-direction:column;gap:8px}
  .bc-trail-board{position:relative;top:auto;width:100%;order:2}
