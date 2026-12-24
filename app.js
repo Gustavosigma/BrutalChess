@@ -3942,7 +3942,7 @@ $('#mgList').onclick=e=>{const f=e.target.closest('[data-mgf]');if(f){MGF=f.data
 $('#mgBack').onclick=()=>{mgStop();G.g=null;G.ended=true;$('#mgList').hidden=false;$('#mgRun').hidden=true;mgGrid()};
 
 /* ---- intro ---- */
-function mgOpen(id){G.g=MG.find(m=>m.id===id);if(!G.g)return;G.ended=true;$('#mgList').hidden=true;$('#mgRun').hidden=false;mgReset();bMg.set(EMPTY,null,{anim:false});$('#mgBar').hidden=!G.g.t;$('#mgBar i').style.width='100%';
+function mgOpen(id){G.g=MG.find(m=>m.id===id);if(!G.g)return;G.ended=true;$('#mgList').hidden=true;$('#mgRun').hidden=false;$('#mgRun').dataset.g=id;mgReset();bMg.set(EMPTY,null,{anim:false});$('#mgBar').hidden=!G.g.t;$('#mgBar i').style.width='100%';
  const best=S.mg[id]||0,X=mgSt(),dy=mgDaily().id===id&&X.dd!==today();
  $('#mgOver').hidden=false;$('#mgOver').innerHTML=`<div class="card mgin" style="--c:${G.g.c}"><div class="mgin-top"><div class="mgd big" data-demo="${id}"></div><div><small>${MGCAT[G.g.cat][0]}${G.g.t?` · ${G.g.t} s`:G.g.lives?' · 3 vidas':''}</small><h2>${G.g.n}</h2><p>${G.g.d}</p></div></div>
  <ol class="mghow">${G.g.how.map(h=>`<li>${h}</li>`).join('')}</ol>
@@ -4007,7 +4007,7 @@ MGRUN.coord=function(){bMg.setFlip(G.flip);$('#bMg').classList.add('nocoord');bM
 /* ---- Clara ou escura ---- */
 MGRUN.color=function(){$('#bMg').classList.add('nocoord','blind');bMg.set(EMPTY,null,{anim:false});
  const nx=()=>{let t;do{t=rnd(allSq())}while(t===G.data.sq);G.data.sq=t;G.hudX=`<div class="prompt">${t}</div>`;mgHud()};
- mgPanel(`<p class="mgq-t">A casa é clara ou escura?</p><div class="row"><button class="btn lg" data-a="l" style="flex:1;background:#f0d9b5;color:#3a2a1a">Clara</button><button class="btn lg" data-a="d" style="flex:1;background:#7a5235;color:#fff">Escura</button></div><p class="mut small" style="margin:8px 0 0">Dica: some a coluna (a=1, b=2…) com a fileira. Soma par: escura.</p>`);
+ mgPanel(`<p class="mgq-t">A casa é clara ou escura?</p><div class="row"><button class="btn lg" data-a="l" style="flex:1"><i class="mgq-c" style="background:#f0d9b5"></i>Clara</button><button class="btn lg" data-a="d" style="flex:1"><i class="mgq-c" style="background:#7a5235"></i>Escura</button></div><p class="mut small" style="margin:8px 0 0">Dica: some a coluna (a=1, b=2…) com a fileira. Soma par: escura.</p>`);
  $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||G.ended)return;const s=G.data.sq,fi=FILES.indexOf(s[0])+1,light=(fi+(+s[1]))%2===1,ok=(b.dataset.a==='l')===light;flashSq(s,ok?'ok':'bad');if(ok)mgOk(1,s);else mgBad(s,`${s}: ${fi}+${s[1]}=${fi+(+s[1])}, ${light?'ímpar, clara':'par, escura'}.`,1);nx()};nx()};
 /* ---- Rota do Cavalo ---- */
 MGRUN.knight=function(){G.lvTxt='Mais peões vigiando casas';
@@ -4108,7 +4108,7 @@ MGRUN.square=function(){G.lvTxt='Casos no limite do quadrado';
    const n=py===1?5:7-py,d=ch(bk,SQ(px,7));est=d-(turn==='b'?n+1:n);if(G.lvl<=2?(est>-2&&est<2):(Math.abs(est)>1&&Math.random()<.75))continue;
    let prom2;try{prom2=solve(pw,bk,wk,turn,{})}catch(e){continue}prom=prom2;catches=!prom;break}
   G.data={pw,bk,wk,turn,catches};const P={[pw]:'wP',[bk]:'bK',[wk]:'wK'};bMg.setFlip(false);bMg.marks={};bMg.arrows=[];bMg.set(mapFen(P,turn),null,{anim:false});
-  mgQ(`<p class="mgq-t">Jogam as <b>${turn==='w'?'brancas':'pretas'}</b>.</p><p style="margin:0 0 8px">O rei preto alcança o peão?</p><div class="row"><button class="btn lg" data-a="1" style="flex:1">${icon('shield')}Pega</button><button class="btn lg gold" data-a="0" style="flex:1">${icon('crown')}Vira dama</button></div>`);
+  mgQ(`<p class="mgq-t">Jogam as <b>${turn==='w'?'brancas':'pretas'}</b>.</p><p style="margin:0 0 8px">O rei preto alcança o peão?</p><div class="row"><button class="btn lg" data-a="1" style="flex:1">${icon('shield')}Pega</button><button class="btn lg" data-a="0" style="flex:1">${icon('crown')}Vira dama</button></div>`);
   $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-a]');const D=G.data;if(!b||!D.pw||G.ended)return;const ok=(b.dataset.a==='1')===D.catches;
    const[px,py]=XY(D.pw),sy=(py===1?2:py)+(D.turn==='w'?1:0),side=XY(D.bk)[0]>=px?1:-1,len=7-sy,m={};for(let y=Math.min(7,sy);y<=7;y++)for(let x=px;Math.abs(x-px)<=len;x+=side)if(x>=0&&x<8)m[SQ(x,y)]='zone';m[D.bk]=ok?'ok':'bad';bMg.marks=m;bMg.render();D.pw=null;
    const why=`${D.catches?'O rei entra no quadrado e pega.':'O rei fica fora do quadrado: o peão corre.'}${D.turn==='w'?' Brancas jogam: conte o quadrado depois do avanço do peão.':' Pretas jogam: o rei ganha um tempo.'}`;
@@ -4121,7 +4121,7 @@ MGRUN.legal=function(){const nx=()=>{if(!mgAlive('legal'))return;let c,mv,legal,
   if(!mv){legal=true;mv=rnd(c.moves({verbose:true}))}
   why=legal?'Lance legal: nada impede.':c.in_check()?'Ilegal: o rei está em xeque e esse lance não resolve.':mv.piece==='k'?'Ilegal: o rei iria para uma casa atacada.':'Ilegal: a peça está cravada, o rei ficaria em xeque.';
   G.data={legal,why,mv};bMg.setFlip(c.turn()==='b');bMg.arrows=[[mv.from,mv.to,'#4f8fd6']];bMg.marks={};bMg.set(c.fen(),null,{anim:false});
-  mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0 0 8px">O lance da seta é permitido?</p><div class="row"><button class="btn pri lg" data-a="1" style="flex:1">${icon('check')}Legal</button><button class="btn red lg" data-a="0" style="flex:1">${icon('x')}Ilegal</button></div>`);
+  mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0 0 8px">O lance da seta é permitido?</p><div class="row"><button class="btn lg" data-a="1" style="flex:1">${icon('check')}Legal</button><button class="btn lg" data-a="0" style="flex:1">${icon('x')}Ilegal</button></div>`);
   $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-a]');const D=G.data;if(!b||!D.mv||G.ended)return;const ok=(b.dataset.a==='1')===D.legal;const to=D.mv.to;D.mv=null;if(ok)mgOk(1,to,D.why);else{bMg.flash();mgBad(to,D.why,1)}setTimeout(nx,ok?500:1500)}};
  mgPanel('');nx()};
 /* ---- Caça aos xeques ---- */
@@ -4137,7 +4137,7 @@ MGRUN.capbr=function(){const LN={ok:['Olho de águia.','Lobo aprova.','Visão de
    const ms=c.moves({verbose:true}).filter(m=>m.from+m.to+(m.promotion||'')!==best&&m.from+m.to!==best.slice(0,4));const tempt=ms.filter(m=>m.captured||/\+/.test(m.san));const pool=tempt.length?tempt:ms;if(pool.length){const m=rnd(pool);alt=m.from+m.to;break}}
   if(!alt)return setTimeout(nx,0);const sw=Math.random()<.5,A=sw?alt:best,B=sw?best:alt;G.data={good:sw?'b':'a',best,fen:c.fen()};bMg.setFlip(c.turn()==='b');bMg.marks={};bMg.badge=null;bMg.set(c.fen(),null,{anim:false});
   bMg.arrows=[[A.slice(0,2),A.slice(2,4),'#f2a33a'],[B.slice(0,2),B.slice(2,4),'#4f8fd6']];bMg.render();
-  mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0 0 8px">Uma seta ganha. Qual é o brilhante?</p><div class="row" style="gap:8px"><button class="btn lg" style="flex:1;background:#f2a33a;color:#1a1208" data-cb="a">Laranja ${esc(san(c.fen(),A))}</button><button class="btn lg" style="flex:1;background:#4f8fd6;color:#fff" data-cb="b">Azul ${esc(san(c.fen(),B))}</button></div>`);
+  mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0 0 8px">Uma seta ganha. Qual é o brilhante?</p><div class="row" style="gap:8px"><button class="btn lg" style="flex:1" data-cb="a" aria-label="Seta laranja"><i class="mgq-c" style="background:#f2a33a"></i>${esc(san(c.fen(),A))}</button><button class="btn lg" style="flex:1" data-cb="b" aria-label="Seta azul"><i class="mgq-c" style="background:#4f8fd6"></i>${esc(san(c.fen(),B))}</button></div>`);
   $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-cb]');const D=G.data;if(!b||D.done||G.ended)return;D.done=1;const ok=b.dataset.cb===D.good;bMg.arrows=[[D.best.slice(0,2),D.best.slice(2,4),'#7cb342']];bMg.badge={sq:D.best.slice(2,4),c:ok?'brilliant':'best'};bMg.render();
    if(ok)mgOk(1,D.best.slice(2,4),rnd(LN.ok));else mgBad(D.best.slice(2,4),`${rnd(LN.bad)} O certo era <b>${esc(san(D.fen,D.best))}</b>.`,1);setTimeout(nx,ok?700:1700)}};
  mgPanel('');nx()};
@@ -7042,6 +7042,8 @@ function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.m
  const sideMin=!mob?0:m==='game'?vis('#postRow')+vis('#liveRow')+vis('#plNav')+vis('#netRow'):m==='an'?(typeof rvSideMin==='function'?rvSideMin():52):m==='lesson'?Math.round(Math.min(230,Math.max(176,H*.31))):0;
  const sw=desk&&m==='an'?Math.round(Math.min(460,Math.max(340,(main.clientWidth-ph)*.36))):0;if(sw)lset(play,'--sw',sw+'px');
  const availW=main.clientWidth-ph-(desk?(sw?sw+24:Math.min(460,Math.max(380,(main.clientWidth-ph)*.32))+28):0),availH=H-pv-(mob?6:0)-sideMin;
+ /* puzzle em pé: fala, dados e botões usam a largura toda; o tabuleiro ocupa a altura que sobra */
+ if(m==='pz'&&mob&&innerHeight>innerWidth){const W=main.clientWidth,mh=col.style.minHeight;lset(col,'width','100%');lset(col,'max-width','none');col.style.minHeight='0';const bs=Math.max(180,Math.min(W,Math.floor(availH-(col.offsetHeight-bw.offsetHeight))));col.style.minHeight=mh;lset(bw,'width',bs+'px');lset(bw,'margin-inline',(W-ph-bs)/2+'px');return}
  for(let pass=0;pass<2;pass++){const other=col.offsetHeight-bw.offsetHeight;let bs=Math.floor(Math.min(availW-ex,availH-other,desk?980:9999));bs=Math.max(bs,mob?180:320);if(B.classList.contains('rv-on')){bs=Math.min(main.clientWidth,Math.floor(availH-54));lset(col,'--rvb',bs+'px');lset(col,'width','100%');break}lset(col,'width',(bs+ex)+'px');lset(col,'max-width','none');
   /* partida em pé: se sobra altura, o tabuleiro vai de borda a borda */
   if(pass&&mob&&m==='game'&&!row&&bs>=Math.floor(availW)&&innerHeight>innerWidth){const W=main.clientWidth;if(availH-other-W>=0){lset(bw,'width',W+'px');lset(bw,'max-width','none');lset(bw,'margin-inline',-(W-bs)/2+'px');B.classList.add('gm-bb')}}}
@@ -9776,7 +9778,7 @@ function sqXY0(sq){const bw=V().querySelector('.boardwrap');const bd=document.ge
 function kingSq(c,col){const B=c.board();for(let r=0;r<8;r++)for(let f=0;f<8;f++){const p=B[r][f];if(p&&p.type==='k'&&p.color===col)return String.fromCharCode(97+f)+(8-r)}return null}
 function fx(clean,last){const fxl=V().querySelector('.pcFx');if(!fxl||!PS.c)return;fxl.innerHTML='';const add=h=>fxl.insertAdjacentHTML('beforeend',h);
  const mate=PS.c.in_checkmate(),me=PS.side,op=me==='w'?'b':'w';let d=0;
- if(last){const p=sqXY(last);add(`<span class="pcTag ok" style="left:${p.x}px;top:${p.y+4}px;--d:${d}ms">${ic('check')}Resolvido</span>`);d+=140}
+ if(last&&clean){const p=sqXY(last);add(`<span class="pcTag ok" style="left:${p.x}px;top:${p.y+4}px;--d:${d}ms">${ic('check')}Resolvido</span>`);d+=140}
  if(mate){const k=kingSq(PS.c,op);if(k){const p=sqXY(k);add(`<span class="pcBadge mate" style="left:${p.x+p.s*.36}px;top:${p.y+p.s*.16}px;--d:${d}ms">#</span><span class="pcTag mate" style="left:${p.x}px;top:${p.y+4}px;--d:${d+60}ms">Xeque-mate</span>`);d+=160}
   const w=kingSq(PS.c,me);if(w){const p=sqXY(w);add(`<span class="pcBadge win" style="left:${p.x+p.s*.36}px;top:${p.y+p.s*.16}px;--d:${d}ms">${ic('crown')}</span><span class="pcTag win" style="left:${p.x}px;top:${p.y+4}px;--d:${d+60}ms">Vencedor</span>`)}}
  typeof fillIcons==='function'&&fillIcons(fxl);
@@ -10438,7 +10440,9 @@ const A4T='dev/lesson-art/tv/';
 /* treinadora em busto, atrás da borda do tabuleiro */
 function a4Bust(){const b=$('#tvBust');if(!b)return;let c=null;try{c=window.bcCoachCurrent&&bcCoachCurrent()}catch(e){}const own=!c||c.id==='coach',src=own?A4T+'lumi.webp':c.src(),im=b.querySelector('img');if(im.getAttribute('src')!==src)im.src=src;b.classList.toggle('rd',!own)}
 /* fala: palavras entram em sequência; textos longos encolhem o busto */
-function a4Words(){const tx=$('#learnCoach .tx');if(!tx)return;const n=tx.textContent.length;$('#a4Co').dataset.len=n>190?'xl':n>112?'l':'m';if(!a4An())return;
+/* a fala inteira cabe no balão: a letra diminui até 13,5 px antes de rolar */
+function a4Cabe(){const c=$('#a4Co'),b=c&&c.querySelector('.cb'),t=b&&b.querySelector('.tx');if(!t)return;c.style.removeProperty('--a4f');let f=parseFloat(getComputedStyle(t).fontSize);while(f>13.5&&b.scrollHeight>b.clientHeight+1)c.style.setProperty('--a4f',(f=Math.max(13.5,f-.5))+'px')}
+function a4Words(){const tx=$('#learnCoach .tx');if(!tx)return;const n=tx.textContent.length;$('#a4Co').dataset.len=n>190?'xl':n>112?'l':'m';requestAnimationFrame(a4Cabe);if(!a4An())return;
  const W=document.createTreeWalker(tx,NodeFilter.SHOW_TEXT),L=[];while(W.nextNode())L.push(W.currentNode);let i=0;const st=Math.min(26,620/Math.max(1,n/6));
  L.forEach(t=>{const f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='tv-w';s.textContent=w;s.style.animationDelay=Math.round(i++*st)+'ms';f.append(s)});t.replaceWith(f)})}
 /* barra do objetivo: o que fazer, o que falta e o resultado do lance */

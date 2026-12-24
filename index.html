@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="dfe2e755bb"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="e46a8fa6a0"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -6082,8 +6082,8 @@ body.a4p #aiBtn,body.a4l #aiBtn{display:none!important}
 #a4L #learnCoach .cb::before,#a4L #learnCoach .cb::after{display:none!important}
 #a4L #learnCoach .cb::-webkit-scrollbar{display:none}
 #learnRun #a4L #learnCoach .cb .who{display:none!important}
-#a4L #learnCoach .cb .tx,#a4L #learnCoach .cb .tx .sn{display:inline!important;font:500 17px/1.4 var(--font)!important;color:#33302c!important;background:none!important;box-shadow:none!important;-webkit-line-clamp:unset!important;max-height:none!important;overflow:visible!important;opacity:1!important}
-#a4L .a4l-co[data-len=xl] #learnCoach .cb .tx,#a4L .a4l-co[data-len=xl] #learnCoach .cb .tx .sn,#a4L.lo #learnCoach .cb .tx,#a4L.lo #learnCoach .cb .tx .sn{font-size:15px!important;line-height:1.36!important}
+#a4L #learnCoach .cb .tx,#a4L #learnCoach .cb .tx .sn{display:inline!important;font:500 var(--a4f,17px)/1.4 var(--font)!important;color:#33302c!important;background:none!important;box-shadow:none!important;-webkit-line-clamp:unset!important;max-height:none!important;overflow:visible!important;opacity:1!important}
+#a4L .a4l-co[data-len=xl] #learnCoach .cb .tx,#a4L .a4l-co[data-len=xl] #learnCoach .cb .tx .sn,#a4L.lo #learnCoach .cb .tx,#a4L.lo #learnCoach .cb .tx .sn{font-size:var(--a4f,15px)!important;line-height:1.36!important}#learnRun #a4L.lo #learnCoach .cb.cb{padding:8px 12px 9px!important}
 #a4L #learnCoach .cb .tx b{color:#1a1815!important;font-weight:800!important}
 .tv-w{display:inline-block;animation:tvw .36s cubic-bezier(.2,.8,.2,1) both}
 @keyframes tvw{0%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:none}}
@@ -7454,7 +7454,18 @@ html:not(.noanim) .ul-g svg{animation:ulRisca .7s cubic-bezier(.3,.7,.3,1) backw
 .xr-f{display:grid;margin-top:20px;border-top:1px solid #ffffff14}.xr-f>*{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 2px;border:0;border-bottom:1px solid #ffffff0f;background:none;color:#dfe5ec;font:600 15px/1.2 var(--font);text-decoration:none;cursor:pointer}.xr-f svg{width:18px;height:18px;color:#aab6c4}.xr-f [aria-pressed=true] svg{color:#a2dc6c}
 .xr-a header{display:flex;align-items:center;justify-content:space-between;gap:12px}.xr-a h2{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 20px/1.2 var(--font);letter-spacing:-.02em}html body #v-analise .xr-a .btn{height:44px;min-height:44px;margin:0}.xr-b{height:8px;margin:12px 0 10px;border-radius:4px;background:#ffffff14;overflow:hidden}.xr-b i{display:block;height:100%;border-radius:4px;background:#ff8a52;transform:scaleX(0);transform-origin:0 0;transition:transform .3s}.xr-a p{margin:0;font:600 14.5px/1.4 var(--font);font-variant-numeric:tabular-nums}.xr-a .xr-t{margin-bottom:20px;font-weight:500;font-size:13.5px;color:var(--mut)}.xr-a .er{color:#ff968c}
 @media(min-width:1000px){#anProf{max-width:620px}#anProf.res{max-width:none}.xr-d{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 44px;align-items:start}.xr-d>div:last-child>.xr-s:first-child{margin-top:0}}
-@media(max-width:340px){.xr-n b{font-size:22px}.xr-n>div{padding-left:10px}.xr-l{grid-template-columns:20px minmax(0,116px) minmax(0,1fr) 42px}}
+/* resolver puzzle no celular em pé: fala em uma faixa, tabuleiro grande e botões sempre à vista */
+@media(max-width:900px) and (orientation:portrait){
+ #v-puzzles #pcStats .bc-pz-trend{display:none}
+ html body.pzcc #v-puzzles:not(.trail) #pcTop#pcTop{align-items:center;gap:12px;height:80px;min-height:0;margin:0;padding:2px 0 8px}
+ html body.pzcc #v-puzzles #pcTop#pcTop .av{width:52px;height:56px}html body.pzcc #v-puzzles #pcTop#pcTop .av :is(img,.fen){width:52px!important;height:56px!important}
+ html body.pzcc #v-puzzles #pcTop #pcBub#pcBub{padding:0;background:none!important;border:0!important;box-shadow:none!important;border-radius:0}html body.pzcc #v-puzzles #pcStats#pcStats .dl{align-self:center;min-height:0;height:auto;padding:5px 7px}html body.pzcc #v-puzzles #pcTop #pcBub#pcBub::before{display:none}
+ html body.pzcc #v-puzzles #pcBub#pcBub .hd{font-size:17px;margin-bottom:3px}html body.pzcc #v-puzzles #pcBub#pcBub .ms{font-size:14.5px;line-height:1.4}
+ html body.pzcc #v-puzzles:not(.trail) #pcStats#pcStats{margin:10px 0 6px}
+}
+@media(max-width:900px) and (max-height:660px) and (orientation:portrait){html body.pzcc #v-puzzles:not(.trail) #pcStats#pcStats{margin:8px 0 4px}#v-puzzles #pcStats .r2{display:none!important}#pcStats#pcStats .r1{margin:0}}
+.mgq-c{flex:none;width:18px;height:18px;border-radius:4px}
+@media(max-width:340px){#mgOver .seg button{font-size:13px!important;padding:0 4px!important}#mgOver .mghow li{font-size:13.5px!important}#pcAct#pcAct .go{padding:0 6px;font-size:14px}#pcAct#pcAct .go .i{display:none}.xr-n b{font-size:22px}.xr-n>div{padding-left:10px}.xr-l{grid-template-columns:20px minmax(0,116px) minmax(0,1fr) 42px}}
 @media(max-width:340px){.ul{padding:10px}.ul-c{--b:118px;gap:11px}.ul-n{font-size:18px}.hsl-f{grid-template-columns:repeat(4,minmax(0,1fr)) 34px 36px}.im-l{grid-template-columns:minmax(0,1fr) 84px}html body #v-analise .im-c textarea{padding-left:12px}.im-c .im-b{width:38px}.im-s button{padding:0 9px}}
 /* montador de posição: a fileira de peças de cada lado usa a cor das casas e a largura das colunas */
 .mt{--u:41px;width:calc(var(--u)*8);margin:0 auto;display:flex;flex-direction:column;gap:6px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -7712,18 +7723,24 @@ html body #anRun#anRun#anRun #anCoach>img.cobot{width:64px!important;height:64px
 @media(prefers-reduced-motion:reduce){#anCoach.trbot.rvtalk>img.cobot{animation:none}}
 html.noanim #anCoach.trbot.rvtalk>img.cobot{animation:none}
 /* capa do minigame no celular: demonstração grande, passos e Começar no alcance do polegar */
-@media(max-width:700px) and (orientation:portrait) and (min-height:680px){
+@media(max-width:700px) and (orientation:portrait){
  #mgRun:has(#mgOver .mgin) .play{display:flex!important;flex-direction:column!important;gap:0!important;min-height:calc(100dvh - 158px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
  #mgRun:has(#mgOver .mgin) .side{order:-1;margin:0!important;padding:0!important;min-height:0!important}
  #mgRun:has(#mgOver .mgin) #mgBack{margin:0 0 4px -10px;padding:0 10px;height:44px;background:none!important;border:0!important;box-shadow:none!important;color:#aab3c0}
  #mgRun:has(#mgOver .mgin) .play>div:not(.side),#mgRun:has(#mgOver .mgin) .boardwrap,#mgRun:has(#mgOver .mgin) #mgOver{flex:1;display:flex!important;flex-direction:column;width:100%!important;max-width:none!important}
  #mgRun:has(#mgOver .mgin) #mgHud{display:none!important}
  html body #mgOver .card.mgin{flex:1;display:flex;flex-direction:column;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
- #mgOver .mgin-top{display:flex;flex-direction:column;align-items:stretch;gap:18px}
- #mgOver .mgin-top .mgd.big{width:min(62vw,32dvh)!important;height:auto!important;aspect-ratio:1;margin:0 auto}
- #v-minigames #mgOver .mgin-top h2{font-size:24px!important;margin:4px 0 6px}#mgOver .mgin-top p{font-size:15.5px}
+ #mgOver .mgin-top{display:grid;grid-template-columns:min(40vw,21dvh) minmax(0,1fr);align-items:center;gap:16px}
+ #mgOver .mgin-top .mgd.big{width:100%!important;height:auto!important;aspect-ratio:1;margin:0}
+ #mgRun:has(#mgOver .mgin) #mgOver{z-index:auto!important}
+ #v-minigames #mgOver .mgin-top h2{font-size:22px!important;line-height:1.15!important;margin:4px 0 6px}#mgOver .mgin-top p{font-size:14.5px}
  #mgOver .mghow{margin:16px 0 14px}#mgOver .mghow li{font-size:14.5px}
  #mgOver .mgin-md{margin-top:auto}
+ /* durante o jogo: a pergunta e as respostas logo abaixo do tabuleiro, acima do menu */
+ #mgRun:has(#mgOver[hidden]) .side{display:flex!important;flex-direction:column;gap:14px;margin-top:0!important}#mgRun:has(#mgOver[hidden]) #mgBack{order:1}
+ #mgRun:has(#mgOver[hidden]) #mgSide#mgSide{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}#mgRun:has(#mgOver[hidden]) #mgSide .mgsh{display:none}
+ #mgSide .mgq-t{margin:0 0 2px!important;font-size:16px!important}#mgSide .mgq>p{font-size:14.5px}#mgSide .mgq .btn{min-height:52px;margin:0}#mgSide .mgq .row{flex-wrap:nowrap}#mgSide .mgq .row .btn{min-width:0;padding-inline:6px}
+ #mgRun:is([data-g=color],[data-g=square],[data-g=legal],[data-g=checks],[data-g=capbr],[data-g=queen]):has(#mgOver[hidden]) .boardwrap{width:min(100%,calc(100dvh - 366px))!important;margin-inline:auto!important}
 }
 /* Damas no celular: a fala do adversário numa linha só, para Desfazer e Desistir caberem na tela */
 @media(max-width:700px) and (orientation:portrait){
@@ -7937,7 +7954,7 @@ html body .tp-a .btn{flex:1;min-height:48px!important;margin:0;border:0!importan
 html body .tp-a .btn.pri{background:var(--ac-pri,#d4451f)!important}
 html body .tp-a .btn:active{transform:scale(.98)}
 /* evolução */
-.ev,.wk,.ms{padding:26px 0 0}
+#v-inicio :is(.ev,.wk,.ms){padding:26px 0 0}
 .ev-t{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 0;border-bottom:1px solid #ffffff1a}
 .ev-t button{position:relative;display:grid;gap:3px;justify-items:start;min-width:0;padding:6px 6px 12px 0;border:0;background:none;color:#aab4c1;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ev-t button::after{content:'';position:absolute;left:0;right:14px;bottom:-1px;height:3px;border-radius:2px;background:transparent;transition:background .15s}
@@ -8202,7 +8219,7 @@ html body #v-jogar .player .bf-p>.botface,html body:not(#_a) #v-jogar .player .b
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=b3bc720b"></script>
+<script src="app.js?v=37fb1e7a"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
