@@ -3,7 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
-- [ ] 24/12 01:08Z Análise › Posição "toda mal feita" (print): refazer; tabuleiro + bandeja compacta na cor do app, seleção clara, desfazer/limpar/inicial, quem joga e Analisar sem rolar, aviso junto do tabuleiro, FEN recolhido; rever Partida e Raio-X. Depois da Jogar.
+- [x] 24/12 01:08Z Análise › Posição "toda mal feita" (print): refazer; tabuleiro + bandeja compacta na cor do app, seleção clara, desfazer/limpar/inicial, quem joga e Analisar sem rolar, aviso junto do tabuleiro, FEN recolhido; rever Partida e Raio-X. Depois da Jogar.
 - [x] 24/12 01:05Z Caminho dos puzzles "uma desgraça, todo deformado" (print): tirar casa/moinho/árvores tortos das 6 fases, curva regular, casas alinhadas, peça nítida; minimalista e animado. Depois do Início, antes da Jogar.
 - [x] 23/12, 22:00 (prints do celular dele, 1080x2340, área útil 360x711): fim de partida "toda esticada"; peça continua selecionada no fim; "virou no 2º lance" com curva plana.
 - [x] 23/12, 22:03: cartaz do Início "gigantesco, porcaria"; conferir tudo em modo celular do navegador.
