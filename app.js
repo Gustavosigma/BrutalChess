@@ -131,7 +131,7 @@ function bgBake(u){const W=Math.max(320,innerWidth),H=Math.max(480,innerHeight),
 const coTone=(bg,fg)=>{const H=h=>/^#[0-9a-f]{6}$/i.test(h)?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)):null,B=H(bg||''),F=H(fg||'');if(!B||!F)return fg;
  const lum=c=>{const f=c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*f[0]+.7152*f[1]+.0722*f[2]},K=c=>{const a=lum(c),b=lum(B);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
  const alvo=lum(B)>.18?0:255;for(let t=0;t<=1;t+=.05){const c=F.map(v=>Math.round(v+(alvo-v)*t));if(K(c)>=4.5)return`rgb(${c})`}return alvo?'#fff':'#000'};
-function applyBoard(){const r=document.documentElement.style;let lt=S.set.lt,dk=S.set.dk;const t=BTH.find(x=>x[0]===S.set.board);if(t&&S.set.board!=='custom'){lt=t[2];dk=t[3]}r.setProperty('--lt',lt);r.setProperty('--dk',dk);r.setProperty('--col',coTone(lt,dk));r.setProperty('--cod',coTone(dk,lt));const bi=BIMG.find(x=>x[0]===S.set.board);document.body.classList.toggle('bimg',!!bi);document.body.classList.toggle('dkb',!bi&&lumH(dk)<.11);if(bi)r.setProperty('--bimg',`url(boards/${bi[2]}.jpg)`);applyBg();document.body.classList.toggle('hidecoords',!S.set.coords)}
+function applyBoard(){const r=document.documentElement.style;let lt=S.set.lt,dk=S.set.dk;const t=BTH.find(x=>x[0]===S.set.board);if(t&&S.set.board!=='custom'){lt=t[2];dk=t[3]}r.setProperty('--lt',lt);r.setProperty('--dk',dk);r.setProperty('--col',coTone(lt,dk));r.setProperty('--cod',coTone(dk,lt));r.setProperty('--ilt',lumH(lt)>.25?'#14181d':'#fff');r.setProperty('--idk',lumH(dk)>.42?'#14181d':'#fff');const bi=BIMG.find(x=>x[0]===S.set.board);document.body.classList.toggle('bimg',!!bi);document.body.classList.toggle('dkb',!bi&&lumH(dk)<.11);if(bi)r.setProperty('--bimg',`url(boards/${bi[2]}.jpg)`);applyBg();document.body.classList.toggle('hidecoords',!S.set.coords)}
 
 /* ---------- avatars ---------- */
 let AV={};
@@ -2304,34 +2304,60 @@ setTimeout(onlineLinks,1200);
 
 /* fim feat_online (online) */
 
-/* ---------- Personalizar posição ---------- */
-const ED={P:{},tool:'wQ',turn:'w',you:'w'};
-const edFen=()=>{let f='';for(let r=8;r>=1;r--){let e=0;for(const x of FILES){const p=ED.P[x+r];if(!p){e++;continue}if(e){f+=e;e=0}f+=p[0]==='w'?p[1]:p[1].toLowerCase()}if(e)f+=e;if(r>1)f+='/'}
- let c='';if(ED.P.e1==='wK'){if(ED.P.h1==='wR')c+='K';if(ED.P.a1==='wR')c+='Q'}if(ED.P.e8==='bK'){if(ED.P.h8==='bR')c+='k';if(ED.P.a8==='bR')c+='q'}return `${f} ${ED.turn} ${c||'-'} - 0 1`};
-const edPreset={ini:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR',vazio:'4k3/8/8/8/8/8/8/4K3',semdama:'rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR',peoes:'4k3/pppppppp/8/8/8/8/PPPPPPPP/4K3',torres:'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R',vantagem:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'};
-function edCheck(){const P=ED.P,v=Object.values(P);const wk=v.filter(x=>x==='wK').length,bk=v.filter(x=>x==='bK').length;
- if(wk!==1||bk!==1)return 'Cada lado precisa de exatamente um rei.';if(Object.entries(P).some(([q,p])=>p[1]==='P'&&(q[1]==='1'||q[1]==='8')))return 'Peões não podem ficar na primeira nem na última fileira.';
- if(v.filter(x=>x[0]==='w').length>16||v.filter(x=>x[0]==='b').length>16)return 'Máximo de 16 peças por lado.';
- const fen=edFen();try{const f=fen.split(' ');f[1]=ED.turn==='w'?'b':'w';if(new Chess(f.join(' ')).in_check())return `O rei das ${ED.turn==='w'?'pretas':'brancas'} está em xeque, mas é a vez das ${ED.turn==='w'?'brancas':'pretas'}.`;const c=new Chess(fen);if(c.game_over())return c.in_checkmate()?'Essa posição já é xeque-mate.':'Essa posição já terminou (afogamento ou empate).'}catch(e){return 'Posição inválida.'}return ''}
-function edOpen(){const B=botById(PL.bot);if(!Object.keys(ED.P).length)ED.P=parseFen(edPreset.ini+' w - - 0 1');
- const M=modal(`<button class="iconbtn x" data-close>${icon('x')}</button><h2 style="margin-top:0">${icon('sliders-horizontal')}Personalizar posição</h2>
- <div class="edwrap"><div><div id="edB"></div><div class="edcnt" id="edCnt"></div></div>
- <div class="edside"><label class="f" style="margin-top:0">Escolha a peça e toque no tabuleiro</label><div class="edpal" id="edPal">${['w','b'].map(c=>['K','Q','R','B','N','P'].map(t=>`<button class="edp" data-ep="${c+t}"><i data-p="${c+t}"></i></button>`).join('')).join('')}<button class="edp ed-x" data-ep="x" title="Apagar">${icon('eraser')}</button></div>
- <p class="small mut" style="margin:6px 0 0">Tocar numa casa com a mesma peça apaga.</p>
- <label class="f">Começar de</label><div class="edpre">${[['ini','Inicial'],['vazio','Só reis'],['semdama','Sem damas'],['peoes','Só peões'],['torres','Torres e peões']].map(([k,n])=>`<button class="btn sm" data-epre="${k}">${n}</button>`).join('')}</div>
- <label class="f">Quem joga primeiro</label><div class="seg" id="edTurn"><button data-c="w">Brancas</button><button data-c="b">Pretas</button></div>
- <label class="f">Você joga de</label><div class="seg" id="edYou"><button data-c="w">Brancas</button><button data-c="b">Pretas</button></div>
- <div class="edbot">${avImg(B.id,'n','ava')}<div><span class="small mut">Adversário</span><br><b>${esc(B.n)}</b> <span class="tag">${B.e}</span></div><button class="btn sm ghost" data-close style="margin-left:auto">Trocar</button></div>
- <p class="small" id="edMsg" style="min-height:18px;color:var(--red);margin:8px 0"></p>
- <button class="btn pri lg wide" id="edGo">${icon('play')}Iniciar partida</button></div></div>`,'wide');
- const el=M.el;const bd=mkBoard(el.querySelector('#edB'),{nocheck:true,onClick:sq=>{const t=ED.tool;if(t==='x'||ED.P[sq]===t)delete ED.P[sq];else ED.P[sq]=t;snd('move');draw()}});
- const segs=()=>{el.querySelectorAll('#edTurn button').forEach(x=>x.classList.toggle('on',x.dataset.c===ED.turn));el.querySelectorAll('#edYou button').forEach(x=>x.classList.toggle('on',x.dataset.c===ED.you));el.querySelectorAll('.edp').forEach(x=>x.classList.toggle('on',x.dataset.ep===ED.tool))};
- const cnt=c=>{const v=Object.values(ED.P).filter(x=>x[0]===c);return ['Q','R','B','N','P'].map(t=>{const n=v.filter(x=>x[1]===t).length;return n?`<span><i data-p="${c+t}"></i>${n}</span>`:''}).join('')||'<span class="mut">só o rei</span>'};
- const draw=()=>{bd.setFlip(ED.you==='b');bd.set(edFen(),null,{anim:false});el.querySelector('#edCnt').innerHTML=`<div><b>Brancas</b>${cnt('w')}</div><div><b>Pretas</b>${cnt('b')}</div>`;const m=edCheck();el.querySelector('#edMsg').textContent=m;el.querySelector('#edGo').disabled=!!m;segs()};
- el.addEventListener('click',e=>{const p=e.target.closest('[data-ep]');if(p){ED.tool=p.dataset.ep;snd('click');segs();return}const r=e.target.closest('[data-epre]');if(r){ED.P=parseFen(edPreset[r.dataset.epre]+' w - - 0 1');snd('click');draw();return}
-  const t=e.target.closest('#edTurn button');if(t){ED.turn=t.dataset.c;draw();return}const y=e.target.closest('#edYou button');if(y){ED.you=y.dataset.c;draw();return}});
- el.querySelector('#edGo').onclick=()=>{const m=edCheck();if(m)return;const fen=edFen();M.close();PL.cup=null;PL.fr=null;startGame(false,fen,null,ED.you)};
- draw()}
+/* ---------- montar posição ---------- */
+const posMod={ini:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR',reis:'4k3/8/8/8/8/8/8/4K3',torres:'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R',semdama:'rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR',peoes:'4k3/pppppppp/8/8/8/8/PPPPPPPP/4K3'};
+const posModN=[['torres','Torres e peões'],['semdama','Sem damas'],['peoes','Só peões']];
+/* ferramentas do montador; Modelos é um seletor nativo com a mesma cara */
+const mtFer=(mais='')=>`<button type="button" data-epre="reis">${icon('grid-3x3')}<span>Limpar</span></button><button type="button" data-epre="ini">${icon('rotate-ccw')}<span>Inicial</span></button><label>${icon('layout-grid')}<span>Modelos</span><select aria-label="Modelos de posição"><option value="" hidden></option>${posModN.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>${mais}`;
+function mtLiga(E,m){E.addEventListener('click',e=>{const p=e.target.closest('[data-epre]');if(p){snd('move');m().poe(posMod[p.dataset.epre],'w')}});E.addEventListener('change',e=>{const k=e.target.value;if(!posMod[k])return;e.target.value='';snd('move');m().poe(posMod[k],'w')})}
+const posFen=(P,t)=>{const R=(k,rk,q,h)=>P[k]===rk?(P[h]===q?'K':'')+(P['a'+k[1]]===q?'Q':''):'',c=R('e1','wK','wR','h1')+R('e8','bK','bR','h8').toLowerCase();return`${mapFen(P,t).split(' ')[0]} ${t} ${c||'-'} - 0 1`};
+/* de quem é a vez e o que impede a posição: t = texto curto, falta = peças que faltam, sq = casas com problema */
+function posVe(P,turn){const E=Object.entries(P),K=[['wK','branco'],['bK','preto']],tem=p=>E.filter(x=>x[1]===p).map(x=>x[0]),f=K.filter(k=>!tem(k[0]).length),D=K.find(k=>tem(k[0]).length>1),no=(t,o)=>({turn,t,...o});
+ if(f.length)return no(f.length>1?'Faltam os dois reis':'Falta o rei '+f[0][1],{falta:f.map(k=>k[0])});
+ if(D)return no('Só pode um rei '+D[1],{sq:tem(D[0])});
+ const pp=E.filter(([q,x])=>x[1]==='P'&&/[18]/.test(q[1])).map(x=>x[0]);if(pp.length)return no('Peão na última fileira',{sq:pp});
+ for(const[c,n]of[['w','brancas'],['b','pretas']])if(E.filter(x=>x[1][0]===c).length>16)return no('Mais de 16 peças '+n);
+ if(E.length===2)return no('Ponha outras peças');
+ try{const xq=t=>new Chess(posFen(P,t)).in_check(),w=xq('w'),b=xq('b');if(w&&b)return no('Os dois reis em xeque',{sq:[tem('wK')[0],tem('bK')[0]]});
+  /* quem está em xeque é quem joga */
+  const v=w?'w':b?'b':turn,c=new Chess(posFen(P,v)),x={turn:v,preso:w||b};return c.game_over()?{...x,t:c.in_checkmate()?'Já é xeque-mate':'Já é empate'}:x}catch(e){return no('Posição inválida')}}
+/* o montador: uma fileira de peças de cada lado, na largura das colunas do tabuleiro. Tocar escolhe a peça e a casa; arrastar põe, muda de casa ou tira do tabuleiro */
+function Montador(E,o={}){const m={P:parseFen((o.fen||posMod.ini)+' w'),turn:o.turn||'w',tool:'',de:null},H=[],F=[],NP={K:['Rei','o'],Q:['Dama','a'],R:['Torre','a'],B:['Bispo','o'],N:['Cavalo','o'],P:['Peão','o']};
+ const fila=c=>Object.entries(NP).map(([t,[n,g]])=>`<button type="button" data-ep="${c+t}" aria-pressed="false" aria-label="${n} ${c==='w'?'branc':'pret'}${g}"><i data-p="${c+t}"></i></button>`).join(''),bt=(at,n,ic)=>`<button type="button" class="mt-b" ${at} aria-label="${n}" title="${n}">${icon(ic)}</button>`;
+ E.classList.add('mt');E.innerHTML=`<div class="mt-f b" role="group" aria-label="Peças pretas">${fila('b')}${bt('data-ma="des"','Desfazer','undo-2')}${bt('data-ma="ref"','Refazer','undo-2')}</div><div class="mt-t"></div><div class="mt-f w" role="group" aria-label="Peças brancas">${fila('w')}${bt('data-ep=""','Mover peças','hand')}${bt('data-ep="x"','Apagar','eraser')}</div>`;
+ const T=E.querySelector('.mt-t'),B=mkBoard(T,{nocheck:true,can:()=>false}),halo=document.createElement('i'),sel=document.createElement('i');halo.className='mt-h';sel.className='mt-h s';halo.hidden=sel.hidden=true;T.querySelector('.hls').after(sel,halo);
+ const foto=()=>JSON.stringify([m.P,m.turn]),em=(e,q)=>{e.hidden=!q;if(!q)return;const f='abcdefgh'.indexOf(q[0]),l=8-q[1];e.style.left=(B.flip?7-f:f)*12.5+'%';e.style.top=(B.flip?7-l:l)*12.5+'%'};
+ const pulo=q=>{const e=B.els[q];if(!e||!S.set.anim)return;const t=e.style.transform;e.animate([{transform:t+' scale(.72)'},{transform:t+' scale(1.12)',offset:.55},{transform:t}],{duration:240,easing:'ease-out'})};
+ m.draw=an=>{const v=m.v=posVe(m.P,m.turn);m.fen=posFen(m.P,v.turn);B.marks={};(v.sq||[]).forEach(q=>B.marks[q]='bad');B.set(m.fen,null,{anim:!!an});B.render();em(sel,m.de);
+  E.querySelectorAll('[data-ep]').forEach(b=>{const on=b.dataset.ep===m.tool;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.classList.toggle('fal',!!v.falta&&v.falta.includes(b.dataset.ep))});E.querySelector('[data-ma=des]').disabled=!H.length;E.querySelector('[data-ma=ref]').disabled=!F.length;E.classList.toggle('vira',B.flip);o.muda&&o.muda(m)};
+ const muda=(fn,an)=>{const x=foto();fn();m.de=null;if(foto()===x)return m.draw();H.push(x);if(H.length>100)H.shift();F.length=0;m.draw(an)},volta=(A,Z)=>{if(!A.length)return;Z.push(foto());[m.P,m.turn]=JSON.parse(A.pop());m.de=null;snd('move');m.draw(1)};
+ const poe=(p,q)=>{const c=m.P[q];muda(()=>{m.P[q]=p});snd(c&&c!==p?'capture':'move');hap('mv');pulo(q)},tira=q=>{if(!m.P[q])return;muda(()=>{delete m.P[q]});snd('capture')};
+ m.poe=(f,t)=>muda(()=>{m.P=parseFen(f+' w');if(t)m.turn=t},1);m.vira=()=>{B.setFlip(!B.flip);m.draw()};m.lado=b=>{if(B.flip!==b)m.vira()};
+ m.passa=()=>{if(m.v.preso){snd('illegal');toast(`Rei ${m.v.turn==='w'?'branco':'preto'} em xeque`,`A vez é das ${m.v.turn==='w'?'brancas':'pretas'}`,'info');return}muda(()=>{m.turn=m.turn==='w'?'b':'w'});snd('move')};
+ /* toque numa casa, conforme a ferramenta */
+ const toca=q=>{const p=m.P[q];if(m.tool==='x')return tira(q);if(m.tool)return p===m.tool?tira(q):poe(m.tool,q);
+  if(m.de&&m.de!==q){const d=m.de,c=!!p;muda(()=>{m.P[q]=m.P[d];delete m.P[d]},1);snd(c?'capture':'move');hap('mv');return}m.de=p&&m.de!==q?q:null;if(p)snd('click');m.draw()};
+ const casa=(x,y)=>{const r=T.getBoundingClientRect(),c=Math.floor((x-r.left)/r.width*8),l=Math.floor((y-r.top)/r.height*8);return c<0||c>7||l<0||l>7?null:'abcdefgh'[B.flip?7-c:c]+(B.flip?l+1:8-l)};
+ const aperta=b=>{const a=b.dataset.ma;if(b.disabled)return;if(a==='des')volta(H,F);else if(a==='ref')volta(F,H);else{m.tool=b.dataset.ep===m.tool?'':b.dataset.ep;m.de=null;snd('click');m.draw()}};
+ let D=null,ult=0;const fim=()=>{if(D){D.g&&D.g.remove();if(D.de&&B.els[D.de])B.els[D.de].style.opacity=''}D=null;halo.hidden=true};
+ E.addEventListener('pointerdown',e=>{if(e.isPrimary===false||e.button>0)return;fim();const c=e.target.closest('.mt-f button'),q=!c&&T.contains(e.target)?casa(e.clientX,e.clientY):null;if(!c&&!q)return;const p=c?c.dataset.ep:m.P[q];D={id:e.pointerId,c,p:p&&p.length===2?p:null,de:q,x:e.clientX,y:e.clientY,to:e.pointerType==='touch'}});
+ E.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id||!D.p)return;const x=e.clientX,y=e.clientY;if(!D.g){if(Math.hypot(x-D.x,y-D.y)<(D.to?8:4))return;const g=D.g=document.createElement('i'),k=D.k=T.clientWidth/8*(D.to?1.5:1.15);g.className='mt-g';g.dataset.p=D.p;g.style.width=g.style.height=k+'px';document.body.append(g);try{E.setPointerCapture(e.pointerId)}catch(_){}if(D.de&&B.els[D.de])B.els[D.de].style.opacity=0;m.de=null;sel.hidden=true}
+  /* no dedo, a peça vai um pouco acima para não ficar escondida */
+  D.g.style.transform=`translate(${x-D.k/2}px,${y-D.k*(D.to?.78:.5)}px)`;const q=casa(x,y);if(q!==D.q){D.q=q;em(halo,q);D.g.classList.toggle('fora',!q&&!!D.de)}});
+ E.addEventListener('pointerup',e=>{if(!D||e.pointerId!==D.id)return;const d=D,q=casa(e.clientX,e.clientY);fim();if(!d.g){if(d.c){if(d.c.contains(document.elementFromPoint(e.clientX,e.clientY))){ult=performance.now();aperta(d.c)}}else if(q===d.de)toca(q);return}if(!q){if(d.de)tira(d.de);return}if(d.de===q)return pulo(q);if(d.de){const c=!!m.P[q];muda(()=>{delete m.P[d.de];m.P[q]=d.p});snd(c?'capture':'move');hap('mv');pulo(q)}else poe(d.p,q)});
+ E.addEventListener('pointercancel',fim);
+ /* o dedo e o mouse valem ao soltar; o clique sobra para teclado e leitor de tela */
+ E.addEventListener('click',e=>{const b=e.target.closest('.mt-f button');if(b&&performance.now()-ult>700)aperta(b)});
+ if(o.flip)B.setFlip(true);m.b=B;m.draw();return m}
+/* ---------- Personalizar posição: partida contra o bot ---------- */
+const ED={fen:'',turn:'w',you:'w'};
+function edOpen(){const B=botById(PL.bot),M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><h2>Montar posição</h2>
+ <div class="edwrap"><div id="edM"></div><div class="ape-r"><div class="mt-fe">${mtFer()}</div><div class="mt-2"><button type="button" class="mt-v" id="edVez"></button><button type="button" class="mt-v" id="edEu"></button></div><div class="mt-go"><button type="button" class="btn pri" id="edGo"></button></div></div></div>`,'wide ed'),q=x=>M.el.querySelector(x),go=q('#edGo'),
+ eu=()=>{const w=ED.you==='w',v=q('#edEu');v.innerHTML=`<i data-p="${w?'w':'b'}K"></i><span>Você<small>${w?'Brancas':'Pretas'}</small></span>`;v.setAttribute('aria-label',`Você joga de ${w?'brancas':'pretas'}. Trocar`)};
+ const m=Montador(q('#edM'),{fen:ED.fen,turn:ED.turn,flip:ED.you==='b',muda:m=>{ED.fen=m.fen.split(' ')[0];ED.turn=m.turn;mtVez(q('#edVez'),m,go,'Jogar contra '+B.n.split(',')[0])}});
+ eu();mtLiga(q('.mt-fe'),()=>m);q('#edVez').onclick=m.passa;q('#edEu').onclick=()=>{ED.you=ED.you==='w'?'b':'w';snd('click');eu();m.lado(ED.you==='b')};go.onclick=()=>{if(m.v.t)return;const f=m.fen;M.close();PL.cup=null;PL.fr=null;startGame(false,f,null,ED.you)}}
+/* de quem é a vez, e o botão principal dizendo o que falta */
+function mtVez(v,m,go,ok){const w=m.v.turn==='w';v.innerHTML=`<i data-p="${w?'w':'b'}K"></i><span>${w?'Brancas':'Pretas'}<small>jogam</small></span>`;v.setAttribute('aria-label',`${w?'Brancas':'Pretas'} jogam. Trocar`);if(v._t&&v._t!==m.v.turn&&S.set.anim)v.firstChild.animate([{transform:'rotateY(90deg)'},{transform:'none'}],{duration:220,easing:'ease-out'});v._t=m.v.turn;go.textContent=m.v.t||ok;go.disabled=!!m.v.t}
 $('#startEdit').onclick=()=>{snd('click');edOpen()};$('#start960').onclick=()=>{snd('click');PL.cup=null;PL.fr=null;const f=fen960();startGame(false,f,PL.bot,PL.color==='r'?(Math.random()<.5?'w':'b'):PL.color);toast('Xadrez 960','Peças da última fileira embaralhadas. Sem roque.','info')};$('#startSurp').onclick=()=>{snd('click');const r=S.cr||900;const L=BOTS.filter(b=>b.e&&b.id!=='coach'&&Math.abs(b.e-r)<=250);const B=rnd(L.length?L:BOTS.filter(b=>b.e));PL.bot=B.id;PL.cup=null;PL.fr=null;toast('Bot surpresa',`Seu adversário: ${B.n} (${B.e})`,'info');startGame(false)};$('#startOnline').onclick=()=>{snd('click');onlineModal()};$('#startLocal').onclick=()=>{PL.cup=null;PL.fr=null;startGame(true)};
 function plUpdate(){const PM=$('#playMoves');/* perf: no celular a lista fica escondida (a faixa #gmStrip é quem mostra os lances); refaz quando a tela alarga */if(gmMob())return;const c=PL.c,h=c.history(),cur=PL.vi==null?h.length:PL.vi;let s='';const sp=i=>h[i]?`<span data-pv="${i+1}" style="cursor:pointer;${i+1===cur?'background:var(--s3);border-radius:6px':''}">${h[i]}</span>`:'<span></span>';for(let i=0;i<h.length;i+=2)s+=`<span class="n">${i/2+1}.</span>${sp(i)}${sp(i+1)}`;PM.innerHTML=s||'<span class="n"></span><span class="mut">Sem lances ainda</span><span></span>';if(PL.vi==null)PM.scrollTop=1e5}
 /* a fala do Fenrir muda a altura da lista: o último lance continua à vista */
@@ -3565,14 +3591,16 @@ $('#anNew').addEventListener('click',()=>{avStop();avPane();try{anHist()}catch(e
 document.addEventListener('keydown',e=>{const r=$('#anRun');if(curView!=='analise'||r.hidden||r.classList.contains('rvsum')||!AN.data||!AN.data.done||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('.modalbg'))return;const k=e.key.toLowerCase(),A={f:()=>avDo('flip'),t:avThreat,e:()=>avDo('eng'),b:rvBest,m:rvKey};if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();avDo('play')}else if(A[k]&&(AN.data.moves.length||'fte'.includes(k)))A[k]()});
 
 /* ---------- entrada: montar posição ---------- */
-const AP={P:null,tool:'wQ',turn:'w',b:null};
-function apFen(){const o={...ED};Object.assign(ED,{P:AP.P,turn:AP.turn});try{return{fen:edFen(),err:edCheck()}}finally{Object.assign(ED,o)}}
-function apDraw(from){const r=apFen();AP.b.set(r.fen,null,{anim:false});$('#apErr').textContent=r.err;$('#apGo').disabled=!!r.err;if(from!=='fen')$('#apFen').value=r.fen;setSeg('#apTurn','c',AP.turn);$$('#apPal button').forEach(b=>b.classList.toggle('on',b.dataset.ep===AP.tool))}
-function apOpen(){if(!AP.b){$('#apPal').innerHTML=['w','b'].map(c=>['K','Q','R','B','N','P'].map(t=>`<button type="button" data-ep="${c+t}" aria-label="${pcN(t.toLowerCase())} ${c==='w'?'branco':'preto'}"><i data-p="${c+t}"></i></button>`).join('')).join('')+`<button type="button" data-ep="x" aria-label="Apagar">${icon('eraser')}</button>`;
-  AP.P=parseFen(edPreset.ini+' w - - 0 1');AP.b=mkBoard($('#apB'),{nocheck:true,onClick:sq=>{if(AP.tool==='x'||AP.P[sq]===AP.tool)delete AP.P[sq];else AP.P[sq]=AP.tool;snd('move');apDraw()}})}apDraw()}
-$('#anPos').addEventListener('click',e=>{const p=e.target.closest('[data-ep]'),r=e.target.closest('[data-epre]'),t=e.target.closest('#apTurn [data-c]');if(p){AP.tool=p.dataset.ep;snd('click');apDraw()}else if(r){AP.P=parseFen(edPreset[r.dataset.epre]+' w - - 0 1');AP.turn='w';snd('click');apDraw()}else if(t){AP.turn=t.dataset.c;snd('click');apDraw()}else if(e.target.closest('#apFlip')){AP.b.setFlip(!AP.b.flip);snd('click')}
- else if(e.target.closest('#apGo')){const x=apFen();if(x.err)return;snd('click');AN.noRec=true;setYou('n');startAnalysis('','n',x.fen)}});
-$('#apFen').addEventListener('input',e=>{const v=e.target.value.trim().split(/\s+/);let ok=false;try{ok=/^([pnbrqkPNBRQK1-8]+\/){7}[pnbrqkPNBRQK1-8]+$/.test(v[0])}catch(x){}if(!ok){$('#apErr').textContent='FEN incompleta.';$('#apGo').disabled=true;return}AP.P=parseFen(v[0]+' w - - 0 1');AP.turn=v[1]==='b'?'b':'w';apDraw('fen')});
+let AP=null;
+function apOpen(){if(AP)return;const F=$('#anPos .mt-fe');F.innerHTML=mtFer(F.innerHTML);mtLiga(F,()=>AP);AP=Montador($('#apM'),{muda:m=>{mtVez($('#apTurn'),m,$('#apGo'),'Analisar');apDiz(m.v.t);const f=$('#apFen');if(f!==document.activeElement)f.value=m.fen}})}
+/* o que falta na posição já está no botão: aqui vai só para o leitor de tela; erro no texto colado aparece */
+function apDiz(t,fen){const e=$('#apErr');e.textContent=t||'';e.classList.toggle('so',!fen)}
+/* texto colado vira posição; devolve o que está errado */
+function apLe(t){const v=String(t).trim().split(/\s+/),L=(v[0]||'').split('/');if(L.length!==8||!L.every(l=>/^[pnbrqk1-8]+$/i.test(l)&&[...l].reduce((n,c)=>n+(+c||1),0)===8))return 'Esse texto não é uma posição em FEN.';AP.poe(v[0],v[1]==='b'?'b':'w');return ''}
+function apFenAbre(){const M=modal(`<button class="iconbtn x" data-close aria-label="Fechar">${icon('x')}</button><h2>Copiar ou colar FEN</h2><textarea id="apTx" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="FEN">${esc(AP.fen)}</textarea><p class="ape-e" role="alert"></p><div class="avb"><button type="button" class="btn" id="apCo">${icon('copy')}Copiar</button><button type="button" class="btn" id="apPa">${icon('clipboard-paste')}Colar</button></div>`,'ape-m'),q=x=>M.el.querySelector(x),tx=q('#apTx'),er=q('.ape-e'),usa=()=>{er.textContent=tx.value.trim()?apLe(tx.value):''};
+ tx.oninput=usa;tx.onfocus=()=>tx.select();q('#apCo').onclick=()=>{copyTxt(tx.value,'FEN copiada')};q('#apPa').onclick=async()=>{try{tx.value=await navigator.clipboard.readText();usa();if(!er.textContent){snd('move');M.close()}}catch(e){tx.focus();er.textContent='Segure o campo e toque em Colar.'}}}
+$('#anPos').addEventListener('click',e=>{const t=e.target.closest('#apTurn,#apFlip,#apTxt,#apGo');if(!t||!AP)return;if(t.id==='apTurn')AP.passa();else if(t.id==='apFlip'){AP.vira();snd('click')}else if(t.id==='apTxt'){snd('click');apFenAbre()}else if(!AP.v.t){snd('click');AN.noRec=true;setYou('n');startAnalysis('','n',AP.fen)}});
+$('#apFen').addEventListener('input',e=>{const x=apLe(e.target.value);apDiz(x||AP.v.t,x)});
 /*==AV:END==*/
 
 /* ======================= OPENINGS ======================= */
