@@ -38,8 +38,8 @@ let falhas=0;const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((
  await ev("PL.net={kind:'p2p',color:'w',opp:'Rival',tc:0,send(){},resign(){},open:()=>true,rematch(){}};PL.you='w';startGame(true,null,null);PL.you='w'");await w(900);await foto('online-jogo');
  const fala=()=>p.evaluate(()=>{const f=document.querySelector('#gmFen');return(f&&f.offsetParent?f:document.querySelector('#playCoach .tx')).innerText});
  ok('cumprimenta no começo',/Concentre/.test(await fala()),await fala());
- await ev("TR.at=-9;for(const m of ['e4','d5','exd5','Qxd5','Nc3'])0;playMove({from:'e2',to:'e4'})");await ev("playMove({from:'d7',to:'d5'},true)");await ev("playMove({from:'f1',to:'b5'})");await w(400);
- ok('reage ao xeque já dado',/Xeque/.test(await fala()),await fala());await foto('online-fala');
+ await ev("playMove({from:'e2',to:'e4'})");await ev("playMove({from:'d7',to:'d5'},true)");await ev("playMove({from:'f1',to:'b5'})");await w(400);
+ ok('não comenta lance a lance, nem o xeque',!/Xeque/.test(await fala()),await fala());await ev("PL.c.load('8/P6k/8/8/8/8/8/K7 w - - 0 1');TR.at=-99;playMove({from:'a7',to:'a8',promotion:'q'})");await w(400);ok('comenta a promoção',/Promovido/.test(await fala()),await fala());await foto('online-fala');
  ok('não avalia nem sugere lance online',await ev("!EV.on&&!bPlay.arrows.length"));
  await ev("S.set.coNet=false;startGame(true,null,null)");await w(300);ok('dá para jogar sem treinador',await p.evaluate(()=>getComputedStyle(document.querySelector('#playCoach')).display)==='none');
  await ev("S.set.coNet=true;PL.over=true;netClose();goNew()");
