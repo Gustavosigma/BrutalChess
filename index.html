@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="bdd267fa3c"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="41317c6fb6"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -5687,9 +5687,9 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
      </div>
      <div id="playLive" hidden class="side"><div class="row" id="postRow" hidden></div>
       <div class="coach" id="playCoach"></div>
-      <div class="row" id="liveRow"><button class="btn sm" id="pUndo"><svg class="i" data-i="undo-2"></svg>Desfazer</button><button class="btn sm" id="pHint"><svg class="i" data-i="lightbulb"></svg>Dica</button><button class="btn sm" id="pFlip"><svg class="i" data-i="arrow-up-down"></svg>Virar</button><button class="btn sm" data-settings><svg class="i" data-i="palette"></svg></button><span id="plStars" class="plstars" title="Vença sem desfazer nem pedir dica para ganhar 3 estrelas"></span><button class="btn sm red" id="pResign" style="margin-left:auto"><svg class="i" data-i="flag"></svg>Desistir</button></div>
+      <div class="row" id="liveRow"><button class="btn sm" id="pUndo"><svg class="i" data-i="undo-2"></svg>Desfazer</button><button class="btn sm" id="pHint"><svg class="i" data-i="lightbulb"></svg>Dica</button><button class="btn sm" id="pFlip"><svg class="i" data-i="arrow-up-down"></svg>Virar</button><button class="btn sm" id="plAnBtn" title="Explorar lances sem mexer na partida"><svg class="i" data-i="flask-conical"></svg><span>Análise</span></button><button class="btn sm" data-settings><svg class="i" data-i="palette"></svg></button><span id="plStars" class="plstars" title="Vença sem desfazer nem pedir dica para ganhar 3 estrelas"></span><button class="btn sm red" id="pResign" style="margin-left:auto"><svg class="i" data-i="flag"></svg>Desistir</button></div>
       <div class="row netrow" id="netRow" hidden></div>
-      <div id="plNav"><button class="btn sm" id="plAnBtn"><svg class="i" data-i="flask-conical"></svg><span>Análise</span></button><button class="btn sm" id="pvFirst" aria-label="Início"><svg class="i" data-i="chevrons-left"></svg></button><button class="btn sm" id="pvPrev" aria-label="Lance anterior"><svg class="i" data-i="chevron-left"></svg></button><button class="btn sm" id="pvNext" aria-label="Próximo lance"><svg class="i" data-i="chevron-right"></svg></button><button class="btn sm" id="pvLast" aria-label="Posição atual"><svg class="i" data-i="chevrons-right"></svg></button><span class="small mut kbh" style="margin-left:6px">Setas ← → do teclado</span></div>
+      <div id="plNav"><button class="btn sm" id="pvFirst" aria-label="Início"><svg class="i" data-i="chevrons-left"></svg></button><button class="btn sm" id="pvPrev" aria-label="Lance anterior"><svg class="i" data-i="chevron-left"></svg></button><button class="btn sm" id="pvNext" aria-label="Próximo lance"><svg class="i" data-i="chevron-right"></svg></button><button class="btn sm" id="pvLast" aria-label="Posição atual"><svg class="i" data-i="chevrons-right"></svg></button><span class="small mut kbh" style="margin-left:6px">Setas ← → do teclado</span></div>
       <div class="plx" id="plX"><button class="btn sm" data-px="blind" title="Modo cego (B)"><svg class="i" data-i="eye-off"></svg>Cego</button><button class="btn sm" data-px="eval" title="Barra de avaliação (E)"><svg class="i" data-i="activity"></svg>Avaliação</button><button class="btn sm" data-px="focus" title="Modo foco (Z)"><svg class="i" data-i="focus"></svg>Foco</button><button class="btn sm" data-px="fs" title="Tela cheia"><svg class="i" data-i="maximize"></svg></button></div><div class="plinfo" id="plInfo"></div><div class="moves" id="playMoves"></div>
      </div>
     </div>
@@ -8031,11 +8031,95 @@ html body #botList .bpk.bcu{grid-column:1/-1}
  html body[data-view=jogar] .setup #playSetup>#pMode#pMode#pMode{height:auto!important;min-height:0!important;margin-bottom:14px!important}html body[data-view=jogar] .setup #pMode#pMode#pMode>button:not(.pmb){flex-direction:row!important;gap:8px!important;height:40px!important;min-height:0!important;font-size:14px!important}html body[data-view=jogar] .setup #pMode#pMode#pMode svg{width:18px!important;height:18px!important}body:not(.pm-on) .setup #puxFoot .pf-mo:hover{color:#fff}
 }
 @media(min-width:901px) and (max-height:700px){.setup .bh .bh-cv{grid-template-columns:96px minmax(0,1fr);padding-bottom:9px}.setup .bh .bh-p{width:96px;height:96px}.bh .bh-bio{margin-bottom:8px}.bh-f{padding:8px 0 10px}body:not(.pm-on) .setup #puxFoot .pf-pop button{height:32px}body:not(.pm-on) .setup #puxFoot .pf-r{gap:6px}body:not(.pm-on) .setup #puxFoot .mux-k.mux-k{height:35px}html body:not(.pm-on) .setup #puxFoot#puxFoot #startBot{height:46px;margin-top:9px!important}}
+/* ===== Partida ===== */
+/* o que está acontecendo: abertura e ideia, depois fase e material */
+.sit{display:flex;align-items:flex-start;gap:10px;min-width:0}.sit:empty{display:none}
+.sit>svg{flex:none;width:18px;height:18px;margin-top:1px;color:#ff9166}
+.sit>div{min-width:0}.sit b{display:block;font:700 14.5px/1.3 var(--font);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sit span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px;font:500 13.5px/1.35 var(--font);color:#aab4c1}
+#gmSai,#gmSit{display:none}
+/* rosto do bot em círculo, como na escolha do adversário */
+.bf-p{position:relative;flex:none;display:block;width:44px;height:44px;border-radius:50%;background:#28313c;overflow:hidden}
+html body #v-jogar .player .bf-p>.botface,html body:not(#_a) #v-jogar .player .bf-p>.botface{display:block;width:100%!important;height:100%!important;margin:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:cover;scale:var(--z,1);transform-origin:50% 100%;animation:none!important}
+.player .bf-p>.bx-old{border-radius:0;background:none;scale:var(--z,1);transform-origin:50% 100%}
+#v-jogar .player .pav{border-radius:50%!important;overflow:hidden}
+/* de quem é a vez */
+#v-jogar .player :is(.bf-p,.pav){box-shadow:0 0 0 2px var(--mesa,var(--bg)),0 0 0 4px transparent!important;transition:box-shadow .18s ease}
+#v-jogar .player.vez :is(.bf-p,.pav){box-shadow:0 0 0 2px var(--mesa,var(--bg)),0 0 0 4px #ff8a52!important}
+.player .captured.est{font:500 13.5px/1.25 var(--font);color:#aab4c1}
+@media(min-width:1025px) and (hover:hover){body.cockpit[data-lay=game] #plNav{display:none!important}}
+@media(min-width:1025px){
+ /* mesa: tabuleiro na altura toda e, ao lado, adversário, lances e você no mesmo painel */
+ html body.cockpit[data-lay=game] #v-jogar .play.lockplay{--mesa:#12161d;position:relative;display:grid!important;grid-template-columns:var(--bs) var(--pw)!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:0 24px!important;justify-content:center!important;align-items:stretch!important;height:var(--ha)}
+ html body.cockpit[data-lay=game] #v-jogar .play.lockplay::before{content:"";grid-area:1/2/4/3;border:1px solid #ffffff14;border-radius:18px;background:var(--mesa)}
+ html body.cockpit[data-lay=game] #v-jogar .play.lockplay>div:first-child{display:contents!important}
+ html body.cockpit[data-lay=game] #v-jogar .lockplay .boardwrap{grid-area:1/1/4/2;align-self:start;width:var(--bs)!important;max-width:none!important;margin:0!important}
+ html body.cockpit[data-lay=game] #v-jogar .lockplay>.side{grid-area:2/2/3/3;height:auto!important;min-height:0;padding:0 16px!important;border:0!important;border-radius:0!important;background:none!important;overflow:hidden!important}
+ html body.cockpit[data-lay=game] #v-jogar #plTop{grid-area:1/2/2/3}html body.cockpit[data-lay=game] #v-jogar #plBot{grid-area:3/2/4/3}
+ html body.cockpit[data-lay=game] #v-jogar #playMoves{-webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px)}
+ html body.cockpit[data-lay=game] #v-jogar #playLive:has(#postRow:not([hidden]))>#plInfo{display:none!important}
+ /* resultado: ocupa o miolo do painel, entre os dois jogadores */
+ html body.cockpit[data-lay=game] .modal.gom.ge-in{display:flex;flex-direction:column;border:0!important;border-radius:0!important;box-shadow:none!important;background:#12161d!important}html body.cockpit[data-lay=game] .modal.gom.ge-in .gx-b{margin-top:auto}
+ body.cockpit[data-lay=game].ge-dk #playLive{visibility:hidden}html body.cockpit[data-lay=game].ge-dk #v-jogar .play>.side{padding-top:0!important}
+ html body.cockpit[data-lay=game] #v-jogar .player{z-index:1;border:0!important;display:flex;align-items:center;gap:13px;min-height:0!important;height:76px;margin:0!important;padding:0 16px!important}
+ html body.cockpit[data-lay=game] #v-jogar .player :is(.bf-p,.pav){width:48px!important;height:48px!important}
+ html body.cockpit[data-lay=game] #v-jogar .player .nm{display:flex!important;flex-flow:row wrap;align-items:baseline;align-content:center;flex:1;gap:3px 8px;min-width:0;font:700 16.5px/1.2 var(--font)}
+ html body.cockpit[data-lay=game] #v-jogar .player .nm small{font:500 14px/1.2 var(--font);color:#aab4c1}
+ html body.cockpit[data-lay=game] #v-jogar .player .captured{flex-basis:100%;height:17px}
+ html body.cockpit[data-lay=game] #v-jogar .player .clock{flex:none;min-width:92px;padding:9px 12px;border-radius:10px;font-size:22px;text-align:center}
+ /* adversário em destaque, no mesmo lugar em que estava na escolha */
+ html body.cockpit[data-lay=game] #v-jogar .player.adv:has(.bf-p){display:grid;grid-template-columns:96px minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:7px 15px;height:126px;padding:15px 16px!important;align-items:start}
+ html body.cockpit[data-lay=game] #v-jogar .player.adv .bf-p{grid-area:1/1/3/2;width:96px!important;height:96px!important}
+ html body.cockpit[data-lay=game] #v-jogar .player.adv:has(.bf-p) .nm{grid-area:1/2;font-size:20px}
+ html body.cockpit[data-lay=game] #v-jogar .player.adv:has(.bf-p) .clock{grid-area:1/3}
+ html body.cockpit[data-lay=game] #v-jogar .player.adv:has(.bf-p) :is(.bubble.bx,.tyslot){grid-area:2/2/3/4;justify-self:start;max-width:100%;margin:0;font-size:14px}
+ html body.cockpit[data-lay=game] #v-jogar #playCoach{min-height:0;gap:12px}html body.cockpit[data-lay=game] #v-jogar #playCoach .ava.fen{width:72px;height:72px}
+ html body.cockpit[data-lay=game] #v-jogar #playLive{gap:12px;padding:12px 0;border-block:1px solid #ffffff14}
+ html body.cockpit[data-lay=game] #v-jogar #playMoves{min-height:64px;padding:0!important;border:0!important;background:none!important}
+ html body.cockpit[data-lay=game] #v-jogar #liveRow{padding-top:0;border:0}
+ html body.cockpit[data-lay=game] #v-jogar #plInfo{margin:0}
+ html body.cockpit[data-lay=game] #v-jogar .kbmv:focus-within{position:absolute;left:12px;bottom:12px;z-index:20;margin:0}
+}
+/* painel estreito: as estrelas da partida ficam só no menu de opções */
+@media(min-width:1025px) and (max-width:1345px){html body.cockpit[data-lay=game] #liveRow #plStars{display:none!important}html body.cockpit[data-lay=game] #liveRow #pResign{margin-left:auto!important}}
+@media(max-width:900px) and (orientation:portrait){
+ /* no celular a partida toma a tela: sem o cabeçalho do site, com o adversário em destaque */
+ body.lock[data-lay=game] #mtop{display:none!important}
+ body.lock[data-lay=game] main{padding-top:env(safe-area-inset-top)!important}
+ html body.lock[data-lay=game] #v-jogar .lockplay{padding-top:4px}
+ body.lock[data-lay=game] #v-jogar .lockplay>div:first-child{position:relative}
+ body.lock[data-lay=game] #gmSai{position:absolute;left:-10px;top:calc(var(--ho,56px)/2 - 22px);z-index:3;display:grid;place-items:center;width:40px;height:44px;padding:0;border:0;background:none;color:#c3ccd7}
+ body.lock[data-lay=game] #gmSai svg{width:24px;height:24px}body.lock[data-lay=game] #gmSai:active{color:#fff}
+ html body.lock[data-lay=game] #v-jogar #plTop{margin:0!important;padding-left:28px!important;border:0!important}html body.lock[data-lay=game] #v-jogar #plBot{padding-left:5px!important}
+ html body.lock[data-lay=game] #v-jogar .player{min-height:0!important;height:52px;gap:11px}
+ html body.lock[data-lay=game] #v-jogar .player :is(.bf-p,.pav){width:40px!important;height:40px!important}
+ html body.lock[data-lay=game] #v-jogar .player .nm{font-size:16px}html body.lock[data-lay=game] #v-jogar .player .nm small{font-size:14px}
+ html body.lock[data-lay=game] #v-jogar .player.adv{height:var(--ho,56px)}
+ html body.lock.gm-gd[data-lay=game] #v-jogar .player.adv:has(.bf-p){display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:5px 13px;align-items:start;padding-block:12px 6px}
+ html body.lock.gm-gd[data-lay=game] #v-jogar .player.adv .bf-p{grid-area:1/1/3/2;width:calc(var(--ho) - 22px)!important;height:calc(var(--ho) - 22px)!important}
+ html body.lock.gm-gd[data-lay=game] #v-jogar .player.adv:has(.bf-p) .nm{grid-area:1/2;font-size:18px}
+ html body.lock.gm-gd[data-lay=game] #v-jogar .player.adv:has(.bf-p) .clock{grid-area:1/3}
+ html body.lock.gm-gd[data-lay=game] #v-jogar .player.adv:has(.bf-p) :is(.bubble.bx,.tyslot){grid-area:2/2/3/4;justify-self:start;max-width:100%;margin:0;font-size:14px}
+ /* a fala do Fenrir ocupa o mesmo espaço da situação, sem empurrar nada */
+ body.gm-alto.lock[data-lay=game] #gmSit{display:flex;align-items:center;height:56px;margin-top:4px;padding:0 4px}
+ html body.gm-alto.lock[data-lay=game] #gmFen{position:absolute!important;inset:auto 0 0!important;height:56px;margin:0}
+ /* telas mais baixas: a situação em uma linha */
+ body.gm-sit:not(.gm-alto).lock[data-lay=game] .gmrow{height:78px}
+ body.gm-sit:not(.gm-alto).lock[data-lay=game] #gmSit{display:flex;align-items:center;height:40px;margin-top:2px;padding:0 4px}
+ body.gm-sit:not(.gm-alto).lock[data-lay=game] #gmSit span{-webkit-line-clamp:1}body.gm-sit:not(.gm-alto).lock[data-lay=game] #gmFen{min-height:42px}
+ body.gm-sit.lock[data-lay=game] .gmrow:has(#gmFen.on) #gmSit{visibility:hidden}
+ html body.gm-over.lock[data-lay=game] #gmSit{display:none}html body.gm-over.gm-sit:not(.gm-alto).lock[data-lay=game] .gmrow{height:36px}
+ /* telas altas: os lances viram tabela, dois por linha */
+ html body.gm-ls.lock[data-lay=game] #gmStrip{display:grid;grid-template-columns:repeat(2,26px minmax(0,1fr) minmax(0,1fr));grid-auto-rows:36px;align-content:start;height:calc(44px + var(--ln)*36px);padding:4px 4px 0;overflow:hidden auto;-webkit-mask-image:none;mask-image:none}
+ html body.gm-ls.lock[data-lay=game] #gmStrip button{justify-content:flex-start;min-height:34px;padding:0 9px}html body.gm-ls.lock[data-lay=game] #gmStrip .gn{padding:0 0 0 2px;font-size:13px}html body.gm-ls.lock[data-lay=game] #gmStrip .gmempty{grid-column:1/-1}
+ @media(max-width:350px){html body.lock[data-lay=game] #v-jogar .player .clock{min-width:66px;padding-inline:8px;font-size:16px}}
+}
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=c08d46ef"></script>
-<script src="app.js?v=93bee634"></script>
+<script src="app.js?v=78cdc101"></script>
 <script src="push/client.js?v=07a00a3e"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
+<script src="dev/aberturas.js?v=9c6cbfa6"></script>
 <script src="dev/experience.js?v=8f08d906"></script>
 <script src="dev/learning-ui.js?v=e53c2841"></script>

@@ -17,7 +17,9 @@ O dono achou que "não mudou absolutamente nada". CSS novo em `<style id="hz-r2"
 |---|---|---|
 | Início | Treino do dia jogado no próprio tabuleiro do Início: puzzle do dia, até dois erros das partidas da pessoa, tema mais fraco (ou sugestão geral) e a próxima aula. Explica por que a solução funciona. Evolução com gráfico e o que treinar. Meta de dias por semana, opcional e sem punição | `TP`, `tpPlan`, `porque()`, `evPaint`, `wkPaint` |
 | Jogar e bots | No PC a lista virou um salão no lugar do tabuleiro parado, e o painel mostra adversário, cores e tempos sem abrir menu. "Para você": revanche, próximo desafio e bots do nível da pessoa (sem partidas, sugestão geral). Placar contra o bot, distância de nível e a abertura dele | `muxVoce`, `salaPos`, `muxHero`, `puxFootSetup` |
+| Partida | No PC o tabuleiro usa a altura toda (1366×640: de 469 para 604 px) e o painel junta adversário, Fenrir, lances e jogador. No celular some o cabeçalho do site, o rosto do bot fica grande e em alta, e em telas altas os lances viram tabela. Anel laranja em quem está na vez. Abertura reconhecida por posição, com nome e ideia ao vivo; depois, fase e material | `layFit`, `plSit`, `bxSrc`, `dev/aberturas.txt` |
 
+- Abertura nova ou texto: editar `dev/aberturas.txt` e rodar `node dev/aberturas-gerar.js` (recusa lance ilegal e nome repetido). `abertura(san)` reconhece transposição; `aberturaSan(san)` é a versão barata para listas.
 - `porque(fen, ucis, temas)` só afirma o que confere no tabuleiro (garfo, cravada, material). Conferido por outra conta em `tests/puzzles/porque.js`.
 - Recomendação sem amostra suficiente aparece como sugestão geral, nunca como ponto fraco.
 
