@@ -29,16 +29,16 @@
   "R": 0.8,
   "F1": 0.888888888888889,
   "cnt": {
-   "book": 93,
-   "good": 30,
-   "best": 205,
-   "inaccuracy": 17,
-   "excellent": 39,
-   "mistake": 16,
-   "brilliant": 19,
-   "blunder": 17,
-   "great": 29,
-   "miss": 4
+   "book": 92,
+   "inaccuracy": 24,
+   "best": 200,
+   "good": 19,
+   "mistake": 26,
+   "great": 36,
+   "excellent": 35,
+   "brilliant": 18,
+   "blunder": 12,
+   "miss": 7
   }
  }
 }

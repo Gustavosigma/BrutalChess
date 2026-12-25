@@ -9,7 +9,7 @@ O que está aqui como "feito" está no código; o resto é projeto.
 |---|---|---|
 | Motor | Stockfish 18 WASM no aparelho (completo no PC, leve no celular) | feito |
 | Orquestrador | `evalBounded` em `dev/index.full.html`: base, aprofundar, lances-chave, 2ª e 3ª opções | feito |
-| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v12 |
+| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v13 |
 | Memória local | `EVDB` (IndexedDB `bc-evc`, versão 2) | feito |
 | Base inicial | aberturas já avaliadas, geradas por script | adiada: quase não acelera (D7) |
 | Memória compartilhada | Worker próprio + D1 | projeto (Fase 4) |
@@ -92,9 +92,27 @@ Comparação lance a lance com 16 partidas revisadas no Chess.com (1.089 lances 
 - Gabarito de partidas famosas: 12 de 15, 0 falso, igual à v11.
 - Limites: as regras foram ajustadas nessas mesmas partidas, então o número real em partidas novas tende a ser menor. As três partidas mais antigas não ganharam nem perderam selo idêntico (124 de 181). Falta comparar partidas acima de 1200; o corte em 1200 é estimativa. Em posição perdida, 16 lances que chamamos de Excelente saem como Erro no Chess.com e a causa não foi achada.
 
+### D11. Conjunto de medida e cobrança por rating (feito, v13)
+`tests/analysis/bench/cc_public.json`: 21 partidas públicas revisadas no Chess.com (1.308 lances), de 200 a 3400 de rating, com o selo e a avaliação deles lance a lance. `ccbench.js` compara sem ligar o motor.
+Metade das partidas acima de 1200 serve para ajustar regras e a outra metade só para conferir; as de rating baixo só conferem.
+
+| Selo idêntico | v11 | v12 | v13 |
+|---|---|---|---|
+| Até 1200 (465 lances) | 55,7% | 70,3% | 71,0% |
+| 1200 a 2300 (436) | não medido | 64,7% | 69,3% |
+| Mestres (397) | 57,4% | 59,7% | 61,7% |
+
+- A v12 foi ajustada em partidas particulares e nunca tinha visto estas: os 70,3% confirmam que ela não decorou o teste.
+- Cobrança por rating: com as avaliações do próprio Chess.com, a inclinação que melhor explica os selos cresce com o rating (0,003 até 1000; 0,0055 em 1850; 0,0075 a 0,008 acima de 2000). A nossa ia só até 0,0037. Agora segue essa curva.
+- Erro ou capivarada: perda entre 0,20 e 0,40 sem perder material na linha do motor é erro. Acerta 96 de 124 casos, contra 82 antes.
+- Teoria e "posição não inferior" do brilhante passaram a ser medidas sem rating.
+- Peão que captura deixando outra peça atacada não é brilhante. Base pequena: 2 casos.
+- Brilhante: 4 dos 5 do Chess.com; 3 marcados por engano em 31 lances que oferecem peça e não são. Partidas famosas: 12 de 15, 0 falso.
+- Limite entre mestres: a cobrança é tão alta que 0,15 de diferença entre os dois motores já troca o selo. Mais regra não resolve; só busca mais funda.
+
 ## Ordem
 
-1. Gabarito maior, com negativos difíceis (define se qualquer mudança melhorou).
+1. Feito: gabarito maior, com negativos difíceis (D11). Falta crescer os brilhantes acima de 1200 (só 2).
 2. Memória compartilhada: leitura, depois envio com quarentena.
 3. Medição em celular real.
 4. Aprendizado, só se o gabarito mostrar que as regras chegaram ao limite.
