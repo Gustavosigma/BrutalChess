@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="653d6465c7"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="ff22496c25"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -8067,10 +8067,10 @@ html body #botList .bpk.bcu{grid-column:1/-1}
 @media(min-width:901px){
  /* escolha do adversário ao lado do tabuleiro: capa na cor do grupo, lista que rola e o que decide a partida embaixo */
  /* mesmo tamanho e lugar da partida: ao começar, o tabuleiro não se mexe */
- html body[data-view=jogar]:not(.pm-on) #v-jogar.setup .play{--bw:min(calc(100dvh - 36px),calc(100vw - 762px))!important;grid-template-columns:var(--bw) clamp(388px,23vw,430px)!important;justify-content:center;align-items:start;gap:24px;margin-top:-12px}
+ html body[data-view=jogar]:not(.pm-on) #v-jogar.setup .play{--bw:min(calc(100dvh - 64px),calc(100vw - 652px - 2*clamp(24px,3vw,48px)),820px)!important;grid-template-columns:var(--bw) clamp(388px,calc(100vw - var(--bw) - 264px - 2*clamp(24px,3vw,48px)),430px)!important;justify-content:center;align-items:start;gap:24px;margin-top:calc((100dvh - max(var(--bw),min(100dvh - 36px,560px)))/2 - 30px)}
  html body:not(.pm-on) #v-jogar.setup .play>div:first-child{width:var(--bw)!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important}
  body:not(.pm-on) #v-jogar.setup .play>div:first-child>:is(#plTop,#plBot){display:none!important}
- body:not(.pm-on) #v-jogar.setup #playSetup{display:flex;flex-direction:column;height:calc(100dvh - 36px);width:100%!important;max-width:none!important}
+ body:not(.pm-on) #v-jogar.setup #playSetup{display:flex;flex-direction:column;height:max(var(--bw),min(calc(100dvh - 36px),560px));width:100%!important;max-width:none!important}
  body:not(.pm-on) #v-jogar.setup #playSetup>.card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:0!important}
  body:not(.pm-on) .setup #botStage{flex:none}
  html body:not(.pm-on) #v-jogar.setup #playSetup #botList#botList{flex:1!important;min-height:0!important;max-height:none!important;overflow:hidden auto!important;margin:0!important;padding:0 2px 16px 0!important;scrollbar-width:thin;scrollbar-color:#36414d transparent}
@@ -8096,7 +8096,7 @@ html body #botList .bpk.bcu{grid-column:1/-1}
  .setup #puxFoot .pf-mo span{display:none}.setup #puxFoot .pf-mo{width:42px;padding:0;justify-content:center}
  html body[data-view=jogar] .setup #playSetup>#pMode#pMode#pMode{height:auto!important;min-height:0!important;margin-bottom:12px!important}html body[data-view=jogar] .setup #pMode#pMode#pMode>button:not(.pmb){flex-direction:row!important;gap:8px!important;height:40px!important;min-height:0!important;font-size:14px!important}html body[data-view=jogar] .setup #pMode#pMode#pMode svg{width:18px!important;height:18px!important}
 }
-@media(min-width:901px) and (max-width:1200px){html body[data-view=jogar]:not(.pm-on) #v-jogar.setup .play{--bw:min(calc(100dvh - 36px),calc(100vw - 656px))!important;grid-template-columns:var(--bw) 330px!important;gap:16px}html body .setup #botList .bpk.bvi:not(.bcu) .bt-p,html body .setup #botList .bpk.bt>.bt-p{width:62px;height:62px}}
+@media(min-width:901px) and (max-width:1200px){html body[data-view=jogar]:not(.pm-on) #v-jogar.setup .play{--bw:min(calc(100dvh - 64px),calc(100vw - 594px - 2*clamp(24px,3vw,48px)),820px)!important;grid-template-columns:var(--bw) 330px!important}html body .setup #botList .bpk.bvi:not(.bcu) .bt-p,html body .setup #botList .bpk.bt>.bt-p{width:62px;height:62px}}
 @media(min-width:901px) and (max-height:700px){.setup .bh:not(.cus) .bh-cv{height:122px;grid-template-columns:112px minmax(0,1fr)}.setup .bh:not(.cus) .bh-p{width:112px;height:116px}}
 /* ===== Partida ===== */
 /* o que está acontecendo: abertura e ideia, depois fase e material */
@@ -8117,7 +8117,7 @@ html body #v-jogar .player .bf-p>.botface,html body:not(#_a) #v-jogar .player .b
 @media(min-width:1025px) and (hover:hover){body.cockpit[data-lay=game] #plNav{display:none!important}}
 @media(min-width:1025px){
  /* mesa: tabuleiro na altura toda e, ao lado, adversário, lances e você no mesmo painel */
- html body.cockpit[data-lay=game] #v-jogar .play.lockplay{--mesa:#12161d;position:relative;display:grid!important;grid-template-columns:var(--bs) var(--pw)!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:0 24px!important;justify-content:center!important;align-items:stretch!important;height:var(--ha)}
+ html body.cockpit[data-lay=game] #v-jogar .play.lockplay{--mesa:#12161d;position:relative;display:grid!important;grid-template-columns:var(--bs) var(--pw)!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:0 24px!important;justify-content:center!important;align-items:stretch!important;height:var(--ha);margin-top:var(--mt,0px)!important}
  html body.cockpit[data-lay=game] #v-jogar .play.lockplay::before{content:"";grid-area:1/2/4/3;border:1px solid #ffffff14;border-radius:18px;background:var(--mesa)}
  html body.cockpit[data-lay=game] #v-jogar .play.lockplay>div:first-child{display:contents!important}
  html body.cockpit[data-lay=game] #v-jogar .lockplay .boardwrap{grid-area:1/1/4/2;align-self:start;width:var(--bs)!important;max-width:none!important;margin:0!important}
@@ -8201,8 +8201,44 @@ html body #botList .bpk.bt.on>b{color:#ff9a6b}
 }
 @media(max-width:700px) and (max-height:700px){.bh .bh-cv{grid-template-columns:76px minmax(0,1fr)}.bh .bh-p{width:76px;height:76px}.bh-f{display:none}}
 html body .player .bf-p,html body .bf-p{background-color:var(--rb,#566473)}
+/* PC: medidas comuns. Barra lateral mais leve, títulos menores e blocos que cabem na primeira tela */
+@media(min-width:1025px){
+ .app{grid-template-columns:240px minmax(0,1fr)}
+ html body .rail .brand{padding:2px 8px 22px!important;gap:11px}html body .rail .brand .logo{width:44px!important;height:44px!important}html body .rail .brand .wm b{font-size:21px!important}
+ html body main .view:not(#v-inicio) h1{font-size:30px!important;line-height:1.15!important}
+ #v-inicio#v-inicio.hz:not([hidden]){max-width:1080px;margin-inline:auto;--bs:clamp(270px,min(calc(100dvh - 400px),30cqw),340px);--g:32px;gap:34px var(--g)}
+ #v-inicio#v-inicio .hz-top{grid-template-rows:auto auto!important;gap:28px var(--g)!important}
+ #v-inicio#v-inicio .tp{grid-row:1/span 2}
+ #v-inicio#v-inicio .hz-next.hz-next{height:auto;grid-template-rows:auto auto}
+ #v-inicio#v-inicio .hp{height:clamp(250px,calc(100dvh - 420px),350px);flex:none;border-radius:16px}
+ #v-inicio#v-inicio .hp .hw{left:auto;right:0}
+ #v-inicio#v-inicio .hp-t h2{font-size:clamp(26px,5.4cqw,38px)!important}
+ #v-inicio#v-inicio .wk{grid-column:1!important;grid-row:2!important}
+ #v-inicio#v-inicio .ev{grid-row:3}#v-inicio#v-inicio .ms{grid-row:3!important}
+ #v-perfil{max-width:1080px;margin-inline:auto}
+ #v-perfil .pv-cv{aspect-ratio:auto!important;height:168px;border-radius:16px;background:linear-gradient(100deg,#1b2a2c,#16201f 60%)}
+ #v-perfil .pv-cv>.pv-bd{left:auto;right:0;width:62%;-webkit-mask:linear-gradient(90deg,#0000,#000 55%);mask:linear-gradient(90deg,#0000,#000 55%)}
+ #v-perfil .pfh-av{width:104px!important;height:104px!important;font-size:38px!important}
+ #v-analise:has(#anRun[hidden],#anRun:empty){max-width:1080px;margin-inline:auto}
+ #v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:640px}
+ #v-analise #anGame:has(>#anHistBox[hidden]):not(:has(>#anNov:not([hidden]))){grid-template-columns:minmax(0,1fr)!important}
+ :is(#v-torneios,#v-assistir,#v-arena){max-width:1080px;margin-inline:auto}
+}
 /* modos criativos */
-.vaIc{display:block;width:100%;height:100%;overflow:visible}
+.vaIc{display:block;width:100%;height:100%;overflow:visible}.vaIc svg{overflow:hidden}.vaIc .f-ou{fill:url(#vt-ou)}.vaIc .f-fg{fill:url(#vt-fg)}.vaIc .f-cr{fill:url(#vt-cr)}.vaIc .f-tj{fill:url(#vt-tj)}.vaIc .f-vd{fill:url(#vt-vd)}.vaIc .f-vc{fill:url(#vt-vc)}.vaIc .f-ac{fill:url(#vt-ac)}.vaIc .f-az{fill:url(#vt-az)}.vaIc .f-cz{fill:url(#vt-cz)}.vaIc .f-lx{fill:url(#vt-lx)}.vaIc.liso path{fill:currentColor}
+.vaIc g,.vaIc path{transform-box:fill-box;transform-origin:50% 50%}.vaIc .fl{transform-box:view-box;transform-origin:48% 48%}.vaIc .bn{transform-origin:100% 100%}.vaIc .cw{transform-origin:50% 100%}.vaIc .fo{transform-origin:75% 40%}
+.vai .dd{animation:viD .75s cubic-bezier(.3,1.3,.5,1)}.vai .cw{animation:viC .8s cubic-bezier(.3,1.3,.5,1)}.vai .ms{animation:viM .8s ease-in-out}.vai .fo{animation:viF .9s ease-in-out}.vai .bo{animation:viB .9s ease-in-out}.vai .fl{animation:viW 1s ease-in-out}.vai .bn{animation:viN 1s ease-in-out}
+.vai .r0,.vai .r1,.vai .r2{animation:viR .5s cubic-bezier(.2,.8,.3,1) backwards}.vai .r1{animation-delay:.14s}.vai .r2{animation-delay:.28s}
+.vai .c0,.vai .c1,.vai .c2,.vai .c3,.vai .c4{animation:viQ .8s cubic-bezier(.3,1.4,.5,1)}.vai .c0{--x:-26px;--y:-10px}.vai .c1{--x:10px;--y:-34px}.vai .c2{--x:34px;--y:6px}.vai .c3{--x:24px;--y:30px}.vai .c4{--x:-20px;--y:32px}
+@keyframes viD{0%{transform:none}35%{transform:translateY(-16%) rotate(-150deg) scale(.9)}100%{transform:rotate(-360deg)}}
+@keyframes viC{0%{transform:none}35%{transform:translateY(-34%) rotate(-10deg)}70%{transform:translateY(4%) scale(1.06,.92)}}
+@keyframes viM{35%{transform:rotate(-7deg)}70%{transform:rotate(5deg)}}
+@keyframes viF{20%{transform:scale(1.16,.94) rotate(3deg)}45%{transform:scale(.92,1.1) rotate(-3deg)}70%{transform:scale(1.12) rotate(2deg)}}
+@keyframes viB{25%{transform:rotate(-9deg)}50%{transform:rotate(8deg) scale(1.05)}75%{transform:rotate(-4deg)}}
+@keyframes viW{25%{transform:skewY(-9deg) scaleX(.9)}50%{transform:skewY(7deg) scaleX(1.05)}75%{transform:skewY(-4deg)}}
+@keyframes viN{25%{transform:rotate(9deg) skewY(-6deg)}50%{transform:rotate(-7deg) skewY(5deg)}75%{transform:rotate(3deg)}}
+@keyframes viR{0%{opacity:0;transform:translate(-18%,-26%) scale(.7)}60%{opacity:1;transform:translate(3%,4%) scale(1.06)}}
+@keyframes viQ{35%{transform:translate(var(--x),var(--y))}}
 html body .modal.sheet.vaS{padding:0 0 calc(14px + env(safe-area-inset-bottom,0px))!important;overflow-x:hidden;background:#12181f}
 .vaH{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 46%;gap:14px;align-items:center;padding:20px 16px 18px;background:var(--c);transition:background-color .35s ease;color:#fff}
 .vaT{align-self:start;padding-top:4px;min-width:0}.vaT h2{margin:0 0 8px!important;font:700 22px/1.1 var(--wm)!important;letter-spacing:-.01em;color:#fff;text-align:left;display:block}.vaT p{margin:0;font:500 13.5px/1.42 var(--font);color:#ffffffd6;text-align:left}
@@ -8212,12 +8248,12 @@ html body .modal.sheet.vaS{padding:0 0 calc(14px + env(safe-area-inset-bottom,0p
 .vaCv{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 html body .vaS .vaF{position:absolute;right:10px;top:8px;margin:0;background:#0003;border:0;color:#fff}
 .vaG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:14px 14px 6px}
-.vaC{display:grid;grid-template-rows:44px 1fr;justify-items:center;align-items:center;gap:7px;height:98px;padding:11px 4px 8px;border:0;border-radius:13px;background:var(--c);box-shadow:inset 0 -4px 0 #00000038;color:#fff;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.3,1),box-shadow .16s,filter .2s;filter:saturate(.75) brightness(.8)}
-.vaC svg{width:42px!important;height:42px!important;color:#f4ecdf}.vaC>.i{width:32px!important;height:32px!important}.vaC span{font:650 11.5px/1.15 var(--font);text-align:center;text-wrap:balance}
-.vaC.on{filter:none;transform:translateY(-3px);box-shadow:inset 0 0 0 2.5px #f4ecdf,0 6px 14px #0007}.vaC:active{transform:scale(.96)}
+.vaC{position:relative;display:grid;grid-template-rows:50px 1fr;justify-items:center;align-items:center;gap:5px;height:100px;padding:10px 4px 8px;border:0;border-radius:15px;background:radial-gradient(90% 62% at 50% 30%,#ffffff24,#fff0 72%),linear-gradient(180deg,#ffffff0d,#0000 60%),var(--c);box-shadow:inset 0 1px 0 #ffffff24,inset 0 -3px 0 #0000003d;color:#fff;cursor:pointer;transition:transform .22s cubic-bezier(.2,.9,.3,1.2),box-shadow .22s,opacity .2s;opacity:.86}
+.vaC>svg{width:48px;height:48px;filter:drop-shadow(0 3px 2px #00000059);transition:transform .22s cubic-bezier(.2,.9,.3,1.2)}.vaC span{font:650 11.5px/1.15 var(--font);text-align:center;text-wrap:balance}
+.vaC.on{opacity:1;transform:translateY(-3px);box-shadow:inset 0 0 0 2px #ffe9c2,0 8px 18px -4px #000a}.vaC.on>svg{transform:scale(1.08)}.vaC:active{transform:scale(.95)}@media(hover:hover){.vaC:hover{opacity:1;transform:translateY(-3px)}}
 .vaGo{display:grid;grid-template-columns:1.35fr 1fr 1.15fr;gap:8px;padding:10px 14px 0}.vaGo .btn{justify-content:center;margin:0;height:50px;padding:0 6px;white-space:nowrap;font-size:15.5px}
 @media(prefers-reduced-motion:no-preference){html:not(.noanim) .vaC{animation:vaIn .34s cubic-bezier(.2,.8,.3,1) calc(60ms + var(--n)*28ms) backwards}}@keyframes vaIn{0%{opacity:0;transform:translateY(16px) scale(.92)}}
-@media(max-height:640px){.vaH{grid-template-columns:minmax(0,1fr) 38%;padding:12px 14px}.vaC{height:86px;grid-template-rows:36px 1fr;padding-top:8px}.vaC svg{width:34px!important;height:34px!important}}
+@media(max-height:640px){.vaH{grid-template-columns:minmax(0,1fr) 38%;padding:12px 14px}.vaC{height:88px;grid-template-rows:40px 1fr;padding-top:8px}.vaC>svg{width:38px;height:38px}}
 @media(max-width:340px){.vaGo .btn{font-size:14px}}
 @media(min-width:701px) and (min-height:521px){.modalbg:has(>.modal.vaS){place-items:center}html body .modal.sheet.vaS{border-radius:16px!important;max-width:620px}.vaH{padding:26px 24px 24px;gap:24px}.vaT h2{font-size:30px!important}.vaT p{font-size:15.5px}.vaG{padding:18px 20px 8px;gap:12px}.vaC{height:108px}.vaC span{font-size:13px}.vaGo{padding:12px 20px 6px}}
 @media(max-height:520px) and (orientation:landscape){html body .modal.sheet.vaS{max-width:720px;max-height:96dvh;display:grid;grid-template:1fr auto/38% 1fr;padding:0!important}.vaH{grid-row:1/3;grid-template-columns:1fr;align-content:start;gap:8px}.vaM{margin:0;width:min(100%,44vh)}.vaT p{font-size:12.5px}.vaG{align-content:center}.vaGo{padding:0 14px 12px}.vaS .vaF{right:8px}}
@@ -8235,7 +8271,7 @@ html body .vaS .vaF{position:absolute;right:10px;top:8px;margin:0;background:#00
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=91b72954"></script>
+<script src="app.js?v=378c1ff2"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>

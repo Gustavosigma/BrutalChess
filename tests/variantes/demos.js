@@ -1,0 +1,13 @@
+/* As demonstrações da tela dos modos só podem mostrar lances que existem: node tests/variantes/demos.js */
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(),c=await b.newContext({serviceWorkers:'block',bypassCSP:true});await c.route(u=>!/^(localhost|127\.)/.test(u.hostname),r=>r.abort());const p=await c.newPage();await p.goto((process.env.URL||'http://localhost:8080')+'/#jogar');await p.waitForTimeout(1500);
+const R=await p.evaluate(()=>window.__ev(`(async()=>{const out=[];
+for(const k of VAR.ORD){const X=VAR.DEMO[k],P={},err=[];for(const id in X.p)P[id]=[...X.p[id]];let vez=null,n=0;
+ const em=(x,y)=>Object.keys(P).find(i=>P[i][1]===x&&P[i][2]===y),livre=(a,b,x,y)=>{const dx=Math.sign(x-a),dy=Math.sign(y-b);for(a+=dx,b+=dy;a!==x||b!==y;a+=dx,b+=dy)if(em(a,b))return false;return true};
+ const alcanca=(id,x,y)=>{const[q,a,b]=P[id],t=id===X.hq?'Q':q[1],dx=Math.abs(x-a),dy=Math.abs(y-b);if(!dx&&!dy)return false;if(t==='N')return dx*dy===2;if(t==='K')return Math.max(dx,dy)===1;if(t==='P')return dx===1&&y-b===(q[0]==='w'?-1:1);return(dx===dy&&t!=='R'||(!dx||!dy)&&t!=='B')&&livre(a,b,x,y)};
+ const atacado=c=>{const r=Object.keys(P).find(i=>P[i][0]===c+'K');return!!r&&Object.keys(P).some(i=>P[i][0][0]!==c&&alcanca(i,P[r][1],P[r][2]))},cap=c=>Object.keys(P).some(i=>P[i][0][0]===c&&Object.keys(P).some(j=>P[j][0][0]!==c&&alcanca(i,P[j][1],P[j][2])));
+ const go=async(id,x,y,come)=>{n++;const c=P[id][0][0],L=id+'>'+x+y,q=em(x,y);if(vez&&vez!==c)err.push(L+' fora da vez');vez=c==='w'?'b':'w';if(!alcanca(id,x,y))err.push(L+' lance impossível');if(q&&P[q][0][0]===c)err.push(L+' casa ocupada');if(q&&k!=='atomico'&&q!==come)err.push(L+' captura sem sumir a peça');if(come&&q!==come)err.push(L+' captura vazia');if(X.livre&&!q&&cap(c))err.push(L+' captura era obrigatória');if(q)delete P[q];P[id][1]=x;P[id][2]=y;if(!X.livre&&atacado(c))err.push(L+' deixa o próprio rei em xeque');if(k==='corrida'&&atacado(vez))err.push(L+' dá xeque')};
+ if(!X.livre&&(atacado('w')||atacado('b')))err.push('começa em xeque');
+ const nada=async()=>{};await X.f({t:nada,go,corre:go,troca:async()=>{n++},boom:async(x,y,ids)=>{for(const i of ids){if(Math.max(Math.abs(P[i]?.[1]-x),Math.abs(P[i]?.[2]-y))>1)err.push('explode longe '+i);delete P[i]}for(const i in P)if(P[i][0][1]!=='P'&&Math.max(Math.abs(P[i][1]-x),Math.abs(P[i][2]-y))<=1)err.push('devia explodir '+i)},raio:async(a,b)=>{if(!atacado(vez))err.push('raio sem xeque')},gloria:nada,vira:nada});
+ out.push([k,n,err])}return out})()`));
+let f=0;for(const[k,n,e]of R){const ok=n&&!e.length;f+=!ok;console.log((ok?'PASS ':'FAIL ')+k+': '+n+' lances '+e.join('; '))}await b.close();process.exit(f?1:0)})();
