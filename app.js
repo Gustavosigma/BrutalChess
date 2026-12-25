@@ -2771,13 +2771,16 @@ async function evAlternatives(E,fen,base,nodes,dead,want=3){
 /* passagem só pela memória: uma partida já analisada abre sem ligar o motor; a primeira posição que falta interrompe e o motor entra */
 const EVMISS={miss:1};
 async function evCached(D,kind,dead){if(typeof indexedDB==='undefined')return false;const X={fens:D.fens,moves:D.moves,H:D.H,you:D.you,evs:[],cls:[],acc:{},pgn:D.pgn};try{await evalBounded(X,0,[{kind,cacheOnly:1}],dead,null,...aTimes(0,kind));if(dead())return false;D.evs=X.evs;return true}catch(e){if(e!==EVMISS)console.warn('memória da análise',e);return false}}
+/* posição de livro não precisa da busca inteira na primeira passagem */
+const evFast=(fens,i,nodes)=>i<24&&isBook(fens[i])&&(i+1>=fens.length||isBook(fens[i+1]))?Math.min(nodes,4e4):nodes;
+const evKey=(kind,ver,nodes,x,k)=>'bc-eval-v6|'+kind+'|'+ver+'|'+nodes+'n|1pv|'+(x||'-')+'|'+k;
 async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
  const fens=D.fens,n=fens.length,evs=D.evs,kind=engs[0]?.kind||'sf18',own=EVBUD[kind];
  const B=own&&deepN===ANB_DEEP()?own:{fast:fastN,deep:deepN,crit:deepN*3,alt:deepN};
  const ver=kind==='sf18'&&typeof SF18!=='undefined'?SF18.C:'native',mob=typeof IS_MOB!=='undefined'&&IS_MOB;
  const K=fens.map(posKey);
  /* chave = motor, rede, nós, linhas, opções extras e a posição por último; [nova, antiga]: resultado guardado pela versão anterior continua valendo */
- const ck=(i,nodes,pv,x)=>['bc-eval-v6|'+kind+'|'+ver+'|'+nodes+'n|'+pv+'pv|'+(x||'-')+'|'+K[i],'bc-eval-v5|'+kind+'|'+ver+'|'+nodes+'n|'+pv+'pv|'+fens[i]+(x?'|'+x:'')];
+ const ck=(i,nodes,pv,x)=>[evKey(kind,ver,nodes,x,K[i]),'bc-eval-v5|'+kind+'|'+ver+'|'+nodes+'n|'+pv+'pv|'+fens[i]+(x?'|'+x:'')];
  const get=async([k,o])=>EVC.get(k)||await EVDB.get(k)||await EVDB.get(o),nap=ms=>new Promise(r=>setTimeout(r,ms));
  const put=([k],v)=>{EVC.set(k,v);EVDB.put(k,v);if(EVC.size>8000)EVC.delete(EVC.keys().next().value)};
  let shown=0;const say=(p,i)=>{shown=Math.max(shown,Math.min(99,p));prog&&prog(shown,i)};
@@ -2791,29 +2794,29 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
   if(E.dispose)stuck=setTimeout(()=>{if(!dead()&&!cut)E.dispose()},6e4);
   let ev=null;try{ev=await job(E)}finally{clearTimeout(stuck);if(mob)document.removeEventListener('visibilitychange',hide)}
   if(cut&&!dead())continue;return ev}};
- const run=async(list,key,job,from,to)=>{
+ const run=async(list,key,job,from,to,tag)=>{
   const q=list.slice(),total=q.length||1;let count=0;const tick=i=>say(from+(to-from)*(++count)/total,i);
   const work=async E=>{while(q.length&&!dead()){const i=q.shift(),k=key(i);let ev=await get(k);
    if(!ev){ev=await search(E,X=>job(X,i));if(dead())return;
     if(!ev){q.unshift(i);live=live.filter(x=>x!==E);return}
     put(k,ev)}
-   evs[i]=ev;tick(i)}};
+   evs[i]=ev;D._k&&D._k.set(i+'|'+tag(i),ev);tick(i)}};
   while(q.length&&!dead()){await Promise.all(live.map(work));
    if(q.length&&!dead()&&!live.length){if(revived++>=2)throw Error('O motor interrompeu a análise.');const E=engs[0];if(E.start&&await E.start())live=[E];else throw Error('O motor interrompeu a análise.')}}
   return !dead()};
- const single=nodes=>(E,i)=>{const bk=i<24&&isBook(fens[i])&&(i+1>=n||isBook(fens[i+1]));return evOne(E,K[i],{multipv:1,nodes:nodes===B.fast&&bk?Math.min(nodes,4e4):nodes,fresh:true})};
- const phase=(list,nodes,a,b)=>run(list,i=>ck(i,nodes,1),single(nodes),a,b);
+ const single=nodes=>(E,i)=>evOne(E,K[i],{multipv:1,nodes:nodes===B.fast?evFast(fens,i,nodes):nodes,fresh:true});
+ const phase=(list,nodes,a,b,t)=>run(list,i=>ck(i,nodes,1),single(nodes),a,b,()=>t);
  const pair=S=>[...S].filter(i=>i>=0&&i<n).sort((x,y)=>x-y);
- D.stage=1;if(!await phase([...Array(n).keys()],B.fast,0,30))return;
- if(!D.moves.length){await phase([0],B.crit,30,99);return}
+ D.stage=1;if(!await phase([...Array(n).keys()],B.fast,0,30,'f'))return;
+ if(!D.moves.length){await phase([0],B.crit,30,99,'c');return}
  D._F=null;await clsWarm(D);if(dead())return;classify(D);
  const lost=i=>{const a=WPL(evs[i].e),b=WPL(evs[i+1].e);return a>97.5&&b>97.5||a<2.5&&b<2.5},mid=new Set();
  D.moves.forEach((m,i)=>{if(D.cls[i]!=='book'&&!lost(i)){mid.add(i);mid.add(i+1)}});
- D.stage=2;if(!await phase(pair(mid),B.deep,30,70))return;
+ D.stage=2;if(!await phase(pair(mid),B.deep,30,70,'d'))return;
  D._F=null;await clsWarm(D);if(dead())return;classify(D);const crit=new Set(),cand=i=>{const f=D._F[i];return !f.book&&!f.recap&&!f.mate&&f.p!=='k'&&(D.loss[i]||0)<=.04&&f.sac>=CLV2.sacMin&&!!f.sk};
  D.moves.forEach((m,i)=>{const k=D.cls[i];if(k==='book'||lost(i))return;
   if(Math.abs(WPL(evs[i].e)-WPL(evs[i+1].e))>=8||['great','brilliant','tricky','miss','mistake','blunder'].includes(k)||cand(i)){crit.add(i);crit.add(i+1)}});
- D.stage=3;if(!await phase(pair(crit),B.crit,70,90))return;
+ D.stage=3;if(!await phase(pair(crit),B.crit,70,90,'c'))return;
  D._F=null;await clsWarm(D);if(dead())return;classify(D);
  /* segunda opção: decide Ótimo e Brilhante e aceita outra boa resposta em "Tentar de novo"; terceira: só o Complicado usa */
  const need=new Map(),F=D._F,ask=(i,w)=>{if(i<n&&evs[i]?.lines?.length)need.set(i,Math.max(need.get(i)||0,w))};
@@ -2821,9 +2824,52 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
   if(!f.mate&&f.n>1&&(['mistake','blunder','miss'].includes(k)||!f.recap&&(evs[i].best===f.u||k==='best')&&!lost(i)||cand(i)))ask(i,2);
   if((k==='good'||k==='inaccuracy')&&f.thr)ask(i+1,3)});
  D.stage=4;const alts=[...need.keys()].sort((x,y)=>x-y);
- if(!await run(alts,i=>ck(i,evs[i].nd||B.fast,1,'alt'+need.get(i)+'|'+B.alt),(E,i)=>evAlternatives(E,K[i],evs[i],B.alt,dead,need.get(i)),90,99))return;
+ if(!await run(alts,i=>ck(i,evs[i].nd||B.fast,1,'alt'+need.get(i)+'|'+B.alt),(E,i)=>evAlternatives(E,K[i],evs[i],B.alt,dead,need.get(i)),90,99,i=>need.get(i)))return;
  D._F=null;
 }
+/* Memória compartilhada (memoria/worker.mjs): resultados do Stockfish 18 completo por partida, para outra pessoa ou o celular não refazerem o trabalho.
+   Só funciona com endereço configurado E com a pessoa tendo aceitado. Vão os lances e os números do motor; nunca nomes, data, rating ou conta.
+   Versão conferida entra direto na memória local. Versão em quarentena só vale no PC, depois de o motor daqui refazer uma amostra e chegar ao mesmo número exato.
+   Rede lenta ou fora: espera no máximo WAIT e a análise segue; depois de uma falha fica 10 min sem tentar. */
+const SHM={WAIT:1200,off:0,SQ:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',
+ url:()=>String(window.BC_EVAL_ENDPOINT||'').replace(/\/+$/,''),
+ yes(){try{return localStorage.getItem('bc_memoria')==='1'}catch(e){return false}},
+ set(v){try{v?localStorage.setItem('bc_memoria','1'):localStorage.removeItem('bc_memoria')}catch(e){}this.off=0},
+ on(){return !!this.url()&&this.yes()&&!!(self.crypto&&crypto.subtle)&&Date.now()>=this.off},
+ cfg(){const b=EVBUD.sf18;return[SF18.C,b.fast,b.deep,b.crit,b.alt].join(':')},
+ /* lance em 2 letras (origem e destino), com .q .r .b .n na promoção */
+ mv:u=>{const q=i=>SHM.SQ[(u.charCodeAt(i)-97)+8*(u[i+1]-1)];return q(0)+q(2)+(u[4]?'.'+u[4]:'')},
+ un:t=>{const q=c=>{const n=SHM.SQ.indexOf(c);return'abcdefgh'[n&7]+((n>>3)+1)};return q(t[0])+q(t[1])+(t[3]||'')},
+ mvs:t=>(t.match(/[\w-]{2}(?:\.[qrbn])?/g)||[]).map(SHM.un),
+ enc(id,v){const e=x=>x.m!=null?'m'+x.m:'c'+(x.cp||0);if(!v.lines.length)return id+'|x|'+(v.e.cp||0);
+  return id+'|'+v.nd+'|'+v.dp+'|'+SHM.mv(v.best)+v.lines.map(l=>'|'+e(l.e)+';'+l.pv.map(SHM.mv).join('')).join('')},
+ dec(line){const p=line.split('|'),i=+p[0],t=p[1];if(p[2]==='x')return{i,t,v:{e:{cp:+p[3]},lines:[],deep:1}};
+  const lines=p.slice(5).map(x=>{const[s,pv]=x.split(';');return{e:s[0]==='m'?{m:+s.slice(1)}:{cp:+s.slice(1)},pv:SHM.mvs(pv)}});return{i,t,v:{lines,best:SHM.un(p[4]),dp:+p[3],nd:+p[2],e:lines[0].e}}},
+ async key(D){if(D.moves.length<10||D.moves.length>300||D.fens[0]!==new Chess().fen())return null;const m=D.moves.map(x=>SHM.mv(x.from+x.to+(x.promotion||''))).join('');
+  const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SHM.cfg()+'|'+m));return{m,k:[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}},
+ async net(path,o){const c=new AbortController(),to=setTimeout(()=>c.abort(),o.wait);try{const r=await fetch(SHM.url()+path,{method:o.body?'POST':'GET',body:o.body,signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!r.ok){if(r.status>=429)SHM.off=Date.now()+6e5;return null}return await r.json()}catch(e){SHM.off=Date.now()+6e5;return null}finally{clearTimeout(to)}},
+ /* confere a forma do que chegou: índices, esforço esperado, lance possível e base de cada alternativa. Qualquer coisa fora disso descarta tudo */
+ parse(D,text){try{const B=EVBUD.sf18,n=D.fens.length,L=String(text).split('\n').map(SHM.dec),by={},pos=[];for(const x of L){if(!(x.i<n)||by[x.i+x.t])return null;by[x.i+x.t]=x.v}
+  for(let i=0;i<n;i++)if(!by[i+'f'])return null;
+  for(const x of L){const v=x.v,[c,mv]=pos[x.i]||(pos[x.i]=(c=>[c,c.moves({verbose:true}).map(m=>m.from+m.to+(m.promotion||''))])(new Chess(D.fens[x.i])));
+   if(!v.lines.length){if(!(c.in_checkmate()?v.e.cp===(c.turn()==='w'?-10000:10000):(c.in_stalemate()||c.insufficient_material())&&v.e.cp===0))return null;continue}
+   if(!mv.includes(v.best)||v.lines.some(l=>!mv.includes(l.pv[0])))return null;
+   const at={f:evFast(D.fens,x.i,B.fast),d:B.deep,c:B.crit}[x.t];
+   if(at?v.nd!==at||v.lines.length!==1:!(x.base=['c','d','f'].map(t=>by[x.i+t]).find(b=>b&&b.nd===v.nd)))return null}
+  return L}catch(e){return null}},
+ async find(D){try{const K=await SHM.key(D);if(!K)return null;const r=await SHM.net('/g/'+K.k+(IS_MOB?'?ok=1':''),{wait:SHM.WAIT});if(!r||!r.v)return null;const L=SHM.parse(D,r.v);return L&&{ok:r.s===1,L}}catch(e){return null}},
+ async same(D,x,E,dead){const B=EVBUD.sf18,k=posKey(D.fens[x.i]);const v=!x.v.lines.length?x.v:x.base?await evAlternatives(E,k,x.base,B.alt,dead,+x.t):await evOne(E,k,{multipv:1,nodes:x.v.nd,fresh:true});return !!v&&SHM.enc('',v)===SHM.enc('',x.v)},
+ /* refaz a lista nos motores daqui; a primeira diferença reprova */
+ async redo(D,list,engs,dead){const q=list.slice();let ok=true;await Promise.all(engs.map(async E=>{while(ok&&q.length&&!dead()){const x=q.shift();if(!await SHM.same(D,x,E,dead))ok=false}}));return ok&&!dead()},
+ check(D,L,engs,dead){const q=L.filter(x=>x.v.lines.length),pick=[];while(pick.length<4&&q.length)pick.push(q.splice(Math.floor(Math.random()*q.length),1)[0]);return SHM.redo(D,pick,engs,dead)},
+ /* em quarentena fica só na memória da sessão; conferida vai também para a do aparelho */
+ fill(D,L,keep){const B=EVBUD.sf18;for(const x of L){const nodes={f:B.fast,d:B.deep,c:B.crit}[x.t]||x.v.nd||B.fast,k=evKey('sf18',SF18.C,nodes,/\d/.test(x.t)?'alt'+x.t+'|'+B.alt:'',posKey(D.fens[x.i]));EVC.set(k,x.v);if(keep)EVDB.put(k,x.v)}},
+ text(D,K){return[SHM.cfg(),K.m,...[...D._k].sort((a,b)=>parseInt(a[0])-parseInt(b[0])||(a[0]<b[0]?-1:1)).map(([id,v])=>SHM.enc(id,v))].join('\n')},
+ async send(D){try{const K=await SHM.key(D);if(!K||!D._k||!SHM.on())return false;const r=await SHM.net('/g',{body:SHM.text(D,K),wait:8000});return !!(r&&r.ok)}catch(e){return false}finally{delete D._k}},
+ /* conferente (memoria/conferir.js): refaz a partida inteira */
+ async audit(m,v,engs){try{const c=new Chess(),D={fens:[c.fen()],moves:[]};for(const u of SHM.mvs(m)){const x=c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});if(!x)return false;D.moves.push(x);D.fens.push(c.fen())}
+  const L=SHM.parse(D,v);return !!L&&await SHM.redo(D,L,engs,()=>false)}catch(e){return false}}};
 const ANB_DEEP=()=>typeof ANB!=='undefined'?ANB.deep:0;
 
 async function evalTwo(D,depth,engs,dead,prog,fastN,deepN){const free=typeof AN!=='undefined'&&D===AN.data&&D.quality==='free';await evalBounded(D,depth,engs,dead,free?(p,i)=>prog&&prog(p*.8,i):prog,fastN,deepN);if(!free||dead())return;
@@ -2891,15 +2937,20 @@ async function startAnalysis(pgn,you,startFen,goPly){if(typeof XS!='undefined'){
  const SV=moves.length&&anSrv()&&AN.data.quality!=='eco'?await anSrvRun(AN.data,tok,anProgQ):null;if(dead())return;
  if(SV){bkP=Promise.resolve(SV.bkN)}else{
  if(anSrv()&&AN.data.quality!=='eco'){anRemoteHelp(pgn,you,startFen,goPly,tok);return}
- let engs=null,ek='sf18';const ck0=IS_MOB?'sf18lite':'sf18',tc0=performance.now(),mem=moves.length&&AN.data.quality!=='free'&&(IS_MOB||typeof SF18!=='undefined')&&await evCached(AN.data,ck0,dead);if(dead())return;
+ let engs=null,ek='sf18';const ck0=IS_MOB?'sf18lite':'sf18',tc0=performance.now(),useM=moves.length&&AN.data.quality!=='free'&&(IS_MOB||typeof SF18!=='undefined');
+ /* celular: o que já veio pronto do Stockfish completo vale mais que a busca leve */
+ let full=!IS_MOB||useM&&await evCached(AN.data,'sf18',dead),mem=useM&&(IS_MOB&&full||await evCached(AN.data,ck0,dead)),sh=null;if(dead())return;
+ if(!mem&&useM&&SHM.on()){if(!IS_MOB&&!SF18.mod)SF18.cached().then(c=>c&&SF18.load());sh=await SHM.find(AN.data);if(dead())return;if(sh?.ok){SHM.fill(AN.data,sh.L,true);mem=full=await evCached(AN.data,'sf18',dead);if(dead())return;full=full||!IS_MOB}}
  if(!mem&&moves.length){if(!IS_MOB&&!SF18.mod&&!SF18.bad&&!await SF18.cached()){/* o % do download aparece só na área de progresso (anPL), não no balão do Fenrir */await SF18.load();if(tok!==AN.token)return}engs=await apool(nEngA())}
  if(tok!==AN.token)return;
  if(!moves.length)engs=IS_MOB?await apool(1):await pool(1);
  if(!mem&&(!engs||!engs.length)){anEngineFailure(pgn,you,startFen,goPly,tok,false);return}
- AN.data.engK=IS_MOB?'sf18lite':ek;AN.data.eng=IS_MOB?'Stockfish 18 leve · modo econômico':'Stockfish 18 · NNUE completo';
+ AN.data.engK=full?ek:'sf18lite';AN.data.eng=!full?'Stockfish 18 leve · modo econômico':'Stockfish 18 · NNUE completo';
  t0=mem?tc0:performance.now();const[fm,dm]=aTimes(AN.depth,ck0);bkP=moves.length&&!IS_MOB?bookWarm().then(()=>bookNet(fens,dead)).catch(()=>new Set()):Promise.resolve(new Set());
+ if(!mem&&sh&&!sh.ok&&!IS_MOB&&await SHM.check(AN.data,sh.L,engs,dead)){SHM.fill(AN.data,sh.L,false);mem=await evCached(AN.data,'sf18',dead)}if(dead())return;
+ if(!mem&&useM&&!IS_MOB&&SHM.on())AN.data._k=new Map();
  if(!mem)try{await evalTwo(AN.data,AN.depth,engs,dead,anProgQ,fm,dm,true)}catch(e){anEngineFailure(pgn,you,startFen,goPly,tok,true);return}if(dead())return;}
- if(offP)await offP;AN.data.bkN=await bkP;AN.data._F=null;if(tok!==AN.token)return;ANPQ.indeterminate=true;anLoadProgress(null);anPL('Revisando os lances decisivos');await clsWarm(AN.data);ANPQ.indeterminate=false;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.data.quality!=='free'&&xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||null);else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you&&AN.data.cls[i])cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;{const dl=AN.data.evs.filter(x=>x&&x.dp>=8).map(x=>x.dp);AN.data.dpAvg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):0}apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly){AN.ply=Math.min(goPly,fens.length-1);anTab('moves')}anShow();drawGraph();snd('notify');
+ if(offP)await offP;AN.data.bkN=await bkP;AN.data._F=null;if(tok!==AN.token)return;ANPQ.indeterminate=true;anLoadProgress(null);anPL('Revisando os lances decisivos');await clsWarm(AN.data);ANPQ.indeterminate=false;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.data.quality!=='free'&&xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||null);else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you&&AN.data.cls[i])cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;if(AN.data._k)SHM.send(AN.data);{const dl=AN.data.evs.filter(x=>x&&x.dp>=8).map(x=>x.dp);AN.data.dpAvg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):0}apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly){AN.ply=Math.min(goPly,fens.length-1);anTab('moves')}anShow();drawGraph();snd('notify');
  if(AN.gdd&&AN.gdd===pgn&&S.gdd!==today()){S.gdd=today();AN.gdd=null;save();setTimeout(()=>{gainXP(25,'Partida do dia');toast('Partida do dia estudada','+25 XP','xp')},900)}if(moves.length&&you!=='n'){if(!AN.noRec)recordGame(AN.data);else{const gid='g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+H.White+H.Black);if(S.games.some(g=>g.id===gid))recordGame(AN.data)}}}
 /* revisão sem interface: mesma busca e classificação da tela, usada pela bateria de testes (tests/analysis) */
 async function anHeadless(pgn,o={}){const c=loadGame(pgn);if(!c)return{err:'pgn'};const H=c.header(),hist=c.history({verbose:true}),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}
@@ -5031,10 +5082,10 @@ const BGJ={an:null,xr:null,id:0};
  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#anNew,#xStop');if(!t)return;if(t.id==='anNew'){BGJ.an=null;lsS(AK,null)}else{BGJ.xr=null;window.__xrRun=0;lsS(XK,null)}},true);
  addEventListener('pagehide',()=>{if(BGJ.xr)try{xcSave()}catch(e){}});
  const _busy=window.__bcBusy;window.__bcBusy=()=>!!(BGJ.an||BGJ.xr)||_busy();
- /* retomar ao abrir (até 2 dias depois) */
+ /* retomar ao abrir (até 2 dias depois); o que a pessoa já começou nesta abertura não é "parado" e não recomeça */
  const resume=async()=>{const A=lsG(AK),X=lsG(XK),old=j=>!j||Date.now()-(j.t||0)>2*864e5;
-  if(A&&!old(A)&&A.pgn){lsS(AK,null);if(A.depth)AN.depth=A.depth;if(location.hash!=='#analise')location.hash='#analise';setTimeout(()=>{try{toast('Análise retomada','Continuando de onde parou.','info')}catch(e){}startAnalysis(A.pgn,A.you,null)},300)}else lsS(AK,null);
-  if(X&&!old(X)){const txt=await EVDB.get('job:xr:'+X.id);lsS(XK,null);if(txt){Object.assign(XS,X.XS);try{toast('Raio-X retomado','As partidas já analisadas não serão refeitas.','info')}catch(e){}runXray(txt,X.u,X.fromApi,X.meta)}}else lsS(XK,null)};
+  if(BGJ.an);else if(A&&!old(A)&&A.pgn){lsS(AK,null);if(A.depth)AN.depth=A.depth;if(location.hash!=='#analise')location.hash='#analise';setTimeout(()=>{try{toast('Análise retomada','Continuando de onde parou.','info')}catch(e){}startAnalysis(A.pgn,A.you,null)},300)}else lsS(AK,null);
+  if(BGJ.xr);else if(X&&!old(X)){const txt=await EVDB.get('job:xr:'+X.id);lsS(XK,null);if(txt){Object.assign(XS,X.XS);try{toast('Raio-X retomado','As partidas já analisadas não serão refeitas.','info')}catch(e){}runXray(txt,X.u,X.fromApi,X.meta)}}else lsS(XK,null)};
  window.__bgResume=resume;if(document.readyState==='complete')setTimeout(resume,1200);else addEventListener('load',()=>setTimeout(resume,1200))}
 const XPF={};
 async function xPf(site,u){const k=site+':'+u.toLowerCase();if(XPF[k])return XPF[k];const sv=S.xs&&S.xs[k]&&S.xs[k].pf;if(sv&&Date.now()-(sv.t||0)<864e5)return XPF[k]=sv;
@@ -10038,6 +10089,7 @@ ${lgT(['Serviço','Quando','O que recebe'],[
  ['cdnjs (Cloudflare) e jsDelivr','Ao usar jogo online, QR code, login, ou se o motor local falhar','Endereço IP e navegador'],
  ['Google Firebase: Autenticação e Firestore (Google, EUA)','Só se você <b>criar uma conta ou entrar</b>, com Google ou e-mail e senha','Dados de autenticação gerenciados pelo Firebase, identificador da conta e dados de perfil fornecidos (nome, e-mail e foto, quando disponíveis); uma cópia do seu progresso (o mesmo conteúdo do item 3) para sincronizar entre aparelhos'],
  ['Cloudflare Workers e KV (Cloudflare, rede global)','Se você entrar na conta e usar Amigos','ID token Firebase enviado só para validação e descartado; ID da conta; foto pequena do perfil, mostrada aos seus amigos na notificação, por até 120 dias; token técnico do aparelho por até 60 dias, se ativar as notificações; trecho da mensagem só de passagem, sem guardar. O Worker valida a amizade e aplica limites. A chave privada de envio fica no Cloudflare, nunca no app'],
+ ...(SHM.url()?[['Memória compartilhada da análise (Cloudflare Workers e D1, rede global)','Só se você <b>ligar</b> em Seus dados','Os lances da partida analisada e os números calculados pelo motor, sem nomes, data, rating nem conta. O IP é usado só na hora para limitar abuso e não é guardado']]:[]),
  ['Firebase Cloud Messaging (Google, EUA)','Quando um amigo envia um desafio, pedido ou mensagem e você ativou as notificações, no Android ou no navegador','Token FCM do aparelho, nome, foto pequena e ID do amigo e um trecho da mensagem, para mostrar a notificação'],
  ['PeerJS (servidor público de conexão) e WebRTC','Só no jogo online entre pessoas, amigos, arena e espectadores','ID temporário da sala ou seu @usuário e seu IP. O adversário recebe, pela conexão direta, seu IP, apelido, foto de perfil, lances e mensagens do chat'],
  ['Lichess (lichess.org, França)','Ao conectar sua conta (OAuth), jogar no Lichess, ver TV, torneios, explorador de aberturas, avaliação na nuvem e Raio-X','Token de acesso (fica guardado só no aparelho), lances, posições do tabuleiro e nomes de usuário pesquisados'],
@@ -10145,7 +10197,10 @@ function lgDados(){let n=0,b=0;const ks=lgKeys();ks.forEach(k=>{n++;b+=(localSto
 <h3>Diagnóstico anônimo</h3>
 <button type="button" class="toggle${diag?' on':''}" id="lgDiag" aria-pressed="${diag}"><span class="row" style="gap:12px">${icon('activity')}<span>Registrar erros e lentidão (sem nome nem e-mail)</span></span><span class="sw"></span></button>
 <p class="small mut" style="margin-top:8px">Ajuda a encontrar bugs. Na versão pública do site esse registro fica só no aparelho. Desligado, nada é registrado.</p>
-<h3>Outros pedidos</h3>
+${SHM.url()?`<h3>Memória compartilhada da análise</h3>
+<button type="button" class="toggle${SHM.yes()?' on':''}" id="lgShm" aria-pressed="${SHM.yes()}"><span class="row" style="gap:12px">${icon('download')}<span>Usar e contribuir com análises prontas</span></span><span class="sw"></span></button>
+<p class="small mut" style="margin-top:8px">Partidas que alguém já analisou abrem na hora. Vão só os lances e os números do motor, sem nomes nem conta. Desligado, nada é enviado nem consultado.</p>
+`:''}<h3>Outros pedidos</h3>
 <p>Correção, informação sobre compartilhamento ou exclusão de dados em terceiros: ${LEGAL.mail}.</p>`}
 const lgKeys=()=>{const r=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^(brutalchess|bc)/i.test(k))r.push(k)}}catch(e){}return r};
 function legalOpen(tab){tab=LGTABS.some(t=>t[0]===tab)?tab:'priv';snd&&snd('click');const old=document.querySelector('.lgbg');if(old)old.remove();
@@ -10156,6 +10211,7 @@ function legalOpen(tab){tab=LGTABS.some(t=>t[0]===tab)?tab:'priv';snd&&snd('clic
  const show=k=>{M.el.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.lgtab===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});body.setAttribute('aria-labelledby','lgt-'+k);
   body.innerHTML=({priv:lgPriv,termos:lgTermos,local:lgLocal,lic:lgLic,dados:lgDados})[k]();fillIcons(body);body.scrollTop=0;
   const e=body.querySelector('#lgExp');if(e)e.onclick=()=>lgExport(e);const d=body.querySelector('#lgDel');if(d)d.onclick=()=>lgWipeAsk();
+  const sm=body.querySelector('#lgShm');if(sm)sm.onclick=()=>{SHM.set(!SHM.yes());sm.classList.toggle('on',SHM.yes());sm.setAttribute('aria-pressed',SHM.yes())};
   const g=body.querySelector('#lgDiag');if(g)g.onclick=()=>{S.set.noDiag=!S.set.noDiag;save();g.classList.toggle('on',!S.set.noDiag);g.setAttribute('aria-pressed',!S.set.noDiag);if(S.set.noDiag){try{localStorage.removeItem('bc_tele')}catch(e){}}}};
  M.el.addEventListener('click',e=>{const t=e.target.closest('[data-lgtab]');if(t){e.preventDefault();show(t.dataset.lgtab);const tb=M.el.querySelector('#lgt-'+t.dataset.lgtab);if(tb&&!t.closest('[role=tablist]'))tb.scrollIntoView({block:'nearest',inline:'center'})}});
  M.el.querySelector('[role=tablist]').addEventListener('keydown',e=>{const L=[...M.el.querySelectorAll('[role=tab]')],i=L.indexOf(document.activeElement);if(i<0)return;let j=-1;if(e.key==='ArrowRight')j=(i+1)%L.length;else if(e.key==='ArrowLeft')j=(i-1+L.length)%L.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=L.length-1;if(j<0)return;e.preventDefault();L[j].focus();show(L[j].dataset.lgtab)});
