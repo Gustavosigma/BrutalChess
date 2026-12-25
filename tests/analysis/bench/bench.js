@@ -46,7 +46,12 @@ md.push('','## Precisão × Chess.com (CAPS2 oficial da API pública)','','| Gru
 for(const [nm,fl] of [['todos',x=>1],['rating < 1000',x=>x.r[0]<1000],['rating ≥ 2500',x=>x.r[0]>=2500]]){const a=accStat(out.antes.accs,fl),b=accStat(out.depois.accs,fl);if(a&&b)md.push(`| ${nm} | ${a.n} | ${f1(a.mae)} (${a.bias>=0?'+':''}${f1(a.bias)}) | ${f1(b.mae)} (${b.bias>=0?'+':''}${f1(b.bias)}) | ${a.gt10} | ${b.gt10} |`)}
 md.push('','| Partida | Ratings | Chess.com B/P | Antes B/P | Depois B/P |','|---|---|---|---|---|');
 out.depois.accs.forEach((x,j)=>{const a=out.antes.accs[j];md.push(`| ${x.id} | ${x.r.join('/')} | ${x.cc.map(f1).join(' / ')} | ${a.br.map(f1).join(' / ')} | ${x.br.map(f1).join(' / ')} |`)});
-md.push('','## O que mudou na v10 e por quê','',
+md.push('','## O que mudou na v12 e por quê','',
+'- **Escala da avaliação** (`epCp`): a nossa avaliação é convertida para a escala das revisões do Chess.com antes de virar pontos esperados.',
+'- **Brilhante abaixo de 1200**: melhor lance que oferece a peça movida (2 pontos ou mais), mesmo já ganhando. De 1200 para cima nada mudou.',
+'- **Ótimo** logo depois de um erro grande do rival e **Perdeu chance** quando a resposta não aproveita o erro.',
+'- Medido em 16 partidas revisadas no Chess.com, que não ficam no repositório por serem particulares. Resultado em `docs/architecture/MOTOR_DE_CONHECIMENTO.md` (D10).',
+'','## O que mudou na v10 e por quê','',
 '- **Sacrifício a partir de 2 pontos** (`sacMin`): qualidade e peça por peão entram. A v9 pedia 3 e perdia 11...Ca4 de Fischer e 26.Dxd4+ de Kasparov.',
 '- **Material até a posição aquietar** (`matCurve`): segue a linha do motor em vez de olhar só o lance seguinte. Dama que volta com garfo dois lances depois deixa de contar (`regain`).',
 '- **"Já estava ganho" pela melhor alternativa** ao lance jogado, não pela melhor linha. Sem alternativa medida, não há brilhante.',

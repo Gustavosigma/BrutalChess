@@ -9,7 +9,7 @@ O que está aqui como "feito" está no código; o resto é projeto.
 |---|---|---|
 | Motor | Stockfish 18 WASM no aparelho (completo no PC, leve no celular) | feito |
 | Orquestrador | `evalBounded` em `dev/index.full.html`: base, aprofundar, lances-chave, 2ª e 3ª opções | feito |
-| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v11 |
+| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v12 |
 | Memória local | `EVDB` (IndexedDB `bc-evc`, versão 2) | feito |
 | Base inicial | aberturas já avaliadas, geradas por script | adiada: quase não acelera (D7) |
 | Memória compartilhada | Worker próprio + D1 | projeto (Fase 4) |
@@ -42,9 +42,9 @@ Hoje a mesma partida dá sempre o mesmo resultado, e a memória só é confiáve
 - "Já estava ganho" é julgado pela melhor alternativa ao lance jogado (≥ 80%). Sem alternativa medida, não há brilhante.
 - Lance único só vale se a posição depois for de igualdade ou melhor; único lance legal nunca vale.
 
-### D4. Perdeu chance (feito)
-Havia vitória na mesa (chance ≥ 67%), dada pelo lance anterior do rival ou já grande (≥ 75%), e ela sumiu (< 66%) sem a posição ficar perdida (≥ 30%). Se ficou perdida, é capivarada.
-Limites tirados de 3 revisões do Chess.com: são aproximação nossa, não a regra deles.
+### D4. Perdeu chance (refeito na v12)
+O rival acabou de errar (perdeu ≥ 0,10 de pontos esperados), quem joga estava pelo menos em 0,45 e a resposta devolve ≥ 0,10. Se a posição fica bem pior do que antes do erro do rival (mais de 0,25), é erro ou capivarada.
+A regra antiga pedia vitória na mesa; nas revisões do Chess.com o selo aparece também em vantagens menores.
 
 ### D5. Memória local (feito)
 Passou de 20 mil registros: saem os menos usados até 17 mil. Nunca apaga tudo. Resultados da versão anterior continuam valendo.
@@ -71,6 +71,26 @@ Regras continuam mandando no material e na evidência; um modelo pequeno, se um 
 A curva de pontos esperados era plana demais para rating baixo e ritmo rápido (fator 0,60 e 0,85): erro virava imprecisão. Agora 0,80 e 0,95.
 Nas 3 revisões do Chess.com (182 lances): erro, capivarada e chance perdida apontados pelos dois, 18 → 23; só por um deles, 10 → 4; classe idêntica 119 → 124. Entre 0,75 e 0,80 o resultado muda pouco; a partir de 0,85 surge um Ótimo falso.
 Limite: são só 3 partidas, todas de rating baixo. Das 58 diferenças que sobram, boa parte é Melhor contra Excelente, quando os dois motores preferem lances de valor igual.
+
+### D10. Escala e regras do Chess.com (feito, v12)
+Comparação lance a lance com 16 partidas revisadas no Chess.com (1.089 lances com selo), todas de rating abaixo de 1000. As partidas são particulares e não ficam no repositório.
+
+| | v11 | v12 |
+|---|---|---|
+| Selo idêntico | 58,1% | 68,0% |
+| Juntando Melhor e Excelente | 68,6% | 79,1% |
+| Brilhante: iguais / só nosso / só deles | 1 / 2 / 11 | 9 / 0 / 3 |
+| Ótimo | 20 / 7 / 34 | 33 / 9 / 21 |
+| Perdeu chance | 29 / 11 / 34 | 46 / 13 / 17 |
+| Erro | 36 / 39 / 70 | 45 / 16 / 61 |
+| Capivarada | 32 / 29 / 24 | 44 / 28 / 12 |
+| Imprecisão | 27 / 77 / 27 | 31 / 41 / 23 |
+
+- Escala: os limites deles (0,02 / 0,05 / 0,10 / 0,20) batem com os nossos. O que diferia era a avaliação, que nas revisões deles cresce mais rápido entre 200 e 500 cp. `epCp` converte a nossa.
+- Brilhante abaixo de 1200: basta o melhor lance (ou perda ≤ 0,01) oferecer a peça movida por 2 pontos ou mais, com posição não inferior. Vale mesmo já ganhando ou se o material volta por tática. De 1200 para cima, e sem rating, continua a regra de D3.
+- Ótimo: logo depois de um erro grande do rival, basta a segunda opção perder 0,05.
+- Gabarito de partidas famosas: 12 de 15, 0 falso, igual à v11.
+- Limites: as regras foram ajustadas nessas mesmas partidas, então o número real em partidas novas tende a ser menor. As três partidas mais antigas não ganharam nem perderam selo idêntico (124 de 181). Falta comparar partidas acima de 1200; o corte em 1200 é estimativa. Em posição perdida, 16 lances que chamamos de Excelente saem como Erro no Chess.com e a causa não foi achada.
 
 ## Ordem
 

@@ -1,6 +1,6 @@
-# Bench do classificador — antes (8577b03, v9) × depois (v11)
+# Bench do classificador — antes (8577b03, v9) × depois (v12)
 
-Gerado por `tests/analysis/bench/bench.js` em 2026-12-25 00:50 UTC. Mesmas avaliações para as duas versões (`evals.json`, Stockfish 18 NNUE, pipeline da Revisão: MultiPV 2 em tudo + MultiPV 3 nas críticas, profundidade-alvo 20).
+Gerado por `tests/analysis/bench/bench.js` em 2026-12-25 01:49 UTC. Mesmas avaliações para as duas versões (`evals.json`, Stockfish 18 NNUE, pipeline da Revisão: MultiPV 2 em tudo + MultiPV 3 nas críticas, profundidade-alvo 20).
 Partidas, fontes e rótulos: `games.json` (cada rótulo cita a anotação publicada). Lances sem rótulo não entram em precisão/recall.
 
 ## Brilhante: precisão / recall / F1 (só lances rotulados)
@@ -27,7 +27,7 @@ Partidas, fontes e rótulos: `games.json` (cada rótulo cita a anotação public
 | kasparov | 24.Rxd4 | pos | fonte: !! 'the rook sacrifice' | brilliant | brilliant |
 | kasparov | 25.Re7+ | pos | fonte: !! | great | brilliant |
 | kasparov | 26.Qxd4+ | pos | fonte: ! 'sacrifices a knight' | great | brilliant |
-| kasparov | 30...Qc4 | – | sem rótulo | brilliant | best |
+| kasparov | 30...Qc4 | – | sem rótulo | brilliant | brilliant |
 | rotlewi | 22...Rxc3 | pos | fonte: !! 'sacrifices to remove the knight' | best | brilliant |
 | rotlewi | 23...Rd2 | pos | fonte: !! 'sacrificing a rook in addition to the queen' | best | brilliant |
 | lasker_thomas | 11.Qxh7+ | pos | fonte: !! (queen sacrifice and king hunt) | best | brilliant |
@@ -42,15 +42,15 @@ Partidas, fontes e rótulos: `games.json` (cada rótulo cita a anotação public
 | Classe | Antes | Depois |
 |---|---|---|
 | book | 92 | 93 |
-| good | 38 | 36 |
-| best | 221 | 208 |
-| excellent | 30 | 31 |
-| inaccuracy | 19 | 21 |
-| mistake | 20 | 21 |
-| great | 28 | 27 |
-| blunder | 13 | 11 |
-| brilliant | 5 | 18 |
-| miss | 3 | 3 |
+| good | 38 | 30 |
+| best | 221 | 205 |
+| excellent | 30 | 39 |
+| inaccuracy | 19 | 17 |
+| mistake | 20 | 16 |
+| great | 28 | 29 |
+| blunder | 13 | 17 |
+| brilliant | 5 | 19 |
+| miss | 3 | 4 |
 
 ## Complicado e Perdeu chance (todas as partidas) e Brilhante nas partidas da API (sem rótulo)
 
@@ -58,25 +58,39 @@ Não há rótulo público lance a lance para essas classes: a API do Chess.com n
 
 | Partida | Lance | Antes → depois | Ameaça | Perda PE |
 |---|---|---|---|---|
-| immortal | 19.e5 | inaccuracy → Perdeu chance | – | 0.053 |
-| evergreen | 17.Nf6+ | blunder → Perdeu chance | – | 0.293 |
-| karol | 6...d6 | inaccuracy → Perdeu chance | – | 0.079 |
-| acc1 | 6...Qe7 | blunder → Perdeu chance | – | 0.312 |
-| acc1 | 8.O-O | miss → Perdeu chance | – | 0.195 |
-| acc2 | 19...Nd3 | blunder → Perdeu chance | – | 0.342 |
-| acc3 | 10...h5 | miss → Perdeu chance | – | 0.356 |
-| acc4 | 15.Bxf7+ | tricky → Complicado | fork | 0.045 |
-| acc6 | 17.Qe3 | best → Brilhante | – | 0.000 |
-| acc7 | 12...e4 | good → Perdeu chance | – | 0.064 |
-| acc7 | 22.Re3 | blunder → Perdeu chance | – | 0.278 |
-| acc7 | 32.Kg2 | blunder → Perdeu chance | – | 0.293 |
-| acc7 | 35.Kf2 | mistake → Perdeu chance | – | 0.226 |
-| acc8 | 22.Nxd4 | great → Brilhante | – | 0.000 |
-| acc9 | 26.Qc3 | inaccuracy → Perdeu chance | – | 0.095 |
-| acc12 | 21.b3 | inaccuracy → Perdeu chance | – | 0.053 |
-| acc12 | 29.Qd2 | mistake → Perdeu chance | – | 0.126 |
-| acc12 | 37.Kg3 | miss → Perdeu chance | – | 0.157 |
-| acc13 | 11.Nfd2 | miss → Perdeu chance | – | 0.113 |
+| immortal | 18...Bxg1 | miss → Perdeu chance | – | 0.279 |
+| immortal | 19.e5 | inaccuracy → Perdeu chance | – | 0.121 |
+| lasker_thomas | 9...Bb7 | miss → Perdeu chance | – | 0.128 |
+| karol | 6...d6 | inaccuracy → Perdeu chance | – | 0.135 |
+| acc1 | 3.Nc3 | inaccuracy → Perdeu chance | – | 0.109 |
+| acc1 | 6...Qe7 | blunder → Perdeu chance | – | 0.471 |
+| acc1 | 8.O-O | miss → Perdeu chance | – | 0.343 |
+| acc1 | 16.Bxf6+ | best → Brilhante | – | 0.000 |
+| acc2 | 20.Qh5+ | miss → Perdeu chance | – | 0.452 |
+| acc2 | 22.Re7+ | great → Brilhante | – | 0.000 |
+| acc2 | 31.Qg3+ | miss → Perdeu chance | – | 0.217 |
+| acc2 | 32...Raf8 | mistake → Perdeu chance | – | 0.296 |
+| acc2 | 33.Rxf2 | good → Perdeu chance | – | 0.126 |
+| acc3 | 8...Qe6+ | inaccuracy → Perdeu chance | – | 0.199 |
+| acc3 | 10.h3 | blunder → Perdeu chance | – | 0.498 |
+| acc3 | 10...h5 | miss → Perdeu chance | – | 0.540 |
+| acc3 | 11.g4 | miss → Perdeu chance | – | 0.535 |
+| acc3 | 11...hxg4 | inaccuracy → Perdeu chance | – | 0.215 |
+| acc4 | 15.Bxf7+ | tricky → Complicado | fork | 0.096 |
+| acc5 | 17.Bxg7 | best → Brilhante | – | 0.000 |
+| acc6 | 23.Rc8+ | best → Brilhante | – | 0.000 |
+| acc7 | 12...e4 | good → Perdeu chance | – | 0.151 |
+| acc7 | 14...Bxf2+ | best → Brilhante | – | 0.000 |
+| acc7 | 32...h5 | miss → Perdeu chance | – | 0.411 |
+| acc9 | 26.Qc3 | inaccuracy → Perdeu chance | – | 0.138 |
+| acc9 | 33...Rbb8 | miss → Perdeu chance | – | 0.278 |
+| acc12 | 21.b3 | inaccuracy → Perdeu chance | – | 0.112 |
+| acc12 | 23.Bf1 | inaccuracy → Perdeu chance | – | 0.150 |
+| acc12 | 29.Qd2 | mistake → Perdeu chance | – | 0.237 |
+| acc12 | 37.Kg3 | miss → Perdeu chance | – | 0.279 |
+| acc13 | 11.Nfd2 | miss → Perdeu chance | – | 0.152 |
+| acc13 | 26...Rf7 | mistake → Perdeu chance | – | 0.201 |
+| acc13 | 27.Bxc6 | miss → Perdeu chance | – | 0.138 |
 
 ## Precisão × Chess.com (CAPS2 oficial da API pública)
 
@@ -103,6 +117,13 @@ Não há rótulo público lance a lance para essas classes: a API do Chess.com n
 | acc12 | 3449/2873 | 77.8 / 74.5 | 85.3 / 83.1 | 85.3 / 83.1 |
 | acc13 | 2872/3450 | 80.1 / 85.3 | 80.8 / 85.5 | 80.8 / 85.5 |
 | karol | 279/296 | 69.6 / 87.7 | 65.9 / 90.1 | 65.9 / 90.1 |
+
+## O que mudou na v12 e por quê
+
+- **Escala da avaliação** (`epCp`): a nossa avaliação é convertida para a escala das revisões do Chess.com antes de virar pontos esperados.
+- **Brilhante abaixo de 1200**: melhor lance que oferece a peça movida (2 pontos ou mais), mesmo já ganhando. De 1200 para cima nada mudou.
+- **Ótimo** logo depois de um erro grande do rival e **Perdeu chance** quando a resposta não aproveita o erro.
+- Medido em 16 partidas revisadas no Chess.com, que não ficam no repositório por serem particulares. Resultado em `docs/architecture/MOTOR_DE_CONHECIMENTO.md` (D10).
 
 ## O que mudou na v10 e por quê
 
