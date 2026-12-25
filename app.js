@@ -2867,9 +2867,7 @@ const SHM={WAIT:1200,off:0,SQ:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvw
  /* em quarentena fica só na memória da sessão; conferida vai também para a do aparelho */
  fill(D,L,keep){const B=EVBUD.sf18;for(const x of L){const nodes={f:B.fast,d:B.deep,c:B.crit}[x.t]||x.v.nd||B.fast,k=evKey('sf18',SF18.C,nodes,/\d/.test(x.t)?'alt'+x.t+'|'+B.alt:'',posKey(D.fens[x.i]));EVC.set(k,x.v);if(keep)EVDB.put(k,x.v)}},
  text(D,K){return[SHM.cfg(),K.m,...[...D._k].sort((a,b)=>parseInt(a[0])-parseInt(b[0])||(a[0]<b[0]?-1:1)).map(([id,v])=>SHM.enc(id,v))].join('\n')},
- /* avisa uma única vez, na primeira partida compartilhada */
- tell(){try{if(localStorage.getItem('bc_memoria_aviso'))return;localStorage.setItem('bc_memoria_aviso','1');toast('Análise compartilhada','Os lances ajudam outros jogadores, sem nomes. Para desligar: Seus dados.','info')}catch(e){}},
- async send(D){try{const K=await SHM.key(D);if(!K||!D._k||!SHM.on())return false;const r=await SHM.net('/g',{body:SHM.text(D,K),wait:8000});if(r&&r.ok)SHM.tell();return !!(r&&r.ok)}catch(e){return false}finally{delete D._k}},
+ async send(D){try{const K=await SHM.key(D);if(!K||!D._k||!SHM.on())return false;const r=await SHM.net('/g',{body:SHM.text(D,K),wait:8000});return !!(r&&r.ok)}catch(e){return false}finally{delete D._k}},
  /* conferente (memoria/conferir.js): refaz a partida inteira */
  async audit(m,v,engs){try{const c=new Chess(),D={fens:[c.fen()],moves:[]};for(const u of SHM.mvs(m)){const x=c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});if(!x)return false;D.moves.push(x);D.fens.push(c.fen())}
   const L=SHM.parse(D,v);return !!L&&await SHM.redo(D,L,engs,()=>false)}catch(e){return false}}};
