@@ -504,3 +504,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 25/12 11:39 Conferência automática da memória compartilhada pelo GitHub (`.github/workflows/memoria.yml`, de hora em hora).
 - 25/12 11:48 Memória compartilhada ligada para todos, sem pedir permissão (aviso único, texto de privacidade e opção de desligar).
 - 25/12 12:48 Memória compartilhada informada só na Privacidade; saiu o aviso da primeira partida.
+- 25/12 12:50 Começo da partida refeito: sem tela por cima, peças e barras deslizam para o lugar em ~0,4 s (`entra`; antes ~1,6 s). Teste `tests/partida/duelo.js`.
