@@ -8750,12 +8750,14 @@ const pName=c=>{const D=AN.data,n=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Branc
  calculateExpectedPoints(avaliação, rating, ritmo) → 0..1: quantos pontos quem joga espera fazer naquela posição.
  A avaliação vem na perspectiva de quem joga ({cp} ou {m}); mate a favor = 1, mate contra = 0.
  Curva logística, monotônica e limitada a [0,1]: PE = 1/(1+e^(−k·v)), v = epCp(cp), k = 0,00368208 × fator de rating.
- 0,00368208 é a curva de win% do Lichess (+100 cp ≈ 59%). Fator de rating: 0,80 (≤1200) → 1,00 (≥2400): quem tem rating menor converte vantagem com menos regularidade.
+ 0,00368208 é a curva de win% do Lichess (+100 cp ≈ 59%). Fator de rating (v13): 0,80 (≤900) → 1,50 (1800) → 2,00 (2200) → 2,15 (≥3000): quanto maior o rating, mais a mesma queda na avaliação custa.
+ Medido com as avaliações do próprio Chess.com em 34 partidas: a inclinação que melhor explica os selos deles vai de 0,003 (até 1000) a 0,0055 (1850) e 0,0075 a 0,008 (acima de 2000).
  v12 (25/12): epCp converte a avaliação do nosso Stockfish para a escala das revisões do Chess.com, que cresce mais rápido entre 200 e 500 cp (uma peça a mais: nossa ~320, deles ~640).
  A tabela é a mediana de 929 lances comparados, suavizada. Com ela o ritmo deixou de fazer diferença e os fatores ficaram todos em 1 (EPMODE continua como ponto de ajuste).
  É uma aproximação própria e documentada; a fórmula do Chess.com não é pública. */
 const EPK0=0.00368208,EPMODE={bullet:1,blitz:1,rapid:1,classical:1,daily:1};
-const epRF=r=>{r=+r;if(!isFinite(r)||r<=0)r=1500;return Math.max(.8,Math.min(1,.8+.2*(r-1200)/1200))};
+const EPRX=[900,1800,2200,3000],EPRY=[.8,1.5,2,2.15];
+const epRF=r=>{r=+r;if(!isFinite(r)||r<=0)r=1500;if(r<=EPRX[0])return EPRY[0];let i=1;while(i<EPRX.length-1&&r>EPRX[i])i++;return EPRY[i-1]+(Math.min(r,EPRX[i])-EPRX[i-1])*(EPRY[i]-EPRY[i-1])/(EPRX[i]-EPRX[i-1])};
 const EPX=[0,60,85,120,150,200,255,320,380,470,540,620,780,1120,4000],EPY=[0,60,90,137,182,258,440,635,762,900,958,995,1065,1145,2000];
 const epCp=cp=>{const a=Math.abs(cp);let i=1;while(i<EPX.length-1&&a>EPX[i])i++;const y=EPY[i-1]+(Math.min(a,4000)-EPX[i-1])*(EPY[i]-EPY[i-1])/(EPX[i]-EPX[i-1]);return cp<0?-y:y};
 function calculateExpectedPoints(evaluation,playerRating,gameMode){const e=evaluation||{};
@@ -8767,19 +8769,19 @@ const epS=(e,side,r,mode)=>calculateExpectedPoints(povE(e,side),r,mode);
 /* ritmo pela tag TimeControl do PGN (base + 40×incremento, como Lichess/Chess.com). Sem tag: rápida */
 function gameMode(H){const t=String((H&&H.TimeControl)||'').trim(),ev=String((H&&H.Event)||'');if(/^\d+\/\d+$/.test(t)||/daily|correspond/i.test(ev))return 'daily';const m=t.match(/^(\d+)(?:\+(\d+))?$/);if(!m)return 'rapid';const x=+m[1]+40*(+m[2]||0);return x<180?'bullet':x<600?'blitz':x<1800?'rapid':'classical'}
 /* Classificação V2 por perda de PE (limite superior incluso, faixas sem sobreposição):
- Melhor = lance do motor, lance da mesma busca com perda ≤ bestTol, ou perda zero (como o 0,00 do Chess.com) · Excelente ≤0,02 · Bom ≤0,05 · Imprecisão ≤0,10 · Erro ≤0,20 · Capivarada >0,20.
+ Melhor = lance do motor, lance da mesma busca com perda ≤ bestTol, ou perda zero (como o 0,00 do Chess.com) · Excelente ≤0,02 · Bom ≤0,05 · Imprecisão ≤0,10 · Erro ≤0,20 · Capivarada >0,20 (até 0,40 sem perder material na linha do motor: Erro).
  Brilhante tem duas regras, porque o Chess.com é mais generoso com quem está começando. Abaixo de giveElo (1200): melhor lance, ou quase, que deixa a própria peça ser tomada com ganho de 2 pontos ou mais (f.give),
  mesmo que o material volte por tática ou que a posição já estivesse ganha. De 1200 para cima, ou sem rating, vale a regra completa:
  Precedência: Teoria → Brilhante → Ótimo → Perdeu chance → faixas acima → Complicado (só sobre Bom/Imprecisão). Brilhante exige sacrifício real (nunca lance de rei; em xeque só a peça entregue pelo próprio lance),
  que ainda falta quando a posição aquieta na linha do motor, ou que o adversário recusa (sk), a partir de 2 pontos (qualidade e peça por peão contam; só peão, não). A posição depois não pode ser inferior (PE ≥ brMin = 0,45;
- com lance único, ≥ 0,50) e a partida não podia já estar ganha SEM ele: isso é julgado pela melhor alternativa ao lance jogado (sem alternativa medida, não há brilhante).
+ com lance único, ≥ 0,50; medida na escala sem rating). Peão que captura e deixa outra peça atacada é troca de golpes, não oferta e a partida não podia já estar ganha SEM ele: isso é julgado pela melhor alternativa ao lance jogado (sem alternativa medida, não há brilhante).
  Ótimo: a segunda opção perde ≥ greatGap; logo depois de um erro grande do rival basta greatGap2. Perdeu chance: o rival acabou de errar (≥ missPrev) e a resposta devolve ≥ missLoss,
  sem ficar bem pior do que antes do erro dele (missBack; aí é erro ou capivarada). Sem avaliação antes ou depois do lance, a classe é null: nenhum selo.
  Complicado (Tricky do Chess.com, dez/2026) é APROXIMAÇÃO: a regra deles depende de quantos jogadores do rating achariam o lance, dado que não temos. Lance que entrega mate forçado (antes não havia) é capivarada (erro se já estava perdido, PE<0,05).
- Teoria: posição da base de aberturas do Lichess, perda ≤0,05, não é mate e não vem logo após erro do rival. */
+ Teoria: posição da base de aberturas do Lichess, perda ≤ 8 pontos de chance de vitória (sem rating, para a teoria não mudar com a força de quem joga), não é mate e não vem logo após erro do rival. */
 /* versão do classificador (CLS_VERSION; subir a cada mudança de regra): classes guardadas no Raio-X (XC) só são reaproveitadas se foram feitas por esta versão */
-const CLS_VERSION=12,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
-const CLV2={bestTol:0,exc:.02,good:.05,inacc:.10,mist:.20,greatGap:.15,brConf:.45,missPrev:.10,missLoss:.10,missFrom:.45,missBack:.25,greatAfter:.15,greatGap2:.05,greatMin:.39,giveElo:1200,giveMin:2,bookMax:.05,trkGap:.15,trkGap3:.10,brMin:.45,sacMin:2};
+const CLS_VERSION=13,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
+const CLV2={bestTol:0,exc:.02,good:.05,inacc:.10,mist:.20,blunMat:.40,greatGap:.12,brConf:.45,missPrev:.10,missLoss:.10,missFrom:.45,missBack:.25,greatAfter:.15,greatGap2:.05,greatMin:.39,giveElo:1200,giveMin:2,bookMax:8,trkGap:.15,trkGap3:.10,brMin:.45,sacMin:2};
 const clsLoss=(l,best,C=CLV2)=>best?'best':l<=C.exc?'excellent':l<=C.good?'good':l<=C.inacc?'inaccuracy':l<=C.mist?'mistake':'blunder';
 /* confiança do brilhante (0..1): tamanho do sacrifício, proximidade do melhor lance, se era lance único, e como fica a posição depois */
 const brConf=(sac,best,l,tol,gap,after)=>.3*Math.min(1,sac/5)+.3*(best?1:Math.max(0,1-l/tol))+.2*(gap==null?.5:Math.max(0,Math.min(1,gap/.15)))+.2*Math.max(0,Math.min(1,(after-.5)/.3));
@@ -8803,14 +8805,17 @@ function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc
   const before=P(E.e),aN=P(N.e),isBest=eb||(!!LL&&before-P(LL.e)<=C.bestTol),after=isBest?Math.max(aN,before):aN;
   const l=Math.max(0,before-after);loss[i]=l;const bestC=isBest||l<=C.bestTol; /* Melhor = lance do motor, empate com ele, ou lance sem perda nenhuma (a posição seguinte vale o mesmo ou mais) */
   const mt=e=>!!(e&&e.m!=null&&(side==='w'?e.m>0:e.m<0)),second=L[1]?P(L[1].e):null,gap=second!=null?before-second:null;
-  const won=WPS(E.e,side)>=80,alt=eb?L[1]&&L[1].e:E.e,/* melhor alternativa ao lance jogado: "já estava ganho sem ele?" */won2=won&&!(alt&&WPS(alt,side)<80),tolB=C.exc+.02*Math.max(0,Math.min(1,(2400-(+rt||1500))/1800));
+  const won=WPS(E.e,side)>=80,alt=eb?L[1]&&L[1].e:E.e,/* melhor alternativa ao lance jogado: "já estava ganho sem ele?" */won2=won&&!(alt&&WPS(alt,side)<80),
+   afW=Math.max(WPS(N.e,side),isBest?WPS(E.e,side):0)/100,/* posição depois, sem rating: o que é "não inferior" não muda com a força de quem joga */tolB=C.exc+.02*Math.max(0,Math.min(1,(2400-(+rt||1500))/1800));
   const pl=loss[i-1]||0,nov=+rt>0&&+rt<C.giveElo;let c,cf=0;
   const mA=e=>!!(e&&(e.m!=null?(side==='w'?e.m<0:e.m>0):(side==='w'?e.cp<=-10000:e.cp>=10000))),allowM=!isBest&&!mA(E.e)&&mA(N.e);
-  if(f.book&&!f.mate&&l<=C.bookMax&&!['mistake','blunder','miss'].includes(cls[i-1]))c='book';
-  else if(!nov&&!f.recap&&!f.mate&&f.p!=='k'&&(isBest||l<=tolB)&&after>=C.brMin&&!won2&&f.n>1&&!(gap!=null&&gap>=.2&&after<.5)&&f.sac>=C.sacMin&&f.sk&&(cf=brConf(f.sac,isBest,l,tolB,gap,after))>=C.brConf)c='brilliant';
+  if(f.book&&!f.mate&&WPS(E.e,side)-WPS(N.e,side)<=C.bookMax&&!['mistake','blunder','miss'].includes(cls[i-1]))c='book';
+  else if(!nov&&!(f.p==='p'&&f.x)&&!f.recap&&!f.mate&&f.p!=='k'&&(isBest||l<=tolB)&&afW>=C.brMin&&!won2&&f.n>1&&!(gap!=null&&gap>=.2&&afW<.5)&&f.sac>=C.sacMin&&f.sk&&(cf=brConf(f.sac,isBest,l,tolB,gap,after))>=C.brConf)c='brilliant';
   else if(nov&&!f.recap&&!f.mate&&f.p!=='k'&&(isBest||l<=.01)&&after>=C.brMin&&f.n>1&&f.give>=C.giveMin){c='brilliant';cf=.5}
   else if(bestC&&gap!=null&&gap>=(pl>=C.greatAfter?C.greatGap2:C.greatGap)&&(!won||pl>=C.greatAfter||!won2&&gap>=.25)&&second<.9&&after>=C.greatMin&&!f.recap&&!f.mate&&f.n>2)c='great';
   else{c=clsLoss(l,bestC,C);
+   /* perda grande só de posição, sem perder material na linha do motor: erro (blunMat) */
+   if(c==='blunder'&&l<=C.blunMat&&f.lm===0)c='mistake';
    /* Perdeu chance: o rival errou e a resposta não aproveita */
    if(pl>=C.missPrev&&l>=C.missLoss&&before>=C.missFrom&&i>0&&hasEv(evs[i-1])&&after>=P(evs[i-1].e)-C.missBack)c='miss';
    if(allowM&&c!=='blunder')c=before>=.05?'blunder':'mistake';
@@ -8893,12 +8898,15 @@ function trkThreat(fen,mv){const c=new Chess(fen),m=c.move({from:mv.from,to:mv.t
  if(!chk)for(const x of t.moves())if(x.slice(-1)==='#')return 'mate';return 0}
 /* atributos por lance (puros; book = 0/1 por lance, decidido fora: base local + explorer). Os caros são preguiçosos (só calculados se a regra precisar). */
 function clsFeats(fens,moves,evs,book){return moves.map((mv,i)=>{const f={u:mv.from+mv.to+(mv.promotion||''),c:mv.color,p:mv.piece,book:book&&book[i]?1:0,recap:i>0&&moves[i-1].captured&&moves[i-1].to===mv.to?1:0,mate:/#/.test(mv.san||'')?1:0,x:mv.captured?CVAL[mv.captured]:0};
- const pv=evs&&evs[i+1]&&evs[i+1].lines&&evs[i+1].lines[0]&&evs[i+1].lines[0].pv;let s,nl,fc,sk,th,gv;
+ const pv=evs&&evs[i+1]&&evs[i+1].lines&&evs[i+1].lines[0]&&evs[i+1].lines[0].pv;let s,nl,fc,sk,th,gv,lm;
  /* em xeque o lance é resposta forçada: material que cai depois (garfo, espeto) já estava perdido, não é sacrifício. Só conta a peça entregue pelo próprio lance (sacInfo).
     Fora do xeque também vale a linha do motor (pvSac); a continuação da partida só entra se não houver linha do motor (até a v4 entrava sempre: uma resposta ruim do rival criava "sacrifício") */
  Object.defineProperty(f,'sac',{get:()=>s??(s=new Chess(fens[i]).in_check()?sacInfo(fens[i],mv):Math.max(sacInfo(fens[i],mv),leftHang(fens[i],mv),pv&&pv.length?pvSac(fens[i],mv,pv):pvSac(fens[i],mv,moves.slice(i+1,i+7).map(x=>x.from+x.to+(x.promotion||'')))))});
  Object.defineProperty(f,'sk',{get:()=>sk??(sk=sacKeep(fens[i],mv,pv))});Object.defineProperty(f,'thr',{get:()=>th??(th=trkThreat(fens[i],mv))});
- Object.defineProperty(f,'give',{get:()=>gv??(gv=giveInfo(fens[i],mv))});Object.defineProperty(f,'fc',{get:()=>fc??(fc=mv.captured&&seeSq(fens[i],mv.to)>=2?1:0)});Object.defineProperty(f,'n',{get:()=>nl??(nl=new Chess(fens[i]).moves().length)});return f})}
+ Object.defineProperty(f,'lm',{get:()=>lm??(lm=losesMat(fens[i],mv,pv))});Object.defineProperty(f,'give',{get:()=>gv??(gv=giveInfo(fens[i],mv))});Object.defineProperty(f,'fc',{get:()=>fc??(fc=mv.captured&&seeSq(fens[i],mv.to)>=2?1:0)});Object.defineProperty(f,'n',{get:()=>nl??(nl=new Chess(fens[i]).moves().length)});return f})}
+/* o lance perde material? Segue a linha do motor e olha o saldo depois de 4 e de 6 meios-lances, contando o que o próprio lance capturou. Sem linha: 1 (na dúvida, vale a perda) */
+function losesMat(fen,mv,pv){if(!pv||!pv.length)return 1;const sg=mv.color==='w'?1:-1,b0=matB(fen)*sg,c=new Chess(fen);if(!c.move({from:mv.from,to:mv.to,promotion:mv.promotion}))return 1;let at4=null,d=0;
+ for(let k=0;k<Math.min(6,pv.length);k++){if(!c.move({from:pv[k].slice(0,2),to:pv[k].slice(2,4),promotion:pv[k][4]}))break;d=matB(c.fen())*sg-b0;if(k===3)at4=d}return d<0||(at4!=null&&at4<0)?1:0}
 /* oferta à primeira vista: quanto o adversário ganha capturando já a peça que se moveu (SEE), menos o que o lance capturou. Não desconta o que volta por tática depois.
    Contra rei e peões, sem peça do rival, é simplificação do final e não conta */
 function giveInfo(fen,mv){const c=new Chess(fen),m=c.move({from:mv.from,to:mv.to,promotion:mv.promotion});if(!m||m.piece==='p'||m.promotion||c.in_checkmate())return 0;const f2=c.fen(),b=f2.split(' ')[0];

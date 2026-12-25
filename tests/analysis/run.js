@@ -88,7 +88,7 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
   out.rating=[EP({cp:200},800),EP({cp:200},1500),EP({cp:200},2400),EP({cp:0},800)-EP({cp:-300},800),EP({cp:0},2400)-EP({cp:-300},2400)];
   out.modes=['60+0','180+2','600','1800+30','1/86400','',undefined,'300+3','900+10'].map(t=>[t,gm({TimeControl:t})]);
   out.mode5=[EP({cp:200},1500,'bullet'),EP({cp:200},1500,'blitz'),EP({cp:200},1500,'rapid'),EP({cp:200},1500,'classical'),EP({cp:200},1500,'daily')];
-  out.neutral=[-60,-30,0,30,60].map(c=>Math.abs(EP({cp:c},2400,'rapid')*100-WPL({cp:c})));out.piece=[EP({cp:320},2400,'rapid')*100,WPL({cp:320})];
+  out.neutral=[-60,-30,0,30,60].map(c=>Math.abs(EP({cp:c},900+900*2/7,'rapid')*100-WPL({cp:c})));/* fator 1 fica entre 900 (0,80) e 1800 (1,50) */out.piece=[EP({cp:320},900+900*2/7,'rapid')*100,WPL({cp:320})];
   out.junk=[EP(null,NaN),EP({cp:'x'},-5),EP({},1e9)];
   return out});
  add('U1','PE monotônico e limitado a [0,1] (8 ratings × 6 ritmos, −3000..+3000 cp)','monotônico e 0≤PE≤1',`monotônico=${U.mono}, limitado=${U.bound}, PE(0)=${U.mid}`,U.mono&&U.bound&&U.mid===.5,{cls:'–',ev:'−30,00..+30,00',persp:'quem joga'});
@@ -97,7 +97,7 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
  add('U4','Faixas da Classificação V2 nos limites e sem sobreposição','limite superior incluso; 1 faixa por perda',U.bounds.map(x=>x[0]+'→'+x[2]).join(', ')+`; sobreposições=${U.overlap}`,U.bounds.every(x=>x[1]===x[2])&&U.overlap===0,{cls:'todas'});
  add('U5','Rating: curva mais plana para rating menor','PE(+2)800<1500<2400 e perda 0→−3 menor no 800',U.rating.map(x=>x.toFixed(4)).join(' / '),U.rating[0]<U.rating[1]&&U.rating[1]<U.rating[2]&&U.rating[3]<U.rating[4]);
  add('U6','Ritmo pela tag TimeControl','60+0 bullet, 180+2 blitz, 600 rápida, 1800+30 clássica, 1/86400 diária, vazio rápida',U.modes.map(x=>`${x[0]}→${x[1]}`).join(', '),JSON.stringify(U.modes.map(x=>x[1]))===JSON.stringify(['bullet','blitz','rapid','classical','daily','rapid','rapid','blitz','rapid']));
- add('U7','Ritmo não muda a curva; perto da igualdade ela é a do Lichess e uma peça a mais pesa mais (v12)','5 ritmos iguais; até ±0,60 diferença <1e-9; +3,20 acima do Lichess',U.mode5.map(x=>x.toFixed(4)).join(' / ')+' · dif. máx '+Math.max(...U.neutral).toExponential(1)+' · +3,20: '+U.piece.map(x=>x.toFixed(1)).join(' contra '),U.mode5.every(x=>x===U.mode5[0])&&Math.max(...U.neutral)<1e-9&&U.piece[0]>U.piece[1]+5);
+ add('U7','Ritmo não muda a curva; com fator 1 e perto da igualdade ela é a do Lichess, e uma peça a mais pesa mais','5 ritmos iguais; até ±0,60 diferença <1e-9; +3,20 acima do Lichess',U.mode5.map(x=>x.toFixed(4)).join(' / ')+' · dif. máx '+Math.max(...U.neutral).toExponential(1)+' · +3,20: '+U.piece.map(x=>x.toFixed(1)).join(' contra '),U.mode5.every(x=>x===U.mode5[0])&&Math.max(...U.neutral)<1e-9&&U.piece[0]>U.piece[1]+5);
  add('U8','Entradas inválidas não quebram','número entre 0 e 1',U.junk.join(' / '),U.junk.every(x=>x>=0&&x<=1));
 
  /* ---------- unidade: detectores (avaliações sintéticas, regras exatas) ---------- */

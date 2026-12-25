@@ -110,5 +110,19 @@ const TE=(l2,l3)=>[{e:{cp:50},best:'a1a2',lines:[{e:{cp:50},pv:['a1a2']},{e:{cp:
 {const w=p=>one([f({c:'b',u:'h7h6'}),f({u:'a1a2'})],[{e:{cp:p},lines:[]},{e:{cp:250},best:'a1a2',lines:[{e:{cp:250},pv:['a1a2']},{e:{cp:190},pv:['b1b2']}]},{e:{cp:250},lines:[]}],{w:700,b:700}).cls[1];
  t('G1','depois de erro grande do rival, o melhor lance é Ótimo',w(0)==='great',w(0));
  t('G2','sem erro do rival, a mesma diferença é só Melhor',w(245)==='best',w(245))}
+/* ---- v13: cobrança por rating, teoria e perda sem material ---- */
+{const w=r=>A.epS({cp:60},'w',r)-A.epS({cp:-60},'w',r),v=[400,900,1300,1800,2200,3000,3500].map(w);
+ t('P1','a mesma queda custa mais quanto maior o rating',v.every((x,i)=>!i||x>=v[i-1])&&v[6]>2*v[0],v.map(x=>x.toFixed(3)).join(' '))}
+{const w=r=>one([f({book:1,u:'b1b2'})],[{e:{cp:30},best:'a1a2',lines:[{e:{cp:30},pv:['a1a2']}]},{e:{cp:-20},lines:[]}],{w:r,b:r}).cls[0];
+ t('P2','lance de teoria é teoria em qualquer rating',w(500)==='book'&&w(3000)==='book',w(500)+' '+w(3000))}
+{const w=(lm,a)=>one([f({u:'b1b2',lm})],[{e:{cp:0},best:'a1a2',lines:[{e:{cp:0},pv:['a1a2']}]},{e:{cp:a},lines:[]}],{w:1500,b:1500}).cls[0];
+ t('P3','perda grande sem perder material é erro; perdendo, é capivarada',w(0,-240)==='mistake'&&w(1,-240)==='blunder',w(0,-240)+' '+w(1,-240));
+ t('P4','partida jogada fora de uma vez é capivarada mesmo sem perder material',w(0,-900)==='blunder',w(0,-900))}
+{const fen='4k3/8/8/3p4/8/8/4P3/3QK3 w - - 0 1',P=play(['Qxd5'],fen);
+ const F=A.feats(P.fens,P.moves,[{},{lines:[{pv:['e8e7']}]}],[0])[0];
+ t('P5','ganhar um peão não é perder material',F.lm===0,F.lm);
+ const r='4k3/8/3r4/8/8/8/4P3/3QK3 w - - 0 1',Q=play(['Qd5'],r),H=A.feats(Q.fens,Q.moves,[{},{lines:[{pv:['d6d5']}]}],[0])[0];t('P6','deixar a dama é perder material',H.lm===1,H.lm)}
+{const w=(p,x)=>one([f({sac:5,p,x})],[{e:{cp:60},best:'a1a2',lines:[{e:{cp:60},pv:['a1a2']},{e:{cp:-60},pv:['b1b2']}]},{e:{cp:60},lines:[]}],{w:2000,b:2000}).cls[0];
+ t('P7','peão que captura deixando outra peça atacada é troca de golpes, não brilhante',w('n',0)==='brilliant'&&w('p',3)!=='brilliant',w('n',0)+' '+w('p',3))}
 t('V1','CLS_VERSION subiu (≥5): classes antigas do Raio-X são recalculadas',A.CLSV>=5,A.CLSV);
 const pass=R.filter(Boolean).length;console.log(`\n${pass}/${R.length} passaram (classificador puro, Node)`);process.exit(pass===R.length?0:1);
