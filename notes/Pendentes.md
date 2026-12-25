@@ -220,3 +220,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 24/12 Revisar o site inteiro (PC e celular, tela a tela; perfil com bugs corrigidos)
 - [x] 24/12 12:37 Feed "porcaria, gigantesco, ícones feios": só a atividade da própria pessoa, lista compacta, sem peça/avatar, Perfil igual
 - [x] 24/12 12:47 Bots: retratos muito grandes, tortos e fora do centro; ao falar, cara séria
+- [x] 24/12 17:24 Análise: ler no ChatGPT os motores 2, 3 e 4, pedir as próximas partes no 4 e absorver
+- [x] 24/12 17:24 Análise: corrigir os erros de precisão achados na auditoria (brilhante, selo sem avaliação, chance perdida, memória, celular, servidor)
+- [ ] Análise, próximas fases: gabarito maior com negativos difíceis; base inicial de aberturas; memória compartilhada (Worker + D1, com quarentena); medir em celular real. Plano em `docs/architecture/MOTOR_DE_CONHECIMENTO.md`

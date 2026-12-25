@@ -1,8 +1,8 @@
 /* Bench do classificador (sem motor: usa evals.json gerado por collect.js com Stockfish 18 NNUE).
-   Roda a versão ANTES (commit BASE, padrão c12c506) e a ATUAL sobre as MESMAS avaliações e escreve tests/analysis/BENCH.md.
+   Roda a versão ANTES (commit BASE, padrão 8577b03) e a ATUAL sobre as MESMAS avaliações e escreve tests/analysis/BENCH.md.
    Uso: node tests/analysis/bench/bench.js   [BASE=<commit>] */
 const fs=require('fs'),path=require('path');const {loadCls,Chess}=require('./cls.js');
-const BASE=process.env.BASE||'c12c506';
+const BASE=process.env.BASE||'8577b03';
 const G=require('./games.json').games,A=require('./acc_games.json').games,EV=JSON.parse(fs.readFileSync(path.join(__dirname,'evals.json'),'utf8'));
 const V={antes:loadCls({git:BASE}),depois:loadCls()};
 const VALS={p:1,n:3,b:3,r:5,q:9,k:0};
@@ -46,15 +46,16 @@ md.push('','## Precisão × Chess.com (CAPS2 oficial da API pública)','','| Gru
 for(const [nm,fl] of [['todos',x=>1],['rating < 1000',x=>x.r[0]<1000],['rating ≥ 2500',x=>x.r[0]>=2500]]){const a=accStat(out.antes.accs,fl),b=accStat(out.depois.accs,fl);if(a&&b)md.push(`| ${nm} | ${a.n} | ${f1(a.mae)} (${a.bias>=0?'+':''}${f1(a.bias)}) | ${f1(b.mae)} (${b.bias>=0?'+':''}${f1(b.bias)}) | ${a.gt10} | ${b.gt10} |`)}
 md.push('','| Partida | Ratings | Chess.com B/P | Antes B/P | Depois B/P |','|---|---|---|---|---|');
 out.depois.accs.forEach((x,j)=>{const a=out.antes.accs[j];md.push(`| ${x.id} | ${x.r.join('/')} | ${x.cc.map(f1).join(' / ')} | ${a.br.map(f1).join(' / ')} | ${x.br.map(f1).join(' / ')} |`)});
-md.push('','## O que mudou no Brilhante (v4 → v5) e por quê','',
-'- **Sacrifício depois da melhor resposta** (`sacKeep`): a peça oferecida tem que continuar en prise depois da melhor resposta do motor (recusa) ou, se for tomada, o material não pode voltar no nosso lance seguinte. Troca e combinação de recuperação imediata deixam de contar.',
-'- **A resposta da partida não decide mais**: a v4 media o "sacrifício" também pela continuação jogada, então uma resposta ruim do rival criava brilhante (ex.: 13.Txd7 da Ópera: a melhor resposta, 13...Cxd7, deixa 14.Bxe7 recuperar; a partida seguiu 13...Txd7). Agora a continuação da partida só entra quando não há linha do motor.',
-'- **Peça deixada en prise** (`leftHang`): uma peça que já estava atacada, podia fugir para casa segura e foi deixada lá conta como oferta (17...Be6!! de Fischer). Sem saída segura não conta (peça presa não é sacrifício); em xeque nada conta.',
-'- **Posição não perdida depois** (PE ≥ 0,40; antes 0,48): 0,48 barrava sacrifícios corretos em posição igual (24.Txd4!! de Kasparov, PE 0,47).',
-'- Sem casos especiais por partida: as regras são as mesmas para todo lance.','',
+md.push('','## O que mudou na v10 e por quê','',
+'- **Sacrifício a partir de 2 pontos** (`sacMin`): qualidade e peça por peão entram. A v9 pedia 3 e perdia 11...Ca4 de Fischer e 26.Dxd4+ de Kasparov.',
+'- **Material até a posição aquietar** (`matCurve`): segue a linha do motor em vez de olhar só o lance seguinte. Dama que volta com garfo dois lances depois deixa de contar (`regain`).',
+'- **"Já estava ganho" pela melhor alternativa** ao lance jogado, não pela melhor linha. Sem alternativa medida, não há brilhante.',
+'- **Lance único pode ser brilhante**, desde que a posição depois não seja inferior. Único lance legal nunca é.',
+'- **Perdeu chance** exige vitória na mesa que sumiu sem a posição ficar perdida.',
+'- **Sem avaliação não há classe** (antes virava Melhor).','',
 '## Limites deste bench','',
 `- Amostra pequena: ${out.depois.tp+out.depois.fn} positivos rotulados. Precisão e recall têm intervalo largo; servem para ver regressões, não para afirmar paridade com o Chess.com.`,
-'- Os rótulos positivos são anotações humanas (Wikipedia), não a classificação do Chess.com, que não é pública lance a lance. Os FN que sobram são, em geral, discordância de definição: 18.Bd6 da Imortal é erro grave para o motor; 22.Df6+ vem com mate em 2 já garantido (posição decidida); 10.Cxb5 da Ópera entrega cavalo por 2 peões (sacrifício líquido <2); 19.e5 da Imortal perde 0,044 PE (não é o melhor nem quase).',
+'- Os rótulos positivos são anotações humanas (Wikipedia), não a classificação do Chess.com, que não é pública lance a lance. Os FN que sobram são, em geral, discordância de definição: 18.Bd6 da Imortal é erro grave para o motor; 19.e5 perde 0,044 PE (não é quase o melhor); 22.Df6+ vem com a partida já ganha sem ela.',
 '- Os negativos por regra (recaptura e troca) são verdade por definição; os outros negativos vêm de "?", "??" e "?!" publicados.',
 '- Brilhantes previstos **sem rótulo** (lista acima) não entram em precisão/recall. Vários têm "!" na fonte (11.Tg1 da Imortal, 30...Dc4 de Topalov), mas sem a palavra "sacrifício".');
 fs.writeFileSync(path.join(__dirname,'..','BENCH.md'),md.join('\n')+'\n');

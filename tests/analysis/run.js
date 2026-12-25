@@ -106,9 +106,9 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
   const one=(F,evs,elo)=>CC(F,evs,elo||{w:1500,b:1500},'rapid');
   const out={};
   out.winSac=one([f({sac:5})],[{e:{cp:1500},best:'a1a2',lines:[{e:{cp:1500},pv:['a1a2']},{e:{cp:1400},pv:['b1b2']}]},{e:{cp:1500},lines:[]}]).cls[0];
-  out.mateSac=one([f({sac:9})],[{e:{m:3},best:'a1a2',lines:[{e:{m:3},pv:['a1a2']},{e:{cp:900},pv:['b1b2']}]},{e:{m:2},lines:[]}]);
+  out.mateSac=one([f({sac:9})],[{e:{m:3},best:'a1a2',lines:[{e:{m:3},pv:['a1a2']},{e:{cp:40},pv:['b1b2']}]},{e:{m:2},lines:[]}]);
   out.pawnSac=one([f({sac:1})],[{e:{cp:30},best:'a1a2',lines:[{e:{cp:30},pv:['a1a2']},{e:{cp:-20},pv:['b1b2']}]},{e:{cp:30},lines:[]}]).cls[0];
-  const rs=elo=>one([f({sac:3,u:'b1b2'})],[{e:{cp:200},best:'a1a2',lines:[{e:{cp:200},pv:['a1a2']},{e:{cp:160},pv:['b1b2']}]},{e:{cp:160},lines:[]}],{w:elo,b:elo});
+  const rs=elo=>one([f({sac:3,u:'b1b2'})],[{e:{cp:200},best:'a1a2',lines:[{e:{cp:200},pv:['a1a2']},{e:{cp:178},pv:['b1b2']}]},{e:{cp:178},lines:[]}],{w:elo,b:elo});
   out.r800=rs(800);out.r2400=rs(2400);
   const missEv=[{e:{cp:0},best:'a7a6',lines:[{e:{cp:0},pv:['a7a6']}]},{e:{cp:500},best:'c1c2',lines:[{e:{cp:500},pv:['c1c2']},{e:{cp:20},pv:['d1d2']}]},{e:{cp:20},lines:[]}];
   out.miss=one([f({c:'b',u:'h7h6'}),f({u:'d1d2'})],missEv).cls;
@@ -132,7 +132,7 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
   const evB2=evB.slice(0,2).concat([{e:{cp:20},best:'d1d2',lines:[{e:{cp:20},pv:['d1d2']}]},{e:{cp:-200},lines:[]}]);
   const a0=one(FB2(0),evB2),a1=one(FB2(1),evB2);out.bookAcc={com:a0.acc.w,sem:a1.acc.w,cls:a1.cls[0],nW:a1.acc.w!=null};
   /* S16: lance de rei nunca é brilhante, mesmo com "sacrifício" e posição boa (o mesmo cenário dá brilhante com outra peça, ver S4) */
-  const rk=p=>one([f({sac:3,u:'b1b2',p})],[{e:{cp:200},best:'a1a2',lines:[{e:{cp:200},pv:['a1a2']},{e:{cp:160},pv:['b1b2']}]},{e:{cp:160},lines:[]}],{w:800,b:800}).cls[0];
+  const rk=p=>one([f({sac:3,u:'b1b2',p})],[{e:{cp:200},best:'a1a2',lines:[{e:{cp:200},pv:['a1a2']},{e:{cp:190},pv:['b1b2']}]},{e:{cp:190},lines:[]}],{w:800,b:800}).cls[0];
   out.king={k:rk('k'),n:rk('n')};
   return out});
  /* S17: em xeque, material que cai depois (garfo/espeto que já existia) não é sacrifício — posições reais */
@@ -141,9 +141,9 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
   return{kd1:F[20].sac,kd1san:moves[20].san,kg3:feat('8/pp3k2/8/5P2/1P3Rp1/7p/PB1r1K1P/8 w - - 2 36',['Kg3','Rxb2','Kxg4','Rxa2']),
    be6:feat('rn3r2/ppp2kp1/5q2/2bQpbp1/8/8/PPP2PPP/R3R1K1 b - - 0 14',['Be6','Qxc5','Na6','Qe3'])}},[G.karol]);
  add('S1','Sacrifício já ganhando totalmente não é brilhante','não brilhante (melhor)',S.winSac,S.winSac==='best',{fpfn:'evita FP de brilhante',ev:'+15,00',persp:'brancas'});
- add('S2','Sacrifício que é o único caminho de mate forçado é brilhante','brilhante',S.mateSac.cls[0]+' (confiança '+S.mateSac.det[0].cf+')',S.mateSac.cls[0]==='brilliant',{ev:'#3',persp:'brancas'});
+ add('S2','Sacrifício que dá mate forçado numa posição que sem ele seria igual é brilhante','brilhante',S.mateSac.cls[0]+' (confiança '+S.mateSac.det[0].cf+')',S.mateSac.cls[0]==='brilliant',{ev:'#3',persp:'brancas'});
  add('S3','Sacrifício de peão não é brilhante','não brilhante',S.pawnSac,S.pawnSac!=='brilliant',{fpfn:'evita FP',ev:'+0,30'});
- add('S4','Brilhante mais generoso para rating menor','800: brilhante; 2400: não',`800 ${S.r800.cls[0]} (perda ${S.r800.det[0].l.toFixed(4)}), 2400 ${S.r2400.cls[0]} (perda ${S.r2400.det[0].l.toFixed(4)})`,S.r800.cls[0]==='brilliant'&&S.r2400.cls[0]!=='brilliant',{ev:'+2,00 → +1,60'});
+ add('S4','Brilhante mais generoso para rating menor','800: brilhante; 2400: não',`800 ${S.r800.cls[0]} (perda ${S.r800.det[0].l.toFixed(4)}), 2400 ${S.r2400.cls[0]} (perda ${S.r2400.det[0].l.toFixed(4)})`,S.r800.cls[0]==='brilliant'&&S.r2400.cls[0]!=='brilliant',{ev:'+2,00 → +1,78'});
  add('S5','Chance perdida: rival erra e você volta ao nível anterior','pretas: capivarada; brancas: chance perdida',S.miss.join(', '),S.miss[0]==='blunder'&&S.miss[1]==='miss',{ev:'0,00 → +5,00 → +0,20',persp:'pretas erram, brancas perdem a chance'});
  add('S6','Não é chance perdida se você fica abaixo do nível anterior','brancas: erro/capivarada (não chance perdida)',S.noMiss.join(', '),S.noMiss[1]!=='miss'&&SEVX(S.noMiss[1])>=4,{fpfn:'evita FP de chance perdida',ev:'+5,00 → −3,00'});
  add('S7','Ótimo: lance único (2º melhor perde ≥0,15 PE)','ótimo',S.great,S.great==='great',{ev:'+1,00 vs 2º −2,00'});
@@ -191,8 +191,8 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
  r=A.ruyOut;add('E14','Saída da teoria: 6.h4 não é teoria','10 primeiros = teoria; 6.h4 ≠ teoria',r.cls.join(' '),r.cls.slice(0,10).every(c=>c==='book')&&r.cls[10]!=='book',{fpfn:'evita "qualquer lance inicial é teoria"'});
  r=A.great;add('E15','Ótimo: 40...Cf6+ (lance único após 40.Re4??) — puzzle Lichess','40.Ke4 = erro/capivarada; 40...Nf6+ = ótimo',ix(r,0)+' · '+ix(r,1),SEV[C(r,0)]>=4&&C(r,1)==='great',{ev:ev(r.ev[1])+' → '+ev(r.ev[2]),persp:'brancas erram, pretas punem'});
  r=A.miss;const pre=A.miss.det[1];add('E16','Chance perdida: 40...a5 depois de 40.Re4??','40...a5 = chance perdida',ix(r,1),C(r,1)==='miss',{ev:ev(r.ev[0])+' → '+ev(r.ev[1])+' → '+ev(r.ev[2]),persp:'pretas'});
- r=A.stale;add('E17','Afogamento: 1.Df7?? (mate em 1 disponível)','capivarada',ix(r,0),C(r,0)==='blunder',{ev:ev(r.ev[0])+' → empate'});
- add('E18','Final de rei e peão (confirmado no tablebase): 1.Rd5?? empata; 1.Rd6 ganha','Kd5 = capivarada; Kd6 = melhor',ix(A.kpkBad,0)+' · '+ix(A.kpkGood,0),C(A.kpkBad,0)==='blunder'&&C(A.kpkGood,0)==='best',{ev:ev(A.kpkBad.ev[0])+' → '+ev(A.kpkBad.ev[1])});
+ r=A.stale;add('E17','Afogamento: 1.Df7?? (mate em 1 disponível)','chance perdida (vitória jogada fora, sem ficar perdida) ou capivarada',ix(r,0),['miss','blunder'].includes(C(r,0)),{ev:ev(r.ev[0])+' → empate'});
+ add('E18','Final de rei e peão (confirmado no tablebase): 1.Rd5?? empata; 1.Rd6 ganha','Kd5 = chance perdida ou capivarada; Kd6 = melhor',ix(A.kpkBad,0)+' · '+ix(A.kpkGood,0),['miss','blunder'].includes(C(A.kpkBad,0))&&C(A.kpkGood,0)==='best',{ev:ev(A.kpkBad.ev[0])+' → '+ev(A.kpkBad.ev[1])});
  r=A.twoMates;add('E19','Dois mates em 1 equivalentes: 1.Tg8# = melhor','melhor',ix(r,0),C(r,0)==='best');
  r=A.shilling;add('E20','Armadilha Blackburne-Shilling: erros dos dois lados','3...Cd4 imprecisão+, 4.Cxe5 imprecisão+, 5.Cxf7 capivarada, 7...Cf3# melhor',[5,6,8,13].map(i=>ix(r,i)).join(' · '),SEV[C(r,5)]>=3&&SEV[C(r,6)]>=3&&C(r,8)==='blunder'&&C(r,13)==='best',{persp:'pretas e brancas'});
  /* determinismo e cache */

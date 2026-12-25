@@ -36,3 +36,13 @@ test('cache hits and misses are counted', async () => {
   await ev.get('native|1f|' + F); await ev.put('native|1f|' + F, { e: { cp: 1 } }); const v = await ev.get('native|1f|' + F.replace('2 3', '9 9'));
   assert.deepStrictEqual(v, { e: { cp: 1 } }); assert.strictEqual(w.hits, 1); assert.strictEqual(w.misses, 1); assert.strictEqual(j.stats.hits, 1);
 });
+
+test('review keys: base, 2nd/3rd option and node budgets never share a record; the old browser format never hits', async () => {
+  const { ev, keys } = mk(), P = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1';
+  const K = ['150000n|1pv|-', '350000n|1pv|-', '150000n|1pv|alt2|250000', '150000n|1pv|alt3|250000'].map(x => 'bc-eval-v6|native|native|' + x + '|' + P);
+  for (const [i, x] of K.entries()) await ev.put(x, { e: { cp: i } });
+  for (const [i, x] of K.entries()) assert.deepStrictEqual(await ev.get(x), { e: { cp: i } });
+  assert.strictEqual(new Set(keys).size, 4);
+  assert.ok(keys.every(x => x.startsWith(P + '|')));
+  assert.strictEqual(await ev.get('bc-eval-v5|native|native|150000n|1pv|' + P + '|alt2|250000'), null);
+});

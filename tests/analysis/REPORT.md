@@ -1,15 +1,15 @@
 # Bateria de testes — Revisão V2
 
-Gerado por `tests/analysis/run.js` em 2026-12-16 20:42 UTC · motor Stockfish 18 NNUE completo · profundidade 20 · 55/55 passaram.
+Gerado por `tests/analysis/run.js` em 2026-12-24 21:04 UTC · motor Stockfish 18 NNUE completo · profundidade 20 · 54/55 passaram.
 
-Tempo por partida (3 workers, este contêiner): Ópera 31.9s · Byrne×Fischer 44.4s.
+Tempo por partida (3 workers, este contêiner): Ópera 24.6s · Byrne×Fischer 63.7s.
 
 | # | Teste | Esperado | Obtido | Aval. | Perspectiva | FP/FN | Resultado |
 |---|---|---|---|---|---|---|---|
 | P1 | PGN: dois textos juntos nunca misturam cabeçalho de uma partida com lances de outra | sempre a 1ª partida inteira (cabeçalho e lances da mesma) | só karol: karol2150/e4 e5 Bc4/36 · karol+ópera: karol2150/e4 e5 Bc4/36 · ópera+karol: Paul Morphy/e4 e5 Nf3/33 · colados: Paul Morphy/e4 e5 Nf3/33 | – | – | – | ✅ passou |
 | P2 | PGN: contagem de partidas no texto | 1,1,2,3,2,1,1 | 1,1,2,3,2,1,1 | – | – | – | ✅ passou |
 | P3 | Revisão: colar PGN no início do campo com a partida antiga → analisa a colada | karol2150 (36 lances), campo só com a colada | antes Paul Morphy/e4 e5 Nf3/33 → depois karol2150/e4 e5 Bc4/36 (campo: "[Event \"Live Chess\"]") → colado no meio Paul Morphy/e4 e5 Nf3/33 | – | – | – | ✅ passou |
-| P4 | Revisão: duas partidas no campo → avisa e não analisa nenhuma ao acaso | não inicia; mensagem; botão do Raio-X | não iniciou=true · "O campo tem 2 partidas juntas. Deixe só a que você quer analisar (ou use o Raio-X para todas)." · Raio-X visível=true | – | – | – | ✅ passou |
+| P4 | Revisão: duas partidas no campo → avisa e não analisa nenhuma ao acaso | não inicia; mensagem; botão do Raio-X | não iniciou=true · "O campo tem 2 partidas. Escolha uma ou faça o Raio-X de todas." · Raio-X visível=true | – | – | – | ✅ passou |
 | P5 | Revisão: partida do Raio-X cancelada não deixa AN.xg velho para a próxima | AN.xg = null | null | – | – | – | ✅ passou |
 | U1 | PE monotônico e limitado a [0,1] (8 ratings × 6 ritmos, −3000..+3000 cp) | monotônico e 0≤PE≤1 | monotônico=true, limitado=true, PE(0)=0.5 | −30,00..+30,00 | quem joga | – | ✅ passou |
 | U2 | Mate e mate convertido | mate a favor=1, contra=0 | 1 / 0 / 1 / 0 / 1 | #3, #−2, ±100,00 | quem joga | – | ✅ passou |
@@ -20,9 +20,9 @@ Tempo por partida (3 workers, este contêiner): Ópera 31.9s · Byrne×Fischer 4
 | U7 | Ritmo muda a inclinação e a curva neutra é a do Lichess | bullet<blitz<rápida<clássica<diária; diferença p/ win% Lichess <1e-9 | 0.6226 / 0.6336 / 0.6432 / 0.6499 / 0.6539 · dif. máx 1.4e-14 | – | – | – | ✅ passou |
 | U8 | Entradas inválidas não quebram | número entre 0 e 1 | 0.5 / 0.5 / 0.5 | – | – | – | ✅ passou |
 | S1 | Sacrifício já ganhando totalmente não é brilhante | não brilhante (melhor) | best | +15,00 | brancas | evita FP de brilhante | ✅ passou |
-| S2 | Sacrifício que é o único caminho de mate forçado é brilhante | brilhante | brilliant (confiança 0.89) | #3 | brancas | – | ✅ passou |
+| S2 | Sacrifício que dá mate forçado numa posição que sem ele seria igual é brilhante | brilhante | brilliant (confiança 1) | #3 | brancas | – | ✅ passou |
 | S3 | Sacrifício de peão não é brilhante | não brilhante | best | +0,30 | – | evita FP | ✅ passou |
-| S4 | Brilhante mais generoso para rating menor | 800: brilhante; 2400: não | 800 brilliant (perda 0.0227), 2400 good (perda 0.0330) | +2,00 → +1,60 | – | – | ✅ passou |
+| S4 | Brilhante mais generoso para rating menor | 800: brilhante; 2400: não | 800 brilliant (perda 0.0124), 2400 excellent (perda 0.0180) | +2,00 → +1,78 | – | – | ✅ passou |
 | S5 | Chance perdida: rival erra e você volta ao nível anterior | pretas: capivarada; brancas: chance perdida | blunder, miss | 0,00 → +5,00 → +0,20 | pretas erram, brancas perdem a chance | – | ✅ passou |
 | S6 | Não é chance perdida se você fica abaixo do nível anterior | brancas: erro/capivarada (não chance perdida) | blunder, blunder | +5,00 → −3,00 | – | evita FP de chance perdida | ✅ passou |
 | S7 | Ótimo: lance único (2º melhor perde ≥0,15 PE) | ótimo | great | +1,00 vs 2º −2,00 | – | – | ✅ passou |
@@ -33,33 +33,33 @@ Tempo por partida (3 workers, este contêiner): Ópera 31.9s · Byrne×Fischer 4
 | S12 | Recaptura não é brilhante | não brilhante | best | – | – | evita FP | ✅ passou |
 | S13 | Perda medida depois da melhor resposta (sem viés a favor de quem jogou) | perda = PE(+0,30) − PE(−0,50) ≈ 0,06 (antes: ≈ 0,015 pela linha +0,10 do MultiPV); empate na busca = melhor | perda 0.0588 (inaccuracy); empatado: best | +0,30 → −0,50 | – | – | ✅ passou |
 | S14 | Perda zero conta como melhor (0,00 PE) | melhor | best | +0,40 → +0,40 | – | – | ✅ passou |
-| S16 | Lance de rei nunca é brilhante | rei: não brilhante; cavalo no mesmo cenário: brilhante | rei good · cavalo brilliant | – | – | evita FP de brilhante | ✅ passou |
+| S16 | Lance de rei nunca é brilhante | rei: não brilhante; cavalo no mesmo cenário: brilhante | rei excellent · cavalo brilliant | – | – | evita FP de brilhante | ✅ passou |
 | S17 | Em xeque, peça que cai por garfo/espeto não conta como sacrifício | 11.Kd1 (karol), 36.Kg3 e 14…Be6: sacrifício <2 | Kd1 0 · Kg3 0 · Be6 0 | – | – | evita FP de brilhante | ✅ passou |
-| S15 | Lance de teoria fica fora da precisão | precisão das brancas muda quando o 1º lance é teoria | com o lance: 52 · sem (teoria): 42 · classe book | 1º lance 0 perda, 2º perde muito | – | – | ✅ passou |
-| L1 | Nomes do Chess.com em português (Gafe, Perdeu chance, Teórico, Complicado) | Brilhante|Ótimo|Melhor|Excelente|Bom|Teórico|Imprecisão|Erro|Perdeu chance|Gafe|Complicado | Brilhante/Ótimo/Melhor/Excelente/Bom/Teórico/Imprecisão/Erro/Perdeu chance/Gafe/Complicado | – | – | – | ✅ passou |
+| S15 | Lance de teoria fica fora da precisão | precisão das brancas muda quando o 1º lance é teoria | com o lance: 45.1 · sem (teoria): 10.2 · classe book | 1º lance 0 perda, 2º perde muito | – | – | ✅ passou |
+| L1 | Nomes do Chess.com em português (Gafe, Perdeu chance, Teórico, Complicado) | Brilhante|Ótimo|Melhor|Excelente|Bom|Teórico|Imprecisão|Erro|Perdeu chance|Gafe|Complicado | Brilhante/Ótimo/Melhor/Excelente/Bom/Abertura/Imprecisão/Erro/Oportunidade perdida/Erro grave/Armadilha | – | – | – | ❌ falhou |
 | L2 | Códigos de 1 letra do Raio-X estáveis (classes antigas decodificam igual; tricky = k) | a=brilliant … j=blunder, k=tricky | a=brilliant b=great c=best d=excellent e=good f=book g=inaccuracy h=mistake i=miss j=blunder k=tricky | – | – | – | ✅ passou |
-| L3 | Ícone do Complicado carrega e a dica diz que é aproximação | imagem ok + title com "aproximação" | img=true · "Complicado (aproximação do …" | – | – | – | ✅ passou |
+| L3 | Ícone do Complicado carrega e a dica diz que é aproximação | imagem ok + title com "aproximação" | img=true · "Traiçoeiro (aproximação do …" | – | – | – | ✅ passou |
 | E1 | Motor da revisão é o Stockfish 18 com a rede NNUE completa | id name Stockfish 18 + nn-c288c895ea92 (rede grande) | id name Stockfish 18 WASM / info string NNUE evaluation using nn-c288c895ea92.nnue (125MiB, (102384, 1024, 15, 32, 1)) / info string NNUE evaluation using nn-37f18f62d772.nnue (6MiB, (22528, 128, 15, 32, 1)) / bestmove e2e4 ponder c7c5 | – | – | – | ✅ passou |
-| E2 | Ópera (Morphy 1858): 16.Db8+ brilhante (Wikipedia: "queen sacrifice"); 13.Txd7 não (a melhor resposta 13...Cxd7 deixa 14.Bxe7 recuperar: troca, não sacrifício) | 16.Qb8+ = brilhante; 13.Rxd7 ≠ brilhante | Rxd7 = best (perda PE 0.000, antes 0.867 → depois 0.867) · Qb8+ = brilliant (perda PE 0.000, antes 1.000 → depois 1.000, confiança 1) | +5.10 / #2 | brancas | – | ✅ passou |
-| E3 | Ópera: precisão (brancas ≥85 e acima das pretas) e erro só das pretas | brancas ≥85 > pretas; brancas sem erro/capivarada; pretas com ≥1 | brancas 98.7 · pretas 82.4 · erros brancas 0 · erros pretas 1 | – | – | – | ✅ passou |
+| E2 | Ópera (Morphy 1858): 16.Db8+ brilhante (Wikipedia: "queen sacrifice"); 13.Txd7 não (a melhor resposta 13...Cxd7 deixa 14.Bxe7 recuperar: troca, não sacrifício) | 16.Qb8+ = brilhante; 13.Rxd7 ≠ brilhante | Rxd7 = best (perda PE 0.000, antes 0.860 → depois 0.872) · Qb8+ = brilliant (perda PE 0.000, antes 1.000 → depois 1.000, confiança 1) | +4.92 / #2 | brancas | – | ✅ passou |
+| E3 | Ópera: precisão (brancas ≥85 e acima das pretas) e erro só das pretas | brancas ≥85 > pretas; brancas sem erro/capivarada; pretas com ≥1 | brancas 98.8 · pretas 79.7 · erros brancas 0 · erros pretas 1 | – | – | – | ✅ passou |
 | E4 | Ópera: mate e resposta forçada | 16...Cxb8 (único lance) e 17.Td8# = melhor | Nxb8 = best (perda PE 0.000, antes 0.000 → depois 0.000) · Rd8# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | pretas / brancas | – | ✅ passou |
-| E5 | Mate do Louco: 2.g4?? capivarada mesmo estando na base de aberturas | 2.g4 = capivarada; 2...Dh4# = melhor | g4 = blunder (perda PE 0.444, antes 0.444 → depois 0.000) · Qh4# = best (perda PE 0.000, antes 1.000 → depois 1.000) | -0.83 → #-1 | brancas erram | – | ✅ passou |
-| E6 | Mate do Pastor: 3...Cf6?? capivarada; 4.Dxf7# não é brilhante | 3...Nf6 = capivarada; 4.Qxf7# = melhor | Nf6 = blunder (perda PE 0.526, antes 0.526 → depois 0.000) · Qxf7# = best (perda PE 0.000, antes 1.000 → depois 1.000) | -0.39 → #1 | pretas erram | mate com captura de peão não é brilhante | ✅ passou |
-| E7 | Mate de Légal: 5.Cxe5!! brilhante, 5...Bxd1?? capivarada, 7.Cd5# melhor | brilhante / capivarada / melhor | Nxe5 = brilliant (perda PE 0.000, antes 0.637 → depois 0.637, confiança 0.7) · Bxd1 = blunder (perda PE 0.372, antes 0.372 → depois 0.000) · Nd5# = best (perda PE 0.000, antes 1.000 → depois 1.000) | +1.91 / +1.78 | – | – | ✅ passou |
-| E8 | Byrne × Fischer 1956: 17...Be6!! brilhante | 17...Be6 = brilhante | Be6 = brilliant (perda PE 0.000, antes 0.679 → depois 0.679, confiança 0.92) | -2.24 | pretas | – | ✅ passou |
-| E9 | Byrne × Fischer: Fischer (pretas) mais preciso | precisão pretas > brancas | brancas 90.3 · pretas 97.9 | – | – | – | ✅ passou |
-| E10 | Sacrifício incorreto 4.Bxf7+? não é brilhante | imprecisão/erro/capivarada | Bxf7+ = blunder (perda PE 0.257, antes 0.518 → depois 0.262) | +0.25 → -3.52 | – | evita FP de brilhante | ✅ passou |
-| E11 | Mesmo lance, rating 800 × 2400 | perda menor e classificação igual ou mais branda no 800 | 800: blunder (0.212) · 2400: blunder (0.308) | – | – | – | ✅ passou |
+| E5 | Mate do Louco: 2.g4?? capivarada mesmo estando na base de aberturas | 2.g4 = capivarada; 2...Dh4# = melhor | g4 = blunder (perda PE 0.460, antes 0.460 → depois 0.000) · Qh4# = best (perda PE 0.000, antes 1.000 → depois 1.000) | -0.60 → #-1 | brancas erram | – | ✅ passou |
+| E6 | Mate do Pastor: 3...Cf6?? capivarada; 4.Dxf7# não é brilhante | 3...Nf6 = capivarada; 4.Qxf7# = melhor | Nf6 = blunder (perda PE 0.525, antes 0.525 → depois 0.000) · Qxf7# = best (perda PE 0.000, antes 1.000 → depois 1.000) | -0.37 → #1 | pretas erram | mate com captura de peão não é brilhante | ✅ passou |
+| E7 | Mate de Légal: 5.Cxe5!! brilhante, 5...Bxd1?? capivarada, 7.Cd5# melhor | brilhante / capivarada / melhor | Nxe5 = brilliant (perda PE 0.000, antes 0.633 → depois 0.638, confiança 0.7) · Bxd1 = blunder (perda PE 0.362, antes 0.362 → depois 0.000) · Nd5# = best (perda PE 0.000, antes 1.000 → depois 1.000) | +1.85 / +1.92 | – | – | ✅ passou |
+| E8 | Byrne × Fischer 1956: 17...Be6!! brilhante | 17...Be6 = brilhante | Be6 = brilliant (perda PE 0.000, antes 0.660 → depois 0.660, confiança 0.91) | -1.98 | pretas | – | ✅ passou |
+| E9 | Byrne × Fischer: Fischer (pretas) mais preciso | precisão pretas > brancas | brancas 91.2 · pretas 98.1 | – | – | – | ✅ passou |
+| E10 | Sacrifício incorreto 4.Bxf7+? não é brilhante | imprecisão/erro/capivarada | Bxf7+ = blunder (perda PE 0.255, antes 0.522 → depois 0.267) | +0.30 → -3.42 | – | evita FP de brilhante | ✅ passou |
+| E11 | Mesmo lance, rating 800 × 2400 | perda menor e classificação igual ou mais branda no 800 | 800: blunder (0.210) · 2400: blunder (0.306) | – | – | – | ✅ passou |
 | E12 | Ruy Lopez (14 lances de teoria) = teoria | todos "teoria" | book book book book book book book book book book book book book book | – | – | – | ✅ passou |
 | E13 | Transposição 1.Cf3 d5 2.d4 Cf6 3.c4 e6 (posição de Gambito da Dama) = teoria | todos "teoria" | book book book book book book | – | – | – | ✅ passou |
 | E14 | Saída da teoria: 6.h4 não é teoria | 10 primeiros = teoria; 6.h4 ≠ teoria | book book book book book book book book book book inaccuracy | – | – | evita "qualquer lance inicial é teoria" | ✅ passou |
-| E15 | Ótimo: 40...Cf6+ (lance único após 40.Re4??) — puzzle Lichess | 40.Ke4 = erro/capivarada; 40...Nf6+ = ótimo | Ke4 = blunder (perda PE 0.516, antes 0.752 → depois 0.236) · Nf6+ = great (perda PE 0.000, antes 0.764 → depois 0.771) | -3.98 → -4.12 | brancas erram, pretas punem | – | ✅ passou |
-| E16 | Chance perdida: 40...a5 depois de 40.Re4?? | 40...a5 = chance perdida | a5 = miss (perda PE 0.516, antes 0.764 → depois 0.247) | +3.77 → -3.98 → +3.78 | pretas | – | ✅ passou |
-| E17 | Afogamento: 1.Df7?? (mate em 1 disponível) | capivarada | Qf7 = blunder (perda PE 0.500, antes 1.000 → depois 0.500) | #1 → empate | – | – | ✅ passou |
-| E18 | Final de rei e peão (confirmado no tablebase): 1.Rd5?? empata; 1.Rd6 ganha | Kd5 = capivarada; Kd6 = melhor | Kd5 = blunder (perda PE 0.497, antes 0.997 → depois 0.500) · Kd6 = best (perda PE 0.000, antes 0.815 → depois 0.822) | +19.83 → 0.00 | – | – | ✅ passou |
+| E15 | Ótimo: 40...Cf6+ (lance único após 40.Re4??) — puzzle Lichess | 40.Ke4 = erro/capivarada; 40...Nf6+ = ótimo | Ke4 = blunder (perda PE 0.527, antes 0.764 → depois 0.237) · Nf6+ = great (perda PE 0.000, antes 0.763 → depois 0.767) | -3.97 → -4.05 | brancas erram, pretas punem | – | ✅ passou |
+| E16 | Chance perdida: 40...a5 depois de 40.Re4?? | 40...a5 = chance perdida | a5 = miss (perda PE 0.509, antes 0.763 → depois 0.254) | +3.99 → -3.97 → +3.66 | pretas | – | ✅ passou |
+| E17 | Afogamento: 1.Df7?? (mate em 1 disponível) | chance perdida (vitória jogada fora, sem ficar perdida) ou capivarada | Qf7 = miss (perda PE 0.500, antes 1.000 → depois 0.500) | #1 → empate | – | – | ✅ passou |
+| E18 | Final de rei e peão (confirmado no tablebase): 1.Rd5?? empata; 1.Rd6 ganha | Kd5 = chance perdida ou capivarada; Kd6 = melhor | Kd5 = miss (perda PE 0.500, antes 1.000 → depois 0.500) · Kd6 = best (perda PE 0.000, antes 0.818 → depois 0.820) | #12 → 0.00 | – | – | ✅ passou |
 | E19 | Dois mates em 1 equivalentes: 1.Tg8# = melhor | melhor | Rg8# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | – | – | ✅ passou |
-| E20 | Armadilha Blackburne-Shilling: erros dos dois lados | 3...Cd4 imprecisão+, 4.Cxe5 imprecisão+, 5.Cxf7 capivarada, 7...Cf3# melhor | Nd4 = inaccuracy (perda PE 0.064, antes 0.482 → depois 0.418) · Nxe5 = mistake (perda PE 0.126, antes 0.582 → depois 0.456) · Nxf7 = blunder (perda PE 0.269, antes 0.460 → depois 0.190) · Nf3# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | pretas e brancas | – | ✅ passou |
-| E21 | Determinismo: mesma partida 2× com cache limpo | classificações e avaliações idênticas | idênticas=true (10.1s / 9.9s) | – | – | – | ✅ passou |
-| E22 | Cache persistente: 3ª rodada usa o cache | idêntica e ≥5× mais rápida | idêntica=true, 9.9s → 0.1s | – | – | – | ✅ passou |
+| E20 | Armadilha Blackburne-Shilling: erros dos dois lados | 3...Cd4 imprecisão+, 4.Cxe5 imprecisão+, 5.Cxf7 capivarada, 7...Cf3# melhor | Nd4 = inaccuracy (perda PE 0.069, antes 0.486 → depois 0.417) · Nxe5 = mistake (perda PE 0.123, antes 0.583 → depois 0.460) · Nxf7 = blunder (perda PE 0.242, antes 0.452 → depois 0.210) · Nf3# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | pretas e brancas | – | ✅ passou |
+| E21 | Determinismo: mesma partida 2× com cache limpo | classificações e avaliações idênticas | idênticas=true (10.7s / 10.3s) | – | – | – | ✅ passou |
+| E22 | Cache persistente: 3ª rodada usa o cache | idêntica e ≥5× mais rápida | idêntica=true, 10.3s → 0.1s | – | – | – | ✅ passou |
 
 Nenhum erro de JS na página.

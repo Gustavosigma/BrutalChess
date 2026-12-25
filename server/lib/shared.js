@@ -19,7 +19,7 @@ function extract(src) {
     one(/^const toW=/),
     one(/^const EXTRA=/), one(/^const fkey=/), one(/^const BOOK=/), one(/^const BOOKH=/), one(/^const h32=/), one(/^const isBook=/),
     upto(/^function pgnSplit\(/, /^\/\* feat_motor: análise determinística/),
-    upto(/^async function evOne\(/, /^const OFFQ=/),
+    upto(/^function posKey\(/, /^const OFFQ=/),
     upto(/^const EPK0=/, /^function recordGame\(/),
     'const ANL_OF=({\n' + upto(/^ of\(raw\)\{/, /^ async get\(url,txt\)/) + '\n}).of;',
   ].join('\n;\n');

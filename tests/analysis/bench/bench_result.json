@@ -1,44 +1,44 @@
 {
  "antes": {
-  "tp": 10,
+  "tp": 2,
   "fp": 0,
-  "fn": 5,
+  "fn": 13,
   "tn": 118,
   "P": 1,
-  "R": 0.6666666666666666,
-  "F1": 0.8,
+  "R": 0.13333333333333333,
+  "F1": 0.23529411764705882,
   "cnt": {
-   "book": 121,
-   "inaccuracy": 23,
-   "best": 180,
+   "book": 92,
    "good": 38,
+   "best": 221,
    "excellent": 30,
-   "mistake": 16,
-   "great": 30,
-   "brilliant": 14,
+   "inaccuracy": 19,
+   "mistake": 20,
+   "great": 28,
    "blunder": 13,
-   "miss": 4
+   "brilliant": 5,
+   "miss": 3
   }
  },
  "depois": {
-  "tp": 11,
+  "tp": 12,
   "fp": 0,
-  "fn": 4,
+  "fn": 3,
   "tn": 118,
   "P": 1,
-  "R": 0.7333333333333333,
-  "F1": 0.846153846153846,
+  "R": 0.8,
+  "F1": 0.888888888888889,
   "cnt": {
-   "book": 121,
-   "inaccuracy": 23,
-   "best": 178,
+   "book": 92,
    "good": 38,
+   "best": 210,
    "excellent": 30,
-   "mistake": 16,
-   "great": 28,
+   "inaccuracy": 18,
+   "mistake": 22,
    "brilliant": 18,
-   "blunder": 13,
-   "miss": 4
+   "blunder": 12,
+   "great": 26,
+   "miss": 3
   }
  }
 }
