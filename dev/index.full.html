@@ -7111,24 +7111,15 @@ const TIPS2={"o": ["Papo reto:", "Anota aí:", "Sem enrolação:", "Escuta o lob
 function hmNext(){const H=(S.botHist||[])[0];const B0=botById(H?H.b:(S.sugBot||'lia'));
  if(H&&H.r==='w'){const nx=BOTS.filter(b=>b.e>B0.e&&b.cat===B0.cat).sort((a,b)=>a.e-b.e)[0];if(nx)return{B:nx,k:'Próximo nível'}}
  return{B:B0,k:!H?'Primeira partida':H.r==='l'?'Revanche':H.r==='d'?'Desempate':'Jogar de novo'}}
-/* abertura da partida contra bot: uma faixa com os dois jogadores sobre fundo liso; depois ela abre, os retratos vão para o lugar deles e aparece o tabuleiro da própria partida. Um toque pula */
-document.addEventListener('click',e=>{if(e.target.closest('#startBot')&&!PL.local&&curView==='jogar')vsIntro(botById(PL.bot))},true);
-function vsIntro(B){if(!B||S.set.anim===false||document.documentElement.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('.vsx').forEach(x=>x.remove());
- const el=document.createElement('div'),c0=PL.c,q=x=>el.querySelector(x),t0=performance.now(),lado=(k,pic,n)=>`<section class="vsx-l ${k}"><span class="vsx-f">${pic}</span><b>${esc(n)}</b><small>&nbsp;</small></section>`;
- el.className='vsx';el.setAttribute('aria-hidden','true');el.innerHTML=`<i class="vsx-bg"></i><div class="vsx-c"><i class="vsx-h b"></i><i class="vsx-h a"></i>${lado('b',hmYou(),S.name||'Você')}${lado('a',bcBotPortrait(B.id).replace('loading="lazy"',''),B.n)}<svg class="vsx-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></div>`;document.body.append(el);
- let fim=0,T=0;const P=[],sai=()=>{if(fim)return;fim=1;clearTimeout(T);el.classList.add('out');const o={duration:460,easing:'cubic-bezier(.6,0,.15,1)',fill:'forwards'};
-  /* o retrato pousa no avatar da barra do jogador */
-  for(const[k,id]of[['a','#plTop'],['b','#plBot']]){const f=q('.'+k+' .vsx-f'),d=document.querySelector(id)?.firstElementChild,R=d&&d.getBoundingClientRect(),r=f.getBoundingClientRect(),ok=R&&R.width>20&&R.width<140&&R.top<innerHeight;
-   if(ok){d.style.visibility='hidden';P.push(d);f.animate([{transform:'none'},{transform:`translate(${R.left+R.width/2-r.left-r.width/2}px,${R.top+R.height/2-r.top-r.height/2}px) scale(${R.width/r.width})`}],o)}else f.animate([{opacity:1},{opacity:0}],{...o,duration:200});
-   for(const e of el.querySelectorAll('.vsx-l.'+k+'>:not(.vsx-f)'))e.animate([{opacity:1},{opacity:0}],{...o,duration:150});q('.vsx-h.'+k).animate([{transform:'none'},{transform:`translateX(${k==='a'?101:-101}%)`}],o)}
-  q('.vsx-x').animate([{opacity:1},{opacity:0}],{...o,duration:120});q('.vsx-bg').animate([{opacity:1},{opacity:0}],{...o,duration:340,easing:'ease-in-out'});
-  setTimeout(()=>{P.forEach(d=>d.style.visibility='');el.remove();dispatchEvent(new Event('vsxout'))},460)};
- /* sai depois de 1,1 s, com a partida nova no lugar; se ela demorar, sai em 2,4 s */
- let n=0,lk='';const ve=()=>{if(fim||!el.isConnected)return;const R=document.querySelector('#bPlay')?.getBoundingClientRect(),ok=PL.c&&PL.c!==c0&&R&&R.width>120,ky=ok?[R.left,R.top,R.width].map(Math.round).join():'';if(ok&&!el.dataset.ok){el.dataset.ok=1;const p=PL.you==='b';q('.a small').textContent=[B.e,p?'brancas':'pretas'].filter(Boolean).join(' · ');q('.b small').textContent=`Nível ${lvlOf(S.xp)} · ${p?'pretas':'brancas'}`}
-  n=ky&&ky===lk?n+1:0;lk=ky;const t=performance.now()-t0;if(n>3&&t>1100||t>2400)sai();else requestAnimationFrame(ve)};
- T=setTimeout(()=>snd('move'),180);el.addEventListener('pointerdown',sai);requestAnimationFrame(ve)}
+/* começo da partida: nada cobre a tela. As barras dos jogadores e as peças deslizam para o lugar, do centro para fora, em menos de meio segundo; já dá para jogar enquanto isso */
+const ENTRA=420;
+function entra(){if(S.set.anim===false||document.documentElement.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches)return 0;const g=PL.c;
+ requestAnimationFrame(()=>{const bd=$('#bPlay');if(PL.c!==g||!bd||!bd.animate||!bd.offsetWidth)return;const o={duration:300,easing:'cubic-bezier(.16,.84,.3,1)',fill:'backwards'},alto=bPlay.flip?'w':'b';
+  for(const[id,d]of[['#plTop',-10],['#plBot',10]])$(id)?.animate([{opacity:0,translate:`0 ${d}px`},{opacity:1,translate:'0 0'}],o);
+  for(const q in bPlay.els){const e=bPlay.els[q],p=e?.dataset.p;if(!p||p==='')continue;const cima=p[0]===alto;e.animate([{opacity:0,translate:`0 ${cima?-55:55}%`},{opacity:1,translate:'0 0'}],{...o,delay:Math.floor(Math.abs(q.charCodeAt(0)-100.5))*22+(p[1]==='P'?0:36)})}});
+ return ENTRA}
 function hmQuickGo(id){try{snd('click')}catch(e){}const lv=$('#playLive');if(PL.c&&!PL.over&&lv&&!lv.hidden){location.hash='jogar';return}
- PL.cup=null;PL.fr=null;PL.bot=id;vsIntro(botById(id));const was=curView==='jogar';location.hash='jogar';setTimeout(()=>{try{startGame(false)}catch(e){console.warn(e)}},was?0:160)}
+ PL.cup=null;PL.fr=null;PL.bot=id;const was=curView==='jogar';location.hash='jogar';setTimeout(()=>{try{startGame(false)}catch(e){console.warn(e)}},was?0:40)}
 const hmAgo=d=>{if(!d)return'';if(d===today())return'hoje';const y=new Date();y.setDate(y.getDate()-1);if(d===dkey(y))return'ontem';const p=String(d).split('-');return p.length===3?`${+p[2]}/${+p[1]}`:String(d)};
 /* ===== Treino de hoje: três posições resolvidas no próprio Início e um próximo passo.
    Ordem de escolha: puzzle do dia, erros das partidas da pessoa, tema mais fraco (só com amostra mínima, ver pzPonto) e, por fim, aula ou revisão ===== */
@@ -7680,7 +7671,7 @@ function startGame(local,fen,botId,youCol){BX.stop();PL.helps=0;bPlay.hide=false
  $('#playSetup').hidden=true;$('#playLive').hidden=false;document.body.classList.remove('pm-on','phub');if(typeof muxOpts==='function')muxOpts(false);if(typeof plSetupCls==='function')plSetupCls();$('#pUndo').hidden=!!PL.tc||!!PL.net;$('#pHint').hidden=!!PL.net;NET.drawP=0;netUI();window.scrollTo({top:0,behavior:'smooth'});
  if(['coach','bc-atlas','bc-nox'].includes(PL.bot)){const b=botById(PL.bot);playCoach.setWho(b.id,b.n)}else playCoach.setWho('pipo','Fenrir');
  PL.talkAt=-99;plPlayers();plUpdate();act();snd('start');coachPlay('start');setTimeout(()=>say('start','f'),350);
- if(!local){Eng.start();if(PL.c.turn()!==PL.you){/* com a abertura na tela, o bot só joga quando o tabuleiro aparece */const g=PL.c,go=()=>{if(PL.c===g&&!PL.over)botMove()};if(document.querySelector('.vsx:not(.out)'))addEventListener('vsxout',go,{once:true});else go()}}}
+ const espera=entra();if(!local){Eng.start();if(PL.c.turn()!==PL.you){/* o bot só joga depois que as peças pousam */const g=PL.c;setTimeout(()=>{if(PL.c===g&&!PL.over&&!PL.thinking&&!g.history().length)botMove()},espera)}}}
 let lastSec=-1;
 function clockTick(){if(PL.over||!PL.c)return;if(PL.paused){PL.last=performance.now();return}const now=performance.now(),dt=now-PL.last;PL.last=now;if(!PL.c.history().length)return;const s=PL.c.turn();PL.t[s]-=dt;
  const el=document.querySelector(`[data-clk="${s}"]`);if(el){const tx=fmtT(PL.t[s]),lo=PL.t[s]<10000;if(el.textContent!==tx)el.textContent=tx;if(el.classList.contains('low')!==lo)el.classList.toggle('low',lo)}
@@ -18071,22 +18062,6 @@ html body #playSetup>#botStage#botStage.fly{position:relative!important;z-index:
  .bh .bh-cv{margin:0 16px}.bh .bh-cv .bh-n{padding-right:0}
 }
 @media(max-width:700px) and (max-height:700px){.bh .bh-top{height:50px}.bh .bh-top .bh-q{top:3px}html body[data-view=jogar]:not(.phub):not(.pm-on):not(.bc-online-matching) #playSetup>#pMode{top:calc(3px + env(safe-area-inset-top,0px))}.bh .bh-b,.bh:not(.cus) .bh-b{min-height:84px}.bh-n .bh-t>b{font-size:20px}}
-/* Abertura da partida: faixa de dois tons com os jogadores; some abrindo para os lados */
-.vsx{position:fixed;inset:0;z-index:3000;overflow:hidden;cursor:pointer;touch-action:none;color:#f4efe6}
-.vsx.out{pointer-events:none}
-.vsx-bg{position:absolute;inset:0;background:#0d1217;animation:vxIn .16s ease-out both}
-.vsx-c{--f:clamp(104px,33vw,136px);position:absolute;left:0;right:0;top:50%;height:calc(var(--f) + 132px);margin-top:calc((var(--f) + 132px)/-2);display:flex;justify-content:center}
-.vsx-h{position:absolute;top:0;bottom:0;width:50%;background:#5b2a1d}.vsx-h.b{left:0;transform-origin:100% 50%}.vsx-h.a{right:0;background:#213a4c;transform-origin:0 50%}
-.vsx-h{animation:vxAb .34s cubic-bezier(.2,.8,.2,1) both}
-.vsx-l{position:relative;width:min(50%,240px);padding:28px 10px 0;box-sizing:border-box;text-align:center;animation:vxTx .38s cubic-bezier(.2,.8,.2,1) .12s both}
-.vsx-f{position:relative;display:block;width:var(--f);height:var(--f);margin:0 auto;border-radius:50%;overflow:hidden;background:#7c3e2c}.a>.vsx-f{background:#34566c}
-.vsx-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}.vsx-f .hd-i{position:absolute;inset:0;display:grid;place-items:center;font:800 calc(var(--f)*.42)/1 var(--wm);color:#f4efe6}
-.vsx-l b{display:block;margin-top:14px;font:700 19px/1.15 var(--wm);letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.vsx-l small{display:block;margin-top:5px;font:600 13.5px/1.2 var(--font);color:#f4efe6c4;font-variant-numeric:tabular-nums}
-.vsx-x{position:absolute;left:50%;top:calc(28px + var(--f)/2 - 13px);width:26px;height:26px;margin-left:-13px;fill:none;stroke:#f4efe6;stroke-width:3.4;stroke-linecap:round;animation:vxIn .2s ease-out .3s both}
-@keyframes vxAb{from{transform:scaleX(0)}}
-@keyframes vxIn{from{opacity:0}to{opacity:1}}
-@keyframes vxTx{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 </style>
 <style id="hz-pc">
 /* Início no PC: cartaz grande, puzzle do dia ao lado e uma fileira de blocos iguais embaixo */
