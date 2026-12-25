@@ -1,4 +1,4 @@
-/* Sua atividade na Início e no Perfil com um Firestore de mentira: só posts próprios, lista compacta, partida aberta na linha, comentários e menu.
+/* Sua atividade na Início e no Perfil com um Firestore de mentira: só posts próprios, cartões, partida aberta na linha, comentários e menu.
    Uso: NODE_PATH=$(npm root -g) node tests/inicio/feed.js [url] */
 const {chromium}=require('playwright'),BASE=process.argv[2]||'http://localhost:8080';
 const open=async(w,h,o={})=>{const b=await chromium.launch(),m=w<700,c=await b.newContext({viewport:{width:w,height:h},hasTouch:m,isMobile:m,deviceScaleFactor:o.s||1,serviceWorkers:'block'});
@@ -23,7 +23,7 @@ const go=async s=>{await p.evaluate(s=>document.querySelector(s).scrollIntoView(
 await go('#socFeed');await foto(1);
 const ids=await p.$$eval('#socFeed .fd-p',e=>e.map(x=>x.dataset.pid));ok('só posts próprios, marca repetida uma vez',ids.join()==='p10,p2,p4,p5',ids.join());
 ok('consulta só a própria conta',await p.evaluate(()=>W.filter(w=>w[0]==='/posts'&&w[1][0]==='a').every(w=>w[1][2].join()==='me')));
-const hs=await p.$$eval('#socFeed .fd-p',e=>e.map(x=>x.offsetHeight));ok('linhas compactas',Math.max(...hs)<=110,hs.join());
+const hs=await p.$$eval('#socFeed .fd-p',e=>e.map(x=>x.offsetHeight));ok('marcos compactos, brilhante em destaque',hs[0]<=110&&hs[3]<=110&&hs[1]>Math.max(hs[0],hs[2],hs[3])&&hs[1]<=(m?540:320),hs.join());ok('conta o que o brilhante fez',/entregou a dama e deu mate/.test(await txt(q('p2','.fd-c p'))));
 if(W>900)ok('amigos não cobre o feed',await p.evaluate(()=>{const a=document.querySelector('.hm-row').getBoundingClientRect(),f=document.querySelector('#socFeed').getBoundingClientRect();return a.left>=f.right&&[...document.querySelectorAll('#socSide>.sc-card')].filter(e=>e.offsetParent).length===1}));
 await click(q('p2','[data-ex]'));await p.waitForTimeout(1200);await go(q('p2','.fd-x'));await foto(2);ok('abre a partida no lance brilhante',!!await p.$(q('p2','.fd-x .fd-bd')));
 const n0=await txt(q('p2','.fd-st span'));await click(q('p2','[data-au]'));await p.waitForTimeout(1400);ok('reproduz',n0!==await txt(q('p2','.fd-st span')));

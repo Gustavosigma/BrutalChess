@@ -512,3 +512,7 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 25/12 13:38 PC: cartaz do Início, capa do Perfil, barra lateral e títulos menores; tabuleiro com folga e até 820 px; Análise centralizada (bloco "PC: medidas comuns").
 - 25/12 14:19 Modos: `VAR.porque` explica lance recusado (captura obrigatória, xeque...), vigia retoma partida parada (bot mudo) e `chk` online reenvia lance perdido. Testes `tests/variantes/prelance.js` e `prelance-online.js`. O travamento relatado não foi reproduzido.
 - 25/12 14:19 Começo da partida sem piscada: peças não somem e o tabuleiro não vira por cima delas (`entra`, `setFlip(f,seco)`).
+- 25/12 14:19 Modos: ícones trocados por cenas com as peças do tabuleiro (`VAR.CENA`, `VAR.cena`), sem degradê.
+- 25/12 14:19 Bots: some a linha que cortava o retrato na partida; expressão ao escolher (`bcHiM`), humor na partida (`BCJM`) e gesto (`BCGT`) por personagem.
+- 25/12 14:19 Feed em cartões: brilhante grande contando o que o lance fez (`brStory`), partida com placar e retrato, marcos com número.
+- 25/12 14:19 PC: painel de puzzles novo (faixa da fase por `dev/trilha_faixas.py`, vez em destaque, números) e capa do adversário com nome inteiro.

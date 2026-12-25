@@ -235,7 +235,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 25/12 13:38 PC: muita coisa ainda grande e sem harmonia no site
 - [x] 25/12 14:19 URGENTE: pre-move trava a partida nos modos (adversário joga e nada mais se move)
 - [x] 25/12 14:19 Tela pisca/sobrepõe ao começar partida
-- [ ] 25/12 14:19 Ícones dos modos ficaram com cara de IA
-- [ ] 25/12 14:19 Puzzles (tela) feia no PC; tela de escolher bot simples, aperfeiçoar; olhada geral no PC
-- [ ] 25/12 14:19 Feed simples/feio: maior, profissional, brilhante com arte especial
-- [ ] 25/12 14:19 Bots: retrato cortado dentro da partida; Denis, Saulo, Téo etc. com a mesma reação, dar personalidade própria
+- [x] 25/12 14:19 Ícones dos modos ficaram com cara de IA
+- [x] 25/12 14:19 Puzzles (tela) feia no PC; tela de escolher bot simples, aperfeiçoar; olhada geral no PC
+- [x] 25/12 14:19 Feed simples/feio: maior, profissional, brilhante com arte especial
+- [x] 25/12 14:19 Bots: retrato cortado dentro da partida; Denis, Saulo, Téo etc. com a mesma reação, dar personalidade própria
