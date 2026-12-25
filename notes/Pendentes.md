@@ -224,4 +224,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 24/12 17:24 Análise: corrigir os erros de precisão achados na auditoria (brilhante, selo sem avaliação, chance perdida, memória, celular, servidor)
 - [ ] Análise, próximas fases: gabarito maior com negativos difíceis; memória compartilhada (Worker + D1, com quarentena); medir em celular real. Plano em `docs/architecture/MOTOR_DE_CONHECIMENTO.md`
 
-- [ ] 24/12 22:05 Análise: Chess.com com teste grátis de 7 dias liberado para uso; ver no perfil quantos brilhantes ele fez, comparar as partidas com brilhantes e melhorar; seguir os passos do ChatGPT
+- [x] 24/12 22:05 Análise: Chess.com com teste grátis de 7 dias liberado para uso; ver no perfil quantos brilhantes ele fez, comparar as partidas com brilhantes e melhorar; seguir os passos do ChatGPT

@@ -33,7 +33,7 @@ const gc=play(['Nf3','Nf6','c4','g6','Nc3','Bg7','d4','O-O','Bf4','d5','Qb3','dx
  t('B4','17...Be6: melhor resposta 18.Dxc3 recusa a dama, que segue en prise → sacrifício mantido',A.sacKeep(gc.fens[i],gc.moves[i],['a3c3','b6c5','d4c5'])===1)}
 {const fen='4k3/8/8/8/8/8/3q4/R3K3 w - - 0 1';t('B5','em xeque nada conta como peça deixada (resposta forçada)',A.leftHang(fen,mv(fen,'Kf1'))===0||new Chess(fen).in_check()&&A.leftHang(fen,mv(fen,'Kxd2'))<=0)}
 {const base=[{e:{cp:200},best:'a1a2',lines:[{e:{cp:200},pv:['a1a2']},{e:{cp:190},pv:['b1b2']}]},{e:{cp:190},lines:[]}];
- const yes=one([f({sac:3,u:'b1b2'})],base,{w:800,b:800}).cls[0],no=one([f({sac:3,sk:0,u:'b1b2'})],base,{w:800,b:800}).cls[0];
+ const yes=one([f({sac:3,u:'b1b2'})],base,{w:1500,b:1500}).cls[0],no=one([f({sac:3,sk:0,u:'b1b2'})],base,{w:1500,b:1500}).cls[0];
  t('B6','mesmo cenário: brilhante só se o sacrifício continua depois da melhor resposta (sk)',yes==='brilliant'&&no!=='brilliant',`sk=1 ${yes} · sk=0 ${no}`)}
 {const r=one([f({sac:5,u:'a1a2'})],[{e:{cp:-900},best:'a1a2',lines:[{e:{cp:-900},pv:['a1a2']},{e:{cp:-1200},pv:['b1b2']}]},{e:{cp:-900},lines:[]}]).cls[0];
  t('B7','sacrifício em posição perdida não é brilhante',r!=='brilliant',r)}
@@ -96,5 +96,19 @@ const TE=(l2,l3)=>[{e:{cp:50},best:'a1a2',lines:[{e:{cp:50},pv:['a1a2']},{e:{cp:
 /* ---- Perdeu chance / versão ---- */
 {const ev=[{e:{cp:0},best:'a7a6',lines:[{e:{cp:0},pv:['a7a6']}]},{e:{cp:500},best:'c1c2',lines:[{e:{cp:500},pv:['c1c2']},{e:{cp:20},pv:['d1d2']}]},{e:{cp:20},lines:[]}];
  const r=one([f({c:'b',u:'h7h6'}),f({u:'d1d2'})],ev);t('M1','Perdeu chance: rival erra (0→+5) e você devolve (+0,2)',r.cls[1]==='miss',r.cls.join(','))}
+/* ---- v12: escala da avaliação, brilhante para rating baixo, Ótimo depois de erro ---- */
+{const xs=[];for(let c=-4000;c<=4000;c+=10)xs.push(A.epS({cp:c},'w',700,'rapid'));
+ t('E1','a conversão da avaliação só cresce e é simétrica',xs.every((x,i)=>!i||x>=xs[i-1])&&xs.every((x,i)=>Math.abs(x+xs[xs.length-1-i]-1)<1e-9));
+ t('E2','uma peça a mais vale mais que na escala crua',A.epS({cp:320},'w',2400,'rapid')>.9,A.epS({cp:320},'w',2400,'rapid').toFixed(3))}
+{/* torre em e1 vai a e5, onde o peão de d6 a toma */const fen='r5k1/5ppp/3p4/8/8/8/5PPP/4R1K1 w - - 0 1',P=play(['Re5'],fen),ln=c=>[{e:{cp:c},best:'e1e5',lines:[{e:{cp:c},pv:['e1e5']},{e:{cp:c-20},pv:['g1f1']}]},{e:{cp:c},lines:[]}];
+ const w=(c,r)=>{const ev=ln(c);return A.classifyCore(A.feats(P.fens,P.moves,ev,[0]),ev,{w:r,b:r},'rapid').cls[0]};
+ t('B21','rating 700: melhor lance que entrega a torre é brilhante, mesmo já ganhando',w(900,700)==='brilliant',w(900,700));
+ t('B22','rating 2000: em posição ganha continua não sendo',w(900,2000)!=='brilliant',w(900,2000));
+ t('B23','rating 700: em posição pior não é brilhante',w(-300,700)!=='brilliant',w(-300,700))}
+{const fen='r5k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1',P=play(['Re5'],fen),ev=[{e:{cp:300},best:'e1e5',lines:[{e:{cp:300},pv:['e1e5']},{e:{cp:280},pv:['g1f1']}]},{e:{cp:300},lines:[]}];
+ const c=A.classifyCore(A.feats(P.fens,P.moves,ev,[0]),ev,{w:700,b:700},'rapid').cls[0];t('B24','rating 700: sem peça oferecida não há brilhante',c!=='brilliant',c)}
+{const w=p=>one([f({c:'b',u:'h7h6'}),f({u:'a1a2'})],[{e:{cp:p},lines:[]},{e:{cp:250},best:'a1a2',lines:[{e:{cp:250},pv:['a1a2']},{e:{cp:190},pv:['b1b2']}]},{e:{cp:250},lines:[]}],{w:700,b:700}).cls[1];
+ t('G1','depois de erro grande do rival, o melhor lance é Ótimo',w(0)==='great',w(0));
+ t('G2','sem erro do rival, a mesma diferença é só Melhor',w(245)==='best',w(245))}
 t('V1','CLS_VERSION subiu (≥5): classes antigas do Raio-X são recalculadas',A.CLSV>=5,A.CLSV);
 const pass=R.filter(Boolean).length;console.log(`\n${pass}/${R.length} passaram (classificador puro, Node)`);process.exit(pass===R.length?0:1);
