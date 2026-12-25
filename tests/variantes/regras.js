@@ -1,0 +1,30 @@
+/* Regras dos modos criativos: contagem de lances (perft) contra números publicados, roque do 960, fins de cada modo e bot.
+   Uso: node tests/variantes/regras.js */
+const fs=require('fs'),path=require('path'),R=path.join(__dirname,'../..');
+const h=fs.readFileSync(R+'/dev/index.full.html','utf8'),src=process.env.VARJS?fs.readFileSync(process.env.VARJS,'utf8'):h.slice(h.indexOf('/* ===== VAR:BEGIN'),h.indexOf('/* ===== VAR:END'));
+const f960=/function fen960\(\)\{.*\n/.exec(h)[0],{VAR,VarChess}=new Function('rnd','Chess',f960+src+';return{VAR,VarChess}')(a=>a[Math.random()*a.length|0],null);
+let f=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)f++};
+const perft=(g,s,d)=>{const L=g._legal(s);if(d===1)return L.length;let n=0;for(const m of L)n+=perft(g,m.n,d-1);return n};
+const S=VAR.STD,P=[['colina',S,[20,400,8902,197281]],
+ ['960','r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1',[48,2039,97862]],
+ ['960','8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1',[14,191,2812,43238]],
+ ['960','bqnb1rkr/pp3ppp/3ppn2/2p5/5P2/P2P4/NPP1P1PP/BQ1BNRKR w KQkq - 2 9',[21,528,12189]],
+ ['960','2nnrbkr/p1qppppp/8/1ppb4/6PP/3PP3/PPP2P2/BQNNRBKR w KQkq - 1 9',[21,807,18002]],
+ ['atomico',S,[20,400,8902,197326]],['atomico','rn2kb1r/1pp1p2p/p2q1pp1/3P4/2P3b1/4PN2/PP3PPP/R2QKB1R b KQkq - 0 1',[40,1238,45237]],
+ ['perde',S.replace('KQkq','-'),[20,400,8067,153299]],['corrida',VAR.RACE,[21,421,11264]]];
+for(const[va,fen,N]of P){const g=new VarChess(va,fen),r=N.map((_,i)=>perft(g,g.st,i+1));ok(r.join()===N.join(),`${va}: ${r.join(' ')}${r.join()===N.join()?'':' (esperado '+N.join(' ')+')'}`)}
+const joga=(va,fen,ms)=>{const g=new VarChess(va,fen);for(const m of ms.split(' ').filter(Boolean))if(!g.move(m))throw Error(va+' '+m+' '+g.fen());return g};
+let g=joga('colina',S,'e4 e5 Ke2 Ke7 Ke3 Ke6 Kf3 a6 Kg4 a5');ok(!g.game_over(),'colina: segue sem rei no centro');
+g=new VarChess('colina','4k3/8/8/8/8/3K4/8/8 w - - 0 1');g.move({from:'d3',to:'d4'});ok(g.result()?.w==='w'&&!g.moves().length&&/#$/.test(g.history()[0]),'colina: rei no centro vence');
+g=joga('xeques',S,'e4 e5 Bc4 a6 Bxf7+ Kxf7 Qh5+ g6 Qxg6+');ok(g.result()?.w==='w'&&g.st.x[0]===3,'três xeques: o terceiro vence');g.undo();ok(!g.game_over()&&g.st.x[0]===2,'três xeques: desfazer devolve a conta');
+g=joga('atomico',S,'Nf3 a6 Ng5 a5 Nxf7');ok(g.result()?.w==='w'&&!g.get('e8')&&!g.get('f8')&&!g.get('f7')&&g.get('d8')&&g.get('e7'),'atômico: a explosão leva o rei e poupa peões');
+g=joga('perde',S.replace('KQkq','-'),'e3 b5');ok(g.moves().join()==='Bxb5','perde-ganha: capturar é obrigatório');
+g=new VarChess('perde','8/P7/8/8/8/8/8/7r w - - 0 1');ok(g.moves().includes('a8=K'),'perde-ganha: promove a rei');
+g=new VarChess('corrida','8/1k1K4/8/8/8/8/8/8 w - - 0 1');g.move({from:'d7',to:'d8'});ok(!g.game_over(),'corrida: as pretas têm um lance para igualar');g.move({from:'b7',to:'b8'});ok(g.result()?.w==='d','corrida: os dois chegam, empate');
+g=new VarChess('corrida','8/k7/3K4/8/8/8/8/8 b - - 0 1');g.move({from:'a7',to:'a8'});ok(g.result()?.w==='b','corrida: pretas chegam sozinhas');
+g=new VarChess('960','4k3/8/8/8/8/8/8/RK5R w KQ - 0 1');ok(g.dests('b1').includes('a1')&&g.dests('b1').includes('h1'),'960: tocar na torre faz o roque');const m=g.move({from:'b1',to:'a1'});ok(m.san==='O-O-O'&&g.get('c1').type==='k'&&g.get('d1').type==='r','960: rei em c1, torre em d1');g.undo();ok(g.fen().startsWith('4k3/8/8/8/8/8/8/RK5R w KQ'),'960: desfazer o roque');
+let bom=0;for(let i=0;i<400;i++){const s=VAR.start('960'),v=VAR.valid('960',s);if(v&&v.sf===s)bom++}ok(bom===400,'960: 400 sorteios válidos '+bom);
+ok(!VAR.valid('960',S.replace(/RNBQKBNR/,'RNBQKBNN'))&&!VAR.valid('x',S)&&!VAR.valid('constructor',S)&&VAR.valid('atomico','lixo').sf===S,'posição recebida é conferida');
+(async()=>{for(const va of Object.keys(VAR.M)){const g=new VarChess(va,VAR.start(va));let n=0,mx=0;while(!g.game_over()&&n<160){const t=performance.now(),u=await g.best(n%2?1400:900,60);mx=Math.max(mx,performance.now()-t);if(!u||!g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]}))break;n++;const f0=g.fen(),k=g.history().length;if(k>3){const v=g.undo();g.move({from:v.from,to:v.to,promotion:v.promotion});if(g.fen()!==f0){n=-1;break}}}
+  const r=g.result();ok(n>0&&(r||n===160),`${va}: bot joga até o fim (${n} lances, ${r?r.w+' '+r.y:'segue'}, até ${mx|0} ms)`);const c=new VarChess(va,g.H[0].s?(()=>{const z=new VarChess(va);z.st=g.H[0].s;return z.fen()})():0);ok(g.history().every(s=>c.move(s))&&c.fen()===g.fen(),va+': a notação refaz a partida')}
+ g=new VarChess('colina','4k3/8/8/8/8/3K4/8/7r w - - 0 1');ok(/^d3[de]4$/.test(await g.best(2000,200)),'bot acha a vitória no centro');process.exit(f?1:0)})();

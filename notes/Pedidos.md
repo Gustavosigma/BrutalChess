@@ -505,3 +505,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 25/12 11:48 Memória compartilhada ligada para todos, sem pedir permissão (aviso único, texto de privacidade e opção de desligar).
 - 25/12 12:48 Memória compartilhada informada só na Privacidade; saiu o aviso da primeira partida.
 - 25/12 12:50 Começo da partida refeito: sem tela por cima, peças e barras deslizam para o lugar em ~0,4 s (`entra`; antes ~1,6 s). Teste `tests/partida/duelo.js`.
+- 25/12 12:50 Seis modos online, por link e contra bot: 960 (com roque), Rei da Colina, Três Xeques, Atômico, Perde-Ganha, Corrida dos Reis. Código: blocos `VAR:BEGIN` e `VAR-UI`. Testes: `tests/variantes/regras.js`, `tests/variantes/online.js`.

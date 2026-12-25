@@ -227,4 +227,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 24/12 22:05 Análise: Chess.com com teste grátis de 7 dias liberado para uso; ver no perfil quantos brilhantes ele fez, comparar as partidas com brilhantes e melhorar; seguir os passos do ChatGPT
 - [x] 25/12 02:43 Análise: continuar o projeto de 10 fases (Fase 2, conjunto de lances rotulados e regras)
 - [x] 25/12 12:50 Animação de início contra bots: longa e feia; quer muito mais fluida, rápida, simples e que não enjoe
-- [ ] 25/12 12:50 Outros modos online: Xadrez 960 e modos criativos
+- [x] 25/12 12:50 Outros modos online: Xadrez 960 e modos criativos
+- [ ] Modos criativos: revisão da partida (hoje só no 960 sem roque)
