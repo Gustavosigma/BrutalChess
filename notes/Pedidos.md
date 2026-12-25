@@ -506,3 +506,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 25/12 12:48 Memória compartilhada informada só na Privacidade; saiu o aviso da primeira partida.
 - 25/12 12:50 Começo da partida refeito: sem tela por cima, peças e barras deslizam para o lugar em ~0,4 s (`entra`; antes ~1,6 s). Teste `tests/partida/duelo.js`.
 - 25/12 12:50 Seis modos online, por link e contra bot: 960 (com roque), Rei da Colina, Três Xeques, Atômico, Perde-Ganha, Corrida dos Reis. Código: blocos `VAR:BEGIN` e `VAR-UI`. Testes: `tests/variantes/regras.js`, `tests/variantes/online.js`.
+- 25/12 13:21 Tela dos modos refeita (`VAR.folha`): demonstração viva de cada regra, ícones do game-icons, "Surpresa" que sorteia. Efeitos por modo em `VAR.fx`: explosão nova do Atômico, raio nos Três Xeques, brilho na chegada do rei, peças deslizando no 960.
+- 25/12 13:21 Modo Dama Escondida (online, link, bot): escolha do peão em 15 s, revelação no lance de dama, no xeque, na última fileira ou quando o rival esbarra nela (o lance volta).

@@ -229,3 +229,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 25/12 12:50 Animação de início contra bots: longa e feia; quer muito mais fluida, rápida, simples e que não enjoe
 - [x] 25/12 12:50 Outros modos online: Xadrez 960 e modos criativos
 - [ ] Modos criativos: revisão da partida (hoje só no 960 sem roque)
+- [x] 25/12 13:21 Tela dos modos feia: refazer com ícones bonitos e movimento; explosão do Atômico mais fluida; animações nos outros modos
+- [x] 25/12 13:21 Modo Dama Escondida: um peão é dama em segredo, revelada ao fazer lance que peão não faz
