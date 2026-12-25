@@ -124,13 +124,15 @@ class Jobs extends EventEmitter {
   /* ---------- the analysis itself: shared evalTwo + classify, two budgets ---------- */
   evdb(w) {
     const c = this.cfg, eng = this.pool.id, st = this.store, S = this.stats;
+    const cfg = ['t' + c.threads + 'h' + c.hash, 'c' + this.clsv];
+    /* chaves da análise (dev/index.full.html, `ck`): a posição é sempre o último campo e tudo que vem antes (nós, linhas, 2ª e 3ª opções) separa os registros */
     const k = key => {
       const p = key.split('|');
-      if (p[0] === 'bc-eval-v4') { const fen = p.pop(); return [fen, eng, p.join('|'), 't' + c.threads + 'h' + c.hash, 'c' + this.clsv].join('|'); }
-      const [, b, ...f] = p; return [fen4(f.join('|')), eng, b, 'mpv' + (b.endsWith('d') ? 3 : 2), 't' + c.threads + 'h' + c.hash, 'c' + this.clsv].join('|');
+      if (/^bc-eval-v[46]$/.test(p[0])) { const fen = p.pop(); return [fen, eng, p.join('|'), ...cfg].join('|'); }
+      const [, b, ...f] = p; return [fen4(f.join('|')), eng, b, 'mpv' + (b.endsWith('d') ? 3 : 2), ...cfg].join('|');
     };
     return {
-      get: async key => { const v = st.pos(k(key)); if (v) { S.hits++; w.hits++; } else { S.misses++; w.misses++; } return v; },
+      get: async key => { if (key.startsWith('bc-eval-v5|')) return null; /* formato antigo, só existe no navegador */ const v = st.pos(k(key)); if (v) { S.hits++; w.hits++; } else { S.misses++; w.misses++; } return v; },
       put: async (key, v) => { st.putPos(k(key), v); if (++S.puts % 1000 === 0 && st.posCount() > c.cacheMax) st.trimPos(Math.round(c.cacheMax * .1)); },
     };
   }

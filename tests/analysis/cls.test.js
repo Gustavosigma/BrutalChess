@@ -32,7 +32,7 @@ const gc=play(['Nf3','Nf6','c4','g6','Nc3','Bg7','d4','O-O','Bf4','d5','Qb3','dx
 {const i=33;t('B3','17...Be6!! (Fischer): dama já atacada, podia fugir e foi deixada en prise → leftHang ≥2 (bug v4: só via a resposta ruim da partida)',A.leftHang(gc.fens[i],gc.moves[i])>=2,A.leftHang(gc.fens[i],gc.moves[i]));
  t('B4','17...Be6: melhor resposta 18.Dxc3 recusa a dama, que segue en prise → sacrifício mantido',A.sacKeep(gc.fens[i],gc.moves[i],['a3c3','b6c5','d4c5'])===1)}
 {const fen='4k3/8/8/8/8/8/3q4/R3K3 w - - 0 1';t('B5','em xeque nada conta como peça deixada (resposta forçada)',A.leftHang(fen,mv(fen,'Kf1'))===0||new Chess(fen).in_check()&&A.leftHang(fen,mv(fen,'Kxd2'))<=0)}
-{const base=[{e:{cp:200},best:'a1a2',lines:[{e:{cp:200},pv:['a1a2']},{e:{cp:160},pv:['b1b2']}]},{e:{cp:160},lines:[]}];
+{const base=[{e:{cp:200},best:'a1a2',lines:[{e:{cp:200},pv:['a1a2']},{e:{cp:190},pv:['b1b2']}]},{e:{cp:190},lines:[]}];
  const yes=one([f({sac:3,u:'b1b2'})],base,{w:800,b:800}).cls[0],no=one([f({sac:3,sk:0,u:'b1b2'})],base,{w:800,b:800}).cls[0];
  t('B6','mesmo cenário: brilhante só se o sacrifício continua depois da melhor resposta (sk)',yes==='brilliant'&&no!=='brilliant',`sk=1 ${yes} · sk=0 ${no}`)}
 {const r=one([f({sac:5,u:'a1a2'})],[{e:{cp:-900},best:'a1a2',lines:[{e:{cp:-900},pv:['a1a2']},{e:{cp:-1200},pv:['b1b2']}]},{e:{cp:-900},lines:[]}]).cls[0];
@@ -54,6 +54,24 @@ const gc=play(['Nf3','Nf6','c4','g6','Nc3','Bg7','d4','O-O','Bf4','d5','Qb3','dx
  const f16=play(['Nxb5','cxb5','Bxb5+','Nbd7','O-O-O','Rd8','Rxd7','Rxd7','Rd1','Qe6','Bxd7+','Nxd7'],fo).fens[12],g2=A.sacGiven(f16,['b3b8','d7b8','d1d8'],3);
  t('S5','16.Db8+!! (Ópera): entrega a dama de b8',g2.length===1&&g2[0].p==='q'&&g2[0].sq==='b8',JSON.stringify(g2));
  t('S6','troca de igual por igual não conta como entrega',A.sacGiven('4k3/8/8/3r4/8/8/3R4/4K3 w - - 0 1',['d2d5','e8e7'],2).length===0)}
+/* ---- v10 (24/12/2026): sacrifício medido até a posição aquietar, "já ganho" pela melhor alternativa, sem avaliação = sem selo ---- */
+{const fen='6rk/pp3p1p/2q5/3N4/6Q1/8/PP3PPP/6K1 w - - 0 1',m=mv(fen,'Qxg8+');
+ t('V1','dama por torre que volta com garfo de cavalo (Dxg8+, Ce7+, Cxc6) não é sacrifício',A.sacInfo(fen,m)<2&&A.sacKeep(fen,m,['h8g8','d5e7','g8f8','e7c6','b7c6'])===0,`${A.sacInfo(fen,m)}`)}
+{const fen='4k3/pp3ppp/8/8/5b2/8/PP3PPP/4K3 w - - 0 1',m=mv(fen,'g3');t('V2','peão g3 protegido por f2 ataca o bispo em f4: nada foi entregue',A.sacInfo(fen,m)<2&&A.leftHang(fen,m)<2,`${A.sacInfo(fen,m)}/${A.leftHang(fen,m)}`)}
+{const fen='4k3/pp3ppp/4p3/3n4/8/2P5/PP3PPP/3RK3 w - - 0 1',m=mv(fen,'Rxd5');t('V3','torre por cavalo (qualidade) conta como sacrifício de 2',A.sacInfo(fen,m)===2,`${A.sacInfo(fen,m)}`)}
+{const alt=(c2,o={})=>one([f({sac:5,u:'a1a2',...o})],[{e:{cp:900},best:'a1a2',lines:[{e:{cp:900},pv:['a1a2']}].concat(c2!=null?[{e:{cp:c2},pv:['b1b2']}]:[])},{e:{cp:900},lines:[]}]).cls[0];
+ t('V4','sem o sacrifício a posição seria igual: brilhante, mesmo ficando ganha',alt(20)==='brilliant',alt(20));
+ t('V5','sem o sacrifício já estava ganho: não é brilhante',alt(850)!=='brilliant',alt(850));
+ t('V6','posição ganha e sem 2ª opção medida: na dúvida, não é brilhante',alt(null)!=='brilliant',alt(null));
+ t('V7','único lance legal nunca é brilhante',alt(20,{n:1})!=='brilliant',alt(20,{n:1}))}
+{const r=one([f({sac:3,u:'a1a2'})],[{e:{cp:-40},best:'a1a2',lines:[{e:{cp:-40},pv:['a1a2']},{e:{cp:-700},pv:['b1b2']}]},{e:{cp:-40},lines:[]}]).cls[0];t('V8','entrega única só para sobreviver é defesa, não brilhante',r!=='brilliant',r)}
+{const E0={e:{cp:30},best:'a1a2',lines:[{e:{cp:30},pv:['a1a2']}]},r=one([f({u:'a1a2'}),f({c:'b',u:'h7h6'}),f({u:'b1b2',book:1})],[E0,null,{e:{cp:30},lines:[],gap:1},E0]);
+ t('N1','sem avaliação antes ou depois: sem classe (nunca "Melhor")',r.cls[0]===null&&r.cls[1]===null&&r.cls[2]==='book',JSON.stringify(r.cls))}
+{const w=(b,a,p)=>one([f({c:'b',u:'h7h6'}),f({u:'b1b2'})],[{e:{cp:p},lines:[]},{e:{cp:b},best:'a1a2',lines:[{e:{cp:b},pv:['a1a2']}]},{e:{cp:a},lines:[]}]).cls[1];
+ t('M3','vitória oferecida que volta ao equilíbrio: Perdeu chance',w(420,20,10)==='miss',w(420,20,10));
+ t('M4','posição ganha que continua ganha: não é chance perdida',w(700,420,20)!=='miss',w(700,420,20));
+ t('M5','vantagem pequena que vira posição perdida: capivarada, não chance perdida',w(150,-600,20)==='blunder',w(150,-600,20));
+ t('M6','ganha que vira perdida: capivarada',w(420,-600,20)==='blunder',w(420,-600,20))}
 /* ---- Complicado (Tricky, aproximação) ---- */
 {const fen='r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1';t('T1','ameaça: Cc7+ garfa rei e torre → fork',A.trkThreat(fen,mv(fen,'Nc7+'))==='fork',A.trkThreat(fen,mv(fen,'Nc7+')))}
 {const p=play(['e4','e5','Bc4','Nc6']);const fen=p.fens[4];t('T2','ameaça: Dh5 ameaça Dxf7# → mate',A.trkThreat(fen,mv(fen,'Qh5'))==='mate',A.trkThreat(fen,mv(fen,'Qh5')))}

@@ -1,0 +1,408 @@
+[
+ {
+  "id": "legal_trap",
+  "modo": "pc",
+  "fria": {
+   "total": 16.4,
+   "plies": 15,
+   "workers": 3,
+   "novos": 3,
+   "ucinewgame": 29,
+   "buscas": 29,
+   "tipos": {
+    "go nodes 150000": 10,
+    "go nodes 40000": 5,
+    "go nodes 350000": 7,
+    "go nodes 1200000": 4,
+    "go nodes 250000 searchmoves": 3
+   },
+   "primeiraAval": 3.92,
+   "nos": 7771445,
+   "npsMed": 223631,
+   "depMed": 18,
+   "cls": "book,book,book,book,book,book,excellent,excellent,best,inaccuracy,brilliant,blunder,best,best,best",
+   "acc": "{\"w\":99.1,\"b\":38.7}",
+   "eng": "Stockfish 18 · NNUE completo",
+   "opt": [
+    "id name Stockfish 18 WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 32",
+    "info string NNUE evaluation using nn-c288c895ea92.nnue (125MiB, (102384, 1024, 15, 32, 1))"
+   ],
+   "sem2": 3
+  },
+  "repetida": {
+   "total": 2,
+   "plies": 15,
+   "workers": 2,
+   "novos": 2,
+   "ucinewgame": 0,
+   "buscas": 0,
+   "tipos": {},
+   "primeiraAval": null,
+   "nos": 0,
+   "cls": "book,book,book,book,book,book,excellent,excellent,best,inaccuracy,brilliant,blunder,best,best,best",
+   "acc": "{\"w\":99.1,\"b\":38.7}",
+   "eng": "Stockfish 18 · NNUE completo",
+   "opt": [
+    "id name Stockfish 18 WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 32"
+   ],
+   "sem2": 3
+  },
+  "err": [],
+  "hc": 4,
+  "dm": 16
+ },
+ {
+  "id": "opera",
+  "modo": "pc",
+  "fria": {
+   "total": 35.1,
+   "plies": 33,
+   "workers": 3,
+   "novos": 3,
+   "ucinewgame": 76,
+   "buscas": 76,
+   "tipos": {
+    "go nodes 150000": 27,
+    "go nodes 40000": 6,
+    "go nodes 350000": 24,
+    "go nodes 1200000": 7,
+    "go nodes 250000 searchmoves": 12
+   },
+   "primeiraAval": 3.72,
+   "nos": 22169277,
+   "npsMed": 246194,
+   "depMed": 18,
+   "cls": "book,book,book,book,book,book,book,good,best,best,excellent,good,best,excellent,good,best,best,inaccuracy,great,mistake,best,best,best,excellent,best,good,best,good,best,best,brilliant,best,best",
+   "acc": "{\"w\":99,\"b\":80.7}",
+   "eng": "Stockfish 18 · NNUE completo",
+   "opt": [
+    "id name Stockfish 18 WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 32",
+    "info string NNUE evaluation using nn-c288c895ea92.nnue (125MiB, (102384, 1024, 15, 32, 1))"
+   ],
+   "sem2": 12
+  },
+  "repetida": {
+   "total": 3.1,
+   "plies": 33,
+   "workers": 2,
+   "novos": 2,
+   "ucinewgame": 0,
+   "buscas": 0,
+   "tipos": {},
+   "primeiraAval": null,
+   "nos": 0,
+   "cls": "book,book,book,book,book,book,book,good,best,best,excellent,good,best,excellent,good,best,best,inaccuracy,great,mistake,best,best,best,excellent,best,good,best,good,best,best,brilliant,best,best",
+   "acc": "{\"w\":99,\"b\":80.7}",
+   "eng": "Stockfish 18 · NNUE completo",
+   "opt": [
+    "id name Stockfish 18 WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 32"
+   ],
+   "sem2": 12
+  },
+  "err": [],
+  "hc": 4,
+  "dm": 16
+ },
+ {
+  "id": "century",
+  "modo": "pc",
+  "fria": {
+   "total": 60.1,
+   "plies": 82,
+   "workers": 3,
+   "novos": 3,
+   "ucinewgame": 197,
+   "buscas": 197,
+   "tipos": {
+    "go nodes 150000": 73,
+    "go nodes 40000": 9,
+    "go nodes 350000": 64,
+    "go nodes 1200000": 5,
+    "go nodes 250000 searchmoves": 46
+   },
+   "primeiraAval": 3.54,
+   "nos": 50664688,
+   "npsMed": 338015,
+   "depMed": 18,
+   "cls": "book,book,book,book,book,book,book,book,book,book,good,good,best,best,best,good,best,excellent,inaccuracy,best,blunder,great,best,great,best,best,good,inaccuracy,best,best,excellent,excellent,best,great,mistake,best,best,best,best,best,best,best,best,best,best,best,best,best,excellent,best,excellent,best,best,best,best,best,best,best,best,best,best,best,best,best,best,best,excellent,best,excellent,excellent,best,best,best,best,best,best,best,best,best,best,best,best",
+   "acc": "{\"w\":92.7,\"b\":98.1}",
+   "eng": "Stockfish 18 · NNUE completo",
+   "opt": [
+    "id name Stockfish 18 WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 32",
+    "info string NNUE evaluation using nn-c288c895ea92.nnue (125MiB, (102384, 1024, 15, 32, 1))"
+   ],
+   "sem2": 45
+  },
+  "repetida": {
+   "total": 4.8,
+   "plies": 82,
+   "workers": 2,
+   "novos": 2,
+   "ucinewgame": 0,
+   "buscas": 0,
+   "tipos": {},
+   "primeiraAval": null,
+   "nos": 0,
+   "cls": "book,book,book,book,book,book,book,book,book,book,good,good,best,best,best,good,best,excellent,inaccuracy,best,blunder,great,best,great,best,best,good,inaccuracy,best,best,excellent,excellent,best,great,mistake,best,best,best,best,best,best,best,best,best,best,best,best,best,excellent,best,excellent,best,best,best,best,best,best,best,best,best,best,best,best,best,best,best,excellent,best,excellent,excellent,best,best,best,best,best,best,best,best,best,best,best,best",
+   "acc": "{\"w\":92.7,\"b\":98.1}",
+   "eng": "Stockfish 18 · NNUE completo",
+   "opt": [
+    "id name Stockfish 18 WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 32"
+   ],
+   "sem2": 45
+  },
+  "err": [],
+  "hc": 4,
+  "dm": 16
+ },
+ {
+  "id": "legal_trap",
+  "modo": "mob",
+  "fria": {
+   "total": 9.8,
+   "plies": 15,
+   "workers": 2,
+   "novos": 2,
+   "ucinewgame": 29,
+   "buscas": 29,
+   "tipos": {
+    "go nodes 72000": 10,
+    "go nodes 40000": 5,
+    "go nodes 360000": 7,
+    "go nodes 1080000": 4,
+    "go nodes 360000 searchmoves": 3
+   },
+   "primeiraAval": 0.94,
+   "nos": 7256116,
+   "npsMed": 536810,
+   "depMed": 18,
+   "cls": "book,book,book,book,book,book,excellent,excellent,best,inaccuracy,brilliant,blunder,best,best,best",
+   "acc": "{\"w\":99.2,\"b\":38}",
+   "eng": "Stockfish 18 leve · modo econômico",
+   "opt": [
+    "id name Stockfish 18 Lite WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 16",
+    "info string NNUE evaluation using nn-9067e33176e8.nnue (11MiB, (22528, 256, 15, 32, 1))"
+   ],
+   "sem2": 3
+  },
+  "repetida": {
+   "total": 0.9,
+   "plies": 15,
+   "workers": 1,
+   "novos": 1,
+   "ucinewgame": 0,
+   "buscas": 0,
+   "tipos": {},
+   "primeiraAval": null,
+   "nos": 0,
+   "cls": "book,book,book,book,book,book,excellent,excellent,best,inaccuracy,brilliant,blunder,best,best,best",
+   "acc": "{\"w\":99.2,\"b\":38}",
+   "eng": "Stockfish 18 leve · modo econômico",
+   "opt": [
+    "id name Stockfish 18 Lite WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 16"
+   ],
+   "sem2": 3
+  },
+  "err": [],
+  "hc": 4,
+  "dm": 16
+ },
+ {
+  "id": "opera",
+  "modo": "mob",
+  "fria": {
+   "total": 22.5,
+   "plies": 33,
+   "workers": 2,
+   "novos": 2,
+   "ucinewgame": 76,
+   "buscas": 76,
+   "tipos": {
+    "go nodes 72000": 27,
+    "go nodes 40000": 6,
+    "go nodes 360000": 24,
+    "go nodes 1080000": 7,
+    "go nodes 360000 searchmoves": 12
+   },
+   "primeiraAval": 0.9,
+   "nos": 21130162,
+   "npsMed": 548935,
+   "depMed": 18,
+   "cls": "book,book,book,book,book,book,book,good,best,best,excellent,inaccuracy,best,excellent,good,best,best,inaccuracy,great,mistake,best,best,best,good,best,excellent,best,excellent,best,best,brilliant,best,best",
+   "acc": "{\"w\":99.2,\"b\":81}",
+   "eng": "Stockfish 18 leve · modo econômico",
+   "opt": [
+    "id name Stockfish 18 Lite WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 16",
+    "info string NNUE evaluation using nn-9067e33176e8.nnue (11MiB, (22528, 256, 15, 32, 1))"
+   ],
+   "sem2": 12
+  },
+  "repetida": {
+   "total": 1.9,
+   "plies": 33,
+   "workers": 1,
+   "novos": 1,
+   "ucinewgame": 0,
+   "buscas": 0,
+   "tipos": {},
+   "primeiraAval": null,
+   "nos": 0,
+   "cls": "book,book,book,book,book,book,book,good,best,best,excellent,inaccuracy,best,excellent,good,best,best,inaccuracy,great,mistake,best,best,best,good,best,excellent,best,excellent,best,best,brilliant,best,best",
+   "acc": "{\"w\":99.2,\"b\":81}",
+   "eng": "Stockfish 18 leve · modo econômico",
+   "opt": [
+    "id name Stockfish 18 Lite WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 16"
+   ],
+   "sem2": 12
+  },
+  "err": [],
+  "hc": 4,
+  "dm": 16
+ },
+ {
+  "id": "century",
+  "modo": "mob",
+  "fria": {
+   "total": 52,
+   "plies": 82,
+   "workers": 2,
+   "novos": 2,
+   "ucinewgame": 193,
+   "buscas": 193,
+   "tipos": {
+    "go nodes 72000": 73,
+    "go nodes 40000": 9,
+    "go nodes 360000": 64,
+    "go nodes 1080000": 5,
+    "go nodes 360000 searchmoves": 42
+   },
+   "primeiraAval": 0.86,
+   "nos": 48933485,
+   "npsMed": 543811,
+   "depMed": 17,
+   "cls": "book,book,book,book,book,book,book,book,book,book,good,good,best,best,best,good,good,best,good,best,blunder,great,best,great,best,best,best,excellent,best,best,excellent,best,best,great,blunder,best,best,best,best,best,best,best,best,best,best,best,best,best,best,best,good,best,best,best,best,best,excellent,best,best,best,excellent,best,best,excellent,excellent,best,excellent,best,good,excellent,mistake,best,best,best,best,best,best,best,best,best,best,best",
+   "acc": "{\"w\":92.1,\"b\":99.1}",
+   "eng": "Stockfish 18 leve · modo econômico",
+   "opt": [
+    "id name Stockfish 18 Lite WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 16",
+    "info string NNUE evaluation using nn-9067e33176e8.nnue (11MiB, (22528, 256, 15, 32, 1))"
+   ],
+   "sem2": 42
+  },
+  "repetida": {
+   "total": 3.4,
+   "plies": 82,
+   "workers": 1,
+   "novos": 1,
+   "ucinewgame": 0,
+   "buscas": 0,
+   "tipos": {},
+   "primeiraAval": null,
+   "nos": 0,
+   "cls": "book,book,book,book,book,book,book,book,book,book,good,good,best,best,best,good,good,best,good,best,blunder,great,best,great,best,best,best,excellent,best,best,excellent,best,best,great,blunder,best,best,best,best,best,best,best,best,best,best,best,best,best,best,best,good,best,best,best,best,best,excellent,best,best,best,excellent,best,best,excellent,excellent,best,excellent,best,good,excellent,mistake,best,best,best,best,best,best,best,best,best,best,best",
+   "acc": "{\"w\":92.1,\"b\":99.1}",
+   "eng": "Stockfish 18 leve · modo econômico",
+   "opt": [
+    "id name Stockfish 18 Lite WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 16"
+   ],
+   "sem2": 42
+  },
+  "err": [],
+  "hc": 4,
+  "dm": 16
+ },
+ {
+  "id": "opera",
+  "modo": "pc",
+  "fria": {
+   "total": 32.9,
+   "plies": 33,
+   "workers": 3,
+   "novos": 3,
+   "ucinewgame": 76,
+   "buscas": 76,
+   "tipos": {
+    "go nodes 150000": 27,
+    "go nodes 40000": 6,
+    "go nodes 350000": 24,
+    "go nodes 1200000": 7,
+    "go nodes 250000 searchmoves": 12
+   },
+   "primeiraAval": 3.09,
+   "nos": 22169277,
+   "npsMed": 275689,
+   "depMed": 18,
+   "cls": "book,book,book,book,book,book,book,good,best,best,excellent,good,best,excellent,good,best,best,inaccuracy,great,mistake,best,best,best,excellent,best,good,best,good,best,best,brilliant,best,best",
+   "acc": "{\"w\":99,\"b\":80.7}",
+   "eng": "Stockfish 18 · NNUE completo",
+   "opt": [
+    "id name Stockfish 18 WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 32",
+    "info string NNUE evaluation using nn-c288c895ea92.nnue (125MiB, (102384, 1024, 15, 32, 1))"
+   ],
+   "sem2": 12
+  },
+  "repetida": {
+   "total": 2.9,
+   "plies": 33,
+   "workers": 2,
+   "novos": 2,
+   "ucinewgame": 0,
+   "buscas": 0,
+   "tipos": {},
+   "primeiraAval": null,
+   "nos": 0,
+   "cls": "book,book,book,book,book,book,book,good,best,best,excellent,good,best,excellent,good,best,best,inaccuracy,great,mistake,best,best,best,excellent,best,good,best,good,best,best,brilliant,best,best",
+   "acc": "{\"w\":99,\"b\":80.7}",
+   "eng": "Stockfish 18 · NNUE completo",
+   "opt": [
+    "id name Stockfish 18 WASM",
+    "setoption name Threads value 1",
+    "setoption name UCI_ShowWDL value true",
+    "setoption name Hash value 32"
+   ],
+   "sem2": 12
+  },
+  "err": [],
+  "hc": 4,
+  "dm": 16
+ }
+]
