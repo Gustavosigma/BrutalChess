@@ -9,9 +9,9 @@ O que está aqui como "feito" está no código; o resto é projeto.
 |---|---|---|
 | Motor | Stockfish 18 WASM no aparelho (completo no PC, leve no celular) | feito |
 | Orquestrador | `evalBounded` em `dev/index.full.html`: base, aprofundar, lances-chave, 2ª e 3ª opções | feito |
-| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v10 |
+| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v11 |
 | Memória local | `EVDB` (IndexedDB `bc-evc`, versão 2) | feito |
-| Base inicial | aberturas já avaliadas, geradas por script | projeto (Fase 3) |
+| Base inicial | aberturas já avaliadas, geradas por script | adiada: quase não acelera (D7) |
 | Memória compartilhada | Worker próprio + D1 | projeto (Fase 4) |
 | Aprendizado | só depois de haver exemplos verificados | projeto (Fase 7) |
 
@@ -57,7 +57,9 @@ Partida já analisada abre sem ligar o motor.
 - Dois aparelhos concordando só aumentam a confiança. Quem confirma é o conferente nosso (o servidor Node que já existe), começando pelas posições mais pedidas.
 - Falha ou lentidão da rede nunca segura a análise.
 
-### D7. Base inicial (projeto)
+### D7. Base inicial (adiada em 25/12)
+Estimado em 15 partidas (custo em nós pelo orçamento do PC): as posições de livro são 0,3% do trabalho, porque já têm busca curta. Fora do livro até o lance 6 são uns 21%, mas isso exigiria dezenas de milhares de posições para acertar uma parte. A memória local já cobre o repertório de cada pessoa. Só vale junto da memória compartilhada. O desenho, se um dia for feita:
+
 Posições de abertura mais comuns, calculadas pelo nosso motor com o nosso orçamento. Assim entram na memória com qualidade igual à da análise.
 As avaliações públicas do Lichess (CC0) servem para escolher posições e conferir, não como resultado final: vêm de versões e esforços diferentes.
 
@@ -65,10 +67,14 @@ As avaliações públicas do Lichess (CC0) servem para escolher posições e con
 Com 15 positivos não se treina nada. Primeiro o gabarito cresce, separado por partida para não vazar, com positivos, negativos difíceis e neutros.
 Regras continuam mandando no material e na evidência; um modelo pequeno, se um dia ajudar, só ordena dúvidas.
 
+### D9. Curva por rating (feito, v11)
+A curva de pontos esperados era plana demais para rating baixo e ritmo rápido (fator 0,60 e 0,85): erro virava imprecisão. Agora 0,80 e 0,95.
+Nas 3 revisões do Chess.com (182 lances): erro, capivarada e chance perdida apontados pelos dois, 18 → 23; só por um deles, 10 → 4; classe idêntica 119 → 124. Entre 0,75 e 0,80 o resultado muda pouco; a partir de 0,85 surge um Ótimo falso.
+Limite: são só 3 partidas, todas de rating baixo. Das 58 diferenças que sobram, boa parte é Melhor contra Excelente, quando os dois motores preferem lances de valor igual.
+
 ## Ordem
 
 1. Gabarito maior, com negativos difíceis (define se qualquer mudança melhorou).
-2. Base inicial de aberturas.
-3. Memória compartilhada: leitura, depois envio com quarentena.
-4. Medição em celular real.
-5. Aprendizado, só se o gabarito mostrar que as regras chegaram ao limite.
+2. Memória compartilhada: leitura, depois envio com quarentena.
+3. Medição em celular real.
+4. Aprendizado, só se o gabarito mostrar que as regras chegaram ao limite.

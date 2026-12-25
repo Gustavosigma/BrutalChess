@@ -2915,11 +2915,12 @@ const pName=c=>{const D=AN.data,n=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Branc
  calculateExpectedPoints(avaliação, rating, ritmo) → 0..1: quantos pontos quem joga espera fazer naquela posição.
  A avaliação vem na perspectiva de quem joga ({cp} ou {m}); mate a favor = 1, mate contra = 0.
  Curva logística, monotônica e limitada a [0,1]: PE = 1/(1+e^(−k·cp)), k = 0,00368208 × fator de rating × fator de ritmo.
- 0,00368208 é a curva de win% do Lichess (+100 cp ≈ 59%). Fator de rating: 0,60 (≤600) → 1,00 (2400) → 1,10 (teto):
- quem tem rating menor converte vantagem com menos regularidade, então a curva fica mais plana. Ritmo: bullet 0,85 · blitz 0,93 · rápida 1 · clássica 1,05 · diária 1,08.
+ 0,00368208 é a curva de win% do Lichess (+100 cp ≈ 59%). Fator de rating: 0,80 (≤600) → 1,00 (2400) → 1,10 (teto):
+ quem tem rating menor converte vantagem com menos regularidade, então a curva fica mais plana. Ritmo: bullet 0,95 · blitz 0,98 · rápida 1 · clássica 1,02 · diária 1,03.
+ v11 (25/12): com 0,60 e 0,85, metade dos erros de quem tem rating baixo virava imprecisão. Conferido em 3 revisões do Chess.com (182 lances): erros, capivaradas e chances perdidas iguais 18 → 23, divergentes 10 → 4.
  É uma aproximação própria e documentada; a fórmula do Chess.com não é pública. */
-const EPK0=0.00368208,EPMODE={bullet:.85,blitz:.93,rapid:1,classical:1.05,daily:1.08};
-const epRF=r=>{r=+r;if(!isFinite(r)||r<=0)r=1500;return Math.max(.6,Math.min(1.1,.6+.4*(r-600)/1800))};
+const EPK0=0.00368208,EPMODE={bullet:.95,blitz:.98,rapid:1,classical:1.02,daily:1.03};
+const epRF=r=>{r=+r;if(!isFinite(r)||r<=0)r=1500;return Math.max(.8,Math.min(1.1,.8+.2*(r-600)/1800))};
 function calculateExpectedPoints(evaluation,playerRating,gameMode){const e=evaluation||{};
  if(e.m!=null&&isFinite(e.m)&&e.m!==0)return e.m>0?1:0;
  let cp=+e.cp;if(!isFinite(cp))cp=0;if(Math.abs(cp)>=10000)return cp>0?1:0;cp=Math.max(-4000,Math.min(4000,cp));
@@ -2937,7 +2938,7 @@ function gameMode(H){const t=String((H&&H.TimeControl)||'').trim(),ev=String((H&
  Complicado (Tricky do Chess.com, dez/2026) é APROXIMAÇÃO: a regra deles depende de quantos jogadores do rating achariam o lance, dado que não temos. Lance que entrega mate forçado (antes não havia) é capivarada (erro se já estava perdido, PE<0,05).
  Teoria: posição da base de aberturas do Lichess, perda ≤0,05, não é mate e não vem logo após erro do rival. */
 /* versão do classificador (CLS_VERSION; subir a cada mudança de regra): classes guardadas no Raio-X (XC) só são reaproveitadas se foram feitas por esta versão */
-const CLS_VERSION=10,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
+const CLS_VERSION=11,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
 const CLV2={bestTol:0,exc:.02,good:.05,inacc:.10,mist:.20,greatGap:.15,brConf:.45,missWin:67,missBig:75,missKeep:66,missLost:30,missGain:5,bookMax:.05,trkGap:.15,trkGap3:.10,brMin:.45,sacMin:2};
 const clsLoss=(l,best,C=CLV2)=>best?'best':l<=C.exc?'excellent':l<=C.good?'good':l<=C.inacc?'inaccuracy':l<=C.mist?'mistake':'blunder';
 /* confiança do brilhante (0..1): tamanho do sacrifício, proximidade do melhor lance, se era lance único, e como fica a posição depois */

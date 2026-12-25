@@ -1,6 +1,6 @@
-# Bench do classificador — antes (8577b03, v9) × depois (v10)
+# Bench do classificador — antes (8577b03, v9) × depois (v11)
 
-Gerado por `tests/analysis/bench/bench.js` em 2026-12-24 21:00 UTC. Mesmas avaliações para as duas versões (`evals.json`, Stockfish 18 NNUE, pipeline da Revisão: MultiPV 2 em tudo + MultiPV 3 nas críticas, profundidade-alvo 20).
+Gerado por `tests/analysis/bench/bench.js` em 2026-12-25 00:50 UTC. Mesmas avaliações para as duas versões (`evals.json`, Stockfish 18 NNUE, pipeline da Revisão: MultiPV 2 em tudo + MultiPV 3 nas críticas, profundidade-alvo 20).
 Partidas, fontes e rótulos: `games.json` (cada rótulo cita a anotação publicada). Lances sem rótulo não entram em precisão/recall.
 
 ## Brilhante: precisão / recall / F1 (só lances rotulados)
@@ -41,14 +41,14 @@ Partidas, fontes e rótulos: `games.json` (cada rótulo cita a anotação public
 
 | Classe | Antes | Depois |
 |---|---|---|
-| book | 92 | 92 |
-| good | 38 | 38 |
-| best | 221 | 210 |
-| excellent | 30 | 30 |
-| inaccuracy | 19 | 18 |
-| mistake | 20 | 22 |
-| great | 28 | 26 |
-| blunder | 13 | 12 |
+| book | 92 | 93 |
+| good | 38 | 36 |
+| best | 221 | 208 |
+| excellent | 30 | 31 |
+| inaccuracy | 19 | 21 |
+| mistake | 20 | 21 |
+| great | 28 | 27 |
+| blunder | 13 | 11 |
 | brilliant | 5 | 18 |
 | miss | 3 | 3 |
 
@@ -58,24 +58,25 @@ Não há rótulo público lance a lance para essas classes: a API do Chess.com n
 
 | Partida | Lance | Antes → depois | Ameaça | Perda PE |
 |---|---|---|---|---|
-| immortal | 19.e5 | inaccuracy → Perdeu chance | – | 0.054 |
-| evergreen | 17.Nf6+ | blunder → Perdeu chance | – | 0.298 |
-| karol | 6...d6 | inaccuracy → Perdeu chance | – | 0.057 |
-| acc1 | 6...Qe7 | blunder → Perdeu chance | – | 0.240 |
-| acc1 | 8.O-O | miss → Perdeu chance | – | 0.154 |
-| acc2 | 19...Nd3 | blunder → Perdeu chance | – | 0.279 |
-| acc3 | 10...h5 | miss → Perdeu chance | – | 0.262 |
-| acc4 | 15.Bxf7+ | tricky → Complicado | fork | 0.035 |
+| immortal | 19.e5 | inaccuracy → Perdeu chance | – | 0.053 |
+| evergreen | 17.Nf6+ | blunder → Perdeu chance | – | 0.293 |
+| karol | 6...d6 | inaccuracy → Perdeu chance | – | 0.079 |
+| acc1 | 6...Qe7 | blunder → Perdeu chance | – | 0.312 |
+| acc1 | 8.O-O | miss → Perdeu chance | – | 0.195 |
+| acc2 | 19...Nd3 | blunder → Perdeu chance | – | 0.342 |
+| acc3 | 10...h5 | miss → Perdeu chance | – | 0.356 |
+| acc4 | 15.Bxf7+ | tricky → Complicado | fork | 0.045 |
 | acc6 | 17.Qe3 | best → Brilhante | – | 0.000 |
-| acc7 | 22.Re3 | blunder → Perdeu chance | – | 0.208 |
-| acc7 | 32.Kg2 | blunder → Perdeu chance | – | 0.223 |
-| acc7 | 35.Kf2 | mistake → Perdeu chance | – | 0.166 |
+| acc7 | 12...e4 | good → Perdeu chance | – | 0.064 |
+| acc7 | 22.Re3 | blunder → Perdeu chance | – | 0.278 |
+| acc7 | 32.Kg2 | blunder → Perdeu chance | – | 0.293 |
+| acc7 | 35.Kf2 | mistake → Perdeu chance | – | 0.226 |
 | acc8 | 22.Nxd4 | great → Brilhante | – | 0.000 |
-| acc9 | 26.Qc3 | inaccuracy → Perdeu chance | – | 0.091 |
-| acc12 | 21.b3 | inaccuracy → Perdeu chance | – | 0.051 |
-| acc12 | 29.Qd2 | mistake → Perdeu chance | – | 0.122 |
-| acc12 | 37.Kg3 | miss → Perdeu chance | – | 0.152 |
-| acc13 | 11.Nfd2 | miss → Perdeu chance | – | 0.112 |
+| acc9 | 26.Qc3 | inaccuracy → Perdeu chance | – | 0.095 |
+| acc12 | 21.b3 | inaccuracy → Perdeu chance | – | 0.053 |
+| acc12 | 29.Qd2 | mistake → Perdeu chance | – | 0.126 |
+| acc12 | 37.Kg3 | miss → Perdeu chance | – | 0.157 |
+| acc13 | 11.Nfd2 | miss → Perdeu chance | – | 0.113 |
 
 ## Precisão × Chess.com (CAPS2 oficial da API pública)
 
