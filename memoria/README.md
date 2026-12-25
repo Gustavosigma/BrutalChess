@@ -33,6 +33,8 @@ Toda partida entra em quarentena. O PC pode usá-la depois de refazer 4 posiçõ
 CONFERENTE=<segredo> node memoria/conferir.js <endereço> [quantas]
 ```
 
+A rotina `.github/workflows/memoria.yml` faz isso de hora em hora, até 20 partidas por vez. Ela lê a senha do segredo `CONFERENTE` do repositório (Settings › Secrets and variables › Actions); sem o segredo, termina sem fazer nada. A fila é vista antes de instalar o navegador, então hora vazia custa segundos.
+
 ## Testes
 
 `node --test memoria/worker.test.mjs` (serviço) e `node tests/analysis/memoria.js` (app + serviço local; precisa do servidor em 8080).

@@ -1,9 +1,9 @@
 /* Conferente da memória compartilhada: refaz as partidas em quarentena com o mesmo motor do app e só libera o que bater número por número.
    Uso: CONFERENTE=<segredo> node memoria/conferir.js <endereço do serviço> [quantas=20] [motores=núcleos-1]
+   --fila só diz quantas esperam, sem abrir o motor (a rotina do GitHub usa antes de instalar o navegador).
    O segredo fica no Node; a página do motor nunca o vê. */
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
-const { chromium } = require('playwright');
-const [url, n = 20, engines = Math.max(1, Math.min(6, os.cpus().length - 1))] = process.argv.slice(2), key = process.env.CONFERENTE, root = path.join(__dirname, '..');
+const [url, n = 20, engines = Math.max(1, Math.min(6, os.cpus().length - 1))] = process.argv.slice(2).filter(x => x !== '--fila'), key = process.env.CONFERENTE, root = path.join(__dirname, '..');
 if (!url || !key) { console.error('Faltou o endereço ou a variável CONFERENTE.'); process.exit(2); }
 const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.json': 'application/json' };
 const api = async (route, body) => {
@@ -11,7 +11,16 @@ const api = async (route, body) => {
   if (!r.ok) throw Error(`${route.split('?')[0]}: ${r.status}`);
   return r.json();
 };
+/* mesma identificação de motor e esforço que o app usa (SHM.cfg), lida do código para não precisar abrir a página */
+const appCfg = () => {
+  const src = fs.readFileSync(path.join(root, 'app.js'), 'utf8'), engine = /const SF18=\{[^}]*?\bC:["']([\w.-]+)["']/.exec(src), b = /EVBUD=\{sf18:\{fast:(\w+),deep:(\w+),crit:(\w+),alt:(\w+)\}/.exec(src);
+  if (!engine || !b) throw Error('não achei a configuração do motor em app.js');
+  return [engine[1], ...b.slice(1).map(Number)].join(':');
+};
 (async () => {
+  const cfg = appCfg(), { fila } = await api(`/fila?c=${encodeURIComponent(cfg)}&n=${n}`);
+  if (process.argv.includes('--fila') || !fila.length) return console.log(`esperando=${fila.length}`);
+  const { chromium } = require('playwright');
   const site = http.createServer((req, res) => {
     const file = path.normalize(path.join(root, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html')));
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return res.writeHead(404).end();
@@ -26,8 +35,7 @@ const api = async (route, body) => {
     await page.route(u => u.hostname !== 'localhost', r => r.abort()); // só o motor, sem internet
     await page.goto(`http://localhost:${site.address().port}/`);
     await page.waitForFunction(() => window.__ev);
-    const cfg = await page.evaluate(() => __ev('SHM').cfg());
-    const { fila } = await api(`/fila?c=${encodeURIComponent(cfg)}&n=${n}`);
+    if (await page.evaluate(() => __ev('SHM').cfg()) !== cfg) throw Error('a configuração lida do código não bate com a do app');
     for (const g of fila) {
       const t = Date.now(), ok = await page.evaluate(async ([m, v, k]) => {
         const engs = await __ev('apool')(k);
