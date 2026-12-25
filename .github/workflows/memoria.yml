@@ -1,0 +1,48 @@
+name: Conferir análises compartilhadas
+# Refaz com o mesmo motor as partidas em quarentena e só libera as que batem número por número (memoria/README.md).
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: memoria
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      SERVICO: https://brutalchess-memoria.rutal-hess-repo.workers.dev
+    steps:
+      - name: Ver se a senha existe
+        id: senha
+        env:
+          CONFERENTE: ${{ secrets.CONFERENTE }}
+        run: |
+          if [ -n "$CONFERENTE" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Falta o segredo CONFERENTE; nada a fazer."; fi
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        if: steps.senha.outputs.ok
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            engine
+            memoria
+      - name: Ver a fila
+        id: fila
+        if: steps.senha.outputs.ok
+        env:
+          CONFERENTE: ${{ secrets.CONFERENTE }}
+        shell: bash # com pipefail: erro na fila derruba a rotina
+        run: node memoria/conferir.js "$SERVICO" 20 --fila | tee -a "$GITHUB_OUTPUT"
+      - name: Instalar o navegador
+        if: steps.fila.outputs.esperando > 0
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund --ignore-scripts playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+      - name: Conferir
+        if: steps.fila.outputs.esperando > 0
+        env:
+          CONFERENTE: ${{ secrets.CONFERENTE }}
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: timeout 45m node memoria/conferir.js "$SERVICO" 20
