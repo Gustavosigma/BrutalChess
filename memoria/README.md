@@ -1,6 +1,6 @@
 # Memória compartilhada da análise
 
-Guarda o resultado do Stockfish por partida, para que outra pessoa (ou o celular) abra a mesma partida sem refazer a conta. **Desligada** enquanto `BC_EVAL_ENDPOINT` em `push-config.js` estiver vazio. Desenho e motivos: D6 em `docs/architecture/MOTOR_DE_CONHECIMENTO.md`.
+Guarda o resultado do Stockfish por partida, para que outra pessoa (ou o celular) abra a mesma partida sem refazer a conta. No ar desde 25/12/2026; `BC_EVAL_ENDPOINT` em `push-config.js` guarda o endereço (vazio = desligada para todos). Desenho e motivos: D6 em `docs/architecture/MOTOR_DE_CONHECIMENTO.md`.
 
 ## O que sai do aparelho
 
@@ -11,7 +11,7 @@ Só se a pessoa ligar em Perfil › Seus dados: os lances e os números do motor
 - Workers: 100.000 pedidos por dia. [D1](https://developers.cloudflare.com/d1/platform/pricing/): 5 milhões de linhas lidas e 100.000 gravadas por dia, [500 MB por banco](https://developers.cloudflare.com/d1/platform/limits/). Passou do limite, as consultas falham até 00:00 UTC e o app analisa sozinho; não há cobrança.
 - O serviço para em 4.000 partidas novas por dia e apaga as menos usadas ao passar de 350 MB (cerca de 28 mil partidas de 80 lances).
 
-## Ativar (uma vez, com autorização do dono)
+## Como foi ativada (uma vez, com autorização do dono)
 
 Na pasta `memoria`, com Node 22 ou posterior:
 
@@ -21,7 +21,7 @@ Na pasta `memoria`, com Node 22 ou posterior:
 4. `npx wrangler@4 secret put CONFERENTE` com um segredo aleatório de 32 letras ou mais. Digite só no terminal; não vai para arquivo nem conversa.
 5. `npx wrangler@4 deploy` e coloque o endereço mostrado, sem barra final, em `BC_EVAL_ENDPOINT` (`push-config.js`). Rode `python3 dev/split.py` e publique.
 
-Se o `deploy` recusar `ratelimits` no plano Free, apague esse bloco: o serviço funciona sem ele e mantém o teto por dia.
+O plano Free aceitou o bloco `ratelimits`. A senha `CONFERENTE` fica só no PC do dono, em `%USERPROFILE%\.brutalchess\conferente.txt`.
 
 Desligar: esvazie `BC_EVAL_ENDPOINT` e publique. Apagar tudo: `npx wrangler@4 d1 delete brutalchess-memoria`.
 

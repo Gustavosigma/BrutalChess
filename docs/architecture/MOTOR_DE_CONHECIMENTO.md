@@ -50,7 +50,7 @@ A regra antiga pedia vitória na mesa; nas revisões do Chess.com o selo aparece
 Passou de 20 mil registros: saem os menos usados até 17 mil. Nunca apaga tudo. Resultados da versão anterior continuam valendo.
 Partida já analisada abre sem ligar o motor.
 
-### D6. Memória compartilhada (pronta e desligada em 25/12; falta criar o banco)
+### D6. Memória compartilhada (no ar em 25/12; cada pessoa escolhe ligar)
 - Worker novo, separado do de notificações, com D1 (`memoria/`). Só consulta e grava; o Stockfish continua no aparelho.
 - Uma linha por partida, não por posição: chave = SHA-256 do motor, esforço e lances. Um pedido para consultar e um para gravar, em vez de uns 200. Entre partidas diferentes quase só a abertura se repete, e ela já é barata (D7).
 - O que vai é cada busca feita (posição, nós, lance, avaliação, linha), não o selo. Mudou o classificador, os números continuam valendo e o motor só completa o que faltar.

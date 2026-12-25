@@ -5,8 +5,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "d1_databases": [
-    // database_id: copiar o que `wrangler d1 create brutalchess-memoria` mostrar
-    { "binding": "DB", "database_name": "brutalchess-memoria", "database_id": "PREENCHER" }
+    { "binding": "DB", "database_name": "brutalchess-memoria", "database_id": "86a6c9ab-15a9-422d-a39d-6c49797d3750" }
   ],
   "ratelimits": [
     { "name": "LER", "namespace_id": "2601", "simple": { "limit": 60, "period": 60 } },
