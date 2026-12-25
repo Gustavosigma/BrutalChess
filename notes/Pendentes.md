@@ -231,3 +231,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] Modos criativos: revisão da partida (hoje só no 960 sem roque)
 - [x] 25/12 13:21 Tela dos modos feia: refazer com ícones bonitos e movimento; explosão do Atômico mais fluida; animações nos outros modos
 - [x] 25/12 13:21 Modo Dama Escondida: um peão é dama em segredo, revelada ao fazer lance que peão não faz
+- [x] 25/12 13:38 Demonstrações dos modos com lances impossíveis: corrigir; ícones dos modos mais bonitos e fluidos (gostou do estilo)
+- [x] 25/12 13:38 PC: muita coisa ainda grande e sem harmonia no site
