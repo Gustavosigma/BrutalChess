@@ -4,7 +4,7 @@ Guarda o resultado do Stockfish por partida, para que outra pessoa (ou o celular
 
 ## O que sai do aparelho
 
-Só se a pessoa ligar em Perfil › Seus dados: os lances e os números do motor. Nunca nomes, data, rating, conta ou PGN. O IP serve na hora para o limite por minuto e não é guardado.
+Ligada para todos por decisão do dono (25/12); cada pessoa pode desligar em Seus dados. Vão os lances e os números do motor. Nunca nomes, data, rating, conta ou PGN. O IP serve na hora para o limite por minuto e não é guardado.
 
 ## Custo e limites (plano Free, conferidos em 25/12/2026)
 

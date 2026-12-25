@@ -8663,13 +8663,14 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
  D._F=null;
 }
 /* Memória compartilhada (memoria/worker.mjs): resultados do Stockfish 18 completo por partida, para outra pessoa ou o celular não refazerem o trabalho.
-   Só funciona com endereço configurado E com a pessoa tendo aceitado. Vão os lances e os números do motor; nunca nomes, data, rating ou conta.
+   Ligada para todos (decisão do dono, 25/12); quem quiser desliga em Seus dados e nada mais é consultado nem enviado. Vão os lances e os números do motor; nunca nomes, data, rating ou conta.
    Versão conferida entra direto na memória local. Versão em quarentena só vale no PC, depois de o motor daqui refazer uma amostra e chegar ao mesmo número exato.
    Rede lenta ou fora: espera no máximo WAIT e a análise segue; depois de uma falha fica 10 min sem tentar. */
 const SHM={WAIT:1200,off:0,SQ:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',
- url:()=>String(window.BC_EVAL_ENDPOINT||'').replace(/\/+$/,''),
- yes(){try{return localStorage.getItem('bc_memoria')==='1'}catch(e){return false}},
- set(v){try{v?localStorage.setItem('bc_memoria','1'):localStorage.removeItem('bc_memoria')}catch(e){}this.off=0},
+ /* só no site publicado; cópia local de desenvolvimento só fala com serviço local */
+ url(){const u=String(window.BC_EVAL_ENDPOINT||'').replace(/\/+$/,'');return location.hostname==='gustavosigma.github.io'||/^http:\/\/localhost(:|$)/.test(u)?u:''},
+ yes(){try{return localStorage.getItem('bc_memoria')!=='0'}catch(e){return true}},
+ set(v){try{localStorage.setItem('bc_memoria',v?'1':'0')}catch(e){}this.off=0},
  on(){return !!this.url()&&this.yes()&&!!(self.crypto&&crypto.subtle)&&Date.now()>=this.off},
  cfg(){const b=EVBUD.sf18;return[SF18.C,b.fast,b.deep,b.crit,b.alt].join(':')},
  /* lance em 2 letras (origem e destino), com .q .r .b .n na promoção */
@@ -8701,7 +8702,9 @@ const SHM={WAIT:1200,off:0,SQ:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvw
  /* em quarentena fica só na memória da sessão; conferida vai também para a do aparelho */
  fill(D,L,keep){const B=EVBUD.sf18;for(const x of L){const nodes={f:B.fast,d:B.deep,c:B.crit}[x.t]||x.v.nd||B.fast,k=evKey('sf18',SF18.C,nodes,/\d/.test(x.t)?'alt'+x.t+'|'+B.alt:'',posKey(D.fens[x.i]));EVC.set(k,x.v);if(keep)EVDB.put(k,x.v)}},
  text(D,K){return[SHM.cfg(),K.m,...[...D._k].sort((a,b)=>parseInt(a[0])-parseInt(b[0])||(a[0]<b[0]?-1:1)).map(([id,v])=>SHM.enc(id,v))].join('\n')},
- async send(D){try{const K=await SHM.key(D);if(!K||!D._k||!SHM.on())return false;const r=await SHM.net('/g',{body:SHM.text(D,K),wait:8000});return !!(r&&r.ok)}catch(e){return false}finally{delete D._k}},
+ /* avisa uma única vez, na primeira partida compartilhada */
+ tell(){try{if(localStorage.getItem('bc_memoria_aviso'))return;localStorage.setItem('bc_memoria_aviso','1');toast('Análise compartilhada','Os lances ajudam outros jogadores, sem nomes. Para desligar: Seus dados.','info')}catch(e){}},
+ async send(D){try{const K=await SHM.key(D);if(!K||!D._k||!SHM.on())return false;const r=await SHM.net('/g',{body:SHM.text(D,K),wait:8000});if(r&&r.ok)SHM.tell();return !!(r&&r.ok)}catch(e){return false}finally{delete D._k}},
  /* conferente (memoria/conferir.js): refaz a partida inteira */
  async audit(m,v,engs){try{const c=new Chess(),D={fens:[c.fen()],moves:[]};for(const u of SHM.mvs(m)){const x=c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});if(!x)return false;D.moves.push(x);D.fens.push(c.fen())}
   const L=SHM.parse(D,v);return !!L&&await SHM.redo(D,L,engs,()=>false)}catch(e){return false}}};
@@ -15909,7 +15912,7 @@ const lgMeta=()=>`<p class="lg-meta">Última atualização: ${LEGAL.upd}. Respon
 function lgPriv(){return `${lgMeta()}
 <p>Esta política explica, em linguagem simples, quais dados o BrutalChess (site ${lgA(LEGAL.site)} e app Android, que abre o mesmo site) usa, para quê e com quem. Ela segue a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018), o Marco Civil da Internet (Lei 12.965/2014) e o Código de Defesa do Consumidor. Para quem acessa da União Europeia, vale também o GDPR.</p>
 <h3>1. Resumo</h3>
-<ul><li><b>Sem conta</b>, tudo fica <b>só no seu aparelho</b> (armazenamento local do navegador). Nós não recebemos seu progresso.</li>
+<ul><li><b>Sem conta</b>, tudo fica <b>só no seu aparelho</b> (armazenamento local do navegador). Nós não recebemos seu progresso.${SHM.url()?' A exceção são os lances das partidas que você analisa, sem nome nem conta, para a memória compartilhada da análise; dá para desligar em Seus dados.':''}</li>
 <li>Não há anúncios, rastreadores de publicidade, venda de dados nem pagamentos.</li>
 <li>Alguns recursos opcionais dependem de serviços de terceiros (login com Google, avisos de amigos, jogo online, Lichess, Chess.com, IA do Fenrir). Eles só recebem dados quando você usa o recurso.</li>
 <li>Você pode <b>exportar</b> ou <b>apagar</b> seus dados a qualquer momento na aba <button type="button" class="lg-lnk" data-lgtab="dados">Seus dados</button>.</li></ul>
@@ -15924,7 +15927,7 @@ ${lgT(['Serviço','Quando','O que recebe'],[
  ['cdnjs (Cloudflare) e jsDelivr','Ao usar jogo online, QR code, login, ou se o motor local falhar','Endereço IP e navegador'],
  ['Google Firebase: Autenticação e Firestore (Google, EUA)','Só se você <b>criar uma conta ou entrar</b>, com Google ou e-mail e senha','Dados de autenticação gerenciados pelo Firebase, identificador da conta e dados de perfil fornecidos (nome, e-mail e foto, quando disponíveis); uma cópia do seu progresso (o mesmo conteúdo do item 3) para sincronizar entre aparelhos'],
  ['Cloudflare Workers e KV (Cloudflare, rede global)','Se você entrar na conta e usar Amigos','ID token Firebase enviado só para validação e descartado; ID da conta; foto pequena do perfil, mostrada aos seus amigos na notificação, por até 120 dias; token técnico do aparelho por até 60 dias, se ativar as notificações; trecho da mensagem só de passagem, sem guardar. O Worker valida a amizade e aplica limites. A chave privada de envio fica no Cloudflare, nunca no app'],
- ...(SHM.url()?[['Memória compartilhada da análise (Cloudflare Workers e D1, rede global)','Só se você <b>ligar</b> em Seus dados','Os lances da partida analisada e os números calculados pelo motor, sem nomes, data, rating nem conta. O IP é usado só na hora para limitar abuso e não é guardado']]:[]),
+ ...(SHM.url()?[['Memória compartilhada da análise (Cloudflare Workers e D1, rede global)','Ao analisar uma partida, se você não <b>desligar</b> em Seus dados','Os lances da partida analisada e os números calculados pelo motor, sem nomes, data, rating nem conta. O IP é usado só na hora para limitar abuso e não é guardado']]:[]),
  ['Firebase Cloud Messaging (Google, EUA)','Quando um amigo envia um desafio, pedido ou mensagem e você ativou as notificações, no Android ou no navegador','Token FCM do aparelho, nome, foto pequena e ID do amigo e um trecho da mensagem, para mostrar a notificação'],
  ['PeerJS (servidor público de conexão) e WebRTC','Só no jogo online entre pessoas, amigos, arena e espectadores','ID temporário da sala ou seu @usuário e seu IP. O adversário recebe, pela conexão direta, seu IP, apelido, foto de perfil, lances e mensagens do chat'],
  ['Lichess (lichess.org, França)','Ao conectar sua conta (OAuth), jogar no Lichess, ver TV, torneios, explorador de aberturas, avaliação na nuvem e Raio-X','Token de acesso (fica guardado só no aparelho), lances, posições do tabuleiro e nomes de usuário pesquisados'],
@@ -15934,11 +15937,12 @@ ${lgT(['Serviço','Quando','O que recebe'],[
  ['flagcdn.com','Bandeiras de jogadores na TV e no Raio-X','Endereço IP'],
  ['GitHub API e GitHub Releases','App Android: verificar e baixar atualização','Endereço IP e versão do app'],
  ['WhatsApp e menus de compartilhar','Só se você tocar em compartilhar','O texto ou link que você escolheu enviar']])}
-<p>Cada serviço trata os dados conforme a própria política de privacidade. O jogo online é direto entre aparelhos; não guardamos chats nem partidas online em servidor próprio.</p>
+<p>Cada serviço trata os dados conforme a própria política de privacidade. O jogo online é direto entre aparelhos; não guardamos chats nem partidas online em servidor próprio${SHM.url()?', fora os lances sem identificação da memória compartilhada da análise':''}.</p>
 <h3>5. Finalidades e bases legais (LGPD, art. 7º)</h3>
 <ul><li><b>Prestar o serviço que você pediu</b> (salvar progresso, sincronizar conta, jogar online, analisar partidas, conversar com a IA): execução de contrato ou procedimentos a pedido do titular (art. 7º, V).</li>
 <li><b>Segurança, prevenção de abuso e registros de acesso do provedor de hospedagem</b>: legítimo interesse (art. 7º, IX) e cumprimento de obrigação legal quando aplicável (Marco Civil, art. 15).</li>
 <li><b>Diagnóstico técnico anônimo</b> (erros e lentidão, sem nome nem e-mail): legítimo interesse, com opção de desligar em <button type="button" class="lg-lnk" data-lgtab="dados">Seus dados</button>. Na versão pública do site esse registro fica só no aparelho.</li>
+${SHM.url()?`<li><b>Memória compartilhada da análise</b> (só lances e números do motor, sem identificação): legítimo interesse, para todos analisarem mais rápido, com opção de desligar em <button type="button" class="lg-lnk" data-lgtab="dados">Seus dados</button>.</li>`:''}
 <li><b>Notificações</b> e acesso a arquivos: só com a sua permissão no navegador ou no Android (consentimento, art. 7º, I), que você pode retirar nas configurações do aparelho.</li></ul>
 <p>Não fazemos decisões automatizadas que afetem seus direitos nem perfis para publicidade.</p>
 <h3>6. Transferência internacional</h3>
