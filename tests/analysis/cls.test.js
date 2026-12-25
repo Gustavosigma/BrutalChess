@@ -88,6 +88,11 @@ const TE=(l2,l3)=>[{e:{cp:50},best:'a1a2',lines:[{e:{cp:50},pv:['a1a2']},{e:{cp:
 {const E=TE(400,450);E[0].e={cp:1500};E[0].lines[0].e={cp:1500};E[1].e={cp:1400};const r=one([f({u:'b1b2',thr:'fork'})],E);t('T12','posição já decidida (PE ≥0,95) → não é Complicado',r.cls[0]!=='tricky',r.cls[0])}
 
 {const r=one([f({u:'b1b2',thr:'fork',p:'r',x:5})],TE(400,450));t('T13','troca (torre toma torre) nunca é Complicado',r.cls[0]!=='tricky',r.cls[0])}
+/* ---- Rating baixo: o erro não vira imprecisão (v11) ---- */
+{const w=(a,b,r,md)=>A.epS({cp:a},'w',r,md)-A.epS({cp:b},'w',r,md);
+ t('R1','rating 700, blitz: +0,33 → −1,43 é erro',w(33,-143,700,'blitz')>.10,w(33,-143,700,'blitz').toFixed(3));
+ t('R2','rating 400, bullet: 0 → −3,5 é capivarada',w(-13,-360,400,'bullet')>.20,w(-13,-360,400,'bullet').toFixed(3));
+ t('R3','rating maior continua mais exigente',w(33,-143,2200,'rapid')>w(33,-143,700,'rapid'))}
 /* ---- Perdeu chance / versão ---- */
 {const ev=[{e:{cp:0},best:'a7a6',lines:[{e:{cp:0},pv:['a7a6']}]},{e:{cp:500},best:'c1c2',lines:[{e:{cp:500},pv:['c1c2']},{e:{cp:20},pv:['d1d2']}]},{e:{cp:20},lines:[]}];
  const r=one([f({c:'b',u:'h7h6'}),f({u:'d1d2'})],ev);t('M1','Perdeu chance: rival erra (0→+5) e você devolve (+0,2)',r.cls[1]==='miss',r.cls.join(','))}
