@@ -54,7 +54,7 @@ Partida já analisada abre sem ligar o motor.
 - Worker novo, separado do de notificações, com D1 (`memoria/`). Só consulta e grava; o Stockfish continua no aparelho.
 - Uma linha por partida, não por posição: chave = SHA-256 do motor, esforço e lances. Um pedido para consultar e um para gravar, em vez de uns 200. Entre partidas diferentes quase só a abertura se repete, e ela já é barata (D7).
 - O que vai é cada busca feita (posição, nós, lance, avaliação, linha), não o selo. Mudou o classificador, os números continuam valendo e o motor só completa o que faltar.
-- Só vão os lances e os números. Nunca nome, data, rating, conta ou PGN. Ligada para todos desde 25/12 (decisão do dono), com aviso na primeira vez, texto na Privacidade e opção de desligar.
+- Só vão os lances e os números. Nunca nome, data, rating, conta ou PGN. Ligada para todos desde 25/12 (decisão do dono), sem aviso na tela: informada na Privacidade, com opção de desligar.
 - Quarentena: o motor é determinístico (D2) e o WASM não usa SIMD relaxado, então outra máquina chega ao mesmo número exato. O PC refaz 4 posições sorteadas antes de usar; o celular só usa partida conferida. O conferente (`memoria/conferir.js`) refaz tudo, libera ou apaga.
 - Limite conhecido: a amostra de 4 posições não pega uma mentira isolada em um único lance. Por isso o que está em quarentena não é gravado no aparelho e só o conferente libera de vez.
 - Falha ou lentidão da rede não segura a análise: espera de no máximo 1,2 s e 10 min sem tentar depois de uma falha.

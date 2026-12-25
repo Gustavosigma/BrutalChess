@@ -503,3 +503,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 25/12 11:23 Memória compartilhada criada na Cloudflare com autorização do dono (Worker e D1 `brutalchess-memoria`, plano grátis) e ligada no app como opção em Seus dados.
 - 25/12 11:39 Conferência automática da memória compartilhada pelo GitHub (`.github/workflows/memoria.yml`, de hora em hora).
 - 25/12 11:48 Memória compartilhada ligada para todos, sem pedir permissão (aviso único, texto de privacidade e opção de desligar).
+- 25/12 12:48 Memória compartilhada informada só na Privacidade; saiu o aviso da primeira partida.
