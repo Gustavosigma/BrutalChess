@@ -177,7 +177,8 @@
     }
     function update(){
       const fase=pzFase(ctx.S.ps);
-      box.innerHTML='<span><b>'+fase.nome+'</b> '+(fase.fim?'Modo livre':fase.i+' de '+PZF.N)+'</span><button type="button" class="btn sm ghost bc-puzzle-trail">Ver trilha</button>';
+      box.style.setProperty('--fx','url(dev/trilha/faixa-'+fase.k+'.webp)');box.style.setProperty('--v',fase.i/PZF.N);
+      box.innerHTML='<span><b>'+fase.nome+'</b> <span>'+(fase.fim?'Modo livre':fase.i+' de '+PZF.N)+'</span></span><button type="button" class="btn sm ghost bc-puzzle-trail">Ver trilha</button>';
       box.querySelector('button').onclick=()=>($('#pzTrailPc')||$('#pzToTrail')||$('#pcLvl'))?.click();
     }
     update();
