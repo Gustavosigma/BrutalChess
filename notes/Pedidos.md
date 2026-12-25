@@ -510,3 +510,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 25/12 13:21 Modo Dama Escondida (online, link, bot): escolha do peão em 15 s, revelação no lance de dama, no xeque, na última fileira ou quando o rival esbarra nela (o lance volta).
 - 25/12 13:38 Demonstrações dos modos só com lances possíveis (`tests/variantes/demos.js` confere) e ícones coloridos em partes, com movimento próprio (`VAR.IC`, `VAR.mexe`).
 - 25/12 13:38 PC: cartaz do Início, capa do Perfil, barra lateral e títulos menores; tabuleiro com folga e até 820 px; Análise centralizada (bloco "PC: medidas comuns").
+- 25/12 14:19 Modos: `VAR.porque` explica lance recusado (captura obrigatória, xeque...), vigia retoma partida parada (bot mudo) e `chk` online reenvia lance perdido. Testes `tests/variantes/prelance.js` e `prelance-online.js`. O travamento relatado não foi reproduzido.
+- 25/12 14:19 Começo da partida sem piscada: peças não somem e o tabuleiro não vira por cima delas (`entra`, `setFlip(f,seco)`).
