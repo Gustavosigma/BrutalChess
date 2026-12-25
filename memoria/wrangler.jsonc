@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brutalchess-memoria",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [
+    // database_id: copiar o que `wrangler d1 create brutalchess-memoria` mostrar
+    { "binding": "DB", "database_name": "brutalchess-memoria", "database_id": "PREENCHER" }
+  ],
+  "ratelimits": [
+    { "name": "LER", "namespace_id": "2601", "simple": { "limit": 60, "period": 60 } },
+    { "name": "GRAVAR", "namespace_id": "2602", "simple": { "limit": 10, "period": 60 } }
+  ]
+}

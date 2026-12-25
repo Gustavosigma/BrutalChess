@@ -1,0 +1,38 @@
+# Memória compartilhada da análise
+
+Guarda o resultado do Stockfish por partida, para que outra pessoa (ou o celular) abra a mesma partida sem refazer a conta. **Desligada** enquanto `BC_EVAL_ENDPOINT` em `push-config.js` estiver vazio. Desenho e motivos: D6 em `docs/architecture/MOTOR_DE_CONHECIMENTO.md`.
+
+## O que sai do aparelho
+
+Só se a pessoa ligar em Perfil › Seus dados: os lances e os números do motor. Nunca nomes, data, rating, conta ou PGN. O IP serve na hora para o limite por minuto e não é guardado.
+
+## Custo e limites (plano Free, conferidos em 25/12/2026)
+
+- Workers: 100.000 pedidos por dia. [D1](https://developers.cloudflare.com/d1/platform/pricing/): 5 milhões de linhas lidas e 100.000 gravadas por dia, [500 MB por banco](https://developers.cloudflare.com/d1/platform/limits/). Passou do limite, as consultas falham até 00:00 UTC e o app analisa sozinho; não há cobrança.
+- O serviço para em 4.000 partidas novas por dia e apaga as menos usadas ao passar de 350 MB (cerca de 28 mil partidas de 80 lances).
+
+## Ativar (uma vez, com autorização do dono)
+
+Na pasta `memoria`, com Node 22 ou posterior:
+
+1. `npx wrangler@4 login`
+2. `npx wrangler@4 d1 create brutalchess-memoria` e copie o `database_id` para `wrangler.jsonc`.
+3. `npx wrangler@4 d1 execute brutalchess-memoria --remote --file schema.sql`
+4. `npx wrangler@4 secret put CONFERENTE` com um segredo aleatório de 32 letras ou mais. Digite só no terminal; não vai para arquivo nem conversa.
+5. `npx wrangler@4 deploy` e coloque o endereço mostrado, sem barra final, em `BC_EVAL_ENDPOINT` (`push-config.js`). Rode `python3 dev/split.py` e publique.
+
+Se o `deploy` recusar `ratelimits` no plano Free, apague esse bloco: o serviço funciona sem ele e mantém o teto por dia.
+
+Desligar: esvazie `BC_EVAL_ENDPOINT` e publique. Apagar tudo: `npx wrangler@4 d1 delete brutalchess-memoria`.
+
+## Quarentena e conferente
+
+Toda partida entra em quarentena. O PC pode usá-la depois de refazer 4 posições sorteadas e chegar ao mesmo número; o celular só usa partida conferida. O conferente refaz a partida inteira, libera o que bate e apaga o resto:
+
+```text
+CONFERENTE=<segredo> node memoria/conferir.js <endereço> [quantas]
+```
+
+## Testes
+
+`node --test memoria/worker.test.mjs` (serviço) e `node tests/analysis/memoria.js` (app + serviço local; precisa do servidor em 8080).
