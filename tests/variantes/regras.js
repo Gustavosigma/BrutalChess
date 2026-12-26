@@ -12,6 +12,7 @@ const S=VAR.STD,P=[['colina',S,[20,400,8902,197281]],
  ['960','2nnrbkr/p1qppppp/8/1ppb4/6PP/3PP3/PPP2P2/BQNNRBKR w KQkq - 1 9',[21,807,18002]],
  ['atomico',S,[20,400,8902,197326]],['atomico','rn2kb1r/1pp1p2p/p2q1pp1/3P4/2P3b1/4PN2/PP3PPP/R2QKB1R b KQkq - 0 1',[40,1238,45237]],
  /* Crazyhouse: números conferidos com o python-chess */['crazy',S,[20,400,8902]],['crazy','2k5/8/8/8/8/8/8/4K3[QRBNPqrbnp] w - - 0 1',[301,75353]],['crazy','2k5/8/8/8/8/8/8/4K3[Qn] w - - 0 1',[67,3083,88634]],['crazy','r1bqk2r/pppp1ppp/2n1p3/4P3/1b1Pn3/2NB1N2/PPP2PPP/R1BQK2R[] b KQkq - 0 1',[42,1347,58057]],['crazy','r3k2r/1Ppq1ppp/2n1b3/3pP3/1b1P2n1/2NB1N2/p1P2PPP/2BQK2R[Pp] w Kkq d6 0 1',[67,4728,255285]],
+ /* Torpedo: números conferidos com o Fairy-Stockfish */['torpedo',S,[20, 400, 9194]],['torpedo','4k3/2p3p1/5P2/1P1p4/4P3/2p5/1P4P1/4K3 w - - 0 1',[20, 298, 5048, 73181]],
  /* Horda: números conferidos com o python-chess */['horda',VAR.HORDA,[8, 128, 1274, 23310]],['horda','4k3/pp4q1/3P2p1/8/P3PP2/PPP2r2/PPP5/PPPP4 b - - 0 1',[30, 241, 6633]],
  ['perde',S.replace('KQkq','-'),[20,400,8067,153299]],['corrida',VAR.RACE,[21,421,11264]]];
 for(const[va,fen,N]of P){const g=new VarChess(va,fen),r=N.map((_,i)=>perft(g,g.st,i+1));ok(r.join()===N.join(),`${va}: ${r.join(' ')}${r.join()===N.join()?'':' (esperado '+N.join(' ')+')'}`)}

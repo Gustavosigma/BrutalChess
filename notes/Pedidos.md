@@ -525,3 +525,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 26/12: caminhos dos puzzles refeitos (discos soltos numa trilha rasa, chão liso, sem casas tortas nem pedrinhas). Memória da análise: 1ª partida real conferida pelo serviço.
 - 26/12: modo Horda (36 peões contra um exército): contra bot, online e com amigo; regras iguais às do python-chess em 8.188 posições.
 - 26/12: níveis fácil, médio e difícil contra bot em todos os modos.
+- 26/12: modo Torpedo; regras iguais às do Fairy-Stockfish em 7.675 posições.
