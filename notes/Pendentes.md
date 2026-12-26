@@ -239,3 +239,10 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 25/12 14:19 Puzzles (tela) feia no PC; tela de escolher bot simples, aperfeiçoar; olhada geral no PC
 - [x] 25/12 14:19 Feed simples/feio: maior, profissional, brilhante com arte especial
 - [x] 25/12 14:19 Bots: retrato cortado dentro da partida; Denis, Saulo, Téo etc. com a mesma reação, dar personalidade própria
+- [x] 25/12 18:26 Feed: aparecer também a atividade dos amigos (é pra todos)
+- [x] 25/12 18:26 Ícones dos modos: peças clássicas pioraram; partir do modelo anterior, harmonioso e profissional
+- [x] 25/12 18:26 Efeitos: Atômico bugado, Dama Escondida com cara de IA, Perde-Ganha e capturas sem efeito desnecessário
+- [x] 25/12 18:26 Pulo do cavalo e do roque: opção liga/desliga
+- [x] 25/12 18:26 Agentes (pedidos por ele): bugs com várias funções abertas, desempenho, telas do PC (rolagem/tamanhos)
+- [ ] 25/12 18:26 Mais modos: pesquisar os que as pessoas querem, não inventar
+- [ ] 25/12 18:26 Terminar o que falta da análise (banco de dados etc.)

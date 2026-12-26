@@ -516,3 +516,7 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 25/12 14:19 Bots: some a linha que cortava o retrato na partida; expressão ao escolher (`bcHiM`), humor na partida (`BCJM`) e gesto (`BCGT`) por personagem.
 - 25/12 14:19 Feed em cartões: brilhante grande contando o que o lance fez (`brStory`), partida com placar e retrato, marcos com número.
 - 25/12 14:19 PC: painel de puzzles novo (faixa da fase por `dev/trilha_faixas.py`, vez em destaque, números) e capa do adversário com nome inteiro.
+- 25/12 18:26 Feed: atividade dos amigos com autor, curtir e comentar; abas Todos/Você; Perfil só com a própria.
+- 25/12 18:26 Modos: ícones de antes em duas cores chapadas; efeitos reduzidos a casas que acendem; Perde-Ganha sem efeito de captura; opção "Cavalo e roque pulam" (Personalizar > animação, desligada).
+- 25/12 18:26 Bugs (agente): treinador ao tocar no rosto, desfazer na análise da partida travava o tabuleiro, atalhos por trás de janelas, resultado velho sobre partida nova, solução + Corrida, "Jogar daqui" apagava partida, janelas duplicadas.
+- 25/12 18:26 PC (agente): rolagens vazias, larguras e proporções. Desempenho: tabuleiro fechado sai da memória, news.json uma vez, brilhos a 12 q/s.
