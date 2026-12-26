@@ -12,6 +12,7 @@ const S=VAR.STD,P=[['colina',S,[20,400,8902,197281]],
  ['960','2nnrbkr/p1qppppp/8/1ppb4/6PP/3PP3/PPP2P2/BQNNRBKR w KQkq - 1 9',[21,807,18002]],
  ['atomico',S,[20,400,8902,197326]],['atomico','rn2kb1r/1pp1p2p/p2q1pp1/3P4/2P3b1/4PN2/PP3PPP/R2QKB1R b KQkq - 0 1',[40,1238,45237]],
  /* Crazyhouse: números conferidos com o python-chess */['crazy',S,[20,400,8902]],['crazy','2k5/8/8/8/8/8/8/4K3[QRBNPqrbnp] w - - 0 1',[301,75353]],['crazy','2k5/8/8/8/8/8/8/4K3[Qn] w - - 0 1',[67,3083,88634]],['crazy','r1bqk2r/pppp1ppp/2n1p3/4P3/1b1Pn3/2NB1N2/PPP2PPP/R1BQK2R[] b KQkq - 0 1',[42,1347,58057]],['crazy','r3k2r/1Ppq1ppp/2n1b3/3pP3/1b1P2n1/2NB1N2/p1P2PPP/2BQK2R[Pp] w Kkq d6 0 1',[67,4728,255285]],
+ /* Horda: números conferidos com o python-chess */['horda',VAR.HORDA,[8, 128, 1274, 23310]],['horda','4k3/pp4q1/3P2p1/8/P3PP2/PPP2r2/PPP5/PPPP4 b - - 0 1',[30, 241, 6633]],
  ['perde',S.replace('KQkq','-'),[20,400,8067,153299]],['corrida',VAR.RACE,[21,421,11264]]];
 for(const[va,fen,N]of P){const g=new VarChess(va,fen),r=N.map((_,i)=>perft(g,g.st,i+1));ok(r.join()===N.join(),`${va}: ${r.join(' ')}${r.join()===N.join()?'':' (esperado '+N.join(' ')+')'}`)}
 const joga=(va,fen,ms)=>{const g=new VarChess(va,fen);for(const m of ms.split(' ').filter(Boolean))if(!g.move(m))throw Error(va+' '+m+' '+g.fen());return g};
@@ -26,6 +27,8 @@ g=new VarChess('corrida','8/k7/3K4/8/8/8/8/8 b - - 0 1');g.move({from:'a7',to:'a
 g=new VarChess('960','4k3/8/8/8/8/8/8/RK5R w KQ - 0 1');ok(g.dests('b1').includes('a1')&&g.dests('b1').includes('h1'),'960: tocar na torre faz o roque');const m=g.move({from:'b1',to:'a1'});ok(m.san==='O-O-O'&&g.get('c1').type==='k'&&g.get('d1').type==='r','960: rei em c1, torre em d1');g.undo();ok(g.fen().startsWith('4k3/8/8/8/8/8/8/RK5R w KQ'),'960: desfazer o roque');
 let bom=0;for(let i=0;i<400;i++){const s=VAR.start('960'),v=VAR.valid('960',s);if(v&&v.sf===s)bom++}ok(bom===400,'960: 400 sorteios válidos '+bom);
 ok(!VAR.valid('960',S.replace(/RNBQKBNR/,'RNBQKBNN'))&&!VAR.valid('x',S)&&!VAR.valid('constructor',S)&&VAR.valid('atomico','lixo').sf===S,'posição recebida é conferida');
+g=new VarChess('horda','4k3/8/8/8/8/8/r7/P7 b - - 0 1');g.move({from:'a2',to:'a1'});ok(g.result()?.w==='b','horda: pretas vencem ao capturar tudo');
+g=new VarChess('horda','k7/8/8/8/8/8/P7/8 w - - 0 1');ok(!g.in_check()&&g.fen().startsWith('k7')&&g.moves().length===2,'horda: brancas jogam sem rei');
 g=joga('crazy',S,'e4 d5 exd5 Qxd5 Nc3 Qxg2 Bxg2');ok(g.st.pk[0].join()==='0,1,0,0,0,1'&&g.st.pk[1].join()==='0,2,0,0,0,0','crazyhouse: a captura entra na reserva');
 {const m=g.move({from:'P@',to:'d3'});ok(m&&m.san==='P@d3'&&m.from+m.to==='P@d3'&&g.st.pk[1][1]===1&&!g.dests('P@').includes('a8')&&!g.move({from:'P@',to:'a1'}),'crazyhouse: colocar o peão');g.undo();ok(g.st.pk[1][1]===2&&!g.get('d3'),'crazyhouse: desfazer devolve à reserva')}
 g=new VarChess('crazy','1r2k3/P7/8/8/8/8/8/4K3 w - - 0 1');g.move({from:'a7',to:'b8',promotion:'q'});g.move({from:'e8',to:'e7'});g.move({from:'b8',to:'d8'});g.move({from:'e7',to:'d8'});ok(g.st.pk[0].join()==='0,0,0,0,1,0'&&g.st.pk[1].join()==='0,1,0,0,0,0','crazyhouse: dama promovida volta a ser peão');
