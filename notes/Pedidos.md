@@ -522,3 +522,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 25/12 18:26 PC (agente): rolagens vazias, larguras e proporções. Desempenho: tabuleiro fechado sai da memória, news.json uma vez, brilhos a 12 q/s.
 - 26/12 Crazyhouse (modo pedido, pesquisado): reserva de peças na faixa do jogador (tocar ou arrastar), bot, online e amigo. Regras conferidas com o python-chess. Testes: tests/variantes/crazy.js e regras.js.
 - 25/12 23:14 "continue com tudo": Duck Chess e Névoa (bot, online, amigo); 9 partidas públicas novas do Chess.com, brilhantes 4 de 5, 0 falso.
+- 26/12: caminhos dos puzzles refeitos (discos soltos numa trilha rasa, chão liso, sem casas tortas nem pedrinhas). Memória da análise: 1ª partida real conferida pelo serviço.
