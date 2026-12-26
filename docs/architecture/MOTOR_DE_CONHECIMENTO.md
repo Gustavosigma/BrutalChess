@@ -111,11 +111,12 @@ Metade das partidas acima de 1200 serve para ajustar regras e a outra metade só
 - Teoria e "posição não inferior" do brilhante passaram a ser medidas sem rating.
 - Peão que captura deixando outra peça atacada não é brilhante. Base pequena: 2 casos.
 - Brilhante: 4 dos 5 do Chess.com; 3 marcados por engano em 31 lances que oferecem peça e não são. Partidas famosas: 12 de 15, 0 falso.
+- Conferência de 26/12: mais 9 partidas públicas de 1200 a 2200, nunca usadas para ajuste (469 lances). Selo idêntico 69,5% (77,8% juntando Melhor e Excelente), igual ao medido antes; brilhantes 4 de 5, 0 falso. Regra mantida: o que faltou (torre oferecida em posição já ganha) é um caso só.
 - Limite entre mestres: a cobrança é tão alta que 0,15 de diferença entre os dois motores já troca o selo. Mais regra não resolve; só busca mais funda.
 
 ## Ordem
 
-1. Feito: gabarito maior, com negativos difíceis (D11). Falta crescer os brilhantes acima de 1200 (só 2).
+1. Feito: gabarito maior, com negativos difíceis (D11). Brilhantes acima de 1200 conferidos em 26/12: 4 de 5, 0 falso.
 2. Memória compartilhada: leitura, depois envio com quarentena.
 3. Medição em celular real.
 4. Aprendizado, só se o gabarito mostrar que as regras chegaram ao limite.
