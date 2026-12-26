@@ -250,3 +250,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 26/12 00:13 Mais um modo popular: Horda (regras do Lichess)
 - [x] 26/12 00:24 Modos: nível fácil, médio e difícil contra bot
 - [x] 26/12 00:24 Mais um modo popular (Torpedo)
+- [x] 26/12 01:02 Modo do Dia no Início (discreto, com sequência)
+- [x] 26/12 01:02 Desafiar amigo pelo @ nos modos
