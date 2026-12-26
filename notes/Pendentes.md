@@ -248,3 +248,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 25/12 18:26 Terminar o que falta da análise (brilhantes acima de 1200 conferidos 26/12; 1ª partida real conferida 26/12; falta medir em celular)
 - [x] 25/12 23:32 Caminhos dos puzzles feios: refazer o desenho (feito 26/12)
 - [x] 26/12 00:13 Mais um modo popular: Horda (regras do Lichess)
+- [x] 26/12 00:24 Modos: nível fácil, médio e difícil contra bot
+- [ ] 26/12 00:24 Mais um modo popular (Torpedo)
