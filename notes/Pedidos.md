@@ -527,3 +527,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 26/12: níveis fácil, médio e difícil contra bot em todos os modos.
 - 26/12: modo Torpedo; regras iguais às do Fairy-Stockfish em 7.675 posições.
 - 26/12: Modo do Dia no Início (um modo por data, sequência de dias) e desafio a amigo pelo @ com escolha do modo; o modo viaja no nome do convite.
+- 26/12: fim de partida nos modos: Revanche, Modo ou nível (volta aos modos, não aos bots comuns); online/amigo a partir do Início e de partida encerrada corrigidos; jogar de novo após abortar mantém o modo.

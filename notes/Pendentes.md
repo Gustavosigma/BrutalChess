@@ -252,3 +252,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 26/12 00:24 Mais um modo popular (Torpedo)
 - [x] 26/12 01:02 Modo do Dia no Início (discreto, com sequência)
 - [x] 26/12 01:02 Desafiar amigo pelo @ nos modos
+- [x] 26/12 01:15 Fim de partida nos modos: 'Novo bot' leva a tela de bots bugada; tem que fazer sentido
+- [ ] 26/12 01:19 Procurar e corrigir mais erros; pode adicionar coisas novas
