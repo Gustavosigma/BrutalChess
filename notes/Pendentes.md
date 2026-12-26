@@ -245,4 +245,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 25/12 18:26 Pulo do cavalo e do roque: opção liga/desliga
 - [x] 25/12 18:26 Agentes (pedidos por ele): bugs com várias funções abertas, desempenho, telas do PC (rolagem/tamanhos)
 - [x] 25/12 18:26 Mais modos: pesquisar os que as pessoas querem, não inventar (Crazyhouse, Duck Chess e Névoa)
-- [ ] 25/12 18:26 Terminar o que falta da análise (brilhantes acima de 1200 conferidos 26/12; faltam: 1ª partida real na fila da memória e medir em celular)
+- [ ] 25/12 18:26 Terminar o que falta da análise (brilhantes acima de 1200 conferidos 26/12; 1ª partida real conferida 26/12; falta medir em celular)
+- [x] 25/12 23:32 Caminhos dos puzzles feios: refazer o desenho (feito 26/12)
