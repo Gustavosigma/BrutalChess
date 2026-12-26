@@ -520,3 +520,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 25/12 18:26 Modos: ícones de antes em duas cores chapadas; efeitos reduzidos a casas que acendem; Perde-Ganha sem efeito de captura; opção "Cavalo e roque pulam" (Personalizar > animação, desligada).
 - 25/12 18:26 Bugs (agente): treinador ao tocar no rosto, desfazer na análise da partida travava o tabuleiro, atalhos por trás de janelas, resultado velho sobre partida nova, solução + Corrida, "Jogar daqui" apagava partida, janelas duplicadas.
 - 25/12 18:26 PC (agente): rolagens vazias, larguras e proporções. Desempenho: tabuleiro fechado sai da memória, news.json uma vez, brilhos a 12 q/s.
+- 26/12 Crazyhouse (modo pedido, pesquisado): reserva de peças na faixa do jogador (tocar ou arrastar), bot, online e amigo. Regras conferidas com o python-chess. Testes: tests/variantes/crazy.js e regras.js.

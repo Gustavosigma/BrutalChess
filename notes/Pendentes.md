@@ -244,5 +244,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 25/12 18:26 Efeitos: Atômico bugado, Dama Escondida com cara de IA, Perde-Ganha e capturas sem efeito desnecessário
 - [x] 25/12 18:26 Pulo do cavalo e do roque: opção liga/desliga
 - [x] 25/12 18:26 Agentes (pedidos por ele): bugs com várias funções abertas, desempenho, telas do PC (rolagem/tamanhos)
-- [ ] 25/12 18:26 Mais modos: pesquisar os que as pessoas querem, não inventar
+- [ ] 25/12 18:26 Mais modos: pesquisar os que as pessoas querem, não inventar (Crazyhouse feito 26/12; próximos: Duck, Névoa)
 - [ ] 25/12 18:26 Terminar o que falta da análise (banco de dados etc.)
