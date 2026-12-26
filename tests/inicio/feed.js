@@ -21,9 +21,12 @@ let F=0;const teste=async(W,H,T)=>{const ok=(n,c,x='')=>{if(!c)F++;console.log(c
 const{b,p}=await open(W,H),m=W<700,q=(id,s)=>`#socFeed .fd-p[data-pid="${id}"] ${s}`,click=s=>m?p.tap(s):p.click(s),txt=s=>p.textContent(s);
 const go=async s=>{await p.evaluate(s=>document.querySelector(s).scrollIntoView({block:'center'}),s);await p.waitForTimeout(200)},foto=async n=>process.env.FOTO&&p.screenshot({path:`${process.env.FOTO}/${T}-${n}.png`});
 await go('#socFeed');await foto(1);
-const ids=await p.$$eval('#socFeed .fd-p',e=>e.map(x=>x.dataset.pid));ok('só posts próprios, marca repetida uma vez',ids.join()==='p10,p2,p4,p5',ids.join());
-ok('consulta só a própria conta',await p.evaluate(()=>W.filter(w=>w[0]==='/posts'&&w[1][0]==='a').every(w=>w[1][2].join()==='me')));
-const hs=await p.$$eval('#socFeed .fd-p',e=>e.map(x=>x.offsetHeight));ok('marcos compactos, brilhante em destaque',hs[0]<=110&&hs[3]<=110&&hs[1]>Math.max(hs[0],hs[2],hs[3])&&hs[1]<=(m?540:320),hs.join());ok('conta o que o brilhante fez',/entregou a dama e deu mate/.test(await txt(q('p2','.fd-c p'))));
+const ids=await p.$$eval('#socFeed .fd-p',e=>e.map(x=>x.dataset.pid));ok('mostra amigos e a pessoa, marca repetida uma vez',ids[0]==='p1'&&ids.includes('p3')&&ids.includes('p2')&&!ids.includes('p11')&&ids.length===6,ids.join());
+ok('autor em cada cartão',/Felix/.test(await txt(q('p1','.fd-w')))&&/Você/.test(await txt(q('p2','.fd-w'))));
+await click(q('p1','[data-lk]'));await p.waitForTimeout(150);ok('curtir',await p.getAttribute(q('p1','[data-lk]'),'aria-pressed')==='true');
+await click('#socFeed [data-fl=me]');await p.waitForTimeout(200);{const e=await p.$$eval('#socFeed .fd-p',e=>e.map(x=>x.dataset.pid));ok('aba Você só com os próprios',e.length&&!e.some(i=>['p1','p3','p6','p9'].includes(i)),e.join())}
+ok('consulta a própria conta e os amigos',await p.evaluate(()=>W.some(w=>w[0]==='/posts'&&w[1][0]==='a'&&w[1][2].join()==='me,f1,f2')));
+const hs=await p.$$eval('#socFeed .fd-p',e=>e.map(x=>x.offsetHeight));ok('marcos compactos, brilhante em destaque',hs[0]<=190&&hs[1]>Math.max(hs[0],hs[2],hs[3])&&hs[1]<=(m?640:420),hs.join());ok('conta o que o brilhante fez',/entregou a dama e deu mate/.test(await txt(q('p2','.fd-c p'))));
 if(W>900)ok('amigos não cobre o feed',await p.evaluate(()=>{const a=document.querySelector('.hm-row').getBoundingClientRect(),f=document.querySelector('#socFeed').getBoundingClientRect();return a.left>=f.right&&[...document.querySelectorAll('#socSide>.sc-card')].filter(e=>e.offsetParent).length===1}));
 await click(q('p2','[data-ex]'));await p.waitForTimeout(1200);await go(q('p2','.fd-x'));await foto(2);ok('abre a partida no lance brilhante',!!await p.$(q('p2','.fd-x .fd-bd')));
 const n0=await txt(q('p2','.fd-st span'));await click(q('p2','[data-au]'));await p.waitForTimeout(1400);ok('reproduz',n0!==await txt(q('p2','.fd-st span')));
@@ -31,6 +34,7 @@ await p.evaluate(s=>{const r=document.querySelector(s);r.value=4;r.dispatchEvent
 await click(q('p2','[data-cx]'));await click(q('p2','[data-cmb]'));await p.waitForTimeout(200);ok('comentários',/Que lance/.test(await txt(q('p2','.fd-cm'))));
 await go(q('p4','[data-mn]'));await click(q('p4','[data-mn]'));await p.waitForSelector('.fd-mn [data-m=sh]');ok('menu',await p.$$eval('.fd-mn [data-m]',e=>e.map(x=>x.dataset.m).join())==='sh,cm,pg,rm');await p.keyboard.press('Escape');await p.evaluate(()=>document.querySelector('.fd-mn')?.closest('.modal,[role=dialog]')?.querySelector('[data-close]')?.click());await p.waitForTimeout(400);
 ok('sem barra lateral',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-await go('#socFeed .fd-more');await click('#socFeed .fd-more');await p.waitForTimeout(1200);await foto(3);ok('perfil mostra tudo',await p.$$eval('#pfActivityList .fd-p',e=>e.filter(x=>x.offsetParent).length)===6,await p.$$eval('#pfActivityList .fd-p',e=>e.length));
+await click('#socFeed [data-fl=all]');await p.waitForTimeout(150);await go('#socFeed .fd-more');await click('#socFeed .fd-more');await p.waitForTimeout(300);ok('ver mais',await p.$$eval('#socFeed .fd-p',e=>e.length)>6);
+await p.evaluate(()=>{location.hash='perfil'});await p.waitForTimeout(700);await p.evaluate(()=>document.querySelector('#pfNav [data-pf=posts]').click());await p.waitForTimeout(500);await foto(3);ok('perfil só com os próprios',await p.$$eval('#pfActivityList .fd-p',e=>e.filter(x=>x.offsetParent).map(x=>x.dataset.pid)).then(e=>e.length===6&&!e.includes('p1')));
 const er=p.err.filter(e=>!/preloaded/.test(e));ok('sem erros',!er.length,er.join('|'));await b.close()};
 Promise.all([teste(360,711,'celular'),teste(1366,768,'pc')]).then(()=>process.exit(F?1:0),e=>{console.log('ERRO',e.message.slice(0,400));process.exit(1)})
