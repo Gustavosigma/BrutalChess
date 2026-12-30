@@ -3161,8 +3161,8 @@ function gameMode(H){const t=String((H&&H.TimeControl)||'').trim(),ev=String((H&
  Complicado (Tricky do Chess.com, dez/2026) é APROXIMAÇÃO: a regra deles depende de quantos jogadores do rating achariam o lance, dado que não temos. Lance que entrega mate forçado (antes não havia) é capivarada (erro se já estava perdido, PE<0,05).
  Teoria: posição da base de aberturas do Lichess, perda ≤ 8 pontos de chance de vitória (sem rating, para a teoria não mudar com a força de quem joga), não é mate e não vem logo após erro do rival. */
 /* versão do classificador (CLS_VERSION; subir a cada mudança de regra): classes guardadas no Raio-X (XC) só são reaproveitadas se foram feitas por esta versão */
-const CLS_VERSION=13,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
-const CLV2={bestTol:0,exc:.02,good:.05,inacc:.10,mist:.20,blunMat:.40,greatGap:.12,brConf:.45,missPrev:.10,missLoss:.10,missFrom:.45,missBack:.25,greatAfter:.15,greatGap2:.05,greatMin:.39,giveElo:1200,giveMin:2,bookMax:8,trkGap:.15,trkGap3:.10,brMin:.45,sacMin:2};
+const CLS_VERSION=14,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
+const CLV2={bestTol:0,exc:.02,good:.05,inacc:.10,mist:.20,blunMat:.40,greatGap:.12,brConf:.45,missPrev:.10,missLoss:.10,missFrom:.45,missBack:.25,greatAfter:.15,greatGap2:.05,greatMin:.39,giveElo:1200,giveMin:2,bookMax:8,trkGap:.15,trkGap3:.10,brMin:.45,sacMin:2,brTolN:.02};
 const clsLoss=(l,best,C=CLV2)=>best?'best':l<=C.exc?'excellent':l<=C.good?'good':l<=C.inacc?'inaccuracy':l<=C.mist?'mistake':'blunder';
 /* confiança do brilhante (0..1): tamanho do sacrifício, proximidade do melhor lance, se era lance único, e como fica a posição depois */
 const brConf=(sac,best,l,tol,gap,after)=>.3*Math.min(1,sac/5)+.3*(best?1:Math.max(0,1-l/tol))+.2*(gap==null?.5:Math.max(0,Math.min(1,gap/.15)))+.2*Math.max(0,Math.min(1,(after-.5)/.3));
@@ -3192,7 +3192,7 @@ function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc
   const mA=e=>!!(e&&(e.m!=null?(side==='w'?e.m<0:e.m>0):(side==='w'?e.cp<=-10000:e.cp>=10000))),allowM=!isBest&&!mA(E.e)&&mA(N.e);
   if(f.book&&!f.mate&&WPS(E.e,side)-WPS(N.e,side)<=C.bookMax&&!['mistake','blunder','miss'].includes(cls[i-1]))c='book';
   else if(!nov&&!(f.p==='p'&&f.x)&&!f.recap&&!f.mate&&f.p!=='k'&&(isBest||l<=tolB)&&afW>=C.brMin&&!won2&&f.n>1&&!(gap!=null&&gap>=.2&&afW<.5)&&f.sac>=C.sacMin&&f.sk&&(cf=brConf(f.sac,isBest,l,tolB,gap,after))>=C.brConf)c='brilliant';
-  else if(nov&&!f.recap&&!f.mate&&f.p!=='k'&&(isBest||l<=.01)&&after>=C.brMin&&f.n>1&&f.give>=C.giveMin){c='brilliant';cf=.5}
+  else if(nov&&!f.recap&&!f.mate&&f.p!=='k'&&(isBest||l<=C.brTolN)&&after>=C.brMin&&f.n>1&&f.give>=C.giveMin){c='brilliant';cf=.5}
   else if(bestC&&gap!=null&&gap>=(pl>=C.greatAfter?C.greatGap2:C.greatGap)&&(!won||pl>=C.greatAfter||!won2&&gap>=.25)&&second<.9&&after>=C.greatMin&&!f.recap&&!f.mate&&f.n>2)c='great';
   else{c=clsLoss(l,bestC,C);
    /* perda grande só de posição, sem perder material na linha do motor: erro (blunMat) */
@@ -5064,6 +5064,7 @@ async function bcFetchXBatch(u,cursor,site){
 let bcXFetching=false;
 async function bcContinueXray(R){
  if(window.__xrRun||bcXFetching||!R?.next)return;
+ if(R.cv!==CLSV)return xRe(R.site+':'+R.user.toLowerCase());
  bcXFetching=true;
  xDiz('Buscando mais partidas…');
  try{
@@ -5075,6 +5076,8 @@ async function bcContinueXray(R){
  }catch(e){xFalha(e)}
  finally{bcXFetching=false}
 }
+/* resultado anterior da conta, só se foi feito com a regra atual: contagens de regras diferentes não se somam */
+const xAnt=meta=>{const p=meta?.priorKey&&S.xs?.[meta.priorKey];return p&&p.cv===CLSV?p:null};
 function bcMergeXray(R,prior,meta){
  R.next=meta?.next||null;R.more=!!meta?.more;
  if(!prior)return R;
@@ -5114,9 +5117,11 @@ $('#xUser').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(
 
 /* feat_motor: pré-análise da partida seguinte no Raio-X */
 const XPRE=new Map();
+/* partida guardada que precisa ser refeita: regra antiga (CLSV) ou busca mais rasa. As avaliações do motor ficam no EVDB, então refazer por regra nova é rápido */
+const xVelha=r=>!r||r.cv!==CLSV||(!XS.quick&&(r.dp||9)<XS.depth);
 const bcYield=()=>new Promise(r=>{try{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)}catch(e){setTimeout(r,0)}});
 function xPre(list,gi,ul,engs,dead){
- const p=list[gi],gid=gidOf(p.hist,p.H),rec=XC[gid];if(rec&&!(!XS.quick&&(rec.dp||9)<XS.depth))return null;
+ const p=list[gi],gid=gidOf(p.hist,p.H),rec=XC[gid];if(!xVelha(rec))return null;
  const k=gid+'|scan15|'+XS.tok;if(XPRE.has(k))return XPRE.get(k);
  const you=!ul||(p.H.White||'').toLowerCase()===ul?'w':'b';
  const D={fens:p.fens,moves:p.hist,evs:[],H:p.H,you,cls:[],acc:{},pgn:p.pgn};
@@ -5199,13 +5204,13 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  if(st&&!fromApi&&!pasted)list=list.filter(p=>{const d=gDate(p.H);return !d||new Date(d)>=st});
  list.sort((a,b)=>gDate(b.H).localeCompare(gDate(a.H)));list=list.slice(0,XS.n+20);{list=(await pgnParseAll(list,(a,n)=>{xDiz(`Lendo partidas… ${a} de ${n}`)})).slice(0,XS.n);xDiz('')}
  if(meta?.priorKey){
-  const prior=S.xs?.[meta.priorKey],known=new Set(prior?.gids||[]);
+  const prior=xAnt(meta),known=new Set(prior?.gids||[]);
   list=list.filter(p=>!known.has(gidOf(p.hist,p.H)));
   if(!list.length&&prior){prior.next=meta.next;prior.more=!!meta.more;save();renderXray(prior);xDiz('Nenhuma partida nova nesta etapa.');return}
  }
  if(!list.length){xTela();xDiz(`Nenhuma partida de ${u} nesse período.`,1);return}
  const tok=++XS.tok,dead=()=>tok!==XS.tok;POOL.forEach(e=>e.cancel());
- const cached=list.filter(p=>XC[gidOf(p.hist,p.H)]).length,xt=(t,er)=>{const e=$('#xTx');if(e){e.textContent=t;e.classList.toggle('er',!!er)}};
+ const cached=list.filter(p=>!xVelha(XC[gidOf(p.hist,p.H)])).length,xt=(t,er)=>{const e=$('#xTx');if(e){e.textContent=t;e.classList.toggle('er',!!er)}};
  xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-n" id="xLS"></div><div class="list" id="xLive"></div>`;
  $('#xStop').onclick=()=>{const f=XL.n;XS.tok++;POOL.forEach(e=>e.cancel());xTela();xDiz(f?`Parado na partida ${f} de ${list.length}. O que ficou pronto está salvo.`:'Análise parada.')};
  const XL={n:0};window.scrollTo({top:0});
@@ -5213,24 +5218,24 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  const G=[];
  for(let gi=0;gi<list.length;gi++){if(dead())return;if(gi%4===3)await bcYield();const p=list[gi];const hist=p.hist;const gid=gidOf(hist,p.H);const you=pasted||(p.H.White||'').toLowerCase()===ul?'w':'b';
   let rec=XC[gid];
-  if(!rec||(!XS.quick&&(rec.dp||9)<XS.depth)){const fens=p.fens,moves=hist;
+  if(xVelha(rec)){const fens=p.fens,moves=hist;
    const D=await xPre(list,gi,pasted?'':ul,engs,dead);if(dead()||!D)return;
    const cnt={},best=[];moves.forEach((m,i)=>{if(m.color!==you)return;cnt[D.cls[i]]=(cnt[D.cls[i]]||0)+1;if(D.cls[i]==='brilliant'||D.cls[i]==='great')best.push([D.cls[i],i+1,m.san])});
    const res=p.H.Result==='1/2-1/2'?'d':p.H.Result==='*'?'?':(p.H.Result==='1-0')===(you==='w')?'w':'l';
-   rec=XC[gid]={dp:XS.depth,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(p.H),you,res,acc:D.acc[you],cnt,best,lnk:p.H.Link||p.H.Site||'',opp:you==='w'?p.H.Black:p.H.White,op:openName(p.H),elo:+(you==='w'?p.H.WhiteElo:p.H.BlackElo)||null,pgn:p.pgn,tc:p.H.TimeControl||''};if(gi%3===2)xcSave()}
+   rec=XC[gid]={dp:XS.depth,cv:CLSV,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(p.H),you,res,acc:D.acc[you],cnt,best,lnk:p.H.Link||p.H.Site||'',opp:you==='w'?p.H.Black:p.H.White,op:openName(p.H),elo:+(you==='w'?p.H.WhiteElo:p.H.BlackElo)||null,pgn:p.pgn,tc:p.H.TimeControl||''};if(gi%3===2)xcSave()}
   G.push(rec);xLive(rec,G,list.length);XL.n=gi+1;$('#xP').textContent=`${gi+1} de ${list.length} partidas`;$('#xPb').setAttribute('aria-valuenow',gi+1);$('#xBar').style.transform=`scaleX(${(gi+1)/list.length})`;xPill(gi+1,list.length);if(gi+1<list.length)await new Promise(r=>setTimeout(r,50))}
  xcSave();xPill(0,0);if(curView!=='analise')toast('Raio-X pronto',`${list.length} partidas analisadas`,'ach');
  const cnt=Object.fromEntries(CL.map(k=>[k,0]));G.forEach(g=>{for(const k in g.cnt)cnt[k]+=g.cnt[k]});
  const ops={};G.forEach(g=>{const o=ops[g.op]||(ops[g.op]={n:0,pts:0});o.n++;o.pts+=g.res==='w'?1:g.res==='d'?.5:0});
  const months={};G.forEach(g=>{const k=(g.d||'????-??').slice(0,7);const m=months[k]||(months[k]={k,n:0,w:0,d:0,l:0,acc:0,br:0,gr:0,bl:0});m.n++;m[g.res==='w'?'w':g.res==='d'?'d':'l']++;m.acc+=g.acc||0;m.br+=g.cnt.brilliant||0;m.gr+=g.cnt.great||0;m.bl+=g.cnt.blunder||0});
  const chron=G.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||''));
- let R={u,site:xSite,per:xPer,date:today(),n:G.length,w:G.filter(g=>g.res==='w').length,d:G.filter(g=>g.res==='d').length,l:G.filter(g=>g.res==='l').length,acc:Math.round(G.reduce((a,g)=>a+(g.acc||0),0)/G.length),cnt,
+ let R={u,cv:CLSV,site:xSite,per:xPer,date:today(),n:G.length,w:G.filter(g=>g.res==='w').length,d:G.filter(g=>g.res==='d').length,l:G.filter(g=>g.res==='l').length,acc:Math.round(G.reduce((a,g)=>a+(g.acc||0),0)/G.length),cnt,
   ops:Object.entries(ops).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([n,o])=>({n,g:o.n,sc:Math.round(o.pts/o.n*100)})),
   months:Object.values(months).sort((a,b)=>b.k.localeCompare(a.k)).map(m=>({...m,accSum:m.acc,acc:Math.round(m.acc/m.n)})),
   elo:chron.map(g=>g.elo).filter(Boolean),accs:chron.map(g=>g.acc||0),gids:G.map(g=>g.gid)};
  R.opStats=ops;
- R=bcMergeXray(R,meta?.priorKey?S.xs?.[meta.priorKey]:null,meta);
- R.mine=false;R.site=xSite;R.user=pasted?'PGNs importados':u;if(u&&!pasted){S.xs=S.xs||{};const key=xSite+':'+u.toLowerCase();S.xs[key]={...R,at:Date.now()};const ks=Object.keys(S.xs).sort((a,b)=>S.xs[b].at-S.xs[a].at);ks.slice(8).forEach(k=>delete S.xs[k]);S.myAcc=S.myAcc||{};S.myAcc[xSite]=u}S.xray=R;xAccs();save();act();snd('win');checkAch();renderXray(R)}
+ R=bcMergeXray(R,xAnt(meta),meta);
+ R.mine=false;R.site=xSite;R.user=pasted?'PGNs importados':u;if(u&&!pasted){S.xs=S.xs||{};const key=xSite+':'+u.toLowerCase();R.pf=R.pf||S.xs[key]?.pf;S.xs[key]={...R,at:Date.now()};const ks=Object.keys(S.xs).sort((a,b)=>S.xs[b].at-S.xs[a].at);ks.slice(8).forEach(k=>delete S.xs[k]);S.myAcc=S.myAcc||{};S.myAcc[xSite]=u}S.xray=R;xAccs();save();act();snd('win');checkAch();renderXray(R)}
 /* Análise e Raio-X sobrevivem a atualizar/recarregar o app: o trabalho em andamento fica salvo (PGN e ajustes; cada posição já avaliada vai para o
  cache EVDB/IndexedDB e as partidas prontas do Raio-X para XC) e, ao abrir de novo, retoma sozinho do ponto em que parou, sem refazer posições.
  Enquanto roda, segura um Web Lock (o Chrome não congela a aba) e conta como "ocupado" (a atualização espera terminar). */
@@ -5280,7 +5285,7 @@ function renderXray(R){const out=$('#xOut'),G=(R.gids||[]).map(id=>XC[id]).filte
  xTela('res');
  out.innerHTML=`<header class="xr-h"><button type="button" class="im-b" id="xVolta" aria-label="Voltar para as contas">${icon('arrow-left')}</button><span id="xAv">${conta?xAvH(R.pf,R.user,'xr-v'):`<span class="xr-v">${icon('file-text')}</span>`}</span><div><h2>${esc(conta?R.pf?R.pf.n:R.user:'Partidas do arquivo')}</h2><small>${conta?xSit({site})+' · ':''}${R.n} partida${R.n===1?'':'s'}</small></div>${conta?`<button type="button" class="im-b" data-xre="${esc(k)}" aria-label="Buscar partidas novas">${icon('refresh-cw')}</button>`:''}</header>
  <div class="xr-d"><div><div class="xr-n">${xNums(N)}</div><section class="ul" id="xFoco" aria-label="Partidas ao longo do tempo" hidden></section>
-  <section class="xr-s"><h2>Seus lances</h2>${C.map(c=>`<div class="xr-l">${ic(c,20)}<span>${CN[c]}</span>${bar(R.cnt[c]/mc,CCOL[c])}<b>${R.cnt[c]}</b></div>`).join('')}</section>
+  <section class="xr-s"><h2>Seus lances</h2>${conta&&R.cv!==CLSV?`<button type="button" class="btn wide" id="xNova" data-xre="${esc(k)}">Regra nova de lances: atualizar</button>`:''}${C.map(c=>`<div class="xr-l">${ic(c,20)}<span>${CN[c]}</span>${bar(R.cnt[c]/mc,CCOL[c])}<b>${R.cnt[c]}</b></div>`).join('')}</section>
   ${O.length?`<section class="xr-s"><h2>Aberturas <small>pontos ganhos</small></h2>${O.map(o=>`<div class="xr-l ab"><span>${esc(o.n)}<small>${o.g} partida${o.g===1?'':'s'}</small></span>${bar(o.sc/100)}<b>${o.sc}%</b></div>`).join('')}</section>`:''}</div>
  <div><section class="xr-s"><h2>Partidas</h2><div class="hsl-f" role="group" aria-label="Filtrar partidas"></div><div class="list" id="xGames"></div>${R.next&&R.more?`<button type="button" class="btn wide" id="xMais">Analisar mais 50</button>`:''}</section>
   ${R.months.length>1?`<section class="xr-s"><h2>Mês a mês <small>precisão</small></h2>${R.months.map(m=>`<div class="xr-l mm"><span>${m.k.includes('?')?'Sem data':mLabel(m.k).replace('/',' ')}<small>${m.w} V · ${m.d} E · ${m.l} D</small></span><i class="xr-g tr" aria-hidden="true">${[['w','81b64c'],['d','6d7887'],['l','d9574c']].filter(([q])=>m[q]).map(([q,c])=>`<u style="flex:${m[q]};background:#${c}"></u>`).join('')}</i><b>${m.acc}%</b></div>`).join('')}</section>`:''}

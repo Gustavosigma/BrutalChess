@@ -9,7 +9,7 @@ O que está aqui como "feito" está no código; o resto é projeto.
 |---|---|---|
 | Motor | Stockfish 18 WASM no aparelho (completo no PC, leve no celular) | feito |
 | Orquestrador | `evalBounded` em `dev/index.full.html`: base, aprofundar, lances-chave, 2ª e 3ª opções | feito |
-| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v13 |
+| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v14 |
 | Memória local | `EVDB` (IndexedDB `bc-evc`, versão 2) | feito |
 | Base inicial | aberturas já avaliadas, geradas por script | adiada: quase não acelera (D7) |
 | Memória compartilhada | Worker próprio + D1 | projeto (Fase 4) |
@@ -95,7 +95,7 @@ Comparação lance a lance com 16 partidas revisadas no Chess.com (1.089 lances 
 - Gabarito de partidas famosas: 12 de 15, 0 falso, igual à v11.
 - Limites: as regras foram ajustadas nessas mesmas partidas, então o número real em partidas novas tende a ser menor. As três partidas mais antigas não ganharam nem perderam selo idêntico (124 de 181). Falta comparar partidas acima de 1200; o corte em 1200 é estimativa. Em posição perdida, 16 lances que chamamos de Excelente saem como Erro no Chess.com e a causa não foi achada.
 
-### D11. Conjunto de medida e cobrança por rating (feito, v13)
+### D11. Conjunto de medida e cobrança por rating (feito, v14)
 `tests/analysis/bench/cc_public.json`: 21 partidas públicas revisadas no Chess.com (1.308 lances), de 200 a 3400 de rating, com o selo e a avaliação deles lance a lance. `ccbench.js` compara sem ligar o motor.
 Metade das partidas acima de 1200 serve para ajustar regras e a outra metade só para conferir; as de rating baixo só conferem.
 
