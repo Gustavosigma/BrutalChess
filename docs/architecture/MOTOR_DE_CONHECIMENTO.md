@@ -9,7 +9,7 @@ O que está aqui como "feito" está no código; o resto é projeto.
 |---|---|---|
 | Motor | Stockfish 18 WASM no aparelho (completo no PC, leve no celular) | feito |
 | Orquestrador | `evalBounded` em `dev/index.full.html`: base, aprofundar, lances-chave e 2ª opção onde ela muda o selo; o Raio-X usa a mesma função no modo rápido (`D.fast`) | feito |
-| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v16 (D12) |
+| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v17 (D12 e D13) |
 | Memória local | `EVDB` (IndexedDB `bc-evc`, versão 2) | feito |
 | Base inicial | aberturas já avaliadas, geradas por script | adiada: quase não acelera (D7) |
 | Memória compartilhada | Worker próprio + D1 | projeto (Fase 4) |
@@ -151,6 +151,17 @@ Armadilha (Tricky) deixou de ser dado: apareceu 3 vezes em 17.012 lances e não 
 **Sem rating na partida nem no perfil** vale 1000: na Partida da Ópera colada sem rating, o Chess.com marca os três sacrifícios como brilhantes mesmo já ganhando.
 
 **O que não deu para reproduzir:** brilhantes em que o motor deles prefere o sacrifício e o nosso outro lance de valor igual; e 2 a 4 a mais em posições já ganhas. Ajustar mais nas mesmas partidas é decorar o teste.
+
+### D13. Motor do celular na escala do completo (feito em 30/12, v17)
+O Stockfish 18 leve, usado no celular, mede numa escala uns 12% menor que a do completo: perto de 2 peões de vantagem isso dá 0,05 ponto esperado, uma faixa inteira de selo. A avaliação dele agora sai marcada (`lt`) e `ltEv` a leva à escala do completo só na hora de dar o selo; o número na tela não muda. A tabela vem de 1.972 posições avaliadas pelos dois.
+
+| 99 partidas fora do ajuste (6.257 lances), contra os selos do Chess.com | Selo igual | Brilhantes a mais |
+|---|---|---|
+| Leve, antes | 67,0% | 1 |
+| Leve, convertido | 68,1% | 0 |
+| Completo (PC) | 69,5% | 0 |
+
+No PC nada muda. A versão subiu para o celular refazer os selos já salvos. Teste: `SO=celular node tests/analysis/raiox-partida.js` (navegador com identificação de Android, não aparelho real).
 
 ## Ordem
 

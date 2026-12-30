@@ -74,7 +74,7 @@ const fillIcons=(root=document)=>root.querySelectorAll('svg[data-i]').forEach(s=
 /* CL: a ordem é o código de 1 letra guardado no Raio-X (a..k): só acrescentar no fim. tricky (k) entrou na v5 */
 const CL=['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder','tricky'];const CLORD=['brilliant','great','book','best','excellent','good','tricky','inaccuracy','mistake','miss','blunder'];
 /* nomes definidos pelo dono (02 e 03/12): ! = Excelente (great), polegar = Ótimo (excellent), como no Chess.com em português. tricky não é mais dado (v16); fica para partidas antigas */
-const CN={brilliant:'Brilhante',great:'Excelente',best:'Melhor',excellent:'Ótimo',good:'Bom',book:'Abertura',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Oportunidade perdida',blunder:'Erro grave',tricky:'Armadilha'};
+const CN={brilliant:'Brilhante',great:'Excelente',best:'Melhor',excellent:'Ótimo',good:'Bom',book:'Abertura',inaccuracy:'Imprecisão',mistake:'Erro',miss:'Chance perdida',blunder:'Erro grave',tricky:'Armadilha'};
 /* dica (title) das classes que são aproximação nossa */
 const CTIP={tricky:'Traiçoeiro (aproximação do "Tricky" do Chess.com): lance bom ou impreciso que cria uma ameaça (sacrifício, garfo ou ameaça de mate) em que só uma ou duas respostas seguram. A regra exata do Chess.com não é pública.'};
 const CCOL={brilliant:'#14d4b0',great:'#4d8dff',best:'#8ad12c',excellent:'#6fc42a',good:'#86c26c',book:'#c99a62',inaccuracy:'#ffc61f',mistake:'#ff9412',miss:'#ff4d3d',blunder:'#e8202b',tricky:'#8c4dff'};
@@ -2960,7 +2960,7 @@ function posKey(fen){const p=fen.split(' ');let ep=p[3]||'-';if(ep!=='-'){const 
  const h=+p[4]||0;return[p[0],p[1],p[2]||'-',ep,h<50?Math.floor(h/10)*10:h,1].join(' ')}
 async function evOne(E,fen,o){const cc=new Chess(fen);if(cc.in_checkmate())return{e:{cp:cc.turn()==='w'?-10000:10000},lines:[],deep:1};if(cc.in_stalemate()||cc.insufficient_material())return{e:{cp:0},lines:[],deep:1};
  if(cc.moves().length===1)o={...o,multipv:1};
- const r=await E.search(fen,o);if(!r)return null;const t=cc.turn();const ev={lines:r.lines.map(l=>({e:toW(l,t),pv:l.pv})),best:r.best,dp:r.dp||0,nd:o.nodes||0};ev.e=ev.lines[0]?ev.lines[0].e:{cp:0};return ev}
+ const r=await E.search(fen,o);if(!r)return null;const t=cc.turn();const ev={lines:r.lines.map(l=>({e:toW(l,t),pv:l.pv})),best:r.best,dp:r.dp||0,nd:o.nodes||0};if(E.kind==='sf18lite')ev.lt=1;ev.e=ev.lines[0]?ev.lines[0].e:{cp:0};return ev}
 /* Busca da Revisão (23/12). Medido em 42 posições reais contra uma busca de 2,5 milhões de nós: 300 mil nós já ficam a 0,6 ponto de chance de vitória do resultado final
    (100 mil: 0,9). Por isso o tempo vai para onde decide a classe do lance, com vários motores em paralelo e a mesma busca limpa por posição (o resultado não depende de quantos motores há):
    1) base em todas as posições; 2) aprofunda o que não é livro nem posição decidida; 3) lances-chave; 4) segunda opção, só onde ela muda o selo (altAsk) e nos erros, para "Tentar de novo".
@@ -3012,6 +3012,7 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
    if(!ev){ev=await search(E,X=>job(X,i));if(dead())return;
     if(!ev){q.unshift(i);live=live.filter(x=>x!==E);return}
     k&&put(k,ev)}
+   if(kind==='sf18lite'&&!ev.lt)ev={...ev,lt:1};/* guardado antes da marca */
    evs[i]=ev;D._k&&D._k.set(i+'|'+tag(i),ev);tick(i)}};
   while(q.length&&!dead()){await Promise.all(live.map(work));
    if(q.length&&!dead()&&!live.length){if(revived++>=2)throw Error('O motor interrompeu a análise.');const E=engs[0];if(E.start&&await E.start())live=[E];else throw Error('O motor interrompeu a análise.')}}
@@ -3034,7 +3035,7 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
   D._F=null;await clsWarm(D);if(dead())return;classify(D)}
  const rt=anElo(D),alts=[];
  D.moves.forEach((m,i)=>{const f=D._F[i];if(evs[i]?.lines?.length!==1)return;
-  if(altAsk(f,D.det[i],evs[i],rt[m.color])||!D.fast&&!f.book&&!f.mate&&f.n>1&&chave.includes(D.cls[i]))alts.push(i)});
+  if(altAsk(f,D.det[i],ltEv(evs[i]),rt[m.color])||!D.fast&&!f.book&&!f.mate&&f.n>1&&chave.includes(D.cls[i]))alts.push(i)});
  D.stage=4;if(!await run(alts,i=>D.fast?null:ck(i,evs[i].nd||B.fast,1,'alt2|'+B.alt),(E,i)=>evAlternatives(E,K[i],evs[i],D.fast?ALTX:B.alt,dead,2),90,99,()=>2))return;
  D._F=null;
 }
@@ -3206,7 +3207,7 @@ const pName=c=>{const D=AN.data,n=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Branc
  classifyCore(F,evs,{w,b},ritmo) → {cls,loss,acc,det}; gameMode(H); CLS_VERSION.
  As regras foram medidas em 30/12/2026 em 259 partidas revisadas no Chess.com (17.012 lances); números em docs/architecture/MOTOR_DE_CONHECIMENTO.md, D12. */
 /* versão do classificador: subir a cada mudança de regra. Classes guardadas no Raio-X só são reaproveitadas se foram feitas por esta versão */
-const CLS_VERSION=16,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
+const CLS_VERSION=17,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
 /* ===== Pontos Esperados (PE) =====
  calculateExpectedPoints(avaliação, rating) → 0..1: quantos pontos quem joga espera fazer naquela posição. Avaliação na perspectiva de quem joga ({cp} ou {m}).
  PE = 1/(1+e^(−c·L)). L = epL(cp): a avaliação do nosso Stockfish 18 levada para a escala das revisões do Chess.com (mediana de 5.678 posições comparadas).
@@ -3365,7 +3366,12 @@ async function bookWarm(){if(BOOK._s)return;const S=new Set(),L=[...OPENINGS.fla
  for(const line of L){const c=new Chess();for(const m of line.split(' ')){if(!c.move(m))break;S.add(fkey(c.fen()))}if(performance.now()-t>(IS_MOB?12:40)){await yieldT();if(BOOK._s)return;t=performance.now()}}BOOK._s=S}
 async function clsWarm(D){try{await bookWarm();if(!D._F||D._F.length!==D.moves.length)D._F=anFeats(D);const F=D._F;let t=performance.now();
  for(let i=0;i<F.length;i++){const f=F[i];if(!f.book)void f.off;if(performance.now()-t>(IS_MOB?12:40)){await yieldT();if(D._F!==F)return;t=performance.now()}}}catch(e){}}
-function classify(D){const {moves,evs}=D;if(!D._F||D._F.length!==moves.length)D._F=anFeats(D);const ev=Array.from({length:moves.length+1},(_,i)=>evs[i]||null);
+/* O motor leve (celular) mede numa escala uns 12% menor que a do completo. A avaliação dele vem marcada (lt) e, só para dar o selo, é levada à escala do completo: mediana de 1.972 posições
+   avaliadas pelos dois. Em 99 partidas fora desse ajuste, o selo igual ao do Chess.com sobe de 67,0% para 68,1% (completo: 69,5%). O número mostrado na tela não muda */
+const LTX=[0,25,60,120,240,300,400,500,650,850,1200],LTY=[0,26,67,134,269,325,428,533,706,885,1230];
+const ltE=e=>{if(!e||e.cp==null||Math.abs(e.cp)>=9999)return e;const a=Math.abs(e.cp),n=LTX.length-1;let i=1;while(i<n&&a>LTX[i])i++;const y=a>=LTX[n]?a+LTY[n]-LTX[n]:LTY[i-1]+(a-LTX[i-1])*(LTY[i]-LTY[i-1])/(LTX[i]-LTX[i-1]);return{...e,cp:Math.round(e.cp<0?-y:y)}};
+const ltEv=v=>v&&v.lt?{...v,e:ltE(v.e),lines:(v.lines||[]).map(l=>({...l,e:ltE(l.e)}))}:v||null;
+function classify(D){const {moves,evs}=D;if(!D._F||D._F.length!==moves.length)D._F=anFeats(D);const ev=Array.from({length:moves.length+1},(_,i)=>ltEv(evs[i]));
  D.mode=gameMode(D.H);const r=classifyCore(D._F,ev,anElo(D),D.mode);D.cls=r.cls;D.loss=r.loss;D.acc=r.acc;D.det=r.det}
 
 /* resumo leve por partida analisada: abertura, erros por fase e coleções (nada além disso fica salvo) */
@@ -3429,7 +3435,7 @@ function anRetryReset(){$('#anRetryRow').innerHTML=`<button class="btn sm pri" i
 function varBar(on){let b=$('#varBar');if(!on){if(b)b.remove();return}if(b)return;b=document.createElement('div');b.id='varBar';b.innerHTML=`<span>${icon('flask-conical')}Testando lances</span><button class="btn sm">${icon('x')}Sair do teste</button>`;$('#bAn').parentElement.insertBefore(b,$('#bAn'));b.querySelector('button').onclick=()=>{AN.var=null;varBar(false);snd('click');anShow()}}
 /* avaliação rápida de uma posição, no formato da revisão */
 async function varEv(fen){const c=new Chess(fen);if(c.in_checkmate())return{e:{cp:c.turn()==='w'?-10000:10000},lines:[],best:''};if(c.in_stalemate()||c.insufficient_material())return{e:{cp:0},lines:[],best:''};
- const r=await bcQuickEval(fen);if(!r||!r.lines[0])return null;const L=r.lines.slice(0,1).map(l=>({e:toW(l,c.turn()),pv:l.pv}));return{e:L[0].e,best:r.best,lines:L}}
+ const r=await bcQuickEval(fen);if(!r||!r.lines[0])return null;const L=r.lines.slice(0,1).map(l=>({e:toW(l,c.turn()),pv:l.pv}));return{e:L[0].e,best:r.best,lines:L,...(POOL[0].kind==='sf18lite'?{lt:1}:{})}}
 async function anVarMove(f,t,p){setTimeout(()=>varBar(true),0);const D=AN.data;const baseFen=AN.var?AN.var.c.fen():D.fens[AN.ply];const c0=new Chess(baseFen);const m=c0.move({from:f,to:t,promotion:p});if(!m)return bAn.render();
  if(!AN.var&&D.moves[AN.ply]&&D.moves[AN.ply].from===f&&D.moves[AN.ply].to===t){AN.ply++;anShow();return}
  /* a linha testada: fens e evs têm a posição antes de cada lance e a última; cl, o selo de cada lance. Voltar um lance e jogar outro corta o que vinha depois */
@@ -3440,8 +3446,8 @@ async function anVarMove(f,t,p){setTimeout(()=>varBar(true),0);const D=AN.data;c
  const post=await varEv(V.fens[n+1]);if(!post||fora())return;V.evs[n+1]=post;V.reply=post.best;const ne=post.e;
  /* o selo depende do lance anterior (retomada, erro do rival): entra junto, da linha testada ou da partida */
  const a=n?{f:V.fens[n-1],m:V.mv[n-1],e:V.evs[n-1]}:V.base?{f:D.fens[V.base-1],m:D.moves[V.base-1],e:D.evs[V.base-1]}:null,q=a?1:0;
- const fens=[...(a?[a.f]:[]),baseFen,V.fens[n+1]],mvs=[...(a?[a.m]:[]),m],evs=[...(a?[a.e]:[]),pe,post],elo=anElo(D),F=clsFeats(fens,mvs,evs,mvs.map((x,i)=>V.base+n<40&&isBook(fens[i+1])?1:0)),selo=()=>classifyCore(F,evs,elo,gameMode(D.H));
- let R=selo();if((pe.lines||[]).length===1&&altAsk(F[q],R.det[q],pe,elo[m.color])){const w=await evAlternatives(POOL[0],posKey(baseFen),pe,ALTX,fora,2);if(!w||fora())return;V.evs[n]=evs[q]=w;R=selo()}
+ const fens=[...(a?[a.f]:[]),baseFen,V.fens[n+1]],mvs=[...(a?[a.m]:[]),m],evs=[...(a?[a.e]:[]),pe,post].map(ltEv),elo=anElo(D),F=clsFeats(fens,mvs,evs,mvs.map((x,i)=>V.base+n<40&&isBook(fens[i+1])?1:0)),selo=()=>classifyCore(F,evs,elo,gameMode(D.H));
+ let R=selo();if((pe.lines||[]).length===1&&altAsk(F[q],R.det[q],evs[q],elo[m.color])){const w=await evAlternatives(POOL[0],posKey(baseFen),pe,ALTX,fora,2);if(!w||fora())return;V.evs[n]=w;evs[q]=ltEv(w);R=selo()}
  const k=R.cls[q];V.cl[n]=k;varDraw();if(k)bAn.fx(t,k);
  const W=ne.m!=null?(ne.m>0?100:0):Math.max(4,Math.min(96,50+50*(2/(1+Math.exp(-0.004*(ne.cp||0)))-1)));$('#evb i').style.height=(bAn.flip?100-W:W)+'%';
  const bs=pe.best&&u!==pe.best?san(baseFen,pe.best):'';
@@ -5108,7 +5114,7 @@ const xcSave=()=>{const L=[...XDIRTY].filter(k=>XC[k]).map(k=>['g:'+k,XC[k]]);XD
 const xcPronto=XDB.games().then(L=>{for(const g of L)if(!XC[g.gid])XC[g.gid]=g;xcOk=true;xcSave()});
 /* avaliações guardadas: linhas cortadas em 12 lances (o máximo que o classificador lê) */
 const xEvPut=(gid,evs)=>XDB.put([['e:'+gid,JSON.stringify(evs.map(e=>({...e,lines:(e.lines||[]).map(l=>({...l,pv:(l.pv||[]).slice(0,12)}))})))]]);
-const xEvGet=async(gid,n)=>{try{const v=JSON.parse(await XDB.get('e:'+gid)||'null');return v&&v.length===n&&v.every(x=>x&&x.e)?v:null}catch(e){return null}};
+const xEvGet=async(gid,n)=>{try{const v=JSON.parse(await XDB.get('e:'+gid)||'null');if(!v||v.length!==n||!v.every(x=>x&&x.e))return null;/* no celular só o motor leve analisa */if(IS_MOB)v.forEach(x=>{x.lt=1});return v}catch(e){return null}};
 /* quantas partidas analisar por vez; 1e9 = todas (Infinity não sobrevive ao JSON) */
 const XALL=1e9,xQtd=()=>+($('#xQtd')&&$('#xQtd').value)||XALL;
 seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m!=='game';$('#anPos').hidden=d.m!=='pos';if(d.m==='pos')apOpen();if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xAccs();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
@@ -10514,7 +10520,7 @@ if(location.hash.slice(1)==='puzzles'){document.body.classList.add('pzcc');setTi
  const card=document.createElement('div');card.className='card';card.id='prevFxCard';
  card.innerHTML='<h2>Prévia de efeitos <span class="tag">temporário</span></h2><p class="mut small" style="margin-top:0">Veja animações e expressões sem jogar uma partida.</p><button class="btn" id="prevFxBtn" type="button">Abrir prévia</button>';
  const host=document.querySelector('#v-perfil .side');if(host)host.insertBefore(card,host.firstChild);
- const CLS=[['brilliant','Brilhante'],['great','Excelente'],['best','Melhor'],['excellent','Ótimo'],['good','Bom'],['inaccuracy','Imprecisão'],['mistake','Erro'],['miss','Oportunidade perdida'],['blunder','Erro grave']];
+ const CLS=[['brilliant','Brilhante'],['great','Excelente'],['best','Melhor'],['excellent','Ótimo'],['good','Bom'],['inaccuracy','Imprecisão'],['mistake','Erro'],['miss','Chance perdida'],['blunder','Erro grave']];
  const FX=[['confetti','Confete'],['shake','Tremer'],['howl','Uivo'],['rain','Chuva de peças']];
  const POSES=[['n','Neutro'],['h','Óculos'],['p','Surpreso'],['w','Surpreso 2'],['a','Bravo'],['t','Pensando'],['r','Coroa'],['s','Sério'],['c','Calmo']];
  const TXT='Confira as peças do adversário antes de jogar. Isso evita muita dor de cabeça.';

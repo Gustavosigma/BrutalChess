@@ -105,7 +105,7 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
   const nulo=String(ic(null)||'');
   return{names:['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder'].map(k=>CN[k]).join('|'),
    codes:CL.map((k,i)=>String.fromCharCode(97+i)+'='+k).join(' '),ord:CLORD.length===CL.length&&CL.every(k=>CLORD.includes(k)&&CI[k]),nulo,ver:__ev('CLSV')}});
- add('L1','Nomes dos selos','Brilhante|Excelente|Melhor|Ótimo|Bom|Abertura|Imprecisão|Erro|Oportunidade perdida|Erro grave',L.names,L.names==='Brilhante|Excelente|Melhor|Ótimo|Bom|Abertura|Imprecisão|Erro|Oportunidade perdida|Erro grave');
+ add('L1','Nomes dos selos','Brilhante|Excelente|Melhor|Ótimo|Bom|Abertura|Imprecisão|Erro|Chance perdida|Erro grave',L.names,L.names==='Brilhante|Excelente|Melhor|Ótimo|Bom|Abertura|Imprecisão|Erro|Chance perdida|Erro grave');
  add('L2','Códigos de 1 letra do Raio-X estáveis (classes antigas decodificam igual; tricky = k)','a=brilliant … j=blunder, k=tricky',L.codes,L.codes.startsWith('a=brilliant b=great c=best d=excellent e=good f=book g=inaccuracy h=mistake i=miss j=blunder')&&/k=tricky$/.test(L.codes)&&L.ord&&L.ver>=16);
  add('L3','Lance forçado não quebra o ícone (selo nulo)','nada desenhado',JSON.stringify(L.nulo),!/undefined/.test(L.nulo));
 
