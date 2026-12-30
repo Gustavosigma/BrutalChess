@@ -306,6 +306,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 16:05 Textos sobrando no site: ~90 avisos e explicações cortados (online, contas, Personalizar, amigos, toasts); nuvem do Raio-X fica com a outra thread
 - [x] 30/12 16:25 Conjunto Suave: 2D cheio, com sombra e relevo nas bordas, no estilo do print do Chess.com (desenho próprio, sem Blender)
 - [x] 30/12 16:23 Brilhantes: 13.Bh6 de volta (v20). Comparar lance a lance com o Chess.com, nunca pelo total, e não mexer na regra para fechar a conta
+- [x] 30/12 Dono: captura da madeira estranha; piano e 8-bit ruins; sons mais como os do Chess.com, inclusive no pré-lance. Falta ele ouvir.
 - [x] 30/12 18:06 Celular: menos poluição em Mais, Assistir, Minigames, Arena, Damas, Jogar online e barra do topo (falta celular real)
 - [x] 30/12 18:06 Personalizado: ícone não muda na barra e corpo cortado; painel Bots/Online/Amigos pisca e muda de tamanho
 - [x] 30/12 18:06 Peças: Suave redesenhado (rei, cavalo, bispo, torre, peão; dama detalhada); saem Limpo, Silhueta, Duotom, Traço e as combinações prontas
