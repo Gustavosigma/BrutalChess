@@ -1,8 +1,8 @@
 # Bateria de testes — Revisão V2
 
-Gerado por `tests/analysis/run.js` em 2026-12-30 12:23 UTC · motor Stockfish 18 NNUE completo · profundidade 20 · 38/38 passaram.
+Gerado por `tests/analysis/run.js` em 2026-12-30 16:05 UTC · motor Stockfish 18 NNUE completo · profundidade 20 · 38/38 passaram.
 
-Tempo por partida (3 workers, este contêiner): Ópera 26.6s · Byrne×Fischer 49.7s.
+Tempo por partida (3 workers, este contêiner): Ópera 27.4s · Byrne×Fischer 52.8s.
 
 | # | Teste | Esperado | Obtido | Aval. | Perspectiva | FP/FN | Resultado |
 |---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Tempo por partida (3 workers, este contêiner): Ópera 26.6s · Byrne×Fischer 4
 | U6 | Ritmo pela tag TimeControl | 60+0 bullet, 180+2 blitz, 600 rápida, 1800+30 clássica, 1/86400 diária, vazio rápida | 60+0→bullet, 180+2→blitz, 600→rapid, 1800+30→classical, 1/86400→daily, →rapid, undefined→rapid, 300+3→blitz, 900+10→rapid | – | – | – | ✅ passou |
 | U7 | Ritmo não muda a curva | 5 ritmos iguais | 0.8156 / 0.8156 / 0.8156 / 0.8156 / 0.8156 | – | – | – | ✅ passou |
 | U8 | Entradas inválidas não quebram | número entre 0 e 1 | 0.5 / 0.5 / 0.5 | – | – | – | ✅ passou |
-| L1 | Nomes dos selos | Brilhante|Excelente|Melhor|Ótimo|Bom|Abertura|Imprecisão|Erro|Oportunidade perdida|Erro grave | Brilhante/Excelente/Melhor/Ótimo/Bom/Abertura/Imprecisão/Erro/Oportunidade perdida/Erro grave | – | – | – | ✅ passou |
+| L1 | Nomes dos selos | Brilhante|Excelente|Melhor|Ótimo|Bom|Abertura|Imprecisão|Erro|Chance perdida|Erro grave | Brilhante/Excelente/Melhor/Ótimo/Bom/Abertura/Imprecisão/Erro/Chance perdida/Erro grave | – | – | – | ✅ passou |
 | L2 | Códigos de 1 letra do Raio-X estáveis (classes antigas decodificam igual; tricky = k) | a=brilliant … j=blunder, k=tricky | a=brilliant b=great c=best d=excellent e=good f=book g=inaccuracy h=mistake i=miss j=blunder k=tricky | – | – | – | ✅ passou |
 | L3 | Lance forçado não quebra o ícone (selo nulo) | nada desenhado | "" | – | – | – | ✅ passou |
 | E1 | Motor da revisão é o Stockfish 18 com a rede NNUE completa | id name Stockfish 18 + nn-c288c895ea92 (rede grande) | id name Stockfish 18 WASM / info string NNUE evaluation using nn-c288c895ea92.nnue (125MiB, (102384, 1024, 15, 32, 1)) / info string NNUE evaluation using nn-37f18f62d772.nnue (6MiB, (22528, 128, 15, 32, 1)) / bestmove e2e4 ponder c7c5 | – | – | – | ✅ passou |
@@ -42,7 +42,7 @@ Tempo por partida (3 workers, este contêiner): Ópera 26.6s · Byrne×Fischer 4
 | E18 | Final de rei e peão (confirmado no tablebase): 1.Rd5?? empata; 1.Rd6 ganha | Kd5 = chance perdida ou erro grave; Kd6 = melhor | Kd5 = miss (perda PE 0.500, antes 1.000 → depois 0.500) · Kd6 = best (perda PE 0.000, antes 0.995 → depois 0.995) | #12 → 0.00 | – | – | ✅ passou |
 | E19 | Dois mates em 1 equivalentes: 1.Tg8# = melhor | melhor | Rg8# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | – | – | ✅ passou |
 | E20 | Armadilha Blackburne-Shilling: erros dos dois lados | 3...Cd4 imprecisão+, 4.Cxe5 imprecisão+, 5.Cxf7 erro grave, 7...Cf3# melhor | Nd4 = mistake (perda PE 0.124, antes 0.490 → depois 0.366) · Nxe5 = miss (perda PE 0.175, antes 0.634 → depois 0.460) · Nxf7 = blunder (perda PE 0.431, antes 0.447 → depois 0.017) · Nf3# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | pretas e brancas | – | ✅ passou |
-| E21 | Determinismo: mesma partida 2× com cache limpo | classificações e avaliações idênticas | idênticas=true (9.5s / 10.3s) | – | – | – | ✅ passou |
-| E22 | Cache persistente: 3ª rodada usa o cache | idêntica e ≥5× mais rápida | idêntica=true, 10.3s → 0s | – | – | – | ✅ passou |
+| E21 | Determinismo: mesma partida 2× com cache limpo | classificações e avaliações idênticas | idênticas=true (10.3s / 9.8s) | – | – | – | ✅ passou |
+| E22 | Cache persistente: 3ª rodada usa o cache | idêntica e ≥5× mais rápida | idêntica=true, 9.8s → 0s | – | – | – | ✅ passou |
 
 Nenhum erro de JS na página.

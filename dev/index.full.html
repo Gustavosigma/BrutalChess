@@ -9048,9 +9048,9 @@ const pName=c=>{const D=AN.data,n=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Branc
 /*==CLS:BEGIN== Classificador puro: sem DOM, sem rede, sem estado global. Fonte única para o app (Raio-X, revisão, partida, janela de resultado e lances testados), os testes e o servidor:
  extraia o texto entre CLS:BEGIN e CLS:END e avalie com Chess no escopo (ver tests/analysis/bench/cls.js). API: clsFeats(fens,moves,evs,book) → F;
  classifyCore(F,evs,{w,b},ritmo) → {cls,loss,acc,det}; gameMode(H); CLS_VERSION.
- As regras foram medidas em 30/12/2026 em 259 partidas revisadas no Chess.com (17.012 lances); números em docs/architecture/MOTOR_DE_CONHECIMENTO.md, D12. */
+ As regras foram medidas em 30/12/2026 em partidas revisadas no Chess.com, do dono e públicas; números em docs/architecture/MOTOR_DE_CONHECIMENTO.md, D12 a D14. */
 /* versão do classificador: subir a cada mudança de regra. Classes guardadas no Raio-X só são reaproveitadas se foram feitas por esta versão */
-const CLS_VERSION=17,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
+const CLS_VERSION=18,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
 /* ===== Pontos Esperados (PE) =====
  calculateExpectedPoints(avaliação, rating) → 0..1: quantos pontos quem joga espera fazer naquela posição. Avaliação na perspectiva de quem joga ({cp} ou {m}).
  PE = 1/(1+e^(−c·L)). L = epL(cp): a avaliação do nosso Stockfish 18 levada para a escala das revisões do Chess.com (mediana de 5.678 posições comparadas).
@@ -9079,7 +9079,7 @@ const hasEv=x=>!!(x&&x.e&&!x.gap&&(x.e.m!=null||isFinite(x.e.cp)));
 /* mate na perspectiva de quem joga: {s: 1 dou mate | −1 levo, n: lances} ou null. Mate já no tabuleiro: n = 0 */
 const mateP=(e,side)=>{const x=povE(e,side);return x.m!=null&&x.m!==0?{s:x.m>0?1:-1,n:Math.abs(x.m)}:x.cp!=null&&Math.abs(x.cp)>=10000?{s:x.cp>0?1:-1,n:0}:null};
 const CLV2={exc:.02,good:.05,inacc:.10,mist:.20,bookMax:8,
- brMin:.44,brTol:.04,brWon:.95,brHi:1200,brEasy:.9,
+ brMin:.44,brTol:.04,brWin:.9,brHi:1200,
  grGap:.10,grAlt:.70,grGain:.20,grMin:.36,grFree:1150,
  msGain:.11,msAfter:.075,msBig:.42,msKeep:.96,msLow:-1,blLost:.04,loBefore:.15,mtLow:3.34};
 const clsLoss=(l,best,C=CLV2)=>best?'best':l<=C.exc?'excellent':l<=C.good?'good':l<=C.inacc?'inaccuracy':l<=C.mist?'mistake':'blunder';
@@ -9097,9 +9097,11 @@ function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc
   const L=E.lines||[],rt=elo&&elo[side],P=e=>epS(e,side,rt),isBest=!!E.best&&E.best===f.u,before=P(E.e),aN=P(N.e),after=isBest?Math.max(aN,before):aN,l=isBest?0:Math.max(0,before-aN);loss[i]=l;
   /* second: melhor alternativa ao lance; gain: quanto o último lance do rival me deu */
   const second=isBest&&L[1]?P(L[1].e):null,gap=second!=null?Math.max(before,aN)-second:null,gain=i>0&&hasEv(evs[i-1])?before-P(evs[i-1].e):0,mA=mateP(E.e,side),mB=mateP(N.e,side);let c;
+  /* dou: já havia mate forçado meu. melhor: o lance do motor, ou outro que não perdeu nada (com mate em jogo, só se encurtou o mate) */
+  const dou=!!mA&&mA.s>0,melhor=isBest||l<=0&&(!dou||!!mB&&mB.s>0&&mB.n<mA.n);
   if(f.book&&!f.mate&&WPS(E.e,side)-WPS(N.e,side)<=C.bookMax&&!['mistake','blunder','miss'].includes(cls[i-1]))c='book';
   else if(f.n===1&&!f.mate)c='forced';
-  else if(!f.mate&&after>=C.brMin&&(isBest||l<=0||l<=C.brTol&&before<=C.brWon)&&f.off&&(isBest||l<=0||f.off.qt<=0)&&brilliantOk(f.off,rt,!!(mA&&mA.s>0),second!=null?second:before,C))c='brilliant';
+  else if(!f.mate&&after>=C.brMin&&(melhor||l<=C.brTol&&!dou)&&f.off&&!(f.off.a1>0&&before>=C.brWin)&&!(dou&&isBest&&L[1]&&mateJa(L[1].e,side,mA.n))&&brilliantOk(f.off,rt,melhor,dou,f.recap,C))c='brilliant';
   else if(isBest&&!f.recap&&before>=C.grMin&&!(f.chk&&f.n<=2)&&!(f.x&&f.q1>0&&!(+rt>0&&+rt<C.grFree))&&(gain>=C.grGain||!f.mate&&gap!=null&&gap>=C.grGap&&second<=C.grAlt))c='great';
   else if(isBest||f.mate)c='best';
   else{c=clsMate(mA,mB,l,epL(povE(E.e,side).cp||0),C);
@@ -9112,18 +9114,21 @@ function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc
   if(pt!=null)acc[side].push(pt);
   cls[i]=c==='forced'?null:c;det[i]={b:before,a:after,l,pt,best:E.best||null,gap,gain};if(c==='forced')det[i].forced=1}
  return{cls,loss,acc:{w:accGame(acc.w),b:accGame(acc.b)},det}}
-/* a melhor alternativa muda o selo deste lance? (gap do great; brilhante de 1200 para cima ou com mate em jogo). d = det do lance já classificado */
+/* a outra opção também dá mate, no mesmo ritmo (até 1 lance a mais) */
+const mateJa=(e,side,n)=>{const m=mateP(e,side);return !!m&&m.s>0&&m.n<=n+1};
+/* a melhor alternativa muda o selo deste lance? (gap do great; brilhante com mate em jogo). d = det do lance já classificado */
 function altAsk(f,d,E,rt,C=CLV2){if(!d||d.b==null||f.book||f.mate||f.recap||d.forced||f.n<=2||!E||E.best!==f.u||d.b<C.grMin)return false;
- return d.gain<C.grGain||!!f.off&&(+rt>=C.brHi||E.e.m!=null)}
-/* oferta de material (f.off) em lance que é o melhor → é brilhante? Medido nos selos do Chess.com:
- k=1: a peça que se moveu pode ser tomada; k=2: outra peça ficou para ser tomada, e dava para salvá-la.
- alt = pontos esperados do melhor lance alternativo; easy = já vencia sem este lance (só cobrado de 1200 para cima, ou com mate já no tabuleiro) */
-function brilliantOk(o,rt,mate,alt,C){const easy=alt>=C.brEasy,hi=+rt>=C.brHi;if((mate||hi)&&easy)return false;if(o.np<3&&!mate)return false;
- if(hi&&o.qt>=3&&o.qt<80)return false;
- if(o.k===1)return o.min<=0&&(o.net>=2||o.qt<=-1);
- if(o.esc>=2&&o.pc>=o.v||o.own>=2&&!(o.own===99&&o.v>=5))return false;
- if(o.v>=5)return(o.qt<=-1||o.qt>=80)&&(o.min<=0||o.min<o.net)&&!(o.g<=2&&o.thr>=o.g);
- return o.qt<=0&&o.min<=0&&o.thr<o.g}
+ return d.gain<C.grGain||!!f.off&&E.e.m!=null}
+/* oferta de material (f.off) num lance que é o melhor, ou quase → é brilhante? Medido nos selos do Chess.com (D14). Quem já vencia e continua na frente em material depois de entregar a peça
+ não ganha brilhante (brWin e o.a1, em classifyCore). Além disso o rival precisa de duas peças ou mais no tabuleiro, e retomar uma peça não é sacrifício.
+ k=1, a peça que se moveu pode ser tomada: torre e dama contam mesmo quando todo lance perderia igual; cavalo e bispo, só se dava para não perder nada.
+  De 1200 para cima, peça presa, ataque descoberto e troca (o.pago) não são sacrifício; abaixo disso são, se o lance for o melhor.
+ k=2, outra peça ficou para ser tomada: não conta se era escolher entre duas peças atacadas, se o lance ameaça ganhar o mesmo de volta, se aceitar sai de graça para quem jogou
+  ou, de 1200 para cima, se a peça já estava oferecida e o rival não quis (o.ja) */
+function brilliantOk(o,rt,melhor,mate,rec,C){const hi=+rt>=C.brHi,torre=o.v>=5;if(o.np<2&&!mate||rec&&o.x>=3)return false;
+ if(o.k===1)return o.min<=(torre?o.net:0)&&(o.g>=2||o.mais&&o.qt<=-1)&&!(o.pago&&(hi?!mate:!melhor&&o.qt>0));
+ if(o.net<2&&o.v!==9||o.esc>=2&&o.pc>=o.v||hi&&o.ja||o.pago||o.thr>=o.g&&!(torre&&o.g>2))return false;
+ return torre?(o.qt<=-1||o.qt>=80)&&(o.min<=0||o.min<o.net||o.esc>=2&&o.min<=o.net):o.qt<=(hi?-1:0)&&o.min<=0}
 /* tabuleiro leve (0x88) para as contas de material: mesma informação do chess.js, ~100x mais rápido */
 const MATL=(()=>{
 const LV=[0,1,3,3,5,9,0],LP={p:1,n:2,b:3,r:4,q:5,k:6},LN=[33,31,18,14,-33,-31,-18,-14],LK=[1,-1,16,-16,17,15,-17,-15],LB=[17,15,-17,-15],LR=[1,-1,16,-16];
@@ -9160,23 +9165,31 @@ function lvQs(P,a=-99,z=99,d=8){const chk=lvChk(P,P.t);let v=-99;if(!chk){v=0;if
 const lvMat=P=>{let s=0;for(let i=0;i<128;i++)if(!(i&136)&&P.b[i])s+=P.b[i]>0?LV[P.b[i]]:-LV[-P.b[i]];return s};
 /* peças (≥3) que quem tem a vez ganha capturando agora: [{q: casa, v: valor, g: ganho}], da maior para a menor */
 function lvHang(P){const o=[],seen=new Set();for(const m of lvGen(P,1)){if(LV[m.x]<3||seen.has(m.t))continue;seen.add(m.t);const g=lvSee(P,m.t);if(g>0)o.push({q:m.t,v:LV[m.x],g})}return o.sort((a,b)=>b.g-a.g)}
-/* menor perda da peça da casa q se for ela a jogar (99 = não tem lance) */
-function lvFlee(P,q){let own=99;for(const m of lvGen(P,0,-1,q)){const u=lvDo(P,m),r=lvSee(P,m.t)-LV[m.x];lvUn(P,u);if(r<own)own=r}return own}
 const lvUci=(P,u)=>({f:lsq(u.slice(0,2)),t:lsq(u.slice(2,4)),g:u[4]?LP[u[4]]:0});
 /* saldo de material de quem joga, a cada meio-lance da linha (0 = antes do primeiro lance) */
 function lvLine(fen,ucis,n=8){const P=lvLoad(fen),s=P.t,m0=lvMat(P)*s,o=[];for(const u of (ucis||[]).slice(0,n)){if(!u||!P.b[lsq(u.slice(0,2))])break;lvDo(P,lvUci(P,u));o.push(lvMat(P)*s-m0)}return o}
 /* perda de material que não volta no lance seguinte, até o 6º meio-lance depois do lance jogado (≤ −1 = perdeu) */
 function lineLow(S){if(!S.length)return 0;const z=k=>S[Math.min(k,S.length-1)];return Math.min(Math.max(z(1),z(2)),Math.max(z(3),z(4)),Math.max(z(5),z(6)))}
-/* material oferecido pelo lance. null = nada. {k: 1 a peça que andou | 2 outra peça, v: valor, g: ganho do rival na casa, net: g menos o que o lance tomou, qt: saldo se ele aceitar e os dois seguirem capturando,
-   min: menor perda possível entre todos os lances, own: menor perda da peça largada se ela tivesse saído (99 = presa), np: peças (sem peões) do rival, esc: a peça que andou estava atacada (perda), pc: valor dela, thr: o que o lance ameaça ganhar} */
-function sacOffer(fen,mv){if(mv.promotion||mv.piece==='k'&&!/^O/.test(mv.san||''))return null;const A=lvLoad(fen),s=A.t,chk=lvChk(A,s),x=mv.captured?CVAL[mv.captured]:0,to=lsq(mv.to),fr=lsq(mv.from),m0=lvMat(A)*s,B=lvLoad(fen);lvDo(B,{f:fr,t:to,g:0});
- const H=lvHang(B);if(!H.length)return null;const mine=mv.piece==='p'?null:H.find(h=>h.q===to),rest=H.filter(h=>h.q!==to);
- let k=0,h=null;if(mine&&(mine.g-x>=2||mine.v>=3&&x<=1&&mine.g-x>=1)){k=1;h=mine}else if(!chk&&rest.length&&(rest[0].g-x>=2||rest[0].v===9&&rest[0].g-x>=1)){k=2;h=rest[0]}if(!k)return null;
+/* material oferecido pelo lance. null = nada. antes: posição anterior ao último lance do rival, se houver.
+   {k: 1 a peça que andou | 2 outra peça, v: valor, x: o que o lance tomou, g: ganho do rival na casa, net: g menos x, qt: saldo se ele aceitar e os dois seguirem capturando, min: menor perda possível entre todos os lances,
+   np: peças (sem peões) do rival, esc: a peça que andou estava atacada (perda), pc: valor dela, thr: o que o lance ameaça ganhar, mais: há outra peça solta,
+   a1: diferença de material de quem jogou logo depois de a peça ser tomada, ja: 1 = em k=2, a peça já podia ser tomada antes do último lance do rival,
+   pago: 1 = em toda captura que serve ao rival eu ganho o mesmo em outra casa, porque a peça que captura estava presa (linha fechada até a captura) ou porque o alvo já podia ser tomado antes, por uma peça de valor igual ou maior.
+   Defensor desviado (alvo atacado, mas defendido até a captura) não é pago: é sacrifício} */
+function sacOffer(fen,mv,antes){if(mv.promotion)return null;const A=lvLoad(fen),s=A.t,chk=lvChk(A,s),x=mv.captured?CVAL[mv.captured]:0,to=lsq(mv.to),fr=lsq(mv.from),rei=mv.piece==='k',m0=lvMat(A)*s,B=lvLoad(fen);lvDo(B,{f:fr,t:to,g:0});
+ const H=lvHang(B);if(!H.length)return null;const mine=mv.piece==='p'||rei?null:H.find(h=>h.q===to),rest=H.filter(h=>h.q!==to);
+ const outra=!chk&&rest.length&&rest[0].g-x>=1?rest[0]:null;if(!(mine&&mine.g-x>=1)&&!outra)return null;
  let np=0;for(let i=0;i<128;i++)if(!(i&136)&&B.b[i]*-s>1&&B.b[i]*-s<6)np++;
- let qt=99;for(const c of (k===1?[h]:H).flatMap(z=>lvGen(B,1,z.q))){const u=lvDo(B,c),v=lvMat(B)*s-m0+lvQs(B);lvUn(B,u);if(v<qt)qt=v}
  let min=99;for(const m of lvGen(A,0)){const u=lvDo(A,m),v=lvQs(A)-LV[m.x]-(m.g===5?8:0);lvUn(A,u);if(v<min)min=v}
- let own=0,esc=0,thr=0;if(k===2){const Z=lvLoad(fen,1);esc=lvSee(Z,fr);if(lvSee(Z,h.q)>=2)own=lvFlee(A,h.q);if(!lvChk(B,B.t)){B.t=-B.t;B.e=-1;const T=lvHang(B);thr=T.length?T[0].g:0}}
- return{k,v:h.v,g:h.g,net:h.g-x,qt,min,own,np,esc,pc:CVAL[mv.piece],thr}}
+ const mede=(k,h)=>{
+ /* S: a posição depois do lance, sem a peça oferecida que andou e com a vez de quem jogou */
+ const S=lvLoad(fen);lvDo(S,{f:fr,t:to,g:0});if(k===1)S.b[to]=0;S.t=s;S.e=-1;
+ let qt=99;const net=h.g-x,cap=[];for(const c of (k===1?[h]:H).flatMap(z=>lvGen(B,1,z.q))){const u=lvDo(B,c),v=lvMat(B)*s-m0+lvQs(B);if(v<qt)qt=v;
+  if(c.t===h.q){let g=0,a=null;for(const z of lvGen(B,1))if(z.t!==h.q){const w=lvSee(B,z.t);if(w>g){g=w;a=z}}cap.push({r:lvSee(B,h.q),g,v:a?LV[a.x]:0,era:!a?0:lvSee(S,a.t)>0?2:lvAtk(S,a.t,s)?1:0})}lvUn(B,u)}
+ const util=cap.filter(z=>z.r<h.v),pago=(util.length?util:cap).every(z=>z.g>=net&&z.g>z.r&&(k===2||z.era===0||z.era===2&&z.v>=h.v&&qt>0))?1:0;
+ let esc=0,thr=0,ja=0;if(k===2){esc=rei?0:lvSee(lvLoad(fen,1),fr);if(antes)ja=lvSee(lvLoad(antes),h.q)>0?1:0;if(!lvChk(B,B.t)){const e=B.e;B.t=-B.t;B.e=-1;const T=lvHang(B);thr=T.length?T[0].g:0;B.t=-B.t;B.e=e}}
+ return{k,v:h.v,x,g:h.g,net,qt,min,np,esc,pc:CVAL[mv.piece],thr,mais:H.length>1,a1:m0+x-h.v,ja,pago}};
+ if(!(mine&&mine.g-x>=1))return mede(2,outra);const r=mede(1,mine);if(r.pago&&outra&&outra.v>r.v){const o=mede(2,outra);if(!o.pago)return o}return r}
 function dropInfo(fen,mv){const A=lvLoad(fen),s=A.t,m0=lvMat(A)*s,B=lvLoad(fen);lvDo(B,lvUci(B,mv.from+mv.to+(mv.promotion||'')));const H=lvHang(B);if(!H.length)return false;
  let qt=99;for(const c of H.flatMap(z=>lvGen(B,1,z.q))){const u=lvDo(B,c),v=lvMat(B)*s-m0+lvQs(B);lvUn(B,u);if(v<qt)qt=v}if(qt>-2)return false;
  for(const m of lvGen(A,0)){const u=lvDo(A,m),v=lvQs(A)-LV[m.x]-(m.g===5?8:0);lvUn(A,u);if(v<=0)return true}return false}
@@ -9189,7 +9202,7 @@ return{
 /* atributos por lance (puros; book = 0/1 por lance, decidido fora). Os caros são preguiçosos: só calculados se a regra precisar */
 function clsFeats(fens,moves,evs,book){return moves.map((mv,i)=>{const u=mv.from+mv.to+(mv.promotion||''),f={u,c:mv.color,p:mv.piece,book:book&&book[i]?1:0,recap:i>0&&moves[i-1].captured&&moves[i-1].to===mv.to?1:0,mate:/#/.test(mv.san||'')?1:0,x:mv.captured?CVAL[mv.captured]:0};
  const pv=j=>evs&&evs[j]&&evs[j].lines&&evs[j].lines[0]&&evs[j].lines[0].pv||[],lazy=(k,g)=>{let v,d=0;Object.defineProperty(f,k,{get:()=>d?v:(d=1,v=g())})};
- lazy('n',()=>MATL.legais(fens[i]));lazy('chk',()=>MATL.xeque(fens[i]));lazy('off',()=>MATL.oferta(fens[i],mv));lazy('low',()=>MATL.cai(fens[i],[u,...pv(i+1)]));
+ lazy('n',()=>MATL.legais(fens[i]));lazy('chk',()=>MATL.xeque(fens[i]));lazy('off',()=>MATL.oferta(fens[i],mv,i>0?fens[i-1]:null));lazy('low',()=>MATL.cai(fens[i],[u,...pv(i+1)]));
  /* deixou uma peça para ser tomada (saldo ≤ −2 contando o que o lance capturou) e havia lance que não perdia nada */
  lazy('drop',()=>MATL.larga(fens[i],mv)?1:0);lazy('q1',()=>MATL.saldo(fens[i],fens[i+1]));return f})}
 /* material que quem joga realmente entrega na linha (lance + resposta do motor, n meios-lances): peças dele capturadas, menos as trocadas de volta pelo mesmo tipo.
