@@ -43,5 +43,20 @@ const TXT=['opera','legal_trap','century','evergreen'].map(pgn).join('\n\n');
  await ev('void(startAnalysis(window.__T,"n"))');const t=await ate('!!(AN.data&&AN.data.done)',200);ok('revisão no celular pronta',t!=null,t+' s');
  ok('avaliações marcadas como do motor leve',await ev('AN.data.evs.every(v=>!v.lines.length||v.lt===1)'),await ev('AN.data.evs.filter(v=>v.lt).length+" de "+AN.data.evs.length'));
  const br="AN.data.moves.map((m,i)=>AN.data.cls[i]==='brilliant'?m.san:0).filter(Boolean).join()";ok('brilhantes da Ópera no celular: só os três do Chess.com',await ev(br)==='Nxb5,Rxd7,Qb8+',await ev(br));
+ ok('análise do PC completada no celular: só a linha nova leva a marca do motor leve',await ev("evAlternatives(POOL[0],posKey(new Chess().fen()),{e:{cp:50},best:'e2e4',dp:12,lines:[{e:{cp:50},pv:['e2e4']}]},2e4,()=>false,2).then(w=>{const c=ltEv(w);return JSON.stringify([w.lt||0,w.lines.map(l=>l.lt||0),c.e.cp,c.lines[0].e.cp,c.lines[1].e.cp===ltE(w.lines[1].e).cp])})")==='[0,[0,1],50,50,true]');
+ /* 5. conta grande no celular: quando a regra muda, os selos são refeitos sozinhos com as avaliações salvas, sem ligar o motor */
+ await ev(`(async()=>{const D=AN.data,p={H:D.H,hist:D.moves,fens:D.fens,pgn:window.__T},ids=[];XS.depth=15;for(let i=0;i<80;i++){const g=await xGrava(p,D,'w','zz'+i);g.cv=1;g.cnt={brilliant:9};ids.push('zz'+i)}xcSave();
+  const N={...xResumo(ids.map(i=>XC[i]),{u:'zz',site:'chesscom',per:'all'}),cv:1,user:'zz',mine:false,next:null};S.xs={'chesscom:zz':{...N,at:1}};S.xray=N;[...POOL,...APOOL].forEach(e=>e.dispose());$('#anGame').hidden=true;$('#anProf').hidden=false;renderXray(N)})()`);
+ ok('conta de 80 partidas avisa que está atualizando, sem botão',await ev("(document.querySelector('p#xNova')||{}).textContent||''").then(t=>/atualizando/.test(t)),await ev("(document.querySelector('#xNova')||{}).outerHTML||'sem aviso'"));
+ const t2=await ate("S.xs['chesscom:zz'].cv===CLSV&&!document.querySelector('#xNova')",60);ok('e termina sozinha',t2!=null,t2+' s');
+ ok('com os selos de agora em todas',await ev("S.xs['chesscom:zz'].gids.every(g=>XC[g].cv===CLSV&&XC[g].cnt.brilliant===3)&&S.xs['chesscom:zz'].cnt.brilliant===240"),await ev("JSON.stringify(S.xs['chesscom:zz'].cnt)"));
+ ok('sem ligar o motor',await ev('[...POOL,...APOOL].filter(e=>e.w).length')===0);
+ /* 6. as mesmas partidas vindas da nuvem (no celular as avaliações ficam lá): sem conexão não analisa de novo; com ela, atualiza e não guarda cópia */
+ const velhas=`(async()=>{const N=S.xs['chesscom:zz'];for(const id of N.gids){const g=XC[id];g.nv=1;g.cv=1;g.cnt={brilliant:9};window.__E=window.__E||JSON.parse(await XDB.get('e:'+id));await NUV.tira('e:'+id)}N.cv=1;S.xray=N;renderXray(N)})()`;
+ await ev(`(async()=>{NUV.volta=async()=>null;await ${velhas}})()`);
+ ok('sem a nuvem: avisa e não analisa tudo de novo',await ate("/sem conexão com a nuvem/.test((document.querySelector('p#xNova')||{}).textContent||'')",20)!=null&&await ev('[...POOL,...APOOL].filter(e=>e.w).length')===0,await ev("(document.querySelector('#xNova')||{}).textContent||''"));
+ await ev(`(async()=>{NUV.volta=async()=>structuredClone(window.__E);await ${velhas}})()`);
+ const t3=await ate("S.xs['chesscom:zz'].cv===CLSV&&!document.querySelector('#xNova')",60);ok('com a nuvem: selos novos em todas, sem motor',t3!=null&&await ev("S.xs['chesscom:zz'].cnt.brilliant===240&&S.xs['chesscom:zz'].gids.every(g=>XC[g].nv===1)&&[...POOL,...APOOL].filter(e=>e.w).length===0"),t3+' s');
+ ok('e as avaliações continuam só na nuvem',await ev("XDB.get('e:zz0')")==null);
  ok('sem erros de JavaScript no celular',!M.erros.length,M.erros.join(' | '))}
  await b.close();process.exit(falhas?1:0)})().catch(e=>{console.error(e);process.exit(2)});
