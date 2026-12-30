@@ -5229,7 +5229,7 @@ $('#xAuto').onclick=async()=>{
  const u=$('#xUser').value.trim();
  if(!u){xDiz('Digite o nome de usuário.',1);$('#xUser').focus();return}
  if(window.__xrRun)return;
- XS.n=xQtd();XS.quick=false;xDiz('Buscando as partidas…');
+ XS.n=xPede(XS.site+':'+u.toLowerCase());XS.quick=false;xDiz('Buscando as partidas…');
  try{
   const b=await bcFetchXBatch(u,null,XS.site);
   if(!b.text){xDiz('Nenhuma partida nesse período.',1);return}
@@ -5362,6 +5362,25 @@ const NUV={off:0,ler:[],rodando:0,mem:new Map(),LOTE:45,
     await sleep(window.BC_NUV_PASSO||(NUV.novo?1200:6500))}}
   catch(e){console.warn('nuvem das análises',e)}finally{NUV.rodando=0}}};
 setInterval(()=>NUV.sobe(),15000);
+/* a conta nunca encolhe: busca pelo menos tantas partidas quantas já foram vistas em qualquer aparelho */
+const xPede=k=>{const R=S.xs&&S.xs[k],n=xQtd();return R&&(R.per||'all')==='all'&&XS.per==='all'?Math.max(n,R.n||0):n};
+/* resumo com todas as partidas da conta que estão neste aparelho, se forem mais que as do resumo guardado */
+function xJunta(R){if(!R||R.cv!==CLSV||(R.per||'all')!=='all'||!R.user||R.user==='PGNs importados')return R;const u=R.user.toLowerCase(),li=R.site==='lichess',G=[];
+ for(const k in XC){const g=XC[k];if(!g||g.cv!==CLSV||!g.pgn||/lichess\.org/i.test(g.lnk||'')!==li)continue;const m=g.pgn.match(g.you==='w'?/\[White "([^"]*)"/:/\[Black "([^"]*)"/);if(m&&m[1].toLowerCase()===u)G.push(g)}
+ if(G.length<=(R.n||0))return R;G.sort((a,b)=>(b.d||'').localeCompare(a.d||''));return{...xResumo(G,{u:R.u||R.user,site:R.site,per:'all'}),next:R.next||null,more:!!R.more,pf:R.pf,mine:R.mine,user:R.user}}
+/* conserta resumos que ficaram menores que o que já foi analisado aqui; o conserto segue para a nuvem com o progresso */
+const xConserta=()=>{let mudou=0;for(const k in S.xs||{}){const R=S.xs[k],N=xJunta(R);if(N!==R){S.xs[k]={...N,at:R.at};mudou=1}}if(mudou){save();xAccs()}};
+xcPronto.then(()=>setTimeout(()=>{try{if(!window.__xrRun)xConserta()}catch(e){console.warn('Raio-X',e)}},8000));
+/* resumo veio de outro aparelho: traz da nuvem as partidas que faltam, sem ligar o motor. Uma tentativa por conta a cada abertura do app */
+const XTR=new Set();
+async function xTraz(R,k){const tem=()=>(R.gids||[]).filter(id=>XC[id]).length;if(XTR.has(k)||window.__xrRun||bcXFetching||BGJ.an||!NUV.on()||tem()>=(R.gids||[]).length)return;XTR.add(k);
+ const tok=XS.tok,dead=()=>tok!==XS.tok||window.__xrRun,diz=t=>{const e=$('#xTraz');if(e&&e.dataset.k===k){e.hidden=!t;e.textContent=t||''}},ids=new Set(R.gids);let veio=0;
+ try{diz('Trazendo suas partidas da nuvem…');XS.site=R.site;XS.per=R.per||'all';XS.n=(R.n||0)+30;XS.depth=15;const b=await bcFetchXBatch(R.user,null,R.site);if(dead())return;
+  const L=(await pgnParseAll(splitPgn(b.text).map(g=>({g})))).filter(p=>{const id=gidOf(p.hist,p.H);return ids.has(id)&&!XC[id]});
+  for(let i=0;i<L.length;i++){if(i%NUV.LOTE===0)await NUV.prep(L.slice(i,i+NUV.LOTE));if(dead())return;const p=L[i],you=(p.H.White||'').toLowerCase()===R.user.toLowerCase()?'w':'b',N=await xNuvem(p,you,dead);if(dead())return;
+   if(N&&N.D&&!N.q){await xGrava(p,N.D,you,gidOf(p.hist,p.H));veio++;if(veio%5===0){diz(`Trazendo suas partidas da nuvem… ${tem()} de ${ids.size}`);await bcYield()}}}
+  xcSave()}catch(e){console.warn('nuvem das análises',e)}
+ const e=$('#xTraz');if(!e||e.dataset.k!==k)return;const f=ids.size-tem();if(veio)renderXray((S.xs||{})[k]||R);const t=f?`${f} partida${f===1?'':'s'} ainda não ${f===1?'está':'estão'} na nuvem. Toque em buscar para analisar aqui ou deixe o site aberto no aparelho que já analisou.`:'';diz(t)}
 /* linhas de "Seus lances": ícone, nome, barra e quantidade */
 const xLinhas=cnt=>{const C=CLORD.filter(c=>cnt[c]),mc=Math.max(1,...C.map(c=>cnt[c]));return C.map(c=>`<div class="xr-l">${ic(c,20)}<span>${CN[c]}</span><i class="xr-g"><u style="--v:${cnt[c]/mc};background:${CCOL[c]}"></u></i><b>${cnt[c]}</b></div>`).join('')};
 /* para o Raio-X em andamento e devolve os motores extras, se nenhuma outra análise estiver usando */
@@ -5470,7 +5489,7 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  xSolta();xcSave();xPill(0,0);if(curView!=='analise')toast('Raio-X pronto',`${list.length} partidas analisadas`,'ach');
  let R=xResumo(G,{u,site:xSite,per:xPer});
  R=bcMergeXray(R,xAnt(meta),meta);
- R.mine=false;R.site=xSite;R.user=pasted?'PGNs importados':u;if(u&&!pasted){S.xs=S.xs||{};const key=xSite+':'+u.toLowerCase();R.pf=R.pf||S.xs[key]?.pf;S.xs[key]={...R,at:Date.now()};const ks=Object.keys(S.xs).sort((a,b)=>S.xs[b].at-S.xs[a].at);ks.slice(8).forEach(k=>delete S.xs[k]);S.myAcc=S.myAcc||{};S.myAcc[xSite]=u}S.xray=R;xAccs();save();act();snd('win');checkAch();renderXray(R)}
+ R.mine=false;R.site=xSite;R.user=pasted?'PGNs importados':u;if(u&&!pasted){R=xJunta(R);S.xs=S.xs||{};const key=xSite+':'+u.toLowerCase();R.pf=R.pf||S.xs[key]?.pf;S.xs[key]={...R,at:Date.now()};const ks=Object.keys(S.xs).sort((a,b)=>S.xs[b].at-S.xs[a].at);ks.slice(8).forEach(k=>delete S.xs[k]);S.myAcc=S.myAcc||{};S.myAcc[xSite]=u}S.xray=R;xAccs();save();act();snd('win');checkAch();renderXray(R)}
 /* Análise e Raio-X sobrevivem a atualizar/recarregar o app: o trabalho em andamento fica salvo (PGN e ajustes; cada posição já avaliada vai para o
  cache EVDB/IndexedDB e as partidas prontas do Raio-X para XC) e, ao abrir de novo, retoma sozinho do ponto em que parou, sem refazer posições.
  Enquanto roda, segura um Web Lock (o Chrome não congela a aba) e conta como "ocupado" (a atualização espera terminar). */
@@ -5505,7 +5524,7 @@ function pfPinCard(){const k=S.xpin,r=k&&S.xs&&S.xs[k];let el=$('#pfPin');if(!r)
  <div class="xpfb"><a class="btn sm" href="${esc(pf?pf.url:'#')}" target="_blank" rel="noopener">${icon('external-link')}Perfil oficial</a><button class="btn sm" data-xacc="${esc(k)}" onclick="location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true},50)">${icon('scan-search')}Ver Raio-X</button><button class="btn sm" data-xre="${esc(k)}">${icon('refresh-cw')}Reanalisar</button></div>`;
  if(!pf)xPf(r.site,r.user).then(p=>{if(p)pfPinCard()})}
 const xSit=r=>r.site==='lichess'?'Lichess':'Chess.com';
-function xAccs(){const el=$('#xAccs');if(!el)return;const L=Object.entries(S.xs||{}).sort((a,b)=>b[1].at-a[1].at),P=S.xray&&S.xray.user==='PGNs importados'?S.xray:null;
+function xAccs(){const el=$('#xAccs');if(!el)return;const Q=$('#xQtd');if(Q&&document.activeElement!==Q&&S.xqtd!=null)Q.value=String(S.xqtd);/* a escolha pode chegar da nuvem depois de abrir */const L=Object.entries(S.xs||{}).sort((a,b)=>b[1].at-a[1].at),P=S.xray&&S.xray.user==='PGNs importados'?S.xray:null;
  el.innerHTML=L.length||P?`<h2>Contas analisadas</h2><div class="list">${L.map(([k,r])=>`<div class="xr-c"><button type="button" class="li avh" data-xacc="${esc(k)}">${xAvH(r.pf,r.user,'xr-v')}<span class="avh-m"><b>${esc(r.pf?r.pf.n:r.user)}</b><small>${xSit(r)} · ${r.n} partida${r.n===1?'':'s'}</small></span><span class="avh-a">${r.acc}<small>%</small></span></button><button type="button" class="im-b" data-xre="${esc(k)}" aria-label="Buscar partidas novas de ${esc(r.user)}">${icon('refresh-cw')}</button></div>`).join('')}${P?`<div class="xr-c"><button type="button" class="li avh" data-xarq><span class="xr-v">${icon('file-text')}</span><span class="avh-m"><b>Partidas do arquivo</b><small>${P.n} partida${P.n===1?'':'s'}</small></span><span class="avh-a">${P.acc}<small>%</small></span></button></div>`:''}</div>`:''}
 function xRe(k){const r=(S.xs||{})[k];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true;XS.quick=true;$('#xAuto').click();},80)}
 document.addEventListener('click',e=>{const re=e.target.closest('[data-xre]');if(re){e.stopPropagation();xRe(re.dataset.xre);return}if(e.target.closest('[data-xarq]')){snd('click');renderXray(S.xray);return}const b=e.target.closest('[data-xacc]');if(!b)return;const r=(S.xs||{})[b.dataset.xacc];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;xDiz('');renderXray(r);window.scrollTo({top:0})});
@@ -5522,7 +5541,7 @@ function renderXray(R){if(!xcOk)return void xcPronto.then(()=>renderXray(R));con
  <div class="xr-d"><div><div class="xr-n">${xNums(N)}</div><section class="ul" id="xFoco" aria-label="Partidas ao longo do tempo" hidden></section>
   <section class="xr-s"><h2>Seus lances</h2>${conta&&R.cv!==CLSV?xLeve(R)?`<p class="xr-nv" id="xNova" data-k="${esc(k)}" role="status">Regra nova de lances: atualizando…</p>`:`<button type="button" class="btn wide" id="xNova" data-xre="${esc(k)}">Regra nova de lances: atualizar</button>`:''}<div id="xLan">${xLinhas(R.cnt)}</div></section>
   ${O.length?`<section class="xr-s"><h2>Aberturas <small>pontos ganhos</small></h2>${O.map(o=>`<div class="xr-l ab"><span>${esc(o.n)}<small>${o.g} partida${o.g===1?'':'s'}</small></span>${bar(o.sc/100)}<b>${o.sc}%</b></div>`).join('')}</section>`:''}</div>
- <div><section class="xr-s"><h2>Partidas</h2><div class="hsl-f" role="group" aria-label="Filtrar partidas"></div><div class="list" id="xGames"></div>${R.next&&R.more?`<button type="button" class="btn wide" id="xMais">Analisar ${xQtd()<XALL?'mais '+xQtd():'o restante'}</button>`:''}</section>
+ <div><section class="xr-s"><h2>Partidas</h2><div class="hsl-f" role="group" aria-label="Filtrar partidas"></div><p class="xr-nv" id="xTraz" data-k="${esc(k)}" role="status" hidden></p><div class="list" id="xGames"></div>${R.next&&R.more?`<button type="button" class="btn wide" id="xMais">Analisar ${xQtd()<XALL?'mais '+xQtd():'o restante'}</button>`:''}</section>
   ${R.months.length>1?`<section class="xr-s"><h2>Mês a mês <small>precisão</small></h2>${R.months.map(m=>`<div class="xr-l mm"><span>${m.k.includes('?')?'Sem data':mLabel(m.k).replace('/',' ')}<small>${m.w} V · ${m.d} E · ${m.l} D</small></span><i class="xr-g tr" aria-hidden="true">${[['w','81b64c'],['d','6d7887'],['l','d9574c']].filter(([q])=>m[q]).map(([q,c])=>`<u style="flex:${m[q]};background:#${c}"></u>`).join('')}</i><b>${m.acc}%</b></div>`).join('')}</section>`:''}
   ${conta?`<div class="xr-f"><button type="button" id="xPin" aria-pressed="${S.xpin===k}"></button><a id="xPf" href="${esc((R.pf&&R.pf.url)||(site==='lichess'?'https://lichess.org/@/':'https://www.chess.com/member/')+encodeURIComponent(R.user))}" target="_blank" rel="noopener">${icon('external-link')}Abrir no ${xSit({site})}</a></div>`:''}</div></div>`;
  const lista=()=>{$('#xOut .hsl-f').innerHTML=hsFiltro(T,st.f);$('#xGames').innerHTML=T.length?hsLista(T.filter(x=>hsVe(x,st.f)),st.n):'<p class="hsl-v">Estas partidas ainda não estão neste aparelho. Toque em buscar para trazer.</p>'};lista();
@@ -5531,7 +5550,7 @@ function renderXray(R){if(!xcOk)return void xcPronto.then(()=>renderXray(R));con
  out.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='xVolta'){snd('click');xDiz('');xTela()}else if(b.id==='xMais')bcContinueXray(R);else if(b.id==='xPin'){snd('click');S.xpin=S.xpin===k?null:k;save();pino()}else if(b.dataset.f!=null){snd('click');st.f=b.dataset.f;st.n=8;lista()}else if('mais' in b.dataset){snd('click');st.n+=20;lista()}else if(b.dataset.hg){const x=T.find(x=>x.id===b.dataset.hg);if(x)abre(x)}};
  const F=T.filter(x=>x.pgn&&x.r).slice(0,innerWidth>900?36:22);if(F.length>1)Foco($('#xFoco'),{abre}).paint(F,k+R.n);
  if(conta)xPf(site,R.user).then(p=>{const a=$('#xAv');if(p&&a&&a.isConnected){a.innerHTML=xAvH(p,R.user,'xr-v');$('#xOut .xr-h h2').textContent=p.n;$('#xPf').href=p.url}});
- if(conta&&R.cv!==CLSV)xRenova(R,k)}
+ if(conta&&R.cv!==CLSV)xRenova(R,k);else if(conta)xTraz(R,k)}
 
 /* ======================= CONTA / NUVEM / RANKING ======================= */
 const CLD={pth:id=>CLD.fs?`saves/${id||CLD.id}`:`data/users/${id||CLD.id}/profile2`,db:null,user:null,id:null,me:null,q:Promise.resolve(),tried:false,seenT:0,authState:'idle',error:''};
@@ -5551,6 +5570,8 @@ function mergeProg(a,b,base){a=a||{};b=b||{};const has=x=>(x.xp||0)+(x.ps||0)+((
  if(a.dm&&b.dm&&a.dm.d===b.dm.d){const p=Object.assign({},O.dm.p||{});for(const[q,v] of Object.entries(N.dm.p||{}))p[q]=Math.max(v,p[q]||0);M.dm=Object.assign({},N.dm,{p,done:Object.assign({},O.dm.done||{},N.dm.done||{})})}else if(a.dm||b.dm)M.dm=!a.dm?b.dm:!b.dm?a.dm:(a.dm.d>b.dm.d?a.dm:b.dm);
  if(a.pzday&&b.pzday)M.pzday=a.pzday.d===b.pzday.d?{d:a.pzday.d,n:Math.max(a.pzday.n||0,b.pzday.n||0)}:(a.pzday.d>b.pzday.d?a.pzday:b.pzday);
  if(a.wk&&b.wk)M.wk=a.wk.k===b.wk.k?Object.assign({},N.wk,{xp:Math.max(a.wk.xp||0,b.wk.xp||0),done:a.wk.done||b.wk.done}):(a.wk.k>b.wk.k?a.wk:b.wk);
+ /* contas do Raio-X: o aparelho que viu menos partidas não apaga o que viu mais */
+ if(a.xs&&b.xs){const X={...O.xs,...N.xs};for(const k in X){const x=a.xs[k],y=b.xs[k];if(x&&y){const n=(y.at||0)>(x.at||0)?y:x,o=n===x?y:x;X[k]=x.cv===y.cv&&(x.per||'all')===(y.per||'all')&&o.n>n.n?{...o,pf:n.pf||o.pf,at:n.at}:n}}M.xs=Object.fromEntries(Object.entries(X).sort((p,q)=>(q[1].at||0)-(p[1].at||0)).slice(0,8))}
  if(a.nk||b.nk)M.nk=[a.nk,b.nk].filter(Boolean).sort()[0];/* chave das análises na nuvem (NUV): todos os aparelhos ficam com a mesma */
  M.t=Math.max(a.t||0,b.t||0);return M}
 /* aparelho novo ou reinstalado: o progresso da conta manda; o pouco feito aqui antes do login só soma, sem trocar rating, nome ou ajustes */
