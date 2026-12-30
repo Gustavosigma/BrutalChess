@@ -269,3 +269,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 03:23 Resultado menor, animação de cálculo, piscada no meio do tabuleiro e Raio-X sobre o menu
 - [x] 30/12 03:33 Brilhante falso: peça já perdida (cavalo sem fuga) não vale; comparar com os 14 do Chess.com (v15)
 - [x] 30/12 03:33 Resultado: ícones sorteando (tipo lucky block) no lugar do cavalo
+- [x] 30/12 03:40 Selos do resultado com os mesmos números da revisão

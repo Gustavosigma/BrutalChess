@@ -8990,6 +8990,12 @@ async function startAnalysis(pgn,you,startFen,goPly){PRE.stop();if(typeof XS!='u
  if(!mem)try{await evalTwo(AN.data,AN.depth,engs,dead,anProgQ,fm,dm,true)}catch(e){anEngineFailure(pgn,you,startFen,goPly,tok,true);return}if(dead())return;}
  if(offP)await offP;AN.data.bkN=await bkP;AN.data._F=null;if(tok!==AN.token)return;ANPQ.indeterminate=true;anLoadProgress(null);anPL('Revisando os lances decisivos');await clsWarm(AN.data);ANPQ.indeterminate=false;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.data.quality!=='free'&&xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||null);else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you&&AN.data.cls[i])cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.acc=AN.data.acc[X.you];if(!PR){xEvPut(xg,AN.data.evs);X.ev=1}XDIRTY.add(xg);X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;if(AN.data._k)SHM.send(AN.data);{const dl=AN.data.evs.filter(x=>x&&x.dp>=8).map(x=>x.dp);AN.data.dpAvg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):0}apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly){AN.ply=Math.min(goPly,fens.length-1);anTab('moves')}anShow();drawGraph();snd('notify');
  if(AN.gdd&&AN.gdd===pgn&&S.gdd!==today()){S.gdd=today();AN.gdd=null;save();setTimeout(()=>{gainXP(25,'Partida do dia');toast('Partida do dia estudada','+25 XP','xp')},900)}if(moves.length&&you!=='n'){if(!AN.noRec)recordGame(AN.data);else{const gid='g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+H.White+H.Black);if(S.games.some(g=>g.id===gid))recordGame(AN.data)}}}
+/* a partida que acabou, avaliada e classificada igual à Revisão (mesmas buscas, mesma memória, mesmo classificador): é daqui que saem os selos do resultado */
+async function rvCalc(pgn,you,dead){const c=loadGame(pgn||'');if(!c)return null;const H=c.header(),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of c.history({verbose:true})){s.move(m);moves.push(m);fens.push(s.fen())}
+ const D={fens,moves,H,you,evs:[],cls:[],acc:{},pgn,quality:IS_MOB?'eco':'deep'},ck0=IS_MOB?'sf18lite':'sf18';
+ let mem=IS_MOB&&await evCached(D,'sf18',dead)||await evCached(D,ck0,dead);if(dead())return null;
+ if(!mem){const engs=await apool(nEngA());if(!engs||dead())return null;const[fm,dm]=aTimes(AN.depth,ck0);if(!IS_MOB&&SHM.on())D._k=new Map();await evalTwo(D,AN.depth,engs,dead,null,fm,dm,true);if(dead())return null;if(D._k)SHM.send(D)}
+ D.bkN=IS_MOB?new Set():await bookWarm().then(()=>bookNet(fens,dead)).catch(()=>new Set());D._F=null;await clsWarm(D);if(dead())return null;classify(D);return D}
 /* revisão sem interface: mesma busca e classificação da tela, usada pela bateria de testes (tests/analysis) */
 async function anHeadless(pgn,o={}){const c=loadGame(pgn);if(!c)return{err:'pgn'};const H=c.header(),hist=c.history({verbose:true}),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}
  const D={fens,moves,H,you:'n',evs:[],cls:[],acc:{},pgn};let engs=await apool(o.n||nEngA());const kind='sf18';if(!engs)return{err:'stockfish18'};const[fm,dm]=o.fm?[o.fm,o.dm]:aTimes(o.depth||20,kind);const t0=performance.now();const bkP=o.noNet?Promise.resolve(new Set()):bookNet(fens).catch(()=>new Set());
@@ -12896,15 +12902,20 @@ function gmLine(fen,pv,col,plies){try{const c=new Chess(fen),m0=gmMat(fen);let l
 function gmOrd(n){return n+'º'}
 verdictRun=async function(){const t=++VD.tok;const C=PL.c;if(!C||!VAR.an())return;const hv=C.history({verbose:true}),you=PL.you,res=C.header().Result;const T0=performance.now();
  VD.st={wait:true};vdPaint();
- const E=await pool(SMALLDEV?2:3);if(t!==VD.tok)return;const c=new Chess(PL.start||undefined),fens=[c.fen()];hv.forEach(m=>{c.move(m);fens.push(c.fen())});
- const N=Math.min(fens.length,SMALLDEV?110:170),dep=SMALLDEV?9:11,EVs=[],LN=[];let k=0;
+ const c=new Chess(PL.start||undefined),fens=[c.fen()];hv.forEach(m=>{c.move(m);fens.push(c.fen())});
+ PRE.stop();PRE.g=C;PRE.k=PRE.key(C.history());
+ let D=null;try{D=await rvCalc(PL.pgn,you,()=>t!==VD.tok)}catch(e){console.warn('selos do resultado',e)}if(t!==VD.tok)return;if(D&&D.moves.length!==hv.length)D=null;
+ /* sem o motor da Revisão (não baixou), a fala sai de uma busca rápida e nenhum selo aparece */
+ const E=D?[]:await pool(SMALLDEV?2:3);if(t!==VD.tok)return;
+ const N=D?fens.length:Math.min(fens.length,SMALLDEV?110:170),dep=SMALLDEV?9:11,EVs=[],LN=[];let k=0;
+ if(D){for(let i=0;i<N;i++){const x=D.evs[i],tn=fens[i].split(' ')[1],L=x&&x.lines&&x.lines[0];if(!x||!x.e)continue;EVs[i]=wp(x.e);if(L){const s=tn==='w'?1:-1,mt=L.e.m!=null;LN[i]={t:mt?'mate':'cp',v:(mt?L.e.m:L.e.cp)*s,pv:L.pv,best:x.best,tn}}}k=N}
  const one=async eng=>{while(k<N){const i=k++;if(t!==VD.tok)return;const cc=new Chess(fens[i]),tn=cc.turn();if(cc.in_checkmate()){EVs[i]=tn==='w'?0:1;continue}if(cc.game_over()){EVs[i]=.5;continue}
   let r=null;if(eng)try{r=await eng.search(fens[i],{depth:dep})}catch(e){}if(!r||!r.lines||!r.lines[0])continue;EVs[i]=wp(toW(r.lines[0],tn));LN[i]={...r.lines[0],best:r.best,tn};gvVivo(EVs,N)}};
- await Promise.all((E.length?E:[null]).map(one));if(t!==VD.tok)return;for(let i=0;i<N;i++)if(EVs[i]==null)EVs[i]=i?EVs[i-1]:.5;
+ if(!D)await Promise.all((E.length?E:[null]).map(one));if(t!==VD.tok)return;for(let i=0;i<N;i++)if(EVs[i]==null)EVs[i]=i?EVs[i-1]:.5;
  /* perdas por lance, para os dois lados */
  const S2={you:[],opp:[]},mv=[];for(let i=0;i<N-1;i++){const m=hv[i];if(!m)continue;const w=m.color==='w';const b=w?EVs[i]:1-EVs[i],a=w?EVs[i+1]:1-EVs[i+1],loss=Math.max(0,b-a);
   const acc=Math.max(0,Math.min(100,103.1668*Math.exp(-.04354*loss*100)-3.1669));(m.color===you?S2.you:S2.opp).push(acc);mv.push({i,m,b,a,loss,mine:m.color===you})}
- const avg=L=>L.length?Math.round(L.reduce((x,y)=>x+y,0)/L.length):null;const accY=avg(S2.you),accO=avg(S2.opp);
+ const avg=L=>L.length?Math.round(L.reduce((x,y)=>x+y,0)/L.length):null,ofi=c=>D&&D.acc&&D.acc[c]!=null?Math.round(D.acc[c]):null;const accY=ofi(you)??avg(S2.you),accO=ofi(you==='w'?'b':'w')??avg(S2.opp);
  const mine=mv.filter(x=>x.mine),bl=mine.filter(x=>x.loss>=.2),er=mine.filter(x=>x.loss>=.1&&x.loss<.2);
  const tag=x=>`seu ${gmOrd(gmNum(x.i))} lance, <b class="vdmv">${gmFig(x.m.san,x.m.color)}</b>`;
  const best=x=>{const L=LN[x.i];if(!L||!L.best)return null;const bm=new Chess(fens[x.i]).move(uciObj(L.best));return bm?{san:bm.san,col:bm.color,L}:null};
@@ -12935,7 +12946,7 @@ verdictRun=async function(){const t=++VD.tok;const C=PL.c;if(!C||!VAR.an())retur
  if(miss)pts.push({k:'miss',h:`No ${gmOrd(gmNum(miss.prev.i))} lance o adversário errou (${gmFig(miss.prev.m.san,miss.prev.m.color)}) e você deixou passar.${bestTxt(miss.x)}`,ply:miss.x.i+1});
  if(top)pts.push({k:top.mate||top.punish>=.2?'great':'best',h:topTxt(top),ply:top.x.i+1});
  const errs=mine.filter(x=>x.loss>=.1&&LN[x.i]&&LN[x.i].best&&LN[x.i].best!==x.m.from+x.m.to+(x.m.promotion||'')).map(x=>({fen:fens[x.i],best:LN[x.i].best}));
- let cnt=null;try{cnt=await gxCount(fens,hv,LN,N,you,C,E[0],()=>t===VD.tok)}catch(e){}if(t!==VD.tok)return;
+ let cnt=null;if(D){cnt={brilliantMoves:[],cls:D.cls.slice(),all:{w:{},b:{}}};hv.forEach((m,i)=>{const k=D.cls[i];if(!k)return;const A=cnt.all[m.color];A[k]=(A[k]||0)+1;if(k==='brilliant'&&m.color===you)cnt.brilliantMoves.push({ply:i+1,san:m.san,color:m.color,loss:D.loss&&D.loss[i]||0})});cnt.brilliantMoves.sort((a,b)=>b.loss-a.loss)}
  const br=cnt&&cnt.brilliantMoves&&cnt.brilliantMoves[0];if(br){const brText=`Lance brilhante no ${gmOrd(gmNum(br.ply-1))}: <b class="vdmv">${gmFig(br.san,br.color)}</b>.`;pts.push({k:'brilliant',h:brText,ply:br.ply})}
  const recapPts=br?pts.filter(p=>p.k!=='brilliant').slice(0,2).concat(pts.slice(-1)):pts.slice(0,3);
  /* fala curta do painel de resultado, com o lance que ela cita */
@@ -13873,7 +13884,8 @@ function gxSeq(m){const cu=m.querySelector('.gx-cu');if(!cu||muxCalm())return;co
 /* ---- resumo da partida: precisão dos dois, curva de vantagem e os lances que de fato aconteceram ---- */
 const GVN={brilliant:['Brilhante','Brilhantes'],great:['Ótimo','Ótimos'],best:['Melhor','Melhores'],excellent:['Excelente','Excelentes'],good:['Bom','Bons'],book:['De livro','De livro'],inaccuracy:['Imprecisão','Imprecisões'],mistake:['Erro','Erros'],miss:['Chance','Chances'],blunder:['Erro grave','Erros graves'],tricky:['Armadilha','Armadilhas']},GVK=['brilliant','great','miss','mistake','blunder'];
 /* só o que teve; brilhante primeiro, depois por quantidade */
-const gvOrd=c=>Object.keys(c||{}).filter(k=>c[k]>0&&GVN[k]).sort((a,b)=>(b==='brilliant')-(a==='brilliant')||c[b]-c[a]||CLORD.indexOf(a)-CLORD.indexOf(b));
+/* teoria não é mérito da partida: só aparece se sobrar lugar */
+const gvOrd=c=>Object.keys(c||{}).filter(k=>c[k]>0&&GVN[k]).sort((a,b)=>(b==='brilliant')-(a==='brilliant')||(a==='book')-(b==='book')||c[b]-c[a]||CLORD.indexOf(a)-CLORD.indexOf(b));
 window.GVN=GVN;window.gvOrd=gvOrd;
 /* curva do ponto de vista da pessoa: para cima é vantagem dela */
 function gvSvg(ev,n,cls){const me=PL.you==='b'?-1:1,W=200,H=48,X=i=>(n>1?i/(n-1)*W:0),Y=w=>3+(H-6)*(1-(me>0?w:1-w));const L=[];for(let i=0;i<n;i++){if(ev[i]==null)break;L.push([X(i),Y(ev[i])])}if(!L.length)return'';
@@ -13897,7 +13909,7 @@ function gvFill(root){const v=VD.st,g=root&&root.querySelector('.gv');if(!g||!v|
  q('[data-gva=you]').textContent=v.accY!=null?v.accY+'%':'–';q('[data-gva=opp]').textContent=v.accO!=null?v.accO+'%':'–';
  G.innerHTML=gvSvg(v.ev,v.n,v.cls);gvArrasta(G,v);G.onclick=e=>{if(G._mv){G._mv=false;return}const hv=PL.c.history({verbose:true}),r=G.getBoundingClientRect(),x=e.clientX?(e.clientX-r.left)/r.width:1;let p=Math.max(1,Math.min(v.n-1,Math.round(x*(v.n-1))));
   /* perto de um lance marcado, vai nele */const k=(v.cls||[]).map((k,i)=>GVK.includes(k)&&hv[i].color===PL.you?i+1:0).filter(Boolean).sort((a,b)=>Math.abs(a-p)-Math.abs(b-p))[0];if(k&&Math.abs(k-p)/(v.n-1)*r.width<=16)p=k;gvIr(p)};
- if(C&&c&&g.closest('.gom'))mdChega(C,c);else if(C&&c){C.innerHTML=gvOrd(c).slice(0,4).map(k=>`<span data-k="${k}"><i>${ic(k,18)}<b>${c[k]}</b></i><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');C.classList.add('ge-f');C.dataset.ok=1}return true}
+ if(C&&!c)C.innerHTML='';if(C&&c&&g.closest('.gom'))mdChega(C,c);else if(C&&c){C.innerHTML=gvOrd(c).slice(0,4).map(k=>`<span data-k="${k}"><i>${ic(k,18)}<b>${c[k]}</b></i><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');C.classList.add('ge-f');C.dataset.ok=1}return true}
 /* palco do resultado: um cavalo calcula num tabuleiro pequeno e dá lugar ao anel de precisão e a três selos */
 function rsMonta(g){g.classList.add('rs');g.dataset.t0=performance.now();
  const a=g.querySelector('.gv-a');a.classList.add('rs-an');a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle cx="18" cy="18" r="15.9" class="v" pathLength="100"/></svg>');
@@ -13931,14 +13943,6 @@ function gmFim(){const e=document.getElementById('gmStrip');if(e&&PL.vi==null){e
 function gxPaint(){try{gvPaint()}catch(e){}const el=document.getElementById('gxSay');if(!el)return !!document.getElementById('gv');const v=VD.st;if(!v||v.wait)return true;
  if(v.say&&el.dataset.h!==v.say.h){el.dataset.h=v.say.h;el.innerHTML=v.say.h;const co=el.closest('.gx-co');if(co&&v.say.ply){co.dataset.gvp=v.say.ply;co.setAttribute('role','button');co.tabIndex=0;co.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();gvIr(v.say.ply)}};if(!co.querySelector('.gv-ir'))co.insertAdjacentHTML('beforeend',`<span class="gv-ir">${icon('chevron-right')}</span>`)}el.classList.add('ge-f');fillIcons&&fillIcons(el)}
  return true}
-/* contagem rápida (Livro, Imprecisão, Chance perdida) com a mesma classificação da revisão, sobre a análise rápida do veredito */
-window.gxCount=async function(fens,hv,LN,N,you,C,eng,vivo){const mk=()=>{const ev=[];for(let i=0;i<N;i++){const L=LN[i];if(L){const e=toW(L,L.tn);ev[i]={e,lines:[{e,pv:L.pv||[]}],best:L.best}}else{const c=new Chess(fens[i]);ev[i]=c.in_checkmate()?{e:{cp:c.turn()==='w'?-10000:10000},lines:[]}:c.game_over()?{e:{cp:0},lines:[]}:{e:ev[i-1]?ev[i-1].e:{cp:0},lines:[],gap:1}}}return ev};
- const moves=hv.slice(0,N-1),D={fens:fens.slice(0,N),moves,evs:mk(),H:C.header()};await clsWarm(D);classify(D);
- /* sacrifícios são poucos: confere cada um com mais profundidade, para o brilhante não escapar nem aparecer à toa */
- if(eng)try{const q=moves.map((m,i)=>i).filter(i=>!D._F[i].book&&D._F[i].sac>=CLV2.sacMin&&(D.cls[i]==='brilliant'||(D.loss&&D.loss[i]||0)<=12)).sort((a,b)=>(moves[b].color===you)-(moves[a].color===you)).slice(0,5),P=[...new Set(q.flatMap(i=>[i,i+1]))].filter(i=>LN[i]);
-  for(const i of P){if(vivo&&!vivo())break;const r=await eng.search(fens[i],{depth:SMALLDEV?12:14});if(r&&r.lines&&r.lines[0])LN[i]={...r.lines[0],best:r.best,tn:LN[i].tn}}
-  if(P.length){D.evs=mk();D._F=null;await clsWarm(D);classify(D)}}catch(e){}
- const k={book:0,inaccuracy:0,miss:0,brilliantMoves:[],cls:D.cls.slice(),all:{w:{},b:{}}};moves.forEach((m,i)=>{const c=D.cls[i],A=k.all[m.color];if(!c)return;A[c]=(A[c]||0)+1;if(m.color!==you)return;if(k[c]!=null)k[c]++;if(c==='brilliant')k.brilliantMoves.push({ply:i+1,san:m.san,color:m.color,loss:D.loss&&D.loss[i]||0})});k.brilliantMoves.sort((a,b)=>b.loss-a.loss);return k};
 function muxAcc(){const el=mq('#goAcc');if(!el||el.textContent==='—'&&!el.querySelector('.mux-sk'))return;const v=VD.st;if(!v||v.wait)return;el.textContent=v.accY!=null?v.accY+'%':'—'}
 {const _vp=vdPaint;vdPaint=function(){const r=_vp.apply(this,arguments);try{muxAcc()}catch(e){}return r}}
 goModal=muxGo;window.goModal=muxGo;

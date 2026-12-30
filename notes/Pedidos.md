@@ -543,3 +543,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 03:23 resultado enxuto com cálculo animado; piscada e barra do Raio-X corrigidas: entregue
 - 30/12: v15, peça já perdida (atacada, sem casa segura e sem lance que a salve) não dá brilhante.
 - 30/12 03:33 ícones piscando/sorteando no resultado: entregue
+- 30/12 03:40 selos do resultado saem da própria análise da revisão: entregue
