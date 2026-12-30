@@ -545,3 +545,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 03:33 ícones piscando/sorteando no resultado: entregue
 - 30/12 03:40 selos do resultado saem da própria análise da revisão: entregue
 - 30/12: "peças teleportando" + novo jeito de mover → correções e estilo Na mão (Aparência > Animações). Entregue.
+- 30/12 aba Bots: sem balanço, movimento em WebGL (`BOTM`), Personalizado sem fundo sujo (`dev/robo_personalizado.py`), "Abertura do bot" em Opções. Teste: tests/bots/movimento.js. Entregue.
