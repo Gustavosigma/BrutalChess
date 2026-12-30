@@ -16,7 +16,7 @@ const falso=()=>{const bc=new BroadcastChannel('peer');window.Peer=class{constru
  const base={acct:1,tour:1,onb:1,pr:1300,ps:40,xp:900};
  await Promise.all([[320,568,1],[360,711,1],[1366,768,0]].map(async([w,h,t])=>{const c=await ctx(w,h,t),p=await abre(c,{...base,name:'G'},'inicio');
   ok(w+' modo do dia aparece uma vez e cabe',await p.evaluate(()=>{const L=[...document.querySelectorAll('.mdD')],r=L[0]&&L[0].getBoundingClientRect();return L.length===1&&r.height>=48&&r.height<90&&r.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth}));
-  ok(w+' doze dias seguidos passam pelos doze modos',await p.ev("new Set([...Array(12)].map((_,i)=>VAR.dia('2026-12-'+(10+i)))).size===VAR.ORD.length"));
+  ok(w+' dias seguidos passam por todos os modos',await p.ev("new Set([...Array(VAR.ORD.length)].map((_,i)=>VAR.dia('2026-12-'+(10+i)))).size===VAR.ORD.length"));
   if(process.env.FOTO)await p.screenshot({path:`${process.env.FOTO}/md${w}.png`,fullPage:true});
   await p.click('.mdD');await W(500);ok(w+' abre a folha no modo do dia',await p.evaluate(()=>document.querySelector('.vaC.on').dataset.va)===await p.ev('VAR.dia()'));await p.evaluate(()=>document.querySelectorAll('.modalbg').forEach(e=>e.remove()));
   await p.ev("S.mdia={d:VAR.ontem(),n:3};PL.bot='tonho';VAR.bot(VAR.dia());0");await W(700);await p.ev("gameOver('resign');0");ok(w+' desistir logo no começo não conta',await p.ev('S.mdia.n===3'));
