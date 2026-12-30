@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="150b3be37d"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="46bb279406"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -8556,6 +8556,24 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach
  #v-inicio#v-inicio#v-inicio .ev{grid-column:1/-1!important;grid-row:5!important}
 }
 </style>
+<style id="hz-salao">
+#v-inicio#v-inicio#v-inicio .hp{height:148px!important;border:1px solid #ffffff14}
+#v-inicio .hv{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:inherit}
+#v-inicio .hv svg{position:absolute;inset:0;width:100%;height:100%}
+#v-inicio#v-inicio#v-inicio .hp .hv img{position:absolute;left:auto;right:4%;top:auto;bottom:0;width:auto!important;height:88%!important;max-width:none}
+#v-inicio#v-inicio#v-inicio .hp .hp-t h2{display:block!important}
+#v-inicio#v-inicio#v-inicio .hp .hp-t h2 em{all:unset;color:#dcb568}
+#v-inicio#v-inicio#v-inicio .hp .hp-t p::after{content:'';display:block;width:64px;height:2px;margin-top:6px;background:#c9a45a;border-radius:2px}
+@media(min-width:901px){#v-inicio#v-inicio#v-inicio .hp{height:200px!important}}
+html:not(.noanim) .hv-f{animation:hvF 6s ease-in-out infinite alternate}
+html:not(.noanim) .hv-p{animation:hvP .55s cubic-bezier(.3,.7,.3,1) .15s both}
+html:not(.noanim) .hv-d{animation:hvD 7s linear infinite}
+html:not(.noanim) .hv img{animation:hvP .55s cubic-bezier(.3,.7,.3,1) .15s both}
+@keyframes hvF{from{transform:skewX(-1.6deg)}to{transform:skewX(1.6deg)}}
+@keyframes hvP{0%{transform:translateY(-26px);opacity:0}65%{transform:translateY(2px);opacity:1}100%{transform:none}}
+@keyframes hvD{0%{transform:translateY(16px);opacity:0}30%{opacity:.7}100%{transform:translateY(-46px);opacity:0}}
+@media(prefers-reduced-motion:reduce){html .hv-f,html .hv-p,html .hv-d,html .hv img{animation:none}}
+</style>
 <style id="hz-puzzles-30">
 /* abre parada: o tabuleiro não desliza nem escurece ao entrar na aba */
 html #v-puzzles.venter.venter,html #v-puzzles.venter.venter>*{animation:none!important}
@@ -8607,7 +8625,7 @@ html #v-puzzles.venter.venter,html #v-puzzles.venter.venter>*{animation:none!imp
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=af83b99f"></script>
+<script src="app.js?v=d4214bc5"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
