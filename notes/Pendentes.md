@@ -3,6 +3,8 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [x] 30/12 PC: início da Análise com tabuleiro de exemplo grande e chave da copa visível (falta opinião dele).
+- [x] 30/12 site no PC: tabuleiro não muda de tamanho entre Bots/Online/Amigos; tela dos bots compacta (falta opinião dele). Fim de partida/Análise lateral: outra thread.
 - [x] 24/12 01:08Z Análise › Posição "toda mal feita" (print): refazer; tabuleiro + bandeja compacta na cor do app, seleção clara, desfazer/limpar/inicial, quem joga e Analisar sem rolar, aviso junto do tabuleiro, FEN recolhido; rever Partida e Raio-X. Depois da Jogar.
 - [x] 24/12 01:05Z Caminho dos puzzles "uma desgraça, todo deformado" (print): tirar casa/moinho/árvores tortos das 6 fases, curva regular, casas alinhadas, peça nítida; minimalista e animado. Depois do Início, antes da Jogar.
 - [x] 23/12, 22:00 (prints do celular dele, 1080x2340, área útil 360x711): fim de partida "toda esticada"; peça continua selecionada no fim; "virou no 2º lance" com curva plana.
@@ -258,3 +260,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Análise: "virar treino" já existia; corrigido Pular/Melhor/reprodução automática no treino dos erros
 - [x] 30/12 Modos: botão de convidar amigo pelo nick, sem link
 - [x] 30/12 Fim de partida limpo com medalhas animadas; painel da análise mais leve no PC
+- [x] 30/12: peças moles → opção "Pegada da peça" (Firme padrão, como Chess.com; Suave = antigo).
