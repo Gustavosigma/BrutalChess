@@ -313,3 +313,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Puzzles: tabuleiro piscava e aumentava ao abrir (medida feita no meio da animação de entrada); teste `tests/puzzles/abrir.js`
 - [x] 30/12: peça segurada balança e desliza ao soltar; casas marcadas e pré-lance no jeito do Chess.com.
 - 30/12 Perfil: menos poluição visual (menos itens por tela, zeros e cartões vazios escondidos).
+- [x] 30/12 Tabuleiro PC: padrão no tamanho do Chess.com, engrenagem (barra de tamanho, modo foco e opções), sem setas de lance, Desistir como os outros

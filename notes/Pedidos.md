@@ -576,3 +576,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 18:06 "rei e cavalo horrorosos, falta detalhe, remove os penúltimos, uma variante só": Suave redesenhado, 4 conjuntos e combinações retirados. Entregue.
 - 30/12: Início → cartaz liso com uma peça, 22 frases reais com autor (saíram as inventadas), PC em duas colunas alinhadas.
 - 30/12: pegada com balanço, soltar deslizando, marcação e pré-lance. Entregue.
+- 30/12 (prints): tabuleiro menor no PC, engrenagem, tirar setas, Desistir discreto → feito.
