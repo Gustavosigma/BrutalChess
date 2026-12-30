@@ -260,3 +260,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Análise: "virar treino" já existia; corrigido Pular/Melhor/reprodução automática no treino dos erros
 - [x] 30/12 Modos: botão de convidar amigo pelo nick, sem link
 - [x] 30/12 02:34 Conexão online caindo toda hora com amigo, só voltava atualizando várias vezes (recuperação sozinha; falta conferir com dois aparelhos reais)
+- [x] 30/12: peças moles → opção "Pegada da peça" (Firme padrão, como Chess.com; Suave = antigo).
