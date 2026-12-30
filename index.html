@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="131d7e0039"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="ff8c6490dc"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -6797,6 +6797,9 @@ html:not(#_) body:not(.cbg){background:var(--bg)!important}
 /* Balões */
 .cb{border-left:0!important}
 .cb::before{content:none!important}
+/* Perfil com menos informação por tela */
+#v-perfil :is(#pvCal,#pvBest):empty,#v-perfil #pfMeta:empty,#v-perfil .pv-m,#v-perfil .pv-ac small,#v-perfil #pfIns .tag,#v-perfil #pfGuest small,#v-perfil #pvFr .pv-e{display:none!important}
+#v-perfil #pfTrophy>div[hidden]{display:none!important}
 /* Avisos: no celular cobrem a barra do topo inteira, em vez de cortar o logo */
 @media(max-width:980px){html body #toasts#toasts{width:calc(100vw - 16px)!important;max-width:460px}html body #toasts#toasts .toast{width:100%!important;max-width:none;min-height:48px}}
 /* Barra lateral */
@@ -8564,7 +8567,7 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=3815f9df"></script>
+<script src="app.js?v=82670a60"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
