@@ -6,12 +6,12 @@ const ok=(n,p,x='')=>{if(!p)falhas++;console.log((p?'PASS ':'FAIL ')+n+(p?'':' �
  await c.addInitScript(()=>{if(!localStorage.brutalchess2)localStorage.brutalchess2=JSON.stringify({acct:1,tour:1,name:'Teste'})});
  const p=await c.newPage(),E=[],R=[];p.on('pageerror',e=>E.push(String(e.stack||e).slice(0,300)));p.on('response',r=>{if(r.status()>=400&&/pieces|boards/.test(r.url()))R.push(r.url())});const ev=x=>p.evaluate(x=>window.__ev(x),x);const shot=n=>process.env.SHOT&&p.screenshot({path:`${process.env.SHOT}/${PC?'pc':'cel'}-${n}.png`});
  await p.goto(BASE+'/#jogar');await p.waitForTimeout(2500);
- ok('4 conjuntos com 12 peças que abrem',await ev("(async()=>{for(const [k] of COMBO){const d=await loadSet(k);if(Object.keys(d).length!==12)return false;for(const q in d){const i=new Image();i.src=d[q];await i.decode();if(!i.naturalWidth)return false}}return true})()"));
+ ok('5 conjuntos com 12 peças que abrem',await ev("(async()=>{for(const [k] of COMBO){const d=await loadSet(k);if(Object.keys(d).length!==12)return false;for(const q in d){const i=new Image();i.src=d[q];await i.decode();if(!i.naturalWidth)return false}}return true})()"));
   ok('tabuleiros e miniaturas abrem',await ev("(async()=>{for(const u of [...BIMG.map(m=>'boards/'+m[2]+'.jpg'),...COMBO.map(c=>'boards/mini/'+c[0]+'.webp')]){const i=new Image();i.src=u;await i.decode()}return true})()"));
  await ev("openSettings('pieces')");await p.waitForTimeout(900);
  if(!await p.$('[data-cmb]'))console.log('painel:',await p.evaluate(()=>[...document.querySelectorAll('.modal [data-tab],.modal button')].map(x=>x.textContent.trim()).slice(0,14).join('|')));
  await shot('painel');
- for(const k of ['limpo','silhueta','duotom','traco']){await p.click(`[data-cmb="${k}"]`);await p.waitForTimeout(350);if(process.env.SHOT){const e=await p.$('#apB');await e.screenshot({path:`${process.env.SHOT}/${PC?'pc':'cel'}-tab-${k}.png`})}}
+ for(const k of ['suave','limpo','silhueta','duotom','traco']){await p.click(`[data-cmb="${k}"]`);await p.waitForTimeout(350);if(process.env.SHOT){const e=await p.$('#apB');await e.screenshot({path:`${process.env.SHOT}/${PC?'pc':'cel'}-tab-${k}.png`})}}
  ok('combinação marca peça e tabuleiro',await ev("APD.pieces==='traco'&&APD.board==='coral'"));
  await p.click('[data-tab="anim"]');
  for(const k of ['corte','derruba','poeira']){await p.click(`[data-k="capfx"] [data-v="${k}"]`);await p.waitForTimeout(250);let tela=0;for(let i=0;i<14;i++){tela+=await p.evaluate(()=>document.querySelectorAll('#apB .fxtela').length);await p.waitForTimeout(110)}ok('captura '+k,k==='derruba'||tela>0,'sem desenho');await p.waitForTimeout(1300)}
