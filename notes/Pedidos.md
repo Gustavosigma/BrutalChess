@@ -567,3 +567,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 16:05 "2 partidas pela nuvem, deveria puxar tudo; muita informação": conferido na nuvem, 50 de 544 partidas, porque o PC só analisou 50. Avisos de nuvem removidos do Raio-X, da análise e da notificação.
 - 30/12 16:11 "por que 3D realista se o bagulho é 2D? quero mais simples, minimalista": conjuntos 3D fora; 4 novos em vetor (`dev/pecas2d/conjuntos.py`). Entregue.
 - 30/12 16:05 "muita informação desnecessária, poluição": 89 avisos e explicações cortados ou encurtados em online, contas, Personalizar, amigos e toasts.
+- 30/12 16:25 "modelo de peças igual esse do chess.com, 2D suave com relevozinho": conjunto Suave (`dev/pecas2d/suave.py`). Entregue.

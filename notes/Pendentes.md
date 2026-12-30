@@ -303,3 +303,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 16:05 Raio-X: tirar avisos de nuvem e textos extras; celular "só 2" = a nuvem só tem as 50 que o PC analisou (conta tem 544)
 - [x] 30/12 16:11 Peças 3D reprovadas: retiradas; no lugar, 4 conjuntos 2D minimalistas em vetor (Limpo, Silhueta, Duotom, Traço) com combinações prontas
 - [x] 30/12 16:05 Textos sobrando no site: ~90 avisos e explicações cortados (online, contas, Personalizar, amigos, toasts); nuvem do Raio-X fica com a outra thread
+- [x] 30/12 16:25 Conjunto Suave: 2D cheio, com sombra e relevo nas bordas, no estilo do print do Chess.com (desenho próprio, sem Blender)
