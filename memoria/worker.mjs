@@ -1,5 +1,6 @@
 /* Memória compartilhada da análise. Guarda e entrega resultados do motor por partida; o Stockfish roda sempre no aparelho.
    GET  /g/<k>[?ok=1]  melhor versão guardada (ok=1: só conferida)
+   POST /lote          até 60 chaves, uma por linha → {r:{chave:{s,v}}} com a melhor versão de cada uma
    POST /g             corpo em texto: configuração, lances e uma linha por resultado
    GET  /fila?c=&n=    versões em quarentena (conferente, com segredo)
    POST /veredito      {k,h,ok} (conferente, com segredo) */
@@ -7,7 +8,8 @@ const ORIGINS = ['https://gustavosigma.github.io'];
 const MAX_BODY = 64 * 1024;
 const MAX_PLIES = 300;
 const MAX_VERSIONS = 3;
-const MAX_PUTS_DAY = 4000;
+const MAX_PUTS_DAY = 8000;
+const MAX_LOTE = 60;
 const MAX_BYTES = 350e6; // o banco grátis para em 500 MB
 const SWEEP_EVERY = 100;
 const enc = new TextEncoder();
@@ -75,6 +77,16 @@ async function read(env, ctx, key, onlyChecked) {
   /* no máximo uma gravação por dia e por partida: diz o que é usado e o que o conferente deve ver primeiro */
   if (row.t !== today()) ctx.waitUntil(env.DB.prepare('UPDATE partida SET q = q + 1, t = ? WHERE id = ?').bind(today(), row.id).run().catch(() => {}));
   return row.s || !onlyChecked ? { s: row.s, v: row.v } : {};
+}
+
+async function readMany(env, ctx, text) {
+  const keys = [...new Set(String(text || '').split('\n'))];
+  if (keys.length > MAX_LOTE || !keys.every(k => RE_HASH.test(k))) return [{ error: 'formato' }, 400];
+  const { results } = await env.DB.prepare(`SELECT id, k, v, s, t FROM partida WHERE k IN (${keys.map(() => '?').join(',')}) ORDER BY s DESC, q DESC, t DESC`).bind(...keys).all();
+  const r = {}, old = [];
+  for (const row of results) if (!r[row.k]) { r[row.k] = { s: row.s, v: row.v }; if (row.t !== today()) old.push(row.id); }
+  if (old.length) ctx.waitUntil(env.DB.prepare(`UPDATE partida SET q = q + 1, t = ? WHERE id IN (${old.map(() => '?').join(',')})`).bind(today(), ...old).run().catch(() => {}));
+  return [{ r }, 200];
 }
 
 async function sweep(env) {
@@ -149,6 +161,10 @@ export default {
       if (key && method === 'GET') {
         if (await limited(env.LER, request)) return json({ error: 'devagar' }, 429, origin);
         return json(await read(env, ctx, key, url.searchParams.get('ok') === '1'), 200, origin);
+      }
+      if (url.pathname === '/lote' && method === 'POST') {
+        if (await limited(env.LER, request)) return json({ error: 'devagar' }, 429, origin);
+        return json(...await readMany(env, ctx, await bodyText(request)), origin);
       }
       if (url.pathname === '/g' && method === 'POST') {
         if (await limited(env.GRAVAR, request)) return json({ error: 'devagar' }, 429, origin);

@@ -9,7 +9,7 @@ Ligada para todos por decisão do dono (25/12); cada pessoa pode desligar em Seu
 ## Custo e limites (plano Free, conferidos em 25/12/2026)
 
 - Workers: 100.000 pedidos por dia. [D1](https://developers.cloudflare.com/d1/platform/pricing/): 5 milhões de linhas lidas e 100.000 gravadas por dia, [500 MB por banco](https://developers.cloudflare.com/d1/platform/limits/). Passou do limite, as consultas falham até 00:00 UTC e o app analisa sozinho; não há cobrança.
-- O serviço para em 4.000 partidas novas por dia e apaga as menos usadas ao passar de 350 MB (cerca de 28 mil partidas de 80 lances).
+- O serviço para em 8.000 partidas novas por dia e apaga as menos usadas ao passar de 350 MB (cerca de 28 mil partidas de 80 lances).
 
 ## Como foi ativada (uma vez, com autorização do dono)
 
@@ -37,7 +37,11 @@ A rotina `.github/workflows/memoria.yml` faz isso de hora em hora, até 20 parti
 
 ## Análises da conta nos outros aparelhos (30/12)
 
-O Raio-X (`xr1`; `xl1` quando veio do motor leve do celular, que só vale se não houver `xr1`) e a revisão completa (`rv1`) de quem tem login sobem também numa versão que só a própria conta encontra: a configuração leva um resumo de `S.nk` (segredo sorteado, guardado só no progresso da conta) com os lances. O serviço não recebe o segredo nem consegue ligar uma partida à outra. Como só a conta acha o endereço, o celular usa na hora, sem conferência; o conferente ignora essas linhas porque filtra pela configuração. Código: `NUV` em `dev/index.full.html`. A subida é uma fila de cerca de 9 partidas por minuto (limite `GRAVAR`), com o app aberto.
+O Raio-X (`xr1`; `xl1` quando veio do motor leve do celular, que só vale se não houver `xr1`) e a revisão completa (`rv1`) de quem tem login sobem também numa versão que só a própria conta encontra: a configuração leva um resumo de `S.nk` (segredo sorteado, guardado só no progresso da conta) com os lances. O serviço não recebe o segredo nem consegue ligar uma partida à outra. Como só a conta acha o endereço, o celular usa na hora, sem conferência; o conferente ignora essas linhas porque filtra pela configuração. Código: `NUV` em `dev/index.full.html`. A subida é uma fila de até 50 partidas por minuto (limite `GRAVAR`), com o app aberto.
+
+## Raio-X de um perfil para qualquer pessoa (30/12)
+
+O PC envia também a versão `xp1` (`NUV.pub()`), encontrada só pelos lances: quem analisar o mesmo perfil, em qualquer aparelho e com ou sem conta, recebe as partidas prontas. Passa pela mesma quarentena: o PC confere 4 posições antes de usar, o celular espera a conferência. `POST /lote` entrega até 60 partidas por pedido. No celular as avaliações não ficam guardadas; voltam ao abrir a partida (`NUV.volta`) ou quando a regra dos selos muda. Os selos são sempre calculados no aparelho com a regra atual.
 
 ## Testes
 

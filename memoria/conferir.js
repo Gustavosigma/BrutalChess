@@ -15,11 +15,15 @@ const api = async (route, body) => {
 const appCfg = () => {
   const src = fs.readFileSync(path.join(root, 'app.js'), 'utf8'), engine = /const SF18=\{[^}]*?\bC:["']([\w.-]+)["']/.exec(src), b = /EVBUD=\{sf18:\{fast:(\w+),deep:(\w+),crit:(\w+),alt:(\w+)\}/.exec(src);
   if (!engine || !b) throw Error('não achei a configuração do motor em app.js');
-  return [engine[1], ...b.slice(1).map(Number)].join(':');
+  const alt = /\bALTX=(\w+)/.exec(src);
+  if (!alt) throw Error('não achei o esforço do Raio-X em app.js');
+  /* revisão completa e Raio-X (NUV.pub) */
+  return [[engine[1], ...b.slice(1).map(Number)].join(':'), ['xp1', engine[1], Number(b[1]), Number(alt[1])].join(':')];
 };
 (async () => {
-  const cfg = appCfg(), { fila } = await api(`/fila?c=${encodeURIComponent(cfg)}&n=${n}`);
-  if (process.argv.includes('--fila') || !fila.length) return console.log(`esperando=${fila.length}`);
+  const [cfg, cfgX] = appCfg(), fila = async (c, k) => (await api(`/fila?c=${encodeURIComponent(c)}&n=${k}`)).fila;
+  const filaR = await fila(cfg, n), filaX = await fila(cfgX, 50), fim = Date.now() + 40 * 6e4;
+  if (process.argv.includes('--fila') || !filaR.length && !filaX.length) return console.log(`esperando=${filaR.length + filaX.length}`);
   const { chromium } = require('playwright');
   const site = http.createServer((req, res) => {
     const file = path.normalize(path.join(root, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html')));
@@ -35,17 +39,21 @@ const appCfg = () => {
     await page.route(u => u.hostname !== 'localhost', r => r.abort()); // só o motor, sem internet
     await page.goto(`http://localhost:${site.address().port}/`);
     await page.waitForFunction(() => window.__ev);
-    if (await page.evaluate(() => __ev('SHM').cfg()) !== cfg) throw Error('a configuração lida do código não bate com a do app');
-    for (const g of fila) {
-      const t = Date.now(), ok = await page.evaluate(async ([m, v, k]) => {
+    if (await page.evaluate(() => __ev('SHM').cfg() + ' ' + __ev('NUV').pub()) !== `${cfg} ${cfgX}`) throw Error('a configuração lida do código não bate com a do app');
+    const julga = async (g, quem) => {
+      const t = Date.now(), ok = await page.evaluate(async ([m, v, k, quem]) => {
         const engs = await __ev('apool')(k);
         if (!engs || !engs.length || engs[0].kind !== 'sf18') throw Error('motor completo indisponível');
-        return __ev('SHM').audit(m, v, engs);
-      }, [g.m, g.v, +engines]);
+        return __ev(quem).audit(m, v, engs);
+      }, [g.m, g.v, +engines, quem]);
       await api('/veredito', { k: g.k, h: g.h, ok });
       ok ? good++ : bad++;
       console.log(`${ok ? 'conferida ' : 'DESCARTADA'} ${g.k.slice(0, 10)} em ${((Date.now() - t) / 1000).toFixed(0)} s`);
-    }
+    };
+    for (const g of filaR) await julga(g, 'SHM');
+    /* Raio-X: poucos segundos por partida; segue até a fila acabar ou dar 40 min */
+    for (let lista = filaX; lista.length && Date.now() < fim; lista = await fila(cfgX, 50))
+      for (const g of lista) { if (Date.now() >= fim) break; await julga(g, 'NUV'); }
     console.log(`${good} conferidas, ${bad} descartadas.`);
   } finally { await browser.close(); site.close(); }
 })().catch(e => { console.error('Conferência interrompida:', e.message); process.exit(1); });
