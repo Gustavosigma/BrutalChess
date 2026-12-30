@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="f4e5cc0317"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="119e83872d"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -4575,7 +4575,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 @media all{html.bc-rm *,html.bc-rm *::before,html.bc-rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* PC limpo (estilo chess.com): largura máxima, colunas equilibradas, menos ruído no tabuleiro */
 @media (hover:hover) and (pointer:fine){
- html body #playLive #plNav #pvFirst,html body #playLive #plNav #pvPrev,html body #playLive #plNav #pvNext,html body #playLive #plNav #pvLast,html body #playLive #plNav .kbh{display:none!important}
+ html body #playLive #plNav .kbh{display:none!important}
  html body #playLive #liveRow [data-settings],html body #v-jogar .boardwrap~[data-settings]{display:none!important}
 }
 @media (min-width:1101px){
@@ -8162,7 +8162,9 @@ html body #v-jogar .player .bf-p>.botface,html body:not(#_a) #v-jogar .player .b
 #v-jogar .player :is(.bf-p,.pav){box-shadow:0 0 0 2px var(--mesa,var(--bg)),0 0 0 4px transparent!important;transition:box-shadow .18s ease}
 #v-jogar .player.vez :is(.bf-p,.pav){box-shadow:0 0 0 2px var(--mesa,var(--bg)),0 0 0 4px #ff8a52!important}
 .player .captured.est{font:500 13.5px/1.25 var(--font);color:#aab4c1}
-@media(min-width:1025px) and (hover:hover){body.cockpit[data-lay=game] #plNav{display:none!important}}
+@media(min-width:1025px) and (hover:hover){body.cockpit[data-lay=game] #plNav #plAnBtn{display:none!important}
+ /* primeiro, anterior, próximo e último lance, como no Chess.com */
+ html body.cockpit[data-lay=game] #playLive #plNav{display:flex!important;margin:6px 0 0}}
 @media(min-width:1025px){
  /* mesa: tabuleiro na altura toda e, ao lado, adversário, lances e você no mesmo painel */
  html body.cockpit[data-lay=game] #v-jogar .play.lockplay{--mesa:#12161d;position:relative;display:grid!important;grid-template-columns:var(--bs) var(--pw)!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:0 24px!important;justify-content:center!important;align-items:stretch!important;height:var(--ha);margin-top:var(--mt,0px)!important}
@@ -8296,6 +8298,8 @@ html body .vaS .vaF{position:absolute;right:10px;top:8px;margin:0;background:#00
 .vaNv{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);pointer-events:none}.vaNv b{background:#262e37;opacity:0;transition:opacity .22s}.vaNv b.on{opacity:.9}
 .vaGo[hidden]{display:none!important}.vaGo.vaNi{grid-template-columns:1fr 1fr 1fr 50px}.vaGo{display:grid;grid-template-columns:1.35fr .8fr 1.15fr 50px;gap:8px;padding:10px 14px 0}.vaGo .btn{justify-content:center;margin:0;height:50px;padding:0 6px;white-space:nowrap;font-size:15.5px}
 @media(prefers-reduced-motion:no-preference){html:not(.noanim) .vaC{animation:vaIn .34s cubic-bezier(.2,.8,.3,1) calc(60ms + var(--n)*28ms) backwards}}@keyframes vaIn{0%{opacity:0;transform:translateY(16px) scale(.92)}}
+@media(min-width:701px) and (min-height:521px) and (max-height:760px){html body .vaS .vaH{padding:14px 20px 12px;grid-template-columns:minmax(0,1fr) min(30%,27vh)}html body .vaS .vaM{margin-top:12px}.vaS .vaG{padding-top:10px}.vaS .vaC{height:84px;gap:5px}.vaS .vaC>svg{width:36px;height:36px}}
+.vaGo:not(.vaNi){position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom,0px));z-index:8;background:#12181f;padding-bottom:10px}
 @media(max-height:640px){.vaH{grid-template-columns:minmax(0,1fr) 38%;padding:12px 14px}.vaC{height:88px;gap:5px}.vaC>svg{width:36px;height:36px}}
 @media(max-height:600px) and (orientation:portrait){.vaC{height:70px}.vaC>svg{width:32px;height:32px}}
 @media(max-width:380px){.vaGo .btn{font-size:14px}}
@@ -8424,7 +8428,8 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
 }
 /* ===== PC: início da Análise com o exemplo grande; chave da copa visível ===== */
 @media(min-width:1100px){
- #v-analise#v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:860px}
+ #v-analise#v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:1080px}
+ #v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))) #anInput>:not(h1){max-width:860px}
  #v-analise .ul-c.ex{--b:clamp(280px,calc(100dvh - 400px),420px);gap:28px;align-items:center}
  #v-analise .ul-c.ex .ul-t b{font-size:22px;line-height:1.2}
 }
@@ -8446,6 +8451,7 @@ html body .on2-mh .on2-all{width:auto;height:30px;padding:0 4px;border:0!importa
 .on2-mg .vaIc{width:34px;height:34px;flex:none}.on2-mg .vaIc path,.on2-mg .vaIc .f-cr,.on2-mg .vaIc .f-ac,.on2-mg .vaIc .f-cz{fill:#f6eedd}.on2-mg .vaIc :is(.f-fg,.f-tj,.f-vd,.f-lx,.f-az){fill:var(--d)}
 @media(max-height:700px){.on2-mg button{height:68px;gap:4px}.on2-mg .vaIc{width:26px;height:26px}}
 .bc-profile-match{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid #ffffff1f;border-radius:12px}.bc-profile-match b{display:block}.bc-profile-match small{color:var(--mut)}
+<<<<<<< HEAD
 /* ===== Bots: Personalizado na mesma fila no PC, topo que não pula, abertura do bot ===== */
 @media(min-width:901px){
  html body .setup #botList .bpk.bvi.bcu{grid-column:auto;flex-direction:column;gap:5px;margin:0;padding:0;background:none;text-align:center}
@@ -8460,6 +8466,10 @@ html body .on2-mh .on2-all{width:auto;height:30px;padding:0 4px;border:0!importa
 @media(max-width:900px){#botList .bcu .bv-t .bv-c{display:none!important}}
 .mux-ab select{width:100%;height:44px;padding:0 12px;border:1px solid #ffffff1f;border-radius:10px;background:#1b222b;color:#fff;font:600 15px/1 var(--font)}
 .mux-ab select:focus-visible{outline:2px solid #fff;outline-offset:2px}.mux-ab small{display:block;margin-top:7px;font:500 13.5px/1.35 var(--font);color:#b9c3cf}.mux-ab small[hidden]{display:none}
+=======
+/* PC: a tela não pula de lado quando uma aba tem rolagem e a outra não */
+@media(min-width:901px){html{scrollbar-gutter:stable}}
+>>>>>>> origin/main
 </style>
 <style id="hz-an-leve">
 /* painel da análise no PC com menos coisa junta: lances sem listras, ferramentas só em ícones, menos caixas */
@@ -8475,7 +8485,7 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=2d06677e"></script>
+<script src="app.js?v=3f30cbf3"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
