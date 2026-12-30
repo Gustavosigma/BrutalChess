@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [x] 30/12 18:06 ícones dos modos "horrorosos": pesquisar com agentes e refazer (falta opinião dele)
 - [x] 30/12 16:11 ícones dos modos simples e minimalistas, iguais aos da tela Jogar (falta opinião dele)
 - [x] 30/12 16:14 modos exagerados: Vira-Casaca saiu, entrou Exército Louco (falta opinião dele)
 - [x] 30/12 04:03 "tá ruim igual, mais de 22 brilhantes; lá 14": estudar a fundo a análise do Chess.com e refazer as regras de todos os selos, precisão e lance sem selo; mesma regra em todo lugar (Raio-X, revisão, partida, resultado), rápido e bonito. v16 a v18 (D12 a D14). Falta a opinião dele.
@@ -306,6 +307,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 16:25 Conjunto Suave: 2D cheio, com sombra e relevo nas bordas, no estilo do print do Chess.com (desenho próprio, sem Blender)
 - [x] 30/12 16:23 Brilhantes: 13.Bh6 de volta (v20). Comparar lance a lance com o Chess.com, nunca pelo total, e não mexer na regra para fechar a conta
 - [x] 30/12 18:06 Celular: menos poluição em Mais, Assistir, Minigames, Arena, Damas, Jogar online e barra do topo (falta celular real)
+- [x] 30/12 18:06 Peças: Suave redesenhado (rei, cavalo, bispo, torre, peão; dama detalhada); saem Limpo, Silhueta, Duotom, Traço e as combinações prontas
 - [x] 30/12 Dono: Início — peça fora das casas, frases reais com autor, proporção/poluição.
 - [x] 30/12 Puzzles: tabuleiro piscava e aumentava ao abrir (medida feita no meio da animação de entrada); teste `tests/puzzles/abrir.js`
 - [x] 30/12: peça segurada balança e desliza ao soltar; casas marcadas e pré-lance no jeito do Chess.com.
