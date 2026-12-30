@@ -4932,10 +4932,10 @@ window.__rmos=()=>!!(S.set&&S.set.rmos===true);window.DMLES=DMLES;window.pzFase=
   if(netOn()){let b='';try{const h=PL.c.history(),lm=h[h.length-1];opp=PL.net.opp||'Adversário';b=PL.c.turn()===PL.you?'Sua vez'+(lm?' · '+opp+' jogou '+lm:''):'Vez de '+opp}catch(e){}
    return{k:'net',title:'Partida online em andamento',body:b+(n!=null?' · análise '+n+'%':'')}}
   if(n!=null){let vs='';try{const H=AN.data.H||{};if(H.White&&H.Black)vs=H.White+' x '+H.Black+' · '}catch(e){}return{k:'an',title:'Análise em andamento · '+n+'%',body:vs+'Stockfish está calculando os lances em segundo plano'}}
-  const x=xrP();if(x)return x[1]?{k:'an',title:'Raio-X · '+Math.floor(x[0]/x[1]*100)+'%',body:x[0]+' de '+x[1]+' partidas prontas'+(x[2]?' · '+x[2]+' da nuvem':'')}:{k:'an',title:'Raio-X',body:'Preparando as partidas'};
+  const x=xrP();if(x)return x[1]?{k:'an',title:'Raio-X · '+Math.floor(x[0]/x[1]*100)+'%',body:x[0]+' de '+x[1]+' partidas prontas'}:{k:'an',title:'Raio-X',body:'Preparando as partidas'};
   return null};
  let xp='',xt=0;/* 15 min sem nenhuma partida nova = travou: não segura o serviço */
- const xrP=()=>{try{if(!window.__xrRun&&!bcXFetching){xp='';return null}const m=window.__xrRun&&(($('#xP')||{}).textContent||'').match(/(\d+) de (\d+)/),r=m&&+m[2]?[+m[1],+m[2],window.__xrNuv||0]:[0,0,0],k=r.join(),now=Date.now();if(k!==xp){xp=k;xt=now}return now-xt>15*60e3?null:r}catch(e){return null}};
+ const xrP=()=>{try{if(!window.__xrRun&&!bcXFetching){xp='';return null}const m=window.__xrRun&&(($('#xP')||{}).textContent||'').match(/(\d+) de (\d+)/),r=m&&+m[2]?[+m[1],+m[2]]:[0,0],k=r.join(),now=Date.now();if(k!==xp){xp=k;xt=now}return now-xt>15*60e3?null:r}catch(e){return null}};
  const go=T=>{const k=T.title+'|'+T.body;kind=T.k;
   if(!run){if(noRetry)return;run=true;t0=lastT=Date.now();last=k;
    q(async()=>{const F=PG('ForegroundService');
@@ -5340,7 +5340,7 @@ async function xRenova(R,k){const nao=()=>window.__xrRun||bcXFetching||!xLeve(R)
   if(g.cv!==CLSV){while(inLive()&&!dead())await sleep(400);if(dead())return;const c=loadGame(g.pgn);if(!c)return;const H=c.header(),s=new Chess(H.FEN||undefined),fens=[s.fen()],hist=c.history({verbose:true});for(const m of hist){s.move(m);fens.push(s.fen())}
    const p={H,hist,fens,pgn:g.pgn};let D=null;try{D=await xPartida(p,g,g.you,[{kind:IS_MOB?'sf18lite':'sf18',cacheOnly:1}],dead)}catch(e){if(e!==EVMISS)console.warn('Raio-X',e)}
    /* no celular as avaliações que vieram da nuvem ficam lá: sem ela, para aqui em vez de analisar tudo de novo com o motor leve */
-   if(!D&&!dead()&&IS_MOB&&g.nv&&!await xEvGet(id,fens.length)){const e=tela();if(e)e.textContent='Regra nova de lances: sem conexão com a nuvem. O que ficou pronto está salvo; abra a conta de novo para continuar.';xcSave();return}
+   if(!D&&!dead()&&IS_MOB&&g.nv&&!await xEvGet(id,fens.length)){const e=tela();if(e)e.textContent='Sem conexão. Abra a conta de novo para continuar.';xcSave();return}
    if(!D&&!dead())D=await faz(p,g,g.you);if(dead())return;
    if(!D){xSolta();const e=tela();if(e)e.textContent='O motor parou. O que ficou pronto está salvo; abra a conta de novo para continuar.';return}
    g=await xGrava(p,D,g.you,id);if(dead())return}
@@ -5429,13 +5429,13 @@ xcPronto.then(()=>setTimeout(()=>{try{if(!window.__xrRun)xConserta()}catch(e){co
 /* resumo veio de outro aparelho: traz da nuvem as partidas que faltam, sem ligar o motor. Uma tentativa por conta a cada abertura do app */
 const XTR=new Set();
 async function xTraz(R,k){const tem=()=>(R.gids||[]).filter(id=>XC[id]).length;if(XTR.has(k)||window.__xrRun||bcXFetching||BGJ.an||!NUV.on()||tem()>=(R.gids||[]).length)return;XTR.add(k);
- const tok=XS.tok,dead=()=>tok!==XS.tok||window.__xrRun,diz=t=>{const e=$('#xTraz');if(e&&e.dataset.k===k){e.hidden=!t;e.textContent=t||''}},ids=new Set(R.gids);let veio=0;
- try{diz('Trazendo suas partidas da nuvem…');XS.site=R.site;XS.per=R.per||'all';XS.n=(R.n||0)+30;XS.depth=15;const b=await bcFetchXBatch(R.user,null,R.site);if(dead())return;
+ const tok=XS.tok,dead=()=>tok!==XS.tok||window.__xrRun,ids=new Set(R.gids);let veio=0;
+ try{XS.site=R.site;XS.per=R.per||'all';XS.n=(R.n||0)+30;XS.depth=15;const b=await bcFetchXBatch(R.user,null,R.site);if(dead())return;
   const L=(await pgnParseAll(splitPgn(b.text).map(g=>({g})))).filter(p=>{const id=gidOf(p.hist,p.H);return ids.has(id)&&!XC[id]});
   for(let i=0;i<L.length;i++){if(i%NUV.LOTE===0)await NUV.prep(L.slice(i,i+NUV.LOTE));if(dead())return;const p=L[i],you=(p.H.White||'').toLowerCase()===R.user.toLowerCase()?'w':'b',N=await xNuvem(p,you,dead);if(dead())return;
-   if(N&&N.D&&(!N.q||IS_MOB)){await xGrava(p,N.D,you,gidOf(p.hist,p.H));veio++;if(veio%5===0){diz(`Trazendo suas partidas da nuvem… ${tem()} de ${ids.size}`);await bcYield()}}}
+   if(N&&N.D&&(!N.q||IS_MOB)){await xGrava(p,N.D,you,gidOf(p.hist,p.H));if(++veio%5===0)await bcYield()}}
   xcSave()}catch(e){console.warn('nuvem das análises',e)}
- const e=$('#xTraz');if(!e||e.dataset.k!==k)return;const f=ids.size-tem();if(veio)renderXray((S.xs||{})[k]||R);const t=f?`${f} partida${f===1?'':'s'} ainda não ${f===1?'está':'estão'} na nuvem. Toque em buscar para analisar aqui ou deixe o site aberto no aparelho que já analisou.`:'';diz(t)}
+ const e=$('#xTraz');if(veio&&e&&e.dataset.k===k)renderXray((S.xs||{})[k]||R)}
 /* linhas de "Seus lances": ícone, nome, barra e quantidade */
 const xLinhas=cnt=>{const C=CLORD.filter(c=>cnt[c]),mc=Math.max(1,...C.map(c=>cnt[c]));return C.map(c=>`<div class="xr-l">${ic(c,20)}<span>${CN[c]}</span><i class="xr-g"><u style="--v:${cnt[c]/mc};background:${CCOL[c]}"></u></i><b>${cnt[c]}</b></div>`).join('')};
 /* para o Raio-X em andamento e devolve os motores extras, se nenhuma outra análise estiver usando */
@@ -5525,20 +5525,18 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  }
  if(!list.length){xTela();xDiz(`Nenhuma partida de ${u} nesse período.`,1);return}
  xCorta();const tok=XS.tok,dead=()=>tok!==XS.tok;
- const cached=list.filter(p=>!xVelha(XC[gidOf(p.hist,p.H)])).length,xt=(t,er)=>{const e=$('#xTx');if(e){e.textContent=t;e.classList.toggle('er',!!er)}};
- xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-le"><div class="xr-n" id="xLS"></div><section class="xr-s xr-lm" id="xLM" aria-label="Lances até aqui"></section></div><div class="list" id="xLive"></div>`;
+ xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p></section><div class="xr-le"><div class="xr-n" id="xLS"></div><section class="xr-s xr-lm" id="xLM" aria-label="Lances até aqui"></section></div><div class="list" id="xLive"></div>`;
  $('#xStop').onclick=()=>{const f=XL.n;xCorta();setTimeout(xSolta,60);xTela();xDiz(f?`Parado na partida ${f} de ${list.length}. O que ficou pronto está salvo.`:'Análise parada.')};
- const XL={n:0,nuv:0};window.scrollTo({top:0});
+ const XL={n:0};window.scrollTo({top:0});
  const faz=xMotor(dead);
- const G=[],lugar=new Map(),falta=[];window.__xrNuv=0;
+ const G=[],lugar=new Map(),falta=[];
  const pronta=(rec,gi)=>{G.push(rec);lugar.set(rec,gi);const n=XL.n=G.length;xLive(rec,G,list.length);$('#xP').textContent=`${n} de ${list.length} partidas`;$('#xPb').setAttribute('aria-valuenow',n);$('#xBar').style.transform=`scaleX(${n/list.length})`;xPill(n,list.length)};
- const conta=()=>{window.__xrNuv=++XL.nuv;xt(`${XL.nuv} ${XL.nuv===1?'veio pronta':'vieram prontas'} da nuvem. Você pode usar o resto do app enquanto isso.`)};
  /* 1) sem motor: o que já está neste aparelho ou na nuvem, a conta inteira de uma vez */
  for(let gi=0;gi<list.length;gi++){if(dead())return;if(gi%4===3)await bcYield();
   if(gi%NUV.LOTE===0){if(gi)xcSave();await NUV.prep(list.slice(gi,gi+NUV.LOTE).filter(p=>{const r=XC[gidOf(p.hist,p.H)];return !r||!r.ev||xMelhora(r)}));if(dead())return}
   const p=list[gi],gid=gidOf(p.hist,p.H),you=pasted||(p.H.White||'').toLowerCase()===ul?'w':'b',M=xMelhora(XC[gid]);let rec=XC[gid],N;
   if(M||(!rec||!rec.ev)&&!NUV.velho){N=await xNuvem(p,you,dead);if(dead())return;
-   if(N&&N.D&&(!N.q||IS_MOB&&!(M&&rec.q0))&&!(M&&N.evs.some(e=>e.lt))){rec=await xGrava(p,N.D,you,gid);if(dead())return;conta()}}
+   if(N&&N.D&&(!N.q||IS_MOB&&!(M&&rec.q0))&&!(M&&N.evs.some(e=>e.lt))){rec=await xGrava(p,N.D,you,gid);if(dead())return}}
   if(xVelha(rec))falta.push({p,gi,gid,you,N:falta.length<NUV.LOTE?N:undefined});else pronta(rec,gi)}
  xcSave();
  /* 2) o motor só faz o que falta; a cada lote pergunta de novo, porque outro aparelho pode ter terminado alguma */
@@ -5546,7 +5544,7 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
   if(i&&i%NUV.LOTE===0){await NUV.prep(falta.slice(i,i+NUV.LOTE).filter(x=>!XC[x.gid]?.ev).map(x=>x.p));if(dead())return}
   const D=await faz(p,XC[gid],you,N);if(dead())return;falta[i].N=null;
   if(!D){xCorta();xSolta();xTela();xDiz(G.length?`O motor parou na partida ${G.length+1} de ${list.length}. O que ficou pronto está salvo.`:'O motor não carregou. Confira a internet e tente de novo.',1);return}
-  const rec=await xGrava(p,D,you,gid);if(dead())return;if(D.nuv)conta();if(i%3===2||document.hidden)xcSave();pronta(rec,gi);if(i+1<falta.length)await bcYield()}
+  const rec=await xGrava(p,D,you,gid);if(dead())return;if(i%3===2||document.hidden)xcSave();pronta(rec,gi);if(i+1<falta.length)await bcYield()}
  G.sort((a,b)=>lugar.get(a)-lugar.get(b));
  xSolta();xcSave();xPill(0,0);if(curView!=='analise')toast('Raio-X pronto',`${list.length} partidas analisadas`,'ach');
  let R=xResumo(G,{u,site:xSite,per:xPer});
@@ -5603,7 +5601,7 @@ function renderXray(R){if(!xcOk)return void xcPronto.then(()=>renderXray(R));con
  <div class="xr-d"><div><div class="xr-n">${xNums(N)}</div><section class="ul" id="xFoco" aria-label="Partidas ao longo do tempo" hidden></section>
   <section class="xr-s"><h2>Seus lances</h2>${conta&&R.cv!==CLSV?xLeve(R)?`<p class="xr-nv" id="xNova" data-k="${esc(k)}" role="status">Regra nova de lances: atualizando…</p>`:`<button type="button" class="btn wide" id="xNova" data-xre="${esc(k)}">Regra nova de lances: atualizar</button>`:''}<div id="xLan">${xLinhas(R.cnt)}</div></section>
   ${O.length?`<section class="xr-s"><h2>Aberturas <small>pontos ganhos</small></h2>${O.map(o=>`<div class="xr-l ab"><span>${esc(o.n)}<small>${o.g} partida${o.g===1?'':'s'}</small></span>${bar(o.sc/100)}<b>${o.sc}%</b></div>`).join('')}</section>`:''}</div>
- <div><section class="xr-s"><h2>Partidas</h2><div class="hsl-f" role="group" aria-label="Filtrar partidas"></div><p class="xr-nv" id="xTraz" data-k="${esc(k)}" role="status" hidden></p><div class="list" id="xGames"></div>${R.next&&R.more?`<button type="button" class="btn wide" id="xMais">Analisar ${xQtd()<XALL?'mais '+xQtd():'o restante'}</button>`:''}</section>
+ <div><section class="xr-s"><h2>Partidas</h2><div class="hsl-f" role="group" aria-label="Filtrar partidas"></div><p class="xr-nv" id="xTraz" data-k="${esc(k)}" hidden></p><div class="list" id="xGames"></div>${R.next&&R.more?`<button type="button" class="btn wide" id="xMais">Analisar ${xQtd()<XALL?'mais '+xQtd():'o restante'}</button>`:''}</section>
   ${R.months.length>1?`<section class="xr-s"><h2>Mês a mês <small>precisão</small></h2>${R.months.map(m=>`<div class="xr-l mm"><span>${m.k.includes('?')?'Sem data':mLabel(m.k).replace('/',' ')}<small>${m.w} V · ${m.d} E · ${m.l} D</small></span><i class="xr-g tr" aria-hidden="true">${[['w','81b64c'],['d','6d7887'],['l','d9574c']].filter(([q])=>m[q]).map(([q,c])=>`<u style="flex:${m[q]};background:#${c}"></u>`).join('')}</i><b>${m.acc}%</b></div>`).join('')}</section>`:''}
   ${conta?`<div class="xr-f"><button type="button" id="xPin" aria-pressed="${S.xpin===k}"></button><a id="xPf" href="${esc((R.pf&&R.pf.url)||(site==='lichess'?'https://lichess.org/@/':'https://www.chess.com/member/')+encodeURIComponent(R.user))}" target="_blank" rel="noopener">${icon('external-link')}Abrir no ${xSit({site})}</a></div>`:''}</div></div>`;
  const lista=()=>{$('#xOut .hsl-f').innerHTML=hsFiltro(T,st.f);$('#xGames').innerHTML=T.length?hsLista(T.filter(x=>hsVe(x,st.f)),st.n):'<p class="hsl-v">Estas partidas ainda não estão neste aparelho. Toque em buscar para trazer.</p>'};lista();
