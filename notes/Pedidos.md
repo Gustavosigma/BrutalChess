@@ -563,5 +563,6 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 15:40 "mais modos legais, engraçados" e "ícones com cara de IA": 6 modos novos (18 no total) e 18 desenhos próprios feitos com as peças do tabuleiro (`dev/modos_icones.js`). Entregue.
 - 30/12 15:25 "melhora a análise em segundo plano no app": o motor do celular parava de propósito com o app escondido, mesmo com o aviso fixo ligado. Agora segue quando o serviço está ativo (`__bgk.segue`); no navegador continua esperando. Sem APK novo. Teste tests/analysis/segundo-plano.js.
 - 30/12 15:41 "cria uns [modelos de peças] bem bonitos, tabuleiros, efeitos": 7 conjuntos e 7 tabuleiros renderizados em 3D (`dev/pecas3d`), `COMBO` no painel Personalizar, capturas corte/derruba/poeira e `pecaPousa`. Entregue.
+- 30/12 16:05 "2 partidas pela nuvem, deveria puxar tudo; muita informação": conferido na nuvem, 50 de 544 partidas, porque o PC só analisou 50. Avisos de nuvem removidos do Raio-X, da análise e da notificação.
 - 30/12 16:11 "por que 3D realista se o bagulho é 2D? quero mais simples, minimalista": conjuntos 3D fora; 4 novos em vetor (`dev/pecas2d/conjuntos.py`). Entregue.
 - 30/12 16:05 "muita informação desnecessária, poluição": 89 avisos e explicações cortados ou encurtados em online, contas, Personalizar, amigos e toasts.
