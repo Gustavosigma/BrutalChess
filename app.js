@@ -4858,7 +4858,7 @@ window.__rmos=()=>!!(S.set&&S.set.rmos===true);window.DMLES=DMLES;window.pzFase=
   if(n!=null){let vs='';try{const H=AN.data.H||{};if(H.White&&H.Black)vs=H.White+' x '+H.Black+' · '}catch(e){}return{k:'an',title:'Análise em andamento · '+n+'%',body:vs+'Stockfish está calculando os lances em segundo plano'}}
   const x=xrP();if(x)return{k:'an',title:'Raio-X · '+Math.round(x[0]/x[1]*100)+'%',body:x[0]+' de '+x[1]+' partidas analisadas'};
   return null};
- const xrP=()=>{try{if(!window.__xrRun)return null;const m=(($('#xP')||{}).textContent||'').match(/(\d+)\/(\d+)/);return m&&+m[2]?[+m[1],+m[2]]:null}catch(e){return null}};
+ const xrP=()=>{try{if(!window.__xrRun)return null;const m=(($('#xP')||{}).textContent||'').match(/(\d+) de (\d+)/);return m&&+m[2]?[+m[1],+m[2]]:null}catch(e){return null}};
  const go=T=>{const k=T.title+'|'+T.body;kind=T.k;
   if(!run){if(noRetry)return;run=true;t0=lastT=Date.now();last=k;
    q(async()=>{const F=PG('ForegroundService');
@@ -5114,7 +5114,7 @@ const xEvGet=async(gid,n)=>{try{const v=JSON.parse(await XDB.get('e:'+gid)||'nul
 const XALL=1e9,xQtd=()=>+($('#xQtd')&&$('#xQtd').value)||XALL;
 seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m!=='game';$('#anPos').hidden=d.m!=='pos';if(d.m==='pos')apOpen();if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xAccs();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
 seg('#xSite',d=>{XS.site=d.s;xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')});$('#xPer').onchange=e=>{XS.per=e.target.value;snd('click')};
-$('#xQtd').value=String(S.xqtd??50);$('#xQtd').onchange=e=>{S.xqtd=+e.target.value;XS.n=xQtd();save();snd('click');xDiz(S.xqtd?'':'Todas as partidas pode levar horas. O que ficar pronto é salvo.')};XS.n=xQtd();
+$('#xQtd').value=String(S.xqtd??50);$('#xQtd').onchange=e=>{S.xqtd=+e.target.value;XS.n=xQtd();save();snd('click');xDiz(S.xqtd?'':'Na primeira vez, todas as partidas podem demorar. O que ficar pronto é salvo.')};XS.n=xQtd();
 const perStart=()=>{const d=new Date();const m={'1m':0,'3m':2,'6m':5,'12m':11}[XS.per];if(m==null)return null;return new Date(d.getFullYear(),d.getMonth()-m,1)};
 /* sem resposta do serviço: oferece baixar as partidas e abrir o arquivo aqui */
 const xBaixa=()=>{const u=$('#xUser').value.trim(),d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),st=perStart();return XS.site==='chesscom'?`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/${y}/${m}/pgn`:`https://lichess.org/api/games/user/${encodeURIComponent(u)}?${XS.n<XALL?'max='+XS.n+'&':''}clocks=false&evals=false${st?'&since='+st.getTime():''}`};
@@ -5221,6 +5221,42 @@ const bcYield=()=>new Promise(r=>{try{const c=new MessageChannel();c.port1.onmes
 async function xPartida(p,rec,you,engs,dead,hold){
  const D={fens:p.fens,moves:p.hist,evs:(rec&&(rec.dp||0)>=XS.depth&&await xEvGet(rec.gid,p.fens.length))||[],H:p.H,you,cls:[],acc:{},pgn:p.pgn,fast:1,hold,pause:IS_MOB?100:0};
  await evalBounded(D,0,engs,dead,null,...aTimes(0,engs[0].kind));if(dead())return null;D._F=null;await clsWarm(D);if(dead())return null;classify(D);return D}
+/* motores do Raio-X: vários no PC, um no celular. Com partida no tabuleiro ele espera e solta os extras, para não pesar nos lances, e volta sozinho quando ela acaba ou você sai da aba Jogar;
+   o resultado de uma partida também passa na frente. A função devolvida analisa uma partida; null = cancelado ou motor parado depois de 3 novas tentativas */
+function xMotor(dead){let engs=null;
+ const hold=()=>{if(inLive()){(engs||[]).slice(1).forEach(E=>{if(E.w&&!E.cur)E.dispose()});return true}return rvBusy>0},liga=async()=>{while(inLive()&&!dead())await sleep(400);if(!dead())engs=await apool(IS_MOB?1:nEngA());return !!engs};
+ return async(p,rec,you)=>{for(let t=0;;t++){if(engs||await liga())try{const D=await xPartida(p,rec,you,engs,dead,hold);if(D)return D}catch(e){console.warn('Raio-X',e)}
+  if(dead()||t>=3)return null;engs=null;await sleep(1500*(t+1));if(dead())return null}}}
+/* guarda a partida: resumo em XC, avaliações à parte (e:gid) */
+async function xGrava(p,D,you,gid){const cnt={},best=[];p.hist.forEach((m,i)=>{const k=D.cls[i];if(m.color!==you||!k)return;cnt[k]=(cnt[k]||0)+1;if(k==='brilliant'||k==='great')best.push([k,i+1,m.san])});
+ const H=p.H,res=H.Result==='1/2-1/2'?'d':H.Result==='*'?'?':(H.Result==='1-0')===(you==='w')?'w':'l';await xEvPut(gid,D.evs);XDIRTY.add(gid);
+ return XC[gid]={dp:XS.depth,cv:CLSV,ev:1,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(H),you,res,acc:D.acc[you],cnt,best,lnk:H.Link||H.Site||'',opp:you==='w'?H.Black:H.White,op:openName(H),elo:+(you==='w'?H.WhiteElo:H.BlackElo)||null,pgn:p.pgn,tc:H.TimeControl||''}}
+/* resumo da conta a partir das partidas */
+function xResumo(G,base){const cnt=Object.fromEntries(CL.map(k=>[k,0]));G.forEach(g=>{for(const k in g.cnt)cnt[k]+=g.cnt[k]});
+ const ops={};G.forEach(g=>{const o=ops[g.op]||(ops[g.op]={n:0,pts:0});o.n++;o.pts+=g.res==='w'?1:g.res==='d'?.5:0});
+ const months={};G.forEach(g=>{const k=(g.d||'????-??').slice(0,7);const m=months[k]||(months[k]={k,n:0,w:0,d:0,l:0,acc:0,br:0,gr:0,bl:0});m.n++;m[g.res==='w'?'w':g.res==='d'?'d':'l']++;m.acc+=g.acc||0;m.br+=g.cnt.brilliant||0;m.gr+=g.cnt.great||0;m.bl+=g.cnt.blunder||0});
+ const chron=G.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||''));
+ return{...base,cv:CLSV,date:today(),n:G.length,w:G.filter(g=>g.res==='w').length,d:G.filter(g=>g.res==='d').length,l:G.filter(g=>g.res==='l').length,acc:Math.round(G.reduce((a,g)=>a+(g.acc||0),0)/G.length),cnt,
+  ops:Object.entries(ops).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([n,o])=>({n,g:o.n,sc:Math.round(o.pts/o.n*100)})),opStats:ops,
+  months:Object.values(months).sort((a,b)=>b.k.localeCompare(a.k)).map(m=>({...m,accSum:m.acc,acc:Math.round(m.acc/m.n)})),
+  elo:chron.map(g=>g.elo).filter(Boolean),accs:chron.map(g=>g.acc||0),gids:G.map(g=>g.gid)}}
+/* Conta analisada com regra antiga: os selos são refeitos sozinhos em segundo plano, com as avaliações salvas (só falta a segunda opção de alguns lances). Não baixa nada nem troca de tela;
+   os números mudam conforme as partidas ficam prontas. Conta sem avaliações salvas, ou grande demais para o celular, continua com o botão */
+const xLeve=R=>{const G=(R.gids||[]).map(id=>XC[id]);return G.length>0&&G.length<=(IS_MOB?60:XALL)&&G.every(g=>g&&g.pgn&&g.ev&&(g.dp||9)>=15)};
+async function xRenova(R,k){if(window.__xrRun||bcXFetching||BGJ.an||!xLeve(R))return;
+ xCorta();XS.depth=15;const tok=XS.tok,dead=()=>tok!==XS.tok,faz=xMotor(dead),n=R.gids.length,G=[],tela=()=>{const e=$('#xNova');return e&&e.dataset.k===k?e:null};
+ for(let i=0;i<n;i++){const id=R.gids[i];let g=XC[id];
+  if(g.cv!==CLSV){const c=loadGame(g.pgn);if(!c)return;const H=c.header(),s=new Chess(H.FEN||undefined),fens=[s.fen()],hist=c.history({verbose:true});for(const m of hist){s.move(m);fens.push(s.fen())}
+   const p={H,hist,fens,pgn:g.pgn},D=await faz(p,g,g.you);if(dead())return;
+   if(!D){xSolta();const e=tela();if(e)e.textContent='O motor parou. O que ficou pronto está salvo; abra a conta de novo para continuar.';return}
+   g=await xGrava(p,D,g.you,id);if(dead())return}
+  G.push(g);if(i%25===24)xcSave();
+  const e=tela();if(e&&(i%4===3||i===n-1)){e.textContent=`Regra nova de lances: atualizando ${i+1} de ${n}`;const c={};for(const id of R.gids)for(const q in XC[id].cnt)c[q]=(c[q]||0)+XC[id].cnt[q];$('#xLan').innerHTML=xLinhas(c)}
+  await bcYield()}
+ xSolta();xcSave();const N={...xResumo(G,{u:R.u,site:R.site,per:R.per}),next:R.next||null,more:!!R.more,pf:R.pf,mine:R.mine,user:R.user};
+ if(S.xs&&S.xs[k])S.xs[k]={...N,pf:S.xs[k].pf||N.pf,at:S.xs[k].at};if(S.xray&&S.xray.user===R.user&&(S.xray.site||'')===(R.site||''))S.xray=N;save();xAccs();if(tela())renderXray(N)}
+/* linhas de "Seus lances": ícone, nome, barra e quantidade */
+const xLinhas=cnt=>{const C=CLORD.filter(c=>cnt[c]),mc=Math.max(1,...C.map(c=>cnt[c]));return C.map(c=>`<div class="xr-l">${ic(c,20)}<span>${CN[c]}</span><i class="xr-g"><u style="--v:${cnt[c]/mc};background:${CCOL[c]}"></u></i><b>${cnt[c]}</b></div>`).join('')};
 /* para o Raio-X em andamento e devolve os motores extras, se nenhuma outra análise estiver usando */
 const xCorta=()=>{XS.tok++;new Set([...POOL,...APOOL]).forEach(e=>e.cancel())},xSolta=()=>{if(!BGJ.an&&!rvBusy)apoolTrim(1)};
 const splitPgn=t=>pgnSplit(t).filter(x=>x.length>20&&/\d\./.test(x));
@@ -5312,30 +5348,16 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-le"><div class="xr-n" id="xLS"></div><section class="xr-s xr-lm" id="xLM" aria-label="Lances até aqui"></section></div><div class="list" id="xLive"></div>`;
  $('#xStop').onclick=()=>{const f=XL.n;xCorta();setTimeout(xSolta,60);xTela();xDiz(f?`Parado na partida ${f} de ${list.length}. O que ficou pronto está salvo.`:'Análise parada.')};
  const XL={n:0};window.scrollTo({top:0});
- let engs=null;
- /* partida no tabuleiro: o Raio-X espera e solta os motores extras, para não pesar nos lances; volta sozinho quando ela acaba ou você sai da aba Jogar. O resultado de uma partida também passa na frente */
- const hold=()=>{if(inLive()){(engs||[]).slice(1).forEach(E=>{if(E.w&&!E.cur)E.dispose()});return true}return rvBusy>0},liga=async()=>{while(inLive()&&!dead())await sleep(400);if(!dead())engs=await apool(IS_MOB?1:nEngA());return !!engs};
+ const faz=xMotor(dead);
  const G=[];
  for(let gi=0;gi<list.length;gi++){if(dead())return;if(gi%4===3)await bcYield();const p=list[gi];const hist=p.hist;const gid=gidOf(hist,p.H);const you=pasted||(p.H.White||'').toLowerCase()===ul?'w':'b';
   let rec=XC[gid];
-  if(xVelha(rec)){const fens=p.fens,moves=hist;
-   let D=null;for(let t=0;!D;t++){if(engs||await liga())try{D=await xPartida(p,rec,you,engs,dead,hold)}catch(e){console.warn('Raio-X',e)}if(dead())return;if(D)break;
-    if(t>=3){xCorta();xSolta();xTela();xDiz(gi?`O motor parou na partida ${gi+1} de ${list.length}. O que ficou pronto está salvo.`:'O motor não carregou. Confira a internet e tente de novo.',1);return}engs=null;await sleep(1500*(t+1));if(dead())return}
-   const cnt={},best=[];moves.forEach((m,i)=>{const k=D.cls[i];if(m.color!==you||!k)return;cnt[k]=(cnt[k]||0)+1;if(k==='brilliant'||k==='great')best.push([k,i+1,m.san])});
-   const res=p.H.Result==='1/2-1/2'?'d':p.H.Result==='*'?'?':(p.H.Result==='1-0')===(you==='w')?'w':'l';
-   await xEvPut(gid,D.evs);if(dead())return;XDIRTY.add(gid);
-   rec=XC[gid]={dp:XS.depth,cv:CLSV,ev:1,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(p.H),you,res,acc:D.acc[you],cnt,best,lnk:p.H.Link||p.H.Site||'',opp:you==='w'?p.H.Black:p.H.White,op:openName(p.H),elo:+(you==='w'?p.H.WhiteElo:p.H.BlackElo)||null,pgn:p.pgn,tc:p.H.TimeControl||''};if(gi%3===2)xcSave()}
+  if(xVelha(rec)){const D=await faz(p,rec,you);if(dead())return;
+   if(!D){xCorta();xSolta();xTela();xDiz(gi?`O motor parou na partida ${gi+1} de ${list.length}. O que ficou pronto está salvo.`:'O motor não carregou. Confira a internet e tente de novo.',1);return}
+   rec=await xGrava(p,D,you,gid);if(dead())return;if(gi%3===2)xcSave()}
   G.push(rec);xLive(rec,G,list.length);XL.n=gi+1;$('#xP').textContent=`${gi+1} de ${list.length} partidas`;$('#xPb').setAttribute('aria-valuenow',gi+1);$('#xBar').style.transform=`scaleX(${(gi+1)/list.length})`;xPill(gi+1,list.length);if(gi+1<list.length)await bcYield()}
  xSolta();xcSave();xPill(0,0);if(curView!=='analise')toast('Raio-X pronto',`${list.length} partidas analisadas`,'ach');
- const cnt=Object.fromEntries(CL.map(k=>[k,0]));G.forEach(g=>{for(const k in g.cnt)cnt[k]+=g.cnt[k]});
- const ops={};G.forEach(g=>{const o=ops[g.op]||(ops[g.op]={n:0,pts:0});o.n++;o.pts+=g.res==='w'?1:g.res==='d'?.5:0});
- const months={};G.forEach(g=>{const k=(g.d||'????-??').slice(0,7);const m=months[k]||(months[k]={k,n:0,w:0,d:0,l:0,acc:0,br:0,gr:0,bl:0});m.n++;m[g.res==='w'?'w':g.res==='d'?'d':'l']++;m.acc+=g.acc||0;m.br+=g.cnt.brilliant||0;m.gr+=g.cnt.great||0;m.bl+=g.cnt.blunder||0});
- const chron=G.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||''));
- let R={u,cv:CLSV,site:xSite,per:xPer,date:today(),n:G.length,w:G.filter(g=>g.res==='w').length,d:G.filter(g=>g.res==='d').length,l:G.filter(g=>g.res==='l').length,acc:Math.round(G.reduce((a,g)=>a+(g.acc||0),0)/G.length),cnt,
-  ops:Object.entries(ops).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([n,o])=>({n,g:o.n,sc:Math.round(o.pts/o.n*100)})),
-  months:Object.values(months).sort((a,b)=>b.k.localeCompare(a.k)).map(m=>({...m,accSum:m.acc,acc:Math.round(m.acc/m.n)})),
-  elo:chron.map(g=>g.elo).filter(Boolean),accs:chron.map(g=>g.acc||0),gids:G.map(g=>g.gid)};
- R.opStats=ops;
+ let R=xResumo(G,{u,site:xSite,per:xPer});
  R=bcMergeXray(R,xAnt(meta),meta);
  R.mine=false;R.site=xSite;R.user=pasted?'PGNs importados':u;if(u&&!pasted){S.xs=S.xs||{};const key=xSite+':'+u.toLowerCase();R.pf=R.pf||S.xs[key]?.pf;S.xs[key]={...R,at:Date.now()};const ks=Object.keys(S.xs).sort((a,b)=>S.xs[b].at-S.xs[a].at);ks.slice(8).forEach(k=>delete S.xs[k]);S.myAcc=S.myAcc||{};S.myAcc[xSite]=u}S.xray=R;xAccs();save();act();snd('win');checkAch();renderXray(R)}
 /* Análise e Raio-X sobrevivem a atualizar/recarregar o app: o trabalho em andamento fica salvo (PGN e ajustes; cada posição já avaliada vai para o
@@ -5383,11 +5405,11 @@ function renderXray(R){if(!xcOk)return void xcPronto.then(()=>renderXray(R));con
  const N=[[R.acc+'%','Precisão','média'],re?[re[re.length-1],rn,re.length>1?(dif>0?'+':dif<0?'−':'')+Math.abs(dif)+' pontos':'']:[Math.round((R.w+R.d/2)/R.n*100)+'%','Pontos','ganhos'],[xVirg(R.cnt.blunder/R.n),'Erros graves','por partida']];
  /* aberturas pelo nome em português, juntando as variantes */
  let O=R.ops||[];if(T.length&&T.every(x=>x.pgn)){const o={};T.forEach(x=>{const n=hsOp(x).split(/[:,·]/)[0].trim();if(!n)return;const q=o[n]||(o[n]={n,g:0,p:0});q.g++;q.p+=x.r==='w'?1:x.r==='d'?.5:0});O=Object.values(o).sort((a,b)=>b.g-a.g).slice(0,6).map(q=>({n:q.n,g:q.g,sc:Math.round(q.p/q.g*100)}))}
- const C=CLORD.filter(c=>R.cnt[c]),mc=Math.max(1,...C.map(c=>R.cnt[c])),st={f:'',n:8},bar=(v,c)=>`<i class="xr-g"><u style="--v:${v}${c?`;background:${c}`:''}"></u></i>`;
+ const st={f:'',n:8},bar=(v,c)=>`<i class="xr-g"><u style="--v:${v}${c?`;background:${c}`:''}"></u></i>`;
  xTela('res');
  out.innerHTML=`<header class="xr-h"><button type="button" class="im-b" id="xVolta" aria-label="Voltar para as contas">${icon('arrow-left')}</button><span id="xAv">${conta?xAvH(R.pf,R.user,'xr-v'):`<span class="xr-v">${icon('file-text')}</span>`}</span><div><h2>${esc(conta?R.pf?R.pf.n:R.user:'Partidas do arquivo')}</h2><small>${conta?xSit({site})+' · ':''}${R.n} partida${R.n===1?'':'s'}</small></div>${conta?`<button type="button" class="im-b" data-xre="${esc(k)}" aria-label="Buscar partidas novas">${icon('refresh-cw')}</button>`:''}</header>
  <div class="xr-d"><div><div class="xr-n">${xNums(N)}</div><section class="ul" id="xFoco" aria-label="Partidas ao longo do tempo" hidden></section>
-  <section class="xr-s"><h2>Seus lances</h2>${conta&&R.cv!==CLSV?`<button type="button" class="btn wide" id="xNova" data-xre="${esc(k)}">Regra nova de lances: atualizar</button>`:''}${C.map(c=>`<div class="xr-l">${ic(c,20)}<span>${CN[c]}</span>${bar(R.cnt[c]/mc,CCOL[c])}<b>${R.cnt[c]}</b></div>`).join('')}</section>
+  <section class="xr-s"><h2>Seus lances</h2>${conta&&R.cv!==CLSV?xLeve(R)?`<p class="xr-nv" id="xNova" data-k="${esc(k)}" role="status">Regra nova de lances: atualizando…</p>`:`<button type="button" class="btn wide" id="xNova" data-xre="${esc(k)}">Regra nova de lances: atualizar</button>`:''}<div id="xLan">${xLinhas(R.cnt)}</div></section>
   ${O.length?`<section class="xr-s"><h2>Aberturas <small>pontos ganhos</small></h2>${O.map(o=>`<div class="xr-l ab"><span>${esc(o.n)}<small>${o.g} partida${o.g===1?'':'s'}</small></span>${bar(o.sc/100)}<b>${o.sc}%</b></div>`).join('')}</section>`:''}</div>
  <div><section class="xr-s"><h2>Partidas</h2><div class="hsl-f" role="group" aria-label="Filtrar partidas"></div><div class="list" id="xGames"></div>${R.next&&R.more?`<button type="button" class="btn wide" id="xMais">Analisar ${xQtd()<XALL?'mais '+xQtd():'o restante'}</button>`:''}</section>
   ${R.months.length>1?`<section class="xr-s"><h2>Mês a mês <small>precisão</small></h2>${R.months.map(m=>`<div class="xr-l mm"><span>${m.k.includes('?')?'Sem data':mLabel(m.k).replace('/',' ')}<small>${m.w} V · ${m.d} E · ${m.l} D</small></span><i class="xr-g tr" aria-hidden="true">${[['w','81b64c'],['d','6d7887'],['l','d9574c']].filter(([q])=>m[q]).map(([q,c])=>`<u style="flex:${m[q]};background:#${c}"></u>`).join('')}</i><b>${m.acc}%</b></div>`).join('')}</section>`:''}
@@ -5397,7 +5419,8 @@ function renderXray(R){if(!xcOk)return void xcPronto.then(()=>renderXray(R));con
  const pino=()=>{const e=$('#xPin');if(!e)return;const on=S.xpin===k;e.setAttribute('aria-pressed',on);e.innerHTML=`${icon(on?'check':'pin')}${on?'No seu perfil':'Mostrar no meu perfil'}`};pino();
  out.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='xVolta'){snd('click');xDiz('');xTela()}else if(b.id==='xMais')bcContinueXray(R);else if(b.id==='xPin'){snd('click');S.xpin=S.xpin===k?null:k;save();pino()}else if(b.dataset.f!=null){snd('click');st.f=b.dataset.f;st.n=8;lista()}else if('mais' in b.dataset){snd('click');st.n+=20;lista()}else if(b.dataset.hg){const x=T.find(x=>x.id===b.dataset.hg);if(x)abre(x)}};
  const F=T.filter(x=>x.pgn&&x.r).slice(0,innerWidth>900?36:22);if(F.length>1)Foco($('#xFoco'),{abre}).paint(F,k+R.n);
- if(conta)xPf(site,R.user).then(p=>{const a=$('#xAv');if(p&&a&&a.isConnected){a.innerHTML=xAvH(p,R.user,'xr-v');$('#xOut .xr-h h2').textContent=p.n;$('#xPf').href=p.url}})}
+ if(conta)xPf(site,R.user).then(p=>{const a=$('#xAv');if(p&&a&&a.isConnected){a.innerHTML=xAvH(p,R.user,'xr-v');$('#xOut .xr-h h2').textContent=p.n;$('#xPf').href=p.url}});
+ if(conta&&R.cv!==CLSV)xRenova(R,k)}
 
 /* ======================= CONTA / NUVEM / RANKING ======================= */
 const CLD={pth:id=>CLD.fs?`saves/${id||CLD.id}`:`data/users/${id||CLD.id}/profile2`,db:null,user:null,id:null,me:null,q:Promise.resolve(),tried:false,seenT:0,authState:'idle',error:''};

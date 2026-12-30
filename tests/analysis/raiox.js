@@ -26,11 +26,13 @@ const J=n=>({json:n,headers:{'access-control-allow-origin':'*'}});
   ok(n+' ícones dos lances na mesma coluna',await p.evaluate(()=>new Set([...document.querySelectorAll('.xr-l:not(.ab,.mm)>:first-child')].map(e=>Math.round(e.getBoundingClientRect().x))).size===1));
   ok(n+' dois meses e gráfico',await p.evaluate(()=>document.querySelectorAll('.xr-l.mm').length===2&&document.querySelectorAll('#xFoco .ul-g u').length===8),await p.evaluate(()=>document.querySelectorAll('.xr-l.mm').length+' '+document.querySelectorAll('#xFoco .ul-g u').length));
   const v=+await tx('#xOut [data-f=w] b');await p.click('#xOut [data-f=w]');ok(n+' filtro de vitórias',v>0&&await p.evaluate(()=>document.querySelectorAll('#xGames .avh').length)===Math.min(8,v),v);
-  /* regra antiga: partidas guardadas por outra versão do classificador são refeitas, e a conta salva pede atualização */
+  /* regra antiga: com as avaliações salvas a conta se atualiza sozinha, sem sair da tela; sem elas (conta muito antiga) fica o botão */
+  const velha=ev0=>ev(`Object.values(XC).forEach(g=>{g.cv=1;g.cnt={brilliant:9};${ev0}});S.xray.cv=1;S.xs['chesscom:fulano'].cv=1;renderXray(S.xray)`),nova=()=>p.waitForFunction(()=>window.__ev("S.xs['chesscom:fulano'].cv===CLSV&&!window.__xrRun&&!document.querySelector('#xNova')"),null,{timeout:90000}),refeitas=()=>ev("S.xray.gids.every(g=>XC[g].cv===CLSV&&XC[g].cnt.brilliant!==9)&&S.xray.cnt.brilliant<9");
   ok(n+' regra atual não pede atualização',!await tx('#xNova'));
-  await ev("Object.values(XC).forEach(g=>{g.cv=1;g.cnt={brilliant:9}});S.xray.cv=1;S.xs['chesscom:fulano'].cv=1;renderXray(S.xray)");ok(n+' regra antiga pede atualização',!!await tx('#xNova')&&!await cabe(),await cabe());
-  await p.click('#xNova');await p.waitForFunction(()=>window.__ev("S.xs['chesscom:fulano'].cv===CLSV&&!window.__xrRun"),null,{timeout:90000});await p.waitForTimeout(500);
-  ok(n+' partidas da regra antiga foram refeitas',await ev("S.xray.gids.every(g=>XC[g].cv===CLSV&&XC[g].cnt.brilliant!==9)")&&!await tx('#xNova'));
+  await velha('');ok(n+' regra antiga: avisa que está atualizando',/atualizando/.test(await tx('#xNova'))&&!await cabe(),await tx('#xNova')+' '+await cabe());
+  await nova();await p.waitForTimeout(300);ok(n+' e termina sozinha, com os números novos na tela',await refeitas()&&await p.evaluate(()=>+(document.querySelector('#xLan .xr-l b')||{}).textContent>0));
+  await velha('g.ev=0');ok(n+' sem avaliações salvas: botão de atualizar',/atualizar$/.test(await tx('button#xNova'))&&!await cabe(),await cabe());
+  await p.click('#xNova');await nova();await p.waitForTimeout(500);ok(n+' partidas da regra antiga foram refeitas',await refeitas()&&!await tx('#xNova'));
   /* abrir uma partida do Raio-X não analisa de novo: usa o que foi guardado, e dá para aprofundar */
   ok(n+' 50 é o padrão',await ev("XS.n===50"));await p.selectOption('#xQtd','0').catch(()=>ev("$('#xQtd').value='0',$('#xQtd').onchange({target:$('#xQtd')})"));ok(n+' opção todas',await ev("XS.n===XALL&&S.xqtd===0"));await ev("$('#xQtd').value='50',$('#xQtd').onchange({target:$('#xQtd')})");
   await p.click('#xGames [data-hg]');await p.waitForFunction(()=>window.__ev("AN.data&&AN.data.done"),null,{timeout:8000});await p.waitForTimeout(300);ok(n+' abre com a análise do Raio-X',await ev("!!AN.data.raiox&&AN.data.evs.length===AN.data.fens.length")&&!!await tx('#anDeep'),await ev("AN.data.eng"));
