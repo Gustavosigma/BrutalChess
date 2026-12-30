@@ -536,3 +536,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 — "site no PC feio e incompleto" → Análise (início) e Torneios ajustados.
 - 30/12 — "bugs ao trocar aba; 960 e outros modos feio; treinador e professor para o Perfil" → feito.
 - 30/12: movimento firme das peças (Aparência > Jogo > Pegada da peça). Entregue.
+- 30/12: Raio-X guarda partidas e avaliações em IndexedDB `bc-xr`, sem teto; seletor de quantidade; abrir partida usa a análise do Raio-X.
