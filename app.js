@@ -898,7 +898,10 @@ async function pool(n){n=1;while(POOL.length<n)POOL.push(Engine(true));const ok=
 const APOOL=[];
 /* quantos motores em paralelo: no celular o leve (~40 MB cada), 1 a 3; no PC o completo (~250 MB cada), até 4, sempre deixando núcleo livre para a tela */
 const nEngA=()=>{const c=navigator.hardwareConcurrency||(IS_MOB?6:4),dm=navigator.deviceMemory;if(IS_MOB)return dm&&dm<=2||c<4?1:c>=8?3:2;return Math.max(1,Math.min(dm&&dm<8?2:4,Math.ceil(c*.6)))};
-async function apool(n){if(!IS_MOB&&(SF18.bad||!await SF18.load()))return null;while(APOOL.length<n)APOOL.push(APOOL.length?bcMakeEngine('sf18'):Engine('sf18'));const ok=await Promise.all(APOOL.slice(0,n).map(e=>e.start()));const r=APOOL.slice(0,n).filter((e,i)=>ok[i]);return r.length?r:null}
+/* começa com quem já ligou: um motor travado ao ligar não segura a análise pelos 90 s do limite. Quem ligar depois entra na mesma lista e passa a ajudar */
+async function apool(n){if(!IS_MOB&&(SF18.bad||!await SF18.load()))return null;while(APOOL.length<n)APOOL.push(APOOL.length?bcMakeEngine('sf18'):Engine('sf18'));
+ const r=[],L=APOOL.slice(0,n),S=L.map(E=>E.start().then(ok=>{if(ok)r.push(E);return ok}));
+ await Promise.race([Promise.all(S),new Promise(res=>S.forEach(p=>p.then(ok=>ok&&setTimeout(res,2500))))]);r.sort((a,b)=>L.indexOf(a)-L.indexOf(b));return r.length?r:null}
 function apoolTrim(k){while(APOOL.length>k){const E=APOOL.pop();if(k===0||E!==bcSfSingleton)E.dispose()}}
 const CLOUD={off:0,c:{}};
 async function cloudEv(fen,minD){if(!onWeb||CLOUD.off>Date.now())return null;const k=fen.split(' ').slice(0,4).join(' ');if(k in CLOUD.c)return CLOUD.c[k];
@@ -2996,7 +2999,7 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
  const get=async([k,o])=>EVC.get(k)||await EVDB.get(k)||await EVDB.get(o),nap=ms=>new Promise(r=>setTimeout(r,ms));
  const put=([k],v)=>{EVC.set(k,v);D.fast||EVDB.put(k,v);/* o Raio-X tem banco próprio (bc-xr) */if(EVC.size>8000)EVC.delete(EVC.keys().next().value)};
  let shown=0;const say=(p,i)=>{shown=Math.max(shown,Math.min(99,p));prog&&prog(shown,i)};
- let live=engs.slice(),revived=0;
+ let live=engs.slice(),revived=0;const caiu=new Set();
  /* uma busca, com guarda: no celular para quando o app sai da frente; motor travado por 60 s é reiniciado */
  const search=async(E,job)=>{if(E.cacheOnly)throw EVMISS;for(let t=0;;){
   while((mob&&document.hidden||D.hold&&D.hold())&&!dead())await nap(300);
@@ -3008,9 +3011,10 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
   if(!dead()&&(cut||!ev&&D.hold&&t++<3))continue;if(D.pause)await nap(D.pause);return ev}};
  const run=async(list,key,job,from,to,tag)=>{
   const q=list.slice(),total=q.length||1;let count=0;const tick=i=>say(from+(to-from)*(++count)/total,i);
+  for(const E of engs)if(!live.includes(E)&&!caiu.has(E))live.push(E);/* ligou depois do começo */
   const work=async E=>{while(q.length&&!dead()){const i=q.shift(),k=key(i);let ev=k&&await get(k);
    if(!ev){ev=await search(E,X=>job(X,i));if(dead())return;
-    if(!ev){q.unshift(i);live=live.filter(x=>x!==E);return}
+    if(!ev){q.unshift(i);live=live.filter(x=>x!==E);caiu.add(E);return}
     k&&put(k,ev)}
    if(kind==='sf18lite'&&!ev.lt&&!D.cheia)ev={...ev,lt:1};/* guardado antes da marca; D.cheia = avaliações que vieram do PC */
    evs[i]=ev;D._k&&D._k.set(i+'|'+tag(i),ev);tick(i)}};
