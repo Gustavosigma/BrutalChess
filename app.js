@@ -120,7 +120,7 @@ if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
 /* conjuntos Suave, Fofo, Cereja e Entalhado: 2D em vetor, gerados por dev/pecas2d/ */
 const PNOVO=new Set(['suave','fofo','cereja','t_marchet','t_latao','t_laca','t_geleira','t_linho','t_malaquita','t_vinho']);
-const loadSet=s=>PC[s]?Promise.resolve(PC[s]):fetch('pieces/'+s+'.json?v=6d34bdb9').then(r=>r.json()).then(d=>(PC[s]=d));
+const loadSet=s=>PC[s]?Promise.resolve(PC[s]):fetch('pieces/'+s+'.json?v=b68f5ee9').then(r=>r.json()).then(d=>(PC[s]=d));
 const PSTY=document.createElement('style');document.head.appendChild(PSTY);
 const setPieceCss=d=>{PSTY.textContent=Object.entries(d).map(([k,u])=>`[data-p="${k}"]{background-image:url("${u}")}`).join('')};
 setPieceCss(PC.cburnett);{const cs=document.createElement('style');cs.textContent=Object.entries(PC.cburnett).map(([k,u])=>`.captured .cg i[data-p="${k}"]{background-image:url("${u}")}`).join('');document.head.appendChild(cs)}
