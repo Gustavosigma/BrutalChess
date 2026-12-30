@@ -578,3 +578,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: pegada com balanço, soltar deslizando, marcação e pré-lance. Entregue.
 - 30/12 18:23 "estragou tudo, volta o de antes, igual ao do chess.com; esse deixa como outro, muda a cara do cavalo": Suave de volta e ajustado, Entalhado separado. Entregue.
 - 30/12 (prints): tabuleiro menor no PC, engrenagem, tirar setas, Desistir discreto → feito.
+
+- 30/12: ícones em silhueta reprovados ("sem graça"); pediu um cenário 2D engraçado por modo, com peças de xadrez, sem mexer na demonstração. Entregue: 18 cenas em `modos/` (geradas no Figma AI, originais em `dev/art/modos`).
