@@ -558,4 +558,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: "se tem um perfil que já foi analisado em outro dispositivo, já vai puxar toda a análise" → versão para todos (xp1), conferida, em lote; análise leve do celular é trocada pela completa.
 - 30/12: "no celular mostra menos partidas que no PC" → mergeProg de S.xs, xJunta, xTraz (teste tests/analysis/nuvem-conta.js).
 - 30/12: "meu celular ainda não tá puxando" → PC dele estava sem login (só ia a versão para todos, que esperava 1 h de conferência) e a conferência recusava partidas analisadas antes de o livro carregar. Celular agora usa na hora, como provisória.
+- 30/12 14:16 bots "parece papel": `BOTM` refeito, só o rosto se mexe; toque muda fala e expressão. Entregue.
 - 30/12 14:37 "marcou 18 brilhantes, no Chess.com 15; Bxf2+ é bom, não brilhante": comparados um a um (13 iguais, 5 a mais, 3 faltando). Causa: o PC mostrava a análise do motor leve do celular. Agora o PC refaz com o motor completo e brilhante exige duas buscas de acordo (v19, D15). Texto "fica com 2 pontos a menos" corrigido quando o lado segue na frente.

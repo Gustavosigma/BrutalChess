@@ -26,8 +26,8 @@ const OLHO=`(()=>{const R=window.__r={rosto:0,fala:[],gesto:0,pontos:0};const A=
  const escolha=rot=>async({p,ev,ate,r,zera,m})=>{await zera();
   const alvo=await p.evaluate(()=>{const L=[...document.querySelectorAll('#botList .bpk.bt')],i=L.findIndex(x=>x.dataset.b==='caio');L[i].click();return L[i].dataset.b});await ate(`document.querySelector('#botStage .bh')?.dataset.id==='${alvo}'`);await p.waitForTimeout(900);let x=await r();
   await p.waitForTimeout(500);ok(rot+' bot escolhido fala com expressão, sem mexer nos outros',await p.evaluate(()=>/_[^n]\.webp/.test(document.querySelector('#botStage .ac img')?.src||'')&&!document.querySelector('#botList .live,#botList .bl-cv')),JSON.stringify(x));
-  const antes=await p.evaluate(()=>document.querySelector('#botStage .bh-say').textContent);await zera();await p.evaluate(()=>{document.querySelector('#botList .bpk.bt.on').click();const h=document.querySelector('#botStage .bh-p');h.click();h.querySelector('.ac').click()});await p.waitForTimeout(700);x=await r();
-  ok(rot+' tocar no bot escolhido não muda fala nem rosto',!x.rosto&&!x.gesto&&antes===await p.evaluate(()=>document.querySelector('#botStage .bh-say').textContent),JSON.stringify(x));
-  ok(rot+' retrato não se apresenta como botão',await p.evaluate(()=>{const h=document.querySelector('#botStage .bh-p');return h.tagName!=='BUTTON'&&getComputedStyle(h).cursor!=='pointer'}))};
+  const fala=()=>p.evaluate(()=>document.querySelector('#botStage .bh-say').textContent),antes=await fala();ok(rot+' passada a frase, volta ao rosto neutro',await p.waitForFunction(()=>/_n\.webp/.test(document.querySelector('#botStage .ac img').src),null,{timeout:6000}).then(()=>1,()=>0));
+  await p.click('#botStage .bh-p');await p.waitForTimeout(500);ok(rot+' tocar no retrato muda a fala e o rosto',antes!==await fala()&&await p.evaluate(()=>/_[^n]\.webp/.test(document.querySelector('#botStage .ac img').src)));
+  ok(rot+' o retrato não gira nem sai do lugar',await p.evaluate(()=>!document.querySelector('#botStage .bh-p').getAnimations({subtree:true}).length))};
  await Promise.all([caso('celular',360,740,partida('celular')),caso('PC',1366,640,partida('PC')),caso('celular escolha',360,740,escolha('celular')),caso('PC escolha',1366,640,escolha('PC'))]);
  ok('sem erros de JavaScript',!erros.length,erros.join(' | '));await b.close();process.exit(falhas?1:0)})();
