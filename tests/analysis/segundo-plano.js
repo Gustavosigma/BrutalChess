@@ -23,10 +23,10 @@ try{
  /* app com o aviso fixo: minimiza logo depois de pedir */
  const P=await abre(true,1);await vai(P);await ate(()=>P.ev('!!window.__xrRun||bcXFetching'));await P.p.evaluate(()=>__esconde(true));
  ok('termina com o app minimizado',await ate(()=>P.ev('!window.__xrRun&&!!S.xs&&!!S.xs["chesscom:fulano"]'),225));
- ok('2 vieram da nuvem e 1 do motor do celular',await P.ev('window.__xrNuv===2&&Object.values(XC).filter(g=>g.nv).length===2&&Object.values(XC).length===3'),await P.ev('[window.__xrNuv,Object.values(XC).map(g=>[g.nv,g.lv])]'));
+ ok('2 vieram da nuvem e 1 do motor do celular',await P.ev('Object.values(XC).filter(g=>g.nv).length===2&&Object.values(XC).length===3'),await P.ev('[Object.values(XC).map(g=>[g.nv,g.lv])]'));
  ok('resumo na ordem das datas',await P.ev(`S.xs['chesscom:fulano'].gids.map(g=>XC[g].d).join()===Object.values(XC).map(g=>g.d).sort().reverse().join()`));
  await ate(()=>P.ev("__nat.some(x=>x[0]==='stopForegroundService')"));const N=await P.ev('JSON.parse(JSON.stringify(__nat))'),t=N.filter(x=>/^(start|update)F/.test(x[0])).map(x=>x[1].title+'|'+x[1].body);
- ok('aviso fixo ligou, mostrou a nuvem e saiu',N.some(x=>x[0]==='startForegroundService')&&t.some(x=>/2 de 3 partidas prontas · 2 da nuvem/.test(x))&&N.some(x=>x[0]==='stopForegroundService'),t);
+ ok('aviso fixo ligou, mostrou o progresso e saiu',N.some(x=>x[0]==='startForegroundService')&&t.some(x=>/2 de 3 partidas prontas$/.test(x))&&N.some(x=>x[0]==='stopForegroundService'),t);
  ok('avisa que terminou',N.some(x=>x[0]==='schedule'&&x[1].notifications[0].id===8&&/3 partidas/.test(x[1].notifications[0].body)),N.filter(x=>x[0]==='schedule'));
  await P.p.evaluate(()=>__esconde(false));ok('ao voltar, o resultado está na tela',await pronto(P));ok('sem erros na página',!P.e.length,P.e);await P.c.close();
  /* sem o aviso fixo (navegador, ou o Android negou), o motor espera a volta */
