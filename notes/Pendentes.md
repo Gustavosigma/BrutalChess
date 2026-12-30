@@ -327,3 +327,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 18:45 Dono: cartaz original (não copiar o exemplo), modelo melhor, outra fonte, cenário diferente por frase.
 - [x] 30/12 Dono: tela de carregamento animada no lugar do ícone do lobo (cavalo salta e derruba peças).
 - [x] 30/12 Dono: cavalo do carregamento vai para a espera da análise (sem texto dos motores); outra animação na abertura do site.
+- [x] 30/12 18:53 Suave: orelha sem sombra, rei só com relevo leve; Fofo volta como estava; branco e marrom sai, entra Cereja (redondo, pérola e vinho)
