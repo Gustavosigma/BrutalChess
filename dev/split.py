@@ -3,6 +3,9 @@
 import re,hashlib,os
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 s=open(os.path.join(R,'dev/index.full.html')).read()
+# para antes de gerar se sobrou marcador de conflito de um merge
+c=[i for i,l in enumerate(s.split('\n'),1) if l.startswith(('<<<<<<< ','>>>>>>> '))]
+if c: raise SystemExit(f'ERRO: marcadores de conflito em dev/index.full.html, linhas {c[:8]}')
 ms=list(re.finditer(r'<script>(.*?)</script>',s,re.S));m=max(ms,key=lambda x:len(x.group(1)))
 js=m.group(1)
 assert len(js)>500000
