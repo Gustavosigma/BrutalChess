@@ -263,3 +263,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Modos: botão de convidar amigo pelo nick, sem link
 - [x] 30/12 Fim de partida limpo com medalhas animadas; painel da análise mais leve no PC
 - [x] 30/12: peças moles → opção "Pegada da peça" (Firme padrão, como Chess.com; Suave = antigo).
+- [x] 30/12 Revisão pronta: motor analisa durante a partida (menos Lichess) e Revisar abre direto

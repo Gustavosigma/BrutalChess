@@ -26,7 +26,7 @@ const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS 
  ok('revanche começa limpa',await ev("!PL.over&&PL.c.history().length===0&&!document.querySelector('.modalbg')"));
 
  await cpu(1);await partida(CURTA,'b');await ev('gameOver()');await espera(3500);
- await clica('^Revisão da partida');await espera(250);
+ /* sem a análise adiantada, para ainda haver andamento na tela */await ev('PRE.tick=()=>{};PRE.stop();EVC.clear();EVDB.get=async()=>null');await clica('^Revisão da partida');await espera(250);
  let texto='';for(let i=0;i<60&&!await ev('!!(AN.data&&AN.data.done)');i++){texto+=await p.evaluate(()=>document.querySelector('#anRun').textContent.match(/Posições avaliadas \d+ de \d+/)?.[0]||'');await espera(150)}
  ok('revisão mostra o andamento',/avaliadas [1-9]/.test(texto));
  await espera(1200);ok('gráfico do resumo aparece',await p.evaluate(()=>!!document.querySelector('.avs-g svg')));
