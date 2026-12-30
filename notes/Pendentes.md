@@ -319,4 +319,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Tabuleiro PC: padrão no tamanho do Chess.com, engrenagem (barra de tamanho, modo foco e opções), sem setas de lance, Desistir como os outros
 - [x] 30/12 18:09 Cavalo do Suave refeito pelo print do Chess.com (liso, duas orelhas, olho em gota); peças novas aparecem já na primeira abertura
 - [x] 30/12 Dono: cartaz varia cenas (peças; lobo só em uma de cada seis).
+- [x] 30/12 18:33 Suave: rei redesenhado e orelha do cavalo consertada; conjuntos novos Fofo (gordinho) e Torneio (fino, madeira)
 - [x] 30/12 Dono: boca do lobo cortada no cartaz (trocada a pose); achou o cartaz muito feio, esperando ele escolher o caminho.
