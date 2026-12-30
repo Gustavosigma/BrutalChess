@@ -1,0 +1,21 @@
+/* medidas em % da caixa: centro x, centro y, tamanho, giro */
+module.exports=({N,P})=>({
+exercito:P('wQ',50,58,84)+N('military-helmet',50,30,62,-4),
+canibal:P('wP',42,50,94)+N('fork-and-knife',72,58,62,8),
+atirador:P('wB',40,50,94)+N('bow-and-arrow',66,56,52,-45),
+peoes:P('wP',50,50,92)+N('boxing-glove',24,62,40,0,{fx:1})+N('boxing-glove',76,62,40),
+brigada:P('bN',66,46,76)+P('wQ',34,54,82),
+extincao:P('wR',38,50,86)+N('t-rex',70,64,58,0),
+atomico:P('wK',46,50,92)+N('bomb',72,68,50),
+pato:P('wR',50,62,74)+N('duck',50,24,46),
+nevoa:P('wN',50,46,92)+N('cloud',34,76,56)+N('cloud',72,80,48),
+crazy:N('parachute',51,43,78,14,{sem:[8,9,14,15,16,31,32,33]})+P('wN',49,76,46),
+escondida:P('wQ',50,50,96)+N('disguised-face',50,55,58,0,{so:[2,3,4,5,6,7,8,9,10,11]}),
+960:P('wR',42,48,90)+N('game-die',72,72,46,10),
+colina:N('mountain',50,68,66,0,{tira:[9,10,11,12,13,14,16]})+P('wK',50,33,62),
+xeques:P('bK',50,60,80)+N('high-voltage',18,34,36)+N('high-voltage',50,20,36)+N('high-voltage',82,34,36),
+corrida:P('wK',50,42,82,8)+N('running-shoe',34,78,36)+N('running-shoe',64,78,36),
+perde:P('wK',40,50,92)+N('white-flag',74,40,52),
+horda:P('wP',24,42,58)+P('wP',76,42,58)+P('wP',50,36,58)+P('wP',36,64,62)+P('wP',64,64,62),
+torpedo:N('rocket',50,60,78,45,{tira:[1,2,3]})+P('wP',44,34,58)
+})
