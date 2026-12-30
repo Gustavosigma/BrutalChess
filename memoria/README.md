@@ -35,6 +35,12 @@ CONFERENTE=<segredo> node memoria/conferir.js <endereço> [quantas]
 
 A rotina `.github/workflows/memoria.yml` faz isso de hora em hora, até 20 partidas por vez. Ela lê a senha do segredo `CONFERENTE` do repositório (Settings › Secrets and variables › Actions); sem o segredo, termina sem fazer nada. A fila é vista antes de instalar o navegador, então hora vazia custa segundos.
 
+## Análises da conta nos outros aparelhos (30/12)
+
+O Raio-X (`xr1`; `xl1` quando veio do motor leve do celular, que só vale se não houver `xr1`) e a revisão completa (`rv1`) de quem tem login sobem também numa versão que só a própria conta encontra: a configuração leva um resumo de `S.nk` (segredo sorteado, guardado só no progresso da conta) com os lances. O serviço não recebe o segredo nem consegue ligar uma partida à outra. Como só a conta acha o endereço, o celular usa na hora, sem conferência; o conferente ignora essas linhas porque filtra pela configuração. Código: `NUV` em `dev/index.full.html`. A subida é uma fila de cerca de 9 partidas por minuto (limite `GRAVAR`), com o app aberto.
+
 ## Testes
+
+`node tests/analysis/nuvem.js`: PC analisa, celular da mesma conta abre sem motor, outra conta não encontra.
 
 `node --test memoria/worker.test.mjs` (serviço) e `node tests/analysis/memoria.js` (app + serviço local; precisa do servidor em 8080).
