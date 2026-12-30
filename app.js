@@ -258,7 +258,7 @@ function ambStop(){if(!AMB.on)return;AMB.on=false;fadeTo(0,700,()=>{if(AMB.el&&!
 const ambSet=()=>{if(!AMB.el||!AMB.on)return;if(document.hidden)AMB.el.pause();else{AMB.el.play().catch(()=>{});clearInterval(AMB.fd);try{AMB.el.volume=ambVol()}catch(e){}}};
 document.addEventListener('visibilitychange',ambSet);
 function ambBtns(){$$('[data-amb]').forEach(b=>{b.classList.toggle('off',!S.set.amb);b.title=S.set.amb?'Música ligada':'Música desligada'});natSync()}
-const ambToggle=()=>{S.set.amb=!S.set.amb;save();if(S.set.amb)ambStart();else ambStop();ambBtns();toast(S.set.amb?'Música ligada':'Música desligada','Trocar faixa: Configurações › Sons e música','info')};
+const ambToggle=()=>{S.set.amb=!S.set.amb;save();if(S.set.amb)ambStart();else ambStop();ambBtns();toast(S.set.amb?'Música ligada':'Música desligada','Trocar faixa em Personalizar, aba Som','info')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-amb]'))ambToggle()});
 document.addEventListener('pointerdown',()=>{actx();preloadPack();setTimeout(ambStart,400);if(VS.pend&&performance.now()-(VS.pendAt||0)<6000){const h=VS.pend;setTimeout(()=>speak(h),150)}VS.pend=null;setTimeout(vPreload,300)},{once:true});
 
