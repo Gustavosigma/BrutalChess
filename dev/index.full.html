@@ -19578,10 +19578,10 @@ html body #botList .bpk.bcu{grid-column:1/-1}
 @media(min-width:901px){
  /* escolha do adversário ao lado do tabuleiro: capa na cor do grupo, lista que rola e o que decide a partida embaixo */
  /* mesmo tamanho e lugar da partida: ao começar, o tabuleiro não se mexe */
- html body[data-view=jogar]:not(.pm-on) #v-jogar.setup .play{--bw:min(calc(100dvh - 64px),calc(100vw - 652px - 2*clamp(24px,3vw,48px)),820px)!important;grid-template-columns:var(--bw) clamp(388px,calc(100vw - var(--bw) - 264px - 2*clamp(24px,3vw,48px)),430px)!important;justify-content:center;align-items:start;gap:24px;margin-top:calc((100dvh - max(var(--bw),min(100dvh - 36px,560px)))/2 - 30px)}
- html body:not(.pm-on) #v-jogar.setup .play>div:first-child{width:var(--bw)!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important}
- body:not(.pm-on) #v-jogar.setup .play>div:first-child>:is(#plTop,#plBot){display:none!important}
- body:not(.pm-on) #v-jogar.setup #playSetup{display:flex;flex-direction:column;height:max(var(--bw),min(calc(100dvh - 36px),560px));width:100%!important;max-width:none!important}
+ html body[data-view=jogar] #v-jogar.setup .play{--bw:min(calc(100dvh - 64px),calc(100vw - 652px - 2*clamp(24px,3vw,48px)),820px)!important;grid-template-columns:var(--bw) clamp(388px,calc(100vw - var(--bw) - 264px - 2*clamp(24px,3vw,48px)),430px)!important;justify-content:center;align-items:start;gap:24px;margin-top:calc((100dvh - max(var(--bw),min(100dvh - 36px,560px)))/2 - 30px)}
+ html body #v-jogar.setup .play>div:first-child{width:var(--bw)!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important}
+ body #v-jogar.setup .play>div:first-child>:is(#plTop,#plBot){display:none!important}
+ body #v-jogar.setup #playSetup{display:flex;flex-direction:column;height:max(var(--bw),min(calc(100dvh - 36px),560px));width:100%!important;max-width:none!important}
  body:not(.pm-on) #v-jogar.setup #playSetup>.card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:0!important}
  body:not(.pm-on) .setup #botStage{flex:none}
  html body:not(.pm-on) #v-jogar.setup #playSetup #botList#botList{flex:1!important;min-height:0!important;max-height:none!important;overflow:hidden auto!important;margin:0!important;padding:0 2px 16px 0!important;scrollbar-width:thin;scrollbar-color:#36414d transparent}
@@ -19607,7 +19607,7 @@ html body #botList .bpk.bcu{grid-column:1/-1}
  .setup #puxFoot .pf-mo span{display:none}.setup #puxFoot .pf-mo{width:42px;padding:0;justify-content:center}
  html body[data-view=jogar] .setup #playSetup>#pMode#pMode#pMode{height:auto!important;min-height:0!important;margin-bottom:12px!important}html body[data-view=jogar] .setup #pMode#pMode#pMode>button:not(.pmb){flex-direction:row!important;gap:8px!important;height:40px!important;min-height:0!important;font-size:14px!important}html body[data-view=jogar] .setup #pMode#pMode#pMode svg{width:18px!important;height:18px!important}
 }
-@media(min-width:901px) and (max-width:1200px){html body[data-view=jogar]:not(.pm-on) #v-jogar.setup .play{--bw:min(calc(100dvh - 64px),calc(100vw - 594px - 2*clamp(24px,3vw,48px)),820px)!important;grid-template-columns:var(--bw) 330px!important}html body .setup #botList .bpk.bvi:not(.bcu) .bt-p,html body .setup #botList .bpk.bt>.bt-p{width:62px;height:62px}}
+@media(min-width:901px) and (max-width:1200px){html body[data-view=jogar] #v-jogar.setup .play{--bw:min(calc(100dvh - 64px),calc(100vw - 594px - 2*clamp(24px,3vw,48px)),820px)!important;grid-template-columns:var(--bw) 330px!important}html body .setup #botList .bpk.bvi:not(.bcu) .bt-p,html body .setup #botList .bpk.bt>.bt-p{width:62px;height:62px}}
 @media(min-width:901px) and (max-height:700px){.setup .bh:not(.cus) .bh-cv{height:122px;grid-template-columns:112px minmax(0,1fr)}.setup .bh:not(.cus) .bh-p{width:112px;height:116px}}
 /* ===== Partida ===== */
 /* o que está acontecendo: abertura e ideia, depois fase e material */
@@ -19780,16 +19780,6 @@ html body .vaS .vaF{position:absolute;right:10px;top:8px;margin:0;background:#00
 .vaPk .vaPi{width:36px;height:36px;color:#e6c4fb}.vaPk b{font:650 14.5px/1.25 var(--font)}.vaPk>i{grid-column:1/-1;height:4px;border-radius:2px;background:#b06ad8;transform-origin:0 50%}.vaPk .btn{grid-row:1;grid-column:3;margin:0;height:38px;padding:0 12px;background:#ffffff1f;color:#fff;border:0}.vaPk>b:only-child{grid-column:1/-1;text-align:center}
 /* suas peças: os reis do tabuleiro no lugar dos quadrados */
 html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-radius:0;background:none;box-shadow:none}.rk u{position:absolute;inset:0;background-size:100% 100%}.mux-k.r .rk u:first-child{clip-path:inset(0 50% 0 0)}.mux-k.r .rk u:last-child{clip-path:inset(0 0 0 50%)}.rk u[data-p=bK]{filter:drop-shadow(0 0 .7px #cfd6df) drop-shadow(0 0 .7px #cfd6df)}
-/* capa do adversário no PC: nome inteiro, retrato maior e a frase como fala */
-@media(min-width:901px){
- .setup .bh:not(.cus) .bh-cv{grid-template-columns:158px minmax(0,1fr)!important;gap:12px;height:178px!important;padding:0 14px 0 4px!important}
- .setup .bh:not(.cus) .bh-p{width:158px!important;height:170px!important}
- .setup .bh:not(.cus) .bh-n.bh-n{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:6px 9px;padding:0}.setup .bh:not(.cus) .bh-n .bh-t{display:contents}
- .setup .bh:not(.cus) .bh-n .bh-t>b{flex:0 0 100%;box-sizing:border-box;padding-right:30px;font-size:23px;line-height:1.08;white-space:normal;overflow:visible;text-wrap:balance}
- .setup .bh:not(.cus) .bh-n .bh-e{margin:0;font:700 15px/1.2 var(--font);color:#fff}.setup .bh:not(.cus) .bh-n small.bh-s{margin:0;font:500 14px/1.2 var(--font)}
- .setup .bh:not(.cus) .bh-say{margin:10px 0 0;padding:0;font:500 14.5px/1.38 var(--font)}
-}
-@media(min-width:901px) and (min-height:860px){.setup .bh:not(.cus) .bh-f{display:grid;padding:13px 4px 12px;border:0}}
 /* ===== painel de puzzles no PC: fase ilustrada, vez em destaque, números grandes ===== */
 #pzModes button>svg{display:none}
 @media(max-width:900px){#pcSw i{display:none}}
@@ -19837,10 +19827,8 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
  body:is([data-view=analise],[data-view=minigames],[data-view=jogar],[data-view=damas]):not(.cockpit) main{padding-bottom:24px!important}
  #v-jogar.setup #kbMv:not(:focus-within){top:0!important}
  /* Online e Amigos: mesmo tabuleiro e mesma altura de painel da aba Bots */
- html body.pm-on[data-view=jogar] #v-jogar.setup .play.play{--bw:min(calc(100dvh - 232px),calc(100vw - 652px - 2*clamp(24px,3vw,48px)),820px)!important;grid-template-columns:var(--bw) clamp(388px,calc(100vw - var(--bw) - 264px - 2*clamp(24px,3vw,48px)),430px)!important;justify-content:center;align-items:start;gap:24px}
- html body.pm-on[data-view=jogar] #v-jogar.setup .play>div:first-child{width:var(--bw)!important;max-width:none!important}
- html body.pm-on[data-view=jogar] #v-jogar.setup #playSetup{min-height:0!important;height:max(calc(var(--bw) + 143px),560px);max-height:calc(100dvh - 54px);overflow:hidden auto;scrollbar-width:thin}
  html body.pm-on[data-view=jogar] #v-jogar.setup .side{min-height:0!important;height:auto!important}
+ html body.pm-on[data-view=jogar] #v-jogar.setup #playSetup{overflow:hidden auto;scrollbar-width:thin}
  /* Damas e minigames: o tabuleiro usa a altura da janela; painel ao lado, sem esticar */
  html body :is(#v-damas,#mgRun) .play.play{--bw:min(calc(100dvh - 190px),calc(100vw - 624px - 2*clamp(24px,3vw,48px)),820px);grid-template-columns:var(--bw) minmax(300px,430px);justify-content:center}
  #v-damas .dmwrap .dboard{width:100%}
@@ -19855,9 +19843,6 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
  body.pzcc #v-puzzles:not(.trail) #pcAct>button:only-child{grid-column:1/-1!important;width:100%!important}
  /* Torneio com amigos: campos em largura de leitura */
  #v-torneios #frBox{max-width:640px}
-}
-@media(min-width:901px) and (max-width:1200px){
- html body.pm-on[data-view=jogar] #v-jogar.setup .play.play{--bw:min(calc(100dvh - 232px),calc(100vw - 594px - 2*clamp(24px,3vw,48px)),820px)!important;grid-template-columns:var(--bw) 330px!important}
 }
 /* janela estreita com menu lateral */
 @media(min-width:901px) and (max-width:1100px){
@@ -19882,6 +19867,25 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
  body.pzcc #v-puzzles:not(.trail) .play{min-height:calc(100dvh - 94px);align-content:center!important;justify-content:center}
  body.pzcc #v-puzzles.trail{min-height:calc(100dvh - 94px);display:flex!important;flex-direction:column;justify-content:center}
  body.pzcc #v-puzzles.trail #pzTrail{width:100%}
- html body:is(.pm-on)[data-view=jogar] #v-jogar.setup .play.play,html body #mgRun .play.play{min-height:calc(100dvh - 56px);align-content:center}
+ html body #mgRun .play.play{min-height:calc(100dvh - 56px);align-content:center}
+}
+/* ===== PC: escolha do bot mais leve. Capa baixa, lista com o espaço que sobra ===== */
+@media(min-width:901px){
+ html body .setup .bh:not(.cus) .bh-cv{height:92px;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:0 12px;background:#1b222b}
+ html body .setup .bh:not(.cus) .bh-p{align-self:center;width:76px;height:76px;border-radius:50%;background:color-mix(in srgb,var(--rb,#566473) 70%,#0b0e12);overflow:hidden}
+ html body .setup .bh .bh-n .bh-t>b{font-size:18px;white-space:normal}
+ html body .setup .bh:not(.cus) .bh-n.bh-n{display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:center;align-items:baseline;gap:2px 8px;padding:0 30px 0 0}html body .setup .bh:not(.cus) .bh-n :is(.bh-e,small.bh-s){margin:0;font:600 13.5px/1.3 var(--font)}html body .setup .bh:not(.cus) .bh-n .bh-t{display:contents}
+ html body .setup .bh:not(.cus) .bh-n .bh-t>b{flex:0 0 100%}
+ html body .setup .bh:not(.cus) .bh-say{font-size:13.5px!important;line-height:1.35;background:none!important;border:0!important;box-shadow:none!important;padding:3px 0 0!important;margin:0!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ html body .setup #botList .bs-h{padding:14px 0 8px!important}
+ html body .setup #botList .bs-h h2{font-size:14px!important}
+ html body .setup #botList .bs-h :is(small,span){font-size:12px}
+ html body .setup #botList :is(.bs-g,.bv-g){grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px 4px!important}
+ html body .setup #botList .bpk.bvi:not(.bcu),html body .setup #botList .bpk.bt{gap:5px}
+ html body .setup #botList .bpk.bvi:not(.bcu) .bt-p,html body .setup #botList .bpk.bt>.bt-p{width:56px;height:56px}
+ html body .setup #botList .bpk b,html body .setup #botList .bpk b i{font-size:13px}
+ html body .setup #botList .bpk small,html body .setup #botList .bvi .bv-t .bv-c{font-size:12px}
+ html body:not(.pm-on) .setup #puxFoot#puxFoot#puxFoot{padding:10px 0 12px!important}
+ html body[data-view=jogar] .setup #pMode#pMode#pMode>button:not(.pmb){height:34px!important;font-size:13px!important}
 }
 </style>
