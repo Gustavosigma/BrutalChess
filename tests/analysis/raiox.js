@@ -39,7 +39,7 @@ const J=n=>({json:n,headers:{'access-control-allow-origin':'*'}});
   await p.click('#anDeep');await p.waitForFunction(()=>window.__ev("AN.data&&AN.data.done&&!AN.data.raiox"),null,{timeout:90000});ok(n+' aprofundar roda a análise completa',!await tx('#anDeep'));
   await p.click('#anNew').catch(()=>ev("$('#anNew').click()"));await ev("setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=true;renderXray(S.xray)");await p.waitForTimeout(300);
   await p.click('#xPin');ok(n+' mostrar no perfil',await ev("S.xpin==='chesscom:fulano'"));
-  await p.click('#xVolta');await p.waitForTimeout(200);ok(n+' voltar mostra a conta salva',/Fulano/.test(await tx('#xAccs [data-xacc]')));ok(n+' contas cabem',!await cabe(),await cabe());
+  await p.click('#xVolta');await p.waitForTimeout(200);ok(n+' voltar mostra a conta salva',/Fulano/.test(await tx('#xAccs [data-xacc]')));ok(n+' porcentagem da conta diz que é precisão',/\d+%\s*precisão/.test(await tx('#xAccs [data-xacc]')),await tx('#xAccs [data-xacc]'));ok(n+' contas cabem',!await cabe(),await cabe());
   await p.click('#xAccs [data-xacc]');await p.waitForTimeout(300);await p.click('#xGames .avh');await p.waitForFunction(()=>window.__ev('!!(AN.data)'),null,{timeout:30000});ok(n+' tocar numa partida abre a análise',await ev("!$('#anRun').hidden"));
   ok(n+' sem erros',!erros.length,erros[0]);await c.close()}));
  await b.close();process.exit(falhas?1:0)})();
