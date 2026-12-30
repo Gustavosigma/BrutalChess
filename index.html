@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="ae94543610"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="ce6dca7c31"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -2334,6 +2334,7 @@ body.cbg .rail{background:rgba(10,12,16,.94)!important}
 /* arrasto: levanta com sombra curta, sem escala ao pousar */
 .bd .pc.drag{filter:drop-shadow(0 1.1cqw .8cqw rgba(0,0,0,.38))}
 @media (pointer:coarse){.bd .pc.drag{filter:drop-shadow(0 1.6cqw 1cqw rgba(0,0,0,.34))}}
+.bd.firme .pc.drag{filter:none}.bd.firme.dragging .hx.hov{background:none;box-shadow:inset 0 0 0 .6cqw rgba(255,255,255,.72)}
 /* promoção em coluna, na casa de destino (estilo Chess.com/Lichess) */
 .promo.pcol{display:block;background:rgba(10,10,12,.46);animation:pin .12s}
 .promo.pcol>div{position:absolute;left:calc(var(--px,0)*12.5%);top:0;width:12.5%;flex-direction:column;gap:0;padding:0;border-radius:1.4cqw;overflow:hidden;background:#f4f1ea;box-shadow:0 1.6cqw 4cqw rgba(0,0,0,.55),0 0 0 .25cqw rgba(255,255,255,.9);animation:apDrop .18s var(--ez,ease-out)}
@@ -8420,7 +8421,7 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=785ab958"></script>
+<script src="app.js?v=2d6cc9c9"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
