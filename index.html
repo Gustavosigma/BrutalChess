@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="4a762f0949"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="88bf8b8399"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -3113,7 +3113,6 @@ body #toasts .toast.tgo{animation:anvTout .3s ease forwards!important}
 .a2th{position:relative;display:block;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff12;transition:box-shadow .15s,transform .15s var(--ez,ease)}
 .a2grid button:hover .a2th{transform:translateY(-2px)}
 .fxtela{position:absolute;width:37.5%;height:37.5%;pointer-events:none;z-index:8}
-.a2cmb{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 3px 8px;margin:0 -3px;scrollbar-width:thin}.a2cmb button{flex:0 0 132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:7px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:#c8d0da;font:700 12px/1.2 var(--font);-webkit-tap-highlight-color:transparent}.a2cmb .a2th{display:block;width:132px;height:99px;border-radius:10px;background-size:cover}@media(min-width:700px){.a2cmb{flex-wrap:wrap;overflow:visible}}.a2cmb button.on{color:#fff}.a2cmb button.on .a2th{box-shadow:0 0 0 3px #ff6a2b}
 .a2grid button.on{color:#fff}
 .a2grid button.on .a2th{box-shadow:0 0 0 2px #ff6a2b,0 6px 18px -6px #ff6a2b88}
 .a2grid button.on .a2th::after{content:"";position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:#ff6a2b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 2px 6px #0007;z-index:2}
@@ -5751,7 +5750,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
    <div class="grid g3" id="legGrid" style="margin-bottom:20px"></div>
    <div class="grid g2">
     <div class="card"><h2><svg class="i" data-i="trophy" style="color:var(--gold)"></svg>Torneios em andamento</h2><div class="list" id="bcList"><p class="mut small" style="margin:0">Carregando…</p></div></div>
-    <div class="card" style="grid-column:1/-1"><h2><svg class="i" data-i="search" style="color:#7fa650"></svg>Jogadores do Chess.com</h2><div class="row" style="gap:8px;margin-bottom:10px"><input type="text" id="ccU" placeholder="nome de usuário (ex.: hikaru, magnuscarlsen)" style="flex:1;min-width:160px"><button class="btn pri" id="ccGo">Buscar</button></div><div class="row" style="gap:6px;margin-bottom:10px"><button class="btn sm ghost" data-ccf="magnuscarlsen">Magnus</button><button class="btn sm ghost" data-ccf="hikaru">Hikaru</button><button class="btn sm ghost" data-ccf="gothamchess">GothamChess</button><button class="btn sm ghost" data-ccf="firouzja2003">Alireza</button><button class="btn sm ghost" data-ccf="fabianocaruana">Caruana</button><button class="btn sm ghost" data-ccf="rafaelleitao">Rafael Leitão</button></div><div id="ccOut"></div></div>
+    <div class="card" style="grid-column:1/-1"><h2><svg class="i" data-i="search" style="color:#7fa650"></svg>Jogadores do Chess.com</h2><div class="row" style="gap:8px;margin-bottom:10px"><input type="text" id="ccU" placeholder="Usuário" style="flex:1;min-width:160px"><button class="btn pri" id="ccGo">Buscar</button></div><div class="row" style="gap:6px;margin-bottom:10px"><button class="btn sm ghost" data-ccf="magnuscarlsen">Magnus</button><button class="btn sm ghost" data-ccf="hikaru">Hikaru</button><button class="btn sm ghost" data-ccf="gothamchess">GothamChess</button><button class="btn sm ghost" data-ccf="firouzja2003">Alireza</button><button class="btn sm ghost" data-ccf="fabianocaruana">Caruana</button><button class="btn sm ghost" data-ccf="rafaelleitao">Rafael Leitão</button></div><div id="ccOut"></div></div>
    </div>
   </section>
 
@@ -5772,7 +5771,6 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
        <button class="btn pri lg wide" id="dmGo">Jogar</button>
       </div>
       <div class="card"><div class="row between" style="margin-bottom:8px"><h2 style="margin:0"><svg class="i" data-i="graduation-cap"></svg>Aulas de damas</h2><span class="small mut" id="dmLesN"></span></div><div class="list" id="dmLes"></div></div>
-      <div class="card"><h2>Regras rápidas</h2><p class="small mut" style="margin:0">Peças andam uma casa na diagonal para a frente e capturam para frente e para trás. Chegou na última fileira, vira dama e anda quantas casas quiser. Se puder capturar, é obrigatório. <b>Lei da maioria:</b> se mais de uma captura for possível, vale a que come mais peças.</p></div>
      </div>
      <div id="dmLive" hidden>
       <div class="card"><div class="row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start" id="dmLiveWho"></div><div id="dmInfo" class="small" style="margin-top:10px"></div></div>
@@ -6504,7 +6502,7 @@ html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pc
 .fc-r em{width:20px;text-align:center;font:700 15px/1 var(--wm);color:#9aa5b4}.fc-r:nth-of-type(1) em{color:#f4b73a}.fc-r strong{font:700 18px/1 var(--wm);font-variant-numeric:tabular-nums}.fc-r.eu{background:#ffffff0a;border-radius:10px}
 .fc-e{margin:18px 2px;font:500 14px/1.5 var(--font);color:#9aa5b4}
 .fc-h{margin:16px 2px 0;font:700 15px/1.3 var(--wm);color:#eef1f5;text-transform:none;letter-spacing:-.01em}
-.mdD{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0 0 22px;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer}.mdD i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--c)}.mdD i svg{width:42px;height:42px}.mdD span{flex:1;min-width:0}.mdD b{display:block;font:700 16px/1.3 var(--wm)}.mdD small{display:block;margin-top:2px;font:500 13.5px/1.35 var(--font);color:#9aa5b4}.mdD em{flex:none;color:#9aa5b4;display:grid}.mdD em svg{width:20px;height:20px}
+.mdD{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0 0 22px;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer}.mdD i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#1a222b}.mdD i svg{width:32px;height:32px}.mdD span{flex:1;min-width:0}.mdD b{display:block;font:700 16px/1.3 var(--wm)}.mdD small{display:block;margin-top:2px;font:500 13.5px/1.35 var(--font);color:#9aa5b4}.mdD em{flex:none;color:#9aa5b4;display:grid}.mdD em svg{width:20px;height:20px}
 .vaAf{display:flex;gap:8px;margin:0 0 10px}.vaAf input{flex:1;min-width:0;height:48px;padding:0 12px;border:0;border-radius:10px;background:#262f3b;color:#fff;font:600 16px var(--font)}.vaAf .btn{min-height:48px}.vaAl{display:grid;gap:6px;max-height:40dvh;overflow-y:auto;margin:8px 0 12px}.vaAl button{display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 14px;border:0;border-radius:10px;background:#262f3b;color:#fff;text-align:left;cursor:pointer}.vaAl span{flex:1;min-width:0}.vaAl b,.vaAl small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vaAl small{color:#8a93a6}.vaAl i{font-style:normal;font-weight:700;color:var(--br)}.vaAl button:disabled,.vaAf .btn:disabled{opacity:.45}
 .am-pf .vaP{margin:14px 0 4px}.fc-va{display:flex;align-items:center;gap:12px;margin:12px 0 16px;font:600 15px/1.3 var(--font)}.fc-va select{flex:1;min-width:0;height:48px;padding:0 12px;border:0;border-radius:10px;background:#262f3b;color:#fff;font:600 16px/1 var(--font)}
 .fc-tc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}.fc-tc button{min-height:58px;border:0;border-radius:10px;background:#262f3b;color:#fff;cursor:pointer}.fc-tc b{display:block;font:700 17px/1.2 var(--wm)}.fc-tc small{font:500 13px/1.4 var(--font);color:#9aa5b4}
@@ -8305,7 +8303,7 @@ html body #pResign#pResign#pResign{transition:none!important}
  html body.cockpit[data-lay=game] #playLive #liveRow #pResign#pResign#pResign svg{width:20px!important;height:20px!important;margin:0!important}
  html body.cockpit[data-lay=game] #playLive #liveRow #pResign#pResign#pResign:hover{background:#ffffff12!important}}
 /* modos criativos */
-.vaIc{display:block;width:100%;height:100%;overflow:visible}.vaIc svg{overflow:hidden}.vaIc:is([data-k='?'],[data-k=raio]) path{fill:currentColor}
+.vaIc{display:block;width:100%;height:100%;overflow:visible}.vaIc{fill:#efe8db}.vaIc[data-k='?'],.vaIc[data-k=raio] path{fill:currentColor}
 .vai{animation:viU .42s cubic-bezier(.3,.7,.3,1)}@keyframes viU{45%{transform:translateY(-5px)}}
 @media(min-height:700px){.vaS .vaH{position:sticky;top:0;z-index:9}.vaS .vaC{scroll-margin:270px 0 90px}}
 html body .modal.sheet.vaS{padding:0 0 calc(14px + env(safe-area-inset-bottom,0px))!important;overflow-x:hidden;background:#12181f}
@@ -8316,21 +8314,21 @@ html body .modal.sheet.vaS{padding:0 0 calc(14px + env(safe-area-inset-bottom,0p
 .vaPc,.vaVo{position:absolute;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}.vaPc{left:0;top:0;width:20%;height:20%}.vaVo{z-index:7;will-change:transform,opacity}
 .vaCv{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 html body .vaS .vaF{position:absolute;right:10px;top:8px;margin:0;background:#0003;border:0;color:#fff}
-.vaG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px;padding:14px 14px 10px}
-.vaC{position:relative;display:flex;align-items:flex-start;height:112px;padding:10px 11px;border:0;border-radius:14px;background:var(--c);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 62%,#000);color:#fff;text-align:left;cursor:pointer;transition:transform .12s,box-shadow .12s}.vaC>svg{position:absolute;right:10px;bottom:9px;width:56px;height:56px}
-.vaC>span:last-child{display:block;font:700 14px/1.15 var(--wm);letter-spacing:-.01em;text-wrap:balance}
-.vaG h3{grid-column:1/-1;margin:8px 0 0;font:700 15px/1.2 var(--wm);color:#fff}.vaG h3:first-child{margin-top:0}.vaC.on{box-shadow:0 0 0 2px #12181f,0 0 0 4px #ffe9c2}.vaC:active{transform:translateY(3px)}
+.vaG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 14px 10px}
+.vaC,.on2-mg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0;height:104px;padding:4px 5px 0;border:0;border-radius:12px;background:#1a222b;color:#e8edf3;text-align:center;cursor:pointer;transition:transform .12s,background .15s}.vaC>svg,.on2-mg svg{flex:none;width:44px;height:44px}
+.vaC>span:last-child,.on2-mg button>span{display:block;max-width:100%;font:600 13px/16px var(--font);letter-spacing:-.01em;text-wrap:balance}@media(hover:hover){.vaC:hover,.on2-mg button:hover{background:#222c37}}
+.vaG h3{grid-column:1/-1;margin:8px 0 0;font:700 15px/1.2 var(--wm);color:#fff}.vaG h3:first-child{margin-top:0}.vaC.on{background:#25303b;box-shadow:inset 0 0 0 2px #efe8db}.vaC:active,.on2-mg button:active{transform:scale(.97)}
 .vaSp{--d:#93a4ba}.vaSp svg{width:26px;height:26px;flex:none}.vaMao{display:flex;gap:2px;margin-left:auto;flex:none}.vaMao button{position:relative;width:36px;height:40px;padding:0;border:0;border-radius:8px;background:none;touch-action:none;cursor:default}.vaMao.vez button:enabled{background:#ffffff14;cursor:grab}.vaMao button:disabled i{opacity:.16}.vaMao[data-c=b] button:enabled{background:#8794a0}.vaMao[data-c=b] button:disabled i{filter:invert(1)}.vaMao button.on{background:#f2b632!important}.vaMao i{display:block;width:32px;height:32px;margin:4px auto;background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none}.vaMao b{position:absolute;right:0;bottom:0;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#f6eedd;color:#1b1f24;font-weight:800;font-size:11px;line-height:16px;text-align:center}.zh .nm{min-width:0;overflow:hidden;text-overflow:ellipsis}.zh .nm:has(.vaMao)>small{display:none}.nm .vaMao{margin:3px 0 0}.nm .vaMao button{width:30px;height:30px}.adv .nm .vaMao{gap:0}.adv .nm .vaMao button{width:27px}.adv .nm .vaMao i{width:25px;height:25px;margin:2px auto}.nm .vaMao button::before{content:"";position:absolute;inset:-4px 0 -8px}.nm .vaMao i{width:27px;height:27px;margin:1px auto}@media(max-width:480px){html body:not(#_a):not(#_b) .zh.zh .nm:has(.vaMao){flex-direction:column!important;align-items:flex-start!important;gap:0!important;font-size:13px!important;line-height:1.1}html body:not(#_a):not(#_b) .zh .bubble:not(.netbub){display:none!important}.nm .vaMao button{width:34px}}.zh .captured,.zh .tyslot{display:none!important}.vaMg{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;background-size:contain;background-position:center;background-repeat:no-repeat}
-.vaPt{position:absolute;left:0;top:0;z-index:6;pointer-events:none;transition:transform .26s cubic-bezier(.45,0,.2,1)}.vaPt svg{display:block;width:84%;height:84%;margin:8%;overflow:visible}.vaPt path{fill:#f2c14b;stroke:#2a1f0a;stroke-width:22;paint-order:stroke;stroke-linejoin:round}.vaPo{cursor:pointer}.vaPd{position:absolute!important;bottom:auto!important;right:auto!important;transform:translateX(-50%);z-index:30;white-space:nowrap;margin:0!important;display:flex!important;gap:14px!important;padding:7px 8px 7px 15px!important;background:#28313b!important}@media(max-width:480px){.vaG{gap:12px 8px!important;padding-left:10px!important;padding-right:10px!important}.vaC>span:last-child{font-size:13px!important}}
+.vaPt{position:absolute;left:0;top:0;z-index:6;pointer-events:none;transition:transform .26s cubic-bezier(.45,0,.2,1)}.vaPt svg{display:block;width:84%;height:84%;margin:8%;overflow:visible}.vaPt path{fill:#f2c14b;stroke:#2a1f0a;stroke-width:22;paint-order:stroke;stroke-linejoin:round}.vaPo{cursor:pointer}.vaPd{position:absolute!important;bottom:auto!important;right:auto!important;transform:translateX(-50%);z-index:30;white-space:nowrap;margin:0!important;display:flex!important;gap:14px!important;padding:7px 8px 7px 15px!important;background:#28313b!important}@media(max-width:480px){.vaG{gap:8px!important;padding-left:10px!important;padding-right:10px!important}}@media(max-width:350px){.vaC>span:last-child,.on2-mg button>span{font-size:12px}}
 .vaNv{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);pointer-events:none}.vaNv b{background:#262e37;opacity:0;transition:opacity .22s}.vaNv b.on{opacity:.9}
 .vaGo[hidden]{display:none!important}.vaGo.vaNi{grid-template-columns:1fr 1fr 1fr 50px}.vaGo{display:grid;grid-template-columns:1.35fr .8fr 1.15fr 50px;gap:8px;padding:10px 14px 0}.vaGo .btn{justify-content:center;margin:0;height:50px;padding:0 6px;white-space:nowrap;font-size:15.5px}
 @media(prefers-reduced-motion:no-preference){html:not(.noanim) .vaC{animation:vaIn .34s cubic-bezier(.2,.8,.3,1) calc(60ms + var(--n)*28ms) backwards}}@keyframes vaIn{0%{opacity:0;transform:translateY(16px) scale(.92)}}
-@media(min-width:701px) and (min-height:521px) and (max-height:760px){html body .vaS .vaH{padding:14px 20px 12px;grid-template-columns:minmax(0,1fr) min(30%,27vh)}html body .vaS .vaM{margin-top:12px}.vaS .vaG{padding-top:10px}.vaS .vaC{height:98px}.vaS .vaC>svg{width:50px;height:50px}}
+@media(min-width:701px) and (min-height:521px) and (max-height:760px){html body .vaS .vaH{padding:14px 20px 12px;grid-template-columns:minmax(0,1fr) min(30%,27vh)}html body .vaS .vaM{margin-top:12px}.vaS .vaG{padding-top:10px}html body .vaS .vaC{height:100px;padding-top:12px;gap:7px}.vaS .vaC>svg{width:40px;height:40px}}
 .vaGo{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom,0px));z-index:8;background:#12181f;padding-bottom:10px}
-@media(max-height:640px){.vaH{grid-template-columns:minmax(0,1fr) 38%;padding:12px 14px}.vaC{height:92px}.vaC>svg{width:44px;height:44px}}
-@media(max-height:600px) and (orientation:portrait){.vaC{height:86px}.vaC>svg{width:40px;height:40px}}
+@media(max-height:640px){.vaH{grid-template-columns:minmax(0,1fr) 38%;padding:12px 14px}.vaC{height:88px;gap:6px}.vaC>svg{width:38px;height:38px}}
+@media(max-height:600px) and (orientation:portrait){.vaC{height:82px;gap:4px}.vaC>svg{width:32px;height:32px}}
 @media(max-width:380px){.vaGo .btn{font-size:14px}}
-@media(min-width:701px) and (min-height:521px){.modalbg:has(>.modal.vaS){place-items:center}html body .modal.sheet.vaS{border-radius:16px!important;max-width:680px}.vaG{grid-template-columns:repeat(6,minmax(0,1fr))}.vaH{padding:22px 24px 20px;gap:24px;grid-template-columns:minmax(0,1fr) min(34%,25vh)}.vaT h2{font-size:30px!important}.vaT p{font-size:15.5px}.vaG{padding:18px 20px 8px;gap:12px}.vaC{height:112px}.vaC>span:last-child{font-size:13.5px}.vaGo{padding:12px 20px 6px}}
+@media(min-width:701px) and (min-height:521px){.modalbg:has(>.modal.vaS){place-items:center}html body .modal.sheet.vaS{border-radius:16px!important;max-width:680px}.vaG{grid-template-columns:repeat(6,minmax(0,1fr))}.vaH{padding:22px 24px 20px;gap:24px;grid-template-columns:minmax(0,1fr) min(34%,25vh)}.vaT h2{font-size:30px!important}.vaT p{font-size:15.5px}.vaG{padding:18px 20px 8px;gap:8px}.vaC{height:112px;justify-content:flex-start;padding-top:17px}.vaGo{padding:12px 20px 6px}}
 @media(max-height:520px) and (orientation:landscape){html body .modal.sheet.vaS{max-width:720px;height:96dvh;max-height:96dvh;overflow:hidden;display:grid;grid-template:minmax(0,1fr) auto/38% 1fr;padding:0!important}.vaH{grid-row:1/3;grid-template-columns:1fr;align-content:start;gap:8px}.vaM{margin:0;width:min(100%,44vh)}.vaT p{font-size:12.5px}.vaH{overflow:auto}.vaG{overflow-y:auto;align-content:start;grid-template-columns:repeat(4,minmax(0,1fr))}.vaC{scroll-margin:12px}.vaC>span:last-child{font-size:12.5px}.vaGo{padding:0 14px 12px}.vaS .vaF{right:8px}}
 .vaP{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14px}.vaP .vaIc{flex:none;width:22px;height:22px}.vaP small{color:var(--mut)}
 .sit>.vaIc{flex:none;width:26px;height:26px}
@@ -8480,16 +8478,16 @@ html body .modal #goNx{background:var(--ac-pri,#d4451f)!important;border-color:t
  html body #v-torneios .ia-pv .bp.ia-e i{background:#2a333f}
  html body #v-torneios .ia-pv .bme .bp:first-child{background:#d4451f2e;border-radius:7px}
 }
+/* Personalizado: nome inteiro ao lado da força */
+.setup .bh.cus .bh-n .bh-t{gap:8px!important}.setup .bh.cus .bh-n .bh-t>b{flex:none!important;overflow:visible!important;font-size:18px!important;letter-spacing:-.02em!important}.setup .bh.cus .bh-n .bh-e{margin:0!important;font-size:15px!important}
+@media(min-width:901px){.setup #botList .bcu .bv-t b{overflow:visible!important;font-size:12px!important;letter-spacing:-.03em}}@media(min-width:901px) and (max-width:1200px){.setup .bh.cus .bh-n .bh-t{flex-wrap:wrap;gap:0 8px!important}.setup .bh.cus .bh-n .bh-t>b{font-size:15.5px!important}.setup #botList .bcu .bv-t b{font-size:11px!important;margin:0 -4px}}
 /* ===== Jogar Online: modos à vista ===== */
 html body #playSetup>#pMode#pMode{flex-shrink:0}
 body.pm-on #playSetup>*{flex-shrink:0}
 .on2-mh{display:flex;align-items:center;justify-content:space-between;margin-top:6px}.on2-mh h3{margin:0;font:700 15px/1.2 var(--wm)}
 html body .on2-mh .on2-all{width:auto;height:30px;padding:0 4px;border:0!important;color:var(--mut);font-size:13px}
-.on2-mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin-bottom:14px}
-.on2-mg button{position:relative;height:104px;padding:10px 11px;border:0;border-radius:14px;background:var(--c);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 62%,#000);color:#fff;font:700 13px/1.15 var(--wm);letter-spacing:-.01em;text-align:left;text-wrap:balance;display:flex;align-items:flex-start;cursor:pointer;transition:transform .12s}
-.on2-mg button:active{transform:scale(.97)}@media(hover:hover){.on2-mg button:hover{transform:translateY(-2px)}}
-.on2-mg .vaIc{position:absolute;right:9px;bottom:8px;width:52px;height:52px}
-@media(max-height:700px){.on2-mg button{height:86px}.on2-mg .vaIc{width:40px;height:40px}}
+.on2-mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media(max-height:700px){.on2-mg button{height:88px;gap:6px}.on2-mg svg{width:38px;height:38px}}
 .bc-profile-match{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid #ffffff1f;border-radius:12px}.bc-profile-match b{display:block}.bc-profile-match small{color:var(--mut)}
 /* ===== Bots: Personalizado na mesma fila no PC, topo que não pula, abertura do bot ===== */
 @media(min-width:901px){
@@ -8583,9 +8581,34 @@ html #v-puzzles.venter.venter,html #v-puzzles.venter.venter>*{animation:none!imp
 }
 @media(min-width:981px) and (max-height:900px){html body #v-puzzles .side #pcStats .bc-pz-trend{display:none}html body #v-puzzles .side #pcHist{margin-top:14px}html body.pzcc #v-puzzles .side .pcOpt{padding-top:6px;margin-bottom:6px}}
 </style>
+<style id="hz-limpo">
+/* celular: menos coisa na tela (30/12) */
+@media(max-width:900px){
+ #mtop #mLvl{display:none!important}
+ #mtop #mFz.zero{display:none!important}
+ body #aiBtn{display:none!important}
+ #mgGrid.mgcards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px 12px!important;border:0!important}
+ #mgGrid .mgk{display:flex!important;flex-direction:column;gap:8px!important;padding:0!important;border:0!important;background:none!important}
+ #mgGrid .mgk .mgd{width:100%!important;height:auto!important;aspect-ratio:1}
+ #mgGrid .mgk-b{text-align:center;width:100%}#mgGrid .mgk-b p,#mgGrid .mgk-f .mgmeds{display:none!important}
+ #mgGrid .mgk-b h3{font-size:14px!important;margin:0!important;text-wrap:balance}
+ #mgGrid .mgk-f{justify-content:center;margin-top:3px!important;font-size:12.5px}
+ #mgTop .mgday{border:0!important}
+ #v-assistir .card:not(.legend){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+ #v-assistir .tvboard{grid-template-columns:22px minmax(0,1fr)!important}#v-assistir .tvbar{width:22px!important}#v-assistir #tvEvN{width:100%!important;font-size:10px!important;letter-spacing:-.03em}
+ #arGrid .arv>:is(.mgd,.mini,.dmart),#arGrid .arv #ar960{width:76px!important;height:76px!important}
+ #v-damas #dmSetup>.card:last-child .li{background:none!important;border:0!important;border-bottom:1px solid #ffffff14!important;border-radius:0!important;padding:12px 0!important;margin:0!important}
+ #arGrid .art em{display:none!important}
+ #arGrid .arc .arv{background:none!important}
+ #dmStage,#dmLes .small{display:none!important}#dmLes br{display:none}
+ .onm .onentry .oncard>span:not(.oi)>span{display:none!important}
+ .onm .onentry .oncard{align-items:center!important}
+ .onm .onentry .oi{border:0!important;background:none!important;color:#aeb7c2!important}
+}
+</style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=e5b52b25"></script>
+<script src="app.js?v=f8c1ce5a"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
