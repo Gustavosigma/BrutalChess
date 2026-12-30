@@ -316,3 +316,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 18:23 Peças: Suave anterior de volta, com ajustes leves no jeito do print (sem enfeite); o redesenhado vira Entalhado, com a cara do cavalo refeita
 - [x] 30/12 Dono: cartaz da Início pequeno, com cena de fundo e frases sigma da internet (o de antes: simples, sem graça, gigante).
 - [x] 30/12 Tabuleiro PC: padrão no tamanho do Chess.com, engrenagem (barra de tamanho, modo foco e opções), sem setas de lance, Desistir como os outros
+- [x] 30/12 18:09 Cavalo do Suave refeito pelo print do Chess.com (liso, duas orelhas, olho em gota); peças novas aparecem já na primeira abertura
