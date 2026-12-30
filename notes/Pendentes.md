@@ -322,3 +322,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Dono: cartaz varia cenas (peças; lobo só em uma de cada seis).
 - [x] 30/12 18:33 Suave: rei redesenhado e orelha do cavalo consertada; conjuntos novos Fofo (gordinho) e Torneio (fino, madeira)
 - [x] 30/12 Dono: boca do lobo cortada no cartaz (trocada a pose); achou o cartaz muito feio, esperando ele escolher o caminho.
+- [x] 30/12 18:42 Suave: frente da coroa do rei visível; Torneio sai (rei e dama comprimidos), entra Nobre (peças grandes); Fofo aprovado, com mais acabamento
