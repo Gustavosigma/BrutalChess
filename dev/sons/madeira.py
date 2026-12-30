@@ -32,14 +32,15 @@ def main(pasta,fonte):
     bate=lambda r=1.:toque(filtro(tom(par,r),250,4200),.06,.012)   # madeira contra madeira, mais clara
     v=[(0,1.22),(2,1.1),(1,1.3),(0,1.12)]
     for n,(i,r) in enumerate(v):grava(f'tabuleiro/Move{n+1}',pousa(i,r),.5)
-    for n,(i,r) in enumerate([(2,1),(0,1.06),(1,1.12)]):grava(f'tabuleiro/Capture{n+1}',junta(.22,(0,.5,bate(.78+.05*n)),(.052,1,pousa(i,r,3000))),.6)
+    for n,(i,r) in enumerate([(0,1.02),(2,.96),(0,.95)]):grava(f'tabuleiro/Capture{n+1}',junta(.14,(0,.3,bate(1.04+.05*n)),(.003,1,pousa(i,r,4200))),.62)   # uma batida só: o mesmo pouso, mais pesado e mais claro
     grava('tabuleiro/Castle',junta(.3,(0,.85,pousa(0,1.2)),(.135,1,pousa(2,1.06))),.52)
-    grava('tabuleiro/Check',junta(.32,(.06,.8,pousa(2,1.5,3200)),(.17,1,pousa(2,1.5,3200))),.42)     # toc-toc, depois do lance
-    grava('tabuleiro/Mate',junta(.5,(.05,.8,pousa(2,1.25)),(.17,.7,pousa(1,1.1)),(.3,1,pousa(1,.86))),.55)
+    grava('tabuleiro/Check',junta(.24,(0,1,pousa(0,1.12,3600)),(.095,.6,pousa(2,1.5,3600))),.55)   # pouso e um toque mais agudo; toca no lugar do lance
+    grava('tabuleiro/Mate',junta(.42,(0,.9,pousa(0,1.12,3600)),(.11,.6,pousa(2,1.25)),(.24,1,pousa(1,.86))),.58)
     grava('tabuleiro/Promote',junta(.36,(0,.9,pousa(0,1.15)),(.12,.45,bate(.8)),(.2,.8,pousa(2,1.35))),.52)
     grava('tabuleiro/Illegal',pousa(1,.78,700),.3)
     grava('tabuleiro/Start',junta(.34,(0,.7,pousa(0,1.25)),(.11,.8,pousa(1,1.3)),(.2,1,pousa(2,1.1))),.4)
     grava('tabuleiro/Tick',bate(.9),.14)
+    grava('tabuleiro/Pre',toque(filtro(tom(M[0],1.75),300,3200),.05,.012),.2)   # pré-lance: toque curto e leve
     # avisos: marimba de verdade, poucas notas e baixinho
     C={60:S('Marimba C 4(L)'),72:S('Marimba C 5(L)'),84:S('Marimba C 6(L)')}
     def nota(m,d=.9):
