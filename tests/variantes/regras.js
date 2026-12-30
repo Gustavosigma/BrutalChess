@@ -15,6 +15,8 @@ const S=VAR.STD,P=[['colina',S,[20,400,8902,197281]],
  /* Torpedo: números conferidos com o Fairy-Stockfish */['torpedo',S,[20, 400, 9194]],['torpedo','4k3/2p3p1/5P2/1P1p4/4P3/2p5/1P4P1/4K3 w - - 0 1',[20, 298, 5048, 73181]],
  /* Horda: números conferidos com o python-chess */['horda',VAR.HORDA,[8, 128, 1274, 23310]],['horda','4k3/pp4q1/3P2p1/8/P3PP2/PPP2r2/PPP5/PPPP4 b - - 0 1',[30, 241, 6633]],
  ['perde',S.replace('KQkq','-'),[20,400,8067,153299]],['corrida',VAR.RACE,[21,421,11264]]];
+/* Atirador, Canibal e Damas x Cavalos: números conferidos com um gerador à parte feito sobre o python-chess; Extinção, com o Fairy-Stockfish */
+P.push(...require('./novos.json'));
 for(const[va,fen,N]of P){const g=new VarChess(va,fen),r=N.map((_,i)=>perft(g,g.st,i+1));ok(r.join()===N.join(),`${va}: ${r.join(' ')}${r.join()===N.join()?'':' (esperado '+N.join(' ')+')'}`)}
 const joga=(va,fen,ms)=>{const g=new VarChess(va,fen);for(const m of ms.split(' ').filter(Boolean))if(!g.move(m))throw Error(va+' '+m+' '+g.fen());return g};
 let g=joga('colina',S,'e4 e5 Ke2 Ke7 Ke3 Ke6 Kf3 a6 Kg4 a5');ok(!g.game_over(),'colina: segue sem rei no centro');
@@ -41,6 +43,24 @@ g=joga('pato',S,'e4@a3 f6@a4 Qh5@a3 a6@a4');ok(!g.in_check()&&g.moves().some(x=>
 g=new VarChess('nevoa',S);{const V=g.ve(0);ok(V.size===32&&!V.has(48)&&V.has(24),'névoa: no começo vejo as fileiras 1 a 4')}
 g=joga('nevoa',S,'e4 e5 Qh5 Nc6');g.cego=0;ok(g.history().join()==='e4,?,Qh5,?'&&g.ve(0).has(53)&&!g.ve(0).has(60),'névoa: a lista esconde o lance do rival');{const z=joga('nevoa',S,'e4 e5 Qg4 d6')._cre(1);ok(z.b[30]===5&&z.b[3]===0,'névoa: o bot guarda onde viu a dama')}
 g.move('Qxf7');g.move({from:'a7',to:'a6'});g.move('Qxe8');ok(g.result()?.w==='w'&&g.history()[1]==='e5','névoa: capturar o rei acaba e abre a lista');
+/* modos de 30/12 */
+g=new VarChess('atirador','4k3/8/8/3p4/8/8/8/3QK3 w - - 0 1');{const m=g.move({from:'d1',to:'d5'});ok(m.captured==='p'&&g.get('d1').type==='q'&&!g.get('d5')&&g.turn()==='b','atirador: captura sem sair do lugar')}
+g=new VarChess('atirador','3rk3/2P5/8/8/8/8/8/4K3 w - - 0 1');{const m=g.move({from:'c7',to:'d8',promotion:'q'});ok(m&&!m.promotion&&g.get('c7').type==='p'&&!g.get('d8'),'atirador: peão que atira na última fileira não promove')}
+g=joga('atirador',S,'e4 a6 e5 d5');{const m=g.move({from:'e5',to:'d6'});ok(m&&g.get('e5')&&!g.get('d5')&&!g.get('d6'),'atirador: en passant')}
+g=new VarChess('atirador','4k3/8/8/8/8/8/4r3/4K2R w K - 0 1');ok(g.in_check()&&g.moves().includes('Kxe2'),'atirador: o rei atira em quem dá xeque');g.move('Kxe2');ok(g.get('e1').type==='k'&&/K/.test(g.fen().split(' ')[2]),'atirador: rei que atira não perde o roque');
+g=joga('canibal',S,'e4 d5 exd5 Qxd5');ok(g.get('d5').type==='p'&&g.get('d5').color==='b','canibal: dama que come peão vira peão');g.undo();ok(g.get('d8').type==='q','canibal: desfazer');
+g=new VarChess('canibal','3qk3/2P5/8/8/8/8/8/4K3 w - - 0 1');{const m=g.move({from:'c7',to:'d8',promotion:'n'});ok(m&&!m.promotion&&g.get('d8').type==='q'&&g.in_check(),'canibal: peão que come a dama vira dama')}
+g=new VarChess('canibal','4k3/8/8/8/8/8/4r3/4K3 w - - 0 1');g.move('Kxe2');ok(g.get('e2').type==='k','canibal: rei não muda');
+g=new VarChess('vira',S);g.move('e3');g.move({from:'a7',to:'a6'});{const m=g.move('Qh5');ok(m.vira.sort().join()==='f7,h7'&&g.get('f7').color==='w'&&g.get('h7').color==='w'&&!g.moves({verbose:true}).some(x=>x.captured),'vira-casaca: a dama vira o que ataca')}
+g=new VarChess('vira','4k3/8/8/8/8/8/8/R3K3 w - - 0 1');ok(g.move({from:'a1',to:'a8'}).san==='Ra8#'&&g.result().w==='w','vira-casaca: virar o rei vence');g.undo();ok(!g.result()&&g.get('e8').color==='b','vira-casaca: desfazer');
+g=new VarChess('peoes','4k3/P7/8/8/8/8/7p/4K3 w - - 0 1');{const m=g.move({from:'a7',to:'a8',promotion:'q'});ok(m&&g.result()?.w==='w'&&!g.moves().length,'guerra de peões: chegar vence')}
+g=new VarChess('extincao','4k1n1/pbrq4/8/8/8/8/8/RNBQK1NR w - - 0 1');ok(!g.result()===false&&g.result().w==='b','extinção: sem peões perde');
+g=new VarChess('extincao','4k3/pbrq4/8/3n4/4P3/8/8/RNBQK3 w - - 0 1');g.move('exd5');ok(g.result()?.w==='w'&&g.result().y==='Acabaram os cavalos pretos.','extinção: o último cavalo '+JSON.stringify(g.result()));
+g=new VarChess('extincao','4k3/pbrq1n2/P7/8/8/8/6P1/RNBQK3 b - - 0 1');g.move('Qd2');ok(!g.in_check()&&g.moves().length>5,'extinção: não existe xeque');g.move('a6xb7'.replace('a6xb7','axb7'));ok(g.result()?.y==='Acabaram os bispos pretos.','extinção: bispo único');
+g=new VarChess('extincao','4k3/P1rq1n2/b2p4/8/8/8/8/RNBQK3 w - - 0 1');g.move({from:'a7',to:'a8',promotion:'q'});ok(g.result()?.w==='b','extinção: promover o último peão perde');
+{const g=new VarChess('extincao','4k3/pbrq4/8/8/8/8/P7/RNB1K1N1 w - - 0 1');ok(/Acabaram as damas brancas/.test(g.result()?.y),'extinção: texto no feminino')}
+/* partidas sorteadas até o fim: refazer do zero a partir dos lances salvos (é o que a reconexão faz) dá a mesma posição */
+for(const va of['atirador','canibal','vira','peoes','brigada','extincao']){let bom=1,fim=0;for(let q=0;q<25;q++){const a=new VarChess(va,VAR.start(va));for(let i=0;i<160&&!a.result();i++){const L=a.moves({verbose:true,nosan:true}),m=L[Math.random()*L.length|0];a.move({from:m.from,to:m.to,promotion:m.promotion||'q'})}fim+=!!a.result();const v=VAR.valid(va,a.H[0]&&VAR.start(va)),b=new VarChess(v.va,v.sf);for(const m of a.history({verbose:true})){const u=m.from+m.to+(m.promotion||'');if(!b.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]})){bom=0;break}}if(a.fen()!==b.fen()||a._key(a.st)!==b._key(b.st))bom=0;if(!a.st.k.every((k,c)=>k<0||a.st.b[k]===6+c*8))bom=0;const p=a.st;while(a.undo());if(a.fen()!==VAR.start(va))bom=0}ok(bom,va+': 25 partidas refeitas pelos lances, '+fim+' com fim')}
 /* Dama Escondida: o peão escolhido tem os lances de uma dama; a contagem tem de ser a de uma dama na mesma casa */
 {const a=new VarChess('escondida',S,['d2','e7']),b=new VarChess('colina',S.replace('PPPPPPPP','PPPQPPPP').replace('pppppppp','ppppqppp')),A=[1,2,3].map(d=>perft(a,a.st,d)),B=[1,2,3].map(d=>perft(b,b.st,d));ok(A.join()===B.join(),'escondida: contagem igual à de uma dama '+A+' / '+B)}
 {const n=()=>new VarChess('escondida',S,['e2','d7']);let g=new VarChess('escondida',S);ok(!g.pronto()&&!g.dests('e2').length&&!g.move('e4')&&!g.esconde('w','e4')&&!g.esconde('w','e1')&&g.esconde('w','e2')&&!g.esconde('w','d2'),'escondida: só começa depois da escolha, e ela não muda');
