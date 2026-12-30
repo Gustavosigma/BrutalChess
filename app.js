@@ -69,6 +69,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const FILES='abcdefgh',VAL={p:1,n:3,b:3,r:5,q:9,k:0},EMPTY='8/8/8/8/8/8/8/8 w - - 0 1';
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* espera curta que não atrasa com o app em segundo plano: o relógio da página oculta é freado, o de um worker não */
+const dorme=(()=>{let w=null,n=0;const q=new Map(),solta=()=>{w=null;q.forEach(f=>f());q.clear()};return ms=>document.hidden?new Promise(r=>{try{if(!w){const u=URL.createObjectURL(new Blob(['onmessage=function(e){setTimeout(function(){postMessage(e.data[0])},e.data[1])}'],{type:'text/javascript'}));w=new Worker(u);w.onmessage=e=>{const f=q.get(e.data);q.delete(e.data);f&&f()};w.onerror=solta}q.set(++n,r);w.postMessage([n,ms])}catch(e){setTimeout(r,ms)}}):sleep(ms)})();
 const icon=(n,st='')=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${st}">${ICONS[n]||''}</svg>`;
 const fillIcons=(root=document)=>root.querySelectorAll('svg[data-i]').forEach(s=>{s.outerHTML=icon(s.dataset.i,s.getAttribute('style')||'')});
 /* CL: a ordem é o código de 1 letra guardado no Raio-X (a..k): só acrescentar no fim. tricky (k) entrou na v5 */
@@ -2991,19 +2993,21 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
  const K=fens.map(posKey);
  /* chave = motor, rede, nós, linhas, opções extras e a posição por último; [nova, antiga]: resultado guardado pela versão anterior continua valendo */
  const ck=(i,nodes,pv,x)=>[evKey(kind,ver,nodes,x,K[i]),'bc-eval-v5|'+kind+'|'+ver+'|'+nodes+'n|'+pv+'pv|'+fens[i]+(x?'|'+x:'')];
- const get=async([k,o])=>EVC.get(k)||await EVDB.get(k)||await EVDB.get(o),nap=ms=>new Promise(r=>setTimeout(r,ms));
+ const get=async([k,o])=>EVC.get(k)||await EVDB.get(k)||await EVDB.get(o);
  const put=([k],v)=>{EVC.set(k,v);D.fast||EVDB.put(k,v);/* o Raio-X tem banco próprio (bc-xr) */if(EVC.size>8000)EVC.delete(EVC.keys().next().value)};
  let shown=0;const say=(p,i)=>{shown=Math.max(shown,Math.min(99,p));prog&&prog(shown,i)};
  let live=engs.slice(),revived=0;const caiu=new Set();
- /* uma busca, com guarda: no celular para quando o app sai da frente; motor travado por 60 s é reiniciado */
+ /* no app Android, com o aviso fixo ligado, a análise segue com o app minimizado ou a tela apagada; no navegador do celular ela espera */
+ const fora=()=>mob&&document.hidden&&!(window.__bgk&&window.__bgk.segue());
+ /* uma busca, com guarda: no celular para quando o app sai da frente sem o aviso fixo; motor travado por 60 s é reiniciado */
  const search=async(E,job)=>{if(E.cacheOnly)throw EVMISS;for(let t=0;;){
-  while((mob&&document.hidden||D.hold&&D.hold())&&!dead())await nap(300);
+  while((fora()||D.hold&&D.hold())&&!dead())await sleep(300);
   if(dead()||D.hold&&!await E.start())return null;let cut=false,stuck=null;
-  const hide=()=>{if(document.hidden){cut=true;if(E.cur)try{E.send('stop')}catch(e){}}};
+  const hide=()=>{if(fora()){cut=true;if(E.cur)try{E.send('stop')}catch(e){}}};
   if(mob)document.addEventListener('visibilitychange',hide);
   if(E.dispose)stuck=setTimeout(()=>{if(!dead()&&!cut)E.dispose()},6e4);
   let ev=null;try{ev=await job(E)}finally{clearTimeout(stuck);if(mob)document.removeEventListener('visibilitychange',hide)}
-  if(!dead()&&(cut||!ev&&D.hold&&t++<3))continue;if(D.pause)await nap(D.pause);return ev}};
+  if(!dead()&&(cut||!ev&&D.hold&&t++<3))continue;if(D.pause)await dorme(D.pause);return ev}};
  const run=async(list,key,job,from,to,tag)=>{
   const q=list.slice(),total=q.length||1;let count=0;const tick=i=>say(from+(to-from)*(++count)/total,i);
   for(const E of engs)if(!live.includes(E)&&!caiu.has(E))live.push(E);/* ligou depois do começo */
@@ -4851,6 +4855,8 @@ window.__rmos=()=>!!(S.set&&S.set.rmos===true);window.DMLES=DMLES;window.pzFase=
  const perm=async g=>{if(asked)return;try{const l=LN();if(l){asked=true;await l.requestPermissions()}else if(g&&'Notification' in window&&Notification.permission==='default'){asked=true;Notification.requestPermission()}}catch(e){}};
  const rmN=()=>{try{const l=LN();l&&l.removeDeliveredNotifications&&l.removeDeliveredNotifications({notifications:[{id:7,title:'',body:''}]}).catch(()=>{})}catch(e){}};
  const sys=async(D)=>{const t='Análise concluída',b=(D.H&&D.H.White&&D.H.Black?D.H.White+' x '+D.H.Black+' · ':'')+'Resumo, precisão e lances principais prontos para revisar.';try{const l=LN();if(l){await l.schedule({notifications:[{id:7,title:t,body:b,smallIcon:'ic_stat_bc',extra:{go:'analise'}}]});return}if('Notification' in window&&Notification.permission==='granted'&&document.hidden){const n=new Notification(t,{body:b,icon:'thumb.png',tag:'bc-analysis'});n.onclick=()=>{window.focus();location.hash='#analise';n.close()}}}catch(e){}};
+ /* Raio-X terminou com o app fora da frente */
+ window.__xrFim=async b=>{const t='Raio-X pronto';try{const l=LN();if(l)await l.schedule({notifications:[{id:8,title:t,body:b,smallIcon:'ic_stat_bc',extra:{go:'analise'}}]});else if('Notification' in window&&Notification.permission==='granted'){const n=new Notification(t,{body:b,icon:'thumb.png',tag:'bc-raiox'});n.onclick=()=>{window.focus();location.hash='#analise';n.close()}}}catch(e){}};
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#anRun,#anInput,[data-an],#anGo,.btn'))if(AN&&AN.data&&!AN.data.done)perm(true)},true);
  const tick=()=>{if(typeof AN==='undefined'||typeof curView==='undefined')return;const D=AN.data,p=mk(),onAn=curView==='analise';
   if(!D){p.hidden=true;return}
@@ -4882,9 +4888,10 @@ window.__rmos=()=>!!(S.set&&S.set.rmos===true);window.DMLES=DMLES;window.pzFase=
   if(netOn()){let b='';try{const h=PL.c.history(),lm=h[h.length-1];opp=PL.net.opp||'Adversário';b=PL.c.turn()===PL.you?'Sua vez'+(lm?' · '+opp+' jogou '+lm:''):'Vez de '+opp}catch(e){}
    return{k:'net',title:'Partida online em andamento',body:b+(n!=null?' · análise '+n+'%':'')}}
   if(n!=null){let vs='';try{const H=AN.data.H||{};if(H.White&&H.Black)vs=H.White+' x '+H.Black+' · '}catch(e){}return{k:'an',title:'Análise em andamento · '+n+'%',body:vs+'Stockfish está calculando os lances em segundo plano'}}
-  const x=xrP();if(x)return{k:'an',title:'Raio-X · '+Math.round(x[0]/x[1]*100)+'%',body:x[0]+' de '+x[1]+' partidas analisadas'};
+  const x=xrP();if(x)return x[1]?{k:'an',title:'Raio-X · '+Math.floor(x[0]/x[1]*100)+'%',body:x[0]+' de '+x[1]+' partidas prontas'+(x[2]?' · '+x[2]+' da nuvem':'')}:{k:'an',title:'Raio-X',body:'Preparando as partidas'};
   return null};
- const xrP=()=>{try{if(!window.__xrRun)return null;const m=(($('#xP')||{}).textContent||'').match(/(\d+) de (\d+)/);return m&&+m[2]?[+m[1],+m[2]]:null}catch(e){return null}};
+ let xp='',xt=0;/* 15 min sem nenhuma partida nova = travou: não segura o serviço */
+ const xrP=()=>{try{if(!window.__xrRun&&!bcXFetching){xp='';return null}const m=window.__xrRun&&(($('#xP')||{}).textContent||'').match(/(\d+) de (\d+)/),r=m&&+m[2]?[+m[1],+m[2],window.__xrNuv||0]:[0,0,0],k=r.join(),now=Date.now();if(k!==xp){xp=k;xt=now}return now-xt>15*60e3?null:r}catch(e){return null}};
  const go=T=>{const k=T.title+'|'+T.body;kind=T.k;
   if(!run){if(noRetry)return;run=true;t0=lastT=Date.now();last=k;
    q(async()=>{const F=PG('ForegroundService');
@@ -4901,14 +4908,14 @@ window.__rmos=()=>!!(S.set&&S.set.rmos===true);window.DMLES=DMLES;window.pzFase=
  /* relógio num worker: timers da página oculta são freados, os do worker não */
  const hbOn=()=>{if(hb)return;try{hbU=URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},1000)'],{type:'text/javascript'}));hb=new Worker(hbU);hb.onmessage=sync}catch(e){hb=setInterval(sync,1000)}};
  const hbOff=()=>{if(!hb)return;try{typeof hb==='number'?clearInterval(hb):hb.terminate()}catch(e){}hb=null;if(hbU){try{URL.revokeObjectURL(hbU)}catch(e){}hbU=''}};
- const setBg=v=>{v=!!v;if(v===bg)return;bg=v;if(v){noRetry=false;fails=0;hbOn();sync()}else{hbOff();end();try{const l=LN();l&&l.removeDeliveredNotifications&&l.removeDeliveredNotifications({notifications:[{id:9,title:'',body:''}]}).catch(()=>{})}catch(e){}}};
+ const setBg=v=>{v=!!v;if(v===bg)return;bg=v;if(v){noRetry=false;fails=0;hbOn();sync()}else{hbOff();end();try{const l=LN();l&&l.removeDeliveredNotifications&&l.removeDeliveredNotifications({notifications:[{id:9,title:'',body:''},{id:8,title:'',body:''}]}).catch(()=>{})}catch(e){}}};
  document.addEventListener('visibilitychange',()=>setBg(document.hidden));
  try{const A=PG('App');A&&A.addListener&&A.addListener('appStateChange',s=>setBg(!(s&&s.isActive)))}catch(e){}
  /* análise/Raio-X: pede a permissão logo no início (Android 13+), para o aviso aparecer na hora ao minimizar */
  window.__bgPerm=()=>{if(asked)return;asked=true;try{localStorage.setItem('bc_ntfask','1')}catch(e){}try{PG('ForegroundService').requestPermissions().catch(()=>{})}catch(e){}};
  /* partida online: pede a permissão de notificação uma vez, no começo da partida (Android 13+) */
  setInterval(()=>{if(bg||asked||!netOn())return;try{if(PL.c.history().length>1)return}catch(e){return}asked=true;try{localStorage.setItem('bc_ntfask','1')}catch(e){}try{const F=PG('ForegroundService');F.requestPermissions().catch(()=>{})}catch(e){}},4000);
- window.__bgk={get bg(){return bg},get run(){return run},task,sync,setBg};
+ window.__bgk={get bg(){return bg},get run(){return run},segue:()=>run&&(anPct()!=null||!!xrP()),task,sync,setBg};
 })();
 /* bcBusy (fora deste bloco) não enxerga PL/G: a checagem "partida em andamento" vem daqui */
 window.__bcBusy=()=>{try{if(PL.c&&!PL.over)return true;if(G.g&&!G.ended)return true}catch(e){}return false};
@@ -5256,7 +5263,7 @@ async function xNuvem(p,you,dead){const evs=await NUV.xr(p);if(!evs||dead())retu
    o resultado de uma partida também passa na frente. A função devolvida analisa uma partida; null = cancelado ou motor parado depois de 3 novas tentativas */
 function xMotor(dead){let engs=null;
  const hold=()=>{if(inLive()){(engs||[]).slice(1).forEach(E=>{if(E.w&&!E.cur)E.dispose()});return true}return rvBusy>0},liga=async()=>{while(inLive()&&!dead())await sleep(400);if(!dead())engs=await apool(IS_MOB?1:nEngA());return !!engs};
- return async(p,rec,you)=>{let N=rec&&rec.ev?null:await xNuvem(p,you,dead);if(dead())return null;if(N&&N.D&&(!N.q||IS_MOB))return N.D;
+ return async(p,rec,you,pre)=>{let N=rec&&rec.ev?null:pre!==undefined?pre:await xNuvem(p,you,dead);if(dead())return null;if(N&&N.D&&(!N.q||IS_MOB))return N.D;
   for(let t=0;;t++){if(engs||await liga())try{
    /* de outra pessoa e ainda não conferida: só no PC e depois de o motor daqui chegar aos mesmos números numa amostra */
    if(N&&N.q&&!IS_MOB){const bate=await NUV.amostra(p,N.evs,engs,dead);if(dead())return null;if(bate){N.q=0;if(N.D)return N.D}else N=null}
@@ -5324,7 +5331,7 @@ const NUV={off:0,ler:[],rodando:0,mem:new Map(),LOTE:45,
  async prep(ps){try{if(NUV.velho||!ps.length||!NUV.on()||Date.now()<NUV.off)return;await NUV.pronta();if(NUV.mem.size>400)NUV.mem.clear();
   let L=[];for(const p of ps){const K=await SHM.key({moves:p.hist,fens:p.fens});if(K&&!NUV.mem.has(K.m))L.push({m:K.m,n:p.fens.length})}
   for(const tipo of NUV.tipos()){if(!L.length)return;for(const x of L)x.k=await NUV.end(tipo,x.m);await NUV.vez();const r=await NUV.net('/lote',L.map(x=>x.k).join('\n'));
-   if(r.s===404||r.s===405){NUV.velho=1;return}if(r.s!==200||!r.j||!r.j.r){if(!r.s)NUV.off=Date.now()+12e4;return}NUV.novo=1;
+   if(r.s===404||r.s===405){NUV.velho=1;return}if(r.s!==200||!r.j||!r.j.r){if(!r.s)NUV.off=Date.now()+12e4;return}
    L=L.filter(x=>{const g=r.j.r[x.k],e=NUV.serve(tipo,g)&&NUV.abre(tipo,g,x.n);if(e)NUV.mem.set(x.m,e);return !e})}
   for(const x of L)NUV.mem.set(x.m,null)}catch(e){console.warn('nuvem das análises',e)}},
  /* partida do Raio-X aberta no celular (ou selo que precisa ser refeito): busca as avaliações agora, junto com as próximas que também esperam a regra nova */
@@ -5363,7 +5370,7 @@ const NUV={off:0,ler:[],rodando:0,mem:new Map(),LOTE:45,
    for(;;){NUV.chave();if(!NUV.on()||Date.now()<NUV.off||navigator.onLine===false)return;if(inLive()){await sleep(5000);continue}
     const x=await NUV.prox();if(!x)return;if(!x.t){await x.fim();await bcYield();continue}
     const r=await NUV.net('/g',x.t);if([200,201,400,409,413].includes(r.s))await x.fim();else NUV.off=Date.now()+(r.s===429?3e4:12e4);
-    await sleep(window.BC_NUV_PASSO||(NUV.novo?1200:6500))}}
+    await sleep(window.BC_NUV_PASSO||(NUV.velho?6500:1200))}}
   catch(e){console.warn('nuvem das análises',e)}finally{NUV.rodando=0}}};
 setInterval(()=>NUV.sobe(),15000);
 /* a conta nunca encolhe: busca pelo menos tantas partidas quantas já foram vistas em qualquer aparelho */
@@ -5479,21 +5486,28 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  $('#xStop').onclick=()=>{const f=XL.n;xCorta();setTimeout(xSolta,60);xTela();xDiz(f?`Parado na partida ${f} de ${list.length}. O que ficou pronto está salvo.`:'Análise parada.')};
  const XL={n:0,nuv:0};window.scrollTo({top:0});
  const faz=xMotor(dead);
- const G=[];
+ const G=[],lugar=new Map(),falta=[];window.__xrNuv=0;
+ const pronta=(rec,gi)=>{G.push(rec);lugar.set(rec,gi);const n=XL.n=G.length;xLive(rec,G,list.length);$('#xP').textContent=`${n} de ${list.length} partidas`;$('#xPb').setAttribute('aria-valuenow',n);$('#xBar').style.transform=`scaleX(${n/list.length})`;xPill(n,list.length)};
+ const conta=()=>{window.__xrNuv=++XL.nuv;xt(`${XL.nuv} ${XL.nuv===1?'veio pronta':'vieram prontas'} da nuvem. Você pode usar o resto do app enquanto isso.`)};
+ /* 1) sem motor: o que já está neste aparelho ou na nuvem, a conta inteira de uma vez */
  for(let gi=0;gi<list.length;gi++){if(dead())return;if(gi%4===3)await bcYield();
-  if(gi%NUV.LOTE===0){await NUV.prep(list.slice(gi,gi+NUV.LOTE).filter(p=>{const r=XC[gidOf(p.hist,p.H)];return !r||!r.ev||xMelhora(r)}));if(dead())return}
-  const p=list[gi];const hist=p.hist;const gid=gidOf(hist,p.H);const you=pasted||(p.H.White||'').toLowerCase()===ul?'w':'b';
-  let rec=XC[gid];
-  const conta=()=>{XL.nuv++;xt(`${XL.nuv} ${XL.nuv===1?'veio pronta':'vieram prontas'} da nuvem. Você pode usar o resto do app enquanto isso.`)};
-  if(xMelhora(rec)){const N=await xNuvem(p,you,dead);if(dead())return;if(N&&N.D&&!(N.q&&(rec.q0||!IS_MOB))&&!N.evs.some(e=>e.lt)){rec=await xGrava(p,N.D,you,gid);if(dead())return;conta()}}
-  if(xVelha(rec)){const D=await faz(p,rec,you);if(dead())return;
-   if(!D){xCorta();xSolta();xTela();xDiz(gi?`O motor parou na partida ${gi+1} de ${list.length}. O que ficou pronto está salvo.`:'O motor não carregou. Confira a internet e tente de novo.',1);return}
-   rec=await xGrava(p,D,you,gid);if(dead())return;if(D.nuv)conta();if(gi%3===2)xcSave()}
-  G.push(rec);xLive(rec,G,list.length);XL.n=gi+1;$('#xP').textContent=`${gi+1} de ${list.length} partidas`;$('#xPb').setAttribute('aria-valuenow',gi+1);$('#xBar').style.transform=`scaleX(${(gi+1)/list.length})`;xPill(gi+1,list.length);if(gi+1<list.length)await bcYield()}
+  if(gi%NUV.LOTE===0){if(gi)xcSave();await NUV.prep(list.slice(gi,gi+NUV.LOTE).filter(p=>{const r=XC[gidOf(p.hist,p.H)];return !r||!r.ev||xMelhora(r)}));if(dead())return}
+  const p=list[gi],gid=gidOf(p.hist,p.H),you=pasted||(p.H.White||'').toLowerCase()===ul?'w':'b',M=xMelhora(XC[gid]);let rec=XC[gid],N;
+  if(M||(!rec||!rec.ev)&&!NUV.velho){N=await xNuvem(p,you,dead);if(dead())return;
+   if(N&&N.D&&(!N.q||IS_MOB&&!(M&&rec.q0))&&!(M&&N.evs.some(e=>e.lt))){rec=await xGrava(p,N.D,you,gid);if(dead())return;conta()}}
+  if(xVelha(rec))falta.push({p,gi,gid,you,N:falta.length<NUV.LOTE?N:undefined});else pronta(rec,gi)}
+ xcSave();
+ /* 2) o motor só faz o que falta; a cada lote pergunta de novo, porque outro aparelho pode ter terminado alguma */
+ for(let i=0;i<falta.length;i++){if(dead())return;const{p,gi,gid,you,N}=falta[i];
+  if(i&&i%NUV.LOTE===0){await NUV.prep(falta.slice(i,i+NUV.LOTE).filter(x=>!XC[x.gid]?.ev).map(x=>x.p));if(dead())return}
+  const D=await faz(p,XC[gid],you,N);if(dead())return;falta[i].N=null;
+  if(!D){xCorta();xSolta();xTela();xDiz(G.length?`O motor parou na partida ${G.length+1} de ${list.length}. O que ficou pronto está salvo.`:'O motor não carregou. Confira a internet e tente de novo.',1);return}
+  const rec=await xGrava(p,D,you,gid);if(dead())return;if(D.nuv)conta();if(i%3===2||document.hidden)xcSave();pronta(rec,gi);if(i+1<falta.length)await bcYield()}
+ G.sort((a,b)=>lugar.get(a)-lugar.get(b));
  xSolta();xcSave();xPill(0,0);if(curView!=='analise')toast('Raio-X pronto',`${list.length} partidas analisadas`,'ach');
  let R=xResumo(G,{u,site:xSite,per:xPer});
  R=bcMergeXray(R,xAnt(meta),meta);
- R.mine=false;R.site=xSite;R.user=pasted?'PGNs importados':u;if(u&&!pasted){R=xJunta(R);S.xs=S.xs||{};const key=xSite+':'+u.toLowerCase();R.pf=R.pf||S.xs[key]?.pf;S.xs[key]={...R,at:Date.now()};const ks=Object.keys(S.xs).sort((a,b)=>S.xs[b].at-S.xs[a].at);ks.slice(8).forEach(k=>delete S.xs[k]);S.myAcc=S.myAcc||{};S.myAcc[xSite]=u}S.xray=R;xAccs();save();act();snd('win');checkAch();renderXray(R)}
+ R.mine=false;R.site=xSite;R.user=pasted?'PGNs importados':u;if(u&&!pasted){R=xJunta(R);S.xs=S.xs||{};const key=xSite+':'+u.toLowerCase();R.pf=R.pf||S.xs[key]?.pf;S.xs[key]={...R,at:Date.now()};const ks=Object.keys(S.xs).sort((a,b)=>S.xs[b].at-S.xs[a].at);ks.slice(8).forEach(k=>delete S.xs[k]);S.myAcc=S.myAcc||{};S.myAcc[xSite]=u}S.xray=R;xAccs();save();act();if(document.hidden)window.__xrFim&&window.__xrFim(`${R.user}: ${R.n} partidas, ${R.cnt.brilliant||0} ${R.cnt.brilliant===1?'brilhante':'brilhantes'}. Toque para ver.`);else snd('win');checkAch();renderXray(R)}
 /* Análise e Raio-X sobrevivem a atualizar/recarregar o app: o trabalho em andamento fica salvo (PGN e ajustes; cada posição já avaliada vai para o
  cache EVDB/IndexedDB e as partidas prontas do Raio-X para XC) e, ao abrir de novo, retoma sozinho do ponto em que parou, sem refazer posições.
  Enquanto roda, segura um Web Lock (o Chrome não congela a aba) e conta como "ocupado" (a atualização espera terminar). */
