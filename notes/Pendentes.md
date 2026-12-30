@@ -296,5 +296,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 15:40 Mais modos engraçados (Canibal, Atirador, Vira-Casaca, Guerra de Peões, Damas x Cavalos, Extinção) e ícones dos modos refeitos; falta conferir online com dois aparelhos reais
 - [x] 30/12 15:25 App: Raio-X e revisão seguem com o app minimizado ou a tela apagada; nuvem primeiro, motor só no que falta, aviso ao terminar (falta celular real)
 - [x] 30/12 15:40 Online: esperar 5 s antes de mostrar "Reconectando" e contar, também ao voltar do app minimizado
+- [x] 30/12 16:03 Online: relógio da partida corre normal com o app minimizado ou em queda; os 5 s são só para confirmar a queda antes do aviso
 - [x] 30/12 15:41 Peças 3D novas (7 conjuntos), 7 tabuleiros, combinações prontas, capturas Corte/Tombo/Vira pó e efeitos de chegada (falta celular real e a opinião do dono)
 - [x] 30/12 16:05 Textos sobrando no site: ~90 avisos e explicações cortados (online, contas, Personalizar, amigos, toasts); nuvem do Raio-X fica com a outra thread
