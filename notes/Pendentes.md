@@ -293,4 +293,8 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Nuvem por perfil: qualquer aparelho que analisar o mesmo perfil recebe as partidas prontas, sempre do motor completo; no celular os detalhes só vêm ao abrir a partida.
 - [x] 30/12 Raio-X: celular mostrava menos partidas que o PC (quantidade padrão 50 e resumo menor gravado por cima); agora usa o maior e traz as que faltam da nuvem.
 - [x] 30/12 14:16 Bots: animação parecia papel mexendo; corpo parado, olhos seguem o dedo, piscam e o toque faz reagir (falta celular real)
+- [x] 30/12 15:40 Mais modos engraçados (Canibal, Atirador, Vira-Casaca, Guerra de Peões, Damas x Cavalos, Extinção) e ícones dos modos refeitos; falta conferir online com dois aparelhos reais
+- [x] 30/12 15:25 App: Raio-X e revisão seguem com o app minimizado ou a tela apagada; nuvem primeiro, motor só no que falta, aviso ao terminar (falta celular real)
 - [x] 30/12 15:40 Online: esperar 5 s antes de mostrar "Reconectando" e contar, também ao voltar do app minimizado
+- [x] 30/12 16:03 Online: relógio da partida corre normal com o app minimizado ou em queda; os 5 s são só para confirmar a queda antes do aviso
+- [x] 30/12 15:41 Peças 3D novas (7 conjuntos), 7 tabuleiros, combinações prontas, capturas Corte/Tombo/Vira pó e efeitos de chegada (falta celular real e a opinião do dono)
