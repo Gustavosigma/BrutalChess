@@ -51,5 +51,12 @@ const TXT=['opera','legal_trap','century','evergreen'].map(pgn).join('\n\n');
  const t2=await ate("S.xs['chesscom:zz'].cv===CLSV&&!document.querySelector('#xNova')",60);ok('e termina sozinha',t2!=null,t2+' s');
  ok('com os selos de agora em todas',await ev("S.xs['chesscom:zz'].gids.every(g=>XC[g].cv===CLSV&&XC[g].cnt.brilliant===3)&&S.xs['chesscom:zz'].cnt.brilliant===240"),await ev("JSON.stringify(S.xs['chesscom:zz'].cnt)"));
  ok('sem ligar o motor',await ev('[...POOL,...APOOL].filter(e=>e.w).length')===0);
+ /* 6. as mesmas partidas vindas da nuvem (no celular as avaliações ficam lá): sem conexão não analisa de novo; com ela, atualiza e não guarda cópia */
+ const velhas=`(async()=>{const N=S.xs['chesscom:zz'];for(const id of N.gids){const g=XC[id];g.nv=1;g.cv=1;g.cnt={brilliant:9};window.__E=window.__E||JSON.parse(await XDB.get('e:'+id));await NUV.tira('e:'+id)}N.cv=1;S.xray=N;renderXray(N)})()`;
+ await ev(`(async()=>{NUV.volta=async()=>null;await ${velhas}})()`);
+ ok('sem a nuvem: avisa e não analisa tudo de novo',await ate("/sem conexão com a nuvem/.test((document.querySelector('p#xNova')||{}).textContent||'')",20)!=null&&await ev('[...POOL,...APOOL].filter(e=>e.w).length')===0,await ev("(document.querySelector('#xNova')||{}).textContent||''"));
+ await ev(`(async()=>{NUV.volta=async()=>structuredClone(window.__E);await ${velhas}})()`);
+ const t3=await ate("S.xs['chesscom:zz'].cv===CLSV&&!document.querySelector('#xNova')",60);ok('com a nuvem: selos novos em todas, sem motor',t3!=null&&await ev("S.xs['chesscom:zz'].cnt.brilliant===240&&S.xs['chesscom:zz'].gids.every(g=>XC[g].nv===1)&&[...POOL,...APOOL].filter(e=>e.w).length===0"),t3+' s');
+ ok('e as avaliações continuam só na nuvem',await ev("XDB.get('e:zz0')")==null);
  ok('sem erros de JavaScript no celular',!M.erros.length,M.erros.join(' | '))}
  await b.close();process.exit(falhas?1:0)})().catch(e=>{console.error(e);process.exit(2)});

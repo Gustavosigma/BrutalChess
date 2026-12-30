@@ -35,6 +35,19 @@ test('guarda em quarentena, entrega ao PC e esconde do celular até conferir', a
   assert.equal((await boss('/fila?c=bc-eng-sf18-1:150000:350000:1200000:250000')).body.fila.length, 0);
 });
 
+test('lote: entrega várias partidas num pedido e recusa formato errado', async () => {
+  const { call, put } = setup(), other = game().replace('sf18-1', 'sf18-2'), a = await keyOf(game()), b = await keyOf(other), none = 'a'.repeat(64);
+  await put(game()); await put(other);
+  const lote = body => call('/lote', { method: 'POST', body });
+  const { status, body, headers } = await lote([a, b, none].join('\n'));
+  assert.equal(status, 200);
+  assert.deepEqual(Object.keys(body.r).sort(), [a, b].sort());
+  assert.equal(body.r[a].s, 0);
+  assert.equal(headers.get('access-control-allow-origin'), SITE);
+  assert.equal((await lote('x')).status, 400);
+  assert.equal((await lote(Array.from({ length: 61 }, (_, i) => i.toString(16).padStart(64, '0')).join('\n'))).status, 400);
+});
+
 test('resultado falso não expulsa o certo; o conferente apaga o falso', async () => {
   const { env, call, put, boss } = setup(), k = await keyOf(game());
   await put(game(900)); await put(game(20)); await put(game(20));
