@@ -5653,7 +5653,8 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
     <div id="anProf" hidden>
      <section class="im" id="xIn" aria-label="Raio-X de uma conta">
       <div class="xr-o"><div class="im-s" id="xSite" role="group" aria-label="Plataforma"><button class="on" data-s="chesscom">Chess.com</button><button data-s="lichess">Lichess</button></div>
-       <label class="xr-p"><span class="so">Período</span><select id="xPer"><option value="1m">Este mês</option><option value="3m">3 meses</option><option value="6m">6 meses</option><option value="12m">1 ano</option><option value="all" selected>Tudo</option></select></label></div>
+       <label class="xr-p"><span class="so">Período</span><select id="xPer"><option value="1m">Este mês</option><option value="3m">3 meses</option><option value="6m">6 meses</option><option value="12m">1 ano</option><option value="all" selected>Tudo</option></select></label>
+       <label class="xr-p"><span class="so">Quantidade</span><select id="xQtd"><option value="50">50 partidas</option><option value="100">100 partidas</option><option value="0">Todas</option></select></label></div>
       <div class="im-l">
        <div class="im-c"><input type="text" id="xUser" placeholder="Usuário" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nome de usuário"><label class="im-b" for="xFile" title="Abrir arquivo .pgn"><svg class="i" data-i="upload"></svg><span class="so">Abrir arquivo .pgn</span></label><input type="file" id="xFile" accept=".pgn,.txt" hidden></div>
        <button type="button" class="btn pri" id="xAuto">Analisar</button>
@@ -8943,14 +8944,15 @@ function anEngineFailure(pgn,you,startFen,goPly,tok,interrupted){if(tok!==AN.tok
 async function startAnalysis(pgn,you,startFen,goPly){if(typeof XS!='undefined'){XS.tok++;xPill(0,0)}if($('#anLoad')?.dataset.bcHelp&&bcAnLoadTemplate!==null){$('#anLoad').innerHTML=bcAnLoadTemplate;delete $('#anLoad').dataset.bcHelp}$('#anErr').textContent='';let c,fens=[],moves=[],H={};
  if(startFen){fens=[startFen];H={White:'Posição',Black:'',Result:''}}
  else{c=loadGame(pgn||'');if(!c){$('#anErr').textContent='Não consegui ler esse PGN. Confira se copiou a partida inteira.';snd('illegal');return}if(c._cut){const n=c.history().length;setTimeout(()=>toast('Partida incompleta',`Não entendi “${String(c._cut).slice(0,12)}”. Analisei os ${n} primeiros lances.`,'info'),900)}H=c.header();const hist=c.history({verbose:true});const s=new Chess(H.FEN||undefined);fens.push(s.fen());for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}}
- $('#anRun').classList.remove('an-engine-failed');const tok=++AN.token;AN.request={pgn,you,startFen:startFen||null,goPly};RV.started=false;RV.resume=1;RV.said=new Set();const xg=AN.xg,jmp=AN.jump;AN.xg=null;AN.jump=null;window._bseen=new Set();VD.tok++;if(VD.st&&VD.st.wait){VD.st=null;$('#plVerdict')?.remove()}POOL.forEach(e=>e.cancel());APOOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;
+ $('#anRun').classList.remove('an-engine-failed');const tok=++AN.token;AN.request={pgn,you,startFen:startFen||null,goPly};RV.started=false;RV.resume=1;RV.said=new Set();const xg=AN.xg,jmp=AN.jump,deep=AN.deep;AN.deep=false;AN.xg=null;AN.jump=null;window._bseen=new Set();VD.tok++;if(VD.st&&VD.st.wait){VD.st=null;$('#plVerdict')?.remove()}POOL.forEach(e=>e.cancel());APOOL.forEach(e=>e.cancel());AN.retry=false;AN.drill=null;
  AN.data={fens,moves,H,you,evs:[],cls:[],pgn,done:false,acc:{},quality:IS_MOB&&(!anSrv()||$('#anQuality')?.value==='eco')?'eco':(!IS_MOB&&!anSrv()&&$('#anQuality')?.value==='free'?'free':'deep')};AN.ply=0;
  $('#anInput').hidden=true;$('#anRun').hidden=false;$('#anRetryRow').hidden=true;const ar=$('#anRun');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ar.classList.remove('an-entering');void ar.offsetWidth;ar.classList.add('an-entering');setTimeout(()=>ar.classList.remove('an-entering'),1500)}$('#anSum').innerHTML='';$('#anKey').innerHTML='<p class="mut small" style="margin:0">Os momentos-chave aparecem quando a análise terminar.</p>';$('#anTabs').hidden=!moves.length;anTab('sum');$('#anProg').hidden=false;$('#anProgN').textContent='0%';$('#anProgB').style.width='0';anLoadProgress(null);bAn.setFlip(you==='b');
  AN._cm=0;anNames();anShow();window.scrollTo(0,0);anCoach.say('Analisando a partida lance a lance. Partidas longas levam mais tempo.','t');
  let t0=performance.now(),bkP=null;const dead=()=>tok!==AN.token;const offP=null;
  /* análise no servidor (opcional, só com URL configurada): prévia rápida e depois a final; sem servidor ou se ele falhar, segue a análise local de sempre */
- const SV=moves.length&&anSrv()&&AN.data.quality!=='eco'?await anSrvRun(AN.data,tok,anProgQ):null;if(dead())return;
- if(SV){bkP=Promise.resolve(SV.bkN)}else{
+ const PR=moves.length&&xg&&!deep&&XC[xg]&&XC[xg].cv===CLSV&&gidOf(moves,H)===xg?await xEvGet(xg,fens.length):null;if(dead())return;
+ const SV=!PR&&moves.length&&anSrv()&&AN.data.quality!=='eco'?await anSrvRun(AN.data,tok,anProgQ):null;if(dead())return;
+ if(PR){AN.data.evs=PR;AN.data.raiox=xg;AN.data.engK='raiox';AN.data.eng='Stockfish 18 · do Raio-X';bkP=Promise.resolve(new Set())}else if(SV){bkP=Promise.resolve(SV.bkN)}else{
  if(anSrv()&&AN.data.quality!=='eco'){anRemoteHelp(pgn,you,startFen,goPly,tok);return}
  let engs=null,ek='sf18';const ck0=IS_MOB?'sf18lite':'sf18',tc0=performance.now(),useM=moves.length&&AN.data.quality!=='free'&&(IS_MOB||typeof SF18!=='undefined');
  /* celular: o que já veio pronto do Stockfish completo vale mais que a busca leve */
@@ -8965,7 +8967,7 @@ async function startAnalysis(pgn,you,startFen,goPly){if(typeof XS!='undefined'){
  if(!mem&&sh&&!sh.ok&&!IS_MOB&&await SHM.check(AN.data,sh.L,engs,dead)){SHM.fill(AN.data,sh.L,false);mem=await evCached(AN.data,'sf18',dead)}if(dead())return;
  if(!mem&&useM&&!IS_MOB&&SHM.on())AN.data._k=new Map();
  if(!mem)try{await evalTwo(AN.data,AN.depth,engs,dead,anProgQ,fm,dm,true)}catch(e){anEngineFailure(pgn,you,startFen,goPly,tok,true);return}if(dead())return;}
- if(offP)await offP;AN.data.bkN=await bkP;AN.data._F=null;if(tok!==AN.token)return;ANPQ.indeterminate=true;anLoadProgress(null);anPL('Revisando os lances decisivos');await clsWarm(AN.data);ANPQ.indeterminate=false;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.data.quality!=='free'&&xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||null);else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you&&AN.data.cls[i])cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;if(AN.data._k)SHM.send(AN.data);{const dl=AN.data.evs.filter(x=>x&&x.dp>=8).map(x=>x.dp);AN.data.dpAvg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):0}apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly){AN.ply=Math.min(goPly,fens.length-1);anTab('moves')}anShow();drawGraph();snd('notify');
+ if(offP)await offP;AN.data.bkN=await bkP;AN.data._F=null;if(tok!==AN.token)return;ANPQ.indeterminate=true;anLoadProgress(null);anPL('Revisando os lances decisivos');await clsWarm(AN.data);ANPQ.indeterminate=false;if(tok!==AN.token)return;$('#anProg').hidden=true;classify(AN.data);if(jmp){const jk=jmp;const ix=AN.data.cls.findIndex((c,q)=>c===jk&&AN.data.moves[q].color===AN.data.you);if(ix>=0)goPly=ix+1}if(AN.data.quality!=='free'&&xg&&XC[xg]&&gidOf(moves,H)===xg){const X=XC[xg];if(X.cls&&X.cls.length===moves.length&&X.eng===AN.data.engK&&X.cv===CLSV)AN.data.cls=[...X.cls].map(ch=>CL[ch.charCodeAt(0)-97]||null);else{X.eng=AN.data.engK;X.cv=CLSV;X.cls=AN.data.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join('');const cn={};moves.forEach((m,i)=>{if(m.color===X.you&&AN.data.cls[i])cn[AN.data.cls[i]]=(cn[AN.data.cls[i]]||0)+1});X.cnt=cn;X.acc=AN.data.acc[X.you];if(!PR){xEvPut(xg,AN.data.evs);X.ev=1}XDIRTY.add(xg);X.best=[];moves.forEach((m,i)=>{if(m.color===X.you&&(AN.data.cls[i]==='brilliant'||AN.data.cls[i]==='great'))X.best.push([AN.data.cls[i],i+1,m.san])});xcSave()}AN.xg=null}AN.data.done=true;if(AN.data._k)SHM.send(AN.data);{const dl=AN.data.evs.filter(x=>x&&x.dp>=8).map(x=>x.dp);AN.data.dpAvg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):0}apoolTrim(1);AN.data.secs=((performance.now()-t0)/1000).toFixed(1);anSummary();if(goPly){AN.ply=Math.min(goPly,fens.length-1);anTab('moves')}anShow();drawGraph();snd('notify');
  if(AN.gdd&&AN.gdd===pgn&&S.gdd!==today()){S.gdd=today();AN.gdd=null;save();setTimeout(()=>{gainXP(25,'Partida do dia');toast('Partida do dia estudada','+25 XP','xp')},900)}if(moves.length&&you!=='n'){if(!AN.noRec)recordGame(AN.data);else{const gid='g'+hashStr(moves.map(m=>m.san).join('').slice(0,400)+H.White+H.Black);if(S.games.some(g=>g.id===gid))recordGame(AN.data)}}}
 /* revisão sem interface: mesma busca e classificação da tela, usada pela bateria de testes (tests/analysis) */
 async function anHeadless(pgn,o={}){const c=loadGame(pgn);if(!c)return{err:'pgn'};const H=c.header(),hist=c.history({verbose:true}),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}
@@ -9199,6 +9201,7 @@ function anSummary(){const D=AN.data;if(!D.moves.length){anNames();$('#anRun').c
  const key=D.moves.map((m,i)=>({m,i,k:D.cls[i]})).filter(x=>['brilliant','great','blunder','mistake','miss'].includes(x.k)&&(D.you==='n'||x.m.color===D.you));const mine=key.filter(x=>['blunder','mistake','miss'].includes(x.k));
  $('#anKey').innerHTML=!key.length?'<p class="mut small" style="margin:0">Nenhum lance de destaque nesta partida.</p>':`<h2>Momentos decisivos</h2><div class="list">${key.slice(0,10).map(x=>`<button class="li" data-p="${x.i+1}"><span class="row" style="flex-wrap:nowrap">${ic(x.k)}<span class="kmt"><b>${Math.floor(x.i/2)+1}${x.m.color==='w'?'.':'...'} ${esc(x.m.san)}<i>${CN[x.k]}</i></b>${(W=>W?`<small>${esc(W.short)}</small>`:'')(cwWhy(D,x.i))}</span></span></button>`).join('')}</div>${mine.length&&D.you!=='n'?`<button class="btn pri wide" style="margin-top:10px" id="anDrill">${icon('brain')}Treinar meus ${mine.length} erro${mine.length>1?'s':''} agora</button>`:''}`;
  $('#anKey').onclick=e=>{const p=e.target.closest('[data-p]');if(p){AN.ply=+p.dataset.p;anShow()}};const dr=$('#anDrill');if(dr)dr.onclick=()=>{AN.drill=mine.map(x=>x.i);AN.drillI=0;drillNext()}}
+document.addEventListener('click',e=>{if(!e.target.closest('#anDeep')||!AN.data?.raiox)return;snd('click');const D=AN.data,r=AN.request;AN.xg=D.raiox;AN.deep=true;startAnalysis(r.pgn,r.you,r.startFen)});
 function drillNext(){if(!AN.drill||AN.drillI>=AN.drill.length){AN.drill=null;anCoach.say('<b>Treino concluído!</b> Você revisou todos os seus erros desta partida.','h','good');snd('win');confetti(90);gainXP(20,'Revisão de erros');return}AN.ply=AN.drill[AN.drillI]+1;anShow();$('#anRetry').click()}
 function anShowEval(){const D=AN.data,ev=D.evs[AN.ply],e=ev?ev.e:null;const W=e?(e.m!=null?(e.m>0?100:0):Math.max(4,Math.min(96,50+50*(2/(1+Math.exp(-0.004*e.cp))-1)))):50;
  const flip=bAn.flip;$('#evb i').style.height=(flip?100-W:W)+'%';$('#evb').style.setProperty('--w',(flip?100-W:W)+'%');$('#evb').style.background=flip?'#f5f3ef':'#403d39';$('#evb i').style.background=flip?'#403d39':'#f5f3ef';
@@ -9715,7 +9718,7 @@ function rvSumBuild(D){const el=$('#anSum');if(!el||!D||!D.done||!D.moves.length
  ${key.length?`<section class="avs-k"><h3>Momentos da partida</h3><div class="avs-kr${key.length===1?' one':''}">${key.map((i,j)=>{const W=cwWhy(D,i),k=D.cls[i];return `<button type="button" class="avs-kc" data-mp="${i+1}" style="--d:${j}"><span class="avs-mb" data-mb="${i}"></span><span class="avs-kx"><span class="avs-kt">${ic(k)}<b>${avMvN(D,i)}${esc(D.moves[i].san)}</b></span><small>${esc(W&&W.short||CN[k])}</small></span></button>`}).join('')}</div></section>`:''}
  <section class="avs-bx avs-t"><h3><span>Lances por categoria</span>${cols}</h3>${rows.map(k=>`<div class="avs-r"><span>${CN[k]}</span>${cell(k,'w')}<i>${ic(k)}</i>${cell(k,'b')}</div>`).join('')}</section>
  <section class="avs-bx avs-ph"><h3><span>Precisão por fase</span>${cols}</h3>${['Abertura','Meio-jogo','Final'].map((t,p)=>rvPhAcc(D,'w',p)||rvPhAcc(D,'b',p)?`<div class="avs-r"><span>${t}</span>${ph('w',p)}<i></i>${ph('b',p)}</div>`:'').join('')}</section>
- <p class="avs-ft">${esc(D.eng||'Stockfish')}${D.dpAvg?' · profundidade média '+D.dpAvg:''}${D.secs?' · '+Math.round(D.secs)+' s':''}${D.accSrc?' · precisão do '+esc(D.accSrc):''}</p>
+ <p class="avs-ft">${esc(D.eng||'Stockfish')}${D.dpAvg?' · profundidade média '+D.dpAvg:''}${D.secs?' · '+Math.round(D.secs)+' s':''}${D.accSrc?' · precisão do '+esc(D.accSrc):''}</p>${D.raiox?'<button type="button" class="btn wide" id="anDeep">Aprofundar análise</button>':''}
  <footer><button type="button" class="btn pri lg" id="rvGo">${RV.started?'Continuar revisão':'Revisar partida'}</button>${mine.length&&you!=='n'?`<button type="button" class="btn ghost lg" id="rvDrill">Treinar ${mine.length} erro${mine.length>1?'s':''}</button>`:''}</footer></div>`;
  const G=$('#avG'),dg=()=>{const w=G.clientWidth,h=G.clientHeight;if(w&&G._w!==w+'x'+h){G._w=w+'x'+h;G.innerHTML=avGraph(D,w,h,true)+'<span class="avs-tip" hidden></span><i class="avs-cur" hidden></i>'}};dg();if(AVX.ro)AVX.ro.disconnect();(AVX.ro=new ResizeObserver(dg)).observe(G);
  const at=e=>{const r=G.getBoundingClientRect();return Math.max(1,Math.min(D.moves.length,Math.round((e.clientX-r.left)/r.width*(D.fens.length-1))))},tip=e=>{const p=at(e),t=G.querySelector('.avs-tip'),u=G.querySelector('.avs-cur'),k=D.cls[p-1];if(!t)return;t.hidden=u.hidden=false;t.innerHTML=`${ic(k)}<b>${avMvN(D,p-1)}${esc(D.moves[p-1].san)}</b> ${evTxt(D.evs[p].e)}`;const x=p/(D.fens.length-1)*G.clientWidth;u.style.transform=`translateX(${x}px)`;t.style.transform=`translateX(${Math.max(0,Math.min(G.clientWidth-t.offsetWidth,x-t.offsetWidth/2))}px)`};
@@ -10861,19 +10864,32 @@ $('#pfYes').onclick=()=>{const set=S.set;S=clone(DEF);S.set=set;S.rst=Date.now()
 
 /* ======================= RAIO-X (conta inteira) ======================= */
 /* Raio-X: varredura da conta com orçamento fixo (igual em todo aparelho); ao abrir uma partida ela é reanalisada com a análise completa */
-const XS={site:'chesscom',n:50,per:'all',depth:15,tok:0};
+const XS={site:'chesscom',n:50,deep:false,per:'all',depth:15,tok:0};
+/* partidas do Raio-X em IndexedDB próprio (g: registro da partida · e: avaliações do motor), sem teto: "todas as partidas" não cabe no localStorage */
 const XKEY='bc_xcache';let XC={};try{XC=JSON.parse(localStorage.getItem(XKEY)||'{}')}catch(e){XC={}}
-const xcSave=()=>{const ks=Object.keys(XC);if(ks.length>6000){ks.sort((a,b)=>(XC[a].d||'').localeCompare(XC[b].d||''));ks.slice(0,ks.length-6000).forEach(k=>delete XC[k])}const recent=ks.slice().sort((a,b)=>(XC[b].d||'').localeCompare(XC[a].d||''));recent.forEach((k,i)=>{const g=XC[k];if(g&&g.pgn&&i>250&&!(g.cnt&&(g.cnt.brilliant||g.cnt.great)))delete g.pgn});try{localStorage.setItem(XKEY,JSON.stringify(XC))}catch(e){try{for(const k in XC)delete XC[k].pgn;localStorage.setItem(XKEY,JSON.stringify(XC))}catch(_){}}};
+const XDB={p:null,open(){return this.p||(this.p=new Promise(r=>{try{const q=indexedDB.open('bc-xr',1);q.onupgradeneeded=()=>q.result.createObjectStore('x');q.onsuccess=()=>{q.result.onversionchange=()=>{q.result.close();this.p=null};r(q.result)};q.onerror=q.onblocked=()=>r(null)}catch(e){r(null)}}))},
+ async get(k){const d=await this.open();if(!d)return null;return new Promise(r=>{try{const q=d.transaction('x').objectStore('x').get(k);q.onsuccess=()=>r(q.result??null);q.onerror=()=>r(null)}catch(e){r(null)}})},
+ async put(L){const d=await this.open();if(!d)return false;return new Promise(r=>{try{const t=d.transaction('x','readwrite'),o=t.objectStore('x');for(const[k,v]of L)o.put(v,k);t.oncomplete=()=>r(true);t.onerror=t.onabort=()=>r(false)}catch(e){r(false)}})},
+ async games(){const d=await this.open();if(!d)return[];return new Promise(r=>{try{const q=d.transaction('x').objectStore('x').getAll(IDBKeyRange.bound('g:','g:\uffff'));q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])}catch(e){r([])}})}};
+let xcOk=false;const XDIRTY=new Set(Object.keys(XC));
+const xcSave=()=>{const L=[...XDIRTY].filter(k=>XC[k]).map(k=>['g:'+k,XC[k]]);XDIRTY.clear();if(!L.length)return;XDB.put(L).then(ok=>{if(ok){try{localStorage.removeItem(XKEY)}catch(e){}}else try{localStorage.setItem(XKEY,JSON.stringify(XC))}catch(e){}})};
+const xcPronto=XDB.games().then(L=>{for(const g of L)if(!XC[g.gid])XC[g.gid]=g;xcOk=true;xcSave()});
+/* avaliações guardadas: linhas cortadas em 12 lances (o máximo que o classificador lê) */
+const xEvPut=(gid,evs)=>XDB.put([['e:'+gid,JSON.stringify(evs.map(e=>({...e,lines:(e.lines||[]).map(l=>({...l,pv:(l.pv||[]).slice(0,12)}))})))]]);
+const xEvGet=async(gid,n)=>{try{const v=JSON.parse(await XDB.get('e:'+gid)||'null');return v&&v.length===n&&v.every(x=>x&&x.e)?v:null}catch(e){return null}};
+/* quantas partidas analisar por vez; 1e9 = todas (Infinity não sobrevive ao JSON) */
+const XALL=1e9,xQtd=()=>+($('#xQtd')&&$('#xQtd').value)||XALL;
 seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m!=='game';$('#anPos').hidden=d.m!=='pos';if(d.m==='pos')apOpen();if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xAccs();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
 seg('#xSite',d=>{XS.site=d.s;xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')});$('#xPer').onchange=e=>{XS.per=e.target.value;snd('click')};
+$('#xQtd').value=String(S.xqtd??50);$('#xQtd').onchange=e=>{S.xqtd=+e.target.value;XS.n=xQtd();save();snd('click');xDiz(S.xqtd?'':'Todas as partidas pode levar horas. O que ficar pronto é salvo.')};XS.n=xQtd();
 const perStart=()=>{const d=new Date();const m={'1m':0,'3m':2,'6m':5,'12m':11}[XS.per];if(m==null)return null;return new Date(d.getFullYear(),d.getMonth()-m,1)};
 /* sem resposta do serviço: oferece baixar as partidas e abrir o arquivo aqui */
-const xBaixa=()=>{const u=$('#xUser').value.trim(),d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),st=perStart();return XS.site==='chesscom'?`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/${y}/${m}/pgn`:`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${XS.n}&clocks=false&evals=false${st?'&since='+st.getTime():''}`};
+const xBaixa=()=>{const u=$('#xUser').value.trim(),d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),st=perStart();return XS.site==='chesscom'?`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/${y}/${m}/pgn`:`https://lichess.org/api/games/user/${encodeURIComponent(u)}?${XS.n<XALL?'max='+XS.n+'&':''}clocks=false&evals=false${st?'&since='+st.getTime():''}`};
 const xDiz=(t,er)=>{const m=$('#xMsg');m.classList.toggle('er',!!er);m.textContent=t},xFalha=e=>{if(!(e instanceof TypeError))return xDiz(e.message||'Não foi possível buscar as partidas.',1);const nm=XS.site==='lichess'?'Lichess':'Chess.com';xDiz('',1);$('#xMsg').innerHTML=`<span>O ${nm} não respondeu. <a href="${esc(xBaixa())}" target="_blank" rel="noopener">Baixe suas partidas</a> e abra o arquivo no botão ao lado do nome.</span>`};
 /* a aba mostra uma coisa por vez: a entrada, a análise em andamento (rod) ou o resultado (res) */
 const xTela=t=>{const p=$('#anProf');p.classList.toggle('rod',t==='rod');p.classList.toggle('res',t==='res');if(!t){$('#xOut').innerHTML='';xAccs()}};
-$('#xFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const tx=String(r.result);runXray(tx,$('#xUser').value.trim())};r.readAsText(f);e.target.value=''};
-$('#anMulti').onclick=()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true;runXray($('#pgnIn').value,'')};
+$('#xFile').onchange=e=>{XS.n=xQtd();const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const tx=String(r.result);runXray(tx,$('#xUser').value.trim())};r.readAsText(f);e.target.value=''};
+$('#anMulti').onclick=()=>{XS.n=xQtd();setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true;runXray($('#pgnIn').value,'')};
 async function bcFetchXBatch(u,cursor,site){
  const st=perStart(),since=st?st.getTime():0,ps=[];
  const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error(r.status===404?'Conta não encontrada.':'Não foi possível consultar o serviço ('+r.status+').');return r};
@@ -10890,18 +10906,18 @@ async function bcFetchXBatch(u,cursor,site){
     const g=games[i];if(since&&g.end_time&&g.end_time*1000<since)continue;
     if(g.accuracies){window.OFFACC=window.OFFACC||{};OFFACC[g.url]=g.accuracies}
     ps.push(g.pgn);
-    if(ps.length===50){
+    if(ps.length===XS.n){
      const next=i+1<games.length?{url,offset:i+1}:ai+1<arcs.length?{url:arcs[ai+1],offset:0}:null;
      return {text:ps.join('\n\n'),next,more:!!next};
     }
    }
   }
  }else{
-  const q=new URLSearchParams({max:'51',clocks:'false',evals:'false'});
+  const q=new URLSearchParams({clocks:'false',evals:'false'});if(XS.n<XALL)q.set('max',String(XS.n+1));
   if(since)q.set('since',String(since));if(cursor?.until)q.set('until',String(cursor.until));
   const t=await (await get('https://lichess.org/api/games/user/'+encodeURIComponent(u)+'?'+q)).text();
-  const all=splitPgn(t),first=all.slice(0,50);
-  if(all.length>50){
+  const all=splitPgn(t),first=all.slice(0,XS.n);
+  if(all.length>XS.n){
    const h=pgnHdr(first[first.length-1]),d=(h.UTCDate||h.Date||'').replace(/\./g,'-'),time=h.UTCTime||'00:00:00';
    const stamp=Date.parse(d+'T'+time+'Z');
    if(!Number.isFinite(stamp))throw Error('Não foi possível identificar a data da próxima etapa.');
@@ -10918,7 +10934,7 @@ async function bcContinueXray(R){
  bcXFetching=true;
  xDiz('Buscando mais partidas…');
  try{
-  XS.site=R.site;XS.per=R.per||'all';XS.n=50;XS.quick=false;
+  XS.site=R.site;XS.per=R.per||'all';XS.n=xQtd();XS.quick=false;
   const b=await bcFetchXBatch(R.user,R.next,R.site);
   if(!b.text){R.more=false;R.next=null;const k=R.site+':'+R.user.toLowerCase();if(S.xs?.[k]){S.xs[k].more=false;S.xs[k].next=null}save();renderXray(R);xDiz('Não há mais partidas nesse período.');return}
   xDiz('');
@@ -10956,7 +10972,7 @@ $('#xAuto').onclick=async()=>{
  const u=$('#xUser').value.trim();
  if(!u){xDiz('Digite o nome de usuário.',1);$('#xUser').focus();return}
  if(window.__xrRun)return;
- XS.n=50;XS.quick=false;xDiz('Buscando as partidas…');
+ XS.n=xQtd();XS.quick=false;xDiz('Buscando as partidas…');
  try{
   const b=await bcFetchXBatch(u,null,XS.site);
   if(!b.text){xDiz('Nenhuma partida nesse período.',1);return}
@@ -10968,14 +10984,14 @@ $('#xUser').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(
 /* feat_motor: pré-análise da partida seguinte no Raio-X */
 const XPRE=new Map();
 /* partida guardada que precisa ser refeita: regra antiga (CLSV) ou busca mais rasa. As avaliações do motor ficam no EVDB, então refazer por regra nova é rápido */
-const xVelha=r=>!r||r.cv!==CLSV||(!XS.quick&&(r.dp||9)<XS.depth);
+const xVelha=r=>!r||r.cv!==CLSV||!r.ev||(!XS.quick&&(r.dp||9)<XS.depth);
 const bcYield=()=>new Promise(r=>{try{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)}catch(e){setTimeout(r,0)}});
 function xPre(list,gi,ul,engs,dead){
  const p=list[gi],gid=gidOf(p.hist,p.H),rec=XC[gid];if(!xVelha(rec))return null;
  const k=gid+'|scan15|'+XS.tok;if(XPRE.has(k))return XPRE.get(k);
  const you=!ul||(p.H.White||'').toLowerCase()===ul?'w':'b';
  const D={fens:p.fens,moves:p.hist,evs:[],H:p.H,you,cls:[],acc:{},pgn:p.pgn};
- const pr=evalEco(D,engs,dead,null,15,IS_MOB?100:0).then(()=>{if(dead())return null;classify(D);return D});
+ const pr=xEvGet(gid,p.fens.length).then(async v=>{if(v&&((rec&&rec.dp)||0)>=XS.depth){D.evs=v;D._F=null;await clsWarm(D)}else await evalEco(D,engs,dead,null,15,IS_MOB?100:0);if(dead())return null;classify(D);return D});
  XPRE.set(k,pr);if(XPRE.size>6)XPRE.delete(XPRE.keys().next().value);return pr;
 }
 const splitPgn=t=>pgnSplit(t).filter(x=>x.length>20&&/\d\./.test(x));
@@ -11046,7 +11062,7 @@ const pgnBatch=games=>new Promise((res,rej)=>{const w=pgnW();if(!w)return rej();
 async function pgnParseAll(list,prog){const out=[];let t=performance.now();for(let i=0;i<list.length;){const B=list.slice(i,i+8);let r=null;try{r=await pgnBatch(B.map(x=>x.g))}catch(e){r=null}
  if(!r){r=[];for(const x of B){let o=null;try{o=pgnOne(x.g)}catch(e){}r.push(o);if(performance.now()-t>12){await bcYield();t=performance.now()}}}
  B.forEach((x,j)=>{const o=r[j];if(o)out.push({H:o.H,hist:o.hist,fens:o.fens,pgn:x.g.replace(/\{[^}]*\}/g,'')})});i+=B.length;prog&&prog(Math.min(i,list.length),list.length)}return out}
-async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fromApi){const q=(String(text).match(/\[Site "([^"]*)"/)||[])[1]||'';if(/lichess/i.test(q))XS.site='lichess';else if(/chess\.com/i.test(q))XS.site='chesscom'}const xSite=XS.site;if(IS_MOB)XS.n=50;XS.mine=!!($('#xMine')&&$('#xMine').classList.contains('on')&&(fromApi?isVer(XS.site,u):anyVer(u)));let pasted=!u&&!fromApi;const games=splitPgn(text);const out=$('#xOut');if(!games.length){xDiz('Não achei partidas nesse arquivo.',1);return}
+async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fromApi){const q=(String(text).match(/\[Site "([^"]*)"/)||[])[1]||'';if(/lichess/i.test(q))XS.site='lichess';else if(/chess\.com/i.test(q))XS.site='chesscom'}const xSite=XS.site;if(!xcOk)await xcPronto;XS.mine=!!($('#xMine')&&$('#xMine').classList.contains('on')&&(fromApi?isVer(XS.site,u):anyVer(u)));let pasted=!u&&!fromApi;const games=splitPgn(text);const out=$('#xOut');if(!games.length){xDiz('Não achei partidas nesse arquivo.',1);return}
  const parsed=games.map(g=>({g,H:pgnHdr(g)}));
  if(!u){const cnt={};parsed.forEach(p=>[p.H.White,p.H.Black].forEach(n=>{if(n)cnt[n.toLowerCase()]=(cnt[n.toLowerCase()]||0)+1}));const[nm,q]=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]||['',0];u=nm;/* o mesmo nome em todas as partidas: é a conta de quem mandou o arquivo */if(q>1&&q===parsed.length)pasted=false}
  const ul=u.toLowerCase(),st=perStart();
@@ -11072,7 +11088,8 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
    const D=await xPre(list,gi,pasted?'':ul,engs,dead);if(dead()||!D)return;
    const cnt={},best=[];moves.forEach((m,i)=>{if(m.color!==you)return;cnt[D.cls[i]]=(cnt[D.cls[i]]||0)+1;if(D.cls[i]==='brilliant'||D.cls[i]==='great')best.push([D.cls[i],i+1,m.san])});
    const res=p.H.Result==='1/2-1/2'?'d':p.H.Result==='*'?'?':(p.H.Result==='1-0')===(you==='w')?'w':'l';
-   rec=XC[gid]={dp:XS.depth,cv:CLSV,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(p.H),you,res,acc:D.acc[you],cnt,best,lnk:p.H.Link||p.H.Site||'',opp:you==='w'?p.H.Black:p.H.White,op:openName(p.H),elo:+(you==='w'?p.H.WhiteElo:p.H.BlackElo)||null,pgn:p.pgn,tc:p.H.TimeControl||''};if(gi%3===2)xcSave()}
+   await xEvPut(gid,D.evs);if(dead())return;XDIRTY.add(gid);
+   rec=XC[gid]={dp:XS.depth,cv:CLSV,ev:1,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(p.H),you,res,acc:D.acc[you],cnt,best,lnk:p.H.Link||p.H.Site||'',opp:you==='w'?p.H.Black:p.H.White,op:openName(p.H),elo:+(you==='w'?p.H.WhiteElo:p.H.BlackElo)||null,pgn:p.pgn,tc:p.H.TimeControl||''};if(gi%3===2)xcSave()}
   G.push(rec);xLive(rec,G,list.length);XL.n=gi+1;$('#xP').textContent=`${gi+1} de ${list.length} partidas`;$('#xPb').setAttribute('aria-valuenow',gi+1);$('#xBar').style.transform=`scaleX(${(gi+1)/list.length})`;xPill(gi+1,list.length);if(gi+1<list.length)await new Promise(r=>setTimeout(r,50))}
  xcSave();xPill(0,0);if(curView!=='analise')toast('Raio-X pronto',`${list.length} partidas analisadas`,'ach');
  const cnt=Object.fromEntries(CL.map(k=>[k,0]));G.forEach(g=>{for(const k in g.cnt)cnt[k]+=g.cnt[k]});
@@ -11124,7 +11141,7 @@ function xAccs(){const el=$('#xAccs');if(!el)return;const L=Object.entries(S.xs|
  el.innerHTML=L.length||P?`<h2>Contas analisadas</h2><div class="list">${L.map(([k,r])=>`<div class="xr-c"><button type="button" class="li avh" data-xacc="${esc(k)}">${xAvH(r.pf,r.user,'xr-v')}<span class="avh-m"><b>${esc(r.pf?r.pf.n:r.user)}</b><small>${xSit(r)} · ${r.n} partida${r.n===1?'':'s'}</small></span><span class="avh-a">${r.acc}<small>%</small></span></button><button type="button" class="im-b" data-xre="${esc(k)}" aria-label="Buscar partidas novas de ${esc(r.user)}">${icon('refresh-cw')}</button></div>`).join('')}${P?`<div class="xr-c"><button type="button" class="li avh" data-xarq><span class="xr-v">${icon('file-text')}</span><span class="avh-m"><b>Partidas do arquivo</b><small>${P.n} partida${P.n===1?'':'s'}</small></span><span class="avh-a">${P.acc}<small>%</small></span></button></div>`:''}</div>`:''}
 function xRe(k){const r=(S.xs||{})[k];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;location.hash='analise';setTimeout(()=>{setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=$('#anPos').hidden=true;XS.quick=true;$('#xAuto').click();},80)}
 document.addEventListener('click',e=>{const re=e.target.closest('[data-xre]');if(re){e.stopPropagation();xRe(re.dataset.xre);return}if(e.target.closest('[data-xarq]')){snd('click');renderXray(S.xray);return}const b=e.target.closest('[data-xacc]');if(!b)return;const r=(S.xs||{})[b.dataset.xacc];if(!r)return;snd('click');XS.site=r.site;setSeg('#xSite','s',r.site);$('#xUser').value=r.user;xDiz('');renderXray(r);window.scrollTo({top:0})});
-function renderXray(R){const out=$('#xOut'),G=(R.gids||[]).map(id=>XC[id]).filter(Boolean),site=R.site||XS.site,conta=R.user!=='PGNs importados',k=site+':'+String(R.user||'').toLowerCase();
+function renderXray(R){if(!xcOk)return void xcPronto.then(()=>renderXray(R));const out=$('#xOut'),G=(R.gids||[]).map(id=>XC[id]).filter(Boolean),site=R.site||XS.site,conta=R.user!=='PGNs importados',k=site+':'+String(R.user||'').toLowerCase();
  const T=G.map(xJ).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0),ritmo=tc=>{if(!tc||tc==='-')return'';if(tc.includes('/'))return'Diária';const[b,i]=tc.split('+').map(Number),t=(b||0)+40*(i||0);return t<180?'Bala':t<600?'Blitz':'Rápida'};
  /* rating do ritmo mais jogado, da primeira à última partida */
  const E={};T.slice().reverse().forEach(x=>{const n=ritmo(x.g.tc);if(n&&x.g.elo)(E[n]=E[n]||[]).push(x.g.elo)});const [rn,re]=Object.entries(E).sort((a,b)=>b[1].length-a[1].length)[0]||[],dif=re&&re[re.length-1]-re[0];
@@ -11137,7 +11154,7 @@ function renderXray(R){const out=$('#xOut'),G=(R.gids||[]).map(id=>XC[id]).filte
  <div class="xr-d"><div><div class="xr-n">${xNums(N)}</div><section class="ul" id="xFoco" aria-label="Partidas ao longo do tempo" hidden></section>
   <section class="xr-s"><h2>Seus lances</h2>${conta&&R.cv!==CLSV?`<button type="button" class="btn wide" id="xNova" data-xre="${esc(k)}">Regra nova de lances: atualizar</button>`:''}${C.map(c=>`<div class="xr-l">${ic(c,20)}<span>${CN[c]}</span>${bar(R.cnt[c]/mc,CCOL[c])}<b>${R.cnt[c]}</b></div>`).join('')}</section>
   ${O.length?`<section class="xr-s"><h2>Aberturas <small>pontos ganhos</small></h2>${O.map(o=>`<div class="xr-l ab"><span>${esc(o.n)}<small>${o.g} partida${o.g===1?'':'s'}</small></span>${bar(o.sc/100)}<b>${o.sc}%</b></div>`).join('')}</section>`:''}</div>
- <div><section class="xr-s"><h2>Partidas</h2><div class="hsl-f" role="group" aria-label="Filtrar partidas"></div><div class="list" id="xGames"></div>${R.next&&R.more?`<button type="button" class="btn wide" id="xMais">Analisar mais 50</button>`:''}</section>
+ <div><section class="xr-s"><h2>Partidas</h2><div class="hsl-f" role="group" aria-label="Filtrar partidas"></div><div class="list" id="xGames"></div>${R.next&&R.more?`<button type="button" class="btn wide" id="xMais">Analisar ${xQtd()<XALL?'mais '+xQtd():'o restante'}</button>`:''}</section>
   ${R.months.length>1?`<section class="xr-s"><h2>Mês a mês <small>precisão</small></h2>${R.months.map(m=>`<div class="xr-l mm"><span>${m.k.includes('?')?'Sem data':mLabel(m.k).replace('/',' ')}<small>${m.w} V · ${m.d} E · ${m.l} D</small></span><i class="xr-g tr" aria-hidden="true">${[['w','81b64c'],['d','6d7887'],['l','d9574c']].filter(([q])=>m[q]).map(([q,c])=>`<u style="flex:${m[q]};background:#${c}"></u>`).join('')}</i><b>${m.acc}%</b></div>`).join('')}</section>`:''}
   ${conta?`<div class="xr-f"><button type="button" id="xPin" aria-pressed="${S.xpin===k}"></button><a id="xPf" href="${esc((R.pf&&R.pf.url)||(site==='lichess'?'https://lichess.org/@/':'https://www.chess.com/member/')+encodeURIComponent(R.user))}" target="_blank" rel="noopener">${icon('external-link')}Abrir no ${xSit({site})}</a></div>`:''}</div></div>`;
  const lista=()=>{$('#xOut .hsl-f').innerHTML=hsFiltro(T,st.f);$('#xGames').innerHTML=T.length?hsLista(T.filter(x=>hsVe(x,st.f)),st.n):'<p class="hsl-v">As cópias dessas partidas não estão mais neste aparelho. Toque em buscar para refazer.</p>'};lista();
@@ -16423,7 +16440,7 @@ ${lgT(['Onde','Para quê'],[
   ['<code>bc_push_registration_v1</code>','Token FCM e ID da conta, só se você ativar as notificações; remoção solicitada ao sair, expiração em até 60 dias se estiver offline'],
   ['<code>bc_push_photo</code>','Marca de que a foto do perfil já foi enviada para as notificações dos amigos'],
   ['<code>bc_prog_*</code>','Progresso de outra conta usada neste aparelho, guardado até ela entrar de novo'],
- ['IndexedDB <code>brutalchess</code> e <code>bc-evc</code>','Músicas que você importou e cache de avaliações do motor'],
+ ['IndexedDB <code>brutalchess</code> e <code>bc-evc</code>, <code>bc-xr</code>','Músicas que você importou, cache de avaliações do motor e partidas do Raio-X'],
  ['Cache do navegador (<code>bc-v2</code>, <code>bc-eng-*</code>)','Arquivos do site e do motor Stockfish para abrir mais rápido e offline']])}
 <p>Se você usar <b>Entrar com Google</b>, o Google e o Firebase podem gravar cookies e dados próprios nos domínios deles para manter o login. O Lichess faz o mesmo no site dele durante a autorização.</p>
 <p>Você pode ver, exportar ou apagar tudo na aba <button type="button" class="lg-lnk" data-lgtab="dados">Seus dados</button>.</p>`}
@@ -16495,7 +16512,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');i
 addEventListener('hashchange',()=>{const k=LGHASH[location.hash.slice(1)];if(!k)return;location.replace('#'+(curView&&!LGHASH[curView]?curView:'inicio'));setTimeout(()=>legalOpen(k),250)});
 async function lgDump(){const ls={};lgKeys().forEach(k=>{let v=localStorage.getItem(k);if(k==='bc_lit'){ls[k]='[token do Lichess omitido]';return}if(k==='bc_push_registration_v1'){ls[k]='[token FCM omitido]';return}try{v=JSON.parse(v)}catch(e){}ls[k]=v});
  const ss={};try{for(let i=0;i<sessionStorage.length;i++){const k=sessionStorage.key(i);if(/^(brutalchess|bc)/i.test(k))ss[k]='[dado temporário de login omitido]'}}catch(e){}
- const idb={};for(const db of ['brutalchess','bc-evc']){try{idb[db]=await new Promise(res=>{const r=indexedDB.open(db);r.onupgradeneeded=()=>{try{r.transaction.abort()}catch(e){}res(null)};r.onerror=()=>res(null);r.onsuccess=async()=>{const d=r.result,out={};try{for(const st of d.objectStoreNames){out[st]=await new Promise(ok=>{const q=d.transaction(st,'readonly').objectStore(st).getAll();q.onsuccess=()=>ok((q.result||[]).slice(0,500).map(x=>{if(!x||typeof x!=='object')return x;const o={};for(const[k,v]of Object.entries(x))o[k]=v instanceof Blob?{arquivo:v.type||'binário',bytes:v.size}:v instanceof ArrayBuffer?{binário:v.byteLength}:v;return o}));q.onerror=()=>ok([])})}}catch(e){}d.close();res(out)}})}catch(e){idb[db]=null}}
+ const idb={};for(const db of ['brutalchess','bc-evc','bc-xr']){try{idb[db]=await new Promise(res=>{const r=indexedDB.open(db);r.onupgradeneeded=()=>{try{r.transaction.abort()}catch(e){}res(null)};r.onerror=()=>res(null);r.onsuccess=async()=>{const d=r.result,out={};try{for(const st of d.objectStoreNames){out[st]=await new Promise(ok=>{const q=d.transaction(st,'readonly').objectStore(st).getAll();q.onsuccess=()=>ok((q.result||[]).slice(0,500).map(x=>{if(!x||typeof x!=='object')return x;const o={};for(const[k,v]of Object.entries(x))o[k]=v instanceof Blob?{arquivo:v.type||'binário',bytes:v.size}:v instanceof ArrayBuffer?{binário:v.byteLength}:v;return o}));q.onerror=()=>ok([])})}}catch(e){}d.close();res(out)}})}catch(e){idb[db]=null}}
  let nuvem=null;try{if(typeof CLD!=='undefined'&&CLD.db&&CLD.id){const s=await CLD.db.doc(CLD.pth()).get();if(s&&s.exists){const v=s.data()||{};nuvem={caminho:CLD.pth(),atualizado:v.t?new Date(v.t).toISOString():null,dados:v.json?JSON.parse(v.json):v}}}}catch(e){nuvem={erro:'não foi possível ler a cópia na nuvem agora'}}
  return {_sobre:{app:'BrutalChess',tipo:'Exportação de dados pessoais (LGPD art. 18)',geradoEm:new Date().toISOString(),site:LEGAL.site,contato:LEGAL.mail},armazenamentoLocal:ls,armazenamentoDaSessao:ss,indexedDB:idb,nuvem}}
 async function lgSaveFile(fn,txt){const P=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins||null;
@@ -16520,7 +16537,7 @@ async function lgWipe(){const out={cloudFail:false};
  try{const si=Storage.prototype.setItem;window.__lgSI=si;Storage.prototype.setItem=function(k,v){if(/^(brutalchess|bc)/i.test(k))return;return si.call(this,k,v)}}catch(e){}
  lgKeys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
  try{const r=[];for(let i=0;i<sessionStorage.length;i++){const k=sessionStorage.key(i);if(/^(brutalchess|bc)/i.test(k))r.push(k)}r.forEach(k=>sessionStorage.removeItem(k))}catch(e){}
- await Promise.all(['brutalchess','bc-evc'].map(n=>new Promise(res=>{try{const q=indexedDB.deleteDatabase(n);q.onsuccess=q.onerror=q.onblocked=()=>res();setTimeout(res,1500)}catch(e){res()}})));
+ await Promise.all(['brutalchess','bc-evc','bc-xr'].map(n=>new Promise(res=>{try{const q=indexedDB.deleteDatabase(n);q.onsuccess=q.onerror=q.onblocked=()=>res();setTimeout(res,1500)}catch(e){res()}})));
  try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.filter(k=>/^bc-/.test(k)).map(k=>caches.delete(k)))}}catch(e){}
  return out}
 setTimeout(()=>{try{if(localStorage.getItem('bc__wipenote')){localStorage.removeItem('bc__wipenote');toast('Dados do aparelho apagados','A cópia na nuvem não pôde ser apagada: peça pelo contato em Privacidade','info')}}catch(e){}},3000);
@@ -18954,7 +18971,8 @@ html:not(.noanim) .ul-g svg{animation:ulRisca .7s cubic-bezier(.3,.7,.3,1) backw
 #v-analise #anGame:not([hidden]){display:grid;gap:14px;max-width:none}
 @media(min-width:1000px){#v-analise #anGame{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px 44px;align-items:start}#anGame>:is(.im,.ul){grid-column:1}#anGame>.hsl{grid-column:2;grid-row:1/span 3}.ul{padding:16px}.ul-c{--b:208px;gap:20px}.ul-n{font-size:26px;margin-top:12px}.ul-k,.ul-o{font-size:14.5px}.ul-p{font-size:15px;margin-top:12px}.ul-g{margin-top:14px}.ul-g>div{height:84px}.ul-d{width:calc(100% + 32px);margin:4px -16px -16px;padding:14px 16px}.avh:hover,.hsl-m:hover,.ul-d:hover{background:#ffffff08}html body #v-analise .ul-v{max-width:220px}.im-l{grid-template-columns:minmax(0,1fr) 128px}#anGame.busca .im{grid-column:1}}
 /* Raio-X: entrada, andamento e resultado na mesma linguagem da aba Partida */
-.xr-o{display:flex;align-items:center;justify-content:space-between;gap:8px}.xr-p{position:relative;flex:none}html body #v-analise .xr-p select{height:44px;min-height:44px;width:auto;margin:0;padding:0 34px 0 14px;border:0;border-radius:11px;background:#171e26;box-shadow:none;color:var(--ink);font:600 14px/1 var(--font);appearance:none;-webkit-appearance:none}.xr-p::after{content:"";position:absolute;right:15px;top:17px;width:7px;height:7px;border:solid #aab6c4;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.xr-o{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.xr-p{position:relative;flex:none}html body #v-analise .xr-p select{height:44px;min-height:44px;width:auto;margin:0;padding:0 34px 0 14px;border:0;border-radius:11px;background:#171e26;box-shadow:none;color:var(--ink);font:600 14px/1 var(--font);appearance:none;-webkit-appearance:none}.xr-p::after{content:"";position:absolute;right:15px;top:17px;width:7px;height:7px;border:solid #aab6c4;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+@media(max-width:560px){html body #v-analise .xr-o>.im-s{flex:1 0 100%}html body #v-analise .xr-o>.xr-p{flex:1}html body #v-analise .xr-o>.xr-p select{width:100%}}
 #xIn+.im-m{margin-top:10px}#xMsg.er{display:block}#xMsg:empty{display:none!important}
 #anProf:is(.rod,.res)>:is(#xIn,#xAccs){display:none}#xAccs h2{margin:24px 0 4px;font:700 17px/1.2 var(--font);letter-spacing:-.01em}#v-analise :is(#xAccs,#xOut) .list{gap:0}
 .xr-c{display:flex;align-items:center;border-top:1px solid #ffffff0f}.xr-c:first-child{border-top:0}#v-analise .xr-c .avh.avh{border-top:0}

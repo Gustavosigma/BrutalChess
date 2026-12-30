@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="01a83e9ac1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="9f6d7533f8"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -5653,7 +5653,8 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
     <div id="anProf" hidden>
      <section class="im" id="xIn" aria-label="Raio-X de uma conta">
       <div class="xr-o"><div class="im-s" id="xSite" role="group" aria-label="Plataforma"><button class="on" data-s="chesscom">Chess.com</button><button data-s="lichess">Lichess</button></div>
-       <label class="xr-p"><span class="so">Período</span><select id="xPer"><option value="1m">Este mês</option><option value="3m">3 meses</option><option value="6m">6 meses</option><option value="12m">1 ano</option><option value="all" selected>Tudo</option></select></label></div>
+       <label class="xr-p"><span class="so">Período</span><select id="xPer"><option value="1m">Este mês</option><option value="3m">3 meses</option><option value="6m">6 meses</option><option value="12m">1 ano</option><option value="all" selected>Tudo</option></select></label>
+       <label class="xr-p"><span class="so">Quantidade</span><select id="xQtd"><option value="50">50 partidas</option><option value="100">100 partidas</option><option value="0">Todas</option></select></label></div>
       <div class="im-l">
        <div class="im-c"><input type="text" id="xUser" placeholder="Usuário" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nome de usuário"><label class="im-b" for="xFile" title="Abrir arquivo .pgn"><svg class="i" data-i="upload"></svg><span class="so">Abrir arquivo .pgn</span></label><input type="file" id="xFile" accept=".pgn,.txt" hidden></div>
        <button type="button" class="btn pri" id="xAuto">Analisar</button>
@@ -7432,7 +7433,8 @@ html:not(.noanim) .ul-g svg{animation:ulRisca .7s cubic-bezier(.3,.7,.3,1) backw
 #v-analise #anGame:not([hidden]){display:grid;gap:14px;max-width:none}
 @media(min-width:1000px){#v-analise #anGame{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px 44px;align-items:start}#anGame>:is(.im,.ul){grid-column:1}#anGame>.hsl{grid-column:2;grid-row:1/span 3}.ul{padding:16px}.ul-c{--b:208px;gap:20px}.ul-n{font-size:26px;margin-top:12px}.ul-k,.ul-o{font-size:14.5px}.ul-p{font-size:15px;margin-top:12px}.ul-g{margin-top:14px}.ul-g>div{height:84px}.ul-d{width:calc(100% + 32px);margin:4px -16px -16px;padding:14px 16px}.avh:hover,.hsl-m:hover,.ul-d:hover{background:#ffffff08}html body #v-analise .ul-v{max-width:220px}.im-l{grid-template-columns:minmax(0,1fr) 128px}#anGame.busca .im{grid-column:1}}
 /* Raio-X: entrada, andamento e resultado na mesma linguagem da aba Partida */
-.xr-o{display:flex;align-items:center;justify-content:space-between;gap:8px}.xr-p{position:relative;flex:none}html body #v-analise .xr-p select{height:44px;min-height:44px;width:auto;margin:0;padding:0 34px 0 14px;border:0;border-radius:11px;background:#171e26;box-shadow:none;color:var(--ink);font:600 14px/1 var(--font);appearance:none;-webkit-appearance:none}.xr-p::after{content:"";position:absolute;right:15px;top:17px;width:7px;height:7px;border:solid #aab6c4;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.xr-o{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.xr-p{position:relative;flex:none}html body #v-analise .xr-p select{height:44px;min-height:44px;width:auto;margin:0;padding:0 34px 0 14px;border:0;border-radius:11px;background:#171e26;box-shadow:none;color:var(--ink);font:600 14px/1 var(--font);appearance:none;-webkit-appearance:none}.xr-p::after{content:"";position:absolute;right:15px;top:17px;width:7px;height:7px;border:solid #aab6c4;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+@media(max-width:560px){html body #v-analise .xr-o>.im-s{flex:1 0 100%}html body #v-analise .xr-o>.xr-p{flex:1}html body #v-analise .xr-o>.xr-p select{width:100%}}
 #xIn+.im-m{margin-top:10px}#xMsg.er{display:block}#xMsg:empty{display:none!important}
 #anProf:is(.rod,.res)>:is(#xIn,#xAccs){display:none}#xAccs h2{margin:24px 0 4px;font:700 17px/1.2 var(--font);letter-spacing:-.01em}#v-analise :is(#xAccs,#xOut) .list{gap:0}
 .xr-c{display:flex;align-items:center;border-top:1px solid #ffffff0f}.xr-c:first-child{border-top:0}#v-analise .xr-c .avh.avh{border-top:0}
@@ -8473,7 +8475,7 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=23a7058c"></script>
+<script src="app.js?v=486d79f6"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
