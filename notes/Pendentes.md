@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [x] 30/12 04:03 "tá ruim igual, mais de 22 brilhantes; lá 14": estudar a fundo a análise do Chess.com e refazer as regras de todos os selos, precisão e lance sem selo; mesma regra em todo lugar (Raio-X, revisão, partida, resultado), rápido e bonito. v16 (D12). Falta a opinião dele.
 - [x] 30/12 Torneios: copa com próxima partida/desempate no resultado, jogar visível no PC, histórico, confirmações (falta opinião).
 - [x] 30/12 Jogar Online: abas não sobrepõem; modos em blocos; treinador e professor na aba Treinador do Perfil (falta opinião).
 - [x] 30/12 PC: início da Análise com tabuleiro de exemplo grande e chave da copa visível (falta opinião dele).

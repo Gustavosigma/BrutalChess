@@ -6,7 +6,7 @@ const { app } = require('./helpers'), G = require('./games');
 const SF = process.env.STOCKFISH_PATH || path.join(__dirname, '..', 'bin', 'stockfish');
 
 test('real game, real Stockfish: QUICK then FULL over SSE, classes and accuracy', { skip: !fs.existsSync(SF) && 'no stockfish binary', timeout: 600000 }, async t => {
-  const a = await app({ stockfish: SF, engines: Math.max(1, Math.min(3, require('os').cpus().length - 1)), bookNet: false }); t.after(() => a.stop());
+  const a = await app({ stockfish: SF, engines: Math.max(1, Math.min(3, require('os').cpus().length - 1)) }); t.after(() => a.stop());
   const j = (await a.req('POST', '/jobs', { body: { pgn: G.legal } })).body;
   const r = await fetch(`${a.base}/jobs/${j.id}/events?token=${j.token}`); const txt = await r.text();
   const ev = [...txt.matchAll(/^event: (\w+)\ndata: (.*)$/gm)].map(m => [m[1], JSON.parse(m[2])]);

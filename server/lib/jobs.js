@@ -22,7 +22,7 @@ class Jobs extends EventEmitter {
   constructor({ store, pool, cfg, log }) {
     super(); this.setMaxListeners(0);
     Object.assign(this, { store, pool, cfg, log, queue: [], running: new Map(), work: new Map(), stopping: false, stats: { hits: 0, misses: 0, jobs: 0, dedup: 0, done: 0, failed: 0 } });
-    this.clsv = shared.context({ net: false }).CLSV;
+    this.clsv = shared.context().CLSV;
   }
 
   /* ---------- input ---------- */
@@ -31,14 +31,14 @@ class Jobs extends EventEmitter {
     if (typeof pgn !== 'string' || !pgn.trim()) throw new HttpError(400, 'Envie o PGN da partida.', 'pgn_missing');
     if (Buffer.byteLength(pgn) > this.cfg.maxPgnBytes) throw new HttpError(413, 'PGN grande demais.', 'pgn_too_large');
     if (!isFinite(rating) || rating < 0 || rating > 4000) throw new HttpError(400, 'Rating inválido.', 'bad_rating');
-    const api = shared.context({ rating, net: false });
+    const api = shared.context({ rating });
     if (api.pgnSplit(pgn).length > 1) throw new HttpError(400, 'O texto tem mais de uma partida. Envie só uma.', 'pgn_multi');
     const G = parseGame(api, pgn);
     if (!G || !G.moves.length) throw new HttpError(400, 'Não consegui ler esse PGN.', 'pgn_invalid');
     if (G.moves.length > this.cfg.maxPlies) throw new HttpError(413, 'Partida longa demais.', 'pgn_too_long');
     if (G.H.Variant && !/^(standard|from position)$/i.test(G.H.Variant)) throw new HttpError(400, 'Só xadrez normal.', 'variant');
     const elo = api.anElo({ H: G.H }), mode = api.gameMode(G.H), c = this.cfg;
-    const settings = { elo, mode, quick: c.quick, full: c.full, threads: c.threads, hash: c.hash, bookNet: c.bookNet };
+    const settings = { elo, mode, quick: c.quick, full: c.full, threads: c.threads, hash: c.hash };
     const key = sha(JSON.stringify({ f: G.fens[0], m: G.moves.map(m => m.from + m.to + (m.promotion || '')), s: settings, clsv: this.clsv, eng: this.pool.id }));
     return { key, input: { pgn, rating }, plies: G.moves.length };
   }
@@ -138,24 +138,23 @@ class Jobs extends EventEmitter {
   }
   async run(w) {
     const c = this.cfg; w.hits = w.misses = 0; const att = { stop: false }; this.stats.puts = this.stats.puts || 0;
-    const api = shared.context({ rating: w.input.rating, evdb: this.evdb(w), net: c.bookNet });
+    const api = shared.context({ rating: w.input.rating, evdb: this.evdb(w) });
     const G = parseGame(api, w.input.pgn), dead = () => w.dead || att.stop, engs = this.pool.engines;
-    const bkP = api.bookNet(G.fens, dead).catch(() => new Set());
-    const pass = async (stage, [fast, deep], bk) => {
+    const pass = async (stage, [fast, deep]) => {
       const D = { fens: G.fens, moves: G.moves, H: G.H, you: 'n', evs: [], cls: [], acc: {}, pgn: '' }, t0 = Date.now(), h0 = w.hits, m0 = w.misses;
       try { await api.evalTwo(D, 20, engs, dead, pct => this.progress(w, stage, pct), fast, deep); } catch (e) { att.stop = true; throw e; }
       if (dead()) throw new Error('aborted');
-      D.bkN = await bk; D._F = null; api.classify(D);
+      D._F = null; api.classify(D);
       const r = { stage, preliminary: stage === 'quick', engine: this.pool.id, nodes: [fast, deep], clsv: this.clsv,
         san: D.moves.map(m => m.san), cls: D.cls, loss: D.loss, acc: D.acc, det: D.det, mode: D.mode, elo: api.anElo(D),
-        book: D._F.map(f => f.book), bkN: [...D.bkN], evs: D.evs.map(x => x && { e: x.e, best: x.best, lines: x.lines, dp: x.dp, deep: x.deep ? 1 : 0 }),
+        book: D._F.map(f => f.book), evs: D.evs.map(x => x && { e: x.e, best: x.best, lines: x.lines, dp: x.dp, deep: x.deep ? 1 : 0 }),
         secs: +((Date.now() - t0) / 1000).toFixed(1), cache: { hits: w.hits - h0, misses: w.misses - m0 } };
       this.store.putResult(w.key, stage, JSON.parse(JSON.stringify(r)));
       for (const id of w.jobs) { const j = this.store.job(id); if (j) { j.stage = stage; this.store.updateJob(j); } this.emit('job:' + id, { type: stage, result: r }); }
       this.log.info('stage done', { key: w.key.slice(0, 12), stage, secs: r.secs, hits: r.cache.hits, misses: r.cache.misses });
     };
-    if (!this.store.result(w.key, 'quick') && !this.store.result(w.key, 'full')) await pass('quick', c.quick, Promise.race([bkP, sleep(1500).then(() => new Set())]));
-    if (!this.store.result(w.key, 'full')) await pass('full', c.full, bkP);
+    if (!this.store.result(w.key, 'quick') && !this.store.result(w.key, 'full')) await pass('quick', c.quick);
+    if (!this.store.result(w.key, 'full')) await pass('full', c.full);
   }
 
   /* ---------- lifecycle ---------- */

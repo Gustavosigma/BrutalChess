@@ -550,3 +550,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: travadas na partida com Raio-X → pausa automática. Entregue.
 - 30/12: aba Início → cartão da última partida e grade do PC (teste tests/inicio/ultima.js).
 - 30/12: revisar a aba Arena Arcade (bugs, animações) → correções publicadas.
+- 30/12 04:03: regras da análise refeitas do zero (v16, D12 em docs/architecture/MOTOR_DE_CONHECIMENTO.md): brilhantes a mais 39 → 7 em 259 partidas revisadas no Chess.com, precisão com erro médio de 2,6 pontos em 281 partidas nunca vistas (era 6,6), uma regra só em todas as telas, Raio-X com até 4 motores e atualização automática da conta salva. Testes: tests/analysis/cls.test.js, raiox.js, raiox-partida.js. Entregue.

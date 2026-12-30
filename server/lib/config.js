@@ -27,5 +27,4 @@ module.exports = () => ({
   jobTtlDays: num('JOB_TTL_DAYS', 30),
   trustProxy: E.TRUST_PROXY === '1',
   origins: (E.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean),
-  bookNet: E.BOOK_NET !== '0',
 });

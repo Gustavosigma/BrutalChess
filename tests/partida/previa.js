@@ -14,7 +14,7 @@ let falhas=0;const ok=(n,v,x='')=>{if(!v)falhas++;console.log((v?'PASS ':'FAIL '
  for(const m of 'e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 g4 Nd4 Qd1 Nxg4 f3 Nf6 c3 Ne6 d4 exd4 cxd4 Bg7 d5 Nc5 Nc3'.split(' ')){await ev(`(()=>{const x=PL.c.move(${JSON.stringify(m)});bPlay.set(PL.c.fen(),[x.from,x.to])})()`);await espera(700)}
  ok('analisa durante a partida',await até('PRE.done>=10',120)!=null,'done='+await ev('PRE.done'));
  ok('nada de avaliação na tela',await ev('!AN.data'));
- await ev("gameOver('resign')");ok('termina depois do fim',await até("PRE.k.endsWith('#')&&!PRE.busy",180)!=null);
+ await ev("gameOver('resign')");/* no fim quem termina o trabalho é a janela de resultado, com o que já estava pronto */ok('termina depois do fim',await até("!!(VD.st&&!VD.st.wait)&&!rvBusy",180)!=null);
  ok('solta o motor',await ev('!PRE.E'));
  await ev('APOOL.length=0;goAn()');const s=await até('!!(AN.data&&AN.data.done)',90);
  ok('revisão pronta rápido',s!=null&&s<6,s+' s');ok('sem ligar o motor',await ev('APOOL.length===0'));

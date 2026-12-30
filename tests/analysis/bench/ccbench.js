@@ -11,7 +11,7 @@ function run(api){const S={},per={},fake=[];let near=0;
   R.cls.forEach((k,i)=>{const cc=x.g.cc[i];if(cc==='forced')return;
    for(const key of [x.faixa,x.g.uso]){const s=S[key]=S[key]||{n:0,ig:0,jun:0};s.n++;if(k===cc)s.ig++;if(same(k)===same(cc))s.jun++}
    for(const q of SEL){const r=per[q]=per[q]||[0,0,0];if(k===q&&cc===q)r[0]++;else if(k===q)r[1]++;else if(cc===q)r[2]++}
-   if(cc!=='brilliant'){if(R.det[i]&&R.det[i].l<=.03&&(F[i].sac>=2||F[i].give>=2))near++;if(k==='brilliant')fake.push(`${x.g.id} ${x.e.san[i]} (${cc})`)}})}
+   if(cc!=='brilliant'){if(R.det[i]&&R.det[i].l<=.03&&(F[i].off||F[i].sac>=2||F[i].give>=2))near++;if(k==='brilliant')fake.push(`${x.g.id} ${x.e.san[i]} (${cc})`)}})}
  return{S,per,near,fake}}
 if(require.main===module){const pc=(a,b)=>(100*a/b).toFixed(1)+'%';
  for(const [n,api] of [...(process.argv[2]?[[process.argv[2],loadCls({git:process.argv[2]})]]:[]),['atual',loadCls()]]){const r=run(api);console.log(`\n${n} (v${api.CLSV})`);

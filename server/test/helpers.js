@@ -14,7 +14,7 @@ const fake = env => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'bcsf-')),
   fs.writeFileSync(f, Object.entries(env).map(([k, v]) => 'process.env[' + JSON.stringify(k) + ']=' + JSON.stringify(v) + ';').join('\n') + '\nrequire(' + JSON.stringify(FAKE) + ');\n'); return f; };
 const tmpDb = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'bcsrv-')), 'db.sqlite');
 async function app(over = {}) {
-  const a = await start({ port: 0, host: '127.0.0.1', db: ':memory:', stockfish: FAKE, engines: 2, bookNet: false, retryBaseMs: 50, ...over });
+  const a = await start({ port: 0, host: '127.0.0.1', db: ':memory:', stockfish: FAKE, engines: 2, retryBaseMs: 50, ...over });
   const base = 'http://127.0.0.1:' + a.port;
   a.req = async (method, p, { body, token, headers = {} } = {}) => {
     const r = await fetch(base + p, { method, headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}), ...headers }, body: body && JSON.stringify(body) });

@@ -32,7 +32,7 @@ const rssMB = pid => { try { return +fs.readFileSync(`/proc/${pid}/status`, 'utf
     '# BENCH — measured, not estimated', '',
     `Measured ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC by \`npm run bench\` (server/test/bench.js) in the build container:`,
     `${os.cpus().length} vCPU (${cpu}), ${Math.round(os.totalmem() / 2 ** 30)} GB RAM, Node ${process.version}.`, '',
-    `Engine: **${a.pool.id}**, ${a.pool.engines.length} processes × Threads ${a.cfg.threads}, Hash ${a.cfg.hash} MB. Budgets (nodes/position): QUICK ${a.cfg.quick.join(' / ')} (pass 1 / critical pass 2), FULL ${a.cfg.full.join(' / ')} (= the browser's ANB). Opening explorer lookups ${a.cfg.bookNet ? 'on' : 'off'}.`, '',
+    `Engine: **${a.pool.id}**, ${a.pool.engines.length} processes × Threads ${a.cfg.threads}, Hash ${a.cfg.hash} MB. Budgets (nodes/position): QUICK ${a.cfg.quick.join(' / ')} (pass 1 / critical pass 2), FULL ${a.cfg.full.join(' / ')} (= the browser's ANB).`, '',
     '| Game | Plies | Dedup | First result (QUICK) | Final (FULL) | Cache hits / misses | Accuracy W / B (QUICK → FULL) | QUICK = FULL classes |', '|---|---|---|---|---|---|---|---|',
     ...R.map(r => `| ${r.name} | ${r.plies} | ${r.dedup || '–'} | ${r.quick.toFixed(1)} s | ${r.full.toFixed(1)} s | ${r.hits} / ${r.misses} | ${r.qacc ? r.qacc.w + ' / ' + r.qacc.b : '–'} → ${r.acc.w} / ${r.acc.b} | ${r.same}/${r.plies} |`),
     '', `Memory peak (RSS, sampled every 200 ms): Node ${Math.round(peak.node)} MB, Stockfish processes ${Math.round(peak.eng)} MB total, together ${Math.round(peak.total)} MB.`,
