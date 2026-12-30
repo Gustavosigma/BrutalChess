@@ -7972,11 +7972,10 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  const M=modal(`${geHead(title,esc(why||(n?`${nl} lance${nl===1?'':'s'}`:''))+`<span class="ge-m">${meta}<span class="ge-xp"></span></span>`,share)}
   ${vd?gvHtml(quem,1):''}
   <div class="gx-co"><img src="${MASCOT.full||MASCOT.h}" alt=""><p id="gxSay">${vd?'<span class="ge-w">Revendo a partida…</span>':n<6&&!loc?'Partida curta. Na revisão você vê cada lance.':'Na revisão você vê a partida lance por lance.'}</p></div>
-  ${vd?'<div class="gv-m" id="gvM"></div>':''}
   ${loc?'':'<div class="ge-rw" id="gxRw" role="status"></div>'}
   <div class="gv-b"><button class="btn pri wide" id="goAn">Revisão<span class="gv-x"> da partida</span></button>
   <div class="gx-b"><button class="btn" id="goNew">${PL.va?PL.net||loc?'Outro modo':'Modo ou nível':loc?'Novo jogo':PL.net?'Nova online':'Novo bot'}</button>${sec}</div></div>`,'gom ge');{const e=M.el.querySelector('.gx-st'),t=M.el.querySelector('.ge-t');if(e&&t){const w=e.parentNode;t.append(e);if(w&&!w.textContent)w.remove()}}geDock(M);document.body.classList.remove('ge-wait');gmKings({res,how:gmHow(o)[0]});
- bcResultCoach(M.el,B,o);PL.goC=PL.c;gxRwPaint();
+ M.el.querySelector('.modal').classList.add(o.draw||res==='1/2-1/2'||loc||res==='*'?'ge-e':o.youWin?'ge-v':'ge-d');{const c=M.el.querySelector('.gv-c');if(c)mdEspera(c)}bcResultCoach(M.el,B,o);PL.goC=PL.c;gxRwPaint();
  const q=s=>M.el.querySelector(s);if(!VAR.an()){q('#goAn').remove();q('.gx-co')?.remove();q('#goAgain')?.classList.add('pri');q('.gv-b')?.classList.add('gv-so')}else q('#goAn').onclick=()=>{M.close();goAn()};const ga=q('#goAgain');if(ga)ga.onclick=()=>{M.close();goAgain()};const gt=q('#goTr');if(gt)gt.onclick=()=>{M.close();location.hash='torneios'};
  q('#goNew').onclick=()=>{M.close();if(PL.va)return VAR.outro();if(PL.net){netClose();onlineModal()}else{goNew();if(!loc)setTimeout(()=>{const g=mq('#botList');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},120)}};
  if(PL.net&&ga){if(!(PL.net.kind==='p2p'&&PL.net.open&&PL.net.open())){ga.remove();q('.gx-b').classList.add('one')}else ga.onclick=()=>{M.close();PL.net.rematch()}}
@@ -8013,7 +8012,15 @@ function gvFill(root){const v=VD.st,g=root&&root.querySelector('.gv');if(!g||!v|
  q('[data-gva=you]').textContent=v.accY!=null?v.accY+'%':'–';q('[data-gva=opp]').textContent=v.accO!=null?v.accO+'%':'–';
  G.innerHTML=gvSvg(v.ev,v.n,v.cls);gvArrasta(G,v);G.onclick=e=>{if(G._mv){G._mv=false;return}const hv=PL.c.history({verbose:true}),r=G.getBoundingClientRect(),x=e.clientX?(e.clientX-r.left)/r.width:1;let p=Math.max(1,Math.min(v.n-1,Math.round(x*(v.n-1))));
   /* perto de um lance marcado, vai nele */const k=(v.cls||[]).map((k,i)=>GVK.includes(k)&&hv[i].color===PL.you?i+1:0).filter(Boolean).sort((a,b)=>Math.abs(a-p)-Math.abs(b-p))[0];if(k&&Math.abs(k-p)/(v.n-1)*r.width<=16)p=k;gvIr(p)};
- if(C&&c){C.innerHTML=gvOrd(c).slice(0,4).map(k=>`<span data-k="${k}"><i>${ic(k,18)}<b>${c[k]}</b></i><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');C.classList.add('ge-f');C.dataset.ok=1}return true}
+ if(C&&c&&g.closest('.gom'))mdChega(C,c);else if(C&&c){C.innerHTML=gvOrd(c).slice(0,4).map(k=>`<span data-k="${k}"><i>${ic(k,18)}<b>${c[k]}</b></i><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');C.classList.add('ge-f');C.dataset.ok=1}return true}
+/* medalhas do resultado: rolam como caça-níquel enquanto o motor conta e param uma a uma */
+const MDR=['best','excellent','great','good','brilliant','book'];
+const mdRolo=(i,fim)=>{const L=[0,1,2,3,4].map(j=>MDR[(i*2+j)%MDR.length]);if(fim)L.push(fim);else L.push(L[0]);return `<u>${L.map(k=>`<img src="${CLSICONS[k]}" alt="">`).join('')}</u>`};
+function mdEspera(C){C.classList.add('md');C.innerHTML=[0,1,2].map(i=>`<span class="md-w" style="--i:${i}"><i class="md-d">${mdRolo(i)}</i><b></b><small></small></span>`).join('')}
+function mdChega(C,c){const L=gvOrd(c).slice(0,3),calmo=muxCalm()||document.documentElement.classList.contains('noanim');C.classList.add('md');C.dataset.ok=1;
+ C.innerHTML=L.map((k,i)=>`<span data-k="${k}" class="${k==='brilliant'?'md-br':''}" style="--i:${i};--c:${CCOL[k]}"><i class="md-d">${mdRolo(i,k)}${k==='brilliant'?'<s></s><s></s><s></s><s></s>':''}</i><b>${calmo?c[k]:0}</b><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');
+ if(calmo)return;C.classList.add('md-go');C.querySelectorAll('span').forEach((e,i)=>{const b=e.querySelector('b'),n=c[e.dataset.k],t0=performance.now()+520+i*260;
+  const passo=t=>{const q=Math.max(0,Math.min(1,(t-t0)/450));b.textContent=Math.round(n*q);if(q<1&&b.isConnected)requestAnimationFrame(passo)};requestAnimationFrame(passo)})}
 const gvHtml=(quem,id='')=>`<div class="gv"${id&&' id="gv"'}><div class="gv-a"><b data-gva="you">–</b><small>Você</small></div><button type="button" class="gv-g" aria-label="Gráfico da partida. Toque num ponto para rever o lance"></button><div class="gv-a op"><b data-gva="opp">–</b><small>${quem}</small></div></div><div class="gv-c"${id&&' id="gxChips"'} aria-label="Seus lances"></div>`;
 function gvPaint(){const v=VD.st,M=document.getElementById('gvM');if(!v||v.wait||!v.ev)return;const m=document.querySelector('.modal.gom');
  if(m&&gvFill(m)&&M){M.innerHTML=(v.pts||[]).filter(p=>p.ply&&!(v.say&&p.ply===v.say.ply)).slice(0,3).map(p=>`<button type="button" data-gvp="${p.ply}">${ic(p.k,20)}<span>${p.h}</span>${icon('chevron-right')}</button>`).join('');fillIcons&&fillIcons(M)}

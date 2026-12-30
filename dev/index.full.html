@@ -13809,11 +13809,10 @@ function muxGo(o){o=o||PL.lastGO;if(!o||!PL.c)return;document.querySelectorAll('
  const M=modal(`${geHead(title,esc(why||(n?`${nl} lance${nl===1?'':'s'}`:''))+`<span class="ge-m">${meta}<span class="ge-xp"></span></span>`,share)}
   ${vd?gvHtml(quem,1):''}
   <div class="gx-co"><img src="${MASCOT.full||MASCOT.h}" alt=""><p id="gxSay">${vd?'<span class="ge-w">Revendo a partida…</span>':n<6&&!loc?'Partida curta. Na revisão você vê cada lance.':'Na revisão você vê a partida lance por lance.'}</p></div>
-  ${vd?'<div class="gv-m" id="gvM"></div>':''}
   ${loc?'':'<div class="ge-rw" id="gxRw" role="status"></div>'}
   <div class="gv-b"><button class="btn pri wide" id="goAn">Revisão<span class="gv-x"> da partida</span></button>
   <div class="gx-b"><button class="btn" id="goNew">${PL.va?PL.net||loc?'Outro modo':'Modo ou nível':loc?'Novo jogo':PL.net?'Nova online':'Novo bot'}</button>${sec}</div></div>`,'gom ge');{const e=M.el.querySelector('.gx-st'),t=M.el.querySelector('.ge-t');if(e&&t){const w=e.parentNode;t.append(e);if(w&&!w.textContent)w.remove()}}geDock(M);document.body.classList.remove('ge-wait');gmKings({res,how:gmHow(o)[0]});
- bcResultCoach(M.el,B,o);PL.goC=PL.c;gxRwPaint();
+ M.el.querySelector('.modal').classList.add(o.draw||res==='1/2-1/2'||loc||res==='*'?'ge-e':o.youWin?'ge-v':'ge-d');{const c=M.el.querySelector('.gv-c');if(c)mdEspera(c)}bcResultCoach(M.el,B,o);PL.goC=PL.c;gxRwPaint();
  const q=s=>M.el.querySelector(s);if(!VAR.an()){q('#goAn').remove();q('.gx-co')?.remove();q('#goAgain')?.classList.add('pri');q('.gv-b')?.classList.add('gv-so')}else q('#goAn').onclick=()=>{M.close();goAn()};const ga=q('#goAgain');if(ga)ga.onclick=()=>{M.close();goAgain()};const gt=q('#goTr');if(gt)gt.onclick=()=>{M.close();location.hash='torneios'};
  q('#goNew').onclick=()=>{M.close();if(PL.va)return VAR.outro();if(PL.net){netClose();onlineModal()}else{goNew();if(!loc)setTimeout(()=>{const g=mq('#botList');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},120)}};
  if(PL.net&&ga){if(!(PL.net.kind==='p2p'&&PL.net.open&&PL.net.open())){ga.remove();q('.gx-b').classList.add('one')}else ga.onclick=()=>{M.close();PL.net.rematch()}}
@@ -13850,7 +13849,15 @@ function gvFill(root){const v=VD.st,g=root&&root.querySelector('.gv');if(!g||!v|
  q('[data-gva=you]').textContent=v.accY!=null?v.accY+'%':'–';q('[data-gva=opp]').textContent=v.accO!=null?v.accO+'%':'–';
  G.innerHTML=gvSvg(v.ev,v.n,v.cls);gvArrasta(G,v);G.onclick=e=>{if(G._mv){G._mv=false;return}const hv=PL.c.history({verbose:true}),r=G.getBoundingClientRect(),x=e.clientX?(e.clientX-r.left)/r.width:1;let p=Math.max(1,Math.min(v.n-1,Math.round(x*(v.n-1))));
   /* perto de um lance marcado, vai nele */const k=(v.cls||[]).map((k,i)=>GVK.includes(k)&&hv[i].color===PL.you?i+1:0).filter(Boolean).sort((a,b)=>Math.abs(a-p)-Math.abs(b-p))[0];if(k&&Math.abs(k-p)/(v.n-1)*r.width<=16)p=k;gvIr(p)};
- if(C&&c){C.innerHTML=gvOrd(c).slice(0,4).map(k=>`<span data-k="${k}"><i>${ic(k,18)}<b>${c[k]}</b></i><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');C.classList.add('ge-f');C.dataset.ok=1}return true}
+ if(C&&c&&g.closest('.gom'))mdChega(C,c);else if(C&&c){C.innerHTML=gvOrd(c).slice(0,4).map(k=>`<span data-k="${k}"><i>${ic(k,18)}<b>${c[k]}</b></i><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');C.classList.add('ge-f');C.dataset.ok=1}return true}
+/* medalhas do resultado: rolam como caça-níquel enquanto o motor conta e param uma a uma */
+const MDR=['best','excellent','great','good','brilliant','book'];
+const mdRolo=(i,fim)=>{const L=[0,1,2,3,4].map(j=>MDR[(i*2+j)%MDR.length]);if(fim)L.push(fim);else L.push(L[0]);return `<u>${L.map(k=>`<img src="${CLSICONS[k]}" alt="">`).join('')}</u>`};
+function mdEspera(C){C.classList.add('md');C.innerHTML=[0,1,2].map(i=>`<span class="md-w" style="--i:${i}"><i class="md-d">${mdRolo(i)}</i><b></b><small></small></span>`).join('')}
+function mdChega(C,c){const L=gvOrd(c).slice(0,3),calmo=muxCalm()||document.documentElement.classList.contains('noanim');C.classList.add('md');C.dataset.ok=1;
+ C.innerHTML=L.map((k,i)=>`<span data-k="${k}" class="${k==='brilliant'?'md-br':''}" style="--i:${i};--c:${CCOL[k]}"><i class="md-d">${mdRolo(i,k)}${k==='brilliant'?'<s></s><s></s><s></s><s></s>':''}</i><b>${calmo?c[k]:0}</b><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');
+ if(calmo)return;C.classList.add('md-go');C.querySelectorAll('span').forEach((e,i)=>{const b=e.querySelector('b'),n=c[e.dataset.k],t0=performance.now()+520+i*260;
+  const passo=t=>{const q=Math.max(0,Math.min(1,(t-t0)/450));b.textContent=Math.round(n*q);if(q<1&&b.isConnected)requestAnimationFrame(passo)};requestAnimationFrame(passo)})}
 const gvHtml=(quem,id='')=>`<div class="gv"${id&&' id="gv"'}><div class="gv-a"><b data-gva="you">–</b><small>Você</small></div><button type="button" class="gv-g" aria-label="Gráfico da partida. Toque num ponto para rever o lance"></button><div class="gv-a op"><b data-gva="opp">–</b><small>${quem}</small></div></div><div class="gv-c"${id&&' id="gxChips"'} aria-label="Seus lances"></div>`;
 function gvPaint(){const v=VD.st,M=document.getElementById('gvM');if(!v||v.wait||!v.ev)return;const m=document.querySelector('.modal.gom');
  if(m&&gvFill(m)&&M){M.innerHTML=(v.pts||[]).filter(p=>p.ply&&!(v.say&&p.ply===v.say.ply)).slice(0,3).map(p=>`<button type="button" data-gvp="${p.ply}">${ic(p.k,20)}<span>${p.h}</span>${icon('chevron-right')}</button>`).join('');fillIcons&&fillIcons(M)}
@@ -19376,6 +19383,35 @@ html body .modal.ge .gv-b #goAn{margin:0!important;min-height:48px}.modal.ge .gv
 @media(max-width:350px){.modal.gom .gx-co #gxSay#gxSay{font-size:13px;line-height:18px}}
 .gr-x small{display:inline-flex;align-items:center}
 @media(min-width:981px){.gr-i{display:none}body.ge-dk #playLive#playLive>#postRow,body.ge-dk #gvPos{display:none!important}#gvPos{margin:2px 0 14px}#playLive>#gvPos{order:-1}body.cockpit #playLive>#gvPos{order:-2}#gvPos .gv-g{height:56px}}
+/* janela de resultado: título, precisão, três medalhas, uma frase e os botões */
+html body .modal.ge.gom{border-top:3px solid #8b96a6}html body .modal.ge.gom.ge-v{border-top-color:#8fc355}html body .modal.ge.gom.ge-d{border-top-color:#e0533d}
+@media(min-width:981px){.modal.gom .ge-h{position:relative;justify-content:center;text-align:center;padding:0 40px}.modal.gom .ge-h .ge-ib{position:absolute;top:0;right:0}.modal.gom .ge-h .ge-ib[data-fxcard]{right:auto;left:0}
+.modal.gom .ge-t.ge-t{text-align:center;font-size:27px}.modal.gom .ge-r:has(.ge-m){white-space:normal}.modal.gom .ge-m{margin-left:10px}}
+.modal.gom .gv{display:flex;justify-content:center;gap:0;margin-top:14px}.modal.gom .gv-g{display:none}
+.modal.gom .gv-a,.modal.gom .gv-a.op{flex:0 1 130px;text-align:center}.modal.gom .gv-a+.gv-a{border-left:1px solid #ffffff14}.modal.gom .gv-a small{margin-inline:auto}.modal.gom .gv-a b{font-size:24px}
+.modal.gom .gv-c.md{grid-auto-columns:minmax(0,110px);justify-content:center;height:auto;margin-top:16px;gap:6px}
+.modal.gom .gv-c.md span{display:flex;flex-direction:column;align-items:center;gap:0;border:0}
+.gv-c.md .md-d{position:relative;display:block;width:58px;height:58px;border-radius:50%;background:#222833;box-shadow:inset 0 0 0 3px var(--c,#39414f),inset 0 3px 6px #0006,0 4px 0 #0b0d11}
+.gv-c.md .md-d u{position:absolute;inset:10px;overflow:hidden;text-decoration:none;display:block;border-radius:50%}
+.gv-c.md .md-d u img{display:block;width:38px;height:38px}
+.gv-c.md span:not(.md-w) .md-d u img{transform:translateY(-190px)}
+.gv-c.md .md-w .md-d u img{animation:mdGira .55s linear calc(var(--i)*-.18s) 60}
+@keyframes mdGira{to{transform:translateY(-190px)}}
+.gv-c.md b{display:block;height:24px;margin-top:11px;font:700 22px/24px var(--font);color:var(--c,#fff)}.gv-c.md small{display:block;height:14px;line-height:14px}
+.md-go .md-d u img{animation:mdPara .6s cubic-bezier(.2,.8,.3,1.12) calc(var(--i)*.26s) both}
+@keyframes mdPara{from{transform:translateY(0)}}
+.md-go .md-d{animation:mdBate .45s ease-out calc(.5s + var(--i)*.26s) both}
+@keyframes mdBate{0%{transform:none}35%{transform:scale(1.16);box-shadow:inset 0 0 0 3px var(--c),0 0 0 7px color-mix(in srgb,var(--c) 35%,transparent)}100%{transform:none}}
+.gv-c.md .md-d s{position:absolute;width:11px;height:11px;background:#d9fff6;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0}
+.gv-c.md .md-d s:nth-of-type(1){left:-9px;top:4px}.gv-c.md .md-d s:nth-of-type(2){right:-8px;top:-3px}.gv-c.md .md-d s:nth-of-type(3){right:-11px;bottom:9px}.gv-c.md .md-d s:nth-of-type(4){left:-4px;bottom:-4px}
+.md-go .md-d s{animation:mdFaisca .9s ease-in-out 3 both;animation-delay:.8s}.md-go .md-d s:nth-of-type(even){animation-delay:1.25s}
+@keyframes mdFaisca{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.modal.gom .gx-co.gx-co{margin-top:14px;padding:8px 12px 8px 8px;border-radius:12px;background:#1e242e}
+.modal.gom .ge-rw p{display:none}
+@media(max-width:980px){.modal.gom .gv{margin-top:8px}.modal.gom .gv-a b{font-size:18px}.modal.gom .gv-a small{margin-top:0}
+ .modal.gom .gv-c.md{margin-top:9px}.gv-c.md .md-d{width:46px;height:46px}.gv-c.md .md-d u{inset:4px}.gv-c.md b{margin-top:6px;font-size:17px;height:20px;line-height:20px}.modal.gom .gx-co.gx-co{margin-top:8px;padding:4px 8px}}
+@media(max-width:980px) and (max-height:760px){.modal.gom .gv-a small{display:none}.gv-c.md .md-d{width:40px;height:40px}.gv-c.md .md-d u{inset:1px}.gv-c.md small{display:none}}
+@media(prefers-reduced-motion:reduce){.gv-c.md *{animation:none!important}}
 .gv-g.mini{height:34px;margin-top:8px;border-radius:6px}.gv-g.mini svg{border-radius:6px}
 /* ---- celular em pé: o resultado encaixa abaixo do jogador, sem cobrir o tabuleiro nem os nomes ---- */
 .gv-g{touch-action:none}
@@ -19924,4 +19960,16 @@ html body .on2-mh .on2-all{width:auto;height:30px;padding:0 4px;border:0!importa
 .on2-mg .vaIc{width:34px;height:34px;flex:none}.on2-mg .vaIc path,.on2-mg .vaIc .f-cr,.on2-mg .vaIc .f-ac,.on2-mg .vaIc .f-cz{fill:#f6eedd}.on2-mg .vaIc :is(.f-fg,.f-tj,.f-vd,.f-lx,.f-az){fill:var(--d)}
 @media(max-height:700px){.on2-mg button{height:68px;gap:4px}.on2-mg .vaIc{width:26px;height:26px}}
 .bc-profile-match{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid #ffffff1f;border-radius:12px}.bc-profile-match b{display:block}.bc-profile-match small{color:var(--mut)}
+</style>
+<style id="hz-an-leve">
+/* painel da análise no PC com menos coisa junta: lances sem listras, ferramentas só em ícones, menos caixas */
+@media(min-width:981px){
+html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anMoves>span{background:none!important;box-shadow:none!important}
+html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anMoves>span[data-p]:hover{background:#ffffff0d!important}
+html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anMoves>span.on{background:#ffffff1a!important}
+html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #avTools span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #avTools{min-height:0;height:34px;border:0}
+html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #avEng .ave-h{min-height:28px;opacity:.8}
+html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach .cb{background:none!important;box-shadow:none!important;border:0!important}
+}
 </style>
