@@ -12,16 +12,16 @@ const abre=async(mob,nk)=>{const c=await b.newContext({viewport:mob?{width:360,h
  return{c,p,e,ev,async raiox(){const t=Date.now();await p.evaluate(t=>{window.__T=t;document.querySelector('#xOut').innerHTML=''},TXT);await ev('void(runXray(window.__T,""))');await p.waitForFunction(()=>document.querySelector('#xOut .xr-h'),null,{timeout:15e4});return{ms:Date.now()-t,r:await ev("JSON.stringify(Object.values(XC).map(g=>g.gid+g.cls+JSON.stringify(g.cnt)+g.acc).sort())"),motor:await ev("[...POOL,...APOOL].some(x=>x.st==='on')")}}}};
 const linhas=t=>env.DB.raw.prepare('SELECT c FROM partida').all().filter(x=>x.c.startsWith(t)).length,ate=async f=>{for(let i=0;i<120&&!f();i++)await new Promise(r=>setTimeout(r,250));return f()};
 try{
- const A=await abre(false,NK),pc=await A.raiox();await A.ev('void NUV.sobe()');ok('PC sobe as 2 partidas do Raio-X',await ate(()=>linhas('xr1:')===2),linhas('xr1:'));
+ const A=await abre(false,NK),pc=await A.raiox();await A.ev('void NUV.sobe()');ok('PC sobe as 2 partidas do Raio-X',await ate(()=>linhas('xr2:')===2),[linhas('xr1:'),linhas('xr2:')]);
  ok('a chave da conta não sai do aparelho',!JSON.stringify(log).includes(NK)&&!/Morphy|Legal|u1"/i.test(log.map(x=>x.body).join()));
  await A.ev('void NUV.sobe()');await A.p.waitForTimeout(600);const n=log.filter(x=>x.method==='POST').length;await A.ev('void NUV.sobe()');await A.p.waitForTimeout(600);ok('não sobe duas vezes',log.filter(x=>x.method==='POST').length===n);
  const P=await abre(true,NK),cel=await P.raiox();ok('celular recebe pronto, sem ligar o motor',!cel.motor&&cel.ms<15000,[cel.motor,cel.ms]);ok('mesmos selos, contagem e precisão do PC',cel.r===pc.r,[cel.r,pc.r]);
- await P.ev('void NUV.sobe()');await P.p.waitForTimeout(800);ok('o que veio da nuvem não sobe de novo',linhas('xr1:')===2,linhas('xr1:'));
+ await P.ev('void NUV.sobe()');await P.p.waitForTimeout(800);ok('o que veio da nuvem não sobe de novo',linhas('xr1:')===0&&linhas('xr2:')===2,[linhas('xr1:'),linhas('xr2:')]);
  const O=await abre(true,'b2'.repeat(20));ok('outra conta não encontra a cópia da conta',await O.p.evaluate(async t=>{const p=__ev('pgnOne')(__ev('splitPgn')(t)[0]);return await __ev('NUV').xr(p)===null},TXT));await O.c.close();
  /* a mesma partida com as duas: a do motor completo vence, e a do leve chega marcada */
  const acha=X=>X.p.evaluate(async t=>{const p=__ev('pgnOne')(__ev('splitPgn')(t)[0]),e=await __ev('NUV').xr(p);return e&&[e[5].e.cp,e[5].lt||0]},TXT);
  const L=await abre(true,NK);await L.p.evaluate(async t=>{const N=__ev('NUV'),p=__ev('pgnOne')(__ev('splitPgn')(t)[0]),K=await __ev('SHM').key({moves:p.hist,fens:p.fens}),e=(await N.xr(p)).map(x=>({...x,lt:1,e:{cp:777},lines:x.lines.map(l=>({...l,e:{cp:777}}))}));await N.net('/g',N.xrTexto(await N.cfg('xl1',K.m),K.m,e))},TXT);
- const v1=await acha(L);ok('motor completo vence o leve',linhas('xl1:')===1&&v1[0]!==777&&!v1[1],v1);env.DB.raw.prepare("DELETE FROM partida WHERE c LIKE 'xr1:%'").run();const v2=await acha(L);ok('só a do leve: chega marcada como leve',v2[0]===777&&v2[1]===1,v2);await L.c.close();
+ const v1=await acha(L);ok('motor completo vence o leve',linhas('xl1:')===1&&v1[0]!==777&&!v1[1],v1);env.DB.raw.prepare("DELETE FROM partida WHERE c LIKE 'xr_:%'").run();const v2=await acha(L);ok('só a do leve: chega marcada como leve',v2[0]===777&&v2[1]===1,v2);await L.c.close();
  /* outra pessoa, sem a conta, analisa o mesmo perfil */
  await A.p.evaluate(()=>{for(const k in __ev('XC'))__ev('XC')[k].up=undefined});await A.ev('void NUV.sobe()');ok('PC sobe também a versão de todos',await ate(()=>linhas('xp1:')===2),linhas('xp1:'));
  const Q=await abre(true);ok('celular de outra pessoa não usa o que não foi conferido',await acha(Q)===null);await Q.c.close();
