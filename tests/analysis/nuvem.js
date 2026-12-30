@@ -12,11 +12,11 @@ const abre=async(mob,nk)=>{const c=await b.newContext({viewport:mob?{width:360,h
  return{c,p,e,ev,async raiox(){const t=Date.now();await p.evaluate(t=>{window.__T=t;document.querySelector('#xOut').innerHTML=''},TXT);await ev('void(runXray(window.__T,""))');await p.waitForFunction(()=>document.querySelector('#xOut .xr-h'),null,{timeout:15e4});return{ms:Date.now()-t,r:await ev("JSON.stringify(Object.values(XC).map(g=>g.gid+g.cls+JSON.stringify(g.cnt)+g.acc).sort())"),motor:await ev("[...POOL,...APOOL].some(x=>x.st==='on')")}}}};
 const linhas=t=>env.DB.raw.prepare('SELECT c FROM partida').all().filter(x=>x.c.startsWith(t)).length,ate=async f=>{for(let i=0;i<120&&!f();i++)await new Promise(r=>setTimeout(r,250));return f()};
 try{
- const A=await abre(false,NK),pc=await A.raiox();await A.ev('void NUV.sobe()');ok('PC sobe as 2 partidas do Raio-X',await ate(()=>linhas('xr2:')===2),[linhas('xr1:'),linhas('xr2:')]);
+ const A=await abre(false,NK),pc=await A.raiox();await A.ev('void NUV.sobe()');ok('PC sobe as 2 partidas do Raio-X',await ate(()=>linhas('xr1:')===2),linhas('xr1:'));
  ok('a chave da conta não sai do aparelho',!JSON.stringify(log).includes(NK)&&!/Morphy|Legal|u1"/i.test(log.map(x=>x.body).join()));
  await A.ev('void NUV.sobe()');await A.p.waitForTimeout(600);const n=log.filter(x=>x.method==='POST').length;await A.ev('void NUV.sobe()');await A.p.waitForTimeout(600);ok('não sobe duas vezes',log.filter(x=>x.method==='POST').length===n);
  const P=await abre(true,NK),cel=await P.raiox();ok('celular recebe pronto, sem ligar o motor',!cel.motor&&cel.ms<15000,[cel.motor,cel.ms]);ok('mesmos selos, contagem e precisão do PC',cel.r===pc.r,[cel.r,pc.r]);
- await P.ev('void NUV.sobe()');await P.p.waitForTimeout(800);ok('o que veio da nuvem não sobe de novo',linhas('xr1:')===0&&linhas('xr2:')===2,[linhas('xr1:'),linhas('xr2:')]);
+ await P.ev('void NUV.sobe()');await P.p.waitForTimeout(800);ok('o que veio da nuvem não sobe de novo',linhas('xr1:')===2,linhas('xr1:'));
  await ate(()=>linhas('xp1:')===2);env.DB.raw.prepare("DELETE FROM partida WHERE c LIKE 'xp1:%'").run();/* aqui só as cópias da conta */
  const O=await abre(true,'b2'.repeat(20));ok('outra conta não encontra a cópia da conta',await O.p.evaluate(async t=>{const p=__ev('pgnOne')(__ev('splitPgn')(t)[0]);return await __ev('NUV').xr(p)===null},TXT));await O.c.close();
  /* a mesma partida com as duas: a do motor completo vence, e a do leve chega marcada */

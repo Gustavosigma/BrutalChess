@@ -8823,7 +8823,7 @@ async function evAlternatives(E,fen,base,nodes,dead,want=3){
 }
 /* passagem só pela memória: uma partida já analisada abre sem ligar o motor; a primeira posição que falta interrompe e o motor entra */
 const EVMISS={miss:1};
-async function evCached(D,kind,dead){if(typeof indexedDB==='undefined')return false;const X={fens:D.fens,moves:D.moves,H:D.H,you:D.you,evs:[],cls:[],acc:{},pgn:D.pgn};try{await evalBounded(X,0,[{kind,cacheOnly:1}],dead,null,...aTimes(0,kind));if(dead())return false;D.evs=X.evs;D.nb=X.nb;return true}catch(e){if(e!==EVMISS)console.warn('memória da análise',e);return false}}
+async function evCached(D,kind,dead){if(typeof indexedDB==='undefined')return false;const X={fens:D.fens,moves:D.moves,H:D.H,you:D.you,evs:[],cls:[],acc:{},pgn:D.pgn};try{await evalBounded(X,0,[{kind,cacheOnly:1}],dead,null,...aTimes(0,kind));if(dead())return false;D.evs=X.evs;D.nb=X.nb;D.sb=X.sb;return true}catch(e){if(e!==EVMISS)console.warn('memória da análise',e);return false}}
 /* posição de livro não precisa da busca inteira na primeira passagem */
 const evFast=(fens,i,nodes)=>i<24&&isBook(fens[i])&&(i+1>=fens.length||isBook(fens[i+1]))?Math.min(nodes,4e4):nodes;
 const evKey=(kind,ver,nodes,x,k)=>'bc-eval-v6|'+kind+'|'+ver+'|'+nodes+'n|1pv|'+(x||'-')+'|'+k;
@@ -8865,7 +8865,7 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
  D.stage=1;if(!await phase([...Array(n).keys()].filter(i=>!D.fast||!evs[i]),B.fast,0,D.fast?90:30,'f'))return;
  if(!D.moves.length){await phase([0],B.crit,30,99,'c');return}
  const chave=['brilliant','great','miss','mistake','blunder'],refaz=async()=>{D._F=null;await clsWarm(D);if(dead())return false;classify(D);return true},brs=()=>D.moves.map((m,i)=>i).filter(i=>D.cls[i]==='brilliant');
- D.nb=null;D.pd=0;if(!await refaz())return;const b1=new Set(brs());
+ D.nb=D.sb=null;if(!await refaz())return;const b1=new Set(brs());
  if(!D.fast){
   const lost=i=>{const a=WPL(evs[i].e),b=WPL(evs[i+1].e);return a>97.5&&b>97.5||a<2.5&&b<2.5},mid=new Set();
   D.moves.forEach((m,i)=>{if(D.cls[i]!=='book'&&!lost(i)){mid.add(i);mid.add(i+1)}});
@@ -8881,11 +8881,12 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
    if(altAsk(f,D.det[i],ltEv(evs[i]),rt[m.color])||!D.fast&&!f.book&&!f.mate&&f.n>1&&chave.includes(D.cls[i]))alts.push(i)});
   return run(alts,i=>D.fast?null:ck(i,evs[i].nd||B.fast,1,'alt2|'+B.alt),(E,i)=>evAlternatives(E,K[i],evs[i],D.fast?ALTX:B.alt,dead,2),de,ate,()=>2)};
  D.stage=4;if(!await segunda(90,D.fast?95:99)||!await refaz())return;
- /* brilhante só com duas buscas de acordo, a rápida e a funda. No Raio-X a funda roda aqui, nas posições antes e depois dos poucos lances marcados, e fica no lugar da rápida;
-    na revisão as duas já rodaram. O celular não refaz o que veio do motor completo: D.pd avisa que falta essa conferência */
- if(D.fast){const S=new Set();for(const i of brs()){if((evs[i].nd||0)>=B.crit)continue;if(mob&&!evs[i].lt){D.pd=1;continue}S.add(i);S.add(i+1)}
-  if(S.size&&(!await phase(pair(S),B.crit,95,98,'c')||!await refaz()||!await segunda(98,99)))return}
- else D.nb=brs().filter(i=>!b1.has(i));
+ /* brilhante: a busca rápida marca, no Raio-X e na revisão, e a funda tira quando mostra que o lance cede mais que CLV2.brTol. Preferir outro lance de mesmo valor não basta: nas 733 partidas
+    do estudo isso tirava 4 falsos e 4 certos. No Raio-X a funda roda só antes e depois dos marcados e fica guardada só onde tirou; cf = já conferido. O celular não refaz o que veio do motor completo */
+ if(D.fast){const S=brs().filter(i=>!evs[i].cf&&(evs[i].nd||0)<B.crit&&!(mob&&!evs[i].lt)),P=pair(new Set(S.flatMap(i=>[i,i+1])));
+  if(S.length){const q=P.map(i=>evs[i]);if(!await phase(P,B.crit,95,98,'c')||!await refaz())return;const cede=S.filter(i=>(D.loss[i]||0)>CLV2.brTol);
+   P.forEach((i,j)=>{if(!cede.includes(i)&&!cede.includes(i-1))evs[i]=S.includes(i)?{...q[j],cf:1}:q[j]});if(!await refaz()||!await segunda(98,99))return}}
+ else{D.nb=brs().filter(i=>!b1.has(i));D.sb=[...b1].filter(i=>(D.loss[i]||0)<=CLV2.brTol)}
  D._F=null;
 }
 /* Memória compartilhada (memoria/worker.mjs): resultados do Stockfish 18 completo por partida, para outra pessoa ou o celular não refazerem o trabalho.
@@ -9058,7 +9059,7 @@ const pName=c=>{const D=AN.data,n=(c==='w'?D.H.White:D.H.Black)||(c==='w'?'Branc
  classifyCore(F,evs,{w,b},ritmo) → {cls,loss,acc,det}; gameMode(H); CLS_VERSION.
  As regras foram medidas em 30/12/2026 em partidas revisadas no Chess.com, do dono e públicas; números em docs/architecture/MOTOR_DE_CONHECIMENTO.md, D12 a D14. */
 /* versão do classificador: subir a cada mudança de regra. Classes guardadas no Raio-X só são reaproveitadas se foram feitas por esta versão */
-const CLS_VERSION=19,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
+const CLS_VERSION=20,CLSV=CLS_VERSION,CVAL={p:1,n:3,b:3,r:5,q:9,k:0};
 /* ===== Pontos Esperados (PE) =====
  calculateExpectedPoints(avaliação, rating) → 0..1: quantos pontos quem joga espera fazer naquela posição. Avaliação na perspectiva de quem joga ({cp} ou {m}).
  PE = 1/(1+e^(−c·L)). L = epL(cp): a avaliação do nosso Stockfish 18 levada para a escala das revisões do Chess.com (mediana de 5.678 posições comparadas).
@@ -9109,7 +9110,7 @@ function classifyCore(F,evs,elo,mode,C=CLV2){const n=F.length,cls=[],loss=[],acc
   const dou=!!mA&&mA.s>0,melhor=isBest||l<=0&&(!dou||!!mB&&mB.s>0&&mB.n<mA.n);
   if(f.book&&!f.mate&&WPS(E.e,side)-WPS(N.e,side)<=C.bookMax&&!['mistake','blunder','miss'].includes(cls[i-1]))c='book';
   else if(f.n===1&&!f.mate)c='forced';
-  else if(!f.mate&&!f.nb&&after>=C.brMin&&(melhor||l<=C.brTol&&!dou)&&f.off&&!(f.off.a1>0&&before>=C.brWin)&&!(dou&&isBest&&L[1]&&mateJa(L[1].e,side,mA.n))&&brilliantOk(f.off,rt,melhor,dou,f.recap,C))c='brilliant';
+  else if(!f.mate&&!f.nb&&f.off&&(f.sb||after>=C.brMin&&(melhor||l<=C.brTol&&!dou)&&!(f.off.a1>0&&before>=C.brWin)&&brilliantOk(f.off,rt,melhor,dou,f.recap,C))&&!(dou&&isBest&&L[1]&&mateJa(L[1].e,side,mA.n)))c='brilliant';
   else if(isBest&&!f.recap&&before>=C.grMin&&!(f.chk&&f.n<=2)&&!(f.x&&f.q1>0&&!(+rt>0&&+rt<C.grFree))&&(gain>=C.grGain||!f.mate&&gap!=null&&gap>=C.grGap&&second<=C.grAlt))c='great';
   else if(isBest||f.mate)c='best';
   else{c=clsMate(mA,mB,l,epL(povE(E.e,side).cp||0),C);
@@ -9235,7 +9236,7 @@ async function clsWarm(D){try{await bookWarm();if(!D._F||D._F.length!==D.moves.l
 const LTX=[0,25,60,120,240,300,400,500,650,850,1200],LTY=[0,26,67,134,269,325,428,533,706,885,1230];
 const ltE=e=>{if(!e||e.cp==null||Math.abs(e.cp)>=9999)return e;const a=Math.abs(e.cp),n=LTX.length-1;let i=1;while(i<n&&a>LTX[i])i++;const y=a>=LTX[n]?a+LTY[n]-LTX[n]:LTY[i-1]+(a-LTX[i-1])*(LTY[i]-LTY[i-1])/(LTX[i]-LTX[i-1]);return{...e,cp:Math.round(e.cp<0?-y:y)}};
 const ltEv=v=>v&&(v.lt||(v.lines||[]).some(l=>l.lt))?{...v,e:v.lt?ltE(v.e):v.e,lines:(v.lines||[]).map(l=>(l.lt??v.lt)?{...l,e:ltE(l.e)}:l)}:v||null;
-function classify(D){const {moves,evs}=D;if(!D._F||D._F.length!==moves.length)D._F=anFeats(D);if(D.nb)for(const i of D.nb)D._F[i].nb=1;const ev=Array.from({length:moves.length+1},(_,i)=>ltEv(evs[i]));
+function classify(D){const {moves,evs}=D;if(!D._F||D._F.length!==moves.length)D._F=anFeats(D);for(const i of D.nb||[])D._F[i].nb=1;for(const i of D.sb||[])D._F[i].sb=1;const ev=Array.from({length:moves.length+1},(_,i)=>ltEv(evs[i]));
  D.mode=gameMode(D.H);const r=classifyCore(D._F,ev,anElo(D),D.mode);D.cls=r.cls;D.loss=r.loss;D.acc=r.acc;D.det=r.det}
 
 /* resumo leve por partida analisada: abertura, erros por fase e coleções (nada além disso fica salvo) */
@@ -11090,7 +11091,7 @@ const xMelhora=r=>!!(IS_MOB&&r&&r.ev&&(r.lv!==0||r.q0));
 const bcYield=()=>new Promise(r=>{try{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)}catch(e){setTimeout(r,0)}});
 /* uma partida do Raio-X: a mesma busca e o mesmo classificador da revisão, no modo rápido (D.fast) */
 async function xPartida(p,rec,you,engs,dead,hold,nuv){
- const tem=rec&&(rec.dp||0)>=XS.depth&&await xEvGet(rec.gid,p.fens.length)||null,ja=tem||nuv||[],D={fens:p.fens,moves:p.hist,evs:ja.slice(),nuv:(tem?rec.nv:nuv)?1:0,H:p.H,you,cls:[],acc:{},pgn:p.pgn,fast:1,hold,pause:IS_MOB?100:0};
+ const tem=rec&&(rec.dp||0)>=XS.depth&&await xEvGet(rec.gid,p.fens.length)||null,/* a regra 19 guardava a busca funda em volta de todo brilhante: essas posições voltam para a rápida */ja=(tem||nuv||[]).map(e=>tem&&rec.cv===19&&e.nd===EVBUD[e.lt?'sf18lite':'sf18'].crit&&!!e.lt===!!IS_MOB?null:e),D={fens:p.fens,moves:p.hist,evs:ja.slice(),nuv:(tem?rec.nv:nuv)?1:0,H:p.H,you,cls:[],acc:{},pgn:p.pgn,fast:1,hold,pause:IS_MOB?100:0};
  await evalBounded(D,0,engs,dead,null,...aTimes(0,engs[0].kind));if(dead())return null;D._F=null;await clsWarm(D);if(dead())return null;classify(D);D.nova=D.evs.some((e,i)=>e!==ja[i]);return D}
 /* partida que outro aparelho da conta já analisou: fecha os selos sem ligar o motor. Se faltar alguma busca, devolve as avaliações para o motor só completar */
 async function xNuvem(p,you,dead){const evs=await NUV.xr(p);if(!evs||dead())return null;const D={fens:p.fens,moves:p.hist,evs:evs.slice(),H:p.H,you,cls:[],acc:{},pgn:p.pgn,fast:1,nuv:1},q=evs.q;
@@ -11108,7 +11109,7 @@ function xMotor(dead){let engs=null;
 /* guarda a partida: resumo em XC, avaliações à parte (e:gid) */
 async function xGrava(p,D,you,gid){const cnt={},best=[];p.hist.forEach((m,i)=>{const k=D.cls[i];if(m.color!==you||!k)return;cnt[k]=(cnt[k]||0)+1;if(k==='brilliant'||k==='great')best.push([k,i+1,m.san])});
  const H=p.H,res=H.Result==='1/2-1/2'?'d':H.Result==='*'?'?':(H.Result==='1-0')===(you==='w')?'w':'l';if(!(IS_MOB&&D.nuv))await xEvPut(gid,D.evs);else await NUV.tira('e:'+gid);/* no celular o que veio da nuvem fica lá e volta só ao abrir a partida */XDIRTY.add(gid);const a=XC[gid];
- return XC[gid]={...(D.nuv||a&&a.nv?{nv:1}:{}),lv:D.evs.some(e=>e.lt)?1:D.pd?2:0,...(D.q0&&IS_MOB?{q0:1}:{}),...(D.nova?{}:D.nuv?{up:S.nk,pu:2}:a?{...(a.up?{up:a.up}:{}),...(a.pu?{pu:a.pu}:{})}:{}),dp:XS.depth,cv:CLSV,ev:1,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(H),you,res,acc:D.acc[you],cnt,best,lnk:H.Link||H.Site||'',opp:you==='w'?H.Black:H.White,op:openName(H),elo:+(you==='w'?H.WhiteElo:H.BlackElo)||null,pgn:p.pgn,tc:H.TimeControl||''}}
+ return XC[gid]={...(D.nuv||a&&a.nv?{nv:1}:{}),lv:D.evs.some(e=>e.lt)?1:0,...(D.q0&&IS_MOB?{q0:1}:{}),...(D.nova?{}:D.nuv?{up:S.nk,pu:2}:a?{...(a.up?{up:a.up}:{}),...(a.pu?{pu:a.pu}:{})}:{}),dp:XS.depth,cv:CLSV,ev:1,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(H),you,res,acc:D.acc[you],cnt,best,lnk:H.Link||H.Site||'',opp:you==='w'?H.Black:H.White,op:openName(H),elo:+(you==='w'?H.WhiteElo:H.BlackElo)||null,pgn:p.pgn,tc:H.TimeControl||''}}
 /* resumo da conta a partir das partidas */
 function xResumo(G,base){const cnt=Object.fromEntries(CL.map(k=>[k,0]));G.forEach(g=>{for(const k in g.cnt)cnt[k]+=g.cnt[k]});
  const ops={};G.forEach(g=>{const o=ops[g.op]||(ops[g.op]={n:0,pts:0});o.n++;o.pts+=g.res==='w'?1:g.res==='d'?.5:0});
@@ -11144,7 +11145,7 @@ async function xRenova(R,k){const nao=()=>window.__xrRun||bcXFetching||!xLeve(R)
 /* Análises da conta em todos os aparelhos (30/12). Usa o serviço da memória compartilhada, mas numa versão que só a conta encontra: o endereço de cada partida sai de S.nk,
    um segredo sorteado que viaja só no progresso da conta (saves/{uid}). O serviço recebe lances e números; não recebe o segredo, a conta nem algo que ligue uma partida à outra.
    Por isso o que volta é de confiança e o celular usa na hora, sem esperar a conferência.
-   xr1 = Raio-X com o motor completo; xr2 = o mesmo, com os brilhantes já conferidos pela busca funda; xl1 = com o motor leve do celular, só procurado quando não há xr1 (uma linha por posição; a linha 0|2 repete a marca do leve) · rv1 = revisão completa do PC (mesmo texto de SHM.text).
+   xr1 = Raio-X com o motor completo; xl1 = com o motor leve do celular, só procurado quando não há xr1 (uma linha por posição; a linha 0|2 repete a marca do leve) · rv1 = revisão completa do PC (mesmo texto de SHM.text).
    xp1 = Raio-X para todos: qualquer pessoa que analise o mesmo perfil encontra a partida pelos lances.
    A subida é uma fila que continua ao reabrir o app (rec.up = já subiu com esta chave; rec.pu = já subiu para todos; rec.nv = veio da nuvem). */
 const NUV={off:0,ler:[],rodando:0,mem:new Map(),LOTE:45,
@@ -11160,7 +11161,7 @@ const NUV={off:0,ler:[],rodando:0,mem:new Map(),LOTE:45,
  /* vez de ler: 50 por minuto neste aparelho */
  async vez(){for(;;){NUV.ler=NUV.ler.filter(x=>Date.now()-x<6e4);if(NUV.ler.length<50){NUV.ler.push(Date.now());return}await sleep(6e4-(Date.now()-NUV.ler[0])+50)}},
  /* ordem de confiança: da conta com motor completo, de qualquer pessoa (em quarentena, o PC confere uma amostra; o celular usa como provisória, rec.q0, e troca pela conferida na próxima busca) e, por último e só no celular, da conta com o motor leve (o PC refaz com o completo) */
- tipos(){return S.nk?['xr2','xr1','xp1',...(IS_MOB?['xl1']:[])]:['xp1']},
+ tipos(){return S.nk?['xr1','xp1',...(IS_MOB?['xl1']:[])]:['xp1']},
  serve:(tipo,r)=>!!(r&&r.v),
  abre(tipo,r,n){const e=NUV.xrLe(r.v,n);if(e&&tipo==='xp1'){if(e.some(x=>x.lt))return null;if(r.s!==1)e.q=1}return e},
  /* muitas partidas num pedido só (POST /lote). Serviço antigo responde 404: segue uma a uma */
@@ -11184,7 +11185,7 @@ const NUV={off:0,ler:[],rodando:0,mem:new Map(),LOTE:45,
  pub(){return['xp1',SF18.C,EVBUD.sf18.fast,ALTX].join(':')},
  forma:e=>SHM.enc('',{...e,lines:(e.lines||[]).map(l=>({...l,pv:l.pv.slice(0,12)}))}),
  /* mesma busca do Raio-X (evalBounded com D.fast) nas posições pedidas; a primeira diferença reprova */
- async refaz(p,evs,L,engs,dead){const q=L.slice();let ok=true;await Promise.all(engs.map(async E=>{while(ok&&q.length&&!dead()){const i=q.shift(),v=evs[i],k=posKey(p.fens[i]),B=EVBUD.sf18.fast,/* posição de livro pode vir com a busca inteira: o livro ainda não tinha carregado no PC que analisou */nodes=v.nd===EVBUD.sf18.crit?v.nd:v.nd===4e4&&i<24?4e4:B;
+ async refaz(p,evs,L,engs,dead){const q=L.slice();let ok=true;await Promise.all(engs.map(async E=>{while(ok&&q.length&&!dead()){const i=q.shift(),v=evs[i],k=posKey(p.fens[i]),B=EVBUD.sf18.fast,/* posição de livro pode vir com a busca inteira: o livro ainda não tinha carregado no PC que analisou */nodes=v.nd===4e4&&i<24?4e4:v.nd===EVBUD.sf18.crit?v.nd/* brilhante recusado pela busca funda */:B;
    let r=v.lines.length&&v.nd!==nodes?null:await evOne(E,k,{multipv:1,nodes,fresh:true});if(r&&v.lines.length>1)r=await evAlternatives(E,k,r,ALTX,dead,2);if(!r||NUV.forma(r)!==NUV.forma(v))ok=false}}));return ok&&!dead()},
  amostra(p,evs,engs,dead){const q=evs.map((e,i)=>i).filter(i=>evs[i].lines.length),L=[];while(L.length<4&&q.length)L.push(q.splice(Math.floor(Math.random()*q.length),1)[0]);return NUV.refaz(p,evs,L,engs,dead)},
  /* conferente (memoria/conferir.js): refaz a partida inteira */
@@ -11201,7 +11202,7 @@ const NUV={off:0,ler:[],rodando:0,mem:new Map(),LOTE:45,
   const acha=f=>{let g=null;for(const k in XC){const x=XC[k];if(x&&x.ev&&x.pgn&&f(x)&&(!g||(x.d||'')>(g.d||'')))g=x}return g};
   let g=conta?acha(x=>x.up!==S.nk):null,todos=!g;if(!g&&!IS_MOB)g=acha(x=>x.pu!==2);if(!g)return null;
   const nk=S.nk,fim=()=>{const x=XC[g.gid];if(x){if(todos)x.pu=2;else x.up=nk;XDIRTY.add(g.gid);xcSave()}};let t='';
-  try{const o=pgnOne(g.pgn),evs=o&&await xEvGet(g.gid,o.fens.length),K=evs&&await SHM.key({moves:o.hist,fens:o.fens});const leve=evs&&evs.some(e=>e.lt);if(K&&!(todos&&leve))t=NUV.xrTexto(todos?NUV.pub():await NUV.cfg(leve?'xl1':evs.some(e=>e.nd===EVBUD.sf18.crit)?'xr2':'xr1',K.m),K.m,evs)}catch(e){}return{t,fim}},
+  try{const o=pgnOne(g.pgn),evs=o&&await xEvGet(g.gid,o.fens.length),K=evs&&await SHM.key({moves:o.hist,fens:o.fens});const leve=evs&&evs.some(e=>e.lt);if(K&&!(todos&&leve))t=NUV.xrTexto(todos?NUV.pub():await NUV.cfg(leve?'xl1':'xr1',K.m),K.m,evs)}catch(e){}return{t,fim}},
  async sobe(){if(NUV.rodando||!NUV.on())return;NUV.rodando=1;try{await xcPronto;
    for(;;){NUV.chave();if(!NUV.on()||Date.now()<NUV.off||navigator.onLine===false)return;if(inLive()){await sleep(5000);continue}
     const x=await NUV.prox();if(!x)return;if(!x.t){await x.fim();await bcYield();continue}
