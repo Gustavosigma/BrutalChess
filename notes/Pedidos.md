@@ -586,3 +586,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 
 - 30/12: cenas do Figma AI reprovadas ("lixo", "cenário bizarro"); quer pequeno, só a peça com um disfarce simples. Entregue: peça do Suave + adereço do Noto Emoji, sem IA (`dev/icones-modos`).
 - 30/12 18:44 "tela de carregamento só com o lobo é estranha; quero bem mais animada": `#bcBoot` com o cavalo do Fofo saltando pelas casas, só CSS. Entregue.
+- 30/12 18:49 "usa ela na análise, tira o texto dos 4 motores, deixa a porcentagem; na atualização do site, outra coisa": feito; abertura com as peças caindo e saltando em onda. Entregue.
