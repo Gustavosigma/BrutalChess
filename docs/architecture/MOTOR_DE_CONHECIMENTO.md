@@ -8,8 +8,8 @@ O que está aqui como "feito" está no código; o resto é projeto.
 | Parte | Onde fica | Estado |
 |---|---|---|
 | Motor | Stockfish 18 WASM no aparelho (completo no PC, leve no celular) | feito |
-| Orquestrador | `evalBounded` em `dev/index.full.html`: base, aprofundar, lances-chave, 2ª e 3ª opções | feito |
-| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v15 |
+| Orquestrador | `evalBounded` em `dev/index.full.html`: base, aprofundar, lances-chave e 2ª opção onde ela muda o selo; o Raio-X usa a mesma função no modo rápido (`D.fast`) | feito |
+| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v16 (D12) |
 | Memória local | `EVDB` (IndexedDB `bc-evc`, versão 2) | feito |
 | Base inicial | aberturas já avaliadas, geradas por script | adiada: quase não acelera (D7) |
 | Memória compartilhada | Worker próprio + D1 | projeto (Fase 4) |
@@ -34,7 +34,7 @@ Repetição de posição não entra: o motor analisa cada posição sozinha, com
 A sugestão era reaproveitar o hash entre posições da mesma partida. Não foi adotada: com vários motores em paralelo, o resultado passaria a depender da ordem das buscas e do número de motores.
 Hoje a mesma partida dá sempre o mesmo resultado, e a memória só é confiável por causa disso.
 
-### D3. Sacrifício (feito)
+### D3. Sacrifício (substituído pela D12)
 - Valor: SEE da peça entregue, menos o que o lance ganhou e o que volta logo depois, inclusive por xeque que ganha material contra toda fuga (`regain`).
 - Conta a partir de 2 pontos: qualidade e peça por peão entram. Só peão não entra.
 - Curva de material pela linha do motor até a posição aquietar (`matCurve`): sem xeque, sem captura que ganhe 2 ou mais, próximo lance calmo.
@@ -42,7 +42,7 @@ Hoje a mesma partida dá sempre o mesmo resultado, e a memória só é confiáve
 - "Já estava ganho" é julgado pela melhor alternativa ao lance jogado (≥ 80%). Sem alternativa medida, não há brilhante.
 - Lance único só vale se a posição depois for de igualdade ou melhor; único lance legal nunca vale.
 
-### D4. Perdeu chance (refeito na v12)
+### D4. Perdeu chance (substituído pela D12)
 O rival acabou de errar (perdeu ≥ 0,10 de pontos esperados), quem joga estava pelo menos em 0,45 e a resposta devolve ≥ 0,10. Se a posição fica bem pior do que antes do erro do rival (mais de 0,25), é erro ou capivarada.
 A regra antiga pedia vitória na mesa; nas revisões do Chess.com o selo aparece também em vantagens menores.
 
@@ -70,12 +70,12 @@ As avaliações públicas do Lichess (CC0) servem para escolher posições e con
 Com 15 positivos não se treina nada. Primeiro o gabarito cresce, separado por partida para não vazar, com positivos, negativos difíceis e neutros.
 Regras continuam mandando no material e na evidência; um modelo pequeno, se um dia ajudar, só ordena dúvidas.
 
-### D9. Curva por rating (feito, v11)
+### D9. Curva por rating (substituído pela D12)
 A curva de pontos esperados era plana demais para rating baixo e ritmo rápido (fator 0,60 e 0,85): erro virava imprecisão. Agora 0,80 e 0,95.
 Nas 3 revisões do Chess.com (182 lances): erro, capivarada e chance perdida apontados pelos dois, 18 → 23; só por um deles, 10 → 4; classe idêntica 119 → 124. Entre 0,75 e 0,80 o resultado muda pouco; a partir de 0,85 surge um Ótimo falso.
 Limite: são só 3 partidas, todas de rating baixo. Das 58 diferenças que sobram, boa parte é Melhor contra Excelente, quando os dois motores preferem lances de valor igual.
 
-### D10. Escala e regras do Chess.com (feito, v12)
+### D10. Escala e regras do Chess.com (substituído pela D12)
 Comparação lance a lance com 16 partidas revisadas no Chess.com (1.089 lances com selo), todas de rating abaixo de 1000. As partidas são particulares e não ficam no repositório.
 
 | | v11 | v12 |
@@ -95,7 +95,7 @@ Comparação lance a lance com 16 partidas revisadas no Chess.com (1.089 lances 
 - Gabarito de partidas famosas: 12 de 15, 0 falso, igual à v11.
 - Limites: as regras foram ajustadas nessas mesmas partidas, então o número real em partidas novas tende a ser menor. As três partidas mais antigas não ganharam nem perderam selo idêntico (124 de 181). Falta comparar partidas acima de 1200; o corte em 1200 é estimativa. Em posição perdida, 16 lances que chamamos de Excelente saem como Erro no Chess.com e a causa não foi achada.
 
-### D11. Conjunto de medida e cobrança por rating (feito, v15)
+### D11. Conjunto de medida e cobrança por rating (conjunto em uso; regras substituídas pela D12)
 `tests/analysis/bench/cc_public.json`: 21 partidas públicas revisadas no Chess.com (1.308 lances), de 200 a 3400 de rating, com o selo e a avaliação deles lance a lance. `ccbench.js` compara sem ligar o motor.
 Metade das partidas acima de 1200 serve para ajustar regras e a outra metade só para conferir; as de rating baixo só conferem.
 
@@ -114,9 +114,46 @@ Metade das partidas acima de 1200 serve para ajustar regras e a outra metade só
 - Conferência de 26/12: mais 9 partidas públicas de 1200 a 2200, nunca usadas para ajuste (469 lances). Selo idêntico 69,5% (77,8% juntando Melhor e Excelente), igual ao medido antes; brilhantes 4 de 5, 0 falso. Regra mantida: o que faltou (torre oferecida em posição já ganha) é um caso só.
 - Limite entre mestres: a cobrança é tão alta que 0,15 de diferença entre os dois motores já troca o selo. Mais regra não resolve; só busca mais funda.
 
+### D12. Regras refeitas do zero (feito em 30/12, v16)
+O dono apontou brilhantes falsos na v15 (qualquer peça entregue virava brilhante). As regras foram reescritas a partir dos selos que o Chess.com mostra em 259 partidas dele: 110 para achar as regras (6.496 lances) e 149 só para conferir (10.470 lances).
+As partidas são particulares e não ficam no repositório. Só foi usado o que aparece na tela e a documentação pública; nenhum código do Chess.com nem de projetos parecidos.
+
+| Com o nosso motor, nas mesmas avaliações | v15 | v16 |
+|---|---|---|
+| Selo idêntico, 110 partidas de ajuste | 64,0% | 69,8% |
+| Selo idêntico, 149 partidas de conferência | 61,5% | 70,0% |
+| Excelente encontrado, nas 149 | 22% | 72% |
+| Brilhante nas 259: certos / a mais / faltando | 20 / 39 / 18 | 28 / 7 / 10 |
+| Brilhante em 211 partidas novas, revisadas depois da regra pronta | 0 / 0 / 1 | 0 / 0 / 1 |
+| Precisão, erro médio nas 149 | 5,5 pontos | 2,3 pontos |
+
+Com as avaliações do próprio Chess.com a regra repete cerca de 93% dos selos. O que falta vem do motor: quando dois lances valem quase o mesmo, cada motor escolhe um (Melhor contra Ótimo é metade das diferenças). Dobrar a busca sobe 2 pontos e custa o dobro do tempo.
+
+**Pontos esperados.** `PE = 1/(1+e^(−c·L))`. `L` é a avaliação do nosso motor levada para a escala deles (`epL`, mediana de 5.678 posições); `c` vale 1 até 1000 de rating e sobe até 2,85 (`epRF`). Faixas públicas: 0,02 · 0,05 · 0,10 · 0,20.
+
+**Selos, na ordem em que são testados:**
+1. Abertura: base local do app, igual em todo lugar e sem internet. Concorda com 95% dos lances de livro deles. A consulta à base de mestres saiu: dava resultado diferente conforme a rede.
+2. Forçado: único lance legal. Não tem selo nem conta na precisão.
+3. Brilhante: oferta de material de verdade (`MATL.oferta`) no melhor lance, com a posição ainda boa depois. Não vale peça que já estava perdida (`min`, `own`), troca, material que volta com ganho, contra-ameaça nem peça atacada que sai atirando (`esc`). De 1200 para cima, também não vale se outro lance já vencia; abaixo disso vale, como lá.
+4. Excelente: melhor lance que aproveita um erro grande do rival (ganho ≥ 0,20) ou único bom (a segunda opção perde ≥ 0,10 e deixa no máximo 0,70). Recaptura não vale.
+5. Mate em jogo: tabela própria (`clsMate`). Perder mate em até 3 é chance perdida; permitir mate em até 3 é erro ou erro grave.
+6. Faixas de perda. Erro grave pede material perdido, mate permitido ou posição jogada fora; senão é erro. Chance perdida: o erro do rival deu ≥ 0,11 e o lance devolve mais de 0,10. Em posição perdida, largar uma peça por nada é erro mesmo com perda pequena.
+
+Armadilha (Tricky) deixou de ser dado: apareceu 3 vezes em 17.012 lances e não há como medir.
+
+**Precisão.** Média de pontos por lance (`mvPts`), numa curva que não muda com o rating. Livro vale 100, forçado fica fora, chance perdida e erro com mate em jogo descontam mais.
+
+**Segunda opção sob demanda.** `altAsk` diz se a segunda linha pode mudar o selo; só nesses lances ela é buscada. A revisão completa ficou cerca de 30% mais rápida (Ópera 34 → 24 s, Byrne × Fischer 68 → 50 s, mesmo ambiente).
+
+**Uma regra em todo lugar.** Raio-X, revisão, partida em andamento, janela de resultado, lances testados e servidor chamam o mesmo bloco. O Raio-X passou de 1 para até 4 motores no PC, espera quando há partida no tabuleiro e religa o motor sozinho se ele parar. Quando `CLS_VERSION` muda, a conta salva refaz os selos em segundo plano com as avaliações guardadas (0,3 s por partida).
+
+**Sem rating na partida nem no perfil** vale 1000: na Partida da Ópera colada sem rating, o Chess.com marca os três sacrifícios como brilhantes mesmo já ganhando.
+
+**O que não deu para reproduzir:** brilhantes em que o motor deles prefere o sacrifício e o nosso outro lance de valor igual; e 2 a 4 a mais em posições já ganhas. Ajustar mais nas mesmas partidas é decorar o teste.
+
 ## Ordem
 
-1. Feito: gabarito maior, com negativos difíceis (D11). Brilhantes acima de 1200 conferidos em 26/12: 4 de 5, 0 falso.
+1. Feito: gabarito maior (D11) e regras refeitas com 17 mil lances (D12).
 2. Memória compartilhada: leitura, depois envio com quarentena.
 3. Medição em celular real.
 4. Aprendizado, só se o gabarito mostrar que as regras chegaram ao limite.

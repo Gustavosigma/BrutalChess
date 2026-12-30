@@ -8785,7 +8785,6 @@ const ATMC={9:[30e3,120e3],12:[50e3,200e3],15:[70e3,300e3],16:[80e3,350e3],18:[1
 /* Valores que ligam o orçamento próprio da Revisão (EVBUD, por motor); os nós de cada busca estão lá. */
 const ANB={fast:1e5,deep:1e6,critical:3e6};
 const aTimes=(d,kind)=>{if(kind==='sf18'||kind==='sf18lite')return[ANB.fast,ANB.deep];const nn=(kind||(POOL[0]&&POOL[0].kind)||'nnue')==='nnue',t=(nn?ATM:ATMC)[d]||(nn?ATM:ATMC)[20],k=!nn&&IS_MOB?.6:1;return[Math.round(t[0]*k),Math.round(t[1]*k)]};
-const nEng=()=>Math.max(1,Math.min(IS_MOB?3:6,(navigator.hardwareConcurrency||2)-1));
 const EVC=new Map();
 /* cache persistente de avaliações por posição (IndexedDB). Ao passar do limite saem só as menos usadas (t = dia do último uso); textos de tarefa ('job:') nunca saem. */
 const EVDB={db:null,p:null,MAX:20000,KEEP:17000,day:()=>Math.floor(Date.now()/864e5),
