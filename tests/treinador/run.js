@@ -34,7 +34,7 @@ let falhas=0;const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((
  ok('motivo só aparece quando é verdade',/^<b>Rxd1\+?<\/b> leva a dama por uma peça que vale menos\.\|\|<b>dxe3<\/b> leva o cavalo por uma peça que vale menos\.$/.test(R),R);
 
  // online: comenta o que aconteceu, sem motor
- await p.evaluate(()=>{location.hash='jogar'});await w(700);await ev("pmSet('on')");await w(500);await foto('online');ok('opção no online',/Jade/.test(await txt('#trOn')),await txt('#trOn'));
+ await p.evaluate(()=>{location.hash='perfil'});await w(700);await ev("pfTab('coach')");await w(500);await foto('online');ok('treinador no perfil',/Jade/.test(await txt('.bc-profile-match')),await txt('.bc-profile-match'));await p.evaluate(()=>{location.hash='jogar'});await w(700);
  await ev("PL.net={kind:'p2p',color:'w',opp:'Rival',tc:0,send(){},resign(){},open:()=>true,rematch(){}};PL.you='w';startGame(true,null,null);PL.you='w'");await w(900);await foto('online-jogo');
  const fala=()=>p.evaluate(()=>{const f=document.querySelector('#gmFen');return(f&&f.offsetParent?f:document.querySelector('#playCoach .tx')).innerText});
  ok('cumprimenta no começo',/Concentre/.test(await fala()),await fala());

@@ -142,11 +142,12 @@
     /* sempre depois dos ajustes da conta: entre o topo e as abas ele empurrava as abas */
     const grade=document.querySelector('#v-perfil .pfgrid')||head;if(grade.nextElementSibling!==box)grade.after(box);
     const c=current();
-    box.innerHTML='<div class="bc-profile-heading"><div><small>PERSONALIZAÇÃO</small><h2>Seu treinador</h2><p>Escolha quem acompanha suas aulas e aparece nos bots.</p></div></div>'+
+    box.innerHTML='<div class="bc-profile-heading"><div><small>PERSONALIZAÇÃO</small><h2>Professor das aulas</h2><p>Quem explica as lições.</p></div></div>'+
       '<div class="bc-profile-options" role="radiogroup" aria-label="Escolher treinador">'+coaches.map(x=>
         '<div class="bc-profile-option'+(x.id===c.id?' chosen':'')+'"><button type="button" role="radio" aria-checked="'+(x.id===c.id)+'" data-pick-coach="'+x.id+'"><img src="'+x.src()+'" alt=""><span><b>'+esc(x.name)+'</b><small>'+esc(x.focus)+'</small></span></button>'+
         '<button type="button" class="bc-profile-voice" data-listen-coach="'+x.id+'" aria-label="Ouvir '+esc(x.name)+'">'+icon('volume-2')+'</button></div>').join('')+'</div>'+
-      '<p class="bc-profile-note" role="status">Selecionado: '+esc(c.name)+'</p>';
+      '<p class="bc-profile-note" role="status">Selecionado: '+esc(c.name)+'</p>'+
+      '<div class="bc-profile-match"><span><b>Treinador das partidas e puzzles</b><small>'+esc(window.trNome?window.trNome():'Fenrir')+'</small></span><button type="button" class="btn" data-coach="">Trocar</button></div>';
     box.querySelectorAll('[data-pick-coach]').forEach(b=>b.onclick=()=>{
       S.trainerId=b.dataset.pickCoach;save();window.bcApplyCoach();sync();window.bcProfileCoach();
       $('#bcProfileCoach [data-pick-coach="'+S.trainerId+'"]')?.focus({preventScroll:true});
