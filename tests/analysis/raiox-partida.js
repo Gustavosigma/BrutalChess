@@ -43,5 +43,12 @@ const TXT=['opera','legal_trap','century','evergreen'].map(pgn).join('\n\n');
  await ev('void(startAnalysis(window.__T,"n"))');const t=await ate('!!(AN.data&&AN.data.done)',200);ok('revisão no celular pronta',t!=null,t+' s');
  ok('avaliações marcadas como do motor leve',await ev('AN.data.evs.every(v=>!v.lines.length||v.lt===1)'),await ev('AN.data.evs.filter(v=>v.lt).length+" de "+AN.data.evs.length'));
  const br="AN.data.moves.map((m,i)=>AN.data.cls[i]==='brilliant'?m.san:0).filter(Boolean).join()";ok('brilhantes da Ópera no celular: só os três do Chess.com',await ev(br)==='Nxb5,Rxd7,Qb8+',await ev(br));
+ /* 5. conta grande no celular: quando a regra muda, os selos são refeitos sozinhos com as avaliações salvas, sem ligar o motor */
+ await ev(`(async()=>{const D=AN.data,p={H:D.H,hist:D.moves,fens:D.fens,pgn:window.__T},ids=[];XS.depth=15;for(let i=0;i<80;i++){const g=await xGrava(p,D,'w','zz'+i);g.cv=1;g.cnt={brilliant:9};ids.push('zz'+i)}xcSave();
+  const N={...xResumo(ids.map(i=>XC[i]),{u:'zz',site:'chesscom',per:'all'}),cv:1,user:'zz',mine:false,next:null};S.xs={'chesscom:zz':{...N,at:1}};S.xray=N;[...POOL,...APOOL].forEach(e=>e.dispose());$('#anGame').hidden=true;$('#anProf').hidden=false;renderXray(N)})()`);
+ ok('conta de 80 partidas avisa que está atualizando, sem botão',await ev("(document.querySelector('p#xNova')||{}).textContent||''").then(t=>/atualizando/.test(t)),await ev("(document.querySelector('#xNova')||{}).outerHTML||'sem aviso'"));
+ const t2=await ate("S.xs['chesscom:zz'].cv===CLSV&&!document.querySelector('#xNova')",60);ok('e termina sozinha',t2!=null,t2+' s');
+ ok('com os selos de agora em todas',await ev("S.xs['chesscom:zz'].gids.every(g=>XC[g].cv===CLSV&&XC[g].cnt.brilliant===3)&&S.xs['chesscom:zz'].cnt.brilliant===240"),await ev("JSON.stringify(S.xs['chesscom:zz'].cnt)"));
+ ok('sem ligar o motor',await ev('[...POOL,...APOOL].filter(e=>e.w).length')===0);
  ok('sem erros de JavaScript no celular',!M.erros.length,M.erros.join(' | '))}
  await b.close();process.exit(falhas?1:0)})().catch(e=>{console.error(e);process.exit(2)});
