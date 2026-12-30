@@ -111,12 +111,14 @@ const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return M
 
 /* ---------- pieces & board themes ---------- */
 const AVER='182';
-const PSETS=[['cburnett','Clássico'],['clube','Buxo e jacarandá'],['carrara','Carrara e ouro'],['realeza','Realeza'],['cristal','Cristal'],['lapidado','Rubi lapidado'],['nordico','Nórdico'],['perola','Pérola negra'],['merida','Merida'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['fresca','Fresca'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['spatial','Spatial'],['icpieces','IC'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['neon','Neon'],['papel','Papel'],['vitral','Vitral'],['geo','Geométrico'],['linha','Staunton'],['brutal','Brutal'],['jade','Jade kintsugi'],['brasa','Brasa']];
+const PSETS=[['cburnett','Clássico'],['limpo','Limpo'],['silhueta','Silhueta'],['duotom','Duotom'],['traco','Traço'],['merida','Merida'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['fresca','Fresca'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['spatial','Spatial'],['icpieces','IC'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['neon','Neon'],['papel','Papel'],['vitral','Vitral'],['geo','Geométrico'],['linha','Staunton'],['brutal','Brutal'],['jade','Jade kintsugi'],['brasa','Brasa']];
+/* conjuntos retirados: quem usava passa para o Limpo */
+if(['clube','carrara','realeza','cristal','lapidado','nordico','perola'].includes(S.set.pieces))S.set.pieces='limpo';
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
-/* conjuntos esculpidos em 3D (dev/pecas3d) e as combinações prontas: [conjunto, tabuleiro, nome] */
-const PNOVO=new Set(['clube','carrara','realeza','cristal','lapidado','nordico','perola','t_marchet','t_latao','t_laca','t_geleira','t_linho','t_malaquita','t_vinho']);
-const COMBO=[['clube','t_marchet','Marchetaria'],['carrara','t_latao','Palácio'],['realeza','t_malaquita','Malaquita'],['cristal','t_geleira','Geleira'],['nordico','t_linho','Ateliê'],['lapidado','t_laca','Rubi'],['perola','t_vinho','Veludo']];
+/* conjuntos 2D em vetor (dev/pecas2d/conjuntos.py) e as combinações prontas: [conjunto, tabuleiro, nome] */
+const PNOVO=new Set(['limpo','silhueta','duotom','traco','t_marchet','t_latao','t_laca','t_geleira','t_linho','t_malaquita','t_vinho']);
+const COMBO=[['limpo','floresta','Limpo'],['silhueta','oceano','Silhueta'],['duotom','madeira','Duotom'],['traco','coral','Traço']];
 const loadSet=s=>PC[s]?Promise.resolve(PC[s]):fetch('pieces/'+s+'.json?v='+AVER).then(r=>r.json()).then(d=>(PC[s]=d));
 const PSTY=document.createElement('style');document.head.appendChild(PSTY);
 const setPieceCss=d=>{PSTY.textContent=Object.entries(d).map(([k,u])=>`[data-p="${k}"]{background-image:url("${u}")}`).join('')};
@@ -10956,7 +10958,7 @@ ${lgT(['Material','Autor','Licença'],[P('Peças cburnett, merida','Colin M.L. B
 <h3>Personagens e imagens</h3>
 <ul><li>Avatares: Open Peeps (Pablo Stanley, CC0) e Bottts via DiceBear (Pablo Stanley; uso pessoal e comercial livre).</li>
 <li>Retratos históricos: Wikimedia Commons, domínio público, exceto Emanuel Lasker (Bundesarchiv, Bild 102-00457, CC BY-SA 3.0 DE) e busto de Marco Aurélio (MSR-ra-61-b-1-DM, CC BY-SA 4.0). Recortados e tratados em cores.</li>
-<li>Memes: desenhos vetoriais feitos no próprio BrutalChess e Fluent Emoji 3D (Microsoft, MIT). Fenrir, retratos dos bots e peças próprias (brasa, brutal, caliente, fresca, geo, jade, linha, neon, papel, piratas, tripulação, vitral): arte do BrutalChess, parte feita com ferramentas de IA. Conjuntos Buxo e jacarandá, Carrara, Realeza, Cristal, Rubi lapidado, Nórdico e Pérola negra, e os tabuleiros que os acompanham: modelados e renderizados em 3D pelo BrutalChess com o Blender. Personagens “inspirados” em figuras históricas ou da cultura pop são homenagens e não têm relação com essas pessoas ou marcas.</li></ul>
+<li>Memes: desenhos vetoriais feitos no próprio BrutalChess e Fluent Emoji 3D (Microsoft, MIT). Fenrir, retratos dos bots e peças próprias (brasa, brutal, caliente, fresca, geo, jade, linha, neon, papel, piratas, tripulação, vitral): arte do BrutalChess, parte feita com ferramentas de IA. Conjuntos Limpo, Silhueta, Duotom e Traço: desenho vetorial do BrutalChess. Tabuleiros Marchetaria, Mármore e latão, Malaquita, Geleira, Linho, Laca e ouro e Couro vinho: feitos pelo BrutalChess com o Blender. Personagens “inspirados” em figuras históricas ou da cultura pop são homenagens e não têm relação com essas pessoas ou marcas.</li></ul>
 <h3>Marcas</h3>
 <p>Chess.com, Lichess, Google, WhatsApp e demais marcas pertencem aos seus titulares. O BrutalChess não é afiliado a eles.</p>`}
 function lgDados(){let n=0,b=0;const ks=lgKeys();ks.forEach(k=>{n++;b+=(localStorage.getItem(k)||'').length});const kb=Math.max(1,Math.round(b/1024));
