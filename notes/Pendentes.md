@@ -261,5 +261,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Análise: "virar treino" já existia; corrigido Pular/Melhor/reprodução automática no treino dos erros
 - [x] 30/12 Névoa voltava sem névoa ao recarregar (online); pré-lance para toda casa do desenho da peça
 - [x] 30/12 Modos: botão de convidar amigo pelo nick, sem link
+- [x] 30/12 02:34 Conexão online caindo toda hora com amigo, só voltava atualizando várias vezes (recuperação sozinha; falta conferir com dois aparelhos reais)
+- [x] 30/12 Fim de partida limpo com medalhas animadas; painel da análise mais leve no PC
 - [x] 30/12: peças moles → opção "Pegada da peça" (Firme padrão, como Chess.com; Suave = antigo).
 - [x] 30/12 02:52 Raio-X: 50, 100 ou todas as partidas, salvo no aparelho; abrir partida não analisa de novo (botão Aprofundar)

@@ -6,7 +6,7 @@ const BR='e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#',ER='e4 e5 Nf3 Nc
 (async()=>{const b=await chromium.launch();const erros=[];const caso=async(w,h,mv,why,fn)=>{const m=w<700,c=await b.newContext({viewport:{width:w,height:h},hasTouch:m,isMobile:m,serviceWorkers:'block'});await c.route(u=>!/^(localhost|127\.)/.test(u.hostname),r=>r.abort());
  await c.addInitScript(()=>{if(!localStorage.brutalchess2)localStorage.brutalchess2=JSON.stringify({acct:1,tour:1,name:'G'})});const p=await c.newPage();p.on('pageerror',e=>erros.push(String(e)));const ev=x=>p.evaluate(x=>window.__ev(x),x);
  await p.goto(BASE+'/#jogar');await p.waitForTimeout(2000);await ev(`botPick=()=>new Promise(()=>{});PL.tc=0;startGame(false,null,'lia','w');for(const m of '${mv}'.split(' '))PL.c.move(m);bPlay.set(PL.c.fen());PL.thinking=false;plUpdate();gameOver('${why}');0`);
- await p.waitForSelector('.modal.gom .gv[data-ok]',{timeout:60000});await p.waitForTimeout(400);await fn(p,ev);await c.close()};
+ await p.waitForSelector('.modal.gom .gv[data-ok]',{timeout:60000});await p.waitForTimeout(2200);await fn(p,ev);await c.close()};
  const ks=p=>p.evaluate(()=>[...document.querySelectorAll('#gxChips [data-k]')].map(e=>[e.dataset.k,+e.querySelector('b').textContent]));
  await Promise.all([caso(360,711,BR,'mate',async(p,ev)=>{const k=await ks(p);ok('brilhante aparece primeiro',k[0]&&k[0][0]==='brilliant',JSON.stringify(k));ok('nenhuma classificação zerada',k.every(x=>x[1]>0),JSON.stringify(k));
    ok('resto em ordem de quantidade',k.slice(1).every((x,i,a)=>!i||a[i-1][1]>=x[1]),JSON.stringify(k));ok('fala cita o brilhante',/brilhante no 5º/.test(await p.innerText('#gxSay')));
