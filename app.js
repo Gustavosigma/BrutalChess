@@ -7597,7 +7597,7 @@ function layTarget(){const q=s=>document.querySelector(s),on=s=>{const e=q(s);re
  if(v==='aberturas'&&on('#opRun'))return['lesson',q('#opRun .play')];
  return['',null]}
 function layReset(){while(LAYS.length){const[e,p]=LAYS.pop();e.style.removeProperty(p)}document.querySelectorAll('.lockplay,.lockwrap').forEach(e=>e.classList.remove('lockplay','lockwrap'))}
-function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.matches,desk=LAYD.matches;if(document.body.classList.contains('focusmode'))m='';
+function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.matches,desk=LAYD.matches;if(document.body.classList.contains('focusmode')&&!desk)m='';
  const want=play&&(mob||(desk&&(m==='game'||m==='an')))?m:'';layReset();
  B.classList.remove('gm-bb','gm-ls');B.classList.toggle('gm-sit',want==='game'&&mob&&innerHeight-innerWidth>=262);B.classList.toggle('gm-over',want==='game'&&mob&&!!PL.over);/* em pé, a partida não tem o cabeçalho de 58 px */const alt=innerHeight-innerWidth+(innerHeight>innerWidth?50:0);B.classList.toggle('gm-1l',want==='game'&&mob&&!!PL.over&&alt<358);B.classList.toggle('gm-0f',alt<312);B.classList.toggle('gm-alto',want==='game'&&mob&&alt>=372);B.classList.toggle('lock',!!want&&mob);B.classList.toggle('cockpit',!!want&&desk);{const e=$('#anRun');B.classList.toggle('rv-on',want==='an'&&mob&&e.matches('.rvready,.avpos')&&!e.classList.contains('rvsum'))}if(want)B.dataset.lay=want;else delete B.dataset.lay;if(!want)return;
  const main=document.querySelector('main'),view=play.closest('.view');play.classList.add('lockplay');for(let e=play.parentElement;e&&e!==view;e=e.parentElement)e.classList.add('lockwrap');
@@ -7606,7 +7606,7 @@ function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.m
  const cs=getComputedStyle(main),pv=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),ph=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
  const col=play.firstElementChild,side=play.children[1],bw=col&&col.querySelector('.boardwrap');if(!bw)return;
  /* partida no PC: o tabuleiro usa a altura toda e os jogadores ficam no painel ao lado */
- if(desk&&m==='game'){const W=main.clientWidth-ph,A=H-pv,pw=innerWidth>1200?388:330,bs=Math.max(320,Math.floor(Math.min(W-pw-24,A-28,820)));lset(play,'--bs',bs+'px');lset(play,'--pw',Math.round(Math.min(430,Math.max(pw,W-bs-24)))+'px');{const ha=Math.max(bs,Math.min(A,560));lset(play,'--ha',ha+'px');lset(play,'--mt',Math.max(0,Math.floor((A-ha)/2))+'px')};return}
+ if(desk&&m==='game'){const W=main.clientWidth-ph,A=H-pv,pw=innerWidth>1200?388:330,bs=Math.max(320,Math.floor(Math.min(W-pw-34,A-8,1100,bdW())));lset(play,'--bs',bs+'px');lset(play,'--pw',Math.round(Math.min(430,Math.max(pw,W-bs-34)))+'px');{const ha=Math.max(bs,Math.min(A,560));lset(play,'--ha',ha+'px');lset(play,'--mt',Math.max(0,Math.floor((A-ha)/2))+'px')};return}
  const row=bw.parentElement.classList.contains('evw')?bw.parentElement:null;const ex=row?Math.max(0,row.offsetWidth-bw.offsetWidth):0;
  const vis=s=>{const e=document.querySelector(s);return e&&!e.hidden&&e.offsetParent?e.offsetHeight+6:0};
  const sideMin=!mob?0:m==='game'?vis('#postRow')+vis('#liveRow')+vis('#plNav')+vis('#netRow'):m==='an'?(typeof rvSideMin==='function'?rvSideMin():52):m==='lesson'?Math.round(Math.min(230,Math.max(176,H*.31))):0;
@@ -7620,6 +7620,8 @@ function layFit(){const B=document.body;let[m,play]=layTarget();const mob=LAYM.m
  /* partida em pé: as duas linhas de jogador têm o mesmo tamanho; a altura que sobra vira linhas de lances */
  if(mob&&m==='game'&&innerHeight>innerWidth){const ln=Math.max(0,Math.min(3,Math.floor((availH-(col.offsetHeight-bw.offsetHeight)-bw.offsetHeight-6)/36)));lset(play,'--ln',ln);B.classList.toggle('gm-ls',ln>0);requestAnimationFrame(gmFim)}
  if(desk&&side)lset(side,'height',(sw?H-pv:Math.min(H-pv,Math.max(col.offsetHeight,420)))+'px')}
+/* largura do tabuleiro no PC: 86% da altura da janela (como no Chess.com) vezes o ajuste da pessoa */
+function bdW(){return Math.round(innerHeight*.86*(Math.min(130,Math.max(60,+S.set.bsz||100))/100))}
 let layRaf=0;function layQ(){if(layRaf)return;layRaf=requestAnimationFrame(()=>{layRaf=0;try{layFit()}catch(e){}})}
 addEventListener('resize',layQ);addEventListener('orientationchange',()=>setTimeout(layQ,250));addEventListener('hashchange',()=>setTimeout(layQ,30));
 if(window.visualViewport)visualViewport.addEventListener('resize',layQ);
@@ -7629,6 +7631,22 @@ new MutationObserver(L=>{if(L.some(m=>(m.oldValue===null)===m.target.hasAttribut
 addEventListener('resize',()=>{clearTimeout(bgBake._t);bgBake._t=setTimeout(()=>{if(document.body.classList.contains('cbg'))applyBg()},300)});
 setTimeout(layQ,0);
 addEventListener('scroll',()=>{const on=scrollY>260;if(on!==document.body.classList.contains('hscr'))document.body.classList.toggle('hscr',on)},{passive:true});
+/* ===== engrenagem do tabuleiro (PC) ===== */
+(()=>{const wrap=$('#bPlay')&&$('#bPlay').closest('.boardwrap');if(!wrap)return;const root=document.documentElement.style,set=()=>root.setProperty('--bdw',bdW()+'px');set();addEventListener('resize',set);
+ const g=document.createElement('button');g.type='button';g.id='bdCfg';g.title='Ajustar o tabuleiro';g.setAttribute('aria-label','Ajustar o tabuleiro');g.setAttribute('aria-expanded','false');g.innerHTML=icon('settings');wrap.appendChild(g);
+ let box=null;const foco=on=>{document.body.classList.toggle('focusmode',on);const b=document.querySelector('[data-px="focus"]');b&&b.classList.toggle('on',on);layQ()};
+ const fecha=()=>{if(!box)return;box.remove();box=null;g.setAttribute('aria-expanded','false')};
+ const OP=[['focus','Modo foco',()=>document.body.classList.contains('focusmode'),v=>foco(v)],['coords','Coordenadas',()=>S.set.coords!==false,v=>S.set.coords=v],['dots','Mostrar lances possíveis',()=>S.set.dots!==false,v=>S.set.dots=v],['lmhl','Marcar o último lance',()=>S.set.lmhl!==false,v=>S.set.lmhl=v],['autoq','Promover sempre para dama',()=>!!S.set.autoq,v=>S.set.autoq=v]];
+ const abre=()=>{box=document.createElement('div');box.id='bdPop';box.setAttribute('role','dialog');box.setAttribute('aria-label','Tabuleiro');const v=+S.set.bsz||100;
+  box.innerHTML=`<label class="bd-sz"><span>Tamanho do tabuleiro</span><b>${v}%</b><input type="range" id="bdSz" min="60" max="130" step="1" value="${v}"></label>${OP.map(([k,n,le])=>`<button type="button" class="bd-t" data-bd="${k}" role="switch" aria-checked="${!!le()}"><span>${n}</span><i></i></button>`).join('')}<div class="bd-a"><button type="button" data-bd="flip">${icon('arrow-up-down')}Virar</button><button type="button" data-bd="fs">${icon('maximize')}Tela cheia</button><button type="button" data-bd="mais">${icon('palette')}Peças e cores</button></div>`;
+  document.body.appendChild(box);fillIcons&&fillIcons(box);const r=g.getBoundingClientRect();box.style.top=Math.max(8,Math.min(r.top,innerHeight-box.offsetHeight-8))+'px';box.style.left=Math.max(8,Math.min(r.right+8,innerWidth-box.offsetWidth-8))+'px';g.setAttribute('aria-expanded','true');
+  const sz=box.querySelector('#bdSz');sz.oninput=()=>{S.set.bsz=+sz.value;box.querySelector('.bd-sz b').textContent=sz.value+'%';set();layQ()};sz.onchange=save;
+  box.onclick=e=>{const b=e.target.closest('[data-bd]');if(!b)return;const k=b.dataset.bd;snd('click');if(k==='flip'){$('#playLive').hidden?bPlay.setFlip(!bPlay.flip):$('#pFlip').click();return}if(k==='fs'){bcFsToggle();return}if(k==='mais'){fecha();openSettings('board');return}
+   const o=OP.find(x=>x[0]===k),on=!o[2]();o[3](on);b.setAttribute('aria-checked',on);if(k!=='focus'){save();applyBoard();bPlay.render()}}};
+ g.onclick=()=>{snd('click');box?fecha():abre()};
+ document.addEventListener('pointerdown',e=>{if(box&&!box.contains(e.target)&&!g.contains(e.target))fecha()},true);
+ addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelector('.modalbg'))return;if(box)fecha();else if(document.body.classList.contains('focusmode'))foco(false)});
+ addEventListener('hashchange',()=>{fecha();if(document.body.classList.contains('focusmode')&&curView!=='jogar')setTimeout(()=>{if(curView!=='jogar')foco(false)},50)})})();
 /* ===== feat_home ===== */
 (()=>{
 const q=s=>document.querySelector(s);
