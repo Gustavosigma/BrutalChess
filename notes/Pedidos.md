@@ -594,3 +594,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 18:56 porcentagem e total do Raio-X: a porcentagem é a precisão média (agora escrito); as 5 a mais eram partidas com menos de 3 lances de cada lado, que agora ficam fora desde a leitura.
 
 - 30/12 (19:06): não gostou dos rostos; quer a peça normal em todos, pato igual ao da partida, máscara de óculos com nariz e bigode, bomba caindo com o rei tremendo e suando. Entregue em `dev/icones-modos`, 18 refeitos sem rosto.
+- 30/12 19:06 "tela de carregamento gostei, só o rei com a parte da coroa pra frente não": rei da abertura liso. Entregue.

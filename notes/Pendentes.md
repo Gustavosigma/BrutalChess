@@ -330,3 +330,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Dono: cavalo do carregamento vai para a espera da análise (sem texto dos motores); outra animação na abertura do site.
 - [x] 30/12 18:53 Suave: orelha sem sombra, rei só com relevo leve; Fofo volta como estava; branco e marrom sai, entra Cereja (redondo, pérola e vinho)
 - [x] 30/12 18:56 Raio-X: "71%" sem nome ao lado da conta e 546 lidas contra 541 analisadas
+- [x] 30/12 Dono: rei da tela de carregamento sem o relevo na frente da coroa.
