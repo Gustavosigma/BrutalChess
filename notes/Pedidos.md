@@ -592,3 +592,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 18:49 "usa ela na análise, tira o texto dos 4 motores, deixa a porcentagem; na atualização do site, outra coisa": feito; abertura com as peças caindo e saltando em onda. Entregue.
 - 30/12 18:53 "orelha sem sombra, traço do rei muito grosso, volta o branco e azul, odiei o branco e marrom, crie novos": feito; conjunto novo Cereja. Entregue.
 - 30/12 18:56 porcentagem e total do Raio-X: a porcentagem é a precisão média (agora escrito); as 5 a mais eram partidas com menos de 3 lances de cada lado, que agora ficam fora desde a leitura.
+- 30/12 19:06 "tela de carregamento gostei, só o rei com a parte da coroa pra frente não": rei da abertura liso. Entregue.
