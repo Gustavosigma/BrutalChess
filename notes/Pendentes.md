@@ -273,3 +273,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12: lances teleportando (roque, pré-lance, promoção, peça torta) corrigidos; estilo de movimento "Na mão" (cavalo em L).
 - [x] 30/12 Aba Bots: animação que balança trocada por movimento de rosto (BOTM), Personalizado recortado da arte original, PC em fila de 5, abertura do bot à escolha
 - [ ] 30/12 Aba Bots: conferir o movimento em celular real; ideias: modos com ajuda (como no Chess.com), filtro por nível
+- [x] 30/12: partida travava com Raio-X rodando → Raio-X pausa durante a partida.
+- [x] 30/12 Início: cartão "Sua última partida" (revisar/revanche) e fim do buraco no PC; comparada com Chess.com.
