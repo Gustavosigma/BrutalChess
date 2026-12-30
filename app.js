@@ -2976,7 +2976,7 @@ async function evAlternatives(E,fen,base,nodes,dead,want=3){
   const rest=legal.filter(m=>!used.has(m));if(!rest.length)break;
   const alt=await evOne(E,fen,{nodes,multipv:1,searchmoves:rest,fresh:true});
   if(!alt)return null;if(!alt.best||!rest.includes(alt.best)||!alt.lines.length)break;
-  used.add(alt.best);lines.push(alt.lines[0]);
+  used.add(alt.best);lines.push(!alt.lt===!base.lt?alt.lines[0]:{...alt.lines[0],lt:alt.lt?1:0});/* motor diferente do que avaliou a posição: a linha leva a própria marca */
  }
  return {...base,lines};
 }
@@ -3012,7 +3012,7 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
    if(!ev){ev=await search(E,X=>job(X,i));if(dead())return;
     if(!ev){q.unshift(i);live=live.filter(x=>x!==E);return}
     k&&put(k,ev)}
-   if(kind==='sf18lite'&&!ev.lt)ev={...ev,lt:1};/* guardado antes da marca */
+   if(kind==='sf18lite'&&!ev.lt&&!D.cheia)ev={...ev,lt:1};/* guardado antes da marca; D.cheia = avaliações que vieram do PC */
    evs[i]=ev;D._k&&D._k.set(i+'|'+tag(i),ev);tick(i)}};
   while(q.length&&!dead()){await Promise.all(live.map(work));
    if(q.length&&!dead()&&!live.length){if(revived++>=2)throw Error('O motor interrompeu a análise.');const E=engs[0];if(E.start&&await E.start())live=[E];else throw Error('O motor interrompeu a análise.')}}
@@ -3385,7 +3385,7 @@ async function clsWarm(D){try{await bookWarm();if(!D._F||D._F.length!==D.moves.l
    avaliadas pelos dois. Em 99 partidas fora desse ajuste, o selo igual ao do Chess.com sobe de 67,0% para 68,1% (completo: 69,5%). O número mostrado na tela não muda */
 const LTX=[0,25,60,120,240,300,400,500,650,850,1200],LTY=[0,26,67,134,269,325,428,533,706,885,1230];
 const ltE=e=>{if(!e||e.cp==null||Math.abs(e.cp)>=9999)return e;const a=Math.abs(e.cp),n=LTX.length-1;let i=1;while(i<n&&a>LTX[i])i++;const y=a>=LTX[n]?a+LTY[n]-LTX[n]:LTY[i-1]+(a-LTX[i-1])*(LTY[i]-LTY[i-1])/(LTX[i]-LTX[i-1]);return{...e,cp:Math.round(e.cp<0?-y:y)}};
-const ltEv=v=>v&&v.lt?{...v,e:ltE(v.e),lines:(v.lines||[]).map(l=>({...l,e:ltE(l.e)}))}:v||null;
+const ltEv=v=>v&&(v.lt||(v.lines||[]).some(l=>l.lt))?{...v,e:v.lt?ltE(v.e):v.e,lines:(v.lines||[]).map(l=>(l.lt??v.lt)?{...l,e:ltE(l.e)}:l)}:v||null;
 function classify(D){const {moves,evs}=D;if(!D._F||D._F.length!==moves.length)D._F=anFeats(D);const ev=Array.from({length:moves.length+1},(_,i)=>ltEv(evs[i]));
  D.mode=gameMode(D.H);const r=classifyCore(D._F,ev,anElo(D),D.mode);D.cls=r.cls;D.loss=r.loss;D.acc=r.acc;D.det=r.det}
 
@@ -5239,7 +5239,7 @@ const xVelha=r=>!r||r.cv!==CLSV||!r.ev||(!XS.quick&&(r.dp||9)<XS.depth);
 const bcYield=()=>new Promise(r=>{try{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)}catch(e){setTimeout(r,0)}});
 /* uma partida do Raio-X: a mesma busca e o mesmo classificador da revisão, no modo rápido (D.fast) */
 async function xPartida(p,rec,you,engs,dead,hold,nuv){
- const D={fens:p.fens,moves:p.hist,evs:(rec&&(rec.dp||0)>=XS.depth&&await xEvGet(rec.gid,p.fens.length))||nuv?.slice()||[],nuv:nuv?1:0,H:p.H,you,cls:[],acc:{},pgn:p.pgn,fast:1,hold,pause:IS_MOB?100:0};
+ const D={fens:p.fens,moves:p.hist,evs:(rec&&(rec.dp||0)>=XS.depth&&await xEvGet(rec.gid,p.fens.length))||nuv?.slice()||[],nuv:nuv?1:0,cheia:nuv||rec&&rec.nv?1:0,H:p.H,you,cls:[],acc:{},pgn:p.pgn,fast:1,hold,pause:IS_MOB?100:0};
  await evalBounded(D,0,engs,dead,null,...aTimes(0,engs[0].kind));if(dead())return null;D._F=null;await clsWarm(D);if(dead())return null;classify(D);return D}
 /* partida que outro aparelho da conta já analisou: fecha os selos sem ligar o motor. Se faltar alguma busca, devolve as avaliações para o motor só completar */
 async function xNuvem(p,you,dead){const evs=await NUV.xr(p);if(!evs||dead())return null;const D={fens:p.fens,moves:p.hist,evs:evs.slice(),H:p.H,you,cls:[],acc:{},pgn:p.pgn,fast:1,nuv:1};
@@ -5264,14 +5264,18 @@ function xResumo(G,base){const cnt=Object.fromEntries(CL.map(k=>[k,0]));G.forEac
   ops:Object.entries(ops).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([n,o])=>({n,g:o.n,sc:Math.round(o.pts/o.n*100)})),opStats:ops,
   months:Object.values(months).sort((a,b)=>b.k.localeCompare(a.k)).map(m=>({...m,accSum:m.acc,acc:Math.round(m.acc/m.n)})),
   elo:chron.map(g=>g.elo).filter(Boolean),accs:chron.map(g=>g.acc||0),gids:G.map(g=>g.gid)}}
-/* Conta analisada com regra antiga: os selos são refeitos sozinhos em segundo plano, com as avaliações salvas (só falta a segunda opção de alguns lances). Não baixa nada nem troca de tela;
-   os números mudam conforme as partidas ficam prontas. Conta sem avaliações salvas, ou grande demais para o celular, continua com o botão */
-const xLeve=R=>{const G=(R.gids||[]).map(id=>XC[id]);return G.length>0&&G.length<=(IS_MOB?60:XALL)&&G.every(g=>g&&g.pgn&&g.ev&&(g.dp||9)>=15)};
-async function xRenova(R,k){if(window.__xrRun||bcXFetching||BGJ.an||!xLeve(R))return;
+/* Conta analisada com regra antiga: os selos são refeitos sozinhos em segundo plano, com as avaliações salvas, também no celular e com a conta inteira. Não baixa nada nem troca de tela;
+   os números mudam conforme as partidas ficam prontas. Quase toda partida só refaz a conta, sem busca; o motor liga apenas quando a regra pede a segunda opção de algum lance.
+   Com partida no tabuleiro, espera. Conta sem avaliações salvas continua com o botão */
+const xLeve=R=>{const G=(R.gids||[]).map(id=>XC[id]);return G.length>0&&G.every(g=>g&&g.pgn&&g.ev&&(g.dp||9)>=15)};
+async function xRenova(R,k){const nao=()=>window.__xrRun||bcXFetching||!xLeve(R);if(nao())return;
+ /* revisão ou partida em andamento passa na frente; outra chamada ou um Raio-X novo cancela esta espera */
+ if(BGJ.an||inLive()){const t=XS.tok;while(BGJ.an||inLive()){await sleep(400);if(XS.tok!==t)return}if(nao())return}
  xCorta();XS.depth=15;const tok=XS.tok,dead=()=>tok!==XS.tok,faz=xMotor(dead),n=R.gids.length,G=[],tela=()=>{const e=$('#xNova');return e&&e.dataset.k===k?e:null};
  for(let i=0;i<n;i++){const id=R.gids[i];let g=XC[id];
-  if(g.cv!==CLSV){const c=loadGame(g.pgn);if(!c)return;const H=c.header(),s=new Chess(H.FEN||undefined),fens=[s.fen()],hist=c.history({verbose:true});for(const m of hist){s.move(m);fens.push(s.fen())}
-   const p={H,hist,fens,pgn:g.pgn},D=await faz(p,g,g.you);if(dead())return;
+  if(g.cv!==CLSV){while(inLive()&&!dead())await sleep(400);if(dead())return;const c=loadGame(g.pgn);if(!c)return;const H=c.header(),s=new Chess(H.FEN||undefined),fens=[s.fen()],hist=c.history({verbose:true});for(const m of hist){s.move(m);fens.push(s.fen())}
+   const p={H,hist,fens,pgn:g.pgn};let D=null;try{D=await xPartida(p,g,g.you,[{kind:IS_MOB?'sf18lite':'sf18',cacheOnly:1}],dead)}catch(e){if(e!==EVMISS)console.warn('Raio-X',e)}
+   if(!D&&!dead())D=await faz(p,g,g.you);if(dead())return;
    if(!D){xSolta();const e=tela();if(e)e.textContent='O motor parou. O que ficou pronto está salvo; abra a conta de novo para continuar.';return}
    g=await xGrava(p,D,g.you,id);if(dead())return}
   G.push(g);if(i%25===24)xcSave();
