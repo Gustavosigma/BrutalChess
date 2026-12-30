@@ -543,5 +543,10 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 03:23 resultado enxuto com cálculo animado; piscada e barra do Raio-X corrigidas: entregue
 - 30/12: v15, peça já perdida (atacada, sem casa segura e sem lance que a salve) não dá brilhante.
 - 30/12 03:33 ícones piscando/sorteando no resultado: entregue
+- 30/12 03:40 selos do resultado saem da própria análise da revisão: entregue
 - 30/12: "peças teleportando" + novo jeito de mover → correções e estilo Na mão (Aparência > Animações). Entregue.
+<<<<<<< HEAD
 - 30/12: travadas na partida com Raio-X → pausa automática. Entregue.
+=======
+- 30/12: aba Início → cartão da última partida e grade do PC (teste tests/inicio/ultima.js).
+>>>>>>> origin/main
