@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [x] 30/12 18:06 ícones dos modos "horrorosos": pesquisar com agentes e refazer (falta opinião dele)
 - [x] 30/12 16:11 ícones dos modos simples e minimalistas, iguais aos da tela Jogar (falta opinião dele)
 - [x] 30/12 16:14 modos exagerados: Vira-Casaca saiu, entrou Exército Louco (falta opinião dele)
 - [x] 30/12 04:03 "tá ruim igual, mais de 22 brilhantes; lá 14": estudar a fundo a análise do Chess.com e refazer as regras de todos os selos, precisão e lance sem selo; mesma regra em todo lugar (Raio-X, revisão, partida, resultado), rápido e bonito. v16 a v18 (D12 a D14). Falta a opinião dele.
