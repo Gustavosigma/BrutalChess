@@ -288,3 +288,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Análise: relógio de cada jogador ao lado do tabuleiro na revisão (comparado com a revisão do Chess.com).
 - 30/12 Perfil: gráfico de evolução dos puzzles e tocar numa aba rola até o conteúdo.
 - [x] 30/12 Análises na nuvem: Raio-X e revisão do PC abrem prontas no celular da mesma conta (NUV); antes ficavam só no aparelho.
+- [x] 30/12 13:32 Raio-X total no celular: selos da conta inteira se atualizam sozinhos quando a regra muda; motor travado não segura a análise.
