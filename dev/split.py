@@ -9,6 +9,9 @@ if c: raise SystemExit(f'ERRO: marcadores de conflito em dev/index.full.html, li
 ms=list(re.finditer(r'<script>(.*?)</script>',s,re.S));m=max(ms,key=lambda x:len(x.group(1)))
 js=m.group(1)
 assert len(js)>500000
+# versão das peças pelo conteúdo: quem já abriu o site recebe o desenho novo na primeira abertura
+P=os.path.join(R,'pieces')
+js=js.replace('__PECAS__',hashlib.md5(b''.join(open(os.path.join(P,f),'rb').read() for f in sorted(os.listdir(P)) if f.endswith('.json'))).hexdigest()[:8])
 import subprocess,tempfile
 T='/tmp/tz/node_modules/.bin/terser'
 if os.path.exists(T):
