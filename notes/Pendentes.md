@@ -272,4 +272,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 03:40 Selos do resultado com os mesmos números da revisão
 - [x] 30/12: lances teleportando (roque, pré-lance, promoção, peça torta) corrigidos; estilo de movimento "Na mão" (cavalo em L).
 - [x] 30/12 Aba Puzzles: comparar com o Chess.com, corrigir bugs (botões cortados no PC, número solto no canto, dica grátis na Corrida), explicar erro e solução, Corrida 5 min e Sobrevivência, dificuldade, errados guardados em Meus erros
+- [x] 30/12 Aba Jogar: botões de lance no PC, janela dos modos cortada, seta sem nome na aba Online
+- [x] 30/12: partida travava com Raio-X rodando → Raio-X pausa durante a partida.
 - [x] 30/12 Início: cartão "Sua última partida" (revisar/revanche) e fim do buraco no PC; comparada com Chess.com.
