@@ -299,3 +299,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 16:03 Online: relógio da partida corre normal com o app minimizado ou em queda; os 5 s são só para confirmar a queda antes do aviso
 - [x] 30/12 15:41 Peças 3D novas (7 conjuntos), 7 tabuleiros, combinações prontas, capturas Corte/Tombo/Vira pó e efeitos de chegada (falta celular real e a opinião do dono)
 - [x] 30/12 16:11 Peças 3D reprovadas: retiradas; no lugar, 4 conjuntos 2D minimalistas em vetor (Limpo, Silhueta, Duotom, Traço) com combinações prontas
+- [x] 30/12 16:05 Textos sobrando no site: ~90 avisos e explicações cortados (online, contas, Personalizar, amigos, toasts); nuvem do Raio-X fica com a outra thread
