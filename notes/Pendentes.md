@@ -283,4 +283,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Arena Arcade: minigame travava ao trocar de tela, partida velha mexia na nova; teclado no PC (thread Arcade)
 - 30/12 Aulas: treino dos erros (botão na trilha) e prévia cortada no PC baixo — feito.
 - [x] 30/12 Análise: lista de lances mostra o tempo gasto em cada lance (PGN com relógio).
+- [x] 30/12 Análise: relógio de cada jogador ao lado do tabuleiro na revisão (comparado com a revisão do Chess.com).
 - 30/12 Perfil: gráfico de evolução dos puzzles e tocar numa aba rola até o conteúdo.
