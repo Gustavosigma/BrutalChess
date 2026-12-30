@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="2f98a25aea"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="4f76138571"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -1248,6 +1248,7 @@ html body #arGrid .art small{font:600 12px/1.3 var(--font)!important;letter-spac
 @media(max-width:430px){#v-minigames .mgcats{gap:2px!important}#v-minigames .mgcats button{padding:0 10px!important}}
 @media(max-width:380px){#v-minigames .mgcats button{padding:0 9px!important;font-size:14px!important}}
 @media(max-width:340px){#v-minigames .mgcats button{padding:0 7px!important}}
+#v-minigames .mgfb.old{opacity:.6}#v-minigames .mgfb.old::before{content:'Anterior: '}
 #v-minigames .mgk-new{font:600 12px/1 var(--font);color:#8a93a6}
 #v-minigames .mgk,#v-minigames .mgday{border-radius:var(--r2)}
 #v-minigames .mgsh1{grid-template-columns:32px minmax(0,1fr);padding-bottom:10px}
@@ -6619,23 +6620,8 @@ html body.pzcc #v-puzzles #pcBub .ms{color:#c3cbd6}html body.pzcc #v-puzzles #pc
 <style id="hz-poster">
 /* bot vivo */
 .ac{position:relative;display:block;width:100%;height:100%}
-.ac-r{position:absolute;inset:0;display:block}
-.ac img,.ac-h,.ac-k{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:50% 100%}
-.ac-h{transform-origin:50% var(--nk)}
-.ac-b{-webkit-mask:linear-gradient(transparent calc(var(--nk) - 4%),#000 calc(var(--nk) - 1%));mask:linear-gradient(transparent calc(var(--nk) - 4%),#000 calc(var(--nk) - 1%))}
-.ac-h{-webkit-mask:linear-gradient(#000 calc(var(--nk) - 1%),transparent calc(var(--nk) + 5%));mask:linear-gradient(#000 calc(var(--nk) - 1%),transparent calc(var(--nk) + 5%))}
-.ac-k{opacity:0}
-.ac .ac-x{opacity:0;transition:opacity .14s}.ac .ac-x.on{opacity:1}
-.ac.rx>.ac-r{opacity:0;transition:opacity 0s .14s}
+.ac img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:50% 100%}
 .ac-p>img:not(.bc-cutout):not([data-av=custom]){object-fit:cover}
-@media(prefers-reduced-motion:no-preference){
- html:not(.noanim) .ac.live .ac-r{transform-origin:50% 100%;animation:acR 1.5s ease-in-out 4 alternate}
- html:not(.noanim) .ac.live .ac-h{animation:acH 5.8s ease-in-out}
- html:not(.noanim) .ac.live .ac-k{animation:acK 3s linear 2}
-}
-@keyframes acR{to{transform:scale(1.004,1.014)}}
-@keyframes acH{0%,100%{transform:none}22%{transform:rotate(-1.5deg)}40%{transform:rotate(-1.2deg) translateY(.4%)}66%{transform:rotate(1.6deg)}82%{transform:rotate(.9deg) translateY(.3%)}}
-@keyframes acK{0%,95.4%{opacity:0}96%,98.4%{opacity:1}99%,100%{opacity:0}}
 /* Início: placar do duelo, próximos adversários e treino do dia */
 #v-inicio .hz-next{display:block;margin:8px 0 34px;padding:0;border-radius:0;background:none;box-shadow:none}
 #v-inicio .hz-go{display:block;width:100%;min-height:58px!important;border-radius:14px!important;font:700 19px/1 var(--font)!important}
@@ -6661,7 +6647,6 @@ html body #playSetup>#botStage#botStage .bh .bh-p .ac-p>img:not(.bc-cutout):not(
 .bh .bh-b{left:196px;right:12px;bottom:46px;top:58px}
 .bh-q{background:#1a202a}
 @media(prefers-reduced-motion:no-preference){
- html:not(.noanim) .ac-p.live>img{transform-origin:50% 100%;animation:acR 1.5s ease-in-out 4 alternate}
  .bh.in .bh-p>.ac{animation:bh3 .34s cubic-bezier(.2,.85,.25,1) both}
 }
 @keyframes bh3{from{opacity:0;transform:translateX(calc(var(--d,1)*44px))}to{opacity:1;transform:none}}
@@ -6684,8 +6669,6 @@ html body #playSetup>#botStage#botStage .bh .bh-p .ac-p>img:not(.bc-cutout):not(
 html body #botList .bpk .bt-p{background:none;border-radius:0;overflow:visible;border-bottom:2px solid #ffffff17;transition:border-color .16s}
 html body #botList .bpk .bt-p>img,html body #botList .bpk .bt-p>img:not(.bc-cutout):not([data-av=custom]){inset:6% 4% 0!important;width:92%!important;height:94%!important;object-fit:contain!important;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.2,.85,.25,1)}
 html body #botList .bpk .bt-p>img:not(.bc-cutout):not([data-av=custom]){object-fit:cover!important;border-radius:12px 12px 0 0!important}
-html body #botList .bt-p>img.ac-x{opacity:0;transition:opacity .14s}html body #botList .bt-p>img.ac-x.on{opacity:1}
-html body #botList .bt-p.rx>img:not(.ac-x){opacity:0;transition:opacity 0s .14s}
 html body #botList .bpk.bt.on>.bt-p{box-shadow:none;border-bottom-color:#ff8a52}
 html body #botList .bpk.bt.on>.bt-p>img{transform:scale(1.1)!important}
 html body #botList .bpk.bt:active>.bt-p>img{transform:scale(1.05)!important}
@@ -6783,7 +6766,7 @@ html body #v-inicio .hp .hp-go.hp-go:active{transform:scale(.98)}
 </style>
 <style id="hz-botlive">
 /* bot vivo na partida: rosto que troca com fusão, balão que cresce do nome e "pensando" no mesmo lugar */
-.player .bx-old{position:absolute;z-index:1;border-radius:10px;object-fit:cover;pointer-events:none;background:var(--rb,#566473)}
+
 html body .player .bubble.bx{position:relative;flex:0 1 auto;min-width:0;max-width:min(66%,300px);margin:0 0 0 2px;padding:5px 11px;border-radius:4px 13px 13px 13px;background:#eef1f5;color:#171a20;font:600 13px/1.22 var(--font);white-space:normal;display:block;pointer-events:auto;cursor:pointer;transform-origin:0 0;animation:bxIn .24s cubic-bezier(.2,.9,.25,1.15) both}
 .bubble.bx>p{margin:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance}
 .bubble.bx span{display:inline-block;animation:bxW .18s ease-out both}
@@ -7441,14 +7424,14 @@ html:not(.noanim) .ul-g svg{animation:ulRisca .7s cubic-bezier(.3,.7,.3,1) backw
 .xr-c{display:flex;align-items:center;border-top:1px solid #ffffff0f}.xr-c:first-child{border-top:0}#v-analise .xr-c .avh.avh{border-top:0}
 .xr-v{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;object-fit:cover;background:#1d252d!important;color:#cdd5df!important;font:700 17px/1 var(--font)!important}.xr-v svg{width:20px;height:20px}
 .xr-h{display:flex;align-items:center;gap:12px;margin:0 0 14px -10px}.xr-h>div{flex:1;min-width:0}.xr-h>.im-b:first-child{margin-right:-8px}.xr-h h2{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 20px/1.2 var(--font);letter-spacing:-.02em}.xr-h small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13.5px/1.3 var(--font);color:var(--mut)}
-.xr-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px}.xr-n:empty{display:none}.xr-n>div{min-width:0;padding-left:14px;border-left:1px solid #ffffff14}.xr-n>div:first-child{padding-left:0;border-left:0}.xr-n b{display:block;font:700 26px/1.1 var(--wm);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}.xr-n span,.xr-n small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xr-n span{margin-top:5px;font:600 13.5px/1.25 var(--font);color:#dfe5ec}.xr-n small{font:500 12.5px/1.3 var(--font);color:var(--mut)}
+.xr-lm{display:none}@media(min-width:1000px){.xr-lm:not(:empty){display:block;margin-top:10px}}.xr-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px}.xr-n:empty{display:none}.xr-n>div{min-width:0;padding-left:14px;border-left:1px solid #ffffff14}.xr-n>div:first-child{padding-left:0;border-left:0}.xr-n b{display:block;font:700 26px/1.1 var(--wm);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}.xr-n span,.xr-n small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xr-n span{margin-top:5px;font:600 13.5px/1.25 var(--font);color:#dfe5ec}.xr-n small{font:500 12.5px/1.3 var(--font);color:var(--mut)}
 .xr-s{margin-top:26px}.xr-s h2{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 6px;font:700 17px/1.2 var(--font);letter-spacing:-.01em}.xr-s h2 small{font:500 13px/1 var(--font);letter-spacing:0;color:var(--mut)}#v-analise .xr-s .btn.wide{margin-top:10px;height:48px}
 .xr-l{display:grid;grid-template-columns:20px minmax(0,138px) minmax(0,1fr) 48px;align-items:center;gap:10px;min-height:36px}.xr-l>:is(img,svg){width:20px;height:20px}.xr-l>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 14.5px/1.25 var(--font);color:#dfe5ec}.xr-l>span small{display:block;overflow:hidden;text-overflow:ellipsis;font:500 13px/1.3 var(--font);color:var(--mut)}.xr-l>b{text-align:right;font:700 15px/1 var(--font);color:#fff;font-variant-numeric:tabular-nums}
 .xr-l:is(.ab,.mm){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 48px;min-height:54px;border-top:1px solid #ffffff0f}.xr-s h2+.xr-l{border-top:0}.xr-l:is(.ab,.mm)>span{font-weight:600}
 .xr-g{display:flex;gap:2px;height:6px;border-radius:3px;background:#ffffff12;overflow:hidden}.xr-g u{width:100%;height:100%;background:#aab6c4;transform:scaleX(var(--v,1));transform-origin:0 0}.xr-g.tr{background:none}
 .xr-f{display:grid;margin-top:20px;border-top:1px solid #ffffff14}.xr-f>*{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 2px;border:0;border-bottom:1px solid #ffffff0f;background:none;color:#dfe5ec;font:600 15px/1.2 var(--font);text-decoration:none;cursor:pointer}.xr-f svg{width:18px;height:18px;color:#aab6c4}.xr-f [aria-pressed=true] svg{color:#a2dc6c}
 .xr-a header{display:flex;align-items:center;justify-content:space-between;gap:12px}.xr-a h2{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 20px/1.2 var(--font);letter-spacing:-.02em}html body #v-analise .xr-a .btn{height:44px;min-height:44px;margin:0}.xr-b{height:8px;margin:12px 0 10px;border-radius:4px;background:#ffffff14;overflow:hidden}.xr-b i{display:block;height:100%;border-radius:4px;background:#ff8a52;transform:scaleX(0);transform-origin:0 0;transition:transform .3s}.xr-a p{margin:0;font:600 14.5px/1.4 var(--font);font-variant-numeric:tabular-nums}.xr-a .xr-t{margin-bottom:20px;font-weight:500;font-size:13.5px;color:var(--mut)}.xr-a .er{color:#ff968c}
-@media(min-width:1000px){#anProf{max-width:620px}#anProf.res{max-width:none}.xr-d{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 44px;align-items:start}.xr-d>div:last-child>.xr-s:first-child{margin-top:0}}
+@media(min-width:1000px){#anProf{max-width:620px}#anProf:is(.res,.rod){max-width:none}#anProf .xr-o{justify-content:flex-start;gap:12px}#anProf.rod #xOut{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 44px;align-items:start}#anProf.rod .xr-a{grid-column:1/-1}.xr-d{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 44px;align-items:start}.xr-d>div:last-child>.xr-s:first-child{margin-top:0}}
 /* resolver puzzle no celular em pé: fala em uma faixa, tabuleiro grande e botões sempre à vista */
 @media(max-width:900px) and (orientation:portrait){
  #v-puzzles #pcStats .bc-pz-trend{display:none}
@@ -7683,7 +7666,7 @@ html.noanim .fd-p.new{animation:none}
 /* Treinador escolhido: rosto recortado em círculo, no lugar do Fenrir */
 .tr-i,.cobot{object-fit:cover;object-position:50% 0;border-radius:50%;background:var(--rb,#566473)}
 html body #anRun#anRun#anRun #anCoach>img.cobot{width:64px!important;height:64px!important;flex:none;border-radius:50%!important;box-shadow:none!important;outline:0!important;object-fit:cover;background:var(--rb,#566473)!important}
-#anCoach>.bx-old,#pcTop .bx-old,#playCoach>.bx-old{position:absolute;z-index:2;border-radius:50%;object-fit:cover;object-position:50% 0;pointer-events:none;background:var(--rb,#566473)}
+
 #anCoach>img,#pcTop .av{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #pcTop .av{position:relative}html body #pcTop .av img.cobot{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 0;background:var(--rb,#566473)}
 #anCoach.trbot.rvtalk>img.cobot{animation:trTalk .62s ease-in-out infinite alternate}
@@ -8170,7 +8153,7 @@ html body #botList .bpk.bcu{grid-column:1/-1}
 /* rosto do bot em círculo, como na escolha do adversário */
 .bf-p{position:relative;flex:none;display:block;width:44px;height:44px;border-radius:50%;background:#28313c;overflow:hidden}
 html body #v-jogar .player .bf-p>.botface,html body:not(#_a) #v-jogar .player .bf-p>.botface{display:block;width:100%!important;height:100%!important;margin:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;object-fit:cover;scale:calc(var(--z,1)*var(--zc,1));translate:var(--zx,0%) var(--zy,0%);transform-origin:50% 100%;animation:none!important}
-.player .bf-p>.bx-old{border-radius:0;outline:0;background:none;scale:calc(var(--z,1)*var(--zc,1));translate:var(--zx,0%) var(--zy,0%);transform-origin:50% 100%}
+
 /* chapéu, coque e braços largos cabem inteiros no círculo; o robô ajustável aproxima o rosto */
 .bf-p:has([data-av=l_suntzu],[data-av=l_mago],[data-av=l_viking],[data-av=l_dumont]){--zc:.92}
 .bf-p:has([data-av=m_nano]){--zc:.84}
@@ -8444,6 +8427,19 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
  html body:not(.pm-on) .setup #puxFoot#puxFoot#puxFoot{padding:10px 0 12px!important}
  html body[data-view=jogar] .setup #pMode#pMode#pMode>button:not(.pmb){height:34px!important;font-size:13px!important}
 }
+/* ===== Torneios: botão de jogar acima da chave também no PC, histórico e chave entrando por fase ===== */
+#v-torneios #cupBox:has(.bracket:not(.ia-pv)){display:flex;flex-direction:column}
+#v-torneios #cupBox:has(.bracket:not(.ia-pv))>.row:last-child{display:contents}
+#v-torneios #cupBox .bracket:not(.ia-pv){order:2;flex:none}
+#v-torneios #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn{order:3;align-self:flex-start;margin-top:14px}
+#v-torneios #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn.pri{order:1;margin:0 0 16px}
+@media(max-width:700px){#v-torneios #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn.pri{align-self:stretch}}
+#v-torneios .bracket:not(.ia-pv) .bcol:nth-child(2) .bm{animation-delay:.14s}
+#v-torneios .bracket:not(.ia-pv) .bcol:nth-child(3) .bm{animation-delay:.28s}
+#v-torneios .bracket:not(.ia-pv) .bcol:nth-child(4) .bm{animation-delay:.42s}
+.ia-hist{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;font-size:var(--t-m);color:var(--tx2)}
+.ia-hist b{color:var(--tx);font-weight:600}.ia-hist .w b{color:var(--gold)}
+html body .modal #goNx{background:var(--ac-pri,#d4451f)!important;border-color:transparent!important;color:#fff!important}
 /* ===== PC: início da Análise com o exemplo grande; chave da copa visível ===== */
 @media(min-width:1100px){
  #v-analise#v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:1080px}
@@ -8469,6 +8465,20 @@ html body .on2-mh .on2-all{width:auto;height:30px;padding:0 4px;border:0!importa
 .on2-mg .vaIc{width:34px;height:34px;flex:none}.on2-mg .vaIc path,.on2-mg .vaIc .f-cr,.on2-mg .vaIc .f-ac,.on2-mg .vaIc .f-cz{fill:#f6eedd}.on2-mg .vaIc :is(.f-fg,.f-tj,.f-vd,.f-lx,.f-az){fill:var(--d)}
 @media(max-height:700px){.on2-mg button{height:68px;gap:4px}.on2-mg .vaIc{width:26px;height:26px}}
 .bc-profile-match{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid #ffffff1f;border-radius:12px}.bc-profile-match b{display:block}.bc-profile-match small{color:var(--mut)}
+/* ===== Bots: Personalizado na mesma fila no PC, topo que não pula, abertura do bot ===== */
+@media(min-width:901px){
+ html body .setup #botList .bpk.bvi.bcu{grid-column:auto;flex-direction:column;gap:5px;margin:0;padding:0;background:none;text-align:center}
+ html body .setup #botList .bpk.bvi.bcu .bt-p{width:56px;height:56px}
+  html body .setup #botList .bv-g{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.32fr)!important}
+ .setup .bcu .bv-t{width:100%}.setup .bcu .bv-t small:not(.bv-c){display:none}
+ html body .setup .bh.cus .bh-cv{grid-template-columns:76px minmax(0,1fr);gap:14px;min-height:92px;padding:8px 12px;border-radius:14px;background:#1b222b;align-items:center}
+ html body .setup .bh.cus .bh-p{width:76px;height:76px}html body .setup .bh.cus .bh-b{min-height:0;padding:0}
+ html body .setup .bh.cus .bh-say{margin-top:4px;padding:0;background:none!important;color:#fff;font-size:13.5px}html body .setup .bh.cus .bh-say::before{content:none}
+}
+@media(max-width:700px){.bh.cus .bh-b{min-height:118px!important}}
+@media(max-width:900px){#botList .bcu .bv-t .bv-c{display:none!important}}
+.mux-ab select{width:100%;height:44px;padding:0 12px;border:1px solid #ffffff1f;border-radius:10px;background:#1b222b;color:#fff;font:600 15px/1 var(--font)}
+.mux-ab select:focus-visible{outline:2px solid #fff;outline-offset:2px}.mux-ab small{display:block;margin-top:7px;font:500 13.5px/1.35 var(--font);color:#b9c3cf}.mux-ab small[hidden]{display:none}
 /* PC: a tela não pula de lado quando uma aba tem rolagem e a outra não */
 @media(min-width:901px){html{scrollbar-gutter:stable}}
 </style>
@@ -8484,9 +8494,31 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #avEng .
 html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach .cb{background:none!important;box-shadow:none!important;border:0!important}
 }
 </style>
+<style id="hz-puzzles-30">
+/* Puzzles 30/12: corrida com três tipos, dificuldade e painel do PC sem cortes */
+#pzOver .rsh h2{justify-content:center;margin:2px 0 14px}.rsh-m{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:6px}
+.rsh-m button{display:grid;gap:6px;align-content:center;min-height:62px;padding:8px 4px;border:0;border-radius:10px;background:#ffffff0d;color:#dfe5ec;cursor:pointer;font:600 14px/1.1 var(--font)}
+.rsh-m b{font:inherit;font-weight:700;white-space:nowrap}.rsh-m small{font:500 12px/1 var(--font);color:#a4afbc}.rsh-m [aria-checked=true]{background:#2b3542;box-shadow:inset 0 0 0 2px #ff8a52;color:#fff}
+.rsh-m button:focus-visible,.pcDs button:focus-visible{outline:2px solid #fff;outline-offset:2px}#pzOver .rsh-o{margin-top:8px;background:none;box-shadow:none;border:0;color:#c3ccd6}
+.pcDs{display:flex;gap:2px;padding:2px;border-radius:9px;background:#ffffff0d}.pcDs button{min-height:34px;padding:0 10px;border:0;border-radius:7px;background:none;color:#a4afbc;font:600 13px/1 var(--font);cursor:pointer}.pcDs [aria-checked=true]{background:#2f3a47;color:#fff}
+.pcDif[hidden]{display:none!important}.rsh-l{display:none}
+@media(max-width:900px){.pcDs button{min-height:40px;padding:0 13px}.rsh-m b{font-size:13.5px;letter-spacing:-.01em}}
+@media(min-width:981px){
+ body.pzcc.pzrush #v-puzzles .side #pzHud:not(:empty){flex:1 1 auto;min-height:0;display:grid!important;grid-template-columns:1fr auto 1fr;grid-template-rows:auto minmax(0,1fr);align-items:center;gap:16px 10px;margin:0;padding:18px}
+ .rsh-l{display:grid;grid-column:1/-1;align-self:stretch;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max-content;gap:6px;min-height:0;overflow:auto;scrollbar-width:none}
+ .rsh-l i{display:grid;justify-items:center;gap:4px;padding:7px 0;border-radius:8px;background:#ffffff0a;font:600 12.5px/1 var(--font);color:#c3ccd6}.rsh-l svg{width:16px;height:16px;stroke-width:3}.rsh-l .ok svg{color:#7cc255}.rsh-l .bad svg{color:#f0695c}
+ html body.pzcc.pzrush #v-puzzles:not(.trail) .side #pcAct#pcAct{margin-top:auto}
+ html body #v-puzzles .side #pcAct#pcAct.m-done{gap:6px;padding:12px 10px}
+ html body.pzcc #v-puzzles:not(.trail) .side #pcAct#pcAct.m-done .ar{flex:0 0 38px;padding:0!important}
+ html body.pzcc #v-puzzles:not(.trail) .side #pcAct#pcAct.m-done button:not(.go,.ar){flex:1 1 0;flex-direction:column;gap:5px!important;padding:0!important;font-size:12px!important}
+ html body.pzcc #v-puzzles:not(.trail) .side #pcAct#pcAct.m-done .go{flex:1.7 1 0;padding:0 8px!important;font-size:15px!important}
+ html body #v-puzzles .side #pcStats#pcStats .r1>.dl{left:48px;bottom:-5px;translate:none;min-height:0;height:auto;padding:4px 7px;font-size:12.5px;line-height:1}
+}
+@media(min-width:981px) and (max-height:900px){html body #v-puzzles .side #pcStats .bc-pz-trend{display:none}html body #v-puzzles .side #pcHist{margin-top:14px}html body.pzcc #v-puzzles .side .pcOpt{padding-top:6px;margin-bottom:6px}}
+</style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=50fe98b9"></script>
+<script src="app.js?v=89ef74a0"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
