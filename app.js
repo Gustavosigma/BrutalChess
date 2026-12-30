@@ -8036,7 +8036,7 @@ function gvSvg(ev,n,cls){const me=PL.you==='b'?-1:1,W=200,H=48,X=i=>(n>1?i/(n-1)
  const d='M'+L.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),fim=L[L.length-1][0].toFixed(1);
  const hv=cls&&PL.c?PL.c.history({verbose:true}):[],mk=cls?cls.map((k,i)=>GVK.includes(k)&&hv[i]&&hv[i].color===PL.you&&ev[i+1]!=null?`<i style="left:${(X(i+1)/W*100).toFixed(1)}%;top:${(Y(ev[i+1])/H*100).toFixed(1)}%;background:${CCOL[k]}"${k==='brilliant'?' class="br"':''}></i>`:'').join(''):'';
  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gvgr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop offset=".5" stop-color="#7cb342"/><stop offset=".5" stop-color="#e0533d"/></linearGradient></defs><path class="ar" d="${d}L${fim} ${H/2}L0 ${H/2}Z"/><path class="md"d="M0 ${H/2}H${W}"/><path class="ln" d="${d}"/></svg>${mk}`}
-let gvQ=0;function gvVivo(ev,n){if(gvQ)return;gvQ=requestAnimationFrame(()=>{gvQ=0;const g=document.querySelector('.modal.gom .gv-g');if(g&&VD.st&&VD.st.wait){g.innerHTML=gvSvg(ev,n);let k=0;while(k<n&&ev[k]!=null)k++;rsBarra(g.closest('.gv'),n?k/n:0)}})}
+let gvQ=0;function gvVivo(ev,n){if(gvQ)return;gvQ=requestAnimationFrame(()=>{gvQ=0;const g=document.querySelector('.modal.gom .gv-g');if(g&&VD.st&&VD.st.wait){g.innerHTML=gvSvg(ev,n)}})}
 /* o tabuleiro está à vista: arrastar na curva (ou passar o mouse) mostra a posição de cada lance; soltar volta ao fim */
 function gvVer(p){const v=VD.st,C=PL.c;if(!v||!v.fens||!C||v.pgn!==PL.pgn)return;const b=$('#bPlay'),n=v.hv.length,l=v.hv[p-1],perto=Math.abs((PL.vi==null?n:PL.vi)-p)<2;
  if(p>=n){if(PL.vi==null)return;PL.vi=null;b.classList.remove('viewing')}else{PL.vi=p;b.classList.add('viewing')}bPlay.set(v.fens[p],l&&[l.from,l.to],{anim:perto})}
@@ -8048,22 +8048,27 @@ function gvArrasta(G,v){let x0=null,at=-1;const k=document.createElement('u'),N=
  G.onpointerup=G.onpointercancel=G.onpointerleave=volta}
 function gvFill(root){const v=VD.st,g=root&&root.querySelector('.gv');if(!g||!v||v.wait||!v.ev||g.dataset.ok)return false;
  /* no resultado, o cálculo aparece por um instante mesmo com a análise já pronta; os botões não esperam */
- if(g.dataset.t0&&!muxCalm()){const falta=+g.dataset.t0+1500-performance.now();if(falta>0){rsBarra(g,1);clearTimeout(g._t);g._t=setTimeout(()=>{if(g.isConnected&&VD.st===v){gvFill(root);gvPos()}},falta);return false}}
+ if(g.dataset.t0&&!muxCalm()){const falta=+g.dataset.t0+900-performance.now();if(falta>0){clearTimeout(g._t);g._t=setTimeout(()=>{if(g.isConnected&&VD.st===v){gvFill(root);gvPos()}},falta);return false}}
  g.dataset.ok=1;if(g.dataset.t0){g.classList.add('rs-ok');g.querySelector('.rs-an').style.setProperty('--p',(v.accY||0))}const q=x=>root.querySelector(x),c=v.all&&v.all[PL.you],C=q('.gv-c'),G=q('.gv-g');
  q('[data-gva=you]').textContent=v.accY!=null?v.accY+'%':'–';q('[data-gva=opp]').textContent=v.accO!=null?v.accO+'%':'–';
  G.innerHTML=gvSvg(v.ev,v.n,v.cls);gvArrasta(G,v);G.onclick=e=>{if(G._mv){G._mv=false;return}const hv=PL.c.history({verbose:true}),r=G.getBoundingClientRect(),x=e.clientX?(e.clientX-r.left)/r.width:1;let p=Math.max(1,Math.min(v.n-1,Math.round(x*(v.n-1))));
   /* perto de um lance marcado, vai nele */const k=(v.cls||[]).map((k,i)=>GVK.includes(k)&&hv[i].color===PL.you?i+1:0).filter(Boolean).sort((a,b)=>Math.abs(a-p)-Math.abs(b-p))[0];if(k&&Math.abs(k-p)/(v.n-1)*r.width<=16)p=k;gvIr(p)};
  if(C&&c&&g.closest('.gom'))mdChega(C,c);else if(C&&c){C.innerHTML=gvOrd(c).slice(0,4).map(k=>`<span data-k="${k}"><i>${ic(k,18)}<b>${c[k]}</b></i><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');C.classList.add('ge-f');C.dataset.ok=1}return true}
 /* palco do resultado: um cavalo calcula num tabuleiro pequeno e dá lugar ao anel de precisão e a três selos */
-function rsMonta(g){g.classList.add('rs');g.dataset.t0=performance.now();const casas=Array.from({length:20},(_,i)=>`<rect x="${i%5*20}" y="${(i/5|0)*20}" width="20" height="20" class="${(i%5+(i/5|0))%2?'e':'c'}"/>`).join('');
- g.insertAdjacentHTML('afterbegin',`<div class="rs-calc" aria-label="Analisando a partida" role="status"><svg viewBox="0 0 100 80" aria-hidden="true">${casas}<path class="rs-r r1" d="M10 70V30H30"/><path class="rs-r r2" d="M30 30H70V50"/><path class="rs-r r3" d="M70 50V10H90"/><rect class="rs-alvo" x="80" y="0" width="20" height="20"/><g class="rs-cv"><circle r="9"/><image href="${PC.cburnett.wN}" x="-9" y="-9" width="18" height="18"/></g></svg><u><s></s></u></div>`);
- const a=g.querySelector('.gv-a');a.classList.add('rs-an');const C=g.nextElementSibling;if(C&&C.classList.contains('gv-c'))g.append(C);a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle cx="18" cy="18" r="15.9" class="v" pathLength="100"/></svg>')}
-function rsBarra(g,f){const s=g&&g.querySelector('.rs-calc s');if(s)s.style.transform=`scaleX(${Math.max(.06,f)})`}
-const MDR=['best','excellent','great','good','brilliant','book'];
+function rsMonta(g){g.classList.add('rs');g.dataset.t0=performance.now();
+ const a=g.querySelector('.gv-a');a.classList.add('rs-an');a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle cx="18" cy="18" r="15.9" class="v" pathLength="100"/></svg>');
+ const C=g.nextElementSibling;if(!C||!C.classList.contains('gv-c'))return;g.append(C);C.classList.add('md');
+ C.innerHTML=[0,1,2].map(i=>`<span class="md-rola" style="--i:${i}"><i class="md-d">${ic(MDR[i],30)}</i><b>?</b><small>&nbsp;</small></span>`).join('');
+ C.querySelectorAll('span').forEach((e,i)=>mdSorteia(e,i*2))}
+/* a casa troca de ícone e de cor sem parar, como um bloco da sorte; para quando sai da classe md-rola */
+const MDR=['brilliant','best','mistake','excellent','book','great','inaccuracy','good','blunder'];
+function mdSorteia(e,j,ate,fim){const d=e.querySelector('.md-d'),img=d.querySelector('img');if(muxCalm())return fim&&fim();
+ const passo=()=>{if(!e.isConnected||!e.classList.contains('md-rola'))return;const t=performance.now();if(ate&&t>=ate)return fim();const k=MDR[++j%MDR.length];img.src=CLSICONS[k];e.style.setProperty('--c',CCOL[k]);
+  /* vai freando perto de parar */setTimeout(passo,ate&&ate-t<320?150:85)};passo()}
 function mdChega(C,c){const L=gvOrd(c).slice(0,3),calmo=muxCalm()||document.documentElement.classList.contains('noanim');C.classList.add('md');C.dataset.ok=1;
- C.innerHTML=L.map((k,i)=>`<span data-k="${k}" class="${k==='brilliant'?'md-br':''}" style="--i:${i};--c:${CCOL[k]}"><i class="md-d">${ic(k,30)}${k==='brilliant'?'<s></s><s></s><s></s>':''}</i><b>${calmo?c[k]:0}</b><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');
- if(calmo)return;C.classList.add('md-go');C.querySelectorAll('span').forEach(e=>{const b=e.querySelector('b'),n=c[e.dataset.k],t0=performance.now()+300+ +e.style.getPropertyValue('--i')*170;
-  const passo=t=>{const q=Math.max(0,Math.min(1,(t-t0)/500));b.textContent=Math.round(n*(1-Math.pow(1-q,3)));if(q<1&&b.isConnected)requestAnimationFrame(passo)};requestAnimationFrame(passo)})}
+ C.innerHTML=L.map((k,i)=>`<span data-k="${k}" class="${calmo?'':'md-rola'}" style="--i:${i};--c:${CCOL[k]}"><i class="md-d">${ic(k,30)}${k==='brilliant'?'<s></s><s></s><s></s>':''}</i><b>${calmo?c[k]:'?'}</b><small>${calmo?GVN[k][c[k]>1?1:0]:'&nbsp;'}</small></span>`).join('');
+ if(calmo)return;C.querySelectorAll('span').forEach((e,i)=>{const k=e.dataset.k,n=c[k],b=e.querySelector('b'),agora=performance.now();
+  mdSorteia(e,i*2,agora+450+i*520,()=>{e.classList.remove('md-rola');e.classList.add('md-para');e.querySelector('img').src=CLSICONS[k];e.style.setProperty('--c',CCOL[k]);e.querySelector('small').textContent=GVN[k][n>1?1:0];b.textContent=n;snd('click')})})}
 const gvHtml=(quem,id='')=>`<div class="gv"${id&&' id="gv"'}><div class="gv-a"><b data-gva="you">–</b><small>Você</small></div><button type="button" class="gv-g" aria-label="Gráfico da partida. Toque num ponto para rever o lance"></button><div class="gv-a op"><b data-gva="opp">–</b><small>${quem}</small></div></div><div class="gv-c"${id&&' id="gxChips"'} aria-label="Seus lances"></div>`;
 function gvPaint(){const v=VD.st,M=document.getElementById('gvM');if(!v||v.wait||!v.ev)return;const m=document.querySelector('.modal.gom');
  if(m&&gvFill(m)&&M){M.innerHTML=(v.pts||[]).filter(p=>p.ply&&!(v.say&&p.ply===v.say.ply)).slice(0,3).map(p=>`<button type="button" data-gvp="${p.ply}">${ic(p.k,20)}<span>${p.h}</span>${icon('chevron-right')}</button>`).join('');fillIcons&&fillIcons(M)}

@@ -267,3 +267,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Revisão pronta: motor analisa durante a partida (menos Lichess) e Revisar abre direto
 - [x] 30/12 02:52 Raio-X: 50, 100 ou todas as partidas, salvo no aparelho; abrir partida não analisa de novo (botão Aprofundar)
 - [x] 30/12 03:23 Resultado menor, animação de cálculo, piscada no meio do tabuleiro e Raio-X sobre o menu
+- [x] 30/12 03:33 Resultado: ícones sorteando (tipo lucky block) no lugar do cavalo
