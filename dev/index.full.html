@@ -8915,6 +8915,8 @@ const SHM={WAIT:1200,off:0,SQ:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvw
    if(at?v.nd!==at||v.lines.length!==1:!(x.base=['c','d','f'].map(t=>by[x.i+t]).find(b=>b&&b.nd===v.nd)))return null}
   return L}catch(e){return null}},
  async find(D){try{const K=await SHM.key(D);if(!K)return null;const r=await SHM.net('/g/'+K.k+(IS_MOB?'?ok=1':''),{wait:SHM.WAIT});if(!r||!r.v)return null;const L=SHM.parse(D,r.v);return L&&{ok:r.s===1,L}}catch(e){return null}},
+ /* conferida > cópia da própria conta (já é de confiança) > quarentena */
+ async busca(D){const a=await SHM.find(D);if(a&&a.ok)return a;const L=await NUV.rev(D);return L?{ok:true,L}:a},
  async same(D,x,E,dead){const B=EVBUD.sf18,k=posKey(D.fens[x.i]);const v=!x.v.lines.length?x.v:x.base?await evAlternatives(E,k,x.base,B.alt,dead,+x.t):await evOne(E,k,{multipv:1,nodes:x.v.nd,fresh:true});return !!v&&SHM.enc('',v)===SHM.enc('',x.v)},
  /* refaz a lista nos motores daqui; a primeira diferença reprova */
  async redo(D,list,engs,dead){const q=list.slice();let ok=true;await Promise.all(engs.map(async E=>{while(ok&&q.length&&!dead()){const x=q.shift();if(!await SHM.same(D,x,E,dead))ok=false}}));return ok&&!dead()},
@@ -8922,7 +8924,7 @@ const SHM={WAIT:1200,off:0,SQ:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvw
  /* em quarentena fica só na memória da sessão; conferida vai também para a do aparelho */
  fill(D,L,keep){const B=EVBUD.sf18;for(const x of L){const nodes={f:B.fast,d:B.deep,c:B.crit}[x.t]||x.v.nd||B.fast,k=evKey('sf18',SF18.C,nodes,/\d/.test(x.t)?'alt'+x.t+'|'+B.alt:'',posKey(D.fens[x.i]));EVC.set(k,x.v);if(keep)EVDB.put(k,x.v)}},
  text(D,K){return[SHM.cfg(),K.m,...[...D._k].sort((a,b)=>parseInt(a[0])-parseInt(b[0])||(a[0]<b[0]?-1:1)).map(([id,v])=>SHM.enc(id,v))].join('\n')},
- async send(D){try{const K=await SHM.key(D);if(!K||!D._k||!SHM.on())return false;const r=await SHM.net('/g',{body:SHM.text(D,K),wait:8000});return !!(r&&r.ok)}catch(e){return false}finally{delete D._k}},
+ async send(D){try{const K=await SHM.key(D);if(!K||!D._k)return false;await NUV.guarda(D,K);if(!SHM.on())return false;const r=await SHM.net('/g',{body:SHM.text(D,K),wait:8000});return !!(r&&r.ok)}catch(e){return false}finally{delete D._k}},
  /* conferente (memoria/conferir.js): refaz a partida inteira */
  async audit(m,v,engs){try{const c=new Chess(),D={fens:[c.fen()],moves:[]};for(const u of SHM.mvs(m)){const x=c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});if(!x)return false;D.moves.push(x);D.fens.push(c.fen())}
   const L=SHM.parse(D,v);return !!L&&await SHM.redo(D,L,engs,()=>false)}catch(e){return false}}};
@@ -9017,7 +9019,7 @@ async function startAnalysis(pgn,you,startFen,goPly){PRE.stop();if(typeof XS!='u
  let engs=null,ek='sf18';const ck0=IS_MOB?'sf18lite':'sf18',tc0=performance.now(),useM=moves.length&&AN.data.quality!=='free'&&(IS_MOB||typeof SF18!=='undefined');
  /* celular: o que já veio pronto do Stockfish completo vale mais que a busca leve */
  let full=!IS_MOB||useM&&await evCached(AN.data,'sf18',dead),mem=useM&&(IS_MOB&&full||await evCached(AN.data,ck0,dead)),sh=null;if(dead())return;
- if(!mem&&useM&&SHM.on()){if(!IS_MOB&&!SF18.mod)SF18.cached().then(c=>c&&SF18.load());sh=await SHM.find(AN.data);if(dead())return;if(sh?.ok){SHM.fill(AN.data,sh.L,true);mem=full=await evCached(AN.data,'sf18',dead);if(dead())return;full=full||!IS_MOB}}
+ if(!mem&&useM&&SHM.on()){if(!IS_MOB&&!SF18.mod)SF18.cached().then(c=>c&&SF18.load());sh=await SHM.busca(AN.data);if(dead())return;if(sh?.ok){SHM.fill(AN.data,sh.L,true);mem=full=await evCached(AN.data,'sf18',dead);if(dead())return;full=full||!IS_MOB}}
  if(!mem&&moves.length){if(!IS_MOB&&!SF18.mod&&!SF18.bad&&!await SF18.cached()){/* o % do download aparece só na área de progresso (anPL), não no balão do Fenrir */await SF18.load();if(tok!==AN.token)return}engs=await apool(nEngA())}
  if(tok!==AN.token)return;
  if(!moves.length)engs=IS_MOB?await apool(1):await pool(1);
@@ -10970,7 +10972,7 @@ const xcSave=()=>{const L=[...XDIRTY].filter(k=>XC[k]).map(k=>['g:'+k,XC[k]]);XD
 const xcPronto=XDB.games().then(L=>{for(const g of L)if(!XC[g.gid])XC[g.gid]=g;xcOk=true;xcSave()});
 /* avaliações guardadas: linhas cortadas em 12 lances (o máximo que o classificador lê) */
 const xEvPut=(gid,evs)=>XDB.put([['e:'+gid,JSON.stringify(evs.map(e=>({...e,lines:(e.lines||[]).map(l=>({...l,pv:(l.pv||[]).slice(0,12)}))})))]]);
-const xEvGet=async(gid,n)=>{try{const v=JSON.parse(await XDB.get('e:'+gid)||'null');if(!v||v.length!==n||!v.every(x=>x&&x.e))return null;/* no celular só o motor leve analisa */if(IS_MOB)v.forEach(x=>{x.lt=1});return v}catch(e){return null}};
+const xEvGet=async(gid,n,cru)=>{try{const v=JSON.parse(await XDB.get('e:'+gid)||'null');if(!v||v.length!==n||!v.every(x=>x&&x.e))return null;/* no celular só o motor leve analisa */if(IS_MOB&&!cru&&!XC[gid]?.nv)v.forEach(x=>{x.lt=1});return v}catch(e){return null}};
 /* quantas partidas analisar por vez; 1e9 = todas (Infinity não sobrevive ao JSON) */
 const XALL=1e9,xQtd=()=>+($('#xQtd')&&$('#xQtd').value)||XALL;
 seg('#anMode',d=>{$('#anProf').hidden=d.m!=='prof';$('#anGame').hidden=d.m!=='game';$('#anPos').hidden=d.m!=='pos';if(d.m==='pos')apOpen();if(d.m==='prof'&&S.myAcc&&!$('#xUser').value){const m=S.myAcc[XS.site]||Object.values(S.myAcc)[0];if(m)$('#xUser').value=m}if(d.m==='prof'){xAccs();xMineSync();if(isVer(XS.site,$('#xUser').value))$('#xMine').classList.add('on')}});
@@ -11079,19 +11081,23 @@ $('#xUser').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(
 const xVelha=r=>!r||r.cv!==CLSV||!r.ev||(!XS.quick&&(r.dp||9)<XS.depth);
 const bcYield=()=>new Promise(r=>{try{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)}catch(e){setTimeout(r,0)}});
 /* uma partida do Raio-X: a mesma busca e o mesmo classificador da revisão, no modo rápido (D.fast) */
-async function xPartida(p,rec,you,engs,dead,hold){
- const D={fens:p.fens,moves:p.hist,evs:(rec&&(rec.dp||0)>=XS.depth&&await xEvGet(rec.gid,p.fens.length))||[],H:p.H,you,cls:[],acc:{},pgn:p.pgn,fast:1,hold,pause:IS_MOB?100:0};
+async function xPartida(p,rec,you,engs,dead,hold,nuv){
+ const D={fens:p.fens,moves:p.hist,evs:(rec&&(rec.dp||0)>=XS.depth&&await xEvGet(rec.gid,p.fens.length))||nuv?.slice()||[],nuv:nuv?1:0,H:p.H,you,cls:[],acc:{},pgn:p.pgn,fast:1,hold,pause:IS_MOB?100:0};
  await evalBounded(D,0,engs,dead,null,...aTimes(0,engs[0].kind));if(dead())return null;D._F=null;await clsWarm(D);if(dead())return null;classify(D);return D}
+/* partida que outro aparelho da conta já analisou: fecha os selos sem ligar o motor. Se faltar alguma busca, devolve as avaliações para o motor só completar */
+async function xNuvem(p,you,dead){const evs=await NUV.xr(p);if(!evs||dead())return null;const D={fens:p.fens,moves:p.hist,evs:evs.slice(),H:p.H,you,cls:[],acc:{},pgn:p.pgn,fast:1,nuv:1};
+ try{await evalBounded(D,0,[{kind:'sf18',cacheOnly:1}],dead,null,...aTimes(0,'sf18'));if(dead())return null;D._F=null;await clsWarm(D);classify(D);return{D}}catch(e){if(e!==EVMISS)console.warn('análise da nuvem',e);return{evs}}}
 /* motores do Raio-X: vários no PC, um no celular. Com partida no tabuleiro ele espera e solta os extras, para não pesar nos lances, e volta sozinho quando ela acaba ou você sai da aba Jogar;
    o resultado de uma partida também passa na frente. A função devolvida analisa uma partida; null = cancelado ou motor parado depois de 3 novas tentativas */
 function xMotor(dead){let engs=null;
  const hold=()=>{if(inLive()){(engs||[]).slice(1).forEach(E=>{if(E.w&&!E.cur)E.dispose()});return true}return rvBusy>0},liga=async()=>{while(inLive()&&!dead())await sleep(400);if(!dead())engs=await apool(IS_MOB?1:nEngA());return !!engs};
- return async(p,rec,you)=>{for(let t=0;;t++){if(engs||await liga())try{const D=await xPartida(p,rec,you,engs,dead,hold);if(D)return D}catch(e){console.warn('Raio-X',e)}
+ return async(p,rec,you)=>{const N=rec&&rec.ev?null:await xNuvem(p,you,dead);if(dead())return null;if(N&&N.D)return N.D;
+  for(let t=0;;t++){if(engs||await liga())try{const D=await xPartida(p,rec,you,engs,dead,hold,N&&N.evs);if(D)return D}catch(e){console.warn('Raio-X',e)}
   if(dead()||t>=3)return null;engs=null;await sleep(1500*(t+1));if(dead())return null}}}
 /* guarda a partida: resumo em XC, avaliações à parte (e:gid) */
 async function xGrava(p,D,you,gid){const cnt={},best=[];p.hist.forEach((m,i)=>{const k=D.cls[i];if(m.color!==you||!k)return;cnt[k]=(cnt[k]||0)+1;if(k==='brilliant'||k==='great')best.push([k,i+1,m.san])});
- const H=p.H,res=H.Result==='1/2-1/2'?'d':H.Result==='*'?'?':(H.Result==='1-0')===(you==='w')?'w':'l';await xEvPut(gid,D.evs);XDIRTY.add(gid);
- return XC[gid]={dp:XS.depth,cv:CLSV,ev:1,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(H),you,res,acc:D.acc[you],cnt,best,lnk:H.Link||H.Site||'',opp:you==='w'?H.Black:H.White,op:openName(H),elo:+(you==='w'?H.WhiteElo:H.BlackElo)||null,pgn:p.pgn,tc:H.TimeControl||''}}
+ const H=p.H,res=H.Result==='1/2-1/2'?'d':H.Result==='*'?'?':(H.Result==='1-0')===(you==='w')?'w':'l';await xEvPut(gid,D.evs);XDIRTY.add(gid);const a=XC[gid];
+ return XC[gid]={...(D.nuv||a&&a.nv?{nv:1}:{}),...(D.nuv?{up:S.nk}:a&&a.up?{up:a.up}:{}),dp:XS.depth,cv:CLSV,ev:1,gid,cls:D.cls.map(k=>String.fromCharCode(97+CL.indexOf(k))).join(''),d:gDate(H),you,res,acc:D.acc[you],cnt,best,lnk:H.Link||H.Site||'',opp:you==='w'?H.Black:H.White,op:openName(H),elo:+(you==='w'?H.WhiteElo:H.BlackElo)||null,pgn:p.pgn,tc:H.TimeControl||''}}
 /* resumo da conta a partir das partidas */
 function xResumo(G,base){const cnt=Object.fromEntries(CL.map(k=>[k,0]));G.forEach(g=>{for(const k in g.cnt)cnt[k]+=g.cnt[k]});
  const ops={};G.forEach(g=>{const o=ops[g.op]||(ops[g.op]={n:0,pts:0});o.n++;o.pts+=g.res==='w'?1:g.res==='d'?.5:0});
@@ -11120,6 +11126,43 @@ async function xRenova(R,k){const nao=()=>window.__xrRun||bcXFetching||!xLeve(R)
   await bcYield()}
  xSolta();xcSave();const N={...xResumo(G,{u:R.u,site:R.site,per:R.per}),next:R.next||null,more:!!R.more,pf:R.pf,mine:R.mine,user:R.user};
  if(S.xs&&S.xs[k])S.xs[k]={...N,pf:S.xs[k].pf||N.pf,at:S.xs[k].at};if(S.xray&&S.xray.user===R.user&&(S.xray.site||'')===(R.site||''))S.xray=N;save();xAccs();if(tela())renderXray(N)}
+/* Análises da conta em todos os aparelhos (30/12). Usa o serviço da memória compartilhada, mas numa versão que só a conta encontra: o endereço de cada partida sai de S.nk,
+   um segredo sorteado que viaja só no progresso da conta (saves/{uid}). O serviço recebe lances e números; não recebe o segredo, a conta nem algo que ligue uma partida à outra.
+   Por isso o que volta é de confiança e o celular usa na hora, sem esperar a conferência.
+   xr1 = Raio-X com o motor completo; xl1 = com o motor leve do celular, só procurado quando não há xr1 (uma linha por posição; a linha 0|2 repete a marca do leve) · rv1 = revisão completa do PC (mesmo texto de SHM.text).
+   O serviço aceita 60 leituras e 10 gravações por minuto por rede: a subida é uma fila que continua ao reabrir o app (rec.up = já subiu com esta chave). */
+const NUV={off:0,ler:[],rodando:0,
+ on(){return !!(SHM.url()&&SHM.yes()&&self.crypto&&crypto.subtle)},
+ /* espera a conta carregar (uma vez) antes de dizer que não há chave */
+ async pronta(){if(!NUV.on())return false;if(!S.nk&&(S.acc||S.g)&&!NUV.esperou){for(let i=0;i<50&&!S.nk&&!CLD.loaded&&CLD.authState!=='signed_out';i++)await sleep(200);NUV.esperou=1}NUV.chave();return !!S.nk},
+ chave(){if(S.nk||!CLD.id||!CLD.loaded||!CLD.fs)return;S.nk=[...crypto.getRandomValues(new Uint8Array(20))].map(x=>x.toString(16).padStart(2,'0')).join('');save()},
+ sha:async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join(''),
+ async cfg(tipo,m){return tipo+':'+(await NUV.sha(S.nk+'|'+tipo+'|'+m)).slice(0,48)},
+ /* {s: código HTTP, j: corpo}; 0 = sem rede */
+ async net(path,body){const c=new AbortController(),to=setTimeout(()=>c.abort(),body?15000:6000);try{const r=await fetch(SHM.url()+path,{method:body?'POST':'GET',body,signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'});return{s:r.status,j:await r.json().catch(()=>null)}}catch(e){return{s:0}}finally{clearTimeout(to)}},
+ async get(tipo,D){if(Date.now()<NUV.off||!await NUV.pronta())return null;const K=await SHM.key(D);if(!K)return null;const k=await NUV.sha(await NUV.cfg(tipo,K.m)+'|'+K.m);
+  for(let t=0;t<5;t++){NUV.ler=NUV.ler.filter(x=>Date.now()-x<6e4);if(NUV.ler.length>=50){await sleep(6e4-(Date.now()-NUV.ler[0])+50);continue}
+   NUV.ler.push(Date.now());const r=await NUV.net('/g/'+k);if(r.s===200)return r.j&&r.j.v||null;if(r.s===429){await sleep(15000);continue}NUV.off=Date.now()+12e4;return null}return null},
+ xrTexto(cfg,m,evs){const lt=evs.some(e=>e.lt)?1:0;return[cfg,m,...evs.map((e,i)=>SHM.enc(i+'|f',{...e,nd:e.nd||15e4,dp:e.dp||0,lines:(e.lines||[]).slice(0,3).map(l=>({...l,pv:(l.pv||[]).slice(0,12)}))})),'0|2|x|'+lt].join('\n')},
+ xrLe(v,n){const evs=[];let lt=0;for(const l of v.split('\n')){const x=SHM.dec(l);if(x.t==='2'){lt=x.v.e.cp;continue}if(x.t!=='f'||!(x.i<n))return null;evs[x.i]=x.v}for(let i=0;i<n;i++){if(!evs[i]||!evs[i].e)return null;if(lt)evs[i].lt=1}return evs},
+ async xr(p){try{const D={moves:p.hist,fens:p.fens},v=await NUV.get('xr1',D)||await NUV.get('xl1',D);return v?NUV.xrLe(v,p.fens.length):null}catch(e){return null}},
+ async rev(D){try{const v=await NUV.get('rv1',D);return v?SHM.parse(D,v):null}catch(e){return null}},
+ /* revisão pronta no PC: entra na fila; sem conta ou desligado, nada é guardado */
+ async guarda(D,K){try{if(!NUV.on()||!S.nk||!CLD.id)return;const cfg=await NUV.cfg('rv1',K.m),t=SHM.text(D,K);await XDB.put([['n:'+K.k,cfg+t.slice(t.indexOf('\n'))]]);NUV.sobe()}catch(e){}},
+ async fila(){const d=await XDB.open();if(!d)return[];return new Promise(r=>{try{const q=d.transaction('x').objectStore('x').getAllKeys(IDBKeyRange.bound('n:','n:\uffff'));q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])}catch(e){r([])}})},
+ async tira(k){const d=await XDB.open();if(d)try{d.transaction('x','readwrite').objectStore('x').delete(k)}catch(e){}},
+ /* próximo a subir: revisões e depois as partidas do Raio-X, das mais novas para as mais antigas. null = nada; '' = pular */
+ async prox(){const n=(await NUV.fila())[0];if(n){const t=await XDB.get(n);return{t:t||'',fim:()=>NUV.tira(n)}}
+  let g=null;for(const k in XC){const x=XC[k];if(x&&x.ev&&x.pgn&&x.up!==S.nk&&(!g||(x.d||'')>(g.d||'')))g=x}if(!g)return null;
+  const nk=S.nk,fim=()=>{const x=XC[g.gid];if(x){x.up=nk;XDIRTY.add(g.gid);xcSave()}};let t='';
+  try{const o=pgnOne(g.pgn),evs=o&&await xEvGet(g.gid,o.fens.length),K=evs&&await SHM.key({moves:o.hist,fens:o.fens});if(K)t=NUV.xrTexto(await NUV.cfg(evs.some(e=>e.lt)?'xl1':'xr1',K.m),K.m,evs)}catch(e){}return{t,fim}},
+ async sobe(){if(NUV.rodando||!NUV.on())return;NUV.rodando=1;try{await xcPronto;
+   for(;;){NUV.chave();if(!S.nk||!CLD.id||!NUV.on()||Date.now()<NUV.off||navigator.onLine===false)return;if(inLive()){await sleep(5000);continue}
+    const x=await NUV.prox();if(!x)return;if(!x.t){await x.fim();await bcYield();continue}
+    const r=await NUV.net('/g',x.t);if([200,201,400,409,413].includes(r.s))await x.fim();else NUV.off=Date.now()+(r.s===429?3e4:12e4);
+    await sleep(window.BC_NUV_PASSO||6500)}}
+  catch(e){console.warn('nuvem das análises',e)}finally{NUV.rodando=0}}};
+setInterval(()=>NUV.sobe(),15000);
 /* linhas de "Seus lances": ícone, nome, barra e quantidade */
 const xLinhas=cnt=>{const C=CLORD.filter(c=>cnt[c]),mc=Math.max(1,...C.map(c=>cnt[c]));return C.map(c=>`<div class="xr-l">${ic(c,20)}<span>${CN[c]}</span><i class="xr-g"><u style="--v:${cnt[c]/mc};background:${CCOL[c]}"></u></i><b>${cnt[c]}</b></div>`).join('')};
 /* para o Raio-X em andamento e devolve os motores extras, se nenhuma outra análise estiver usando */
@@ -11212,14 +11255,14 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  const cached=list.filter(p=>!xVelha(XC[gidOf(p.hist,p.H)])).length,xt=(t,er)=>{const e=$('#xTx');if(e){e.textContent=t;e.classList.toggle('er',!!er)}};
  xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-le"><div class="xr-n" id="xLS"></div><section class="xr-s xr-lm" id="xLM" aria-label="Lances até aqui"></section></div><div class="list" id="xLive"></div>`;
  $('#xStop').onclick=()=>{const f=XL.n;xCorta();setTimeout(xSolta,60);xTela();xDiz(f?`Parado na partida ${f} de ${list.length}. O que ficou pronto está salvo.`:'Análise parada.')};
- const XL={n:0};window.scrollTo({top:0});
+ const XL={n:0,nuv:0};window.scrollTo({top:0});
  const faz=xMotor(dead);
  const G=[];
  for(let gi=0;gi<list.length;gi++){if(dead())return;if(gi%4===3)await bcYield();const p=list[gi];const hist=p.hist;const gid=gidOf(hist,p.H);const you=pasted||(p.H.White||'').toLowerCase()===ul?'w':'b';
   let rec=XC[gid];
   if(xVelha(rec)){const D=await faz(p,rec,you);if(dead())return;
    if(!D){xCorta();xSolta();xTela();xDiz(gi?`O motor parou na partida ${gi+1} de ${list.length}. O que ficou pronto está salvo.`:'O motor não carregou. Confira a internet e tente de novo.',1);return}
-   rec=await xGrava(p,D,you,gid);if(dead())return;if(gi%3===2)xcSave()}
+   rec=await xGrava(p,D,you,gid);if(dead())return;if(D.nuv){XL.nuv++;xt(`${XL.nuv} ${XL.nuv===1?'veio pronta':'vieram prontas'} da sua conta. Você pode usar o resto do app enquanto isso.`)}if(gi%3===2)xcSave()}
   G.push(rec);xLive(rec,G,list.length);XL.n=gi+1;$('#xP').textContent=`${gi+1} de ${list.length} partidas`;$('#xPb').setAttribute('aria-valuenow',gi+1);$('#xBar').style.transform=`scaleX(${(gi+1)/list.length})`;xPill(gi+1,list.length);if(gi+1<list.length)await bcYield()}
  xSolta();xcSave();xPill(0,0);if(curView!=='analise')toast('Raio-X pronto',`${list.length} partidas analisadas`,'ach');
  let R=xResumo(G,{u,site:xSite,per:xPer});
@@ -11279,7 +11322,7 @@ function renderXray(R){if(!xcOk)return void xcPronto.then(()=>renderXray(R));con
  <div><section class="xr-s"><h2>Partidas</h2><div class="hsl-f" role="group" aria-label="Filtrar partidas"></div><div class="list" id="xGames"></div>${R.next&&R.more?`<button type="button" class="btn wide" id="xMais">Analisar ${xQtd()<XALL?'mais '+xQtd():'o restante'}</button>`:''}</section>
   ${R.months.length>1?`<section class="xr-s"><h2>Mês a mês <small>precisão</small></h2>${R.months.map(m=>`<div class="xr-l mm"><span>${m.k.includes('?')?'Sem data':mLabel(m.k).replace('/',' ')}<small>${m.w} V · ${m.d} E · ${m.l} D</small></span><i class="xr-g tr" aria-hidden="true">${[['w','81b64c'],['d','6d7887'],['l','d9574c']].filter(([q])=>m[q]).map(([q,c])=>`<u style="flex:${m[q]};background:#${c}"></u>`).join('')}</i><b>${m.acc}%</b></div>`).join('')}</section>`:''}
   ${conta?`<div class="xr-f"><button type="button" id="xPin" aria-pressed="${S.xpin===k}"></button><a id="xPf" href="${esc((R.pf&&R.pf.url)||(site==='lichess'?'https://lichess.org/@/':'https://www.chess.com/member/')+encodeURIComponent(R.user))}" target="_blank" rel="noopener">${icon('external-link')}Abrir no ${xSit({site})}</a></div>`:''}</div></div>`;
- const lista=()=>{$('#xOut .hsl-f').innerHTML=hsFiltro(T,st.f);$('#xGames').innerHTML=T.length?hsLista(T.filter(x=>hsVe(x,st.f)),st.n):'<p class="hsl-v">As cópias dessas partidas não estão mais neste aparelho. Toque em buscar para refazer.</p>'};lista();
+ const lista=()=>{$('#xOut .hsl-f').innerHTML=hsFiltro(T,st.f);$('#xGames').innerHTML=T.length?hsLista(T.filter(x=>hsVe(x,st.f)),st.n):'<p class="hsl-v">Estas partidas ainda não estão neste aparelho. Toque em buscar para trazer.</p>'};lista();
  const abre=x=>{if(!x.pgn){toast('Partida sem cópia salva','Busque a conta de novo para abrir','info');return}const p=x.g.best&&x.g.best.find(q=>q[0]==='brilliant');snd('click');AN.pending={pgn:x.pgn,you:x.you,ply:p?p[1]:0,noRec:!R.mine,xg:x.gid};setSeg('#anMode','m','game');$('#anProf').hidden=$('#anPos').hidden=true;$('#anGame').hidden=false;VIEWS.analise.enter()};
  const pino=()=>{const e=$('#xPin');if(!e)return;const on=S.xpin===k;e.setAttribute('aria-pressed',on);e.innerHTML=`${icon(on?'check':'pin')}${on?'No seu perfil':'Mostrar no meu perfil'}`};pino();
  out.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='xVolta'){snd('click');xDiz('');xTela()}else if(b.id==='xMais')bcContinueXray(R);else if(b.id==='xPin'){snd('click');S.xpin=S.xpin===k?null:k;save();pino()}else if(b.dataset.f!=null){snd('click');st.f=b.dataset.f;st.n=8;lista()}else if('mais' in b.dataset){snd('click');st.n+=20;lista()}else if(b.dataset.hg){const x=T.find(x=>x.id===b.dataset.hg);if(x)abre(x)}};
@@ -11305,6 +11348,7 @@ function mergeProg(a,b,base){a=a||{};b=b||{};const has=x=>(x.xp||0)+(x.ps||0)+((
  if(a.dm&&b.dm&&a.dm.d===b.dm.d){const p=Object.assign({},O.dm.p||{});for(const[q,v] of Object.entries(N.dm.p||{}))p[q]=Math.max(v,p[q]||0);M.dm=Object.assign({},N.dm,{p,done:Object.assign({},O.dm.done||{},N.dm.done||{})})}else if(a.dm||b.dm)M.dm=!a.dm?b.dm:!b.dm?a.dm:(a.dm.d>b.dm.d?a.dm:b.dm);
  if(a.pzday&&b.pzday)M.pzday=a.pzday.d===b.pzday.d?{d:a.pzday.d,n:Math.max(a.pzday.n||0,b.pzday.n||0)}:(a.pzday.d>b.pzday.d?a.pzday:b.pzday);
  if(a.wk&&b.wk)M.wk=a.wk.k===b.wk.k?Object.assign({},N.wk,{xp:Math.max(a.wk.xp||0,b.wk.xp||0),done:a.wk.done||b.wk.done}):(a.wk.k>b.wk.k?a.wk:b.wk);
+ if(a.nk||b.nk)M.nk=[a.nk,b.nk].filter(Boolean).sort()[0];/* chave das análises na nuvem (NUV): todos os aparelhos ficam com a mesma */
  M.t=Math.max(a.t||0,b.t||0);return M}
 /* aparelho novo ou reinstalado: o progresso da conta manda; o pouco feito aqui antes do login só soma, sem trocar rating, nome ou ajustes */
 function applyCloud(cs){const so=S.soc,novo=!!CLD.id&&S.cu!==CLD.id&&(S.xp||0)<(cs.xp||0),ac=S.acc,g=S.g,M=Object.assign({},mergeProg(S,cs,novo));if(CLD.id){M.cu=CLD.id;if(novo){if(ac)M.acc=ac;if(g)M.g=g}}const set=M.set||S.set;for(const k of Object.keys(S))if(!(k in M))delete S[k];Object.assign(S,clone(DEF),M);S.set=calmMig(Object.assign(clone(DEFSET),set||{}));S.cls=Object.assign(clone(DEF.cls),S.cls||{});S.beat=S.beat||{};S.ach=S.ach||{};S.mypz=S.mypz||[];S.pzday=S.pzday||{d:'',n:0};S.bot=Object.assign({w:0,l:0,d:0},S.bot||{});
@@ -16495,7 +16539,7 @@ ${lgT(['Serviço','Quando','O que recebe'],[
  ['cdnjs (Cloudflare) e jsDelivr','Ao usar jogo online, QR code, login, ou se o motor local falhar','Endereço IP e navegador'],
  ['Google Firebase: Autenticação e Firestore (Google, EUA)','Só se você <b>criar uma conta ou entrar</b>, com Google ou e-mail e senha','Dados de autenticação gerenciados pelo Firebase, identificador da conta e dados de perfil fornecidos (nome, e-mail e foto, quando disponíveis); uma cópia do seu progresso (o mesmo conteúdo do item 3) para sincronizar entre aparelhos'],
  ['Cloudflare Workers e KV (Cloudflare, rede global)','Se você entrar na conta e usar Amigos','ID token Firebase enviado só para validação e descartado; ID da conta; foto pequena do perfil, mostrada aos seus amigos na notificação, por até 120 dias; token técnico do aparelho por até 60 dias, se ativar as notificações; trecho da mensagem só de passagem, sem guardar. O Worker valida a amizade e aplica limites. A chave privada de envio fica no Cloudflare, nunca no app'],
- ...(SHM.url()?[['Memória compartilhada da análise (Cloudflare Workers e D1, rede global)','Ao analisar uma partida, se você não <b>desligar</b> em Seus dados','Os lances da partida analisada e os números calculados pelo motor, sem nomes, data, rating nem conta. O IP é usado só na hora para limitar abuso e não é guardado']]:[]),
+ ...(SHM.url()?[['Memória compartilhada da análise (Cloudflare Workers e D1, rede global)','Ao analisar uma partida, se você não <b>desligar</b> em Seus dados','Os lances da partida analisada e os números calculados pelo motor, sem nomes, data, rating nem conta. Com login, vai também uma cópia que só os seus aparelhos encontram, por uma chave secreta guardada no seu progresso. O IP é usado só na hora para limitar abuso e não é guardado']]:[]),
  ['Firebase Cloud Messaging (Google, EUA)','Quando um amigo envia um desafio, pedido ou mensagem e você ativou as notificações, no Android ou no navegador','Token FCM do aparelho, nome, foto pequena e ID do amigo e um trecho da mensagem, para mostrar a notificação'],
  ['PeerJS (servidor público de conexão) e WebRTC','Só no jogo online entre pessoas, amigos, arena e espectadores','ID temporário da sala ou seu @usuário e seu IP. O adversário recebe, pela conexão direta, seu IP, apelido, foto de perfil, lances e mensagens do chat'],
  ['Lichess (lichess.org, França)','Ao conectar sua conta (OAuth), jogar no Lichess, ver TV, torneios, explorador de aberturas, avaliação na nuvem e Raio-X','Token de acesso (fica guardado só no aparelho), lances, posições do tabuleiro e nomes de usuário pesquisados'],
@@ -16608,7 +16652,7 @@ function lgDados(){let n=0,b=0;const ks=lgKeys();ks.forEach(k=>{n++;b+=(localSto
 <p class="small mut" style="margin-top:8px">Ajuda a encontrar bugs. Na versão pública do site esse registro fica só no aparelho. Desligado, nada é registrado.</p>
 ${SHM.url()?`<h3>Memória compartilhada da análise</h3>
 <button type="button" class="toggle${SHM.yes()?' on':''}" id="lgShm" aria-pressed="${SHM.yes()}"><span class="row" style="gap:12px">${icon('download')}<span>Usar e contribuir com análises prontas</span></span><span class="sw"></span></button>
-<p class="small mut" style="margin-top:8px">Partidas que alguém já analisou abrem na hora. Vão só os lances e os números do motor, sem nomes nem conta. Desligado, nada é enviado nem consultado.</p>
+<p class="small mut" style="margin-top:8px">Partidas que alguém já analisou abrem na hora. Vão só os lances e os números do motor, sem nomes nem conta. Se você entrou na sua conta, suas análises também ficam na nuvem e abrem prontas nos seus outros aparelhos. Desligado, nada é enviado nem consultado.</p>
 `:''}<h3>Outros pedidos</h3>
 <p>Correção, informação sobre compartilhamento ou exclusão de dados em terceiros: ${LEGAL.mail}.</p>`}
 const lgKeys=()=>{const r=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^(brutalchess|bc)/i.test(k))r.push(k)}}catch(e){}return r};
