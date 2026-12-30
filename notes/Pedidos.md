@@ -541,5 +541,6 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: revisão adiantada (PRE em dev/index.full.html) entregue; teste tests/partida/previa.js
 - 30/12: Raio-X guarda partidas e avaliações em IndexedDB `bc-xr`, sem teto; seletor de quantidade; abrir partida usa a análise do Raio-X.
 - 30/12 03:23 resultado enxuto com cálculo animado; piscada e barra do Raio-X corrigidas: entregue
+- 30/12: v15, peça já perdida (atacada, sem casa segura e sem lance que a salve) não dá brilhante.
 - 30/12 03:33 ícones piscando/sorteando no resultado: entregue
 - 30/12: "peças teleportando" + novo jeito de mover → correções e estilo Na mão (Aparência > Animações). Entregue.
