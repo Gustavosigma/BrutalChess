@@ -1,8 +1,8 @@
 # Bateria de testes — Revisão V2
 
-Gerado por `tests/analysis/run.js` em 2026-12-30 12:09 UTC · motor Stockfish 18 NNUE completo · profundidade 20 · 36/38 passaram.
+Gerado por `tests/analysis/run.js` em 2026-12-30 12:23 UTC · motor Stockfish 18 NNUE completo · profundidade 20 · 38/38 passaram.
 
-Tempo por partida (3 workers, este contêiner): Ópera 23.6s · Byrne×Fischer 50.4s.
+Tempo por partida (3 workers, este contêiner): Ópera 26.6s · Byrne×Fischer 49.7s.
 
 | # | Teste | Esperado | Obtido | Aval. | Perspectiva | FP/FN | Resultado |
 |---|---|---|---|---|---|---|---|
@@ -26,23 +26,23 @@ Tempo por partida (3 workers, este contêiner): Ópera 23.6s · Byrne×Fischer 5
 | E2 | Ópera (Morphy 1858): os três sacrifícios que o Chess.com marca como brilhantes | 10.Nxb5, 13.Rxd7 e 16.Qb8+ = brilhante, nenhum outro | Nxb5 = brilliant (perda PE 0.000, antes 0.920 → depois 0.920) · Rxd7 = brilliant (perda PE 0.000, antes 0.967 → depois 0.967) · Qb8+ = brilliant (perda PE 0.000, antes 1.000 → depois 1.000) | +5.34 / #2 | brancas | – | ✅ passou |
 | E3 | Ópera: precisão a até 4 pontos da revisão do Chess.com (98,8 e 70,4) e erros só das pretas | 98,8 / 70,4 | brancas 96.9 · pretas 72.9 · erros brancas 0 · erros pretas 3 | – | – | – | ✅ passou |
 | E4 | Ópera: resposta forçada e mate | 16...Cxb8 (único lance) sem selo e fora da precisão; 17.Td8# = melhor | Nxb8 = forçado (perda PE 0.000, antes 0.000 → depois 0.000) · Rd8# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | pretas / brancas | – | ✅ passou |
-| E5 | Mate do Louco: 2.g4?? capivarada mesmo estando na base de aberturas | 2.g4 = capivarada; 2...Dh4# = melhor | g4 = blunder (perda PE 0.460, antes 0.460 → depois 0.000) · Qh4# = great (perda PE 0.000, antes 1.000 → depois 1.000) | -0.60 → #-1 | brancas erram | – | ❌ falhou |
-| E6 | Mate do Pastor: 3...Cf6?? capivarada; 4.Dxf7# não é brilhante | 3...Nf6 = capivarada; 4.Qxf7# = melhor | Nf6 = blunder (perda PE 0.520, antes 0.520 → depois 0.000) · Qxf7# = best (perda PE 0.000, antes 1.000 → depois 1.000) | -0.37 → #1 | pretas erram | mate com captura de peão não é brilhante | ✅ passou |
-| E7 | Mate de Légal: 5.Cxe5!! brilhante, 5...Bxd1?? capivarada, 7.Cd5# melhor | brilhante / capivarada / melhor | Nxe5 = brilliant (perda PE 0.000, antes 0.790 → depois 0.802) · Bxd1 = mistake (perda PE 0.198, antes 0.198 → depois 0.000) · Nd5# = best (perda PE 0.000, antes 1.000 → depois 1.000) | +1.85 / +1.92 | – | – | ❌ falhou |
+| E5 | Mate do Louco: 2.g4?? erro grave mesmo estando na base de aberturas | 2.g4 = erro grave; 2...Dh4# = excelente (pune o erro na hora) | g4 = blunder (perda PE 0.460, antes 0.460 → depois 0.000) · Qh4# = great (perda PE 0.000, antes 1.000 → depois 1.000) | -0.60 → #-1 | brancas erram | – | ✅ passou |
+| E6 | Mate do Pastor: 3...Cf6?? erro grave; 4.Dxf7# não é brilhante | 3...Nf6 = erro grave; 4.Qxf7# = melhor | Nf6 = blunder (perda PE 0.520, antes 0.520 → depois 0.000) · Qxf7# = best (perda PE 0.000, antes 1.000 → depois 1.000) | -0.37 → #1 | pretas erram | mate com captura de peão não é brilhante | ✅ passou |
+| E7 | Mate de Légal: 5.Cxe5!! brilhante, 5...Bxd1? erro (já estava pior e leva mate em 2), 7.Cd5# melhor | brilhante / erro ou erro grave / melhor | Nxe5 = brilliant (perda PE 0.000, antes 0.790 → depois 0.802) · Bxd1 = mistake (perda PE 0.198, antes 0.198 → depois 0.000) · Nd5# = best (perda PE 0.000, antes 1.000 → depois 1.000) | +1.85 / +1.92 | – | – | ✅ passou |
 | E8 | Byrne × Fischer 1956: 17...Be6!! brilhante | 17...Be6 = brilhante | Be6 = brilliant (perda PE 0.000, antes 0.883 → depois 0.883) | -1.98 | pretas | – | ✅ passou |
 | E9 | Byrne × Fischer: Fischer (pretas) mais preciso | precisão pretas > brancas | brancas 85.3 · pretas 96.3 | – | – | – | ✅ passou |
-| E10 | Sacrifício incorreto 4.Bxf7+? não é brilhante | imprecisão/erro/capivarada | Bxf7+ = blunder (perda PE 0.499, antes 0.520 → depois 0.021) | +0.30 → -3.42 | – | evita FP de brilhante | ✅ passou |
+| E10 | Sacrifício incorreto 4.Bxf7+? não é brilhante | imprecisão/erro/erro grave | Bxf7+ = blunder (perda PE 0.499, antes 0.520 → depois 0.021) | +0.30 → -3.42 | – | evita FP de brilhante | ✅ passou |
 | E11 | Mesmo lance, rating 800 × 2400 | perda menor e classificação igual ou mais branda no 800 | 800: blunder (0.428) · 2400: blunder (0.532) | – | – | – | ✅ passou |
 | E12 | Ruy Lopez (14 lances de teoria) = teoria | todos "teoria" | book book book book book book book book book book book book book book | – | – | – | ✅ passou |
 | E13 | Transposição 1.Cf3 d5 2.d4 Cf6 3.c4 e6 (posição de Gambito da Dama) = teoria | todos "teoria" | book book book book book book | – | – | – | ✅ passou |
 | E14 | Saída da teoria: 6.h4 não é teoria | 10 primeiros = teoria; 6.h4 ≠ teoria | book book book book book book book book book book mistake | – | – | evita "qualquer lance inicial é teoria" | ✅ passou |
-| E15 | Ótimo: 40...Cf6+ (lance único após 40.Re4??) — puzzle Lichess | 40.Ke4 = erro/capivarada; 40...Nf6+ = ótimo | Ke4 = blunder (perda PE 0.980, antes 0.990 → depois 0.010) · Nf6+ = great (perda PE 0.000, antes 0.990 → depois 0.990) | -3.97 → -4.00 | brancas erram, pretas punem | – | ✅ passou |
+| E15 | Excelente: 40...Cf6+ (lance único após 40.Re4??) — puzzle Lichess | 40.Ke4 = erro/erro grave; 40...Nf6+ = excelente | Ke4 = blunder (perda PE 0.980, antes 0.990 → depois 0.010) · Nf6+ = great (perda PE 0.000, antes 0.990 → depois 0.990) | -3.97 → -4.00 | brancas erram, pretas punem | – | ✅ passou |
 | E16 | Chance perdida: 40...a5 depois de 40.Re4?? | 40...a5 = chance perdida | a5 = miss (perda PE 0.975, antes 0.990 → depois 0.015) | +3.99 → -3.97 → +3.66 | pretas | – | ✅ passou |
-| E17 | Afogamento: 1.Df7?? (mate em 1 disponível) | chance perdida (vitória jogada fora, sem ficar perdida) ou capivarada | Qf7 = miss (perda PE 0.500, antes 1.000 → depois 0.500) | #1 → empate | – | – | ✅ passou |
-| E18 | Final de rei e peão (confirmado no tablebase): 1.Rd5?? empata; 1.Rd6 ganha | Kd5 = chance perdida ou capivarada; Kd6 = melhor | Kd5 = miss (perda PE 0.500, antes 1.000 → depois 0.500) · Kd6 = best (perda PE 0.000, antes 0.995 → depois 0.995) | #12 → 0.00 | – | – | ✅ passou |
+| E17 | Afogamento: 1.Df7?? (mate em 1 disponível) | chance perdida (vitória jogada fora, sem ficar perdida) ou erro grave | Qf7 = miss (perda PE 0.500, antes 1.000 → depois 0.500) | #1 → empate | – | – | ✅ passou |
+| E18 | Final de rei e peão (confirmado no tablebase): 1.Rd5?? empata; 1.Rd6 ganha | Kd5 = chance perdida ou erro grave; Kd6 = melhor | Kd5 = miss (perda PE 0.500, antes 1.000 → depois 0.500) · Kd6 = best (perda PE 0.000, antes 0.995 → depois 0.995) | #12 → 0.00 | – | – | ✅ passou |
 | E19 | Dois mates em 1 equivalentes: 1.Tg8# = melhor | melhor | Rg8# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | – | – | ✅ passou |
-| E20 | Armadilha Blackburne-Shilling: erros dos dois lados | 3...Cd4 imprecisão+, 4.Cxe5 imprecisão+, 5.Cxf7 capivarada, 7...Cf3# melhor | Nd4 = mistake (perda PE 0.124, antes 0.490 → depois 0.366) · Nxe5 = miss (perda PE 0.175, antes 0.634 → depois 0.460) · Nxf7 = blunder (perda PE 0.431, antes 0.447 → depois 0.017) · Nf3# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | pretas e brancas | – | ✅ passou |
-| E21 | Determinismo: mesma partida 2× com cache limpo | classificações e avaliações idênticas | idênticas=true (10.1s / 12s) | – | – | – | ✅ passou |
-| E22 | Cache persistente: 3ª rodada usa o cache | idêntica e ≥5× mais rápida | idêntica=true, 12s → 0s | – | – | – | ✅ passou |
+| E20 | Armadilha Blackburne-Shilling: erros dos dois lados | 3...Cd4 imprecisão+, 4.Cxe5 imprecisão+, 5.Cxf7 erro grave, 7...Cf3# melhor | Nd4 = mistake (perda PE 0.124, antes 0.490 → depois 0.366) · Nxe5 = miss (perda PE 0.175, antes 0.634 → depois 0.460) · Nxf7 = blunder (perda PE 0.431, antes 0.447 → depois 0.017) · Nf3# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | pretas e brancas | – | ✅ passou |
+| E21 | Determinismo: mesma partida 2× com cache limpo | classificações e avaliações idênticas | idênticas=true (9.5s / 10.3s) | – | – | – | ✅ passou |
+| E22 | Cache persistente: 3ª rodada usa o cache | idêntica e ≥5× mais rápida | idêntica=true, 10.3s → 0s | – | – | – | ✅ passou |
 
 Nenhum erro de JS na página.

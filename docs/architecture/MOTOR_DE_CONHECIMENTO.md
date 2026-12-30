@@ -115,19 +115,20 @@ Metade das partidas acima de 1200 serve para ajustar regras e a outra metade só
 - Limite entre mestres: a cobrança é tão alta que 0,15 de diferença entre os dois motores já troca o selo. Mais regra não resolve; só busca mais funda.
 
 ### D12. Regras refeitas do zero (feito em 30/12, v16)
-O dono apontou brilhantes falsos na v15 (qualquer peça entregue virava brilhante). As regras foram reescritas a partir dos selos que o Chess.com mostra em 259 partidas dele: 110 para achar as regras (6.496 lances) e 149 só para conferir (10.470 lances).
+O dono apontou brilhantes falsos na v15 (qualquer peça entregue virava brilhante). As regras foram reescritas a partir dos selos que o Chess.com mostra em 259 partidas dele: 110 para achar as regras (6.496 lances) e 149 para conferir (10.470 lances). Com a regra já pronta, outras 281 foram revisadas lá (15.433 lances) e medidas uma única vez.
 As partidas são particulares e não ficam no repositório. Só foi usado o que aparece na tela e a documentação pública; nenhum código do Chess.com nem de projetos parecidos.
 
 | Com o nosso motor, nas mesmas avaliações | v15 | v16 |
 |---|---|---|
 | Selo idêntico, 110 partidas de ajuste | 64,0% | 69,8% |
 | Selo idêntico, 149 partidas de conferência | 61,5% | 70,0% |
-| Excelente encontrado, nas 149 | 22% | 72% |
+| Selo idêntico, 281 partidas nunca vistas | 63,7% | 70,5% |
+| Excelente encontrado, nas 281 | 21% | 74% |
 | Brilhante nas 259: certos / a mais / faltando | 20 / 39 / 18 | 28 / 7 / 10 |
-| Brilhante em 211 partidas novas, revisadas depois da regra pronta | 0 / 0 / 1 | 0 / 0 / 1 |
-| Precisão, erro médio nas 149 | 5,5 pontos | 2,3 pontos |
+| Brilhante nas 281 (escolhidas por não terem candidato): certos / a mais / faltando | 0 / 0 / 1 | 0 / 0 / 1 |
+| Precisão, erro médio nas 281 | 6,6 pontos | 2,6 pontos |
 
-Com as avaliações do próprio Chess.com a regra repete cerca de 93% dos selos. O que falta vem do motor: quando dois lances valem quase o mesmo, cada motor escolhe um (Melhor contra Ótimo é metade das diferenças). Dobrar a busca sobe 2 pontos e custa o dobro do tempo.
+Com as avaliações do próprio Chess.com a regra repete cerca de 93% dos selos. O que falta vem do motor: quando dois lances valem quase o mesmo, cada motor escolhe um (Melhor contra Ótimo é metade das diferenças). Dobrar a busca sobe 2 pontos e custa o dobro do tempo. Trocar de motor não muda: em 2.236 posições, com 150 mil nós e cada um convertido para a escala deles, o Stockfish 18 e o 19 completos acertam o mesmo lance deles em 81% e erram a avaliação por 0,009 ponto esperado; o 19 leve fica atrás (79%, 0,012). A avaliação que a revisão deles mostra não segue a escala de nenhum dos dois.
 
 **Pontos esperados.** `PE = 1/(1+e^(−c·L))`. `L` é a avaliação do nosso motor levada para a escala deles (`epL`, mediana de 5.678 posições); `c` vale 1 até 1000 de rating e sobe até 2,85 (`epRF`). Faixas públicas: 0,02 · 0,05 · 0,10 · 0,20.
 

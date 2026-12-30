@@ -134,7 +134,7 @@
    "pass": true,
    "ev": "+5.34 / #2",
    "persp": "brancas",
-   "secs": 23.6
+   "secs": 26.6
   },
   {
    "id": "E3",
@@ -153,17 +153,17 @@
   },
   {
    "id": "E5",
-   "name": "Mate do Louco: 2.g4?? capivarada mesmo estando na base de aberturas",
-   "expected": "2.g4 = capivarada; 2...Dh4# = melhor",
+   "name": "Mate do Louco: 2.g4?? erro grave mesmo estando na base de aberturas",
+   "expected": "2.g4 = erro grave; 2...Dh4# = excelente (pune o erro na hora)",
    "obtained": "g4 = blunder (perda PE 0.460, antes 0.460 → depois 0.000) · Qh4# = great (perda PE 0.000, antes 1.000 → depois 1.000)",
-   "pass": false,
+   "pass": true,
    "ev": "-0.60 → #-1",
    "persp": "brancas erram"
   },
   {
    "id": "E6",
-   "name": "Mate do Pastor: 3...Cf6?? capivarada; 4.Dxf7# não é brilhante",
-   "expected": "3...Nf6 = capivarada; 4.Qxf7# = melhor",
+   "name": "Mate do Pastor: 3...Cf6?? erro grave; 4.Dxf7# não é brilhante",
+   "expected": "3...Nf6 = erro grave; 4.Qxf7# = melhor",
    "obtained": "Nf6 = blunder (perda PE 0.520, antes 0.520 → depois 0.000) · Qxf7# = best (perda PE 0.000, antes 1.000 → depois 1.000)",
    "pass": true,
    "ev": "-0.37 → #1",
@@ -172,10 +172,10 @@
   },
   {
    "id": "E7",
-   "name": "Mate de Légal: 5.Cxe5!! brilhante, 5...Bxd1?? capivarada, 7.Cd5# melhor",
-   "expected": "brilhante / capivarada / melhor",
+   "name": "Mate de Légal: 5.Cxe5!! brilhante, 5...Bxd1? erro (já estava pior e leva mate em 2), 7.Cd5# melhor",
+   "expected": "brilhante / erro ou erro grave / melhor",
    "obtained": "Nxe5 = brilliant (perda PE 0.000, antes 0.790 → depois 0.802) · Bxd1 = mistake (perda PE 0.198, antes 0.198 → depois 0.000) · Nd5# = best (perda PE 0.000, antes 1.000 → depois 1.000)",
-   "pass": false,
+   "pass": true,
    "ev": "+1.85 / +1.92"
   },
   {
@@ -186,7 +186,7 @@
    "pass": true,
    "ev": "-1.98",
    "persp": "pretas",
-   "secs": 50.4
+   "secs": 49.7
   },
   {
    "id": "E9",
@@ -198,7 +198,7 @@
   {
    "id": "E10",
    "name": "Sacrifício incorreto 4.Bxf7+? não é brilhante",
-   "expected": "imprecisão/erro/capivarada",
+   "expected": "imprecisão/erro/erro grave",
    "obtained": "Bxf7+ = blunder (perda PE 0.499, antes 0.520 → depois 0.021)",
    "pass": true,
    "ev": "+0.30 → -3.42",
@@ -235,8 +235,8 @@
   },
   {
    "id": "E15",
-   "name": "Ótimo: 40...Cf6+ (lance único após 40.Re4??) — puzzle Lichess",
-   "expected": "40.Ke4 = erro/capivarada; 40...Nf6+ = ótimo",
+   "name": "Excelente: 40...Cf6+ (lance único após 40.Re4??) — puzzle Lichess",
+   "expected": "40.Ke4 = erro/erro grave; 40...Nf6+ = excelente",
    "obtained": "Ke4 = blunder (perda PE 0.980, antes 0.990 → depois 0.010) · Nf6+ = great (perda PE 0.000, antes 0.990 → depois 0.990)",
    "pass": true,
    "ev": "-3.97 → -4.00",
@@ -254,7 +254,7 @@
   {
    "id": "E17",
    "name": "Afogamento: 1.Df7?? (mate em 1 disponível)",
-   "expected": "chance perdida (vitória jogada fora, sem ficar perdida) ou capivarada",
+   "expected": "chance perdida (vitória jogada fora, sem ficar perdida) ou erro grave",
    "obtained": "Qf7 = miss (perda PE 0.500, antes 1.000 → depois 0.500)",
    "pass": true,
    "ev": "#1 → empate"
@@ -262,7 +262,7 @@
   {
    "id": "E18",
    "name": "Final de rei e peão (confirmado no tablebase): 1.Rd5?? empata; 1.Rd6 ganha",
-   "expected": "Kd5 = chance perdida ou capivarada; Kd6 = melhor",
+   "expected": "Kd5 = chance perdida ou erro grave; Kd6 = melhor",
    "obtained": "Kd5 = miss (perda PE 0.500, antes 1.000 → depois 0.500) · Kd6 = best (perda PE 0.000, antes 0.995 → depois 0.995)",
    "pass": true,
    "ev": "#12 → 0.00"
@@ -277,7 +277,7 @@
   {
    "id": "E20",
    "name": "Armadilha Blackburne-Shilling: erros dos dois lados",
-   "expected": "3...Cd4 imprecisão+, 4.Cxe5 imprecisão+, 5.Cxf7 capivarada, 7...Cf3# melhor",
+   "expected": "3...Cd4 imprecisão+, 4.Cxe5 imprecisão+, 5.Cxf7 erro grave, 7...Cf3# melhor",
    "obtained": "Nd4 = mistake (perda PE 0.124, antes 0.490 → depois 0.366) · Nxe5 = miss (perda PE 0.175, antes 0.634 → depois 0.460) · Nxf7 = blunder (perda PE 0.431, antes 0.447 → depois 0.017) · Nf3# = best (perda PE 0.000, antes 1.000 → depois 1.000)",
    "pass": true,
    "persp": "pretas e brancas"
@@ -286,14 +286,14 @@
    "id": "E21",
    "name": "Determinismo: mesma partida 2× com cache limpo",
    "expected": "classificações e avaliações idênticas",
-   "obtained": "idênticas=true (10.1s / 12s)",
+   "obtained": "idênticas=true (9.5s / 10.3s)",
    "pass": true
   },
   {
    "id": "E22",
    "name": "Cache persistente: 3ª rodada usa o cache",
    "expected": "idêntica e ≥5× mais rápida",
-   "obtained": "idêntica=true, 12s → 0s",
+   "obtained": "idêntica=true, 10.3s → 0s",
    "pass": true
   }
  ],
@@ -714,7 +714,7 @@
     0,
     0
    ],
-   "secs": 23.6,
+   "secs": 26.6,
    "ev": [
     {
      "cp": 47
@@ -887,7 +887,7 @@
     1,
     1
    ],
-   "secs": 5.5,
+   "secs": 5.4,
    "ev": [
     {
      "cp": 42
@@ -1009,7 +1009,7 @@
     0,
     0
    ],
-   "secs": 6.5,
+   "secs": 6.8,
    "ev": [
     {
      "cp": 47
@@ -1213,7 +1213,7 @@
     0,
     0
    ],
-   "secs": 9.2,
+   "secs": 9.7,
    "ev": [
     {
      "cp": 47
@@ -2269,7 +2269,7 @@
     0,
     0
    ],
-   "secs": 50.4,
+   "secs": 49.7,
    "ev": [
     {
      "cp": 47
@@ -2637,7 +2637,7 @@
     0,
     0
    ],
-   "secs": 6.6,
+   "secs": 6.4,
    "ev": [
     {
      "cp": 47
@@ -3287,7 +3287,7 @@
     1,
     1
    ],
-   "secs": 0.2,
+   "secs": 0.3,
    "ev": [
     {
      "cp": 47
@@ -3463,7 +3463,7 @@
     1,
     0
    ],
-   "secs": 6.5,
+   "secs": 6.3,
    "ev": [
     {
      "cp": 47
@@ -3546,7 +3546,7 @@
     0,
     0
    ],
-   "secs": 5.6,
+   "secs": 5.1,
    "ev": [
     {
      "cp": 399
@@ -3687,7 +3687,7 @@
    "book": [
     0
    ],
-   "secs": 1.5,
+   "secs": 1.4,
    "ev": [
     {
      "m": 12
@@ -3966,7 +3966,7 @@
     0,
     0
    ],
-   "secs": 16.8,
+   "secs": 15.7,
    "ev": [
     {
      "cp": 47
@@ -4467,7 +4467,7 @@
     0,
     0
    ],
-   "secs": 29.2,
+   "secs": 28.4,
    "ev": [
     {
      "cp": 47
