@@ -333,3 +333,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Dono: rei da tela de carregamento sem o relevo na frente da coroa.
 - [x] 30/12 Dono: rei da abertura com as divisões da coroa.
 - [x] 30/12 Dono: rei da abertura redesenhado (coroa dividida pela forma, sem linhas coloridas).
+- [x] 30/12 Dono: rei da abertura com a coroa do Clássico (dois gomos, gota no meio, faixa na base).
