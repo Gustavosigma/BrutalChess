@@ -5201,7 +5201,10 @@ const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','de
 function xLive(g,G,n){const L=$('#xLive');if(!L)return;L.insertAdjacentHTML('afterbegin',hsLi(xJ(g)));L.firstChild.classList.add('xrow');
  while(L.children.length>200)L.lastChild.remove();
  const br=G.reduce((a,x)=>a+(x.cnt.brilliant||0),0),bl=G.reduce((a,x)=>a+(x.cnt.blunder||0),0),ac=Math.round(G.reduce((a,x)=>a+(x.acc||0),0)/G.length);
- $('#xLS').innerHTML=xNums([[ac+'%','Precisão','até aqui'],[br,'Brilhantes',''],[xVirg(bl/G.length),'Erros graves','por partida']])}
+ $('#xLS').innerHTML=xNums([[ac+'%','Precisão','até aqui'],[br,'Brilhantes',''],[xVirg(bl/G.length),'Erros graves','por partida']]);
+ /* PC: a coluna da esquerda soma os lances enquanto as partidas entram */
+ const c={};G.forEach(x=>{for(const k in x.cnt)c[k]=(c[k]||0)+x.cnt[k]});const C=CLORD.filter(k=>c[k]),mc=Math.max(1,...C.map(k=>c[k]));
+ $('#xLM').innerHTML=`<h2>Seus lances <small>até aqui</small></h2>${C.map(k=>`<div class="xr-l">${ic(k,20)}<span>${CN[k]}</span><i class="xr-g"><u style="--v:${c[k]/mc};background:${CCOL[k]}"></u></i><b>${c[k]}</b></div>`).join('')}`}
 /* partida do Raio-X no formato da lista de partidas da aba Partida */
 const xVirg=v=>v.toFixed(1).replace('.',','),xJ=g=>{const id='x'+g.gid;if(!g.pgn)HSO[id]=g.op||'';return{id,gid:g.gid,pgn:g.pgn,you:g.you,r:g.res==='?'?'':g.res,nm:g.opp||'?',acc:g.acc??null,g,br:(g.cnt&&g.cnt.brilliant)||0,d:g.d||'',op:g.op}};
 const xNums=L=>L.map(([v,n,o])=>`<div><b>${v}</b><span>${n}</span>${o?`<small>${o}</small>`:''}</div>`).join('');
@@ -5271,7 +5274,7 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  if(!list.length){xTela();xDiz(`Nenhuma partida de ${u} nesse período.`,1);return}
  const tok=++XS.tok,dead=()=>tok!==XS.tok;POOL.forEach(e=>e.cancel());
  const cached=list.filter(p=>!xVelha(XC[gidOf(p.hist,p.H)])).length,xt=(t,er)=>{const e=$('#xTx');if(e){e.textContent=t;e.classList.toggle('er',!!er)}};
- xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-n" id="xLS"></div><div class="list" id="xLive"></div>`;
+ xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-le"><div class="xr-n" id="xLS"></div><section class="xr-s xr-lm" id="xLM" aria-label="Lances até aqui"></section></div><div class="list" id="xLive"></div>`;
  $('#xStop').onclick=()=>{const f=XL.n;XS.tok++;POOL.forEach(e=>e.cancel());xTela();xDiz(f?`Parado na partida ${f} de ${list.length}. O que ficou pronto está salvo.`:'Análise parada.')};
  const XL={n:0};window.scrollTo({top:0});
  const engs=await pool(nEng());if(!engs.length){xt('O motor não carregou. Feche e abra o app.',1);return}

@@ -11040,7 +11040,10 @@ const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','de
 function xLive(g,G,n){const L=$('#xLive');if(!L)return;L.insertAdjacentHTML('afterbegin',hsLi(xJ(g)));L.firstChild.classList.add('xrow');
  while(L.children.length>200)L.lastChild.remove();
  const br=G.reduce((a,x)=>a+(x.cnt.brilliant||0),0),bl=G.reduce((a,x)=>a+(x.cnt.blunder||0),0),ac=Math.round(G.reduce((a,x)=>a+(x.acc||0),0)/G.length);
- $('#xLS').innerHTML=xNums([[ac+'%','Precisão','até aqui'],[br,'Brilhantes',''],[xVirg(bl/G.length),'Erros graves','por partida']])}
+ $('#xLS').innerHTML=xNums([[ac+'%','Precisão','até aqui'],[br,'Brilhantes',''],[xVirg(bl/G.length),'Erros graves','por partida']]);
+ /* PC: a coluna da esquerda soma os lances enquanto as partidas entram */
+ const c={};G.forEach(x=>{for(const k in x.cnt)c[k]=(c[k]||0)+x.cnt[k]});const C=CLORD.filter(k=>c[k]),mc=Math.max(1,...C.map(k=>c[k]));
+ $('#xLM').innerHTML=`<h2>Seus lances <small>até aqui</small></h2>${C.map(k=>`<div class="xr-l">${ic(k,20)}<span>${CN[k]}</span><i class="xr-g"><u style="--v:${c[k]/mc};background:${CCOL[k]}"></u></i><b>${c[k]}</b></div>`).join('')}`}
 /* partida do Raio-X no formato da lista de partidas da aba Partida */
 const xVirg=v=>v.toFixed(1).replace('.',','),xJ=g=>{const id='x'+g.gid;if(!g.pgn)HSO[id]=g.op||'';return{id,gid:g.gid,pgn:g.pgn,you:g.you,r:g.res==='?'?'':g.res,nm:g.opp||'?',acc:g.acc??null,g,br:(g.cnt&&g.cnt.brilliant)||0,d:g.d||'',op:g.op}};
 const xNums=L=>L.map(([v,n,o])=>`<div><b>${v}</b><span>${n}</span>${o?`<small>${o}</small>`:''}</div>`).join('');
@@ -11110,7 +11113,7 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  if(!list.length){xTela();xDiz(`Nenhuma partida de ${u} nesse período.`,1);return}
  const tok=++XS.tok,dead=()=>tok!==XS.tok;POOL.forEach(e=>e.cancel());
  const cached=list.filter(p=>!xVelha(XC[gidOf(p.hist,p.H)])).length,xt=(t,er)=>{const e=$('#xTx');if(e){e.textContent=t;e.classList.toggle('er',!!er)}};
- xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-n" id="xLS"></div><div class="list" id="xLive"></div>`;
+ xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-le"><div class="xr-n" id="xLS"></div><section class="xr-s xr-lm" id="xLM" aria-label="Lances até aqui"></section></div><div class="list" id="xLive"></div>`;
  $('#xStop').onclick=()=>{const f=XL.n;XS.tok++;POOL.forEach(e=>e.cancel());xTela();xDiz(f?`Parado na partida ${f} de ${list.length}. O que ficou pronto está salvo.`:'Análise parada.')};
  const XL={n:0};window.scrollTo({top:0});
  const engs=await pool(nEng());if(!engs.length){xt('O motor não carregou. Feche e abra o app.',1);return}
@@ -19019,14 +19022,14 @@ html:not(.noanim) .ul-g svg{animation:ulRisca .7s cubic-bezier(.3,.7,.3,1) backw
 .xr-c{display:flex;align-items:center;border-top:1px solid #ffffff0f}.xr-c:first-child{border-top:0}#v-analise .xr-c .avh.avh{border-top:0}
 .xr-v{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;object-fit:cover;background:#1d252d!important;color:#cdd5df!important;font:700 17px/1 var(--font)!important}.xr-v svg{width:20px;height:20px}
 .xr-h{display:flex;align-items:center;gap:12px;margin:0 0 14px -10px}.xr-h>div{flex:1;min-width:0}.xr-h>.im-b:first-child{margin-right:-8px}.xr-h h2{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 20px/1.2 var(--font);letter-spacing:-.02em}.xr-h small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13.5px/1.3 var(--font);color:var(--mut)}
-.xr-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px}.xr-n:empty{display:none}.xr-n>div{min-width:0;padding-left:14px;border-left:1px solid #ffffff14}.xr-n>div:first-child{padding-left:0;border-left:0}.xr-n b{display:block;font:700 26px/1.1 var(--wm);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}.xr-n span,.xr-n small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xr-n span{margin-top:5px;font:600 13.5px/1.25 var(--font);color:#dfe5ec}.xr-n small{font:500 12.5px/1.3 var(--font);color:var(--mut)}
+.xr-lm{display:none}@media(min-width:1000px){.xr-lm:not(:empty){display:block;margin-top:10px}}.xr-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px}.xr-n:empty{display:none}.xr-n>div{min-width:0;padding-left:14px;border-left:1px solid #ffffff14}.xr-n>div:first-child{padding-left:0;border-left:0}.xr-n b{display:block;font:700 26px/1.1 var(--wm);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}.xr-n span,.xr-n small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xr-n span{margin-top:5px;font:600 13.5px/1.25 var(--font);color:#dfe5ec}.xr-n small{font:500 12.5px/1.3 var(--font);color:var(--mut)}
 .xr-s{margin-top:26px}.xr-s h2{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 6px;font:700 17px/1.2 var(--font);letter-spacing:-.01em}.xr-s h2 small{font:500 13px/1 var(--font);letter-spacing:0;color:var(--mut)}#v-analise .xr-s .btn.wide{margin-top:10px;height:48px}
 .xr-l{display:grid;grid-template-columns:20px minmax(0,138px) minmax(0,1fr) 48px;align-items:center;gap:10px;min-height:36px}.xr-l>:is(img,svg){width:20px;height:20px}.xr-l>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 14.5px/1.25 var(--font);color:#dfe5ec}.xr-l>span small{display:block;overflow:hidden;text-overflow:ellipsis;font:500 13px/1.3 var(--font);color:var(--mut)}.xr-l>b{text-align:right;font:700 15px/1 var(--font);color:#fff;font-variant-numeric:tabular-nums}
 .xr-l:is(.ab,.mm){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 48px;min-height:54px;border-top:1px solid #ffffff0f}.xr-s h2+.xr-l{border-top:0}.xr-l:is(.ab,.mm)>span{font-weight:600}
 .xr-g{display:flex;gap:2px;height:6px;border-radius:3px;background:#ffffff12;overflow:hidden}.xr-g u{width:100%;height:100%;background:#aab6c4;transform:scaleX(var(--v,1));transform-origin:0 0}.xr-g.tr{background:none}
 .xr-f{display:grid;margin-top:20px;border-top:1px solid #ffffff14}.xr-f>*{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 2px;border:0;border-bottom:1px solid #ffffff0f;background:none;color:#dfe5ec;font:600 15px/1.2 var(--font);text-decoration:none;cursor:pointer}.xr-f svg{width:18px;height:18px;color:#aab6c4}.xr-f [aria-pressed=true] svg{color:#a2dc6c}
 .xr-a header{display:flex;align-items:center;justify-content:space-between;gap:12px}.xr-a h2{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 20px/1.2 var(--font);letter-spacing:-.02em}html body #v-analise .xr-a .btn{height:44px;min-height:44px;margin:0}.xr-b{height:8px;margin:12px 0 10px;border-radius:4px;background:#ffffff14;overflow:hidden}.xr-b i{display:block;height:100%;border-radius:4px;background:#ff8a52;transform:scaleX(0);transform-origin:0 0;transition:transform .3s}.xr-a p{margin:0;font:600 14.5px/1.4 var(--font);font-variant-numeric:tabular-nums}.xr-a .xr-t{margin-bottom:20px;font-weight:500;font-size:13.5px;color:var(--mut)}.xr-a .er{color:#ff968c}
-@media(min-width:1000px){#anProf{max-width:620px}#anProf.res{max-width:none}.xr-d{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 44px;align-items:start}.xr-d>div:last-child>.xr-s:first-child{margin-top:0}}
+@media(min-width:1000px){#anProf{max-width:620px}#anProf:is(.res,.rod){max-width:none}#anProf .xr-o{justify-content:flex-start;gap:12px}#anProf.rod #xOut{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 44px;align-items:start}#anProf.rod .xr-a{grid-column:1/-1}.xr-d{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 44px;align-items:start}.xr-d>div:last-child>.xr-s:first-child{margin-top:0}}
 /* resolver puzzle no celular em pé: fala em uma faixa, tabuleiro grande e botões sempre à vista */
 @media(max-width:900px) and (orientation:portrait){
  #v-puzzles #pcStats .bc-pz-trend{display:none}
@@ -19857,7 +19860,7 @@ html body #pResign#pResign#pResign{transition:none!important}
  #v-perfil .pv-cv>.pv-bd{left:auto;right:0;width:62%;-webkit-mask:linear-gradient(90deg,#0000,#000 55%);mask:linear-gradient(90deg,#0000,#000 55%)}
  #v-perfil .pfh-av{width:104px!important;height:104px!important;font-size:38px!important}
  #v-analise:has(#anRun[hidden],#anRun:empty){max-width:1080px;margin-inline:auto}
- #v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:640px}
+ #v-analise #anInput:has(#anHistBox[hidden])>#anGame:not([hidden]){max-width:640px}
  #v-analise #anGame:has(>#anHistBox[hidden]):not(:has(>#anNov:not([hidden]))){grid-template-columns:minmax(0,1fr)!important}
  :is(#v-torneios,#v-assistir,#v-arena){max-width:1080px;margin-inline:auto}
 }
@@ -20011,7 +20014,7 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
 }
 /* ===== PC: início da Análise com o exemplo grande; chave da copa visível ===== */
 @media(min-width:1100px){
- #v-analise#v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:860px}
+ #v-analise#v-analise #anInput:has(#anHistBox[hidden])>#anGame:not([hidden]){max-width:860px}
  #v-analise .ul-c.ex{--b:clamp(280px,calc(100dvh - 400px),420px);gap:28px;align-items:center}
  #v-analise .ul-c.ex .ul-t b{font-size:22px;line-height:1.2}
 }

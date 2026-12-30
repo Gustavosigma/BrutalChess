@@ -271,3 +271,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 03:33 Resultado: ícones sorteando (tipo lucky block) no lugar do cavalo
 - [x] 30/12 03:40 Selos do resultado com os mesmos números da revisão
 - [x] 30/12: lances teleportando (roque, pré-lance, promoção, peça torta) corrigidos; estilo de movimento "Na mão" (cavalo em L).
+- [x] 30/12 Análise PC: Raio-X em andamento ocupa as duas colunas (com "Seus lances até aqui"); abas Partida/Posição/Raio-X não mudam de lugar.
