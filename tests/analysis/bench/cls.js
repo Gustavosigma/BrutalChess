@@ -11,9 +11,9 @@ function loadCls(o={}){const src=o.git?execSync(`git show ${o.git}:dev/index.ful
  else{a=src.indexOf('/* ===== Revisão V2: Pontos Esperados');b=src.indexOf('function classify(D)');code=src.slice(a,b)}
  if(a<0||b<0)throw new Error('classificador não encontrado');
  const stub='const VAL={p:1,n:3,b:3,r:5,q:9,k:0},isBook=()=>false,fkey=f=>f,localStorage={getItem:()=>null,setItem(){}};';
- const api=new Function('Chess',stub+code+';return {classifyCore,gameMode,calculateExpectedPoints,epS,WPL,accGame:typeof accGame!=="undefined"?accGame:null,ACCP:typeof ACCP!=="undefined"?ACCP:0,ACCK:typeof ACCK!=="undefined"?ACCK:0,sacInfo,seeSq,'+
-  'CLSV:typeof CLSV!=="undefined"?CLSV:null,clsFeats:typeof clsFeats!=="undefined"?clsFeats:null,anFeats:typeof anFeats!=="undefined"?anFeats:null,'+
-  'leftHang:typeof leftHang!=="undefined"?leftHang:null,trkThreat:typeof trkThreat!=="undefined"?trkThreat:null,sacKeep:typeof sacKeep!=="undefined"?sacKeep:null,sacGiven:typeof sacGiven!=="undefined"?sacGiven:null}')(Chess);
+ /* nomes que só existem em versões antigas ou novas vêm null quando faltam */
+ const nomes=['classifyCore','gameMode','calculateExpectedPoints','epS','epL','epA','mvPts','WPL','accGame','clsFeats','anFeats','clsMate','brilliantOk','altAsk','MATL','CLV2','sacGiven','sacInfo','seeSq','leftHang','trkThreat','sacKeep','ACCP','ACCK'];
+ const api=new Function('Chess',stub+code+';return {CLSV:typeof CLSV!=="undefined"?CLSV:null,'+nomes.map(n=>`${n}:typeof ${n}!=="undefined"?${n}:null`).join(',')+'}')(Chess);
  /* feats(fens,moves,evs,book): mesma assinatura para as duas versões */
  api.feats=(fens,moves,evs,book)=>{if(api.clsFeats)return api.clsFeats(fens,moves,evs,book);const F=api.anFeats({fens,moves,evs,bkN:null});F.forEach((f,i)=>f.book=book&&book[i]?1:0);return F};
  api.Chess=Chess;return api}
