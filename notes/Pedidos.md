@@ -549,3 +549,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: aperfeiçoar a aba Jogar (PC e celular) → 1ª leva: botões de lance no PC, modos sem corte, expansor com nome.
 - 30/12: travadas na partida com Raio-X → pausa automática. Entregue.
 - 30/12: aba Início → cartão da última partida e grade do PC (teste tests/inicio/ultima.js).
+- 30/12: revisar a aba Arena Arcade (bugs, animações) → correções publicadas.
