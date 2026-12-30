@@ -3,7 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
-- Cenas engraçadas nos ícones dos 18 modos: publicadas, aguardando opinião do dono e aparelho real.
+- Ícones dos 18 modos (peça + adereço simples): publicados, aguardando opinião do dono e aparelho real.
 - [x] 30/12 18:06 ícones dos modos "horrorosos": pesquisar com agentes e refazer (falta opinião dele)
 - [x] 30/12 16:11 ícones dos modos simples e minimalistas, iguais aos da tela Jogar (falta opinião dele)
 - [x] 30/12 16:14 modos exagerados: Vira-Casaca saiu, entrou Exército Louco (falta opinião dele)
@@ -325,3 +325,5 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 18:42 Suave: frente da coroa do rei visível; Torneio sai (rei e dama comprimidos), entra Nobre (peças grandes); Fofo aprovado, com mais acabamento
 - [x] 30/12 Dono: cartaz como o exemplo do ChatGPT (frase com palavra dourada, peça na casa, movimento leve).
 - [x] 30/12 18:45 Dono: cartaz original (não copiar o exemplo), modelo melhor, outra fonte, cenário diferente por frase.
+- [x] 30/12 Dono: tela de carregamento animada no lugar do ícone do lobo (cavalo salta e derruba peças).
+- [x] 30/12 Dono: cavalo do carregamento vai para a espera da análise (sem texto dos motores); outra animação na abertura do site.
