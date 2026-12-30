@@ -4575,7 +4575,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
 @media all{html.bc-rm *,html.bc-rm *::before,html.bc-rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* PC limpo (estilo chess.com): largura máxima, colunas equilibradas, menos ruído no tabuleiro */
 @media (hover:hover) and (pointer:fine){
- html body #playLive #plNav #pvFirst,html body #playLive #plNav #pvPrev,html body #playLive #plNav #pvNext,html body #playLive #plNav #pvLast,html body #playLive #plNav .kbh{display:none!important}
+ html body #playLive #plNav .kbh{display:none!important}
  html body #playLive #liveRow [data-settings],html body #v-jogar .boardwrap~[data-settings]{display:none!important}
 }
 @media (min-width:1101px){
@@ -6097,7 +6097,7 @@ function ambStop(){if(!AMB.on)return;AMB.on=false;fadeTo(0,700,()=>{if(AMB.el&&!
 const ambSet=()=>{if(!AMB.el||!AMB.on)return;if(document.hidden)AMB.el.pause();else{AMB.el.play().catch(()=>{});clearInterval(AMB.fd);try{AMB.el.volume=ambVol()}catch(e){}}};
 document.addEventListener('visibilitychange',ambSet);
 function ambBtns(){$$('[data-amb]').forEach(b=>{b.classList.toggle('off',!S.set.amb);b.title=S.set.amb?'Música ligada':'Música desligada'});natSync()}
-const ambToggle=()=>{S.set.amb=!S.set.amb;save();if(S.set.amb)ambStart();else ambStop();ambBtns();toast(S.set.amb?'Música ligada':'Música desligada','Trocar faixa: Configurações › Sons e música','info')};
+const ambToggle=()=>{S.set.amb=!S.set.amb;save();if(S.set.amb)ambStart();else ambStop();ambBtns();toast(S.set.amb?'Música ligada':'Música desligada','Trocar faixa em Personalizar, aba Som','info')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-amb]'))ambToggle()});
 document.addEventListener('pointerdown',()=>{actx();preloadPack();setTimeout(ambStart,400);if(VS.pend&&performance.now()-(VS.pendAt||0)<6000){const h=VS.pend;setTimeout(()=>speak(h),150)}VS.pend=null;setTimeout(vPreload,300)},{once:true});
 
@@ -7398,8 +7398,13 @@ function wkPaint(){const el=$('#wkS');if(!el)return;const d=new Date(),dow=(d.ge
  el.innerHTML=VAR.diaH()+`<header class="tp-h"><h2>Esta semana</h2><button type="button" data-wk="ed" aria-expanded="false">${g?'Mudar meta':'Definir meta'}</button></header><div class="wk-e" hidden><p>Em quantos dias por semana você quer treinar?</p><div>${[2,3,4,5,6,7].map(v=>`<button type="button" data-wk="${v}" aria-pressed="${v===g}">${v}</button>`).join('')}</div></div><div class="wk-r" role="img" aria-label="${on} dias com treino nesta semana">${c.map(x=>`<i class="${x.y?'on':''}${x.t?' td':''}${x.f?' fu':''}"><s>${x.y?icon('check'):''}</s><u>${x.l}</u></i>`).join('')}</div><p class="wk-s"><b>${s}</b>${n>1?` ${n} dias seguidos.`:''}</p>`;
  el.onclick=e=>{const b=e.target.closest('[data-wk]');if(!b)return;snd('click');if(b.dataset.wk==='ed'){const x=el.querySelector('.wk-e'),o=x.hidden;x.hidden=!o;b.setAttribute('aria-expanded',o);return}S.gd=+b.dataset.wk;save();wkPaint()}}
 /* parte de baixo do Início: refeita quando algum dado muda; o tabuleiro do treino é mantido */
-function hmBaixo(){evPaint($('#evS'),{link:1});wkPaint();const m=$('#msS');if(m){m.innerHTML=iaFresh()?'':hmChest();m.hidden=!m.innerHTML}}
-function hzDay(){const el=$('#hzList');if(!el)return;if(!$('#tpS'))el.innerHTML='<section class="tp" id="tpS" aria-labelledby="tpT"></section><section class="ev" id="evS"></section><section class="wk" id="wkS"></section><section class="ms" id="msS"></section>';
+/* Sua última partida: posição final, resultado e os dois caminhos (revisar ou jogar de novo) */
+function ultPaint(){const el=$('#ultS');if(!el)return;const H=(S.botHist||[])[0];let fen='';if(H&&H.pgn)try{const c=new Chess();if(c.load_pgn(H.pgn))fen=c.fen()}catch(e){}
+ el.hidden=!fen;if(!fen){el._k='';return}const k=H.pgn+H.d+H.r+hmAgo(H.d);if(el._k===k)return;el._k=k;const B=botById(H.b),F=hmFilm(H),r={w:'Vitória contra',l:'Derrota para'}[H.r]||'Empate com';
+ el.innerHTML=`<header class="tp-h"><h2>Sua última partida</h2><small>${hmAgo(H.d)}</small></header><div class="ult-c"><button type="button" class="ult-b" data-u="rev" aria-label="Revisar a partida">${fenThumb(fen,'',H.c==='b')}</button><div class="ult-t"><b class="${H.r==='w'?'v':H.r==='l'?'d':''}">${r} ${esc(B.n)}</b><p>${esc(F?F.t:`Partida de ${H.n} ${H.n===1?'lance':'lances'}`)}</p><div><button type="button" class="btn" data-u="rev">Revisar</button><button type="button" class="btn ult-n" data-u="nova">${H.r==='l'?'Revanche':'Jogar de novo'}</button></div></div></div>`;
+ el.onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;if(b.dataset.u==='nova')return hmQuickGo(H.b);snd('click');AN.pending={pgn:H.pgn,you:H.c,ply:F&&F.at||0};location.hash='analise'}}
+function hmBaixo(){ultPaint();evPaint($('#evS'),{link:1});wkPaint();const m=$('#msS');if(m){m.innerHTML=iaFresh()?'':hmChest();m.hidden=!m.innerHTML}}
+function hzDay(){const el=$('#hzList');if(!el)return;if(!$('#tpS'))el.innerHTML='<section class="tp" id="tpS" aria-labelledby="tpT"></section><section class="ult" id="ultS" hidden></section><section class="ev" id="evS"></section><section class="wk" id="wkS"></section><section class="ms" id="msS"></section>';
  tpDom();tpPlan();if(TP.i<0||TP.dia!==today()){TP.dia=today();TP.in=0;const T=tpPlan(),j=T.st.findIndex(x=>!tpOk(x));tpGo(j<0?0:j).then(()=>{if(j<0)tpTudo()})}else tpMarks();hmBaixo()}
 function hzSheet(open){const w=$('#hzSheet');if(!w||w.hidden===!open)return;if(open){hzSheet.f=document.activeElement;window.hxToday&&window.hxToday();w.hidden=false;requestAnimationFrame(()=>w.classList.add('in'));w.querySelector('.hz-x').focus({preventScroll:true})}
  else{w.classList.remove('in');setTimeout(()=>{if(!w.classList.contains('in'))w.hidden=true},200);const f=hzSheet.f;if(f&&f.isConnected)f.focus({preventScroll:true});hzDay()}}
@@ -11116,7 +11121,9 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-le"><div class="xr-n" id="xLS"></div><section class="xr-s xr-lm" id="xLM" aria-label="Lances até aqui"></section></div><div class="list" id="xLive"></div>`;
  $('#xStop').onclick=()=>{const f=XL.n;XS.tok++;POOL.forEach(e=>e.cancel());xTela();xDiz(f?`Parado na partida ${f} de ${list.length}. O que ficou pronto está salvo.`:'Análise parada.')};
  const XL={n:0};window.scrollTo({top:0});
- const engs=await pool(nEng());if(!engs.length){xt('O motor não carregou. Feche e abra o app.',1);return}
+ let engs=await pool(nEng());if(!engs.length){xt('O motor não carregou. Feche e abra o app.',1);return}
+ /* partida no tabuleiro: o Raio-X espera, para não travar os lances; volta sozinho quando ela acaba ou você sai da aba Jogar */
+ engs=engs.map(E=>{const W=Object.create(E);W.search=async(f,o)=>{while(inLive()&&!dead())await sleep(400);return E.search(f,o)};return W});
  const G=[];
  for(let gi=0;gi<list.length;gi++){if(dead())return;if(gi%4===3)await bcYield();const p=list[gi];const hist=p.hist;const gid=gidOf(hist,p.H);const you=pasted||(p.H.White||'').toLowerCase()===ul?'w':'b';
   let rec=XC[gid];
@@ -15603,8 +15610,8 @@ const _r=route;route=window.route=function(){const r=_r.apply(this,arguments);co
 .on2-b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:14px;border:1px solid #ffffff0d;background:linear-gradient(180deg,#1a1d24,#14171d);box-shadow:inset 0 1px 0 #ffffff0a,0 6px 14px -10px #000;color:var(--ink);font:700 16px/1 var(--font);cursor:pointer;transition:transform .15s,border-color .15s}
 .on2-b:active{transform:scale(.985)}.on2-b:hover{border-color:#ffffff1e}
 .on2-b .i{width:20px;height:20px;color:var(--a)}
-.on2-more{display:grid;place-items:center;height:34px;border:0;background:none;color:#9097a3;cursor:pointer;width:100%}
-.on2-more .i{width:22px;height:22px;transition:transform .25s}.on2-more.op .i{transform:rotate(180deg)}
+.on2-more{display:flex;align-items:center;justify-content:center;gap:6px;font:600 13px var(--font);height:40px;border:0;background:none;color:#9097a3;cursor:pointer;width:100%}
+.on2-more .i{width:18px;height:18px;transition:transform .25s}.on2-more.op .i{transform:rotate(180deg)}
 .on2-x{display:none;gap:8px}.on2-x.op{display:grid;animation:phIn .35s cubic-bezier(.2,.7,.2,1) both}
 .on2-s{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 16px;border-radius:16px;border:1px solid #ffffff10;background:#14171d}
 .on2-s .rg{width:46px;height:46px;border-radius:50%;border:3px solid #ffffff14;border-top-color:#ff6a3d;animation:on2r 1s linear infinite}
@@ -15713,7 +15720,7 @@ function renderOn2(){const P=document.getElementById('onPane');if(!P)return;cons
   <div class="on2-mg">${VAR.ORD.slice(0,6).map(q=>`<button type="button" data-mo="${q}" style="--c:${VAR.COR[q]};--d:${VAR.DET[q]}">${VAR.ic(q)}<span>${VAR.M[q].n}</span></button>`).join('')}</div>
   <button class="on2-b" data-g="tor" style="--a:#e8c25a">${ic('trophy')}Torneios</button>
   <button class="on2-b" data-g="fr" style="--a:#3fcf7f">${ic('users')}Jogar com um amigo</button>
-  <button class="on2-more" id="on2More" aria-label="Mais opções">${ic('chevron-down')}</button>
+  <button class="on2-more" id="on2More" aria-expanded="false"><span>Sala por link, Lichess e mais</span>${ic('chevron-down')}</button>
   <div class="on2-x" id="on2X2">
    <button class="on2-b" data-g="f" style="--a:#a78bfa">${ic('link')}Sala por link</button>
    <button class="on2-b" data-g="c" style="--a:#9097a3">${ic('mail')}Por correspondência</button>
@@ -15738,7 +15745,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#on2Tc')){snd&&snd('click');tcSheet();return}
  {const g=e.target.closest('#on2Go');if(g){snd&&snd('click');search(document.getElementById('onPane'),g.dataset.va);return}}
  if(e.target.closest('#on2X')){stopSearch(true);renderOn2();return}
- if(e.target.closest('#on2More')){const b=e.target.closest('#on2More');b.classList.toggle('op');document.getElementById('on2X2').classList.toggle('op');return}
+ if(e.target.closest('#on2More')){const b=e.target.closest('#on2More');b.setAttribute('aria-expanded',b.classList.toggle('op'));document.getElementById('on2X2').classList.toggle('op');return}
  const g=e.target.closest('.on2-b[data-g]:not([data-g="va"])');if(g){snd&&snd('click');const k=g.dataset.g;stopSearch();
   if(k==='tor')location.hash='#torneios';else if(k==='fr')pmSet('fr');else if(k==='bots')pmSet('bots');else{const M=onlineModal();M&&M.go&&M.go(k)}return}
  if(e.target.closest('#startBot,#mCtaGo,#start960')){stopSearch();if(PL.net&&(PL.over||!PL.c||document.getElementById('playLive').hidden))netClose();if(PL.bot==='ghost'){ghostOff();PL.bot='lia'}}
@@ -19572,6 +19579,14 @@ html body .tp-a .btn:active{transform:scale(.98)}
 .ev-d{display:flex;align-items:center;gap:14px;margin-top:18px}
 .ev-d p{flex:1;margin:0;font:500 15px/1.45 var(--font);color:#c3ccd7}.ev-d p b{color:#fff}
 html body .ev-d .btn{flex:none;min-height:44px!important;padding:0 15px!important;border:0!important;border-radius:11px!important;background:#253140!important;color:#fff!important;font:700 14.5px/1 var(--font)!important;box-shadow:none!important}
+.ult[hidden]{display:none}
+.ult-c{display:flex;gap:16px;align-items:center;margin-top:12px}
+.ult-b{flex:none;padding:0;border:0;background:none;cursor:pointer;border-radius:8px}.ult .fth{width:128px;height:128px}
+.ult-t{flex:1;min-width:0}.ult-t>b{display:block;font:800 18px/1.25 var(--wm);color:#fff}.ult-t>b.v{color:#8fd19e}.ult-t>b.d{color:#f2a08a}
+.ult-t p{margin:5px 0 12px;font:500 14px/1.4 var(--font);color:#a9b2bf}.ult-t>div{display:flex;flex-wrap:wrap;gap:8px}
+html body #v-inicio .ult-t .btn.btn{min-height:44px!important;padding:0 16px!important;border:0!important;border-radius:11px!important;background:#f4f0e8!important;color:#14181e!important;font:700 14.5px/1 var(--font)!important;box-shadow:none!important}
+html body #v-inicio .ult-t .btn.btn.ult-n{background:#253140!important;color:#fff!important}
+#v-inicio #ultS:not([hidden])~#evS .ev-l{display:none}
 .ev-l{display:flex;align-items:center;gap:11px;width:100%;min-height:52px;margin-top:14px;padding:0;border:0;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a;background:none;color:#dfe5ec;text-align:left;font:500 15px/1.35 var(--font);cursor:pointer}
 .ev-l svg{flex:none;width:19px;height:19px;color:#8f9aa8}.ev-l span{flex:1;min-width:0}
 /* semana e missões */
@@ -19753,7 +19768,9 @@ html body #v-jogar .player .bf-p>.botface,html body:not(#_a) #v-jogar .player .b
 #v-jogar .player :is(.bf-p,.pav){box-shadow:0 0 0 2px var(--mesa,var(--bg)),0 0 0 4px transparent!important;transition:box-shadow .18s ease}
 #v-jogar .player.vez :is(.bf-p,.pav){box-shadow:0 0 0 2px var(--mesa,var(--bg)),0 0 0 4px #ff8a52!important}
 .player .captured.est{font:500 13.5px/1.25 var(--font);color:#aab4c1}
-@media(min-width:1025px) and (hover:hover){body.cockpit[data-lay=game] #plNav{display:none!important}}
+@media(min-width:1025px) and (hover:hover){body.cockpit[data-lay=game] #plNav #plAnBtn{display:none!important}
+ /* primeiro, anterior, próximo e último lance, como no Chess.com */
+ html body.cockpit[data-lay=game] #playLive #plNav{display:flex!important;margin:6px 0 0}}
 @media(min-width:1025px){
  /* mesa: tabuleiro na altura toda e, ao lado, adversário, lances e você no mesmo painel */
  html body.cockpit[data-lay=game] #v-jogar .play.lockplay{--mesa:#12161d;position:relative;display:grid!important;grid-template-columns:var(--bs) var(--pw)!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:0 24px!important;justify-content:center!important;align-items:stretch!important;height:var(--ha);margin-top:var(--mt,0px)!important}
@@ -19854,13 +19871,14 @@ html body #pResign#pResign#pResign{transition:none!important}
  #v-inicio#v-inicio .hp .hw{left:auto;right:0}
  #v-inicio#v-inicio .hp-t h2{font-size:clamp(26px,5.4cqw,38px)!important}
  #v-inicio#v-inicio .wk{grid-column:1!important;grid-row:2!important}
- #v-inicio#v-inicio .ev{grid-row:3}#v-inicio#v-inicio .ms{grid-row:3!important}
+ #v-inicio#v-inicio .ult{grid-column:1;grid-row:3}#v-inicio#v-inicio .ev{grid-column:1;grid-row:4}#v-inicio#v-inicio .ms{grid-row:3/span 2!important;align-self:start}
+ #v-inicio#v-inicio .ult[hidden]~.ev{grid-row:3}#v-inicio#v-inicio .ult[hidden]~.ev[hidden]~.ms{grid-column:1!important}
  #v-perfil{max-width:1080px;margin-inline:auto}
  #v-perfil .pv-cv{aspect-ratio:auto!important;height:168px;border-radius:16px;background:linear-gradient(100deg,#1b2a2c,#16201f 60%)}
  #v-perfil .pv-cv>.pv-bd{left:auto;right:0;width:62%;-webkit-mask:linear-gradient(90deg,#0000,#000 55%);mask:linear-gradient(90deg,#0000,#000 55%)}
  #v-perfil .pfh-av{width:104px!important;height:104px!important;font-size:38px!important}
  #v-analise:has(#anRun[hidden],#anRun:empty){max-width:1080px;margin-inline:auto}
- #v-analise #anInput:has(#anHistBox[hidden])>#anGame:not([hidden]){max-width:640px}
+ #v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:640px}
  #v-analise #anGame:has(>#anHistBox[hidden]):not(:has(>#anNov:not([hidden]))){grid-template-columns:minmax(0,1fr)!important}
  :is(#v-torneios,#v-assistir,#v-arena){max-width:1080px;margin-inline:auto}
 }
@@ -19886,6 +19904,8 @@ html body .vaS .vaF{position:absolute;right:10px;top:8px;margin:0;background:#00
 .vaNv{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);pointer-events:none}.vaNv b{background:#262e37;opacity:0;transition:opacity .22s}.vaNv b.on{opacity:.9}
 .vaGo[hidden]{display:none!important}.vaGo.vaNi{grid-template-columns:1fr 1fr 1fr 50px}.vaGo{display:grid;grid-template-columns:1.35fr .8fr 1.15fr 50px;gap:8px;padding:10px 14px 0}.vaGo .btn{justify-content:center;margin:0;height:50px;padding:0 6px;white-space:nowrap;font-size:15.5px}
 @media(prefers-reduced-motion:no-preference){html:not(.noanim) .vaC{animation:vaIn .34s cubic-bezier(.2,.8,.3,1) calc(60ms + var(--n)*28ms) backwards}}@keyframes vaIn{0%{opacity:0;transform:translateY(16px) scale(.92)}}
+@media(min-width:701px) and (min-height:521px) and (max-height:760px){html body .vaS .vaH{padding:14px 20px 12px;grid-template-columns:minmax(0,1fr) min(30%,27vh)}html body .vaS .vaM{margin-top:12px}.vaS .vaG{padding-top:10px}.vaS .vaC{height:84px;gap:5px}.vaS .vaC>svg{width:36px;height:36px}}
+.vaGo:not(.vaNi){position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom,0px));z-index:8;background:#12181f;padding-bottom:10px}
 @media(max-height:640px){.vaH{grid-template-columns:minmax(0,1fr) 38%;padding:12px 14px}.vaC{height:88px;gap:5px}.vaC>svg{width:36px;height:36px}}
 @media(max-height:600px) and (orientation:portrait){.vaC{height:70px}.vaC>svg{width:32px;height:32px}}
 @media(max-width:380px){.vaGo .btn{font-size:14px}}
@@ -20014,7 +20034,8 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
 }
 /* ===== PC: início da Análise com o exemplo grande; chave da copa visível ===== */
 @media(min-width:1100px){
- #v-analise#v-analise #anInput:has(#anHistBox[hidden])>#anGame:not([hidden]){max-width:860px}
+ #v-analise#v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:1080px}
+ #v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))) #anInput>:not(h1){max-width:860px}
  #v-analise .ul-c.ex{--b:clamp(280px,calc(100dvh - 400px),420px);gap:28px;align-items:center}
  #v-analise .ul-c.ex .ul-t b{font-size:22px;line-height:1.2}
 }
@@ -20036,6 +20057,8 @@ html body .on2-mh .on2-all{width:auto;height:30px;padding:0 4px;border:0!importa
 .on2-mg .vaIc{width:34px;height:34px;flex:none}.on2-mg .vaIc path,.on2-mg .vaIc .f-cr,.on2-mg .vaIc .f-ac,.on2-mg .vaIc .f-cz{fill:#f6eedd}.on2-mg .vaIc :is(.f-fg,.f-tj,.f-vd,.f-lx,.f-az){fill:var(--d)}
 @media(max-height:700px){.on2-mg button{height:68px;gap:4px}.on2-mg .vaIc{width:26px;height:26px}}
 .bc-profile-match{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid #ffffff1f;border-radius:12px}.bc-profile-match b{display:block}.bc-profile-match small{color:var(--mut)}
+/* PC: a tela não pula de lado quando uma aba tem rolagem e a outra não */
+@media(min-width:901px){html{scrollbar-gutter:stable}}
 </style>
 <style id="hz-an-leve">
 /* painel da análise no PC com menos coisa junta: lances sem listras, ferramentas só em ícones, menos caixas */

@@ -258,7 +258,7 @@ function ambStop(){if(!AMB.on)return;AMB.on=false;fadeTo(0,700,()=>{if(AMB.el&&!
 const ambSet=()=>{if(!AMB.el||!AMB.on)return;if(document.hidden)AMB.el.pause();else{AMB.el.play().catch(()=>{});clearInterval(AMB.fd);try{AMB.el.volume=ambVol()}catch(e){}}};
 document.addEventListener('visibilitychange',ambSet);
 function ambBtns(){$$('[data-amb]').forEach(b=>{b.classList.toggle('off',!S.set.amb);b.title=S.set.amb?'Música ligada':'Música desligada'});natSync()}
-const ambToggle=()=>{S.set.amb=!S.set.amb;save();if(S.set.amb)ambStart();else ambStop();ambBtns();toast(S.set.amb?'Música ligada':'Música desligada','Trocar faixa: Configurações › Sons e música','info')};
+const ambToggle=()=>{S.set.amb=!S.set.amb;save();if(S.set.amb)ambStart();else ambStop();ambBtns();toast(S.set.amb?'Música ligada':'Música desligada','Trocar faixa em Personalizar, aba Som','info')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-amb]'))ambToggle()});
 document.addEventListener('pointerdown',()=>{actx();preloadPack();setTimeout(ambStart,400);if(VS.pend&&performance.now()-(VS.pendAt||0)<6000){const h=VS.pend;setTimeout(()=>speak(h),150)}VS.pend=null;setTimeout(vPreload,300)},{once:true});
 
@@ -1559,8 +1559,13 @@ function wkPaint(){const el=$('#wkS');if(!el)return;const d=new Date(),dow=(d.ge
  el.innerHTML=VAR.diaH()+`<header class="tp-h"><h2>Esta semana</h2><button type="button" data-wk="ed" aria-expanded="false">${g?'Mudar meta':'Definir meta'}</button></header><div class="wk-e" hidden><p>Em quantos dias por semana você quer treinar?</p><div>${[2,3,4,5,6,7].map(v=>`<button type="button" data-wk="${v}" aria-pressed="${v===g}">${v}</button>`).join('')}</div></div><div class="wk-r" role="img" aria-label="${on} dias com treino nesta semana">${c.map(x=>`<i class="${x.y?'on':''}${x.t?' td':''}${x.f?' fu':''}"><s>${x.y?icon('check'):''}</s><u>${x.l}</u></i>`).join('')}</div><p class="wk-s"><b>${s}</b>${n>1?` ${n} dias seguidos.`:''}</p>`;
  el.onclick=e=>{const b=e.target.closest('[data-wk]');if(!b)return;snd('click');if(b.dataset.wk==='ed'){const x=el.querySelector('.wk-e'),o=x.hidden;x.hidden=!o;b.setAttribute('aria-expanded',o);return}S.gd=+b.dataset.wk;save();wkPaint()}}
 /* parte de baixo do Início: refeita quando algum dado muda; o tabuleiro do treino é mantido */
-function hmBaixo(){evPaint($('#evS'),{link:1});wkPaint();const m=$('#msS');if(m){m.innerHTML=iaFresh()?'':hmChest();m.hidden=!m.innerHTML}}
-function hzDay(){const el=$('#hzList');if(!el)return;if(!$('#tpS'))el.innerHTML='<section class="tp" id="tpS" aria-labelledby="tpT"></section><section class="ev" id="evS"></section><section class="wk" id="wkS"></section><section class="ms" id="msS"></section>';
+/* Sua última partida: posição final, resultado e os dois caminhos (revisar ou jogar de novo) */
+function ultPaint(){const el=$('#ultS');if(!el)return;const H=(S.botHist||[])[0];let fen='';if(H&&H.pgn)try{const c=new Chess();if(c.load_pgn(H.pgn))fen=c.fen()}catch(e){}
+ el.hidden=!fen;if(!fen){el._k='';return}const k=H.pgn+H.d+H.r+hmAgo(H.d);if(el._k===k)return;el._k=k;const B=botById(H.b),F=hmFilm(H),r={w:'Vitória contra',l:'Derrota para'}[H.r]||'Empate com';
+ el.innerHTML=`<header class="tp-h"><h2>Sua última partida</h2><small>${hmAgo(H.d)}</small></header><div class="ult-c"><button type="button" class="ult-b" data-u="rev" aria-label="Revisar a partida">${fenThumb(fen,'',H.c==='b')}</button><div class="ult-t"><b class="${H.r==='w'?'v':H.r==='l'?'d':''}">${r} ${esc(B.n)}</b><p>${esc(F?F.t:`Partida de ${H.n} ${H.n===1?'lance':'lances'}`)}</p><div><button type="button" class="btn" data-u="rev">Revisar</button><button type="button" class="btn ult-n" data-u="nova">${H.r==='l'?'Revanche':'Jogar de novo'}</button></div></div></div>`;
+ el.onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;if(b.dataset.u==='nova')return hmQuickGo(H.b);snd('click');AN.pending={pgn:H.pgn,you:H.c,ply:F&&F.at||0};location.hash='analise'}}
+function hmBaixo(){ultPaint();evPaint($('#evS'),{link:1});wkPaint();const m=$('#msS');if(m){m.innerHTML=iaFresh()?'':hmChest();m.hidden=!m.innerHTML}}
+function hzDay(){const el=$('#hzList');if(!el)return;if(!$('#tpS'))el.innerHTML='<section class="tp" id="tpS" aria-labelledby="tpT"></section><section class="ult" id="ultS" hidden></section><section class="ev" id="evS"></section><section class="wk" id="wkS"></section><section class="ms" id="msS"></section>';
  tpDom();tpPlan();if(TP.i<0||TP.dia!==today()){TP.dia=today();TP.in=0;const T=tpPlan(),j=T.st.findIndex(x=>!tpOk(x));tpGo(j<0?0:j).then(()=>{if(j<0)tpTudo()})}else tpMarks();hmBaixo()}
 function hzSheet(open){const w=$('#hzSheet');if(!w||w.hidden===!open)return;if(open){hzSheet.f=document.activeElement;window.hxToday&&window.hxToday();w.hidden=false;requestAnimationFrame(()=>w.classList.add('in'));w.querySelector('.hz-x').focus({preventScroll:true})}
  else{w.classList.remove('in');setTimeout(()=>{if(!w.classList.contains('in'))w.hidden=true},200);const f=hzSheet.f;if(f&&f.isConnected)f.focus({preventScroll:true});hzDay()}}
@@ -5277,7 +5282,9 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-le"><div class="xr-n" id="xLS"></div><section class="xr-s xr-lm" id="xLM" aria-label="Lances até aqui"></section></div><div class="list" id="xLive"></div>`;
  $('#xStop').onclick=()=>{const f=XL.n;XS.tok++;POOL.forEach(e=>e.cancel());xTela();xDiz(f?`Parado na partida ${f} de ${list.length}. O que ficou pronto está salvo.`:'Análise parada.')};
  const XL={n:0};window.scrollTo({top:0});
- const engs=await pool(nEng());if(!engs.length){xt('O motor não carregou. Feche e abra o app.',1);return}
+ let engs=await pool(nEng());if(!engs.length){xt('O motor não carregou. Feche e abra o app.',1);return}
+ /* partida no tabuleiro: o Raio-X espera, para não travar os lances; volta sozinho quando ela acaba ou você sai da aba Jogar */
+ engs=engs.map(E=>{const W=Object.create(E);W.search=async(f,o)=>{while(inLive()&&!dead())await sleep(400);return E.search(f,o)};return W});
  const G=[];
  for(let gi=0;gi<list.length;gi++){if(dead())return;if(gi%4===3)await bcYield();const p=list[gi];const hist=p.hist;const gid=gidOf(hist,p.H);const you=pasted||(p.H.White||'').toLowerCase()===ul?'w':'b';
   let rec=XC[gid];
@@ -9764,8 +9771,8 @@ const _r=route;route=window.route=function(){const r=_r.apply(this,arguments);co
 .on2-b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:14px;border:1px solid #ffffff0d;background:linear-gradient(180deg,#1a1d24,#14171d);box-shadow:inset 0 1px 0 #ffffff0a,0 6px 14px -10px #000;color:var(--ink);font:700 16px/1 var(--font);cursor:pointer;transition:transform .15s,border-color .15s}
 .on2-b:active{transform:scale(.985)}.on2-b:hover{border-color:#ffffff1e}
 .on2-b .i{width:20px;height:20px;color:var(--a)}
-.on2-more{display:grid;place-items:center;height:34px;border:0;background:none;color:#9097a3;cursor:pointer;width:100%}
-.on2-more .i{width:22px;height:22px;transition:transform .25s}.on2-more.op .i{transform:rotate(180deg)}
+.on2-more{display:flex;align-items:center;justify-content:center;gap:6px;font:600 13px var(--font);height:40px;border:0;background:none;color:#9097a3;cursor:pointer;width:100%}
+.on2-more .i{width:18px;height:18px;transition:transform .25s}.on2-more.op .i{transform:rotate(180deg)}
 .on2-x{display:none;gap:8px}.on2-x.op{display:grid;animation:phIn .35s cubic-bezier(.2,.7,.2,1) both}
 .on2-s{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 16px;border-radius:16px;border:1px solid #ffffff10;background:#14171d}
 .on2-s .rg{width:46px;height:46px;border-radius:50%;border:3px solid #ffffff14;border-top-color:#ff6a3d;animation:on2r 1s linear infinite}
@@ -9874,7 +9881,7 @@ function renderOn2(){const P=document.getElementById('onPane');if(!P)return;cons
   <div class="on2-mg">${VAR.ORD.slice(0,6).map(q=>`<button type="button" data-mo="${q}" style="--c:${VAR.COR[q]};--d:${VAR.DET[q]}">${VAR.ic(q)}<span>${VAR.M[q].n}</span></button>`).join('')}</div>
   <button class="on2-b" data-g="tor" style="--a:#e8c25a">${ic('trophy')}Torneios</button>
   <button class="on2-b" data-g="fr" style="--a:#3fcf7f">${ic('users')}Jogar com um amigo</button>
-  <button class="on2-more" id="on2More" aria-label="Mais opções">${ic('chevron-down')}</button>
+  <button class="on2-more" id="on2More" aria-expanded="false"><span>Sala por link, Lichess e mais</span>${ic('chevron-down')}</button>
   <div class="on2-x" id="on2X2">
    <button class="on2-b" data-g="f" style="--a:#a78bfa">${ic('link')}Sala por link</button>
    <button class="on2-b" data-g="c" style="--a:#9097a3">${ic('mail')}Por correspondência</button>
@@ -9899,7 +9906,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#on2Tc')){snd&&snd('click');tcSheet();return}
  {const g=e.target.closest('#on2Go');if(g){snd&&snd('click');search(document.getElementById('onPane'),g.dataset.va);return}}
  if(e.target.closest('#on2X')){stopSearch(true);renderOn2();return}
- if(e.target.closest('#on2More')){const b=e.target.closest('#on2More');b.classList.toggle('op');document.getElementById('on2X2').classList.toggle('op');return}
+ if(e.target.closest('#on2More')){const b=e.target.closest('#on2More');b.setAttribute('aria-expanded',b.classList.toggle('op'));document.getElementById('on2X2').classList.toggle('op');return}
  const g=e.target.closest('.on2-b[data-g]:not([data-g="va"])');if(g){snd&&snd('click');const k=g.dataset.g;stopSearch();
   if(k==='tor')location.hash='#torneios';else if(k==='fr')pmSet('fr');else if(k==='bots')pmSet('bots');else{const M=onlineModal();M&&M.go&&M.go(k)}return}
  if(e.target.closest('#startBot,#mCtaGo,#start960')){stopSearch();if(PL.net&&(PL.over||!PL.c||document.getElementById('playLive').hidden))netClose();if(PL.bot==='ghost'){ghostOff();PL.bot='lia'}}
