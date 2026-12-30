@@ -588,3 +588,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 18:44 "tela de carregamento só com o lobo é estranha; quero bem mais animada": `#bcBoot` com o cavalo do Fofo saltando pelas casas, só CSS. Entregue.
 
 - 30/12: gostou do rumo (peça + adereço); pediu emoção, personalidade e animação leve no mouse/toque. Entregue: conjunto Fofo com rosto e reação, 18 animações, luvas e modos apontados refeitos (`dev/icones-modos`).
+- 30/12 18:49 "usa ela na análise, tira o texto dos 4 motores, deixa a porcentagem; na atualização do site, outra coisa": feito; abertura com as peças caindo e saltando em onda. Entregue.
