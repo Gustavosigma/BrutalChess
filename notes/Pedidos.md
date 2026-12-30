@@ -583,3 +583,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: ícones em silhueta reprovados ("sem graça"); pediu um cenário 2D engraçado por modo, com peças de xadrez, sem mexer na demonstração. Entregue: 18 cenas em `modos/` (geradas no Figma AI, originais em `dev/art/modos`).
 - 30/12 18:33 "ficou legalzinho, só o rei estranho e a orelha do cavalo bugada; pode criar novas peças": corrigidos; Fofo e Torneio criados (`dev/pecas2d/novos.py`). Entregue.
 - 30/12 18:42 "frente da coroa difícil de ver; branco e marrom comprimido, não curti; o segundo é legal, prossegue": rei ajustado, Torneio trocado por Nobre, Fofo com mais acabamento. Entregue.
+- 30/12 18:44 "tela de carregamento só com o lobo é estranha; quero bem mais animada": `#bcBoot` com o cavalo do Fofo saltando pelas casas, só CSS. Entregue.
