@@ -554,3 +554,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: v17, selos do celular (motor leve) na mesma escala do PC (D13); "Oportunidade perdida" virou "Chance perdida", como no Chess.com, porque cortava na lista do Raio-X. Entregue.
 - 30/12 12:22 "Continua com o que falta": brilhante refeito para todos os ratings (v18, D14). Em 32 partidas nunca vistas de 1200 a 2300: certos 3 → 13 de 15, a mais 6 → 4. Nas 540 partidas dele: 17 no site, 16 no Chess.com, 14 iguais. Testes: tests/analysis/cls.test.js e bench/bribench.js. Entregue.
 - 30/12: "tô tendo que analisar tudo do zero" no celular → análises do Raio-X e da revisão sobem para a conta e abrem prontas nos outros aparelhos (NUV; teste tests/analysis/nuvem.js). Entregue.
+- 30/12: "se tem um perfil que já foi analisado em outro dispositivo, já vai puxar toda a análise" → versão para todos (xp1), conferida, em lote; análise leve do celular é trocada pela completa.
