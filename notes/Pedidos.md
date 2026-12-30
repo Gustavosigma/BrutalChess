@@ -578,3 +578,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: pegada com balanço, soltar deslizando, marcação e pré-lance. Entregue.
 - 30/12 18:23 "estragou tudo, volta o de antes, igual ao do chess.com; esse deixa como outro, muda a cara do cavalo": Suave de volta e ajustado, Entalhado separado. Entregue.
 - 30/12 (prints): tabuleiro menor no PC, engrenagem, tirar setas, Desistir discreto → feito.
+- 30/12 18:33 "ficou legalzinho, só o rei estranho e a orelha do cavalo bugada; pode criar novas peças": corrigidos; Fofo e Torneio criados (`dev/pecas2d/novos.py`). Entregue.
