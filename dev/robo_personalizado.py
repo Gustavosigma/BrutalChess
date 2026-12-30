@@ -52,15 +52,17 @@ def recorta(p,brilho):
         m=~fora(p,bg,13)
         # vão entre o braço e a cabeça: mesmo tom do fundo (esverdeado), sem ligação com a borda
         d=(np.abs(p-bg).max(2)<13)&(p[...,0]>=p[...,2]);d=np.asarray(Image.fromarray((d*255).astype('uint8')).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(7)))>0;m&=~d
-        al=np.asarray(Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.7)))/255;rgb=p.astype(float)
+        # contorno liso: tira o serrilhado do JPEG antes de suavizar a beira
+        g=np.asarray(Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.GaussianBlur(2.2)))/255.;al=np.clip((g-.5)/.3,0,1);rgb=p.astype(float)
     return Image.fromarray(np.dstack([rgb,al*255]).clip(0,255).astype('uint8'),'RGBA')
 
 P=quadros('robo_pecas.jpg')+quadros('robo_aura.jpg')
 assert len(P)==8,len(P)
 for i,p in enumerate(P):
     im=recorta(p,i>5);w,h=im.size
-    # quadro quadrado: antena no topo, cintura na base
-    al=np.asarray(im)[...,3];y0=max(0,np.flatnonzero(al[:, :].max(1)>200)[0]-14)
-    L=390;x0=(w-L)//2;q=im.crop((x0,y0,x0+L,y0+L)).resize((416,416),Image.LANCZOS)
+    # quadro pouco maior que a arte: braço e ombro só terminam na beira do retrato, nunca no meio dele
+    al=np.asarray(im)[...,3];y0=max(0,np.flatnonzero(al[:, :].max(1)>200)[0]-22)
+    # no redondo sobra uma folga dos lados; o braço erguido do estágio 0 encosta na beira direita
+    L=345 if i else 330;x0=(w-L)//2 if i else w-2-L;q=im.crop((x0,y0,x0+L,y0+L)).resize((416,416),Image.LANCZOS)
     q.save(os.path.join(R,'av',f'custom_{i}_cut.webp'),quality=90,method=6)
-    print(i,p.shape,y0)
+    print(i,p.shape,y0,x0,L)
