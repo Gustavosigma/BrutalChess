@@ -9,7 +9,7 @@ O que está aqui como "feito" está no código; o resto é projeto.
 |---|---|---|
 | Motor | Stockfish 18 WASM no aparelho (completo no PC, leve no celular) | feito |
 | Orquestrador | `evalBounded` em `dev/index.full.html`: base, aprofundar, lances-chave e 2ª opção onde ela muda o selo; o Raio-X usa a mesma função no modo rápido (`D.fast`) | feito |
-| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v18 (D12 a D14) |
+| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v19 (D12 a D15) |
 | Memória local | `EVDB` (IndexedDB `bc-evc`, versão 2) | feito |
 | Base inicial | aberturas já avaliadas, geradas por script | adiada: quase não acelera (D7) |
 | Memória compartilhada | Worker próprio + D1 | projeto (Fase 4) |
@@ -194,6 +194,13 @@ As partidas famosas entraram por último e acertaram dois detalhes (o mate no me
 **Regressão.** `tests/analysis/bench/brilhantes.json` tem 232 sacrifícios das partidas públicas, 61 deles brilhantes, sem nome de jogador. `node tests/analysis/bench/bribench.js` mostra os que ainda não batem; o teste Z3 não deixa piorar. `famosas_cc.json` guarda os selos oficiais das partidas famosas (teste Z4).
 
 **Excelente e Erro × Capivarada de 1200 para cima.** O Excelente foi medido em 3.544 melhores lances, com a segunda opção buscada. A regra atual dá F1 de 0,61; outras condições e modelos treinados ficam entre 0,56 e 0,64 em partidas não vistas, sem ganho que se sustente. Entre Erro e Capivarada, com material perdido 80% são Capivarada e sem perda 19%, como abaixo de 1200. As duas regras ficaram: o limite é a busca, não a conta.
+
+### D15. Brilhante só com duas buscas de acordo, e PC sem avaliação do motor leve (feito em 30/12, v19)
+O dono comparou o Raio-X inteiro com o Chess.com: 18 brilhantes contra 15. O falso que ele mostrou vinha do motor leve do celular, que o PC tinha baixado da nuvem e não refazia.
+- No PC, avaliação do motor leve não vale mais (`xEvGet`): a partida é refeita com o motor completo em segundo plano, começando pelas que têm brilhante.
+- Brilhante exige acordo entre a busca rápida (150 mil nós) e a funda (1,2 milhão). No Raio-X a funda roda só nas posições antes e depois dos lances marcados, e fica no lugar da rápida. Na revisão as duas já rodavam (`D.nb` guarda os recusados).
+- O celular não refaz o que veio do motor completo; se faltar a conferência, a partida fica com `lv:2` e é trocada quando a versão conferida (`xr2`) chegar.
+- Medido em 733 partidas revisadas no Chess.com (iguais/a mais/faltando): motor completo 85/12/15 para 82/9/18; motor leve 81/16/19 para 77/11/23. Nas partidas do dono, lado dele: 14/3/2 para 14/2/2. É escolha de precisão: menos brilhante falso, um pouco mais de brilhante perdido. As partidas já eram conhecidas, mas a regra não tem número ajustado nelas.
 
 ## Ordem
 

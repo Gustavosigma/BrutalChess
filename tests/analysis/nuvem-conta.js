@@ -14,7 +14,7 @@ const abre=async mob=>{const c=await b.newContext({viewport:mob?{width:360,heigh
 const K='chesscom:fulano',ate=async f=>{for(let i=0;i<100;i++){if(await f())return true;await new Promise(r=>setTimeout(r,200))}return false};
 try{
  const A=await abre(false);await A.p.fill('#xUser','Fulano');await A.p.click('#xAuto');await A.p.waitForFunction(()=>document.querySelector('#xOut .xr-h'),null,{timeout:9e4});ok('PC analisa as 3',await A.ev(`S.xs['${K}'].n`)===3);
- await A.ev('void NUV.sobe()');ok('PC sobe as 3',await ate(()=>env.DB.raw.prepare("SELECT COUNT(*) n FROM partida WHERE c LIKE 'xr1:%'").get().n===3));
+ await A.ev('void NUV.sobe()');ok('PC sobe as 3',await ate(()=>env.DB.raw.prepare("SELECT COUNT(*) n FROM partida WHERE c LIKE 'xr_:%'").get().n===3));
  const cheio=await A.ev(`JSON.stringify(S.xs['${K}'])`);
  ok('resumo menor e mais novo não apaga o maior',await A.p.evaluate(([x,K])=>{const m=__ev('mergeProg'),R=JSON.parse(x),a={xp:1,t:1,xs:{[K]:R}},b={xp:1,t:9,xs:{[K]:{...R,n:1,gids:R.gids.slice(0,1),at:R.at+9}}};return m(a,b).xs[K].n===3&&m(b,a).xs[K].n===3},[cheio,K]));
  /* o celular tinha gravado um resumo menor por cima: o PC refaz com o que já analisou */
