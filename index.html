@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="fd6d2f8c85"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="2ca6191d48"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -8431,6 +8431,19 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
  html body:not(.pm-on) .setup #puxFoot#puxFoot#puxFoot{padding:10px 0 12px!important}
  html body[data-view=jogar] .setup #pMode#pMode#pMode>button:not(.pmb){height:34px!important;font-size:13px!important}
 }
+/* ===== Torneios: botão de jogar acima da chave também no PC, histórico e chave entrando por fase ===== */
+#v-torneios #cupBox:has(.bracket:not(.ia-pv)){display:flex;flex-direction:column}
+#v-torneios #cupBox:has(.bracket:not(.ia-pv))>.row:last-child{display:contents}
+#v-torneios #cupBox .bracket:not(.ia-pv){order:2;flex:none}
+#v-torneios #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn{order:3;align-self:flex-start;margin-top:14px}
+#v-torneios #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn.pri{order:1;margin:0 0 16px}
+@media(max-width:700px){#v-torneios #cupBox:has(.bracket:not(.ia-pv))>.row:last-child>.btn.pri{align-self:stretch}}
+#v-torneios .bracket:not(.ia-pv) .bcol:nth-child(2) .bm{animation-delay:.14s}
+#v-torneios .bracket:not(.ia-pv) .bcol:nth-child(3) .bm{animation-delay:.28s}
+#v-torneios .bracket:not(.ia-pv) .bcol:nth-child(4) .bm{animation-delay:.42s}
+.ia-hist{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;font-size:var(--t-m);color:var(--tx2)}
+.ia-hist b{color:var(--tx);font-weight:600}.ia-hist .w b{color:var(--gold)}
+html body .modal #goNx{background:var(--ac-pri,#d4451f)!important;border-color:transparent!important;color:#fff!important}
 /* ===== PC: início da Análise com o exemplo grande; chave da copa visível ===== */
 @media(min-width:1100px){
  #v-analise#v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:860px}
@@ -8470,7 +8483,7 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=dbf769fa"></script>
+<script src="app.js?v=ed02d0f5"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
