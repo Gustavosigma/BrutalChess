@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="feee61e8b2"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="52e2a56fd6"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -8446,7 +8446,8 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
 }
 /* ===== PC: início da Análise com o exemplo grande; chave da copa visível ===== */
 @media(min-width:1100px){
- #v-analise#v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:860px}
+ #v-analise#v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:1080px}
+ #v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))) #anInput>:not(h1){max-width:860px}
  #v-analise .ul-c.ex{--b:clamp(280px,calc(100dvh - 400px),420px);gap:28px;align-items:center}
  #v-analise .ul-c.ex .ul-t b{font-size:22px;line-height:1.2}
 }
@@ -8468,6 +8469,8 @@ html body .on2-mh .on2-all{width:auto;height:30px;padding:0 4px;border:0!importa
 .on2-mg .vaIc{width:34px;height:34px;flex:none}.on2-mg .vaIc path,.on2-mg .vaIc .f-cr,.on2-mg .vaIc .f-ac,.on2-mg .vaIc .f-cz{fill:#f6eedd}.on2-mg .vaIc :is(.f-fg,.f-tj,.f-vd,.f-lx,.f-az){fill:var(--d)}
 @media(max-height:700px){.on2-mg button{height:68px;gap:4px}.on2-mg .vaIc{width:26px;height:26px}}
 .bc-profile-match{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid #ffffff1f;border-radius:12px}.bc-profile-match b{display:block}.bc-profile-match small{color:var(--mut)}
+/* PC: a tela não pula de lado quando uma aba tem rolagem e a outra não */
+@media(min-width:901px){html{scrollbar-gutter:stable}}
 </style>
 <style id="hz-an-leve">
 /* painel da análise no PC com menos coisa junta: lances sem listras, ferramentas só em ícones, menos caixas */
@@ -8483,7 +8486,7 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=3e41f1ba"></script>
+<script src="app.js?v=9f6d6bc6"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>

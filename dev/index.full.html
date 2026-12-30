@@ -6097,7 +6097,7 @@ function ambStop(){if(!AMB.on)return;AMB.on=false;fadeTo(0,700,()=>{if(AMB.el&&!
 const ambSet=()=>{if(!AMB.el||!AMB.on)return;if(document.hidden)AMB.el.pause();else{AMB.el.play().catch(()=>{});clearInterval(AMB.fd);try{AMB.el.volume=ambVol()}catch(e){}}};
 document.addEventListener('visibilitychange',ambSet);
 function ambBtns(){$$('[data-amb]').forEach(b=>{b.classList.toggle('off',!S.set.amb);b.title=S.set.amb?'Música ligada':'Música desligada'});natSync()}
-const ambToggle=()=>{S.set.amb=!S.set.amb;save();if(S.set.amb)ambStart();else ambStop();ambBtns();toast(S.set.amb?'Música ligada':'Música desligada','Trocar faixa: Configurações › Sons e música','info')};
+const ambToggle=()=>{S.set.amb=!S.set.amb;save();if(S.set.amb)ambStart();else ambStop();ambBtns();toast(S.set.amb?'Música ligada':'Música desligada','Trocar faixa em Personalizar, aba Som','info')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-amb]'))ambToggle()});
 document.addEventListener('pointerdown',()=>{actx();preloadPack();setTimeout(ambStart,400);if(VS.pend&&performance.now()-(VS.pendAt||0)<6000){const h=VS.pend;setTimeout(()=>speak(h),150)}VS.pend=null;setTimeout(vPreload,300)},{once:true});
 
@@ -20031,7 +20031,8 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
 }
 /* ===== PC: início da Análise com o exemplo grande; chave da copa visível ===== */
 @media(min-width:1100px){
- #v-analise#v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:860px}
+ #v-analise#v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:1080px}
+ #v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))) #anInput>:not(h1){max-width:860px}
  #v-analise .ul-c.ex{--b:clamp(280px,calc(100dvh - 400px),420px);gap:28px;align-items:center}
  #v-analise .ul-c.ex .ul-t b{font-size:22px;line-height:1.2}
 }
@@ -20053,6 +20054,8 @@ html body .on2-mh .on2-all{width:auto;height:30px;padding:0 4px;border:0!importa
 .on2-mg .vaIc{width:34px;height:34px;flex:none}.on2-mg .vaIc path,.on2-mg .vaIc .f-cr,.on2-mg .vaIc .f-ac,.on2-mg .vaIc .f-cz{fill:#f6eedd}.on2-mg .vaIc :is(.f-fg,.f-tj,.f-vd,.f-lx,.f-az){fill:var(--d)}
 @media(max-height:700px){.on2-mg button{height:68px;gap:4px}.on2-mg .vaIc{width:26px;height:26px}}
 .bc-profile-match{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid #ffffff1f;border-radius:12px}.bc-profile-match b{display:block}.bc-profile-match small{color:var(--mut)}
+/* PC: a tela não pula de lado quando uma aba tem rolagem e a outra não */
+@media(min-width:901px){html{scrollbar-gutter:stable}}
 </style>
 <style id="hz-an-leve">
 /* painel da análise no PC com menos coisa junta: lances sem listras, ferramentas só em ícones, menos caixas */
