@@ -254,3 +254,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 26/12 01:02 Desafiar amigo pelo @ nos modos
 - [x] 26/12 01:15 Fim de partida nos modos: 'Novo bot' leva a tela de bots bugada; tem que fazer sentido
 - [x] 26/12 01:19 Procurar e corrigir mais erros; pode adicionar coisas novas
+- [x] 30/12 02:24 Brilhantes: Chess.com aponta 14 na conta, site só 3 e diferentes (Raio-X reaproveitava selos de regra antiga; v14)

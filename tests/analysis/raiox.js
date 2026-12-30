@@ -26,6 +26,11 @@ const J=n=>({json:n,headers:{'access-control-allow-origin':'*'}});
   ok(n+' ícones dos lances na mesma coluna',await p.evaluate(()=>new Set([...document.querySelectorAll('.xr-l:not(.ab,.mm)>:first-child')].map(e=>Math.round(e.getBoundingClientRect().x))).size===1));
   ok(n+' dois meses e gráfico',await p.evaluate(()=>document.querySelectorAll('.xr-l.mm').length===2&&document.querySelectorAll('#xFoco .ul-g u').length===8),await p.evaluate(()=>document.querySelectorAll('.xr-l.mm').length+' '+document.querySelectorAll('#xFoco .ul-g u').length));
   const v=+await tx('#xOut [data-f=w] b');await p.click('#xOut [data-f=w]');ok(n+' filtro de vitórias',v>0&&await p.evaluate(()=>document.querySelectorAll('#xGames .avh').length)===Math.min(8,v),v);
+  /* regra antiga: partidas guardadas por outra versão do classificador são refeitas, e a conta salva pede atualização */
+  ok(n+' regra atual não pede atualização',!await tx('#xNova'));
+  await ev("Object.values(XC).forEach(g=>{g.cv=1;g.cnt={brilliant:9}});S.xray.cv=1;S.xs['chesscom:fulano'].cv=1;renderXray(S.xray)");ok(n+' regra antiga pede atualização',!!await tx('#xNova')&&!await cabe(),await cabe());
+  await p.click('#xNova');await p.waitForFunction(()=>window.__ev("S.xs['chesscom:fulano'].cv===CLSV&&!window.__xrRun"),null,{timeout:90000});await p.waitForTimeout(500);
+  ok(n+' partidas da regra antiga foram refeitas',await ev("S.xray.gids.every(g=>XC[g].cv===CLSV&&XC[g].cnt.brilliant!==9)")&&!await tx('#xNova'));
   await p.click('#xPin');ok(n+' mostrar no perfil',await ev("S.xpin==='chesscom:fulano'"));
   await p.click('#xVolta');await p.waitForTimeout(200);ok(n+' voltar mostra a conta salva',/Fulano/.test(await tx('#xAccs [data-xacc]')));ok(n+' contas cabem',!await cabe(),await cabe());
   await p.click('#xAccs [data-xacc]');await p.waitForTimeout(300);await p.click('#xGames .avh');await p.waitForFunction(()=>window.__ev('!!(AN.data)'),null,{timeout:30000});ok(n+' tocar numa partida abre a análise',await ev("!$('#anRun').hidden"));
