@@ -6290,13 +6290,15 @@ function puxNetHide(){const b=$('#puxNet');if(b)b.classList.remove('on','ok');PU
 function puxNet(){const pl=$('#playLive');const live=!!(PL.c&&!PL.over&&PL.net&&pl&&!pl.hidden);
  try{puxBarNet()}catch(e){}
  if(!live){if(PUX.shown)puxNetHide();PUX.dT=0;return}
+ /* app minimizado ou congelado: a contagem recomeça na volta, com 5 s para religar em silêncio */
+ const tk=Date.now(),parou=document.hidden||tk-(PUX.tk||tk)>4000;PUX.tk=tk;if(parou){PUX.dT=PUX.cT=PL.discT=0;if(document.hidden)return}
  const off=navigator.onLine===false,p2p=PL.net.kind==='p2p'&&typeof PL.net.open==='function';
  /* o PeerJS demora (ou nunca) a marcar a conexão como fechada quando o outro some; o estado do WebRTC avisa em ~5 s */
  const C=p2p&&NET.conn,pc=C&&C.peerConnection,ice=pc?(pc.connectionState||pc.iceConnectionState||''):'',mudo=Date.now()-(NET.rx||0),stale=/^(failed|closed)$/.test(ice)||ice==='disconnected'&&mudo>6000;
  const chDown=p2p&&(!PL.net.open()||stale),down=off||chDown;PUX.cT=chDown?(PUX.cT||Date.now()):0;
  if(down){PUX.okT=0;PUX.dT=PUX.dT||Date.now();const s=Date.now()-PUX.dT;
-  if(s>2500)puxNetShow(off?'Sem internet. Tentando reconectar…':`Reconectando com ${PL.net.opp||'o adversário'}…`);
-  if(PUX.cT&&Date.now()-PUX.cT>=25000&&PL.net.q&&puxAbortable()){puxNetHide();puxAbort('gone')}return}
+  if(s<=5000){if(PUX.shown)puxNetHide()}else puxNetShow(off?'Sem internet. Tentando reconectar…':`Reconectando com ${PL.net.opp||'o adversário'}…`);
+  if(PUX.cT&&Date.now()-PUX.cT>=30000&&PL.net.q&&puxAbortable()){puxNetHide();puxAbort('gone')}return}
  if(PUX.dT&&PUX.shown){PUX.okT=Date.now();puxNetShow('Conectado de novo',true)}PUX.dT=0;
  if(PUX.okT&&Date.now()-PUX.okT>1600){PUX.okT=0;puxNetHide()}}
 
@@ -8823,8 +8825,8 @@ var FRIG=(()=>{
   /* dar 15 segundos ao adversário (só em partida com amigo ou por link) */
   if(!PL.over&&PL.tc&&!PL.net.q&&!PL.net.arena&&!el.querySelector('#nTime')){const t=document.createElement('button');t.type='button';t.className='btn sm';t.id='nTime';t.setAttribute('aria-label','Dar 15 segundos ao adversário');t.innerHTML=`${icon('timer-reset')}<span>+15 s</span>`;const ref=el.querySelector('#nDraw');ref?ref.after(t):el.appendChild(t);t.onclick=netGift;fillIcons&&fillIcons(t)}};
  const _ns=netStart;netStart=function(){LOG.length=0;UNR=0;{const o=document.getElementById('nSheet');o&&o.remove()}PL.oflag=0;PL.discT=0;PL.discM=null;return _ns.apply(this,arguments)};
- setInterval(()=>{if(!live()||!PL.net||PL.net.kind!=='p2p'||!PL.net.open||puxAbortable())return;if(PL.net.open()){PL.discT=0;if(PL.discM){try{PL.discM.close()}catch(e){}PL.discM=null;toast('Conexão de volta',(PL.net.opp||'O adversário')+' voltou.','info')}return}
-  PL.discT=PL.discT||Date.now();if(Date.now()-PL.discT>30000&&!PL.discM){const o=esc(PL.net.opp||'O adversário');const M=modal(`<div class="big" style="font-size:24px">${o} saiu da partida</div><p class="sub">A conexão caiu há mais de 30 segundos. Você pode esperar ele voltar ou encerrar e ficar com a vitória.</p><div class="row"><button class="btn pri" style="flex:1" id="dcWin">Reivindicar vitória</button><button class="btn" style="flex:1" id="dcWait">Esperar</button></div>`);PL.discM=M;
+ setInterval(()=>{if(!live()||!PL.net||PL.net.kind!=='p2p'||!PL.net.open||puxAbortable()||document.hidden)return;if(PL.net.open()){PL.discT=0;if(PL.discM){try{PL.discM.close()}catch(e){}PL.discM=null;toast('Conexão de volta',(PL.net.opp||'O adversário')+' voltou.','info')}return}
+  PL.discT=PL.discT||Date.now();if(Date.now()-PL.discT>35000&&!PL.discM){const o=esc(PL.net.opp||'O adversário');const M=modal(`<div class="big" style="font-size:24px">${o} saiu da partida</div><p class="sub">A conexão caiu há mais de 30 segundos. Você pode esperar ele voltar ou encerrar e ficar com a vitória.</p><div class="row"><button class="btn pri" style="flex:1" id="dcWin">Reivindicar vitória</button><button class="btn" style="flex:1" id="dcWait">Esperar</button></div>`);PL.discM=M;
    M.el.querySelector('#dcWin').onclick=()=>{M.close();PL.discM=null;PL.netSt='abandon';if(!PL.over)gameOver('nwin')};M.el.querySelector('#dcWait').onclick=()=>{M.close();PL.discM=null;PL.discT=Date.now()}}},1000);
  if(/bcdbg/.test(location.search))window.__bc={an:()=>{const D=AN.data;return D&&{cls:D.cls,acc:D.acc,det:D.det&&D.det.map((d,i)=>d&&{l:+(d.l||0).toFixed(3),b:d.b,a:d.a,pt:d.pt,off:D._F&&D._F[i]&&D._F[i].off,gap:d.gap,gain:d.gain})}},pm:(m,r)=>playMove(m,r),lvT:(h,el)=>lvSay(h,el),lva:()=>({n:LVA.idx?LVA.idx.size:-1,bad:[...LVA.bad]}),lvk:(raw)=>{const o={};const add=h=>lvSplit(h).map(lvPlain).forEach(t=>{if(t&&/[a-zà-ú]/i.test(t))o[vkey(t)]=t});raw.forEach(add);const walk=x=>{if(typeof x==='string'){if(x.split(' ').length>1&&!/^[\w\/]+ [wb] /.test(x))add(x)}else if(x&&typeof x==='object')Object.values(x).forEach(walk)};walk(LESSONS);return o},lr:()=>LR,lrDone:t=>lrDone(t),lrMove:(f,t)=>lrMove(f,t),view:()=>curView,pl:()=>PL,start:o=>netStart(o),ui:()=>netUI(),send:f=>{netSend=f}};
 })();
