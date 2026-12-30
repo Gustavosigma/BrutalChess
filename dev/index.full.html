@@ -14924,7 +14924,7 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1000);
    await w.passo(i,()=>{try{snd('move')}catch(e){}});await nap(120)}
   const r=HOP===2;HOP=0;if((r||n>=TOT)&&ok())draw()}
  window.trFr=()=>{if(W2&&!HOP&&view.classList.contains('trail')&&!view.hidden)W2.amigos(amigos())};
- function show(on){view.classList.toggle('trail',on);window.scrollTo(0,0);if(on){/* desenha já no mesmo quadro: esperar o próximo mostrava a aba vazia por um instante */const d=()=>{if(view.classList.contains('trail')&&!view.hidden){try{layFit()}catch(e){}draw();return true}};d()||requestAnimationFrame(d)}else{DRAWN++;HOP=0;if(W2){W2.para();W2=null}pcBtn()}}
+ function show(on){view.classList.toggle('trail',on);window.scrollTo(0,0);if(on){/* desenha já no mesmo quadro: esperar o próximo mostrava a aba vazia por um instante */const d=()=>{if(view.classList.contains('trail')&&!view.hidden){try{layFit()}catch(e){}draw();return true}};d()||requestAnimationFrame(d)}else{DRAWN++;HOP=0;if(W2){W2.para();W2=null}pcBtn();/* com o caminho aberto o tabuleiro não tem medida */if(!view.hidden)try{layFit()}catch(e){}}}
  const tl=view.querySelector('.play .tools:not([id])');if(tl){const b=document.createElement('button');b.className='btn sm';b.id='pzToTrail';b.setAttribute('aria-label','Trilha');b.innerHTML=icon('route')+'<span>Trilha</span>';b.onclick=()=>{snd('click');show(true)};tl.insertBefore(b,tl.firstChild)}
  /* acesso no PC: cartão no topo do painel lateral (a barra .tools fica oculta no desktop) */
  const sideP=view.querySelector('.play .side');let pcB=null;if(sideP){pcB=document.createElement('button');pcB.id='pzTrailPc';pcB.type='button';pcB.onclick=()=>{snd('click');show(true);window.scrollTo(0,0)};sideP.insertBefore(pcB,sideP.firstChild)}
