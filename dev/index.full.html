@@ -10982,7 +10982,13 @@ function insTrain(){const M=S.mypz||[],pend=M.filter(p=>!p.ok).length,ok=M.lengt
  const row=k=>{const n=(S.cls&&S.cls[k])||0;return `<button class="li" type="button" data-pit="${k}"><span class="row" style="flex-wrap:nowrap">${ic(k,22)}<span><b>${CN[k]}s</b><br><span class="small mut">${n?`${n} lance${n>1?'s':''} seu${n>1?'s':''}`:'Nenhum ainda'}</span></span></span>${icon('chevron-right')}</button>`};
  R.push(row('brilliant'));if(t)R.push(row(t));
  return insCard('piTrain','brain','Treino e coleções','',`<div class="list">${R.join('')}</div>`)}
-function pfIns(){const el=$('#pfIns');if(!el)return;const X=insData();el.innerHTML=insWeek(X)+insTrend(X)+insPhase(X)+insOpen(X)+insTrain();
+/* evolução do rating de puzzles: S.prh guarda o rating depois de cada puzzle (até 200) */
+function insElo(){const H=(S.prh||[]).map(Number),t='Evolução nos puzzles';
+ if(H.length<6)return insCard('piElo','chart-line',t,'',insEmpty(`Resolva 5 puzzles para ver seu rating subir ou descer. Agora: ${Math.max(0,H.length-1)}/5.`));
+ const P=H.slice(-60),n=P.length,Wd=320,Ht=92,px=8,py=12,lo=Math.min(...P)-10,hi=Math.max(...P)+10,x=j=>px+j*(Wd-2*px)/(n-1),y=v=>py+(Ht-2*py)*(1-(v-lo)/(hi-lo));
+ const d=P[n-1]-P[0],top=Math.max(Math.round(S.prMax||0),...H),dot=(j,c)=>`<span class="ix-d${c}" style="left:${(x(j)/Wd*100).toFixed(2)}%;top:${(y(P[j])/Ht*100).toFixed(2)}%" title="${P[j]}"><i></i></span>`;
+ return insCard('piElo','chart-line',t,`${n-1} puzzles`,`<div class="ix-sw"><svg class="ix-s" viewBox="0 0 ${Wd} ${Ht}" preserveAspectRatio="none" role="img" aria-label="Rating de puzzles: de ${P[0]} para ${P[n-1]}"><polyline points="${P.map((v,j)=>`${x(j).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/></svg>${dot(n-1,' last')}</div><p class="ix-t">Hoje <b>${P[n-1]}</b> <i class="${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</i> no período · recorde <b>${top}</b></p>`)}
+function pfIns(){const el=$('#pfIns');if(!el)return;const X=insData();el.innerHTML=insWeek(X)+insElo()+insTrend(X)+insPhase(X)+insOpen(X)+insTrain();
  el.onclick=e=>{const b=e.target.closest('[data-pit]');if(!b||b.disabled)return;const k=b.dataset.pit;if(k==='mine'){snd('click');location.hash='puzzles';setTimeout(()=>{const s=$('#pzModes [data-m=mine]');if(s&&!s.classList.contains('on'))s.click()},360);return}colList(k)}}
 $('#pfReset').onclick=()=>{$('#pfConfirm').hidden=false};$('#pfNo').onclick=()=>{$('#pfConfirm').hidden=true};
 $('#pfYes').onclick=()=>{const set=S.set;S=clone(DEF);S.set=set;S.rst=Date.now();save();$('#pfConfirm').hidden=true;VIEWS.perfil.enter();hdr()};
@@ -16755,7 +16761,7 @@ setTimeout(()=>{try{if(localStorage.getItem('bc__wipenote')){localStorage.remove
   if(!activity){activity=document.createElement('section');activity.id='pfActivity';activity.className='card pfsec';activity.innerHTML='<div class="pfsec-h"><h2><svg class="i" data-i="activity"></svg>Publicações recentes</h2></div><form class="sc-cmp" id="pfPostForm"><textarea maxlength="140" rows="2" aria-label="Nova publicação" placeholder="Conte algo para seus amigos…"></textarea><button class="btn pri" type="submit">Publicar</button></form><div id="pfActivityList"></div>';activity.querySelector("form").onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,t=f.querySelector("textarea"),b=f.querySelector("button");if(!t.value.trim()||!window.socProfilePost)return;b.disabled=true;try{if(await window.socProfilePost(t.value))t.value=""}finally{b.disabled=false}};const g=document.getElementById('pfAll');if(g)g.after(activity);else view.querySelector('.pfgrid')?.append(activity)}
   const fill=()=>{const out=document.getElementById('pfActivityList');if(out&&window.socProfileRefresh)return window.socProfileRefresh();if(out)out.innerHTML='<p class="mut small">Suas publicações aparecem aqui.</p>'};
   fill();
-  nav.onclick=e=>{const b=e.target.closest('[data-pf]');if(!b)return;const k=b.dataset.pf;nav.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-current',x===b?'true':'false'));if(k==='posts'){window.socProfileOpen?.();fill()}showTab(k)};
+  nav.onclick=e=>{const b=e.target.closest('[data-pf]');if(!b)return;const k=b.dataset.pf;nav.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-current',x===b?'true':'false'));if(k==='posts'){window.socProfileOpen?.();fill()}showTab(k);nav.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
  }
  window.pfTab=k=>{if(k==='posts')window.socProfileOpen?.();showTab(k)};
  const openTabs=()=>requestAnimationFrame(()=>{profileTabs();tagTabs();showTab('overview');pvFriends();setTimeout(tagTabs,60)});
@@ -17998,7 +18004,7 @@ html body .mux-pan.mux-pan.sheet.sheet #tcTabs#tcTabs button.on{background:#fff!
 #v-perfil[data-tab] .pfgrid .card{break-inside:avoid;display:none;margin:0 0 26px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 #v-perfil[data-tab=games] .pfgrid .card[data-g=games],
 #v-perfil[data-tab=account] .pfgrid .card[data-g=account],
-#v-perfil[data-tab=stats] .pfgrid .card:is([data-g=stats],#piWeek,#piTrend,#piOpen,#piPhase,#piTrain),
+#v-perfil[data-tab=stats] .pfgrid .card:is([data-g=stats],#piWeek,#piElo,#piTrend,#piOpen,#piPhase,#piTrain),
 #v-perfil[data-tab=posts] .pfgrid .card[data-g=posts],
 #v-perfil[data-tab=awards] .pfgrid .card[data-g=awards]{display:block}
 #v-perfil:is([data-tab=posts],[data-tab=awards],[data-tab=games]) .pfgrid{columns:1}
