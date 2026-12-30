@@ -278,4 +278,8 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Aba Jogar: botões de lance no PC, janela dos modos cortada, seta sem nome na aba Online
 - [x] 30/12: partida travava com Raio-X rodando → Raio-X pausa durante a partida.
 - [x] 30/12 Início: cartão "Sua última partida" (revisar/revanche) e fim do buraco no PC; comparada com Chess.com.
+<<<<<<< HEAD
+- [x] 30/12 Análise PC: Raio-X em andamento ocupa as duas colunas (com "Seus lances até aqui").
+=======
 - [x] 30/12 Arena Arcade: minigame travava ao trocar de tela, partida velha mexia na nova; teclado no PC (thread Arcade)
+>>>>>>> origin/main
