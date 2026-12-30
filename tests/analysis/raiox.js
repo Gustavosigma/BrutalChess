@@ -31,6 +31,11 @@ const J=n=>({json:n,headers:{'access-control-allow-origin':'*'}});
   await ev("Object.values(XC).forEach(g=>{g.cv=1;g.cnt={brilliant:9}});S.xray.cv=1;S.xs['chesscom:fulano'].cv=1;renderXray(S.xray)");ok(n+' regra antiga pede atualização',!!await tx('#xNova')&&!await cabe(),await cabe());
   await p.click('#xNova');await p.waitForFunction(()=>window.__ev("S.xs['chesscom:fulano'].cv===CLSV&&!window.__xrRun"),null,{timeout:90000});await p.waitForTimeout(500);
   ok(n+' partidas da regra antiga foram refeitas',await ev("S.xray.gids.every(g=>XC[g].cv===CLSV&&XC[g].cnt.brilliant!==9)")&&!await tx('#xNova'));
+  /* abrir uma partida do Raio-X não analisa de novo: usa o que foi guardado, e dá para aprofundar */
+  ok(n+' 50 é o padrão',await ev("XS.n===50"));await p.selectOption('#xQtd','0').catch(()=>ev("$('#xQtd').value='0',$('#xQtd').onchange({target:$('#xQtd')})"));ok(n+' opção todas',await ev("XS.n===XALL&&S.xqtd===0"));await ev("$('#xQtd').value='50',$('#xQtd').onchange({target:$('#xQtd')})");
+  await p.click('#xGames [data-hg]');await p.waitForFunction(()=>window.__ev("AN.data&&AN.data.done"),null,{timeout:8000});await p.waitForTimeout(300);ok(n+' abre com a análise do Raio-X',await ev("!!AN.data.raiox&&AN.data.evs.length===AN.data.fens.length")&&!!await tx('#anDeep'),await ev("AN.data.eng"));
+  await p.click('#anDeep');await p.waitForFunction(()=>window.__ev("AN.data&&AN.data.done&&!AN.data.raiox"),null,{timeout:90000});ok(n+' aprofundar roda a análise completa',!await tx('#anDeep'));
+  await p.click('#anNew').catch(()=>ev("$('#anNew').click()"));await ev("setSeg('#anMode','m','prof');$('#anProf').hidden=false;$('#anGame').hidden=true;renderXray(S.xray)");await p.waitForTimeout(300);
   await p.click('#xPin');ok(n+' mostrar no perfil',await ev("S.xpin==='chesscom:fulano'"));
   await p.click('#xVolta');await p.waitForTimeout(200);ok(n+' voltar mostra a conta salva',/Fulano/.test(await tx('#xAccs [data-xacc]')));ok(n+' contas cabem',!await cabe(),await cabe());
   await p.click('#xAccs [data-xacc]');await p.waitForTimeout(300);await p.click('#xGames .avh');await p.waitForFunction(()=>window.__ev('!!(AN.data)'),null,{timeout:30000});ok(n+' tocar numa partida abre a análise',await ev("!$('#anRun').hidden"));

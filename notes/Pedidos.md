@@ -533,11 +533,10 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: Névoa/recarregar e pré-lance corrigidos e publicados.
 - 30/12 — "site de PC muito feio; tela dos bots grande e apertada; tabuleiro aumenta e diminui" → Online/Amigos usam o tabuleiro da aba Bots; capa do bot baixa e 5 por linha.
 - 30/12: folha dos modos, "Com amigo" virou "Convidar": lista de amigos e @nick, envia o desafio no app; link fica como opção.
-<<<<<<< HEAD
 - 30/12 fim de partida (medalhas animadas) e painel da análise mais leve no PC: entregue
-=======
 - 30/12 — "site no PC feio e incompleto" → Análise (início) e Torneios ajustados.
+- 30/12: conexão online refeita: uma só rotina religa (`p2pHeal`), partida guardada em `bc_live` com lances, modo, relógio e o mesmo id, volta mesmo se os dois recarregarem. Teste com WebRTC real: tests/partida/conexao.js.
 - 30/12 — "bugs ao trocar aba; 960 e outros modos feio; treinador e professor para o Perfil" → feito.
 - 30/12: movimento firme das peças (Aparência > Jogo > Pegada da peça). Entregue.
->>>>>>> origin/main
 - 30/12: revisão adiantada (PRE em dev/index.full.html) entregue; teste tests/partida/previa.js
+- 30/12: Raio-X guarda partidas e avaliações em IndexedDB `bc-xr`, sem teto; seletor de quantidade; abrir partida usa a análise do Raio-X.
