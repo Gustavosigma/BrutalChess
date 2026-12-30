@@ -537,5 +537,6 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 fim de partida (medalhas animadas) e painel da análise mais leve no PC: entregue
 =======
 - 30/12 — "site no PC feio e incompleto" → Análise (início) e Torneios ajustados.
+- 30/12 — "bugs ao trocar aba; 960 e outros modos feio; treinador e professor para o Perfil" → feito.
 - 30/12: movimento firme das peças (Aparência > Jogo > Pegada da peça). Entregue.
 >>>>>>> origin/main
