@@ -583,9 +583,12 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: ícones em silhueta reprovados ("sem graça"); pediu um cenário 2D engraçado por modo, com peças de xadrez, sem mexer na demonstração. Entregue: 18 cenas em `modos/` (geradas no Figma AI, originais em `dev/art/modos`).
 - 30/12 18:33 "ficou legalzinho, só o rei estranho e a orelha do cavalo bugada; pode criar novas peças": corrigidos; Fofo e Torneio criados (`dev/pecas2d/novos.py`). Entregue.
 - 30/12 18:42 "frente da coroa difícil de ver; branco e marrom comprimido, não curti; o segundo é legal, prossegue": rei ajustado, Torneio trocado por Nobre, Fofo com mais acabamento. Entregue.
+- 30/12 18:45 "mesmo cenário, mesma fonte; tenha criatividade": cartaz refeito com sete cenas em SVG (`CENAS`), uma por sentido da frase, e fonte Big Shoulders. Entregue.
 
 - 30/12: cenas do Figma AI reprovadas ("lixo", "cenário bizarro"); quer pequeno, só a peça com um disfarce simples. Entregue: peça do Suave + adereço do Noto Emoji, sem IA (`dev/icones-modos`).
 - 30/12 18:44 "tela de carregamento só com o lobo é estranha; quero bem mais animada": `#bcBoot` com o cavalo do Fofo saltando pelas casas, só CSS. Entregue.
+
+- 30/12: gostou do rumo (peça + adereço); pediu emoção, personalidade e animação leve no mouse/toque. Entregue: conjunto Fofo com rosto e reação, 18 animações, luvas e modos apontados refeitos (`dev/icones-modos`).
 - 30/12 18:49 "usa ela na análise, tira o texto dos 4 motores, deixa a porcentagem; na atualização do site, outra coisa": feito; abertura com as peças caindo e saltando em onda. Entregue.
 - 30/12 18:53 "orelha sem sombra, traço do rei muito grosso, volta o branco e azul, odiei o branco e marrom, crie novos": feito; conjunto novo Cereja. Entregue.
 - 30/12 18:56 porcentagem e total do Raio-X: a porcentagem é a precisão média (agora escrito); as 5 a mais eram partidas com menos de 3 lances de cada lado, que agora ficam fora desde a leitura.
