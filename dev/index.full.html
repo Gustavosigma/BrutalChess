@@ -14924,12 +14924,12 @@ setInterval(()=>{try{p2pHeal(false)}catch(e){}},1000);
    await w.passo(i,()=>{try{snd('move')}catch(e){}});await nap(120)}
   const r=HOP===2;HOP=0;if((r||n>=TOT)&&ok())draw()}
  window.trFr=()=>{if(W2&&!HOP&&view.classList.contains('trail')&&!view.hidden)W2.amigos(amigos())};
- function show(on){view.classList.toggle('trail',on);window.scrollTo(0,0);if(on)requestAnimationFrame(()=>{if(view.classList.contains('trail')&&!view.hidden)draw()});else{DRAWN++;HOP=0;if(W2){W2.para();W2=null}pcBtn()}}
+ function show(on){view.classList.toggle('trail',on);window.scrollTo(0,0);if(on){/* desenha já no mesmo quadro: esperar o próximo mostrava a aba vazia por um instante */const d=()=>{if(view.classList.contains('trail')&&!view.hidden){try{layFit()}catch(e){}draw();return true}};d()||requestAnimationFrame(d)}else{DRAWN++;HOP=0;if(W2){W2.para();W2=null}pcBtn()}}
  const tl=view.querySelector('.play .tools:not([id])');if(tl){const b=document.createElement('button');b.className='btn sm';b.id='pzToTrail';b.setAttribute('aria-label','Trilha');b.innerHTML=icon('route')+'<span>Trilha</span>';b.onclick=()=>{snd('click');show(true)};tl.insertBefore(b,tl.firstChild)}
  /* acesso no PC: cartão no topo do painel lateral (a barra .tools fica oculta no desktop) */
  const sideP=view.querySelector('.play .side');let pcB=null;if(sideP){pcB=document.createElement('button');pcB.id='pzTrailPc';pcB.type='button';pcB.onclick=()=>{snd('click');show(true);window.scrollTo(0,0)};sideP.insertBefore(pcB,sideP.firstChild)}
  function pcBtn(){if(!pcB)return;const n=S.ps||0;pcB.innerHTML=`<span class="ic">${icon('route')}</span><span class="tx"><b>Trilha</b><small>${pzFase(n).txt}</small></span><span class="ar">${icon('chevron-right')}</span>`}pcBtn();
- let lh='';const chk=()=>{const h=location.hash.replace('#','');if(h==='puzzles'&&lh!=='puzzles')show(innerWidth<981);lh=h};addEventListener('hashchange',chk);setTimeout(chk,300);
+ let lh='';const chk=()=>{const h=location.hash.replace('#','');if(h==='puzzles'&&lh!=='puzzles')show(innerWidth<981);lh=h};addEventListener('hashchange',chk);setTimeout(chk,location.hash==='#puzzles'?0:300);
  let rz=0;const trailResize=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view.classList.contains('trail')&&!view.hidden){if(HOP)HOP=2;else draw()}},120)};addEventListener('resize',trailResize,{passive:true});window.visualViewport?.addEventListener('resize',trailResize,{passive:true});/* o topo e a barra de baixo mudam de altura depois do primeiro desenho */if(window.ResizeObserver){const ro=new ResizeObserver(trailResize);document.querySelectorAll('#bar,header').forEach(e=>ro.observe(e))}
 })();
 /* ===== /pz_trail ===== */
@@ -16488,12 +16488,14 @@ function place(){const v=V();if(!v)return;const t=document.getElementById('pcTop
  if(DK.matches){const m=side.querySelector('#pzModes');m.after(t);t.after(H);H.after(s);side.appendChild(a)}else{col.prepend(t);bw.before(H);bw.after(s);s.after(a)}}
 DK.addEventListener&&DK.addEventListener('change',()=>{place();act(mode0());stats();fit()});
 /* tabuleiro grande no PC: ocupa a altura útil, painel fixo à direita */
+/* distância até o topo da página sem contar animação de entrada: medir no meio dela fazia o tabuleiro nascer menor e crescer depois */
+const topo=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop+(e.clientTop||0);return y};
 function fit(){const v=V();if(!v)return;const play=v.querySelector('.play');if(!play)return;const P=play.style;
- {const c0=play.firstElementChild;if(c0){if(!DK.matches&&!v.hidden&&!v.classList.contains('trail')&&document.body.classList.contains('pzcc')){const bar=document.getElementById('bar'),bh=bar&&getComputedStyle(bar).display!=='none'?bar.offsetHeight:0;c0.style.minHeight=Math.max(0,Math.floor(innerHeight-(c0.getBoundingClientRect().top+scrollY)-bh-8))+'px'}else c0.style.minHeight=''}}
+ {const c0=play.firstElementChild;if(c0){if(!DK.matches&&!v.hidden&&!v.classList.contains('trail')&&document.body.classList.contains('pzcc')){const bar=document.getElementById('bar'),bh=bar&&getComputedStyle(bar).display!=='none'?bar.offsetHeight:0;c0.style.minHeight=Math.max(0,Math.floor(innerHeight-topo(c0)-bh-8))+'px'}else c0.style.minHeight=''}}
  if(!DK.matches||v.hidden||v.classList.contains('trail')||!document.body.classList.contains('pzcc')){P.removeProperty('--bw');P.removeProperty('--pcw');P.removeProperty('--sh');return}
  const main=document.querySelector('main');if(!main)return;const cs=getComputedStyle(main),cw=main.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
  const sw=Math.round(Math.max(300,Math.min(372,cw*.32))),col=play.firstElementChild,bwEl=col&&col.querySelector('.boardwrap');if(!bwEl)return;
- const other=Math.max(0,col.offsetHeight-bwEl.offsetHeight),top=play.getBoundingClientRect().top+scrollY;
+ const other=Math.max(0,col.offsetHeight-bwEl.offsetHeight),top=topo(play);
  const bs=Math.floor(Math.max(300,Math.min(cw-sw-20,innerHeight-top-34-other,820)));
  P.setProperty('--bw',bs+'px');P.setProperty('--pcw',sw+'px');P.setProperty('--sh',(bs+other)+'px')}
 let fitR=0;addEventListener('resize',()=>{cancelAnimationFrame(fitR);fitR=requestAnimationFrame(fit)});
@@ -16593,7 +16595,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#pcAct [data-pc]
  if(e.target.closest('#pzModes button'))setTimeout(()=>{syncMode();act(mode0());fit();if(document.body.classList.contains('pcopt'))document.body.classList.remove('pcopt')},0);
  else if(document.body.classList.contains('pcopt')&&!e.target.closest('#v-puzzles .side'))document.body.classList.remove('pcopt')},true);
 document.addEventListener('keydown',e=>{if(curView!=='puzzles'||!PS.rev||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight')setTimeout(()=>{if(PS.done)act('done')},0)});
-{const _r=route;route=window.route=function(){const r=_r.apply(this,arguments);const on=location.hash.slice(1)==='puzzles';document.body.classList.toggle('pzcc',on);syncMode();if(!on){document.body.classList.remove('pcopt');fit()}else setTimeout(()=>{build();stats();fit()},0);return r}}
+{const _r=route;route=window.route=function(){const r=_r.apply(this,arguments);const on=location.hash.slice(1)==='puzzles';document.body.classList.toggle('pzcc',on);syncMode();if(!on){document.body.classList.remove('pcopt');fit()}else{const p=()=>{build();stats();fit()};p();setTimeout(p,0)}return r}}
 if(location.hash.slice(1)==='puzzles'){document.body.classList.add('pzcc');setTimeout(()=>{build();stats();fit()},0)}
 {const v=V();if(v&&window.MutationObserver)new MutationObserver(()=>fit()).observe(v,{attributes:true,attributeFilter:['class','hidden']})}
 })();
@@ -20398,6 +20400,8 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach
 }
 </style>
 <style id="hz-puzzles-30">
+/* abre parada: o tabuleiro não desliza nem escurece ao entrar na aba */
+html #v-puzzles.venter.venter,html #v-puzzles.venter.venter>*{animation:none!important}
 /* Puzzles 30/12: corrida com três tipos, dificuldade e painel do PC sem cortes */
 #pzOver .rsh h2{justify-content:center;margin:2px 0 14px}.rsh-m{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:6px}
 .rsh-m button{display:grid;gap:6px;align-content:center;min-height:62px;padding:8px 4px;border:0;border-radius:10px;background:#ffffff0d;color:#dfe5ec;cursor:pointer;font:600 14px/1.1 var(--font)}
