@@ -9774,12 +9774,11 @@ function renderOn2(){const P=document.getElementById('onPane');if(!P)return;cons
  <button class="on2-tc" id="on2Tc" style="--a:${c[2]}"><svg class="i tci" data-i="${c[1]}"></svg><span class="sp">${lab(TCV)}</span><svg class="i cv" data-i="chevron-down"></svg></button>
  <div id="on2Box"><button id="on2Go">Começar partida</button></div>
  <div class="on2-l">
-  <button class="on2-b" data-g="va" style="--a:#e8834a">${ic('shuffle')}960 e outros modos</button>
-  ${trOnRow()}
+  <div class="on2-mh"><h3>Modos de jogo</h3><button type="button" class="on2-b on2-all" data-g="va">Ver os ${VAR.ORD.length}</button></div>
+  <div class="on2-mg">${VAR.ORD.slice(0,6).map(q=>`<button type="button" data-mo="${q}" style="--c:${VAR.COR[q]};--d:${VAR.DET[q]}">${VAR.ic(q)}<span>${VAR.M[q].n}</span></button>`).join('')}</div>
   <button class="on2-b" data-g="tor" style="--a:#e8c25a">${ic('trophy')}Torneios</button>
   <button class="on2-b" data-g="fr" style="--a:#3fcf7f">${ic('users')}Jogar com um amigo</button>
-  <button class="on2-b" data-g="bots" style="--a:#5b9cff">${ic('bot')}Jogar com bots</button>
-  <button class="on2-more" id="on2More" aria-label="Mais modos">${ic('chevron-down')}</button>
+  <button class="on2-more" id="on2More" aria-label="Mais opções">${ic('chevron-down')}</button>
   <div class="on2-x" id="on2X2">
    <button class="on2-b" data-g="f" style="--a:#a78bfa">${ic('link')}Sala por link</button>
    <button class="on2-b" data-g="c" style="--a:#9097a3">${ic('mail')}Por correspondência</button>
@@ -9998,6 +9997,7 @@ VAR.folha=function(q){let k=VAR.ORD.includes(q)?q:VAR.ORD.includes(S.vaU)?S.vaU:
   if(go){snd('click');const va=k;S.vaU=va;save();M.close();if(PL.c&&!PL.over&&!$('#playLive').hidden){toast('Termine a partida atual','Depois comece '+VAR.M[va].n,'info');return}/* a busca e o convite moram na tela Jogar: sai da partida encerrada e vai para lá */const longe=curView!=='jogar';if(longe)location.hash='jogar';setTimeout(()=>{if(!$('#playLive').hidden){PL.lastGO=null;goNew()}{document.body.classList.remove('phub');window.pmSet&&pmSet('on');if(go.dataset.go==='sala')VAR.amigo(va);else window.on2Va&&on2Va(va)}},longe?250:30);return}
   if(!b)return;if(b.dataset.va!=='?'){if(b.dataset.va!==k){snd('click');pinta(b.dataset.va,1)}return}
   const L=VAR.ORD,i0=L.indexOf(k),alvo=(i0+1+Math.random()*(L.length-1)|0)%L.length,N=L.length+((alvo-i0+L.length)%L.length);if(!VAR.calmo()){gira=1;for(let i=1;i<N;i++){pinta(L[(i0+i)%L.length]);snd('tick');await vEsp(55+i*i*1.3);if(!el.isConnected)return}gira=0}snd('pop');pinta(L[alvo],1)});return M};
+document.addEventListener('click',e=>{const t=e.target.closest('.on2-mg [data-mo]');if(t){snd&&snd('click');VAR.folha(t.dataset.mo)}});
 document.addEventListener('click',e=>{if(e.target.closest('.on2-b[data-g="va"]')){snd&&snd('click');VAR.folha()}});
 /* por que esse lance não sai: cada modo proíbe coisas que o xadrez comum permite */
 VAR.pqT=0;VAR.porque=(f,t)=>{const g=PL.c;if(!g||!g.va||g.semXeque||PL.over||PL.vi!=null||!g.pronto()||g.turn()!==PL.you&&!(PL.local&&!PL.net))return false;const L=g.moves({verbose:true}),de=L.filter(m=>m.from===f);if(t&&de.some(m=>m.to===t))return false;const p=bPlay.P[f];if(!p||p[0]!==g.turn())return false;let a='',b='',M=[];
@@ -10711,7 +10711,7 @@ setTimeout(()=>{try{if(localStorage.getItem('bc__wipenote')){localStorage.remove
  function profileTabs(){
   const view=document.getElementById('v-perfil'),head=document.getElementById('pfHead');if(!view||!head)return;
   let nav=document.getElementById('pfNav');
-  if(!nav){nav=document.createElement('nav');nav.id='pfNav';nav.setAttribute('aria-label','Seções do perfil');nav.innerHTML='<button data-pf="overview" aria-current="true">Visão geral</button><button data-pf="games">Partidas</button><button data-pf="stats">Estatísticas</button><button data-pf="awards">Conquistas</button><button data-pf="posts">Publicações</button><button data-pf="account">Conta</button>';head.after(nav)}
+  if(!nav){nav=document.createElement('nav');nav.id='pfNav';nav.setAttribute('aria-label','Seções do perfil');nav.innerHTML='<button data-pf="overview" aria-current="true">Visão geral</button><button data-pf="games">Partidas</button><button data-pf="stats">Estatísticas</button><button data-pf="awards">Conquistas</button><button data-pf="posts">Publicações</button><button data-pf="coach">Treinador</button><button data-pf="account">Conta</button>';head.after(nav)}
   let activity=document.getElementById('pfActivity');
   if(!activity){activity=document.createElement('section');activity.id='pfActivity';activity.className='card pfsec';activity.innerHTML='<div class="pfsec-h"><h2><svg class="i" data-i="activity"></svg>Publicações recentes</h2></div><form class="sc-cmp" id="pfPostForm"><textarea maxlength="140" rows="2" aria-label="Nova publicação" placeholder="Conte algo para seus amigos…"></textarea><button class="btn pri" type="submit">Publicar</button></form><div id="pfActivityList"></div>';activity.querySelector("form").onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,t=f.querySelector("textarea"),b=f.querySelector("button");if(!t.value.trim()||!window.socProfilePost)return;b.disabled=true;try{if(await window.socProfilePost(t.value))t.value=""}finally{b.disabled=false}};const g=document.getElementById('pfAll');if(g)g.after(activity);else view.querySelector('.pfgrid')?.append(activity)}
   const fill=()=>{const out=document.getElementById('pfActivityList');if(out&&window.socProfileRefresh)return window.socProfileRefresh();if(out)out.innerHTML='<p class="mut small">Suas publicações aparecem aqui.</p>'};
@@ -11266,7 +11266,8 @@ function trPick(where){const net=where==='online';let cur=TR.id,cat='Treinadores
   else if(b){if(cur!==b.dataset.id){cur=b.dataset.id;snd('pop');show()}}
   else if(e.target.closest('[data-off]')){S.set.coNet=false;save();snd('click');M.close();trApply()}
   else if(e.target.closest('[data-ok]')){if(net)S.set.coNet=true;const ch=S.coach!==cur;S.coach=cur;save();snd('click');M.close();if(ch)trChanged();else trApply()}})}
-function trChanged(){rvHush();trApply();if(curView==='analise'&&AN.data&&AN.data.done&&!AN.var&&!AN.retry&&!$('#anRun').classList.contains('rvsum')){RV.ph={};RV.said=new Set();anShow()}
+window.trNome=()=>TR.name;
+function trChanged(){rvHush();trApply();window.bcProfileCoach&&bcProfileCoach();if(curView==='analise'&&AN.data&&AN.data.done&&!AN.var&&!AN.retry&&!$('#anRun').classList.contains('rvsum')){RV.ph={};RV.said=new Set();anShow()}
  else if(curView==='puzzles'&&PS.c&&!PS.done)trBub(TRC[TR.id][2],'h')}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-coach],#anCoach>img,#anCoach>.frig,#pcTop .av');if(!t)return;snd('click');trPick(t.dataset.coach||'')});
 
