@@ -572,3 +572,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 16:23 "13.Bh6 é brilhante no Chess.com e sumiu daqui; não é para forçar 15, tem que ser a análise real": a busca funda da v19 tirava brilhante certo. Na v20 (PR 187) ela só tira quando o lance perde de verdade. Conferido no PC do dono, 539 partidas: 16 brilhantes, 13 iguais, 3 a mais, 3 faltando. Entregue.
 - 30/12: Início → cartaz liso com uma peça, 22 frases reais com autor (saíram as inventadas), PC em duas colunas alinhadas.
 - 30/12: pegada com balanço, soltar deslizando, marcação e pré-lance. Entregue.
+- 30/12 (prints): tabuleiro menor no PC, engrenagem, tirar setas, Desistir discreto → feito.
