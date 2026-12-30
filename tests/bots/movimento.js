@@ -11,6 +11,8 @@ const ok=(n,c,x='')=>{if(!c)falhas++;console.log(c?'PASS':'FAIL',n,c?'':x)};
   const fim=()=>espera(()=>{const i=document.querySelector('#botStage .ac img');return !document.querySelector('.bl-cv')&&i&&i.complete&&i.naturalWidth&&getComputedStyle(i).visibility==='visible'});
   for(const id of ['l_einstein','l_morphy','m_atlas']){await p.evaluate(()=>{__cv=0});await ev(`muxPick('${id}')`);await espera(id=>document.querySelector('#botStage .bh')?.dataset.id===id,id);
    if(mov)ok(`${rot} ${id} se mexe`,await espera(()=>__cv>0));else await p.waitForTimeout(500);ok(`${rot} ${id} termina com o retrato à vista`,await fim());if(!mov)ok(rot+' '+id+' só troca o rosto',await p.evaluate(()=>!__cv))}
+  if(mov){await ev("muxPick('kenji')");await p.waitForTimeout(3600);await p.evaluate(()=>{__cv=0});const q=await p.evaluate(()=>{const r=document.querySelector('#botStage .bh-p').getBoundingClientRect();return [r.x,r.y]});await p.mouse.move(q[0]+150,q[1]+150);await p.mouse.move(q[0]+160,q[1]+180);
+   ok(rot+' olhos seguem o ponteiro',await espera(()=>__cv>0));ok(rot+' e voltam ao repouso',await fim())}
   /* trocar rápido não deixa canvas perdido */
   for(const id of ['lia','kenji','c_denis','nina'])await ev(`muxPick('${id}')`),await p.waitForTimeout(70);await p.waitForTimeout(500);ok(rot+' troca rápida termina limpa',await fim());
   await ev("muxPick('custom')");await espera(()=>document.querySelector('#muxCr'));for(const v of [300,900,1700,2400,3000])await p.evaluate(v=>{const r=document.querySelector('#muxCr');r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}))},v),await p.waitForTimeout(60);

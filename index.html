@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="8cc0ed6f1c"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="acc246c474"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -8487,6 +8487,13 @@ html body .on2-mh .on2-all{width:auto;height:30px;padding:0 4px;border:0!importa
 .mux-ab select:focus-visible{outline:2px solid #fff;outline-offset:2px}.mux-ab small{display:block;margin-top:7px;font:500 13.5px/1.35 var(--font);color:#b9c3cf}.mux-ab small[hidden]{display:none}
 /* PC: a tela não pula de lado quando uma aba tem rolagem e a outra não */
 @media(min-width:901px){html{scrollbar-gutter:stable}}
+/* retrato da capa: dá para tocar */
+.bh button.bh-p{display:block;margin:0;padding:0;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.bh button.bh-p:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.bh .bh-say{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.bh.cus .bh-say{overflow:visible;display:block}.bh:not(.cus) .bh-say{border-radius:0}
+@media(min-width:901px){html body .setup .bh:not(.cus) .bh-say{min-height:calc(2.7em + 3px)}}
+@media(max-width:700px){html body .bh:not(.cus) .bh-b{min-height:108px!important}}
+@media(min-width:901px) and (min-height:760px){html body .setup .bh .bh-cv.bh-cv{height:116px;grid-template-columns:100px minmax(0,1fr)}html body .setup .bh .bh-p.bh-p{width:100px;height:100px}}
 </style>
 <style id="hz-an-leve">
 html body #anRun :is(#anTop,#anBot){display:flex;align-items:center}html body #anRun .an-ck{margin-left:auto;padding:5px 10px;border-radius:7px;background:#1a1f28;color:#aab2c0;font:700 16px/1 var(--font);font-variant-numeric:tabular-nums;white-space:nowrap}html body #anRun .an-ck.vez{background:#eef1f5;color:#14171d}@media(max-width:900px){html body #anRun :is(#anTop,#anBot):has(.an-ck) .nm small{display:none}html body #anRun :is(#anTop,#anBot) .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body #anRun .an-ck{font-size:14px;padding:4px 7px;margin-left:8px}}
@@ -8525,7 +8532,7 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=2eb9f326"></script>
+<script src="app.js?v=823393bb"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>

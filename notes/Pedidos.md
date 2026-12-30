@@ -558,3 +558,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: "se tem um perfil que já foi analisado em outro dispositivo, já vai puxar toda a análise" → versão para todos (xp1), conferida, em lote; análise leve do celular é trocada pela completa.
 - 30/12: "no celular mostra menos partidas que no PC" → mergeProg de S.xs, xJunta, xTraz (teste tests/analysis/nuvem-conta.js).
 - 30/12: "meu celular ainda não tá puxando" → PC dele estava sem login (só ia a versão para todos, que esperava 1 h de conferência) e a conferência recusava partidas analisadas antes de o livro carregar. Celular agora usa na hora, como provisória.
+- 30/12 14:16 bots "parece papel": `BOTM` refeito, só o rosto se mexe; toque muda fala e expressão. Entregue.
