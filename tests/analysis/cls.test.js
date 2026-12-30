@@ -124,5 +124,9 @@ const TE=(l2,l3)=>[{e:{cp:50},best:'a1a2',lines:[{e:{cp:50},pv:['a1a2']},{e:{cp:
  const r='4k3/8/3r4/8/8/8/4P3/3QK3 w - - 0 1',Q=play(['Qd5'],r),H=A.feats(Q.fens,Q.moves,[{},{lines:[{pv:['d6d5']}]}],[0])[0];t('P6','deixar a dama é perder material',H.lm===1,H.lm)}
 {const w=(p,x)=>one([f({sac:5,p,x})],[{e:{cp:60},best:'a1a2',lines:[{e:{cp:60},pv:['a1a2']},{e:{cp:-60},pv:['b1b2']}]},{e:{cp:60},lines:[]}],{w:2000,b:2000}).cls[0];
  t('P7','peão que captura deixando outra peça atacada é troca de golpes, não brilhante',w('n',0)==='brilliant'&&w('p',3)!=='brilliant',w('n',0)+' '+w('p',3))}
+/* 30/12: cavalo de b5 atacado por a4 e sem fuga toma um peão antes de cair: não é sacrifício (partida do gustavo) */
+{const d=(fen,san)=>{const P=play([san],fen);return A.feats(P.fens,P.moves,[{},{}],[0])[0].dm};
+ t('S1','peça já perdida não é sacrifício',d('r1b2rk1/ppp1qppp/3p1n2/1n2p3/P3P3/2PP4/1P3PP1/RNQ1KB1R b KQ - 0 12','Nxc3')===1);
+ t('S2','peça com casa segura que mesmo assim se entrega continua valendo',d('r1b2rk1/ppp1qppp/3p1n2/1n2p3/4P3/2PP4/1P3PP1/RNQ1KB1R b KQ - 0 12','Nxc3')===0)}
 t('V1','CLS_VERSION subiu (≥5): classes antigas do Raio-X são recalculadas',A.CLSV>=5,A.CLSV);
 const pass=R.filter(Boolean).length;console.log(`\n${pass}/${R.length} passaram (classificador puro, Node)`);process.exit(pass===R.length?0:1);
