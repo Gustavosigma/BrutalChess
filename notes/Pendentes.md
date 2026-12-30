@@ -332,3 +332,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 18:56 Raio-X: "71%" sem nome ao lado da conta e 546 lidas contra 541 analisadas
 - [x] 30/12 Dono: rei da tela de carregamento sem o relevo na frente da coroa.
 - [x] 30/12 Dono: rei da abertura com as divisões da coroa.
+- [x] 30/12 Dono: rei da abertura redesenhado (coroa dividida pela forma, sem linhas coloridas).

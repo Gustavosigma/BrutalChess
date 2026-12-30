@@ -596,3 +596,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 (19:06): não gostou dos rostos; quer a peça normal em todos, pato igual ao da partida, máscara de óculos com nariz e bigode, bomba caindo com o rei tremendo e suando. Entregue em `dev/icones-modos`, 18 refeitos sem rosto.
 - 30/12 19:06 "tela de carregamento gostei, só o rei com a parte da coroa pra frente não": rei da abertura liso. Entregue.
 - 30/12 19:11 "a coroa ficou reta, não tá divididinha": dois gomos com contorno e faixa na base. Entregue.
+- 30/12 19:16 "rei horroroso, a cor da divisória não faz sentido, deixa mais bonito": rei refeito do zero, no traço da dama e da torre. Entregue.
