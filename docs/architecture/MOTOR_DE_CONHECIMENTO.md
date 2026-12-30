@@ -9,7 +9,7 @@ O que está aqui como "feito" está no código; o resto é projeto.
 |---|---|---|
 | Motor | Stockfish 18 WASM no aparelho (completo no PC, leve no celular) | feito |
 | Orquestrador | `evalBounded` em `dev/index.full.html`: base, aprofundar, lances-chave e 2ª opção onde ela muda o selo; o Raio-X usa a mesma função no modo rápido (`D.fast`) | feito |
-| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v17 (D12 e D13) |
+| Classificador | bloco `CLS:BEGIN/END`, puro, com versão (`CLS_VERSION`) | feito, v18 (D12 a D14) |
 | Memória local | `EVDB` (IndexedDB `bc-evc`, versão 2) | feito |
 | Base inicial | aberturas já avaliadas, geradas por script | adiada: quase não acelera (D7) |
 | Memória compartilhada | Worker próprio + D1 | projeto (Fase 4) |
@@ -135,7 +135,7 @@ Com as avaliações do próprio Chess.com a regra repete cerca de 93% dos selos.
 **Selos, na ordem em que são testados:**
 1. Abertura: base local do app, igual em todo lugar e sem internet. Concorda com 95% dos lances de livro deles. A consulta à base de mestres saiu: dava resultado diferente conforme a rede.
 2. Forçado: único lance legal. Não tem selo nem conta na precisão.
-3. Brilhante: oferta de material de verdade (`MATL.oferta`) no melhor lance, com a posição ainda boa depois. Não vale peça que já estava perdida (`min`, `own`), troca, material que volta com ganho, contra-ameaça nem peça atacada que sai atirando (`esc`). De 1200 para cima, também não vale se outro lance já vencia; abaixo disso vale, como lá.
+3. Brilhante: oferta de material de verdade (`MATL.oferta`), com a posição ainda boa depois. As condições estão na D14, que substituiu as daqui.
 4. Excelente: melhor lance que aproveita um erro grande do rival (ganho ≥ 0,20) ou único bom (a segunda opção perde ≥ 0,10 e deixa no máximo 0,70). Recaptura não vale.
 5. Mate em jogo: tabela própria (`clsMate`). Perder mate em até 3 é chance perdida; permitir mate em até 3 é erro ou erro grave.
 6. Faixas de perda. Erro grave pede material perdido, mate permitido ou posição jogada fora; senão é erro. Chance perdida: o erro do rival deu ≥ 0,11 e o lance devolve mais de 0,10. Em posição perdida, largar uma peça por nada é erro mesmo com perda pequena.
@@ -150,7 +150,7 @@ Armadilha (Tricky) deixou de ser dado: apareceu 3 vezes em 17.012 lances e não 
 
 **Sem rating na partida nem no perfil** vale 1000: na Partida da Ópera colada sem rating, o Chess.com marca os três sacrifícios como brilhantes mesmo já ganhando.
 
-**O que não deu para reproduzir:** brilhantes em que o motor deles prefere o sacrifício e o nosso outro lance de valor igual; e 2 a 4 a mais em posições já ganhas. Ajustar mais nas mesmas partidas é decorar o teste.
+**O que não deu para reproduzir:** brilhantes em que o motor deles prefere o sacrifício e o nosso outro lance de valor igual. Ajustar mais nas mesmas partidas é decorar o teste.
 
 ### D13. Motor do celular na escala do completo (feito em 30/12, v17)
 O Stockfish 18 leve, usado no celular, mede numa escala uns 12% menor que a do completo: perto de 2 peões de vantagem isso dá 0,05 ponto esperado, uma faixa inteira de selo. A avaliação dele agora sai marcada (`lt`) e `ltEv` a leva à escala do completo só na hora de dar o selo; o número na tela não muda. A tabela vem de 1.972 posições avaliadas pelos dois.
@@ -163,9 +163,41 @@ O Stockfish 18 leve, usado no celular, mede numa escala uns 12% menor que a do c
 
 No PC nada muda. A versão subiu para o celular refazer os selos já salvos. Teste: `SO=celular node tests/analysis/raiox-partida.js` (navegador com identificação de Android, não aparelho real).
 
+### D14. Brilhante refeito para todos os ratings (feito em 30/12, v18)
+A v17 acertava nas partidas do dono (quase todas abaixo de 1200), mas de 1200 para cima perdia dois em cada três brilhantes. Foram revisadas no Chess.com 206 partidas públicas de outros jogadores, de 1200 a 2300, e lido o comentário que a tela deles mostra em 60 brilhantes e em 100 sacrifícios que lá não são brilhantes. O comentário diz o que o lance faz ("desvia o defensor", "ignora a ameaça"), e daí saíram as condições.
+
+**Quando vale** (`classifyCore` e `brilliantOk`): o lance oferece material de verdade, é o melhor ou perde no máximo 0,04 ponto esperado, e a posição continua boa depois (0,44 ou mais).
+
+Se a peça que andou está paga, mas ela deixou para trás outra mais valiosa (a dama no Mate de Légal), quem conta é a outra.
+
+**Quando não vale:**
+- quem jogou continua na frente em material mesmo sem a peça, numa posição que já estava ganha (0,90 ou mais);
+- a captura não custa nada ao dono da peça: quem capturaria estava preso, a linha já estava aberta ou o alvo já podia ser tomado antes. Tirar um defensor do lugar é sacrifício e vale;
+- a peça estava atacada e só respondeu com uma ameaça de valor igual ou maior;
+- a peça já estava perdida, é troca ou é recaptura de peça;
+- o rival só tem uma peça, a não ser que haja mate;
+- há mate no lance e a segunda opção dá mate no mesmo ritmo (até um lance a mais);
+- de 1200 para cima, a peça já podia ter sido tomada no lance anterior e o rival não tomou.
+
+| Brilhantes, com o nosso motor: certos / a mais / faltando | v17 | v18 |
+|---|---|---|
+| 44 partidas que a regra não tinha visto, 1200 a 2300 | 7 / 6 / 8 | 12 / 4 / 3 |
+| Outras 32, com a regra já congelada, 1200 a 2300 | 3 / 6 / 12 | 13 / 4 / 2 |
+| 540 partidas do dono, os dois lados | 28 / 7 / 11 | 35 / 5 / 4 |
+| Todas as partidas revisadas (110 brilhantes oficiais) | 56 / 28 / 54 | 95 / 12 / 15 |
+| 7 partidas famosas coladas lá (18 brilhantes oficiais) | 8 / 2 / 10 | 15 / 2 / 3 |
+
+Só o lado do dono, nas 540: 32 brilhantes na v15, 14 na v17, 17 na v18; o Chess.com dá 16 (14 são os mesmos). Os outros selos não mudam. A conta fica em 7,6 ms por partida (era 6,6).
+
+As partidas famosas entraram por último e acertaram dois detalhes (o mate no mesmo ritmo e a peça maior deixada para trás), sem mudar nenhum selo das outras. Nelas a precisão fica a 2,3 pontos da de lá, em média.
+
+**Regressão.** `tests/analysis/bench/brilhantes.json` tem 232 sacrifícios das partidas públicas, 61 deles brilhantes, sem nome de jogador. `node tests/analysis/bench/bribench.js` mostra os que ainda não batem; o teste Z3 não deixa piorar. `famosas_cc.json` guarda os selos oficiais das partidas famosas (teste Z4).
+
+**Excelente e Erro × Capivarada de 1200 para cima.** O Excelente foi medido em 3.544 melhores lances, com a segunda opção buscada. A regra atual dá F1 de 0,61; outras condições e modelos treinados ficam entre 0,56 e 0,64 em partidas não vistas, sem ganho que se sustente. Entre Erro e Capivarada, com material perdido 80% são Capivarada e sem perda 19%, como abaixo de 1200. As duas regras ficaram: o limite é a busca, não a conta.
+
 ## Ordem
 
-1. Feito: gabarito maior (D11) e regras refeitas com 17 mil lances (D12).
+1. Feito: gabarito maior (D11), regras refeitas com 17 mil lances (D12) e brilhante medido até 2300 de rating (D14).
 2. Memória compartilhada: leitura, depois envio com quarentena.
 3. Medição em celular real.
 4. Aprendizado, só se o gabarito mostrar que as regras chegaram ao limite.

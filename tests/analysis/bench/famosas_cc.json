@@ -1,0 +1,10 @@
+{"nota":"Selos que a revisão do Chess.com mostra em partidas famosas coladas com os ratings de games.json (30/12/2026). Só Brilhante e Excelente; número = meio-lance a partir de 0. prec = precisão das brancas e das pretas",
+"partidas":{
+"opera":{"brilliant":[18,24,30],"great":[12],"prec":[98.8,70.4]},
+"century":{"brilliant":[21,29,33],"great":[37],"prec":[87.0,98.0]},
+"immortal":{"brilliant":[42],"great":[16,20,22,24,26,30,38],"prec":[79.1,61.1]},
+"evergreen":{"brilliant":[36,40],"great":[14,15,19,24,35,38,42,44],"prec":[87.5,67.8]},
+"kasparov":{"brilliant":[48,54,58,70,72],"great":[40,41,45,46,52,56,62,64,66,68],"prec":[98.0,91.3]},
+"rotlewi":{"brilliant":[39,43,45],"great":[33,37],"prec":[80.0,98.4]},
+"lasker_thomas":{"brilliant":[20],"great":[],"prec":[92.0,72.4]}
+}}

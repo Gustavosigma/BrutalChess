@@ -30,15 +30,16 @@
   "F1": 0.888888888888889,
   "cnt": {
    "book": 92,
-   "inaccuracy": 24,
-   "best": 200,
-   "good": 19,
-   "mistake": 26,
-   "great": 36,
-   "excellent": 35,
-   "brilliant": 18,
+   "mistake": 23,
+   "best": 182,
+   "inaccuracy": 23,
+   "excellent": 40,
+   "brilliant": 17,
+   "null": 18,
+   "good": 21,
    "blunder": 12,
-   "miss": 7
+   "great": 32,
+   "miss": 9
   }
  }
 }
