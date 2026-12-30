@@ -568,3 +568,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 16:11 "por que 3D realista se o bagulho é 2D? quero mais simples, minimalista": conjuntos 3D fora; 4 novos em vetor (`dev/pecas2d/conjuntos.py`). Entregue.
 - 30/12 16:05 "muita informação desnecessária, poluição": 89 avisos e explicações cortados ou encurtados em online, contas, Personalizar, amigos e toasts.
 - 30/12 16:25 "modelo de peças igual esse do chess.com, 2D suave com relevozinho": conjunto Suave (`dev/pecas2d/suave.py`). Entregue.
+- 30/12 14:37 "marcou 18 brilhantes, no Chess.com 15; Bxf2+ é bom, não brilhante": comparados um a um (13 iguais, 5 a mais, 3 faltando). Causa: o PC mostrava a análise do motor leve do celular. Agora o PC refaz com o motor completo e uma busca funda tira o brilhante quando o lance cede (v20, D15): 16 no PC, 13 iguais, 3 a mais (lá "Excelente"), 3 faltando. Texto "fica com 2 pontos a menos" corrigido quando o lado segue na frente.
