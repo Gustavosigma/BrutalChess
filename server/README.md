@@ -63,7 +63,6 @@ npm run bench             # real numbers -> BENCH.md
 | `JOB_TTL_DAYS` | `30` | finished jobs older than this are deleted at start |
 | `ALLOWED_ORIGINS` | empty | CORS is same-origin only by default; add exact origins for a separately hosted frontend. |
 | `TRUST_PROXY` | off | `1` = use the rightmost `X-Forwarded-For` address appended by a single trusted reverse proxy. Enable only when the proxy sanitizes that header. |
-| `BOOK_NET` | on | `0` disables the Lichess masters explorer lookups the frontend also does |
 | `LOG_SILENT` | off | `1` = only errors |
 
 ## API
@@ -77,7 +76,7 @@ npm run bench             # real numbers -> BENCH.md
 | `POST /import` `{url, username?, date?}` | `{site, id, pgn}` |
 | `GET /health` | `{ok}` only; internal engine, queue and memory details are not exposed publicly |
 
-`status`: `queued`, `running`, `done`, `failed`, `cancelled`. A result has `cls`, `acc`, `loss`, `det`, `evs` (per position: eval, best move, MultiPV lines), `bkN`, `mode`, `elo`, `engine`, `nodes`, `clsv`, `secs`, `cache`.
+`status`: `queued`, `running`, `done`, `failed`, `cancelled`. A result has `cls`, `acc`, `loss`, `det`, `evs` (per position: eval, best move, MultiPV lines), `mode`, `elo`, `engine`, `nodes`, `clsv`, `secs`, `cache`.
 
 **Import.** Only `lichess.org` and `chess.com` game links. The URL is never fetched: the id is read with the frontend's own parser and re-validated, then the server calls only `https://lichess.org/game/export/{id}` or `https://api.chess.com/pub/player/{user}/games/{YYYY}/{MM}` (and `/games/archives`), with redirects refused, a 10 s timeout and a 2 MB cap. Chess.com's public API has no "game by id" endpoint, so chess.com links need the `username` of one of the players (and optionally `date` `YYYY-MM`); without it the server answers 400 with a clear message. (The frontend's own importer also uses chess.com's undocumented callback endpoint; the server does not.)
 

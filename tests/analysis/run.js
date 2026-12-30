@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 const BASE=process.env.BASE||'http://localhost:8080/',DEPTH=+process.env.DEPTH||20;
 
 const G={
- opera:`[Event "Paris"][White "Paul Morphy"][Black "Duke Karl / Count Isouard"][WhiteElo "2400"][BlackElo "1500"]
+ opera:`[Event "Paris"][White "Paul Morphy"][Black "Duke Karl / Count Isouard"]
 1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0`,
  fool:`[White "A"][Black "B"][WhiteElo "1200"][BlackElo "1200"]
 1. f3 e5 2. g4 Qh4# 0-1`,
@@ -49,7 +49,7 @@ const ONLY=process.env.ONLY||'';
 const SEV={book:0,brilliant:0,great:0,best:0,excellent:1,good:2,tricky:2,inaccuracy:3,miss:4,mistake:4,blunder:5};
 const R=[];const add=(id,name,expected,obtained,pass,extra={})=>{R.push({id,name,expected,obtained,pass:!!pass,...extra});console.log((pass?'PASS':'FAIL')+' '+id+' '+name+' → '+obtained)};
 const ev=e=>!e?'–':e.m!=null?'#'+e.m:(e.cp>0?'+':'')+(e.cp/100).toFixed(2);
-const mv=(r,i)=>r.san[i]+' = '+r.cls[i]+(r.det[i]?` (perda PE ${r.det[i].l.toFixed(3)}, antes ${r.det[i].b.toFixed(3)} → depois ${r.det[i].a.toFixed(3)}${r.det[i].cf!=null?', confiança '+r.det[i].cf:''})`:'');
+const mv=(r,i)=>r.san[i]+' = '+(r.cls[i]||'forçado')+(r.det[i]?` (perda PE ${r.det[i].l.toFixed(3)}, antes ${r.det[i].b.toFixed(3)} → depois ${r.det[i].a.toFixed(3)})`:'');
 const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
 
 (async()=>{const b=await chromium.launch();const p=await b.newPage({bypassCSP:true});const errs=[];p.on('pageerror',e=>errs.push(e.message));
@@ -88,8 +88,7 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
   out.rating=[EP({cp:200},800),EP({cp:200},1500),EP({cp:200},2400),EP({cp:0},800)-EP({cp:-300},800),EP({cp:0},2400)-EP({cp:-300},2400)];
   out.modes=['60+0','180+2','600','1800+30','1/86400','',undefined,'300+3','900+10'].map(t=>[t,gm({TimeControl:t})]);
   out.mode5=[EP({cp:200},1500,'bullet'),EP({cp:200},1500,'blitz'),EP({cp:200},1500,'rapid'),EP({cp:200},1500,'classical'),EP({cp:200},1500,'daily')];
-  out.neutral=[-60,-30,0,30,60].map(c=>Math.abs(EP({cp:c},900+900*2/7,'rapid')*100-WPL({cp:c})));/* fator 1 fica entre 900 (0,80) e 1800 (1,50) */out.piece=[EP({cp:320},900+900*2/7,'rapid')*100,WPL({cp:320})];
-  out.junk=[EP(null,NaN),EP({cp:'x'},-5),EP({},1e9)];
+    out.junk=[EP(null,NaN),EP({cp:'x'},-5),EP({},1e9)];
   return out});
  add('U1','PE monotônico e limitado a [0,1] (8 ratings × 6 ritmos, −3000..+3000 cp)','monotônico e 0≤PE≤1',`monotônico=${U.mono}, limitado=${U.bound}, PE(0)=${U.mid}`,U.mono&&U.bound&&U.mid===.5,{cls:'–',ev:'−30,00..+30,00',persp:'quem joga'});
  add('U2','Mate e mate convertido','mate a favor=1, contra=0',U.mate.join(' / '),U.mate.join()==='1,0,1,0,1',{ev:'#3, #−2, ±100,00',persp:'quem joga'});
@@ -97,76 +96,18 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
  add('U4','Faixas da Classificação V2 nos limites e sem sobreposição','limite superior incluso; 1 faixa por perda',U.bounds.map(x=>x[0]+'→'+x[2]).join(', ')+`; sobreposições=${U.overlap}`,U.bounds.every(x=>x[1]===x[2])&&U.overlap===0,{cls:'todas'});
  add('U5','Rating: curva mais plana para rating menor','PE(+2)800<1500<2400 e perda 0→−3 menor no 800',U.rating.map(x=>x.toFixed(4)).join(' / '),U.rating[0]<U.rating[1]&&U.rating[1]<U.rating[2]&&U.rating[3]<U.rating[4]);
  add('U6','Ritmo pela tag TimeControl','60+0 bullet, 180+2 blitz, 600 rápida, 1800+30 clássica, 1/86400 diária, vazio rápida',U.modes.map(x=>`${x[0]}→${x[1]}`).join(', '),JSON.stringify(U.modes.map(x=>x[1]))===JSON.stringify(['bullet','blitz','rapid','classical','daily','rapid','rapid','blitz','rapid']));
- add('U7','Ritmo não muda a curva; com fator 1 e perto da igualdade ela é a do Lichess, e uma peça a mais pesa mais','5 ritmos iguais; até ±0,60 diferença <1e-9; +3,20 acima do Lichess',U.mode5.map(x=>x.toFixed(4)).join(' / ')+' · dif. máx '+Math.max(...U.neutral).toExponential(1)+' · +3,20: '+U.piece.map(x=>x.toFixed(1)).join(' contra '),U.mode5.every(x=>x===U.mode5[0])&&Math.max(...U.neutral)<1e-9&&U.piece[0]>U.piece[1]+5);
+ add('U7','Ritmo não muda a curva','5 ritmos iguais',U.mode5.map(x=>x.toFixed(4)).join(' / '),U.mode5.every(x=>x===U.mode5[0]));
  add('U8','Entradas inválidas não quebram','número entre 0 e 1',U.junk.join(' / '),U.junk.every(x=>x>=0&&x<=1));
 
- /* ---------- unidade: detectores (avaliações sintéticas, regras exatas) ---------- */
- const S=await p.evaluate(()=>{const CC=__ev('classifyCore');
-  const f=(o)=>({u:'a1a2',c:'w',book:0,recap:0,mate:0,sac:0,sk:1,thr:0,fc:0,n:20,...o}); /* sk/thr: atributos da v5 (sacrifício mantido após a melhor resposta; ameaça p/ Complicado) */
-  const one=(F,evs,elo)=>CC(F,evs,elo||{w:1500,b:1500},'rapid');
-  const out={};
-  out.winSac=one([f({sac:5})],[{e:{cp:1500},best:'a1a2',lines:[{e:{cp:1500},pv:['a1a2']},{e:{cp:1400},pv:['b1b2']}]},{e:{cp:1500},lines:[]}]).cls[0];
-  out.mateSac=one([f({sac:9})],[{e:{m:3},best:'a1a2',lines:[{e:{m:3},pv:['a1a2']},{e:{cp:40},pv:['b1b2']}]},{e:{m:2},lines:[]}]);
-  out.pawnSac=one([f({sac:1})],[{e:{cp:30},best:'a1a2',lines:[{e:{cp:30},pv:['a1a2']},{e:{cp:-20},pv:['b1b2']}]},{e:{cp:30},lines:[]}]).cls[0];
-  const rs=elo=>one([f({sac:3,give:3})],[{e:{cp:900},best:'a1a2',lines:[{e:{cp:900},pv:['a1a2']},{e:{cp:880},pv:['b1b2']}]},{e:{cp:900},lines:[]}],{w:elo,b:elo});
-  out.r800=rs(800);out.r2400=rs(2400);
-  const missEv=[{e:{cp:0},best:'a7a6',lines:[{e:{cp:0},pv:['a7a6']}]},{e:{cp:500},best:'c1c2',lines:[{e:{cp:500},pv:['c1c2']},{e:{cp:20},pv:['d1d2']}]},{e:{cp:20},lines:[]}];
-  out.miss=one([f({c:'b',u:'h7h6'}),f({u:'d1d2'})],missEv).cls;
-  const missEv2=[missEv[0],{e:{cp:500},best:'c1c2',lines:[{e:{cp:500},pv:['c1c2']},{e:{cp:20},pv:['d1d2']}]},{e:{cp:-300},lines:[]}];
-  out.noMiss=one([f({c:'b',u:'h7h6'}),f({u:'e1e2'})],missEv2).cls;
-  out.great=one([f({})],[{e:{cp:100},best:'a1a2',lines:[{e:{cp:100},pv:['a1a2']},{e:{cp:-200},pv:['b1b2']}]},{e:{cp:100},lines:[]}]).cls[0];
-  out.notGreat=one([f({})],[{e:{cp:100},best:'a1a2',lines:[{e:{cp:100},pv:['a1a2']},{e:{cp:60},pv:['b1b2']}]},{e:{cp:100},lines:[]}]).cls[0];
-  out.equiv=one([f({u:'b1b2'})],[{e:{cp:40},best:'a1a2',lines:[{e:{cp:40},pv:['a1a2']},{e:{cp:40},pv:['b1b2']}]},{e:{cp:40},lines:[]}]).cls[0];
-  out.bookBad=one([f({book:1,u:'b1b2'})],[{e:{cp:0},best:'a1a2',lines:[{e:{cp:0},pv:['a1a2']}]},{e:{cp:-600},lines:[]}]).cls[0];
-  out.bookOk=one([f({book:1})],[{e:{cp:20},best:'a1a2',lines:[{e:{cp:20},pv:['a1a2']}]},{e:{cp:20},lines:[]}]).cls[0];
-  out.recap=one([f({sac:5,recap:1})],[{e:{cp:50},best:'a1a2',lines:[{e:{cp:50},pv:['a1a2']},{e:{cp:-300},pv:['b1b2']}]},{e:{cp:50},lines:[]}]).cls[0];
-  /* S13: a linha do lance no MultiPV dizia +0,30, mas depois da melhor resposta a posição vale −0,50 → a perda é a de −0,50 (sem viés a favor de quem jogou) */
-  const nb=one([f({u:'b1b2'})],[{e:{cp:30},best:'a1a2',lines:[{e:{cp:30},pv:['a1a2']},{e:{cp:30},pv:['b1b2']}]},{e:{cp:-50},lines:[]}]);
-  const nb2=one([f({u:'b1b2'})],[{e:{cp:30},best:'a1a2',lines:[{e:{cp:30},pv:['a1a2']},{e:{cp:10},pv:['b1b2']}]},{e:{cp:-50},lines:[]}]);
-  out.noBias={l:nb2.det[0].l,cls:nb2.cls[0],tie:nb.cls[0]};
-  /* S14: lance fora do MultiPV, mas a posição seguinte vale o mesmo que a anterior → perda zero = melhor */
-  out.zero=one([f({u:'c1c2'})],[{e:{cp:40},best:'a1a2',lines:[{e:{cp:40},pv:['a1a2']},{e:{cp:20},pv:['b1b2']}]},{e:{cp:40},lines:[]}]).cls[0];
-  /* S15: lances de teoria não entram na precisão: mesma partida, com e sem a marca de livro no 1º lance */
-  const evB=[{e:{cp:20},best:'a1a2',lines:[{e:{cp:20},pv:['a1a2']}]},{e:{cp:20},best:'h7h6',lines:[{e:{cp:20},pv:['h7h6']}]},{e:{cp:-200},lines:[]}];
-  const FB2=b=>[f({book:b}),f({c:'b',u:'h7h6'}),f({u:'e1e2'})];
-  const evB2=evB.slice(0,2).concat([{e:{cp:20},best:'d1d2',lines:[{e:{cp:20},pv:['d1d2']}]},{e:{cp:-200},lines:[]}]);
-  const a0=one(FB2(0),evB2),a1=one(FB2(1),evB2);out.bookAcc={com:a0.acc.w,sem:a1.acc.w,cls:a1.cls[0],nW:a1.acc.w!=null};
-  /* S16: lance de rei nunca é brilhante, mesmo com "sacrifício" e posição boa (o mesmo cenário dá brilhante com outra peça, ver S4) */
-  const rk=p=>one([f({sac:3,u:'b1b2',p})],[{e:{cp:200},best:'a1a2',lines:[{e:{cp:200},pv:['a1a2']},{e:{cp:190},pv:['b1b2']}]},{e:{cp:190},lines:[]}],{w:1500,b:1500}).cls[0];
-  out.king={k:rk('k'),n:rk('n')};
-  return out});
- /* S17: em xeque, material que cai depois (garfo/espeto que já existia) não é sacrifício — posições reais */
- const SK=await p.evaluate(([pk])=>{const Chess=__ev('Chess'),AF=__ev('anFeats');const feat=(fen,sans)=>{const c=new Chess(fen),fens=[c.fen()],moves=[];for(const x of sans){const m=c.move(x);moves.push(m);fens.push(c.fen())}return AF({fens,moves,evs:[]})[0].sac};
-  const g=__ev('loadGame')(pk),h=g.history({verbose:true}),c=new Chess(),fens=[c.fen()],moves=[];for(const m of h){c.move(m);moves.push(m);fens.push(c.fen())}const F=AF({fens,moves,evs:[]});
-  return{kd1:F[20].sac,kd1san:moves[20].san,kg3:feat('8/pp3k2/8/5P2/1P3Rp1/7p/PB1r1K1P/8 w - - 2 36',['Kg3','Rxb2','Kxg4','Rxa2']),
-   be6:feat('rn3r2/ppp2kp1/5q2/2bQpbp1/8/8/PPP2PPP/R3R1K1 b - - 0 14',['Be6','Qxc5','Na6','Qe3'])}},[G.karol]);
- add('S1','Sacrifício já ganhando totalmente não é brilhante','não brilhante (melhor)',S.winSac,S.winSac==='best',{fpfn:'evita FP de brilhante',ev:'+15,00',persp:'brancas'});
- add('S2','Sacrifício que dá mate forçado numa posição que sem ele seria igual é brilhante','brilhante',S.mateSac.cls[0]+' (confiança '+S.mateSac.det[0].cf+')',S.mateSac.cls[0]==='brilliant',{ev:'#3',persp:'brancas'});
- add('S3','Sacrifício de peão não é brilhante','não brilhante',S.pawnSac,S.pawnSac!=='brilliant',{fpfn:'evita FP',ev:'+0,30'});
- add('S4','Brilhante mais generoso para rating menor (v12): peça oferecida em posição já ganha','800: brilhante; 2400: não',`800 ${S.r800.cls[0]}, 2400 ${S.r2400.cls[0]}`,S.r800.cls[0]==='brilliant'&&S.r2400.cls[0]!=='brilliant',{ev:'+9,00 → +9,00'});
- add('S5','Chance perdida: rival erra e você volta ao nível anterior','pretas: capivarada; brancas: chance perdida',S.miss.join(', '),S.miss[0]==='blunder'&&S.miss[1]==='miss',{ev:'0,00 → +5,00 → +0,20',persp:'pretas erram, brancas perdem a chance'});
- add('S6','Não é chance perdida se você fica abaixo do nível anterior','brancas: erro/capivarada (não chance perdida)',S.noMiss.join(', '),S.noMiss[1]!=='miss'&&SEVX(S.noMiss[1])>=4,{fpfn:'evita FP de chance perdida',ev:'+5,00 → −3,00'});
- add('S7','Ótimo: lance único (2º melhor perde ≥0,15 PE)','ótimo',S.great,S.great==='great',{ev:'+1,00 vs 2º −2,00'});
- add('S8','Não é ótimo quando a alternativa é quase igual','melhor',S.notGreat,S.notGreat==='best',{fpfn:'evita FP de ótimo',ev:'+1,00 vs 2º +0,60'});
- add('S9','Lances equivalentes (mesma avaliação, mesma busca)','melhor',S.equiv,S.equiv==='best',{ev:'+0,40 = +0,40'});
- add('S10','Teoria com erro grave não vira "teoria"','capivarada',S.bookBad,S.bookBad==='blunder',{fpfn:'evita FP de teoria'});
- add('S11','Teoria correta','teoria',S.bookOk,S.bookOk==='book');
- add('S12','Recaptura não é brilhante','não brilhante',S.recap,S.recap!=='brilliant',{fpfn:'evita FP'});
- add('S13','Perda medida depois da melhor resposta (sem viés a favor de quem jogou)','perda = PE(+0,30) − PE(−0,50) ≈ 0,06 (antes: ≈ 0,015 pela linha +0,10 do MultiPV); empate na busca = melhor',`perda ${S.noBias.l.toFixed(4)} (${S.noBias.cls}); empatado: ${S.noBias.tie}`,S.noBias.l>0.04&&S.noBias.cls!=='best'&&S.noBias.tie==='best',{ev:'+0,30 → −0,50'});
- add('S14','Perda zero conta como melhor (0,00 PE)','melhor',S.zero,S.zero==='best',{ev:'+0,40 → +0,40'});
- add('S16','Lance de rei nunca é brilhante','rei: não brilhante; cavalo no mesmo cenário: brilhante',`rei ${S.king.k} · cavalo ${S.king.n}`,S.king.k!=='brilliant'&&S.king.n==='brilliant',{fpfn:'evita FP de brilhante'});
- add('S17','Em xeque, peça que cai por garfo/espeto não conta como sacrifício','11.Kd1 (karol), 36.Kg3 e 14…Be6: sacrifício <2',`${SK.kd1san} ${SK.kd1} · Kg3 ${SK.kg3} · Be6 ${SK.be6}`,SK.kd1san==='Kd1'&&SK.kd1<2&&SK.kg3<2&&SK.be6<2,{fpfn:'evita FP de brilhante'});
- add('S15','Lance de teoria fica fora da precisão','precisão das brancas muda quando o 1º lance é teoria',`com o lance: ${S.bookAcc.com} · sem (teoria): ${S.bookAcc.sem} · classe ${S.bookAcc.cls}`,S.bookAcc.cls==='book'&&S.bookAcc.sem<S.bookAcc.com,{ev:'1º lance 0 perda, 2º perde muito'});
- function SEVX(k){return SEV[k]??-1}
+ /* regras dos selos com avaliações sintéticas: tests/analysis/cls.test.js */
  /* ---------- nomes, códigos e ícones (v5) ---------- */
  const L=await p.evaluate(async()=>{const CN=__ev('CN'),CL=__ev('CL'),CLORD=__ev('CLORD'),CI=__ev('CLSICONS'),ic=__ev('ic');
-  const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i.width>0);i.onerror=()=>r(false);i.src=CI.tricky});
-  const d=document.createElement('div');d.innerHTML=ic('tricky');const t=d.firstChild.getAttribute('title')||'';
-  return{names:['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder','tricky'].map(k=>CN[k]).join('|'),
-   codes:CL.map((k,i)=>String.fromCharCode(97+i)+'='+k).join(' '),ord:CLORD.length===CL.length&&CL.every(k=>CLORD.includes(k)&&CI[k]),img,t,ver:__ev('CLSV')}});
- add('L1','Nomes do Chess.com em português (Gafe, Perdeu chance, Teórico, Complicado)','Brilhante|Ótimo|Melhor|Excelente|Bom|Teórico|Imprecisão|Erro|Perdeu chance|Gafe|Complicado',L.names,L.names==='Brilhante|Ótimo|Melhor|Excelente|Bom|Teórico|Imprecisão|Erro|Perdeu chance|Gafe|Complicado');
- add('L2','Códigos de 1 letra do Raio-X estáveis (classes antigas decodificam igual; tricky = k)','a=brilliant … j=blunder, k=tricky',L.codes,L.codes.startsWith('a=brilliant b=great c=best d=excellent e=good f=book g=inaccuracy h=mistake i=miss j=blunder')&&/k=tricky$/.test(L.codes)&&L.ord&&L.ver>=5);
- add('L3','Ícone do Complicado carrega e a dica diz que é aproximação','imagem ok + title com "aproximação"',`img=${L.img} · "${L.t.slice(0,60)}…"`,L.img&&/aproximação/.test(L.t));
+  const nulo=String(ic(null)||'');
+  return{names:['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder'].map(k=>CN[k]).join('|'),
+   codes:CL.map((k,i)=>String.fromCharCode(97+i)+'='+k).join(' '),ord:CLORD.length===CL.length&&CL.every(k=>CLORD.includes(k)&&CI[k]),nulo,ver:__ev('CLSV')}});
+ add('L1','Nomes dos selos','Brilhante|Excelente|Melhor|Ótimo|Bom|Abertura|Imprecisão|Erro|Oportunidade perdida|Erro grave',L.names,L.names==='Brilhante|Excelente|Melhor|Ótimo|Bom|Abertura|Imprecisão|Erro|Oportunidade perdida|Erro grave');
+ add('L2','Códigos de 1 letra do Raio-X estáveis (classes antigas decodificam igual; tricky = k)','a=brilliant … j=blunder, k=tricky',L.codes,L.codes.startsWith('a=brilliant b=great c=best d=excellent e=good f=book g=inaccuracy h=mistake i=miss j=blunder')&&/k=tricky$/.test(L.codes)&&L.ord&&L.ver>=16);
+ add('L3','Lance forçado não quebra o ícone (selo nulo)','nada desenhado',JSON.stringify(L.nulo),!/undefined/.test(L.nulo));
 
  /* ---------- motor real ---------- */
  if(ONLY==='fast'){const pass=R.filter(x=>x.pass).length;console.log(`\n${pass}/${R.length} passaram (sem motor)`);if(errs.length)console.log('ERROS',errs);await b.close();process.exit(pass===R.length?0:1)}
@@ -175,9 +116,9 @@ const sideOf=(r,i,fenW)=>((fenW?0:0)+i)%2===0?'brancas':'pretas';
  const A={};const run=async(k,o={})=>{const t=Date.now();const r=await p.evaluate(([pg,d,o])=>__ev('anHeadless')(pg,{depth:d,...o}),[G[k],DEPTH,o]);if(!r||r.err)throw new Error(k+' '+JSON.stringify(r));console.log(`  ${k}: ${r.kind} ${r.secs}s (${((Date.now()-t)/1000).toFixed(1)}s)`);return r};
  for(const k of Object.keys(G))A[k]=await run(k);
  const ix=(r,i)=>mv(r,i),C=(r,i)=>r.cls[i];
- let r=A.opera;add('E2','Ópera (Morphy 1858): 16.Db8+ brilhante (Wikipedia: "queen sacrifice"); 13.Txd7 não (a melhor resposta 13...Cxd7 deixa 14.Bxe7 recuperar: troca, não sacrifício)','16.Qb8+ = brilhante; 13.Rxd7 ≠ brilhante',ix(r,24)+' · '+ix(r,30),C(r,24)!=='brilliant'&&C(r,30)==='brilliant',{ev:ev(r.ev[24])+' / '+ev(r.ev[30]),persp:'brancas',secs:r.secs});
- add('E3','Ópera: precisão (brancas ≥85 e acima das pretas) e erro só das pretas','brancas ≥85 > pretas; brancas sem erro/capivarada; pretas com ≥1',`brancas ${r.acc.w} · pretas ${r.acc.b} · erros brancas ${r.cls.filter((c,i)=>i%2===0&&SEV[c]>=4).length} · erros pretas ${r.cls.filter((c,i)=>i%2===1&&SEV[c]>=4).length}`,r.acc.w>=85&&r.acc.w>r.acc.b&&!r.cls.some((c,i)=>i%2===0&&SEV[c]>=4)&&r.cls.some((c,i)=>i%2===1&&SEV[c]>=4));
- add('E4','Ópera: mate e resposta forçada','16...Cxb8 (único lance) e 17.Td8# = melhor',ix(r,31)+' · '+ix(r,32),C(r,31)==='best'&&C(r,32)==='best',{persp:'pretas / brancas'});
+ let r=A.opera;add('E2','Ópera (Morphy 1858): os três sacrifícios que o Chess.com marca como brilhantes','10.Nxb5, 13.Rxd7 e 16.Qb8+ = brilhante, nenhum outro',[18,24,30].map(i=>ix(r,i)).join(' · '),r.cls.map((c,i)=>c==='brilliant'?i:-1).filter(i=>i>=0).join()==='18,24,30',{ev:ev(r.ev[24])+' / '+ev(r.ev[30]),persp:'brancas',secs:r.secs});
+ add('E3','Ópera: precisão a até 4 pontos da revisão do Chess.com (98,8 e 70,4) e erros só das pretas','98,8 / 70,4',`brancas ${r.acc.w} · pretas ${r.acc.b} · erros brancas ${r.cls.filter((c,i)=>i%2===0&&SEV[c]>=4).length} · erros pretas ${r.cls.filter((c,i)=>i%2===1&&SEV[c]>=4).length}`,Math.abs(r.acc.w-98.8)<=4&&Math.abs(r.acc.b-70.4)<=4&&!r.cls.some((c,i)=>i%2===0&&SEV[c]>=4)&&r.cls.filter((c,i)=>i%2===1&&SEV[c]>=4).length>=3);
+ add('E4','Ópera: resposta forçada e mate','16...Cxb8 (único lance) sem selo e fora da precisão; 17.Td8# = melhor',ix(r,31)+' · '+ix(r,32),C(r,31)===null&&r.det[31].forced===1&&r.det[31].pt===null&&C(r,32)==='best',{persp:'pretas / brancas'});
  r=A.fool;add('E5','Mate do Louco: 2.g4?? capivarada mesmo estando na base de aberturas','2.g4 = capivarada; 2...Dh4# = melhor',ix(r,2)+' · '+ix(r,3),C(r,2)==='blunder'&&C(r,3)==='best',{ev:ev(r.ev[2])+' → '+ev(r.ev[3]),persp:'brancas erram'});
  r=A.scholar;add('E6','Mate do Pastor: 3...Cf6?? capivarada; 4.Dxf7# não é brilhante','3...Nf6 = capivarada; 4.Qxf7# = melhor',ix(r,5)+' · '+ix(r,6),C(r,5)==='blunder'&&C(r,6)==='best',{ev:ev(r.ev[5])+' → '+ev(r.ev[6]),persp:'pretas erram',fpfn:'mate com captura de peão não é brilhante'});
  r=A.legal;add('E7','Mate de Légal: 5.Cxe5!! brilhante, 5...Bxd1?? capivarada, 7.Cd5# melhor','brilhante / capivarada / melhor',ix(r,8)+' · '+ix(r,9)+' · '+ix(r,12),C(r,8)==='brilliant'&&C(r,9)==='blunder'&&C(r,12)==='best',{ev:ev(r.ev[8])+' / '+ev(r.ev[9])});

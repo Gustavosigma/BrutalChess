@@ -78,7 +78,7 @@ const CN={brilliant:'Brilhante',great:'Excelente',best:'Melhor',excellent:'Ótim
 /* dica (title) das classes que são aproximação nossa */
 const CTIP={tricky:'Traiçoeiro (aproximação do "Tricky" do Chess.com): lance bom ou impreciso que cria uma ameaça (sacrifício, garfo ou ameaça de mate) em que só uma ou duas respostas seguram. A regra exata do Chess.com não é pública.'};
 const CCOL={brilliant:'#14d4b0',great:'#4d8dff',best:'#8ad12c',excellent:'#6fc42a',good:'#86c26c',book:'#c99a62',inaccuracy:'#ffc61f',mistake:'#ff9412',miss:'#ff4d3d',blunder:'#e8202b',tricky:'#8c4dff'};
-const ic=(k,sz)=>`<img class="ic" src="${CLSICONS[k]}" alt="${CN[k]}"${CTIP[k]?` title="${CTIP[k]}"`:''}${sz?` style="width:${sz}px;height:${sz}px"`:''}>`;
+const ic=(k,sz)=>!CLSICONS[k]?'':`<img class="ic" src="${CLSICONS[k]}" alt="${CN[k]}"${CTIP[k]?` title="${CTIP[k]}"`:''}${sz?` style="width:${sz}px;height:${sz}px"`:''}>`;
 const pcI=p=>`<i data-p="${p}"></i>`;
 
 /* ---------- state ---------- */
@@ -3355,7 +3355,8 @@ function sacGiven(fen,ucis,n){const c=new Chess(fen),s=c.turn(),lost=[],got={};f
   if(m.captured){if(m.color===s)got[m.captured]=(got[m.captured]||0)+1;else lost.push({p:m.captured,sq:m.to})}}
  const V={p:1,n:3,b:3,r:5,q:9};lost.sort((a,b)=>V[b.p]-V[a.p]);return lost.filter(x=>{if(got[x.p]){got[x.p]--;return false}return true})}
 /*==CLS:END==*/
-const anElo=D=>{const H=D.H||{},me=+(typeof S!=='undefined'&&S.cr)||0,d=v=>+v||0;let w=d(H.WhiteElo),b=d(H.BlackElo);if(!w&&!b){const x=me||1200;w=b=x}else{if(!w)w=b;if(!b)b=w}return{w,b}};
+/* rating de cada lado. Sem rating na partida nem no perfil vale 1000: é como o Chess.com revisa partida colada sem rating (Partida da Ópera: marca os três sacrifícios, mesmo já ganhando) */
+const anElo=D=>{const H=D.H||{},me=+(typeof S!=='undefined'&&S.cr)||0,d=v=>+v||0;let w=d(H.WhiteElo),b=d(H.BlackElo);if(!w&&!b){const x=me||1000;w=b=x}else{if(!w)w=b;if(!b)b=w}return{w,b}};
 /* Livro: só a base do app (~12 mil posições nomeadas), igual no Raio-X, na revisão, no celular e sem internet. Concorda com 95% dos lances de livro do Chess.com */
 function anFeats(D){const {fens,moves}=D;return clsFeats(fens,moves,D.evs,moves.map((mv,i)=>i<40&&isBook(fens[i+1])?1:0))}
 /* perf: prepara em pedaços de ~40 ms (cedendo a vez ao navegador) o que o classify calcularia de uma vez: a base de livro e os

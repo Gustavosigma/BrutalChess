@@ -15,7 +15,7 @@ function parseUrl(raw) {
   try { u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(s) ? s : 'https://' + s); } catch (e) { throw new ImportError(400, 'Link inválido.', 'url_invalid'); }
   if (!/^https?:$/.test(u.protocol) || u.username || u.password || u.port) throw new ImportError(400, 'Link inválido.', 'url_invalid');
   if (!HOSTS.has(u.hostname.toLowerCase())) throw new ImportError(400, 'Só links do Chess.com e do Lichess.', 'host_not_allowed');
-  const L = shared.context({ net: false }).ANL_OF(u.href);
+  const L = shared.context().ANL_OF(u.href);
   if (!L || L.bad) throw new ImportError(400, 'Esse link não é de uma partida.', 'not_a_game');
   if (L.site === 'li' && !/^[A-Za-z0-9]{8}$/.test(L.id)) throw new ImportError(400, 'Esse link não é de uma partida.', 'not_a_game');
   if (L.site === 'cc' && !/^\d{5,15}$/.test(L.id)) throw new ImportError(400, 'Esse link não é de uma partida.', 'not_a_game');

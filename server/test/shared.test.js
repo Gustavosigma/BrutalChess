@@ -4,31 +4,31 @@ const fs = require('fs');
 const shared = require('../lib/shared');
 
 test('classifier is evaluated from dev/index.full.html, not copied', () => {
-  const src = fs.readFileSync(shared.SRC, 'utf8'), api = shared.context({ net: false });
+  const src = fs.readFileSync(shared.SRC, 'utf8'), api = shared.context();
   assert.strictEqual(api.CLSV, +src.match(/const CLS_VERSION=(\d+)/)[1]);
   for (const f of fs.readdirSync(__dirname + '/../lib')) assert.ok(!/function classifyCore|calculateExpectedPoints\(evaluation/.test(fs.readFileSync(__dirname + '/../lib/' + f, 'utf8')), f + ' must not fork the classifier');
 });
 
 test('same answers as the browser unit tests (tests/analysis U*/S*)', () => {
-  const a = shared.context({ net: false }), EP = a.calculateExpectedPoints;
+  const a = shared.context(), EP = a.calculateExpectedPoints;
   assert.strictEqual(EP({ cp: 0 }, 1500, 'rapid'), 0.5);
   assert.deepStrictEqual([EP({ m: 3 }, 1500), EP({ m: -2 }, 1500), EP({ cp: 10000 }, 800), EP({ cp: -10000 }, 800)], [1, 0, 1, 0]);
   assert.deepStrictEqual(['60+0', '180+2', '600', '1800+30', '1/86400', ''].map(t => a.gameMode({ TimeControl: t })), ['bullet', 'blitz', 'rapid', 'classical', 'daily', 'rapid']);
-  const f = o => ({ u: 'a1a2', c: 'w', book: 0, recap: 0, mate: 0, sac: 0, fc: 0, n: 20, ...o });
+  const f = o => ({ u: 'a1a2', c: 'w', book: 0, recap: 0, mate: 0, x: 0, n: 20, chk: 0, off: null, low: 0, drop: 0, q1: 0, ...o });
   const one = (F, evs) => a.classifyCore(F, evs, { w: 1500, b: 1500 }, 'rapid');
   assert.strictEqual(one([f({})], [{ e: { cp: 100 }, best: 'a1a2', lines: [{ e: { cp: 100 }, pv: ['a1a2'] }, { e: { cp: -200 }, pv: ['b1b2'] }] }, { e: { cp: 100 }, lines: [] }]).cls[0], 'great');
   assert.strictEqual(one([f({})], [{ e: { cp: 100 }, best: 'a1a2', lines: [{ e: { cp: 100 }, pv: ['a1a2'] }, { e: { cp: 60 }, pv: ['b1b2'] }] }, { e: { cp: 100 }, lines: [] }]).cls[0], 'best');
 });
 
 test('PGN parsing and link parsing are the browser functions', () => {
-  const a = shared.context({ net: false });
+  const a = shared.context();
   assert.strictEqual(a.pgnSplit('1. e4 e5 1-0\n\n1. d4 d5 0-1').length, 2);
   assert.strictEqual(a.loadGame('1. e4 e5 2. Nf3 *').history().length, 3);
   assert.deepStrictEqual({ ...a.ANL_OF('https://lichess.org/abcdEFGH/black#12') }, { site: 'li', id: 'abcdEFGH', side: 'b', ply: 12 });
 });
 
 test('per-job contexts do not share rating or memory cache', () => {
-  const x = shared.context({ rating: 800, net: false }), y = shared.context({ rating: 2400, net: false });
+  const x = shared.context({ rating: 800 }), y = shared.context({ rating: 2400 });
   assert.deepStrictEqual({ ...x.anElo({ H: {} }) }, { w: 800, b: 800 });
   assert.deepStrictEqual({ ...y.anElo({ H: {} }) }, { w: 2400, b: 2400 });
 });

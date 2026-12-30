@@ -5,7 +5,7 @@ const { PGN, fake, tmpDb } = require('./helpers');
 
 function server(db, sf) {
   const p = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', path.join(__dirname, '..', 'index.js')], {
-    env: { ...process.env, LOG_SILENT: '0', PORT: '0', HOST: '127.0.0.1', DB_PATH: db, STOCKFISH_PATH: sf, ENGINES: '1', BOOK_NET: '0' }, stdio: ['ignore', 'pipe', 'inherit'] });
+    env: { ...process.env, LOG_SILENT: '0', PORT: '0', HOST: '127.0.0.1', DB_PATH: db, STOCKFISH_PATH: sf, ENGINES: '1' }, stdio: ['ignore', 'pipe', 'inherit'] });
   p.logs = [];
   p.ready = new Promise((res, rej) => {
     let buf = ''; p.stdout.on('data', d => { buf += d; let i; while ((i = buf.indexOf('\n')) >= 0) { const l = buf.slice(0, i); buf = buf.slice(i + 1); p.logs.push(l); try { const j = JSON.parse(l); if (j.msg === 'listening') res('http://127.0.0.1:' + j.port); } catch (e) {} } });

@@ -19,13 +19,15 @@ function extract(src) {
     one(/^const toW=/),
     one(/^const EXTRA=/), one(/^const fkey=/), one(/^const BOOK=/), one(/^const BOOKH=/), one(/^const h32=/), one(/^const isBook=/),
     upto(/^function pgnSplit\(/, /^\/\* feat_motor: análise determinística/),
-    upto(/^function posKey\(/, /^const OFFQ=/),
-    upto(/^const EPK0=/, /^function recordGame\(/),
+    /* the early review (PRE, a page timer) sits between the search and evalTwo and stays in the browser */
+    upto(/^function posKey\(/, /^\/\* Revisão adiantada/),
+    upto(/^async function evalTwo\(/, /^const OFFQ=/),
+    upto(/^\/\*==CLS:BEGIN==/, /^function recordGame\(/),
     'const ANL_OF=({\n' + upto(/^ of\(raw\)\{/, /^ async get\(url,txt\)/) + '\n}).of;',
   ].join('\n;\n');
 }
 
-const EXPORTS = 'loadGame,pgnSplit,evalTwo,classify,classifyCore,anFeats,bookNet,isBook,fkey,anElo,gameMode,calculateExpectedPoints,epS,clsLoss,WPL,CLSV,CLV2,ANL_OF,Chess';
+const EXPORTS = 'loadGame,pgnSplit,evalTwo,classify,classifyCore,anFeats,isBook,fkey,anElo,gameMode,calculateExpectedPoints,epS,clsLoss,WPL,CLSV,CLV2,ANL_OF,Chess';
 let compiled = null;
 function compile() {
   if (compiled) return compiled;
@@ -37,11 +39,10 @@ function compile() {
 
 /* A fresh context per job: the browser keeps per-tab globals (S.cr, EVC, EVDB); here each job gets its own,
    so concurrent jobs never see each other's rating or in-memory cache. */
-function context({ rating = 0, evdb = null, net = process.env.BOOK_NET !== '0' } = {}) {
+function context({ rating = 0, evdb = null } = {}) {
   const g = {
     console, URL, atob, btoa, setTimeout, clearTimeout, AbortController, TextEncoder,
     performance: require('node:perf_hooks').performance, window: {},
-    fetch: net ? fetch : undefined,
     S: { cr: +rating || 0 },
     EVC: new Map(),
     EVDB: evdb || { get: async () => null, put: async () => {} },
@@ -51,4 +52,4 @@ function context({ rating = 0, evdb = null, net = process.env.BOOK_NET !== '0' }
   return api;
 }
 
-module.exports = { context, extract, SRC, CLSV: () => context({ net: false }).CLSV };
+module.exports = { context, extract, SRC, CLSV: () => context().CLSV };
