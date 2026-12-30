@@ -270,3 +270,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 03:33 Brilhante falso: peça já perdida (cavalo sem fuga) não vale; comparar com os 14 do Chess.com (v15)
 - [x] 30/12 03:33 Resultado: ícones sorteando (tipo lucky block) no lugar do cavalo
 - [x] 30/12: lances teleportando (roque, pré-lance, promoção, peça torta) corrigidos; estilo de movimento "Na mão" (cavalo em L).
+- [x] 30/12: partida travava com Raio-X rodando → Raio-X pausa durante a partida.

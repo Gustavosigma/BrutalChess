@@ -544,3 +544,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: v15, peça já perdida (atacada, sem casa segura e sem lance que a salve) não dá brilhante.
 - 30/12 03:33 ícones piscando/sorteando no resultado: entregue
 - 30/12: "peças teleportando" + novo jeito de mover → correções e estilo Na mão (Aparência > Animações). Entregue.
+- 30/12: travadas na partida com Raio-X → pausa automática. Entregue.

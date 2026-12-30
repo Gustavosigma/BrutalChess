@@ -5268,7 +5268,9 @@ async function runXray(text,u,fromApi,meta){XS.depth=15;const xPer=XS.per;if(!fr
  xTela('rod');out.innerHTML=`<section class="xr-a"><header><h2>${pasted?'Partidas do arquivo':esc(u)}</h2><button type="button" class="btn" id="xStop">Parar</button></header><div class="xr-b" role="progressbar" aria-label="Partidas analisadas" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="0" id="xPb"><i id="xBar"></i></div><p id="xP" aria-live="off">0 de ${list.length} partidas</p><p class="xr-t" id="xTx">${cached?`${cached} já estavam salvas. `:''}Você pode usar o resto do app enquanto isso.</p></section><div class="xr-n" id="xLS"></div><div class="list" id="xLive"></div>`;
  $('#xStop').onclick=()=>{const f=XL.n;XS.tok++;POOL.forEach(e=>e.cancel());xTela();xDiz(f?`Parado na partida ${f} de ${list.length}. O que ficou pronto está salvo.`:'Análise parada.')};
  const XL={n:0};window.scrollTo({top:0});
- const engs=await pool(nEng());if(!engs.length){xt('O motor não carregou. Feche e abra o app.',1);return}
+ let engs=await pool(nEng());if(!engs.length){xt('O motor não carregou. Feche e abra o app.',1);return}
+ /* partida no tabuleiro: o Raio-X espera, para não travar os lances; volta sozinho quando ela acaba ou você sai da aba Jogar */
+ engs=engs.map(E=>{const W=Object.create(E);W.search=async(f,o)=>{while(inLive()&&!dead())await sleep(400);return E.search(f,o)};return W});
  const G=[];
  for(let gi=0;gi<list.length;gi++){if(dead())return;if(gi%4===3)await bcYield();const p=list[gi];const hist=p.hist;const gid=gidOf(hist,p.H);const you=pasted||(p.H.White||'').toLowerCase()===ul?'w':'b';
   let rec=XC[gid];
