@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="54f75ad735"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="21d9549fc8"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -8511,7 +8511,40 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #avEng .
 html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach .cb{background:none!important;box-shadow:none!important;border:0!important}
 }
 </style>
+<style id="hz-simetria">
+/* cartaz: cor lisa e uma peça, nada em volta */
+#v-inicio#v-inicio .hp .hq{position:absolute;inset:0;width:100%;height:100%;background:var(--sc)}
+#v-inicio#v-inicio .hp .hq-z{left:auto;right:6%;bottom:9%;width:auto;height:72%;aspect-ratio:100/134;translate:none}
+#v-inicio#v-inicio .hp .hq-z svg{width:100%;height:100%;animation:none}
+#v-inicio#v-inicio .hp .hq-z i{animation:none;left:6%;right:2%;bottom:6.5%;height:5%}
+#v-inicio#v-inicio .hp .hp-t{width:66%!important}
+#v-inicio#v-inicio .hp-t h2{text-wrap:balance}
+#v-inicio .dia:empty{display:none}#v-inicio .dia .mdD{margin:0}
+#v-inicio .wk-r s{height:30px!important;width:100%}
+#v-inicio#v-inicio :is(.ult,.ms,.dia,.wk,.ev){border-top:1px solid #ffffff14;padding-top:20px;margin:0}
+@media(max-width:900px){#v-inicio#v-inicio :is(.ult,.ms,.dia,.wk,.ev){margin-top:22px}}
+@media(max-width:900px){#v-inicio#v-inicio#v-inicio .hp .hp-t h2{font-size:var(--h2,25px)!important}}
+@media(max-width:400px){#v-inicio#v-inicio#v-inicio .hp .hp-t{width:68%!important}#v-inicio#v-inicio .hp .hq-z{right:4%;height:64%}}
+@media(min-width:901px){
+ #v-inicio#v-inicio#v-inicio.hz:not([hidden]){--bs:300px;--g:40px;max-width:1040px}
+ #v-inicio#v-inicio#v-inicio .hz-top{grid-template-columns:minmax(0,1fr) var(--bs)!important;grid-template-rows:none!important;gap:32px var(--g)!important;align-items:start}
+ #v-inicio#v-inicio#v-inicio .hz-next.hz-next{grid-column:1!important;grid-row:1!important;align-self:stretch;height:auto;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:minmax(260px,1fr) auto}
+ #v-inicio#v-inicio#v-inicio .hp{height:100%!important;min-height:0!important}
+ html body #v-inicio#v-inicio .hp-go.hp-go{width:100%}
+ #v-inicio#v-inicio .hp-m{gap:8px}#v-inicio#v-inicio .hp-m button{flex:1;min-height:52px;background:#ffffff0d}
+ #v-inicio#v-inicio#v-inicio .tp{grid-column:2!important;grid-row:1!important}
+ #v-inicio#v-inicio#v-inicio .ult{grid-column:1!important;grid-row:2!important;align-self:stretch}
+ #v-inicio#v-inicio#v-inicio .ms{grid-column:2!important;grid-row:2!important;align-self:stretch}
+ #v-inicio#v-inicio#v-inicio .dia{grid-column:1!important;grid-row:3!important;align-self:stretch}
+ #v-inicio#v-inicio#v-inicio .wk{grid-column:2!important;grid-row:3!important;align-self:stretch}
+ #v-inicio#v-inicio#v-inicio .ev{grid-column:1/-1!important;grid-row:4!important}
+ #v-inicio#v-inicio#v-inicio .ult[hidden]~.dia{grid-row:2!important}
+ #v-inicio#v-inicio#v-inicio.fresh .wk{grid-row:2!important}
+}
+</style>
 <style id="hz-puzzles-30">
+/* abre parada: o tabuleiro não desliza nem escurece ao entrar na aba */
+html #v-puzzles.venter.venter,html #v-puzzles.venter.venter>*{animation:none!important}
 /* Puzzles 30/12: corrida com três tipos, dificuldade e painel do PC sem cortes */
 #pzOver .rsh h2{justify-content:center;margin:2px 0 14px}.rsh-m{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:6px}
 .rsh-m button{display:grid;gap:6px;align-content:center;min-height:62px;padding:8px 4px;border:0;border-radius:10px;background:#ffffff0d;color:#dfe5ec;cursor:pointer;font:600 14px/1.1 var(--font)}
@@ -8535,7 +8568,7 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=a8845d51"></script>
+<script src="app.js?v=a2d71166"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
