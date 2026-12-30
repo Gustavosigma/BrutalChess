@@ -111,14 +111,13 @@ const hashStr=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return M
 
 /* ---------- pieces & board themes ---------- */
 const AVER='182';
-const PSETS=[['cburnett','Clássico'],['suave','Suave'],['limpo','Limpo'],['silhueta','Silhueta'],['duotom','Duotom'],['traco','Traço'],['merida','Merida'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['fresca','Fresca'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['spatial','Spatial'],['icpieces','IC'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['neon','Neon'],['papel','Papel'],['vitral','Vitral'],['geo','Geométrico'],['linha','Staunton'],['brutal','Brutal'],['jade','Jade kintsugi'],['brasa','Brasa']];
+const PSETS=[['cburnett','Clássico'],['suave','Suave'],['merida','Merida'],['california','Califórnia'],['cardinal','Cardinal'],['maestro','Maestro'],['staunty','Staunty'],['fresca','Fresca'],['dubrovny','Dubrovny'],['celtic','Celta'],['gioco','Gioco'],['spatial','Spatial'],['icpieces','IC'],['chessnut','Chessnut'],['fantasy','Fantasia'],['caliente','Caliente'],['cooke','Cooke'],['tatiana','Tatiana'],['pixel','Pixel'],['tripulacao','Tripulação'],['neon','Neon'],['papel','Papel'],['vitral','Vitral'],['geo','Geométrico'],['linha','Staunton'],['brutal','Brutal'],['jade','Jade kintsugi'],['brasa','Brasa']];
 /* conjuntos retirados: quem usava passa para o Limpo */
-if(['clube','carrara','realeza','cristal','lapidado','nordico','perola'].includes(S.set.pieces))S.set.pieces='limpo';
+if(['clube','carrara','realeza','cristal','lapidado','nordico','perola','limpo','silhueta','duotom','traco'].includes(S.set.pieces))S.set.pieces='suave';
 if(!PSETS.some(p=>p[0]===S.set.pieces))S.set.pieces='cburnett';
 const PC={cburnett:EMBEDPIECES};
-/* conjuntos 2D em vetor (dev/pecas2d/conjuntos.py) e as combinações prontas: [conjunto, tabuleiro, nome] */
-const PNOVO=new Set(['suave','limpo','silhueta','duotom','traco','t_marchet','t_latao','t_laca','t_geleira','t_linho','t_malaquita','t_vinho']);
-const COMBO=[['suave','nogueira','Suave'],['limpo','floresta','Limpo'],['silhueta','oceano','Silhueta'],['duotom','madeira','Duotom'],['traco','coral','Traço']];
+/* conjunto Suave: 2D em vetor, gerado por dev/pecas2d/suave.py */
+const PNOVO=new Set(['suave','t_marchet','t_latao','t_laca','t_geleira','t_linho','t_malaquita','t_vinho']);
 const loadSet=s=>PC[s]?Promise.resolve(PC[s]):fetch('pieces/'+s+'.json?v='+AVER).then(r=>r.json()).then(d=>(PC[s]=d));
 const PSTY=document.createElement('style');document.head.appendChild(PSTY);
 const setPieceCss=d=>{PSTY.textContent=Object.entries(d).map(([k,u])=>`[data-p="${k}"]{background-image:url("${u}")}`).join('')};
@@ -1283,7 +1282,7 @@ function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add
  const ambTxt=()=>{const tr=S.set.track||'mix',mx=TMIX.find(x=>x[0]===tr),t=TRACKS.find(x=>x[0]===tr),my=(typeof MYM!=='undefined'&&MYM||[]).find(x=>x.id===tr);return S.set.amb?'Ligada · '+(mx?mx[1]:t?t[1]:my?my.name:'Todas'):'Desligada'};
  const rst=`<button class="a2rst" type="button" data-rst>${icon('rotate-ccw')}Restaurar o padrão desta aba</button>`;
  const draw=()=>{let h='';
-  if(cur==='pieces'){h=`<h4 class="a2h">Combinações prontas</h4><div class="a2cmb">${COMBO.map(([p,t,n])=>`<button type="button" data-cmb="${p}" class="${D.pieces===p&&D.board===t?'on':''}"><span class="a2th" style="background-image:url(boards/mini/${p}.webp)"></span><span class="a2n">${n}</span></button>`).join('')}</div><h4 class="a2h">Estilo das peças</h4><div class="a2grid a2pcs${apBd(D.board,D).img?' img':''}" style="${pcsVars()}">${PSETS.map(([k,n])=>`<button type="button" data-pc="${k}" class="${k===D.pieces?'on':''}"><span class="a2th a2pt">${[[1,'bQ'],[3,'bK'],[5,'bN'],[12,'wN'],[19,'wQ'],[21,'wK']].reduce((a,[i,p])=>(a[i]=p,a),Array(25).fill(0)).map((p,i)=>`<i class="${(Math.floor(i/5)+i%5)%2?'d':''}">${p?`<b data-ts="${k}" data-tp="${p}"></b>`:''}</i>`).join('')}</span><span class="a2n">${n}${PNOVO.has(k)?'<em>novo</em>':''}</span></button>`).join('')}</div>
+  if(cur==='pieces'){h=`<h4 class="a2h">Estilo das peças</h4><div class="a2grid a2pcs${apBd(D.board,D).img?' img':''}" style="${pcsVars()}">${PSETS.map(([k,n])=>`<button type="button" data-pc="${k}" class="${k===D.pieces?'on':''}"><span class="a2th a2pt">${[[1,'bQ'],[3,'bK'],[5,'bN'],[12,'wN'],[19,'wQ'],[21,'wK']].reduce((a,[i,p])=>(a[i]=p,a),Array(25).fill(0)).map((p,i)=>`<i class="${(Math.floor(i/5)+i%5)%2?'d':''}">${p?`<b data-ts="${k}" data-tp="${p}"></b>`:''}</i>`).join('')}</span><span class="a2n">${n}${PNOVO.has(k)?'<em>novo</em>':''}</span></button>`).join('')}</div>
    <h4 class="a2h">Notação dos lances</h4>${chips('pnot',[['fig','Desenho'],['txt','Letras']])}<div class="a2smp" id="a2Smp"></div>${hint('','Como as peças aparecem nas listas de lances.')}`}
   else if(cur==='board'){h=`<h4 class="a2h">Tema do tabuleiro</h4><div class="a2grid a2bds">${boards.map(([k,n])=>`<button type="button" data-bdk="${k}" class="${k===D.board?'on':''}" title="${n}"><span class="a2th a2bt" style="${thumbBd(k)}"></span><span class="a2n">${n}${PNOVO.has(k)?'<em>novo</em>':''}</span></button>`).join('')}</div>
    <div class="a2col" id="a2Col"${D.board==='custom'?'':' hidden'}><label>Casas claras <input type="color" id="apLt" value="${D.lt}"></label><label>Casas escuras <input type="color" id="apDk" value="${D.dk}"></label></div>
@@ -1314,7 +1313,7 @@ function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add
   body.querySelector('#apNm').textContent='Peças: '+nm(PSETS,D.pieces);body.querySelector('#apSub').textContent='Tabuleiro: '+nm(boards,D.board);
   loadSet(D.pieces).then(d=>{if(APD===D)APSTY.textContent=Object.entries(d).map(([k,u])=>`.apv [data-p="${k}"]{background-image:url("${u}")}`).join('')+fgCss(d,'.a2sc ')}).catch(()=>{});
   const g=SC.querySelector('.a2pcs');if(g){g.style.cssText=pcsVars();g.classList.toggle('img',!!b.img)}
-  SC.querySelectorAll('[data-pc]').forEach(x=>x.classList.toggle('on',x.dataset.pc===D.pieces));SC.querySelectorAll('[data-cmb]').forEach(x=>{const c=COMBO.find(q=>q[0]===x.dataset.cmb);x.classList.toggle('on',c[0]===D.pieces&&c[1]===D.board)});SC.querySelectorAll('[data-bdk]').forEach(x=>x.classList.toggle('on',x.dataset.bdk===D.board));
+  SC.querySelectorAll('[data-pc]').forEach(x=>x.classList.toggle('on',x.dataset.pc===D.pieces));SC.querySelectorAll('[data-bdk]').forEach(x=>x.classList.toggle('on',x.dataset.bdk===D.board));
   SC.querySelectorAll('[data-dep]').forEach(x=>{const on=!!D[x.dataset.dep];x.classList.toggle('off',!on);x.inert=!on});
   const cl=SC.querySelector('#a2Col');if(cl)cl.hidden=D.board!=='custom';pb.render();dirty()};
  const setChip=(wrap,x)=>wrap.querySelectorAll('[data-v]').forEach(b=>{const on=b===x;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
@@ -1339,7 +1338,6 @@ function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add
   if(x=g('[data-a2cfg]')){goCfg(x.dataset.a2cfg);return}
   if(x=g('[data-tab]')){if(x.dataset.tab===cur)return;cur=apPanel2.tab=x.dataset.tab;body.querySelectorAll('[data-tab]').forEach(b=>{const on=b===x;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});snd('click');SC.classList.remove('a2in');void SC.offsetWidth;draw();SC.classList.add('a2in');try{x.scrollIntoView({block:'nearest',inline:'nearest'})}catch(_){}return}
   if(x=g('.a2chips [data-v]')){const w=x.parentNode,k=w.dataset.k,v=x.dataset.v;D[k]=v==='true'?true:v==='false'?false:v;setChip(w,x);snd('click');refresh();preview(k);return}
-  if(x=g('[data-cmb]')){const c=COMBO.find(q=>q[0]===x.dataset.cmb);D.pieces=c[0];D.board=c[1];snd('click');refresh();return}
   if(x=g('[data-pc]')){D.pieces=x.dataset.pc;snd('click');refresh();return}
   if(x=g('[data-bdk]')){D.board=x.dataset.bdk;snd('click');refresh();return}
   if(x=g('[data-t]')){const k=x.dataset.t;D[k]=!D[k];x.classList.toggle('on',D[k]);x.setAttribute('aria-checked',D[k]);snd('click');refresh();
@@ -10937,7 +10935,7 @@ ${lgT(['Material','Autor','Licença'],[P('Peças cburnett, merida','Colin M.L. B
 <h3>Personagens e imagens</h3>
 <ul><li>Avatares: Open Peeps (Pablo Stanley, CC0) e Bottts via DiceBear (Pablo Stanley; uso pessoal e comercial livre).</li>
 <li>Retratos históricos: Wikimedia Commons, domínio público, exceto Emanuel Lasker (Bundesarchiv, Bild 102-00457, CC BY-SA 3.0 DE) e busto de Marco Aurélio (MSR-ra-61-b-1-DM, CC BY-SA 4.0). Recortados e tratados em cores.</li>
-<li>Memes: desenhos vetoriais feitos no próprio BrutalChess e Fluent Emoji 3D (Microsoft, MIT). Fenrir, retratos dos bots e peças próprias (brasa, brutal, caliente, fresca, geo, jade, linha, neon, papel, piratas, tripulação, vitral): arte do BrutalChess, parte feita com ferramentas de IA. Conjuntos Suave, Limpo, Silhueta, Duotom e Traço: desenho vetorial do BrutalChess. Tabuleiros Marchetaria, Mármore e latão, Malaquita, Geleira, Linho, Laca e ouro e Couro vinho: feitos pelo BrutalChess com o Blender. Personagens “inspirados” em figuras históricas ou da cultura pop são homenagens e não têm relação com essas pessoas ou marcas.</li></ul>
+<li>Memes: desenhos vetoriais feitos no próprio BrutalChess e Fluent Emoji 3D (Microsoft, MIT). Fenrir, retratos dos bots e peças próprias (brasa, brutal, caliente, fresca, geo, jade, linha, neon, papel, piratas, tripulação, vitral): arte do BrutalChess, parte feita com ferramentas de IA. Conjunto Suave: desenho vetorial do BrutalChess. Tabuleiros Marchetaria, Mármore e latão, Malaquita, Geleira, Linho, Laca e ouro e Couro vinho: feitos pelo BrutalChess com o Blender. Personagens “inspirados” em figuras históricas ou da cultura pop são homenagens e não têm relação com essas pessoas ou marcas.</li></ul>
 <h3>Marcas</h3>
 <p>Chess.com, Lichess, Google, WhatsApp e demais marcas pertencem aos seus titulares. O BrutalChess não é afiliado a eles.</p>`}
 function lgDados(){let n=0,b=0;const ks=lgKeys();ks.forEach(k=>{n++;b+=(localStorage.getItem(k)||'').length});const kb=Math.max(1,Math.round(b/1024));
