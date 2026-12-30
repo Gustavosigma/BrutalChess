@@ -305,5 +305,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 16:05 Textos sobrando no site: ~90 avisos e explicações cortados (online, contas, Personalizar, amigos, toasts); nuvem do Raio-X fica com a outra thread
 - [x] 30/12 16:25 Conjunto Suave: 2D cheio, com sombra e relevo nas bordas, no estilo do print do Chess.com (desenho próprio, sem Blender)
 - [x] 30/12 16:23 Brilhantes: 13.Bh6 de volta (v20). Comparar lance a lance com o Chess.com, nunca pelo total, e não mexer na regra para fechar a conta
+- [x] 30/12 Puzzles: tabuleiro piscava e aumentava ao abrir (medida feita no meio da animação de entrada); teste `tests/puzzles/abrir.js`
 - [x] 30/12: peça segurada balança e desliza ao soltar; casas marcadas e pré-lance no jeito do Chess.com.
 - 30/12 Perfil: menos poluição visual (menos itens por tela, zeros e cartões vazios escondidos).
