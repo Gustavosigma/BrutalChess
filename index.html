@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="3a267c78b5"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="912643e45f"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -8403,6 +8403,19 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
  html body .setup #botList .bpk small,html body .setup #botList .bvi .bv-t .bv-c{font-size:12px}
  html body:not(.pm-on) .setup #puxFoot#puxFoot#puxFoot{padding:10px 0 12px!important}
  html body[data-view=jogar] .setup #pMode#pMode#pMode>button:not(.pmb){height:34px!important;font-size:13px!important}
+}
+/* ===== PC: início da Análise com o exemplo grande; chave da copa visível ===== */
+@media(min-width:1100px){
+ #v-analise#v-analise:has(#anHistBox[hidden]):has(#anGame:not([hidden])):not(:has(#anRun:not([hidden]))){max-width:860px}
+ #v-analise .ul-c.ex{--b:clamp(280px,calc(100dvh - 400px),420px);gap:28px;align-items:center}
+ #v-analise .ul-c.ex .ul-t b{font-size:22px;line-height:1.2}
+}
+@media(min-width:901px){
+ html body #v-torneios .ia-pv .bms{gap:14px}
+ html body #v-torneios .ia-pv .bm{display:flex;flex-direction:column;gap:2px;padding:4px!important;border-radius:10px;background:#171d25!important}
+ html body #v-torneios .ia-pv .bp{min-height:34px;padding:0 8px;border:0!important;align-items:center}
+ html body #v-torneios .ia-pv .bp.ia-e i{background:#2a333f}
+ html body #v-torneios .ia-pv .bme .bp:first-child{background:#d4451f2e;border-radius:7px}
 }
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
