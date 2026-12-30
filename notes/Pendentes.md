@@ -3,6 +3,7 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
+- [x] 30/12 Torneios: copa com próxima partida/desempate no resultado, jogar visível no PC, histórico, confirmações (falta opinião).
 - [x] 30/12 Jogar Online: abas não sobrepõem; modos em blocos; treinador e professor na aba Treinador do Perfil (falta opinião).
 - [x] 30/12 PC: início da Análise com tabuleiro de exemplo grande e chave da copa visível (falta opinião dele).
 - [x] 30/12 site no PC: tabuleiro não muda de tamanho entre Bots/Online/Amigos; tela dos bots compacta (falta opinião dele). Fim de partida/Análise lateral: outra thread.
@@ -272,6 +273,8 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 03:40 Selos do resultado com os mesmos números da revisão
 - [x] 30/12: lances teleportando (roque, pré-lance, promoção, peça torta) corrigidos; estilo de movimento "Na mão" (cavalo em L).
 - [x] 30/12 Aba Puzzles: comparar com o Chess.com, corrigir bugs (botões cortados no PC, número solto no canto, dica grátis na Corrida), explicar erro e solução, Corrida 5 min e Sobrevivência, dificuldade, errados guardados em Meus erros
+- [x] 30/12 Aba Bots: animação que balança trocada por movimento de rosto (BOTM), Personalizado recortado da arte original, PC em fila de 5, abertura do bot à escolha
+- [ ] 30/12 Aba Bots: conferir o movimento em celular real; ideias: modos com ajuda (como no Chess.com), filtro por nível
 - [x] 30/12 Aba Jogar: botões de lance no PC, janela dos modos cortada, seta sem nome na aba Online
 - [x] 30/12: partida travava com Raio-X rodando → Raio-X pausa durante a partida.
 - [x] 30/12 Início: cartão "Sua última partida" (revisar/revanche) e fim do buraco no PC; comparada com Chess.com.
