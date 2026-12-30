@@ -41,7 +41,7 @@ O Raio-X (`xr1`; `xl1` quando veio do motor leve do celular, que só vale se nã
 
 ## Raio-X de um perfil para qualquer pessoa (30/12)
 
-O PC envia também a versão `xp1` (`NUV.pub()`), encontrada só pelos lances: quem analisar o mesmo perfil, em qualquer aparelho e com ou sem conta, recebe as partidas prontas. Passa pela mesma quarentena: o PC confere 4 posições antes de usar, o celular espera a conferência. `POST /lote` entrega até 60 partidas por pedido. No celular as avaliações não ficam guardadas; voltam ao abrir a partida (`NUV.volta`) ou quando a regra dos selos muda. Os selos são sempre calculados no aparelho com a regra atual.
+O PC envia também a versão `xp1` (`NUV.pub()`), encontrada só pelos lances: quem analisar o mesmo perfil, em qualquer aparelho e com ou sem conta, recebe as partidas prontas. Passa pela mesma quarentena: o PC confere 4 posições antes de usar; o celular, que não consegue conferir, usa como provisória e troca pela conferida na busca seguinte. `POST /lote` entrega até 60 partidas por pedido. No celular as avaliações não ficam guardadas; voltam ao abrir a partida (`NUV.volta`) ou quando a regra dos selos muda. Os selos são sempre calculados no aparelho com a regra atual.
 
 ## Testes
 
