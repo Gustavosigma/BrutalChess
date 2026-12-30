@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="fd6d2f8c85"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="921757374b"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -7991,6 +7991,14 @@ html body .tp-a .btn:active{transform:scale(.98)}
 .ev-d{display:flex;align-items:center;gap:14px;margin-top:18px}
 .ev-d p{flex:1;margin:0;font:500 15px/1.45 var(--font);color:#c3ccd7}.ev-d p b{color:#fff}
 html body .ev-d .btn{flex:none;min-height:44px!important;padding:0 15px!important;border:0!important;border-radius:11px!important;background:#253140!important;color:#fff!important;font:700 14.5px/1 var(--font)!important;box-shadow:none!important}
+.ult[hidden]{display:none}
+.ult-c{display:flex;gap:16px;align-items:center;margin-top:12px}
+.ult-b{flex:none;padding:0;border:0;background:none;cursor:pointer;border-radius:8px}.ult .fth{width:128px;height:128px}
+.ult-t{flex:1;min-width:0}.ult-t>b{display:block;font:800 18px/1.25 var(--wm);color:#fff}.ult-t>b.v{color:#8fd19e}.ult-t>b.d{color:#f2a08a}
+.ult-t p{margin:5px 0 12px;font:500 14px/1.4 var(--font);color:#a9b2bf}.ult-t>div{display:flex;flex-wrap:wrap;gap:8px}
+html body #v-inicio .ult-t .btn.btn{min-height:44px!important;padding:0 16px!important;border:0!important;border-radius:11px!important;background:#f4f0e8!important;color:#14181e!important;font:700 14.5px/1 var(--font)!important;box-shadow:none!important}
+html body #v-inicio .ult-t .btn.btn.ult-n{background:#253140!important;color:#fff!important}
+#v-inicio #ultS:not([hidden])~#evS .ev-l{display:none}
 .ev-l{display:flex;align-items:center;gap:11px;width:100%;min-height:52px;margin-top:14px;padding:0;border:0;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a;background:none;color:#dfe5ec;text-align:left;font:500 15px/1.35 var(--font);cursor:pointer}
 .ev-l svg{flex:none;width:19px;height:19px;color:#8f9aa8}.ev-l span{flex:1;min-width:0}
 /* semana e missões */
@@ -8273,7 +8281,8 @@ html body #pResign#pResign#pResign{transition:none!important}
  #v-inicio#v-inicio .hp .hw{left:auto;right:0}
  #v-inicio#v-inicio .hp-t h2{font-size:clamp(26px,5.4cqw,38px)!important}
  #v-inicio#v-inicio .wk{grid-column:1!important;grid-row:2!important}
- #v-inicio#v-inicio .ev{grid-row:3}#v-inicio#v-inicio .ms{grid-row:3!important}
+ #v-inicio#v-inicio .ult{grid-column:1;grid-row:3}#v-inicio#v-inicio .ev{grid-column:1;grid-row:4}#v-inicio#v-inicio .ms{grid-row:3/span 2!important;align-self:start}
+ #v-inicio#v-inicio .ult[hidden]~.ev{grid-row:3}#v-inicio#v-inicio .ult[hidden]~.ev[hidden]~.ms{grid-column:1!important}
  #v-perfil{max-width:1080px;margin-inline:auto}
  #v-perfil .pv-cv{aspect-ratio:auto!important;height:168px;border-radius:16px;background:linear-gradient(100deg,#1b2a2c,#16201f 60%)}
  #v-perfil .pv-cv>.pv-bd{left:auto;right:0;width:62%;-webkit-mask:linear-gradient(90deg,#0000,#000 55%);mask:linear-gradient(90deg,#0000,#000 55%)}
@@ -8470,7 +8479,7 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun#anRun#anRun #anCoach
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=dbf769fa"></script>
+<script src="app.js?v=3b083d7e"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
