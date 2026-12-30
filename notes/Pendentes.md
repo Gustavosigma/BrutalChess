@@ -324,3 +324,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Dono: boca do lobo cortada no cartaz (trocada a pose); achou o cartaz muito feio, esperando ele escolher o caminho.
 - [x] 30/12 18:42 Suave: frente da coroa do rei visível; Torneio sai (rei e dama comprimidos), entra Nobre (peças grandes); Fofo aprovado, com mais acabamento
 - [x] 30/12 Dono: cartaz como o exemplo do ChatGPT (frase com palavra dourada, peça na casa, movimento leve).
+- [x] 30/12 Dono: tela de carregamento animada no lugar do ícone do lobo (cavalo salta e derruba peças).

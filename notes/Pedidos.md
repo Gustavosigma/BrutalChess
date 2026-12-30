@@ -585,3 +585,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 18:42 "frente da coroa difícil de ver; branco e marrom comprimido, não curti; o segundo é legal, prossegue": rei ajustado, Torneio trocado por Nobre, Fofo com mais acabamento. Entregue.
 
 - 30/12: cenas do Figma AI reprovadas ("lixo", "cenário bizarro"); quer pequeno, só a peça com um disfarce simples. Entregue: peça do Suave + adereço do Noto Emoji, sem IA (`dev/icones-modos`).
+- 30/12 18:44 "tela de carregamento só com o lobo é estranha; quero bem mais animada": `#bcBoot` com o cavalo do Fofo saltando pelas casas, só CSS. Entregue.
