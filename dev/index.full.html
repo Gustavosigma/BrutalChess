@@ -9314,6 +9314,9 @@ async function expShow(){const D=AN.data,el=$('#anExp');if(!D||!el||$('#anPanes'
  catch(e){if(tk===expTok)el.innerHTML='<p class="mut small" style="margin:0">Explorador indisponível agora. Tente de novo em instantes.</p>'}}
 /* lista de lances: selo só no que merece atenção (especiais, erros e o último lance de teoria). Melhor, Excelente e Bom continuam no tabuleiro, no resumo e na explicação */
 const clsShow=(C,q)=>{const k=C[q];return !!k&&(k==='book'?!C.slice(q+1).includes('book'):!['best','excellent','good'].includes(k))};
+/* tempo gasto em cada lance, pelos relógios do PGN ([%clk] do Chess.com e do Lichess); sem relógio em todos os lances, não mostra */
+function anTempos(D){if(D.tm!==undefined)return D.tm;D.tm=null;const L=[...String(D.pgn||'').matchAll(/\[%clk (\d+):(\d\d):(\d\d(?:\.\d+)?)\]/g)].map(m=>m[1]*3600+m[2]*60+ +m[3]),t=String((D.H&&D.H.TimeControl)||'').match(/^(\d+)(?:\+(\d+))?$/);if(!t||!D.moves.length||L.length!==D.moves.length)return null;return D.tm=L.map((v,i)=>Math.max(0,(i>1?L[i-2]:+t[1])+(+t[2]||0)-v))}
+const tmTxt=v=>v<10?v.toFixed(1).replace('.',',')+'s':v<60?Math.round(v)+'s':Math.floor(Math.round(v)/60)+'min'+String(Math.round(v)%60).padStart(2,'0');
 function anShow(){const D=AN.data;if(!D)return;varBar(false);setTimeout(expShow,0);AN.var=null;const i=AN.ply,fen=D.fens[i],mv=D.moves[i-1];AN.retry=false;
  bAn.arrows=[];bAn.marks={};bAn.badge=null;const ev=D.evs[i];const k=i>0&&D.done&&D.cls[i-1];
  if(D.done&&i>0)rvArrows(i,k,mv);
@@ -9322,7 +9325,7 @@ function anShow(){const D=AN.data;if(!D)return;varBar(false);setTimeout(expShow,
  if(D.done){if(!mv){if(D.moves.length)rvVerdict()||anCoach.say(`Partida analisada. Use as setas para ver cada lance. Você também pode mover as peças para testar outras ideias.${D.you!=='n'?' Seus erros viraram puzzles para treinar.':''}`,'h');else{anCoach.say(`Melhor lance: <b>${ev&&ev.best?esc(san(fen,ev.best)):'–'}</b> · avaliação ${ev?evTxt(ev.e):''}${ev&&ev.lines&&ev.lines.length>1?'<br>Alternativas: '+ev.lines.slice(1).map(l=>esc(san(fen,l.pv[0]))+' ('+evTxt(l.e)+')').join(', '):''}`,'n','info');if(ev&&ev.best){bAn.arrows=[[ev.best.slice(0,2),ev.best.slice(2,4),'#7cb342']];bAn.render()}}}
   else{const prev=D.evs[i-1];const bestSan=prev&&prev.best?san(D.fens[i-1],prev.best):'';
    rvSay(i-1)}}
- let s='';for(let j=0;j<D.moves.length;j+=2){s+=`<span class="n">${j/2+1}.</span>`;for(const q of [j,j+1]){const m=D.moves[q];s+=m?`<span data-p="${q+1}" class="${AN.ply===q+1?'on':''}">${D.done&&clsShow(D.cls,q)?ic(D.cls[q]):''}<em>${esc(m.san)}</em></span>`:'<span></span>'}}
+ const T=anTempos(D);let s='';for(let j=0;j<D.moves.length;j+=2){s+=`<span class="n">${j/2+1}.</span>`;for(const q of [j,j+1]){const m=D.moves[q];s+=m?`<span data-p="${q+1}" class="${AN.ply===q+1?'on':''}">${D.done&&clsShow(D.cls,q)?ic(D.cls[q]):''}<em>${esc(m.san)}</em>${T?`<small class="tg" title="Tempo gasto no lance">${tmTxt(T[q])}</small>`:''}</span>`:'<span></span>'}}
  const ml=$('#anMoves');ml.innerHTML=s;anMvScroll();drawGraph();rvPost()}
 function varDraw(){const V=AN.var;const h=V.c.history({verbose:true}),l=h[h.length-1];bAn.arrows=[];bAn.badge=V.cls?{sq:l.to,c:V.cls}:null;bAn.set(V.c.fen(),l&&[l.from,l.to]);$('#anRetryRow').hidden=false;$('#anRetryRow').innerHTML=`<button class="btn sm pri" id="varBack">${icon('arrow-left')}Voltar à partida</button>`;$('#varBack').onclick=()=>{snd('click');anShow();anRetryReset()}}
 function anRetryReset(){$('#anRetryRow').innerHTML=`<button class="btn sm pri" id="anRetry">${icon('rotate-ccw')}Tentar de novo</button><button class="btn sm" id="anShow">${icon('eye')}Mostrar melhor</button>`;$('#anRetry').onclick=anRetryFn;$('#anShow').onclick=anShowFn;anShowEval()}
@@ -19209,6 +19212,7 @@ html.noanim :is(#toasts .toast,body>.am-mt.np){animation-duration:1ms!important}
 html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anMoves>span[data-p]{display:grid!important;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:9px!important}
 html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anMoves>span>em{font-style:normal;white-space:nowrap}
 html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anMoves>span>.ic{order:0!important;width:17px!important;height:17px!important;margin:0!important;justify-self:center}
+html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anMoves>span[data-p]:has(.tg){grid-template-columns:18px minmax(0,1fr) auto}html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anMoves>span:has(.tg)>em{grid-column:2}html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anMoves>span>.tg{grid-column:3;grid-row:1;justify-self:end;font:500 12px/1 var(--font);color:#8b94a3;font-variant-numeric:tabular-nums;white-space:nowrap}
 html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anMoves{border:0!important;background:none!important}
 html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anKey{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anKey .li{padding:12px 0!important;border:0!important;border-bottom:1px solid #ffffff12!important;border-radius:0!important;background:none!important}
