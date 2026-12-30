@@ -4297,7 +4297,7 @@ function mgOpen(id){G.g=MG.find(m=>m.id===id);if(!G.g)return;G.ended=true;$('#mg
  G.flip=false;if(id==='coord')seg('#coordSide',d=>G.flip=d.c==='b');$('#mgGo').onclick=mgStart;
  $('#mgSide').innerHTML=`<div class="mgsh" style="--c:${G.g.c}"><span class="mgi">${icon(G.g.i)}</span><div><small>Objetivo</small><b>${G.g.d}</b></div></div><p class="small mut" style="margin:10px 0 0">${(X.p[id]||0)?`Você já jogou ${X.p[id]} vez${X.p[id]>1?'es':''}. ${MEDN[mgMedal(id,best)]}${mgMedal(id,best)?' conquistado':''}.`:'Primeira vez aqui. Leia os passos e bora.'}</p>`;
  $('#mgHud').innerHTML='';mgDemoMount();window.scrollTo(0,0)}
-function mgReset(){mgStop();G.can=null;G.dests=null;G.onMove=null;G.onClick=null;G.hudX='';bMg.arrows=[];bMg.marks={};bMg.badge=null;bMg.hide=false;bMg.setFlip(false);$('#bMg').classList.remove('nocoord','blind','shooting');const l=$('#mgFx');if(l)l.innerHTML=''}
+function mgReset(){G.seq=(G.seq||0)+1;mgStop();G.can=null;G.dests=null;G.onMove=null;G.onClick=null;G.hudX='';bMg.arrows=[];bMg.marks={};bMg.badge=null;bMg.hide=false;bMg.setFlip(false);$('#bMg').classList.remove('nocoord','blind','shooting');const l=$('#mgFx');if(l)l.innerHTML=''}
 function mgStop(){clearInterval(G.t);G.t=null}
 const mgLayer=()=>{let l=$('#mgFx');if(!l){l=document.createElement('div');l.id='mgFx';$('#bMg').parentNode.appendChild(l)}return l};
 const sqXY=sq=>{const f=FILES.indexOf(sq[0]),r=+sq[1]-1;return [(bMg.flip?7-f:f)*12.5,(bMg.flip?r:7-r)*12.5]};
@@ -4306,14 +4306,14 @@ function mgBanner(txt,sub){const l=mgLayer();l.querySelectorAll('.mgban').forEac
 function mgNums(map){const l=mgLayer();l.querySelectorAll('.mgnum').forEach(x=>x.remove());for(const[sq,n] of Object.entries(map||{})){const[x,y]=sqXY(sq);const e=document.createElement('div');e.className='mgnum';e.style.left=x+'%';e.style.top=y+'%';e.textContent=n;l.appendChild(e)}}
 const mgMul=()=>G.streak>=10?3:G.streak>=5?2:1;
 function mgFb(html,k){const e=$('#mgFb');if(e){e.className='mgfb '+(k||'');e.innerHTML=html}}
-function mgQ(html){const e=$('#mgQ');if(e)e.innerHTML=html}
+function mgQ(html){const e=$('#mgQ');if(e)e.innerHTML=html;const f=$('#mgFb');if(f&&f.innerHTML)f.classList.add('old')/* a resposta é da pergunta anterior */}
 function mgPanel(html){$('#mgSide').innerHTML=`<div class="mgsh mgsh1" style="--c:${G.g.c}"><span class="mgi">${icon(G.g.i)}</span><div><b>${G.g.n}</b></div></div><div class="mgq" id="mgQ">${html||''}</div><p class="mgfb" id="mgFb"></p>`}
 function mgOk(pts=1,sq,msg){G.hits++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);const mul=mgMul(),gain=pts*mul;G.score+=gain;mgPop('+'+gain,sq,mul>1?'x'+mul:'');
  if(G.streak===5||G.streak===10){mgBanner('Combo x'+mul,G.streak+' acertos seguidos');snd('notify')}else snd('correct');
  if(G.g.lv&&G.g.lv<99&&G.hits%G.g.lv===0){G.lvl++;setTimeout(()=>{if(!G.ended)mgBanner('Nível '+G.lvl,G.lvTxt||'Ficou mais difícil')},G.streak===5||G.streak===10?900:150)}
  if(msg)mgFb(msg,'ok');mgHud()}
 function mgBad(sq,msg,pen=0){G.miss++;G.streak=0;if(pen)G.score=Math.max(0,G.score-pen);snd('wrong');if(sq)mgPop(pen?'-'+pen:'×',sq,'bad');if(msg)mgFb(msg,'bad');
- if(G.g.lives){G.lives--;if(G.lives<=0){G.can=()=>false;G.onClick=null;setTimeout(mgEnd,1300)}}mgHud();return !G.g.lives||G.lives>0}
+ if(G.g.lives){G.lives--;if(G.lives<=0){G.can=()=>false;G.onClick=null;mgLater(mgEnd,1300)}}mgHud();return !G.g.lives||G.lives>0}
 function mgHud(){if(!G.g)return;const left=G.g.t&&G.end?Math.max(0,G.end-Date.now()):null;if(left!=null){$('#mgBar i').style.width=(left/(G.g.t*10))+'%';const sec=Math.ceil(left/1000);if(sec<=5&&sec!==G.lastSec&&sec>0){G.lastSec=sec;snd('tick')}}
  const mul=mgMul(),L=left!=null?`<div><div class="mut small">Tempo</div><div class="num" style="${left<5500?'color:var(--red)':''}">${Math.ceil(left/1000)}s</div></div>`:G.g.lives?`<div class="hearts">${[0,1,2].map(i=>icon('heart',`width:26px;height:26px;${i<G.lives?'fill:currentColor':'color:#46433e;fill:#46433e'}`)).join('')}</div>`:G.data.round?`<div><div class="mut small">Rodada</div><div class="num">${G.data.round}/${G.data.rounds||5}</div></div>`:'<div></div>';
  const C=G.hudX||(G.g.lv?`<div class="mgchips"><span class="mgchip">Nível ${G.lvl}</span>${G.streak>=2?`<span class="mgchip c${mul}">${G.streak} seguidos${mul>1?' · x'+mul:''}</span>`:''}</div>`:'');
@@ -4336,6 +4336,8 @@ function mgEnd(){if(G.ended||!G.g)return;G.ended=true;mgStop();G.hudX='';try{mgH
  <div class="mgend-b"><button class="btn" id="mgOther">Outros jogos</button><button class="btn pri" id="mgGo">Jogar de novo</button></div></div>`;
  countUp($('#mgN'),G.score);$('#mgGo').onclick=mgStart;$('#mgOther').onclick=()=>$('#mgBack').click();
  gainXP(Math.min(30,5+G.score)*(daily?2:1),g.n+(daily?' · jogo do dia':''));checkAch()}
+/* só roda se ainda for a mesma partida: Voltar, reabrir ou Jogar de novo descartam o que ficou agendado */
+const mgLater=(f,ms)=>{const s=G.seq;setTimeout(()=>{if(G.seq===s)f()},ms)};
 const flashSq=(sq,c)=>{bMg.marks[sq]=c;bMg.render();setTimeout(()=>{if(bMg.marks[sq]===c){delete bMg.marks[sq];bMg.render()}},300)};
 const allSq=()=>{const a=[];for(const f of FILES)for(let r=1;r<=8;r++)a.push(f+r);return a};
 const PZ12=()=>BANDS[12]||[];
@@ -4362,44 +4364,44 @@ MGRUN.knight=function(){G.lvTxt='Mais peões vigiando casas';
  const draw=(anim=true,last)=>{const m={[G.data.tgt]:'tgt'};G.data.bad.forEach(s=>{if(!G.data.P[s])m[s]='red'});bMg.marks=m;bMg.set(mapFen(Object.assign({},G.data.P,{[G.data.k]:'wN'})),last||null,{anim});
   mgQ(`<div class="mgkv"><div><b>${G.data.min}</b><span>mínimo</span></div><div><b>${G.data.used}</b><span>usados</span></div></div><p class="mut small" style="margin:6px 0 0">Arraste o cavalo. Rota mínima vale 2.${G.data.bad.size?' Casas vermelhas: proibidas.':''}</p>`)};
  G.can=()=>!G.ended;G.dests=sq=>sq===G.data.k?kn(sq).filter(x=>!G.data.bad.has(x)):[];
- G.onMove=(f,t)=>{G.data.k=t;G.data.used++;snd('move');if(t===G.data.tgt){const D=G.data,perf=D.used===D.min;bMg.marks={};bMg.set(mapFen(Object.assign({},D.P,{[t]:'wN'})),[f,t]);if(perf)mgOk(2,t,'Rota perfeita.');else{mgOk(1,t,`Chegou em ${D.used}, dava em ${D.min}.`);G.streak=0;mgHud()}setTimeout(()=>{if(!G.ended)nx()},380)}else draw(true,[f,t])};
+ G.onMove=(f,t)=>{G.data.k=t;G.data.used++;snd('move');if(t===G.data.tgt){const D=G.data,perf=D.used===D.min;bMg.marks={};bMg.set(mapFen(Object.assign({},D.P,{[t]:'wN'})),[f,t]);if(perf)mgOk(2,t,'Rota perfeita.');else{mgOk(1,t,`Chegou em ${D.used}, dava em ${D.min}.`);G.streak=0;mgHud()}mgLater(()=>{if(!G.ended)nx()},380)}else draw(true,[f,t])};
  mgPanel('');nx()};
 /* ---- Siga o Cavalo (novo) ---- */
 MGRUN.follow=function(){G.lvTxt='Caminho maior e mais rápido';bMg.setFlip(false);
- const round=async()=>{if(!mgAlive('follow'))return;const L=Math.min(10,1+G.lvl);let path=[];
+ const seq=G.seq,live=()=>G.seq===seq&&mgAlive('follow');const round=async()=>{if(!live())return;const L=Math.min(10,1+G.lvl);let path=[];
   for(let k=0;k<80;k++){path=[rnd(allSq())];while(path.length<=L){const nb=kn(path[path.length-1]).filter(x=>!path.includes(x));if(!nb.length)break;path.push(rnd(nb))}if(path.length===L+1)break}
   G.onClick=null;mgNums({});bMg.marks={};bMg.set(mapFen({[path[0]]:'wN'}),null,{anim:false});mgQ(`<p class="mgq-t">Observe: ${L} pulo${L>1?'s':''}</p><p class="mut small" style="margin:0">Grave cada casa onde o cavalo pousa.</p>`);mgFb('');
   await sleep(750);const sp=Math.max(320,760-G.lvl*45);
-  for(let i=1;i<path.length;i++){if(!mgAlive('follow'))return;bMg.set(mapFen({[path[i]]:'wN'}),[path[i-1],path[i]]);snd('move');await sleep(sp)}
-  await sleep(300);if(!mgAlive('follow'))return;bMg.set(mapFen({[path[0]]:'wN'}),null,{anim:false});bMg.marks={[path[0]]:'hint'};bMg.render();
+  for(let i=1;i<path.length;i++){if(!live())return;bMg.set(mapFen({[path[i]]:'wN'}),[path[i-1],path[i]]);snd('move');await sleep(sp)}
+  await sleep(300);if(!live())return;bMg.set(mapFen({[path[0]]:'wN'}),null,{anim:false});bMg.marks={[path[0]]:'hint'};bMg.render();
   mgQ(`<p class="mgq-t">Sua vez: toque nas ${L} casas na ordem.</p><p class="mut small" style="margin:0">O cavalo voltou para a casa de partida.</p>`);
-  let i=1;G.onClick=sq=>{if(sq===path[i-1])return;if(sq===path[i]){bMg.marks={};bMg.set(mapFen({[sq]:'wN'}),[path[i-1],sq]);snd('move');const nm={};for(let j=1;j<=i;j++)nm[path[j]]=j;mgNums(nm);i++;if(i>L){G.onClick=null;mgOk(L,sq,`Caminho de ${L} certinho.`);setTimeout(round,800)}}
-   else{G.onClick=null;flashSq(sq,'bad');const nm={};path.slice(1).forEach((s,j)=>nm[s]=j+1);mgNums(nm);bMg.marks={[path[i]]:'ok'};bMg.render();if(mgBad(sq,`O pulo ${i} era <b>${path[i]}</b>. Veja o caminho numerado.`))setTimeout(round,1900)}}};
+  let i=1;G.onClick=sq=>{if(sq===path[i-1])return;if(sq===path[i]){bMg.marks={};bMg.set(mapFen({[sq]:'wN'}),[path[i-1],sq]);snd('move');const nm={};for(let j=1;j<=i;j++)nm[path[j]]=j;mgNums(nm);i++;if(i>L){G.onClick=null;mgOk(L,sq,`Caminho de ${L} certinho.`);mgLater(round,800)}}
+   else{G.onClick=null;flashSq(sq,'bad');const nm={};path.slice(1).forEach((s,j)=>nm[s]=j+1);mgNums(nm);bMg.marks={[path[i]]:'ok'};bMg.render();if(mgBad(sq,`O pulo ${i} era <b>${path[i]}</b>. Veja o caminho numerado.`))mgLater(round,1900)}}};
  mgPanel('');round()};
 /* ---- Memória ---- */
 MGRUN.memory=function(){G.data.round=0;G.data.rounds=6;G.can=()=>false;const POOL=['wK','wQ','wR','wB','wN','wP','bK','bQ','bR','bB','bN','bP'];
- const round=async()=>{if(!mgAlive('memory'))return;if(G.data.round>=6)return mgEnd();G.data.round++;G.lvl=G.data.round;mgHud();
+ const seq=G.seq,live=()=>G.seq===seq&&mgAlive('memory');const round=async()=>{if(!live())return;if(G.data.round>=6)return mgEnd();G.data.round++;G.lvl=G.data.round;mgHud();
   const N=2+G.data.round,P={};const zone=G.data.round<3?allSq().filter(s=>'cdef'.includes(s[0])&&+s[1]>=3&&+s[1]<=6):allSq();while(Object.keys(P).length<N){const s=rnd(zone);if(!P[s])P[s]=rnd(POOL)}
   const occ=Object.keys(P),qs=[];while(qs.length<(G.data.round>=4?2:3)&&occ.length)qs.push(occ.splice(Math.floor(Math.random()*occ.length),1)[0]);
   if(G.data.round>=4){const near=allSq().filter(s=>!P[s]&&Object.keys(P).some(q=>Math.abs(FILES.indexOf(q[0])-FILES.indexOf(s[0]))<=1&&Math.abs(+q[1]-+s[1])<=1));qs.splice(Math.floor(Math.random()*3),0,rnd(near.length?near:allSq().filter(s=>!P[s])))}
   bMg.hide=false;bMg.marks={};bMg.set(mapFen(P),null,{anim:false});mgFb('');
   const secs=Math.max(3,7-Math.floor(G.data.round/2));$('#mgBar').hidden=false;
-  for(let s=secs;s>0;s--){if(!mgAlive('memory'))return;$('#mgBar i').style.width=(s/secs*100)+'%';mgQ(`<p class="mgq-t">Memorize! ${N} peças</p><div class="mgbig">${s}</div>`);snd('tick');await sleep(1000)}
+  for(let s=secs;s>0;s--){if(!live())return;$('#mgBar i').style.width=(s/secs*100)+'%';mgQ(`<p class="mgq-t">Memorize! ${N} peças</p><div class="mgbig">${s}</div>`);snd('tick');await sleep(1000)}
   $('#mgBar').hidden=true;bMg.hide=true;bMg.set(mapFen(P),null,{anim:true});let qi=0;
-  const ask=()=>{if(!mgAlive('memory'))return;if(qi>=qs.length){bMg.hide=false;bMg.marks={};bMg.set(mapFen(P),null,{anim:true});setTimeout(round,1200);return}bMg.marks={[qs[qi]]:'hint'};bMg.render();
+  const ask=()=>{if(!live())return;if(qi>=qs.length){bMg.hide=false;bMg.marks={};bMg.set(mapFen(P),null,{anim:true});mgLater(round,1200);return}bMg.marks={[qs[qi]]:'hint'};bMg.render();
    mgQ(`<p class="mgq-t">Pergunta ${qi+1} de ${qs.length}</p><p style="margin:0 0 8px">O que havia na casa <b>${qs[qi]}</b>?</p><div class="pal">${POOL.map(p=>`<button data-pc="${p}" aria-label="${mgPName(p)}"><i data-p="${p}" style="display:block;width:100%;height:100%"></i></button>`).join('')}</div>${G.data.round>=4?'<button class="btn sm wide" data-pc="" style="margin-top:6px">Estava vazia</button>':''}`);
    $('#mgQ').onclick=e=>{const bt=e.target.closest('[data-pc]');if(!bt||G.ended)return;$('#mgQ').onclick=null;const want=P[qs[qi]]||'',ok=bt.dataset.pc===want;bt.style.borderColor=ok?'var(--g)':'var(--red)';bMg.marks={[qs[qi]]:ok?'ok':'bad'};bMg.render();
-    if(ok)mgOk(1,qs[qi]);else mgBad(qs[qi],`Em ${qs[qi]}: ${mgPName(want)}.`);qi++;setTimeout(ask,ok?650:1100)}};ask()};
+    if(ok)mgOk(1,qs[qi]);else mgBad(qs[qi],`Em ${qs[qi]}: ${mgPName(want)}.`);qi++;mgLater(ask,ok?650:1100)}};ask()};
  mgPanel('');round()};
 /* ---- Mate relâmpago ---- */
 MGRUN.mate=function(){G.lvTxt='Menos tempo por mate';$('#mgBar').hidden=false;
  const nx=()=>{if(!mgAlive('mate'))return;const p=rnd(MATE1);const c=new Chess(p[0]);const f=c.move(uciObj(p[1].split(' ')[0]));const dur=Math.max(5,18-2*(G.lvl-1))*1000;G.data={c,fen:c.fen(),sol:p[1].split(' ')[1],dur,end:Date.now()+dur};G.lastSec=-1;
   bMg.setFlip(c.turn()==='b');bMg.arrows=[];bMg.badge=null;bMg.set(c.fen(),f&&[f.from,f.to],{anim:false});mgQ(`<p class="mgq-t">Mate em 1</p><p style="margin:0">${sideTxt(c)} Você tem <b>${dur/1000} s</b>.</p>`);mgFb('')};
- const fail=msg=>{const D=G.data;if(D.sol){bMg.arrows=[[D.sol.slice(0,2),D.sol.slice(2,4),'#7cb342']];bMg.render()}if(mgBad(null,`${msg} O mate era <b>${esc(san(D.fen,D.sol||''))}</b>.`))setTimeout(nx,1700)};
+ const fail=msg=>{const D=G.data;if(D.sol){bMg.arrows=[[D.sol.slice(0,2),D.sol.slice(2,4),'#7cb342']];bMg.render()}if(mgBad(null,`${msg} O mate era <b>${esc(san(D.fen,D.sol||''))}</b>.`))mgLater(nx,1700)};
  G.t=setInterval(()=>{const D=G.data;if(!D||!D.end||D.busy||G.ended)return;const left=Math.max(0,D.end-Date.now());$('#mgBar i').style.width=(left/D.dur*100)+'%';const s=Math.ceil(left/1000);if(s<=3&&s!==G.lastSec&&s>0){G.lastSec=s;snd('tick')}if(!left){D.busy=1;fail('Tempo esgotado.')}},100);
  G.can=()=>G.data&&!G.data.busy&&!G.ended;G.dests=sq=>{try{return G.data.c.moves({square:sq,verbose:true}).map(m=>m.to)}catch(e){return[]}};
  G.onMove=(f,t,p)=>{const D=G.data,c=D.c,m=c.move({from:f,to:t,promotion:p});if(!m)return;D.busy=1;sndMove(m,c);
-  if(c.in_checkmate()){bMg.badge={sq:t,c:'best'};bMg.set(c.fen(),[f,t]);const fast=D.end-Date.now()>D.dur*.6;mgOk(fast?2:1,t,fast?'Mate rápido: bônus em dobro.':'Mate!');setTimeout(nx,600)}
+  if(c.in_checkmate()){bMg.badge={sq:t,c:'best'};bMg.set(c.fen(),[f,t]);const fast=D.end-Date.now()>D.dur*.6;mgOk(fast?2:1,t,fast?'Mate rápido: bônus em dobro.':'Mate!');mgLater(nx,600)}
   else{bMg.badge={sq:t,c:'blunder'};bMg.set(c.fen(),[f,t]);bMg.flash();fail('Não é mate.')}};
  mgPanel('');nx()};
 /* ---- Peça pendurada ---- */
@@ -4408,8 +4410,8 @@ MGRUN.hang=function(){const hang=c=>{const me=c.turn(),op=me==='w'?'b':'w',P=par
  const nx=()=>{if(!mgAlive('hang'))return;let c,h=[];for(let k=0;k<80&&!h.length;k++){const p=rnd(PZ12());c=new Chess(p[0]);c.move(uciObj(p[1].split(' ')[0]));h=hang(c)}G.data={h,c};bMg.setFlip(c.turn()==='b');bMg.arrows=[];bMg.marks={};bMg.badge=null;bMg.set(c.fen(),null,{anim:false});
   mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0">Toque na peça <b>adversária</b> que dá para capturar de graça.</p>`)};
  G.onClick=sq=>{const D=G.data;if(!D.h||G.ended)return;const h=D.h;D.h=null;const P=parseFen(D.c.fen());
-  if(h.includes(sq)){flashSq(sq,'ok');mgOk(VAL[P[sq][1].toLowerCase()]>=5?2:1,sq,`Isso: ${mgPName(P[sq])} sem defesa.`);setTimeout(nx,450)}
-  else{flashSq(sq,'bad');const m=D.c.moves({verbose:true}).find(x=>x.to===h[0]&&x.captured);if(m){bMg.arrows=[[m.from,m.to,'#7cb342']];bMg.render()}h.forEach(s=>flashSq(s,'ok'));mgBad(sq,`A pendurada era: ${mgPName(P[h[0]])} em <b>${h[0]}</b>.`,1);setTimeout(nx,1500)}};
+  if(h.includes(sq)){flashSq(sq,'ok');mgOk(VAL[P[sq][1].toLowerCase()]>=5?2:1,sq,`Isso: ${mgPName(P[sq])} sem defesa.`);mgLater(nx,450)}
+  else{flashSq(sq,'bad');const m=D.c.moves({verbose:true}).find(x=>x.to===h[0]&&x.captured);if(m){bMg.arrows=[[m.from,m.to,'#7cb342']];bMg.render()}h.forEach(s=>flashSq(s,'ok'));mgBad(sq,`A pendurada era: ${mgPName(P[h[0]])} em <b>${h[0]}</b>.`,1);mgLater(nx,1500)}};
  mgPanel('');nx()};
 /* ---- Dama Comilona (novo) ---- */
 MGRUN.queen=function(){G.lvTxt='Mais peças e outras peças comilonas';
@@ -4425,17 +4427,17 @@ MGRUN.queen=function(){G.lvTxt='Mais peças e outras peças comilonas';
  const caps=s=>{const occ=new Set(Object.keys(G.data.P));return reach(G.data.base.T,s,occ).map(([q])=>q).filter(q=>G.data.P[q]&&G.data.P[q][0]==='b')};
  G.can=()=>!G.ended;G.dests=sq=>sq===G.data.k?caps(sq):[];
  G.onMove=(f,t)=>{const D=G.data;delete D.P[f];D.P[t]='w'+D.base.T;D.k=t;D.eat++;G.score++;snd('capture');mgPop('+1',t);bMg.set(mapFen(D.P),[f,t]);
-  const left=Object.values(D.P).filter(p=>p[0]==='b').length;if(!left){const nn=D.base.n;D.base=null;mgOk(3,null,`Tabuleiro limpo! ${nn} capturas e bônus.`);setTimeout(()=>load(true),650);return}
-  if(!caps(t).length){mgBad(t,`Travou: sobraram ${left}. Recomeçando a posição.`);setTimeout(()=>load(false),1100)}else mgHud()};
+  const left=Object.values(D.P).filter(p=>p[0]==='b').length;if(!left){const nn=D.base.n;D.base=null;mgOk(3,null,`Tabuleiro limpo! ${nn} capturas e bônus.`);mgLater(()=>load(true),650);return}
+  if(!caps(t).length){mgBad(t,`Travou: sobraram ${left}. Recomeçando a posição.`);mgLater(()=>load(false),1100)}else mgHud()};
  mgPanel('');load(true)};
 /* ---- Garfo ---- */
 MGRUN.fork=function(){G.lvTxt='Peões no caminho';
  const nx=()=>{if(!mgAlive('fork'))return;let P,k,ans,tg;for(let t=0;t<300;t++){P={};const sq=allSq();k=rnd(sq);P[k]='wN';tg=[];while(tg.length<2){const q=rnd(sq);if(!P[q]&&!tg.includes(q))tg.push(q)}tg.forEach((q,i)=>P[q]=i?'bR':rnd(['bQ','bK','bR']));
    const np=Math.min(3,G.lvl-1);for(let i=0;i<np;i++){const q=rnd(sq);if(!P[q])P[q]='bP'}
    ans=kn(k).filter(f=>!P[f]&&tg.every(q=>kn(f).includes(q)));if(ans.length===1&&!kn(k).some(q=>tg.includes(q)))break;ans=null}
-  if(!ans)return setTimeout(nx,0);G.data={ans:ans[0],k,tg};bMg.marks={};bMg.arrows=[];bMg.set(mapFen(P),null,{anim:false});mgQ(`<p class="mgq-t">Garfo de cavalo</p><p style="margin:0">Toque na casa para onde o <b>cavalo</b> deve pular para atacar as duas peças grandes.</p>`)};
+  if(!ans)return mgLater(nx,0);G.data={ans:ans[0],k,tg};bMg.marks={};bMg.arrows=[];bMg.set(mapFen(P),null,{anim:false});mgQ(`<p class="mgq-t">Garfo de cavalo</p><p style="margin:0">Toque na casa para onde o <b>cavalo</b> deve pular para atacar as duas peças grandes.</p>`)};
  G.onClick=sq=>{const D=G.data;if(!D.ans||G.ended)return;const a=D.ans;D.ans=null;const ok=sq===a;bMg.arrows=[[D.k,a,'#7cb342'],...D.tg.map(q=>[a,q,'#e5533f'])];bMg.render();
-  if(ok){flashSq(sq,'ok');mgOk(1,sq)}else{flashSq(sq,'bad');flashSq(a,'ok');mgBad(sq,`Era <b>${a}</b>: de lá o cavalo ataca ${D.tg.join(' e ')}.`,1)}setTimeout(nx,ok?550:1500)};
+  if(ok){flashSq(sq,'ok');mgOk(1,sq)}else{flashSq(sq,'bad');flashSq(a,'ok');mgBad(sq,`Era <b>${a}</b>: de lá o cavalo ataca ${D.tg.join(' e ')}.`,1)}mgLater(nx,ok?550:1500)};
  mgPanel('');nx()};
 /* ---- Regra do Quadrado (novo) ---- */
 MGRUN.square=function(){G.lvTxt='Casos no limite do quadrado';
@@ -4456,7 +4458,7 @@ MGRUN.square=function(){G.lvTxt='Casos no limite do quadrado';
   $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-a]');const D=G.data;if(!b||!D.pw||G.ended)return;const ok=(b.dataset.a==='1')===D.catches;
    const[px,py]=XY(D.pw),sy=(py===1?2:py)+(D.turn==='w'?1:0),side=XY(D.bk)[0]>=px?1:-1,len=7-sy,m={};for(let y=Math.min(7,sy);y<=7;y++)for(let x=px;Math.abs(x-px)<=len;x+=side)if(x>=0&&x<8)m[SQ(x,y)]='zone';m[D.bk]=ok?'ok':'bad';bMg.marks=m;bMg.render();D.pw=null;
    const why=`${D.catches?'O rei entra no quadrado e pega.':'O rei fica fora do quadrado: o peão corre.'}${D.turn==='w'?' Brancas jogam: conte o quadrado depois do avanço do peão.':' Pretas jogam: o rei ganha um tempo.'}`;
-   if(ok)mgOk(1,D.bk,why);else mgBad(D.bk,why,1);setTimeout(nx,ok?1100:2300)}};
+   if(ok)mgOk(1,D.bk,why);else mgBad(D.bk,why,1);mgLater(nx,ok?1100:2300)}};
  mgPanel('');nx()};
 /* ---- Legal ou ilegal ---- */
 MGRUN.legal=function(){const nx=()=>{if(!mgAlive('legal'))return;let c,mv,legal,why='';
@@ -4466,24 +4468,24 @@ MGRUN.legal=function(){const nx=()=>{if(!mgAlive('legal'))return;let c,mv,legal,
   why=legal?'Lance legal: nada impede.':c.in_check()?'Ilegal: o rei está em xeque e esse lance não resolve.':mv.piece==='k'?'Ilegal: o rei iria para uma casa atacada.':'Ilegal: a peça está cravada, o rei ficaria em xeque.';
   G.data={legal,why,mv};bMg.setFlip(c.turn()==='b');bMg.arrows=[[mv.from,mv.to,'#4f8fd6']];bMg.marks={};bMg.set(c.fen(),null,{anim:false});
   mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0 0 8px">O lance da seta é permitido?</p><div class="row"><button class="btn lg" data-a="1" style="flex:1">${icon('check')}Legal</button><button class="btn lg" data-a="0" style="flex:1">${icon('x')}Ilegal</button></div>`);
-  $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-a]');const D=G.data;if(!b||!D.mv||G.ended)return;const ok=(b.dataset.a==='1')===D.legal;const to=D.mv.to;D.mv=null;if(ok)mgOk(1,to,D.why);else{bMg.flash();mgBad(to,D.why,1)}setTimeout(nx,ok?500:1500)}};
+  $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-a]');const D=G.data;if(!b||!D.mv||G.ended)return;const ok=(b.dataset.a==='1')===D.legal;const to=D.mv.to;D.mv=null;if(ok)mgOk(1,to,D.why);else{bMg.flash();mgBad(to,D.why,1)}mgLater(nx,ok?500:1500)}};
  mgPanel('');nx()};
 /* ---- Caça aos xeques ---- */
 MGRUN.checks=function(){const nx=()=>{if(!mgAlive('checks'))return;let c,L=[];for(let k=0;k<40;k++){const p=rnd(PZ12());c=new Chess(p[0]);c.move(uciObj(p[1].split(' ')[0]));L=c.moves({verbose:true}).filter(m=>/[+#]/.test(m.san));if(L.length<=(G.lvl<3?3:5)&&(L.length>0||Math.random()<.25))break}
   G.data={L,n:L.length};bMg.setFlip(c.turn()==='b');bMg.arrows=[];bMg.badge=null;bMg.marks={};bMg.set(c.fen(),null,{anim:false});
   mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0 0 8px">Quantos lances dão xeque?</p><div class="row">${[0,1,2,3,4].map(i=>`<button class="btn lg" data-a="${i}" style="flex:1;min-width:0">${i}${i===4?'+':''}</button>`).join('')}</div>`);
   $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-a]');const D=G.data;if(!b||D.done||G.ended)return;D.done=1;const ok=+b.dataset.a===Math.min(4,D.n);bMg.arrows=D.L.slice(0,8).map(m=>[m.from,m.to,'#e5533f']);bMg.render();
-   if(ok)mgOk(1,null,`${D.n} xeque${D.n===1?'':'s'}: ${D.L.map(m=>m.san).join(', ')||'nenhum'}.`);else{bMg.flash();mgBad(null,`Eram ${D.n}: ${D.L.map(m=>m.san).join(', ')||'nenhum'}.`,1)}setTimeout(nx,ok?900:1900)}};
+   if(ok)mgOk(1,null,`${D.n} xeque${D.n===1?'':'s'}: ${D.L.map(m=>m.san).join(', ')||'nenhum'}.`);else{bMg.flash();mgBad(null,`Eram ${D.n}: ${D.L.map(m=>m.san).join(', ')||'nenhum'}.`,1)}mgLater(nx,ok?900:1900)}};
  mgPanel('');nx()};
 /* ---- Brilhante ou capivarada (duas setas) ---- */
 MGRUN.capbr=function(){const LN={ok:['Olho de águia.','Lobo aprova.','Visão de GM.','Na mosca.'],bad:['Capivara detectada.','Até o peão sabia essa.','Ih, rapaz…','Errou feio.']};
  const nx=()=>{if(!mgAlive('capbr'))return;let c,best,alt;for(let k=0;k<40;k++){const p=rnd(PZ12());c=new Chess(p[0]);const sol=p[1].split(' ');c.move(uciObj(sol[0]));best=sol[1];if(!best)continue;
    const ms=c.moves({verbose:true}).filter(m=>m.from+m.to+(m.promotion||'')!==best&&m.from+m.to!==best.slice(0,4));const tempt=ms.filter(m=>m.captured||/\+/.test(m.san));const pool=tempt.length?tempt:ms;if(pool.length){const m=rnd(pool);alt=m.from+m.to;break}}
-  if(!alt)return setTimeout(nx,0);const sw=Math.random()<.5,A=sw?alt:best,B=sw?best:alt;G.data={good:sw?'b':'a',best,fen:c.fen()};bMg.setFlip(c.turn()==='b');bMg.marks={};bMg.badge=null;bMg.set(c.fen(),null,{anim:false});
+  if(!alt)return mgLater(nx,0);const sw=Math.random()<.5,A=sw?alt:best,B=sw?best:alt;G.data={good:sw?'b':'a',best,fen:c.fen()};bMg.setFlip(c.turn()==='b');bMg.marks={};bMg.badge=null;bMg.set(c.fen(),null,{anim:false});
   bMg.arrows=[[A.slice(0,2),A.slice(2,4),'#f2a33a'],[B.slice(0,2),B.slice(2,4),'#4f8fd6']];bMg.render();
   mgQ(`<p class="mgq-t">${sideTxt(c)}</p><p style="margin:0 0 8px">Uma seta ganha. Qual é o brilhante?</p><div class="row" style="gap:8px"><button class="btn lg" style="flex:1" data-cb="a" aria-label="Seta laranja"><i class="mgq-c" style="background:#f2a33a"></i>${esc(san(c.fen(),A))}</button><button class="btn lg" style="flex:1" data-cb="b" aria-label="Seta azul"><i class="mgq-c" style="background:#4f8fd6"></i>${esc(san(c.fen(),B))}</button></div>`);
   $('#mgQ .row').onclick=e=>{const b=e.target.closest('[data-cb]');const D=G.data;if(!b||D.done||G.ended)return;D.done=1;const ok=b.dataset.cb===D.good;bMg.arrows=[[D.best.slice(0,2),D.best.slice(2,4),'#7cb342']];bMg.badge={sq:D.best.slice(2,4),c:ok?'brilliant':'best'};bMg.render();
-   if(ok)mgOk(1,D.best.slice(2,4),rnd(LN.ok));else mgBad(D.best.slice(2,4),`${rnd(LN.bad)} O certo era <b>${esc(san(D.fen,D.best))}</b>.`,1);setTimeout(nx,ok?700:1700)}};
+   if(ok)mgOk(1,D.best.slice(2,4),rnd(LN.ok));else mgBad(D.best.slice(2,4),`${rnd(LN.bad)} O certo era <b>${esc(san(D.fen,D.best))}</b>.`,1);mgLater(nx,ok?700:1700)}};
  mgPanel('');nx()};
 function shootGo(){const imgs={};
  const pc=k=>{if(imgs[k])return imgs[k];const d=PC[(S.set.pieces||'cburnett').split('@')[0]]||PC.cburnett;const im=new Image();im.src=d[k];return imgs[k]=im};
@@ -4534,7 +4536,7 @@ function fleeGo(){const TYPES=['p','p','n','b','r','q'];const FUN=['O rei tá co
  G.can=()=>c.turn()==='w'&&!c.game_over();G.dests=sq=>c.turn()==='w'?c.moves({square:sq,verbose:true}).map(m=>m.to):[];
  G.onMove=(f,t)=>{const m=c.move({from:f,to:t,promotion:'q'});if(!m){bMg.render();return}G.score+=1+(m.captured?3:0);turns++;if(m.captured)snd('capture');else snd('move');c._lm=[f,t];draw(m.captured?rnd(['Comeu e saiu andando!','Rei com fome.','Majestade não perdoa.']):null);mgHud();
   setTimeout(()=>{if(c.game_over()){mgEnd();return}const ms=c.moves({verbose:true});const ck=ms.filter(x=>{c.move(x);const k=c.in_check();c.undo();return k});const bm=(ck.length&&Math.random()<.55)?rnd(ck):rnd(ms);c.move(bm);c._lm=[bm.from,bm.to];if(turns%2===0)spawn();snd(c.in_check()?'check':'move');
-   if(c.game_over()){draw(c.in_checkmate()?'Xeque-mate. O rei foi capturado pela burocracia.':'Afogado! Nem fugir dá mais.');setTimeout(mgEnd,900);return}draw(c.in_check()?'Xeque! Corre!':null)},380)};
+   if(c.game_over()){draw(c.in_checkmate()?'Xeque-mate. O rei foi capturado pela burocracia.':'Afogado! Nem fugir dá mais.');mgLater(mgEnd,900);return}draw(c.in_check()?'Xeque! Corre!':null)},380)};
  draw('Fuja! O exército preto acordou.')}
 function hopGo(){const imgs={};const pc=k=>{if(imgs[k])return imgs[k];const d=PC[(S.set.pieces||'cburnett').split('@')[0]]||PC.cburnett;const im=new Image();im.src=d[k];return imgs[k]=im};
  const C=5,VR=9,rows=new Map();const st={r:0,c:2,fr:0,fc:2,t:0,j:0,lava:-4,max:0,dead:0,shake:0};G.data.st=st;
@@ -4551,7 +4553,7 @@ function hopGo(){const imgs={};const pc=k=>{if(imgs[k])return imgs[k];const d=PC
  function frame(dt,now){const w=A.w,h=A.h,u=Math.min(w/C,h/VR);const ox=(w-u*C)/2;
   if(st.j){st.j.t+=dt/170;if(st.j.t>=1){st.j=0;if(hit(st.r,st.c)){st.dead=1;snd('wrong');G.score=st.max;mgHud();setTimeout(()=>{G.score=st.max;mgEnd()},500)}else{if(st.r>st.max){st.max=st.r;G.score=Math.floor(st.r/1.5);mgHud()}}}}
   const k=st.j?st.j.t:1,e=k*k*(3-2*k),pr=st.j?st.j.fr+(st.r-st.j.fr)*e:st.r,pcx=st.j?st.j.fc+(st.c-st.j.fc)*e:st.c,arc=st.j?Math.sin(k*Math.PI)*.7:0;
-  if(!st.dead){st.lava+=dt/1000*(.45+st.r*.012);if(st.lava>=pr-.2&&!st.j){st.dead=1;snd('wrong');setTimeout(mgEnd,500)}}
+  if(!st.dead){st.lava+=dt/1000*(.45+st.r*.012);if(st.lava>=pr-.2&&!st.j){st.dead=1;snd('wrong');mgLater(mgEnd,500)}}
   const top=pr+VR-3.2,Y=r=>(top-r)*u;
   ctx.fillStyle='#0b0e13';ctx.fillRect(0,0,w,h);
   for(let r=Math.floor(top-VR)-1;r<=Math.ceil(top)+1;r++){if(r<0)continue;for(let c=0;c<C;c++){ctx.fillStyle=(r+c)%2?'#2a2f2c':'#1b1f1d';ctx.fillRect(ox+c*u,Y(r),u+1,u+1)}}
@@ -4908,7 +4910,12 @@ document.addEventListener('click',e=>{const k=e.target.closest('#dmMoves [data-d
 VIEWS.damas={enter(){if(!DM.on)dmSetup();else{dmRender();dmList()}}};
 $('#dmQuit').onclick=()=>{if(DM.over||!DM.on)return;quitSheet({title:'Desistir da partida?',text:'Conta como derrota no seu rating de damas.',yes:'Desistir',back:$('#dmQuit'),ok:()=>dmEnd(true)})};$('#dmUndo').onclick=dmUndo;$('#dmRe').onclick=()=>{snd('click');dmNew()};$('#dmBack').onclick=()=>{snd('click');dmSetup()};
 seg('#dmCol',d=>{DM.you=d.c;if(!DM.on)dmRender()});seg('#dmVar',d=>{if(DM.on)return;DM.var=d.v;S.dmv=d.v;save();snd('click');DM.b=dmInit();dmVarUI();dmRender(true)});$('#dmGo').onclick=()=>dmNew();
-VIEWS.minigames={enter(){if(!G.g)mgGrid()},leave(){if(G.t){mgStop();G.g=null;$('#mgList').hidden=false;$('#mgRun').hidden=true}}};
+/* sair da tela no meio de um jogo: quem já pontuou fica com o resultado, o resto volta para a lista (arcade pausa; Rei Fujão é por lance e espera) */
+VIEWS.minigames={enter(){if(!G.g)mgGrid()},leave(){if(!G.g||(G.g.id==='flee'&&!G.ended))return;if(!G.ended&&G.score>0){mgReset();mgEnd();return}if(G.t||!G.ended){mgReset();G.g=null;G.ended=true;$('#mgList').hidden=false;$('#mgRun').hidden=true}}};
+/* teclado: 1 a 4 respondem (na Caça aos Xeques o número é a própria resposta), Enter começa ou repete */
+addEventListener('keydown',e=>{if(curView!=='minigames'||$('#mgRun').hidden||e.repeat||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('.modalbg')||/INPUT|TEXTAREA|BUTTON/.test((document.activeElement||{}).tagName||''))return;
+ if(e.key==='Enter'){const go=$('#mgGo');if(go&&go.offsetParent){e.preventDefault();go.click()}return}
+ if(!G.g||G.ended||!/^[0-9]$/.test(e.key))return;const B=$$('#mgQ .row [data-a]');if(!B.length)return;const t=G.g.id==='checks'?B.find(x=>x.dataset.a===e.key):B[+e.key-1];if(t){e.preventDefault();t.click()}});
 
 /* ======================= PROFILE ======================= */
 $('#setName').onchange=e=>{const v=nameClean(e.target.value);if(e.target.value.trim()&&!v)toast('Escolha outro nome','Esse não dá para usar aqui','info');S.name=v||'Você';save();hdr();VIEWS.perfil.enter()};

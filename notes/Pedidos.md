@@ -546,3 +546,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 03:40 selos do resultado saem da própria análise da revisão: entregue
 - 30/12: "peças teleportando" + novo jeito de mover → correções e estilo Na mão (Aparência > Animações). Entregue.
 - 30/12: aba Início → cartão da última partida e grade do PC (teste tests/inicio/ultima.js).
+- 30/12: revisar a aba Arena Arcade (bugs, animações) → correções publicadas.

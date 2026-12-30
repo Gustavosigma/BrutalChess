@@ -272,3 +272,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 03:40 Selos do resultado com os mesmos números da revisão
 - [x] 30/12: lances teleportando (roque, pré-lance, promoção, peça torta) corrigidos; estilo de movimento "Na mão" (cavalo em L).
 - [x] 30/12 Início: cartão "Sua última partida" (revisar/revanche) e fim do buraco no PC; comparada com Chess.com.
+- [x] 30/12 Arena Arcade: minigame travava ao trocar de tela, partida velha mexia na nova; teclado no PC (thread Arcade)
