@@ -533,3 +533,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: Névoa/recarregar e pré-lance corrigidos e publicados.
 - 30/12 — "site de PC muito feio; tela dos bots grande e apertada; tabuleiro aumenta e diminui" → Online/Amigos usam o tabuleiro da aba Bots; capa do bot baixa e 5 por linha.
 - 30/12: folha dos modos, "Com amigo" virou "Convidar": lista de amigos e @nick, envia o desafio no app; link fica como opção.
+- 30/12 — "site no PC feio e incompleto" → Análise (início) e Torneios ajustados.
