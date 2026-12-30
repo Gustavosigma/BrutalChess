@@ -2069,16 +2069,19 @@ function coachPlay(ev='tick'){const c=PL.c;if(!c||PL.over)return;
  if(ev==='tick'&&!PL.va&&ply-PL.talkAt>=14&&Math.random()<.5){if(!tipOrder.length||tipI>=tipOrder.length){tipOrder=TIPBAG.map((_,i)=>i).sort(()=>Math.random()-.5);tipI=0}PL.talkAt=ply;playCoach.say('<b>Dica:</b> '+TIPBAG[tipOrder[tipI++]],'n')}}
 function startGame(local,fen,botId,youCol){BX.stop();PL.helps=0;bPlay.hide=false;EV.tok++;$$('[data-px]').forEach(x=>{if(x.dataset.px!=='focus')x.classList.remove('on')});EV.on=false;if(!botId&&!PL.bd)PL.bd=false;setTimeout(plStars,0);PL.pre=null;PL.preQ=[];bPlay.preQ=PL.preQ;PL.vi=null;PL.an=null;if($('#plAnBtn')){$('#plAnBtn').classList.remove('on');$('#plAnBtn span').textContent='Análise'}$('#bPlay').classList.remove('viewing');postRow(false);if(!fen)PL.endId=null;bPlay.pre=null;PL.local=local;if(botId)PL.bot=botId;if(PL.bot)avPre(PL.bot);{const v=VAR.next;VAR.next=null;PL.va=v&&fen&&v.sf===fen?v.va:null}PL.c=mkGame(PL.va,fen);PL.start=fen||null;PL.over=false;PL.thinking=false;
  PL.you=local?(PL.net?PL.net.color:'w'):youCol?youCol:fen?PL.c.turn():PL.color==='r'?(Math.random()<.5?'w':'b'):PL.color;bPlay.arrows=[];bPlay.badge=null;bPlay.setFlip(PL.you==='b'&&PL.va!=='corrida',true);bPlay.set(PL.c.fen(),null,{anim:false});
- PL.t={w:PL.tc*1000,b:PL.tc*1000};PL.last=performance.now();clearInterval(PL.tick);if(PL.tc)PL.tick=setInterval(clockTick,100);
+ PL.t={w:PL.tc*1000,b:PL.tc*1000};PL.last=performance.now();PL.wl=0;clearInterval(PL.tick);if(PL.tc)PL.tick=setInterval(clockTick,100);
  $('#playSetup').hidden=true;$('#playLive').hidden=false;document.body.classList.remove('pm-on','phub');if(typeof muxOpts==='function')muxOpts(false);if(typeof plSetupCls==='function')plSetupCls();$('#pUndo').hidden=!!PL.tc||!!PL.net;$('#pHint').hidden=!!PL.net||!!PL.va&&PL.va!=='960';NET.drawP=0;netUI();window.scrollTo({top:0,behavior:'smooth'});
  if(['coach','bc-atlas','bc-nox'].includes(PL.bot)){const b=botById(PL.bot);playCoach.setWho(b.id,b.n)}else playCoach.setWho('pipo','Fenrir');
  PL.talkAt=-99;plPlayers();plUpdate();act();snd('start');coachPlay('start');setTimeout(()=>say('start','f'),350);
  const espera=entra();if(!local){Eng.start();if(PL.c.turn()!==PL.you){/* o bot só joga depois que as peças pousam */const g=PL.c;setTimeout(()=>{if(PL.c===g&&!PL.over&&!PL.thinking&&!g.history().length&&(!g.va||g.pronto()))botMove()},espera)}}}
 let lastSec=-1;
-function clockTick(){if(PL.over||!PL.c)return;if(PL.paused){PL.last=performance.now();return}const now=performance.now(),dt=now-PL.last;PL.last=now;if(!PL.c.history().length)return;const s=PL.c.turn();PL.t[s]-=dt;
+function clockTick(){if(PL.over||!PL.c)return;if(PL.paused){PL.last=performance.now();return}const now=performance.now(),wl=Date.now();let dt=now-PL.last;PL.last=now;
+ /* online o tempo corre sempre: com o celular dormindo, performance.now() para e a hora do aparelho não */
+ if(PL.net&&PL.wl){const x=wl-PL.wl-(now-PL.wp);if(x>1000&&x<36e5)dt+=x}PL.wl=wl;PL.wp=now;
+ if(!PL.c.history().length)return;const s=PL.c.turn();PL.t[s]-=dt;if(PL.t[s]>0)PL.oflag=0;
  const el=document.querySelector(`[data-clk="${s}"]`);if(el){const tx=fmtT(PL.t[s]),lo=PL.t[s]<10000;if(el.textContent!==tx)el.textContent=tx;if(el.classList.contains('low')!==lo)el.classList.toggle('low',lo)}
  const sec=Math.ceil(PL.t[s]/1000);if((PL.local||s===PL.you)&&sec<=10&&sec!==lastSec&&sec>0){lastSec=sec;snd('tick')}
- if(PL.t[s]<=0){PL.t[s]=0;if(!PL.net)gameOver('time');else if(PL.net.kind==='p2p'&&s===PL.you){PL.net.flag&&PL.net.flag();gameOver('time')}else if(PL.net.kind==='p2p'){PL.oflag=PL.oflag||now;if(now-PL.oflag>2500)gameOver('time')}}}
+ if(PL.t[s]<=0){PL.t[s]=0;if(!PL.net)gameOver('time');else if(PL.net.kind==='p2p'&&s===PL.you){PL.net.flag&&PL.net.flag();gameOver('time')}else if(PL.net.kind==='p2p'){PL.oflag=PL.oflag||now;/* sem notícia do outro lado, ele pode ter jogado durante a queda: dá tempo de religar antes de decidir */if(now-PL.oflag>(PL.net.arena||Date.now()-(NET.rx||0)<4000?2500:20000))gameOver('time')}}}
 /* ---------- ONLINE ---------- */
 const NET={peer:null,conn:null,lt:null,ctl:null,searching:false,searchToken:0};
 function netClose(){NET.searching=false;try{NET.conn&&NET.conn.close()}catch(e){}try{NET.peer&&NET.peer.destroy()}catch(e){}try{NET.ctl&&NET.ctl.abort()}catch(e){}NET.peer=NET.conn=NET.ctl=null;PL.net=null;try{localStorage.removeItem('bc_live')}catch(e){}}
@@ -2126,7 +2129,7 @@ function p2pWire(conn,host,searchGuard){const g0=searchGuard;if(g0)searchGuard=(
   /* conferência de rotina: quem está atrasado recebe os lances que faltam */
   else if(d.t==='chk'&&PL.net&&!PL.over&&PL.c&&d.n>=0){const n=PL.c.history().length;if(d.n<n)conn.send(p2pState());else if(d.n>n)conn.send({t:'need'})}
   else if(d.t==='hq'&&PL.net&&!PL.over)VAR.recebe(d);else if(d.t==='hqv'&&PL.net&&!PL.over)VAR.flagra(null,1);
-  else if(d.t==='state'&&PL.net&&!PL.over&&Array.isArray(d.ms)){VAR.recebe(d);const h0=PL.c.history().length;for(let k=h0;k<d.ms.length;k++){const u=String(d.ms[k]);playMove(uciObj(u),true)}if(!PL.over&&PL.c.history().length===d.ms.length&&(PL.c.history().length>h0||Date.now()-(NET.gs||0)<20000))p2pClk(d.ck)}
+  else if(d.t==='state'&&PL.net&&!PL.over&&Array.isArray(d.ms)){VAR.recebe(d);const h0=PL.c.history().length;for(let k=h0;k<d.ms.length;k++){const u=String(d.ms[k]);playMove(uciObj(u),true)}/* mesmos lances: cada lado manda no próprio relógio; se faltavam lances aqui, vale o estado inteiro */if(!PL.over&&PL.c.history().length===d.ms.length)p2pClk(d.ck,d.ms.length>h0?undefined:PL.you==='w'?'b':'w')}
   else if(d.t==='over'&&PL.net&&PL.net.kind==='p2p'&&!PL.over){p2pOverIn(d)}
   else if(d.t==='resign'&&PL.net&&!PL.over){if(d.ab&&PL.c.history().length<=2)puxAbort(d.ab==='time'?'time':d.ab==='gone'?'srv':'opp',d.s==='b'?'b':'w');else if(!d.ab)gameOver('oresign')}
   else if(d.t==='flag'&&PL.net&&!PL.over){gameOver('time')}
@@ -8860,7 +8863,7 @@ var FRIG=(()=>{
   const net=p2pNet(!!L.q,L.col,nmTxt(L.opp,20)||'Amigo',+L.tc||0,+L.inc||0,v);net.rs=1;netStart(net);
   const g=PL.c;let ult=null;if(Array.isArray(L.sec)&&g.esconde){['w','b'].forEach((c,i)=>{if(L.sec[i])g.esconde(c,L.sec[i])});if(g.pronto())VAR.pkOk()}
   for(const u of L.ms||[]){const m=g.move(uciObj(String(u)));if(!m)break;ult=[m.from,m.to]}if(Array.isArray(L.seen)&&g.seen)L.seen.forEach((x,i)=>{g.seen[i]=x});
-  if(Array.isArray(L.ck)&&PL.tc){p2pClk(L.ck);const c=g.turn();if((L.ms||[]).length>1)PL.t[c]=Math.max(3000,PL.t[c]-Math.max(0,Date.now()-L.ts))}
+  if(Array.isArray(L.ck)&&PL.tc){p2pClk(L.ck);const c=g.turn();if((L.ms||[]).length)PL.t[c]=Math.max(1,PL.t[c]-Math.max(0,Date.now()-L.ts))}
   bPlay.set(g.fen(),ult,{anim:false});plPlayers();plUpdate();netUI();NET.rx=0;P2H.dn=1;P2H.dial=P2H.n=0;if(g.game_over())gameOver()}
  setTimeout(()=>{const L=rd();if(!L)return;if(Date.now()-L.ts>10*60e3||PL.net){wr(null);return}
   if(Date.now()-L.ts<5*60e3){resume(L);return}const M=modal(`<div class="big" style="font-size:24px">Partida em andamento</div><p class="sub">Você estava jogando contra <b>${esc(L.opp||'um amigo')}</b>. Quer voltar para a partida?</p><div class="row"><button class="btn pri" style="flex:1" id="rsY">Voltar à partida</button><button class="btn" style="flex:1" id="rsN">Abandonar</button></div>`);
