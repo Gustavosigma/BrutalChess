@@ -528,3 +528,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 26/12: modo Torpedo; regras iguais às do Fairy-Stockfish em 7.675 posições.
 - 26/12: Modo do Dia no Início (um modo por data, sequência de dias) e desafio a amigo pelo @ com escolha do modo; o modo viaja no nome do convite.
 - 26/12: fim de partida nos modos: Revanche, Modo ou nível (volta aos modos, não aos bots comuns); online/amigo a partir do Início e de partida encerrada corrigidos; jogar de novo após abortar mantém o modo.
+- 26/12: varredura dos 12 modos jogados até o fim; vitória em modo não marca bot vencido no xadrez comum nem troca o bot escolhido; Fenrir não promete revisão onde não há; placar por modo e níveis vencidos na folha.

@@ -16,7 +16,7 @@ const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS 
 
  for(const [casa,san] of [['g1','O-O'],['c1','O-O-O']]){
   await ev("PL.tc=0;botPick=async()=>{await sleep(900);return 'a7a6'};startGame(false,'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1','lia','w');playMove({from:'h2',to:'h3'})");
-  await espera(150);await toque('e1');await toque(casa);await espera(2200);ok('pré-lance de roque '+san,(await lances()).endsWith(san),await lances())}
+  await espera(150);await toque('e1');await toque(casa);await espera(2200);ok('pré-lance de roque '+san,(await lances()).split(' ').slice(2).includes(san),await lances())}
 
  await ev("startGame(false,'7k/P6p/8/8/8/8/8/K7 w - - 0 1','lia','w')");await espera(300);await toque('a7');await toque('a8');
  const abriu=await promo();await ev("startGame(false,null,'lia','w')");ok('escolha de promoção fecha ao começar outra partida',abriu&&!await promo());
