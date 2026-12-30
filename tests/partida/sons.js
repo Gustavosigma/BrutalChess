@@ -21,10 +21,12 @@ const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS 
  ok('botões, abas e avisos pequenos sem som',await sons("['nav','click','hover','pop','brutal','static'].forEach(k=>snd(k))")==='');
  const abas=await p.ev("(async()=>{const o=sndPlay,L=[];sndPlay=k=>{const v=location.hash.slice(1);if(v!=='puzzles'||curView!==v)L.push(k+' em '+v)};try{for(const v of ['puzzles','inicio','puzzles','aulas','puzzles','perfil','jogar']){location.hash=v;await sleep(v==='puzzles'?500:900)}}finally{sndPlay=o}return L.join()})()");ok('trocar de aba não toca nada, nem lance de puzzle atrasado',abas==='',abas);
  ok('nenhum som é sintetizado ao navegar',await p.evaluate(async()=>{let n=0;const o=BaseAudioContext.prototype.createOscillator;BaseAudioContext.prototype.createOscillator=function(){n++;return o.apply(this,arguments)};for(const h of ['inicio','puzzles','aulas','perfil','jogar']){location.hash=h;await new Promise(r=>setTimeout(r,500))}BaseAudioContext.prototype.createOscillator=o;return n===0}));
+ ok('pré-lance, captura e xeque: um som cada',await sons("const z=m=>{for(const k in SNDT)delete SNDT[k];const c=new Chess(m[0]);const v=c.move(m[1]);sndMv(v,c)};snd('pre');z(['4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1','exd5']);z(['4k3/8/8/8/8/8/8/R3K3 w - - 0 1','Ra8+']);z(['4k3/8/4K3/8/8/8/8/R7 w - - 0 1','Ra8#']);await sleep(200)").then(x=>/^tabuleiro.Pre,tabuleiro.Capture\d,tabuleiro.Check,tabuleiro.Mate$/.test(x)));
+ ok('piano e 8-bit saíram',await p.ev("!SPACKS.some(x=>x[0]==='piano'||x[0]==='nes')&&calmMig({calm1:1,calm2:1,calm3:1,sound:'nes',sndPrev:'piano'}).sound==='tabuleiro'"));
  ok('lance alterna gravações',await p.ev("(()=>{const a=[];for(let i=0;i<8;i++)a.push(sndKey('tabuleiro','move'));return a.every((x,i)=>/^tabuleiro.Move[1-4]$/.test(x)&&(!i||x!==a[i-1]))})()"));
  await p.ev("S.set.sound='mudo'");await p.mouse.click(5,400);await p.waitForTimeout(500);ok('sem som para a natureza',!await p.ev('NAT.k'));
- await p.ev("S.set.sound='nes';save()");await p.mouse.click(5,400);await p.waitForTimeout(700);ok('natureza volta com o som',await p.ev('!!NAT.g'));
- await p.reload();await p.waitForTimeout(2500);ok('tema escolhido continua ao recarregar',await p.ev('S.set.sound')==='nes');
+ await p.ev("S.set.sound='sfx';save()");await p.mouse.click(5,400);await p.waitForTimeout(700);ok('natureza volta com o som',await p.ev('!!NAT.g'));
+ await p.reload();await p.waitForTimeout(2500);ok('tema escolhido continua ao recarregar',await p.ev('S.set.sound')==='sfx');
  await p.mouse.click(5,400);await p.ev("openSettings('music')");await p.waitForTimeout(700);await p.click('[data-nat="mar"]');for(let i=0;i<40&&!await p.ev("NAT.k==='mar'&&!!NAT.g");i++)await p.waitForTimeout(200);
  ok('trocar de cena',await p.ev('NAT.k')==='mar'&&await p.ev('!!NAT.g'));
  if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+'/painel.png'});
