@@ -7398,8 +7398,13 @@ function wkPaint(){const el=$('#wkS');if(!el)return;const d=new Date(),dow=(d.ge
  el.innerHTML=VAR.diaH()+`<header class="tp-h"><h2>Esta semana</h2><button type="button" data-wk="ed" aria-expanded="false">${g?'Mudar meta':'Definir meta'}</button></header><div class="wk-e" hidden><p>Em quantos dias por semana você quer treinar?</p><div>${[2,3,4,5,6,7].map(v=>`<button type="button" data-wk="${v}" aria-pressed="${v===g}">${v}</button>`).join('')}</div></div><div class="wk-r" role="img" aria-label="${on} dias com treino nesta semana">${c.map(x=>`<i class="${x.y?'on':''}${x.t?' td':''}${x.f?' fu':''}"><s>${x.y?icon('check'):''}</s><u>${x.l}</u></i>`).join('')}</div><p class="wk-s"><b>${s}</b>${n>1?` ${n} dias seguidos.`:''}</p>`;
  el.onclick=e=>{const b=e.target.closest('[data-wk]');if(!b)return;snd('click');if(b.dataset.wk==='ed'){const x=el.querySelector('.wk-e'),o=x.hidden;x.hidden=!o;b.setAttribute('aria-expanded',o);return}S.gd=+b.dataset.wk;save();wkPaint()}}
 /* parte de baixo do Início: refeita quando algum dado muda; o tabuleiro do treino é mantido */
-function hmBaixo(){evPaint($('#evS'),{link:1});wkPaint();const m=$('#msS');if(m){m.innerHTML=iaFresh()?'':hmChest();m.hidden=!m.innerHTML}}
-function hzDay(){const el=$('#hzList');if(!el)return;if(!$('#tpS'))el.innerHTML='<section class="tp" id="tpS" aria-labelledby="tpT"></section><section class="ev" id="evS"></section><section class="wk" id="wkS"></section><section class="ms" id="msS"></section>';
+/* Sua última partida: posição final, resultado e os dois caminhos (revisar ou jogar de novo) */
+function ultPaint(){const el=$('#ultS');if(!el)return;const H=(S.botHist||[])[0];let fen='';if(H&&H.pgn)try{const c=new Chess();if(c.load_pgn(H.pgn))fen=c.fen()}catch(e){}
+ el.hidden=!fen;if(!fen){el._k='';return}const k=H.pgn+H.d+H.r+hmAgo(H.d);if(el._k===k)return;el._k=k;const B=botById(H.b),F=hmFilm(H),r={w:'Vitória contra',l:'Derrota para'}[H.r]||'Empate com';
+ el.innerHTML=`<header class="tp-h"><h2>Sua última partida</h2><small>${hmAgo(H.d)}</small></header><div class="ult-c"><button type="button" class="ult-b" data-u="rev" aria-label="Revisar a partida">${fenThumb(fen,'',H.c==='b')}</button><div class="ult-t"><b class="${H.r==='w'?'v':H.r==='l'?'d':''}">${r} ${esc(B.n)}</b><p>${esc(F?F.t:`Partida de ${H.n} ${H.n===1?'lance':'lances'}`)}</p><div><button type="button" class="btn" data-u="rev">Revisar</button><button type="button" class="btn ult-n" data-u="nova">${H.r==='l'?'Revanche':'Jogar de novo'}</button></div></div></div>`;
+ el.onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;if(b.dataset.u==='nova')return hmQuickGo(H.b);snd('click');AN.pending={pgn:H.pgn,you:H.c,ply:F&&F.at||0};location.hash='analise'}}
+function hmBaixo(){ultPaint();evPaint($('#evS'),{link:1});wkPaint();const m=$('#msS');if(m){m.innerHTML=iaFresh()?'':hmChest();m.hidden=!m.innerHTML}}
+function hzDay(){const el=$('#hzList');if(!el)return;if(!$('#tpS'))el.innerHTML='<section class="tp" id="tpS" aria-labelledby="tpT"></section><section class="ult" id="ultS" hidden></section><section class="ev" id="evS"></section><section class="wk" id="wkS"></section><section class="ms" id="msS"></section>';
  tpDom();tpPlan();if(TP.i<0||TP.dia!==today()){TP.dia=today();TP.in=0;const T=tpPlan(),j=T.st.findIndex(x=>!tpOk(x));tpGo(j<0?0:j).then(()=>{if(j<0)tpTudo()})}else tpMarks();hmBaixo()}
 function hzSheet(open){const w=$('#hzSheet');if(!w||w.hidden===!open)return;if(open){hzSheet.f=document.activeElement;window.hxToday&&window.hxToday();w.hidden=false;requestAnimationFrame(()=>w.classList.add('in'));w.querySelector('.hz-x').focus({preventScroll:true})}
  else{w.classList.remove('in');setTimeout(()=>{if(!w.classList.contains('in'))w.hidden=true},200);const f=hzSheet.f;if(f&&f.isConnected)f.focus({preventScroll:true});hzDay()}}
@@ -19590,6 +19595,14 @@ html body .tp-a .btn:active{transform:scale(.98)}
 .ev-d{display:flex;align-items:center;gap:14px;margin-top:18px}
 .ev-d p{flex:1;margin:0;font:500 15px/1.45 var(--font);color:#c3ccd7}.ev-d p b{color:#fff}
 html body .ev-d .btn{flex:none;min-height:44px!important;padding:0 15px!important;border:0!important;border-radius:11px!important;background:#253140!important;color:#fff!important;font:700 14.5px/1 var(--font)!important;box-shadow:none!important}
+.ult[hidden]{display:none}
+.ult-c{display:flex;gap:16px;align-items:center;margin-top:12px}
+.ult-b{flex:none;padding:0;border:0;background:none;cursor:pointer;border-radius:8px}.ult .fth{width:128px;height:128px}
+.ult-t{flex:1;min-width:0}.ult-t>b{display:block;font:800 18px/1.25 var(--wm);color:#fff}.ult-t>b.v{color:#8fd19e}.ult-t>b.d{color:#f2a08a}
+.ult-t p{margin:5px 0 12px;font:500 14px/1.4 var(--font);color:#a9b2bf}.ult-t>div{display:flex;flex-wrap:wrap;gap:8px}
+html body #v-inicio .ult-t .btn.btn{min-height:44px!important;padding:0 16px!important;border:0!important;border-radius:11px!important;background:#f4f0e8!important;color:#14181e!important;font:700 14.5px/1 var(--font)!important;box-shadow:none!important}
+html body #v-inicio .ult-t .btn.btn.ult-n{background:#253140!important;color:#fff!important}
+#v-inicio #ultS:not([hidden])~#evS .ev-l{display:none}
 .ev-l{display:flex;align-items:center;gap:11px;width:100%;min-height:52px;margin-top:14px;padding:0;border:0;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a;background:none;color:#dfe5ec;text-align:left;font:500 15px/1.35 var(--font);cursor:pointer}
 .ev-l svg{flex:none;width:19px;height:19px;color:#8f9aa8}.ev-l span{flex:1;min-width:0}
 /* semana e missões */
@@ -19872,7 +19885,8 @@ html body #pResign#pResign#pResign{transition:none!important}
  #v-inicio#v-inicio .hp .hw{left:auto;right:0}
  #v-inicio#v-inicio .hp-t h2{font-size:clamp(26px,5.4cqw,38px)!important}
  #v-inicio#v-inicio .wk{grid-column:1!important;grid-row:2!important}
- #v-inicio#v-inicio .ev{grid-row:3}#v-inicio#v-inicio .ms{grid-row:3!important}
+ #v-inicio#v-inicio .ult{grid-column:1;grid-row:3}#v-inicio#v-inicio .ev{grid-column:1;grid-row:4}#v-inicio#v-inicio .ms{grid-row:3/span 2!important;align-self:start}
+ #v-inicio#v-inicio .ult[hidden]~.ev{grid-row:3}#v-inicio#v-inicio .ult[hidden]~.ev[hidden]~.ms{grid-column:1!important}
  #v-perfil{max-width:1080px;margin-inline:auto}
  #v-perfil .pv-cv{aspect-ratio:auto!important;height:168px;border-radius:16px;background:linear-gradient(100deg,#1b2a2c,#16201f 60%)}
  #v-perfil .pv-cv>.pv-bd{left:auto;right:0;width:62%;-webkit-mask:linear-gradient(90deg,#0000,#000 55%);mask:linear-gradient(90deg,#0000,#000 55%)}
