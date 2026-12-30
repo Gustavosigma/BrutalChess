@@ -531,3 +531,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 26/12: varredura dos 12 modos jogados até o fim; vitória em modo não marca bot vencido no xadrez comum nem troca o bot escolhido; Fenrir não promete revisão onde não há; placar por modo e níveis vencidos na folha.
 - 30/12: Raio-X refaz partidas e contas salvas com regra antiga (campo `cv`), pede atualização na conta salva; brilhante abaixo de 1200 aceita perda até 0,02 (v14). Nas 13 partidas de referência, Raio-X 8 → 9 de 12, 0 falso.
 - 30/12: folha dos modos, "Com amigo" virou "Convidar": lista de amigos e @nick, envia o desafio no app; link fica como opção.
+- 30/12 fim de partida (medalhas animadas) e painel da análise mais leve no PC: entregue
