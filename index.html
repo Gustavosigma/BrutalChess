@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="363be3f315"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="00b53800a8"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -7875,8 +7875,11 @@ html body .modal.ge.gom{border-top:3px solid #929f9d;min-height:0!important}html
 .rs-m i,.rs-m img{position:absolute;opacity:0;transform:translate(-50%,-50%) scale(.3);transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.3,1.4)}
 .rs-m i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #131e20}.rs-m img{width:18px;height:18px}
 .rs-m .on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.gv.rs{position:relative}.rs-fx{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}
-.rs-fx>div{display:flex;flex:none;will-change:transform;animation:rsPassa 9s linear infinite}.rs-fx span{display:flex;gap:24px;padding-right:24px}.rs-fx .ic{display:block;width:32px;height:32px}@keyframes rsPassa{to{transform:translateX(-50%)}}
+.gv.rs{position:relative}.rs-fx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:34px}
+.rs-fx span{position:relative;width:48px;height:48px}.rs-fx i{position:absolute;inset:0;opacity:0;animation:rsPisca 3s linear infinite;will-change:transform,opacity}.rs-fx .ic{display:block;width:48px!important;height:48px!important}
+@keyframes rsPisca{0%{opacity:1;transform:scale(.72)}4%{opacity:1;transform:scale(1.14)}7%,9.9%{opacity:1;transform:scale(1)}10%,100%{opacity:0;transform:scale(1)}}
+@media(max-width:980px){.rs-fx{gap:28px}.rs-fx span,.rs-fx .ic{width:40px!important;height:40px!important}}
+@media(max-width:0px){.rs-fx i:first-child{opacity:1}}
 .gv.rs:not(.rs-ok)>:not(.rs-fx){visibility:hidden}.gv.rs.rs-ok>.rs-fx{display:none}.modal.gom #gxSay .ge-w{visibility:hidden}
 /* coordenadas dentro do tabuleiro numa cor só (por fora já eram) */
 .sq.sq.sq em{color:#26221d!important;text-shadow:0 0 2px #fff9,0 0 2px #fff6!important}
@@ -8755,7 +8758,7 @@ html body.cockpit[data-lay=an] #anRun#anRun #anTabs button.on{background:var(--u
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=53a4e27e"></script>
+<script src="app.js?v=b1bf016a"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>

@@ -632,3 +632,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 31/12 Som: o botão do menu (`data-amb`) virou "Som de fundo" e cala música e ambiente (`fundoCala`/`fundoVolta`); desligar a música não traz o ambiente musical de volta (`ambFim`); alto-falante da aula e da revisão também cala o fundo; "sem som" para a música.
 - 31/12: fim de partida: ícones passando na espera (sem texto/bolinhas); coordenadas numa cor só. Feito.
 - 31/12 03:36 "pega o antes e melhora, criando algo do zero": Início nova com tabuleiro vivo, fita das partidas, ficha marfim no menu, cores e letras novas em todas as telas, tabuleiro que voa entre telas; menos processador parado e nas trocas de tela. Entregue.
+- 31/12: espera do resultado: ícones piscando (no lugar da esteira). Feito.
