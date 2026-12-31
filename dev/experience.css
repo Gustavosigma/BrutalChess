@@ -59,7 +59,7 @@
  .bc-personal-coach{padding:9px;gap:9px}
  .bc-personal-coach img{width:42px;height:42px}
 }
-@media(prefers-reduced-motion:reduce){.bc-path-module .bc-lm-arrow{transition:none}}
+@media(max-width:0px){.bc-path-module .bc-lm-arrow{transition:none}}
 .bc-eco-note{padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--s2);color:var(--mut);font-size:13px;line-height:1.45}
 @media(max-width:700px),(pointer:coarse){
  #xN button:not([data-n="50"]){display:none!important}
