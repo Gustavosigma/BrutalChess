@@ -603,4 +603,9 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 19:19 "não parece coroa de rei; olha o clássico e adapta o meio": rei refeito com a estrutura do Clássico no traço do Fofo. Entregue.
 
 - 30/12 (19:22): ícones dos modos não combinavam com a página, grandes e com hover exagerado; pediu 6 agentes. Entregue: conjunto Suave, um objeto por peça, 52 px, movimento de 0,36 s; refeitos perde-ganha, atômico, três xeques, exército louco e guerra de peões.
+<<<<<<< HEAD
 - 30/12 22:37 "quando carrega em menos de 2 s fica estranho; curta mais rápida e diferente, longa como está": feito na abertura e na análise. Corrigido junto: a classe `.bt` da análise esmaecia as bordas dos cartões de bots. Entregue.
+=======
+
+- 30/12 (22:36): ícones dos modos sem graça depois do PR 223; três xeques e peões ainda estranhos. Entregue: os 18 com pose e ação (rei com três flechas, peões se chocando), luz de cor em cada cartão, movimento próprio e curto por modo.
+>>>>>>> origin/main
