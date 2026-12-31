@@ -26,6 +26,29 @@ out=s[:m.start()]+f'<script src="app.js?v={h}"></script>'+s[m.end():]
 # estilos depois dos scripts fariam a tela aparecer sem formatação: sobem para antes do primeiro <script src>, na mesma ordem
 i=out.index('<script src=');late=re.findall(r'<style[^>]*>.*?</style>',out[i:],re.S)
 out=out[:i]+'\n'.join(late)+'\n'+re.sub(r'<style[^>]*>.*?</style>\n?','',out[i:],flags=re.S)
+# paleta do site: os cinzas-azulados do CSS viram verde-petróleo e os brancos viram marfim (ver o bloco "mz" no fonte).
+# Ficam de fora tabuleiro, peças e o que tiver "tons-originais" no seletor.
+import colorsys
+def tom(r,g,b):
+    h,l,k=colorsys.rgb_to_hls(r/255,g/255,b/255);d=h*360
+    if k<.09 and .03<l<.24:h,k=188/360,.26
+    elif (190 if l>.25 else 172)<=d<=262 and k<=.42:
+        if l<.42:h,k=187/360,min(.36,k*.7+.13)
+        elif l<.8:h,k=172/360,k*.5
+        else:h,k=40/360,k*.7
+    else:return None
+    return[round(x*255) for x in colorsys.hls_to_rgb(h,l,k)]
+def thex(m):
+    x=m[1]
+    if len(x) in(3,4):x=''.join(c*2 for c in x)
+    if len(x) not in(6,8):return m[0]
+    t=tom(*(int(x[i:i+2],16) for i in(0,2,4)));return'#%02x%02x%02x'%tuple(t)+x[6:] if t else m[0]
+def trgb(m):
+    t=tom(int(m[2]),int(m[3]),int(m[4]));return f'{m[1]}{t[0]},{t[1]},{t[2]}' if t else m[0]
+def paleta(m):
+    if 'id="mz"' in m[0][:40]:return m[0]
+    return re.sub(r'([^{}]*)\{([^{}]*)\}',lambda q:q[0] if re.search(r'sq\b|board|cg-|piece|\.th-|data-bt|tons-originais',q[1]) else q[1]+'{'+re.sub(r'(rgba?\()(\d+), ?(\d+), ?(\d+)',trgb,re.sub(r'#([0-9a-fA-F]{3,8})\b',thex,q[2]))+'}',m[0])
+out=re.sub(r'<style[^>]*>.*?</style>',paleta,out,flags=re.S)
 # ?v= vem do conteúdo: o cache do app nunca mistura arquivo novo com antigo
 def stamp(m):
     f=os.path.join(R,m[2])
