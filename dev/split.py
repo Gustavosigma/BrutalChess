@@ -12,6 +12,7 @@ assert len(js)>500000
 # versão das peças pelo conteúdo: quem já abriu o site recebe o desenho novo na primeira abertura
 P=os.path.join(R,'pieces')
 js=js.replace('__PECAS__',hashlib.md5(b''.join(open(os.path.join(P,f),'rb').read() for f in sorted(os.listdir(P)) if f.endswith('.json'))).hexdigest()[:8])
+K=os.path.join(os.path.dirname(P),'cartaz');js=js.replace('__CZV__',hashlib.md5(b''.join(open(os.path.join(K,f),'rb').read() for f in sorted(os.listdir(K)))).hexdigest()[:8])
 import subprocess,tempfile
 T='/tmp/tz/node_modules/.bin/terser'
 if os.path.exists(T):

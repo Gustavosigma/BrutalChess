@@ -331,6 +331,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 18:53 Suave: orelha sem sombra, rei só com relevo leve; Fofo volta como estava; branco e marrom sai, entra Cereja (redondo, pérola e vinho)
 - [x] 30/12 18:56 Raio-X: "71%" sem nome ao lado da conta e 546 lidas contra 541 analisadas
 - [x] 30/12 Dono: rei da tela de carregamento sem o relevo na frente da coroa.
+- [x] 30/12 19:10 Dono: cartaz mais profissional: profundidade, luz, animação, peças bonitas do app (Suave/Fofo), rei com luvas melhor, mais sério e "macho"; frase tem que condizer com a cena. Gostou de regar plantas e forjar a coroa.
 - [x] 30/12 Dono: rei da abertura com as divisões da coroa.
 - [x] 30/12: pré-lance virava dama sozinho → escolhe a peça; botão direito cancela; lance não se perde se o rival joga com a peça na mão.
 - [x] 30/12 19:17 Torre do Suave: coroa mais detalhada, com as ameias de trás aparecendo (2D)
