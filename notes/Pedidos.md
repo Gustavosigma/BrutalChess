@@ -611,3 +611,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 31/12: peça flutuando/posições, atraso e balanço. Entregue.
 
 - 30/12 (22:50): gostou dos ícones novos; pediu detalhes. Entregue: Três Xeques com as três flechas acertando, Atômico com míssil e rei queimado, Atirador com maçã na cabeça do peão, Canibal com peão mordido no prato, dinossauro articulado; retoque no movimento de Duck, 960, Dama Escondida, Exército Louco, Horda e Guerra de Peões.
+- 30/12 22:48 "gostei das duas; crie mais, bem diferentão e único, outra mais simples e suave": Samurai, Fantasmas e Meia-luz (`dev/pecas2d/unicos.py`). Entregue.
