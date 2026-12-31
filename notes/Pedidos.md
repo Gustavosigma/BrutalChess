@@ -599,3 +599,5 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12: bugs de pré-lance (dama automática, cancelar, peça voltando). Entregue.
 - 30/12 19:16 "rei horroroso, a cor da divisória não faz sentido, deixa mais bonito": rei refeito do zero, no traço da dama e da torre. Entregue.
 - 30/12 19:19 "não parece coroa de rei; olha o clássico e adapta o meio": rei refeito com a estrutura do Clássico no traço do Fofo. Entregue.
+
+- 30/12 (19:22): ícones dos modos não combinavam com a página, grandes e com hover exagerado; pediu 6 agentes. Entregue: conjunto Suave, um objeto por peça, 52 px, movimento de 0,36 s; refeitos perde-ganha, atômico, três xeques, exército louco e guerra de peões.
