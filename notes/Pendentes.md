@@ -340,6 +340,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 22:42 Resultado: não cobre bots/modos, só ícones com cores suaves, cálculo próprio (fita de lances)
 - [x] 30/12 Dono: carregamento curto (rei parado, abre em casas) e longo (fileira em onda); na análise, um salto só no curto.
 - [x] 30/12 22:38 Peças novas: Maré (coroas em folha, azul-petróleo) e Ametista (coroas com o lado de trás, roxo)
+- [x] 30/12 Dono: caça geral a bugs no site (celular e PC), com agentes, e corrigir (peças e fim de partida estão em outras threads).
 - [x] 31/12 Dono: desistência, derrota e outros sons com cara de IA; agentes para apontar quais. Falta ele ouvir.
 - [x] 31/12: peça flutuando ao tocar na vez do rival corrigida; arraste usa a posição mais nova do ponteiro; balanço em mola.
 - [x] 30/12 Dono: carregamento refeito, tabuleiro de madeira em perspectiva com capturas; mesma cena na análise.
@@ -349,3 +350,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 23:02 Samurai (rei, dama, bispo) e Fantasmas (bispo, torre, rei) refeitos; 5 agentes avaliam e votam; Meia-luz fica
 - [x] 30/12 23:31 Dono: abertura sem tabuleiro, tela de carregamento de verdade: peças em onda, nome e barra.
 - [x] 30/12 23:47 Dono: gostou da mesinha; outras 5 cenas no mesmo nível, Início redesenhada e cores das cenas no site todo (tom em dev/split.py). Próximo: redesenhar as outras telas uma a uma, com o aval dele.
+- [x] 30/12 23:55 Resultado: roleta de ícones no lugar da barra
+- [x] 30/12 23:55 Dono: notificação de conquista feia; virou medalha pendurada na fita (bronze, prata, ouro), um emblema por conquista.
+- [x] 30/12 23:53 Samurai: rei e dama com formato clássico; bispo sem o corte na cabeça
