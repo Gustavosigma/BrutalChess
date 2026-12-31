@@ -10040,7 +10040,7 @@ const TN={1:'Bala',3:'Blitz',5:'Blitz',10:'Rápida'};
 const jgCalm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||S.set.anim===false;
 /* a cena é um relógio de xadrez jogando uma abertura de verdade: a peça do lance pousa no botão, passa a vez e, depois da resposta, a cena descansa.
    O tempo escolhido troca a cor, a abertura e o ritmo. Por tempo: fundo, campo da vez, corpo do relógio, botões, peça de entrada, espera da resposta e descanso (ms) */
-const JGR={1:['#4a1d15','#67291c','#8b4030','#b5644f','N',380,2600],3:['#4d2f0b','#6d4310','#94621f','#c08a3e','B',650,3600],5:['#152f2b','#20473f','#38685c','#5c907f','R',950,4600],10:['#15304a','#1f4666','#35678c','#5d92b6','K',1350,5600]};
+const JGR={1:['#4a1d15','#67291c','#8b4030','#b5644f','N',380,2600],3:['#4d2f0b','#6d4310','#94621f','#c08a3e','B',650,3600],5:['#152f2b','#20473f','#38685c','#5c907f','R',950,4600],10:['#0c363d','#104a53','#1a6b76','#4a9aa3','K',1350,5600]};
 /* aberturas de cada tempo: nome e lances */
 const JGA={1:[['Mate de Légal','e4 e5 Cf3 d6 Bc4 Bg4 Cc3 g6 Cxe5 Bxd1 Bxf7+ Re7 Cd5#'],['Fegatello','e4 e5 Cf3 Cc6 Bc4 Cf6 Cg5 d5 exd5 Cxd5 Cxf7 Rxf7']],
  3:[['Siciliana, Dragão','e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 g6 Be3 Bg7'],['Gambito do Rei','e4 e5 f4 exf4 Cf3 g5 Bc4 Bg7 O-O d6']],
