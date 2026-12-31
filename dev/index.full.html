@@ -7473,13 +7473,15 @@ function mzOndas(el,T){const L=[...el.querySelectorAll('canvas.mz-o')],tk=el._o=
  const um=()=>{const c=L.shift();if(!c||tk!==el._o)return;const x=T.find(x=>x.id===c.dataset.o),W=c.clientWidth,H=c.clientHeight;if(x&&W)try{const f=mzLe({pgn:x.pgn,me:x.you==='b'?'b':'w'}).f,D=Math.min(2,devicePixelRatio||1),k=c.getContext('2d'),B=Math.min(f.length,Math.floor(W/4)),p=W/B,m=H/2;c.width=W*D;c.height=H*D;k.scale(D,D);
    for(let b=0;b<B;b++){const v=f[Math.floor((b+.5)*f.length/B)],y=Math.max(1,Math.pow(Math.min(1,Math.abs(v)/8),.55)*m);k.fillStyle=v>=0?'#efe7d6':'#4f7f80';k.fillRect(b*p,v>=0?m-y:m,Math.max(1,p-1.4),y)}c.classList.add('on')}catch(e){}id(um)};id(um)}
 /* as quatro casas do Início: treino, modo do dia, última partida (ou as aulas) e missões */
-function hmCasas(){const el=$('#hzList');if(!el)return;const T=tpPlan().st,k=VAR.dia(),n=VAR.seq(),H=(S.botHist||[]).find(h=>h.pgn&&h.n>3),B=H&&botById(H.b),D=dm(),o=S.chest===today(),xp=20*Math.min(7,Math.max(1,streak())),q=L=>`<span class="cs-q">${L.map(x=>`<i${x?' class="on"':''}></i>`).join('')}</span>`,pc=k=>`<img data-pc="${k}" alt="">`,
- L=[['treino','Treino',q(T.map(tpOk)),pc('bN'),`Treino, ${T.filter(tpOk).length} de ${T.length} feitos`],['modo',VAR.M[k].n,n>1?`${n} dias seguidos`:'Modo do dia',`<i class="cs-m">${VAR.ic(k)}</i>`],
-  H?['jogo',B.n.split(' ')[0],`${{w:'Vitória',l:'Derrota'}[H.r]||'Empate'}, ${hmAgo(H.d)}`,`<img class="cs-a" src="${avSrc(B.id,H.r==='w'?'s':'h')}" alt="">`,`Rever a partida contra ${B.n}`]:['aulas','Aulas','Comece do zero',pc('wP')],
-  ['miss','Missões',o?q(D.ids.map(i=>D.done[i])):`Bônus de ${xp} XP`,pc('bQ'),o?`Missões, ${D.ids.filter(i=>D.done[i]).length} de ${D.ids.length} feitas`:'']],g=JSON.stringify([L,S.set.pieces]);if(el._g===g)return;const novo=!el._g;el._g=g;
- el.classList.toggle('novo',novo);el.innerHTML=L.map(([k,t,s,f,a],i)=>`<button type="button" data-hz="${k}" style="--n:${i}"${a?` aria-label="${esc(a)}"`:''}><b>${esc(t)}</b><small>${s}</small><span class="cs-f">${f}</span></button>`).join('');hmPecas(el)}
+/* a peça de cada modo do dia, com as marcas do card da frase */
+const HMV={960:'wR',colina:'wK^',xeques:'wQ',atomico:'bN<',perde:'wP<',corrida:'wK/',crazy:'wB',pato:'wB',nevoa:'bQ',horda:'bP',torpedo:'wP^',escondida:'wP',atirador:'wB^',canibal:'bR',exercito:'bN',peoes:'wP',brigada:'wN',extincao:'bK<'};
+function hmCasas(){const el=$('#hzList');if(!el)return;const T=tpPlan().st,k=VAR.dia(),n=VAR.seq(),H=(S.botHist||[]).find(h=>h.pgn&&h.n>3),B=H&&botById(H.b),D=dm(),o=S.chest===today(),xp=20*Math.min(7,Math.max(1,streak())),q=L=>`<span class="cs-q">${L.map(x=>`<i${x?' class="on"':''}></i>`).join('')}</span>`,
+ L=[['treino','Treino',q(T.map(tpOk)),'wN',`Treino, ${T.filter(tpOk).length} de ${T.length} feitos`],['modo',VAR.M[k].n,n>1?`${n} dias seguidos`:'Modo do dia',HMV[k]||'wP'],
+  H?['jogo',B.n.split(' ')[0],`${{w:'Vitória',l:'Derrota'}[H.r]||'Empate'}, ${hmAgo(H.d)}`,(H.c==='b'?'bK':'wK')+(H.r==='l'?'<':''),`Rever a partida contra ${B.n}`]:['aulas','Aulas','Comece do zero','wP'],
+  ['miss','Missões',o?q(D.ids.map(i=>D.done[i])):`<em>+${xp} XP</em>`,'wR',o?`Missões, ${D.ids.filter(i=>D.done[i]).length} de ${D.ids.length} feitas`:'']],g=JSON.stringify([L,S.set.pieces]);if(el._g===g)return;const novo=!el._g;el._g=g;
+ el.classList.toggle('novo',novo);el.innerHTML=L.map(([k,t,s,f,a],i)=>`<button type="button" data-hz="${k}" style="--n:${i}"${a?` aria-label="${esc(a)}"`:''}><b>${esc(t)}</b><small>${s}</small>${hmPc(f)}</button>`).join('');hmPecas(el)}
 /* de vez em quando uma peça dá um pulinho */
-setInterval(()=>{const L=curView==='inicio'&&!document.hidden&&!tCalm()&&!tpCheia()&&document.querySelectorAll('#hzList .cs-f');if(L&&L.length&&!document.querySelector('.modalbg'))L[Math.random()*L.length|0].animate([{transform:'none'},{transform:'translateY(-9%) rotate(-3deg)',offset:.4},{transform:'none',offset:.8},{transform:'translateY(-2%)',offset:.9},{transform:'none'}],{duration:620,easing:'ease-in-out'})},5200);
+setInterval(()=>{const L=curView==='inicio'&&!document.hidden&&!tCalm()&&!tpCheia()&&document.querySelectorAll('#hzList .lc-p');if(L&&L.length&&!document.querySelector('.modalbg'))L[Math.random()*L.length|0].animate([{transform:'none'},{transform:'translateY(-9%) rotate(-3deg)',offset:.4},{transform:'none',offset:.8},{transform:'translateY(-2%)',offset:.9},{transform:'none'}],{duration:620,easing:'ease-in-out'})},5200);
 function hmBaixo(){hmCasas()}
 function hzDay(){hmCasas()}
 function hzSheet(open){const w=$('#hzSheet');if(!w||w.hidden===!open)return;if(open){hzSheet.f=document.activeElement;window.hxToday&&window.hxToday();wkPaint();w.hidden=false;requestAnimationFrame(()=>w.classList.add('in'));w.querySelector('.hz-x').focus({preventScroll:true})}
@@ -7559,8 +7561,9 @@ const HMF=document.fonts?Promise.all(['800 20px "Big Shoulders"','800 20px "Big 
 const hmFala=m=>m[0].replace(/(^| )[*#^+!_-]/g,'$1');
 /* desenha as letras no espaço que as peças deixam */
 function hmLetra(n,m){const h=n.querySelector('h2'),W=n.clientWidth,H=n.clientHeight;if(!W)return;const c=getComputedStyle(n),p=parseFloat(c.paddingLeft),q=n.querySelector('.lc-p').offsetWidth;h.innerHTML=letreiro(m[0],Math.round(W-p*2-q-p*.3),Math.round(H-p*2),H*.05)}
-function hmPoster(x){const[,cor,P]=x.m;return`<div class="lc" data-cor="${cor}"><h2 aria-label="${esc(hmFala(x.m))}"></h2><div class="lc-p" aria-hidden="true">${P.split(' ').map((t,i)=>{const k=t.replace(/[^a-zA-Z]/g,''),z=/3/.test(t)?.6:/2/.test(t)?.78:1,q=/</.test(t);
- return`<b class="${q?'cai':/\//.test(t)?'sobe':/\^/.test(t)?'pula':''}" style="--z:${z};--n:${i};width:calc(var(--u)*${((q?.86:.74)*z).toFixed(3)})${q?`;--y:${k[1]==='K'?-.31:-.26}`:''}">${k.length===1?`<img data-pc="b${k}" alt="" style="clip-path:inset(0 50% 0 0)"><img data-pc="w${k}" alt="" style="clip-path:inset(0 0 0 50%)">`:`<img data-pc="${k}" alt="">`}</b>`}).join('')}</div></div>`}
+function hmPoster(x){const[,cor,P]=x.m;return`<div class="lc" data-cor="${cor}"><h2 aria-label="${esc(hmFala(x.m))}"></h2>${hmPc(P)}</div>`}
+function hmPc(P){return`<div class="lc-p" aria-hidden="true">${P.split(' ').map((t,i)=>{const k=t.replace(/[^a-zA-Z]/g,''),z=/3/.test(t)?.6:/2/.test(t)?.78:1,q=/</.test(t);
+ return`<b class="${q?'cai':/\//.test(t)?'sobe':/\^/.test(t)?'pula':''}" style="--z:${z};--n:${i};width:calc(var(--u)*${((q?.86:.74)*z).toFixed(3)})${q?`;--y:${k[1]==='K'?-.31:-.26}`:''}">${k.length===1?`<img data-pc="b${k}" alt="" style="clip-path:inset(0 50% 0 0)"><img data-pc="w${k}" alt="" style="clip-path:inset(0 0 0 50%)">`:`<img data-pc="${k}" alt="">`}</b>`}).join('')}</div>`}
 /* peças do conjunto que a pessoa escolheu */
 function hmPecas(n){const p=d=>n.querySelectorAll('[data-pc]').forEach(i=>i.src=d[i.dataset.pc]);if(PC[S.set.pieces])p(PC[S.set.pieces]);else loadSet(S.set.pieces).then(p).catch(()=>p(EMBEDPIECES))}
 function hmMonta(n,m){hmPecas(n);if(HMF.ok)hmLetra(n,m);else HMF.then(()=>{HMF.ok=1;hmLetra(n,m)})}
@@ -20426,9 +20429,9 @@ html #v-puzzles.venter.venter,html #v-puzzles.venter.venter>*{animation:none!imp
 <style id="mz">
 /* Interface de 31/12: verde-petróleo escuro, marfim das casas claras, latão para progresso e vermelho só para jogar.
    A ficha marfim (.mz-ch) é a mesma no menu e na barra do celular: anda até o item escolhido. */
-:root{--u-bg:#0d1718;--u-r:#0a1213;--u-p:#142325;--u-p2:#1d3033;--u-p3:#294347;--u-t:#f3ecdd;--u-m:#a5b6b3;--u-o:#f2b632;--u-v:#cf4227;--u-vd:#8f2a17;--u-cl:#efe7d6;--u-ct:#1d3033;--u-e:cubic-bezier(.2,.8,.2,1);
+:root{--u-bg:#0a1a1c;--u-r:#071315;--u-p:#0f2d31;--u-p2:#154247;--u-p3:#1c5860;--u-t:#f3ecdd;--u-m:#a5b6b3;--u-o:#f2b632;--u-v:#cf4227;--u-vd:#8f2a17;--u-cl:#efe7d6;--u-ct:#1d3033;--u-e:cubic-bezier(.2,.8,.2,1);
 --bg:var(--u-bg);--ac-pri:var(--u-v);
---s1:#142325;--s2:#1b2d30;--s3:#24393d;--s4:#2f494e;--ln:#22373a;--ink:#f3ecdd;--mut:#a5b6b3;--dim:#7b918f;--gold:#f2b632}
+--s1:#0f2d31;--s2:#143b40;--s3:#1a4c52;--s4:#216068;--ln:#1b444a;--ink:#f3ecdd;--mut:#a5b6b3;--dim:#7b918f;--gold:#f2b632}
 .ub{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;margin:0;padding:0 20px;border:0;border-radius:9px;background:var(--u-p3);color:var(--u-t);font:700 15.5px/1 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background-color .16s}
 .ub:active{transform:translateY(1px) scale(.985)}
 .ub:focus-visible,.tp-m button:focus-visible{outline:2px solid var(--u-o);outline-offset:3px}
@@ -20468,19 +20471,18 @@ html body #v-inicio .lc h2{display:flex;align-items:center;height:100%;margin:0!
 .mz-j{position:relative;z-index:2;display:block;width:100%;min-height:54px;border:0;background:var(--b);color:var(--bi);box-shadow:inset 0 -4px 0 var(--bs);font:750 18px/1 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .4s,color .3s,box-shadow .12s,padding .12s}
 .mz-j:active{padding-top:9px;box-shadow:inset 0 0 0 var(--bs)}.mz-j:focus-visible{outline:3px solid var(--u-o);outline-offset:-5px}@media(hover:hover){.mz-j:hover{filter:brightness(1.07)}}
 /* casas: marfim e verde alternados, como no tabuleiro; a peça fica em pé na borda */
-.cs{--cf:clamp(120px,52%,172px);display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;border-radius:14px;overflow:hidden}
-.cs button{position:relative;display:flex;flex-direction:column;align-items:flex-start;aspect-ratio:1;max-height:calc(100dvh - 330px);width:100%;min-height:200px;padding:22px 24px;border:0;background:#efe7d6;color:#17211f;text-align:left;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background-color .18s}
-.cs button:is(:nth-child(2),:nth-child(3)){background:#12606a;color:#fbf1de}
-.cs b{display:block;font:800 clamp(34px,3.5vw,52px)/.9 "Big Shoulders",sans-serif;letter-spacing:.004em;text-transform:uppercase}
-.cs small{display:block;margin-top:9px;font:650 16px/1.25 var(--font)}
-.cs-f{position:absolute;right:14px;bottom:6px;width:var(--cf);aspect-ratio:1;transform-origin:50% 100%}
-.cs-f>*{display:block;width:100%;height:100%}.cs-m .vaIc{width:100%;height:100%}.cs-f .cs-a{width:86%;height:86%;margin:8% 0 0 14%;border-radius:50%;object-fit:cover}
-.cs-q{display:flex;gap:6px;padding-top:3px}.cs-q i{width:14px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 2px currentColor;opacity:.42}.cs-q .on{background:currentColor;opacity:1}
-.cs button:active .cs-f{transform:translateY(-8%);transition:transform .12s}
+.cs{--h:148px;--u:104px;display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border-radius:14px;overflow:hidden}
+.cs button{position:relative;display:flex;flex-direction:column;align-items:flex-start;height:var(--h);padding:20px 22px;border:0;background:#114a52;color:#fbf1de;text-align:left;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background-color .18s}
+.cs button:is(:nth-child(2),:nth-child(4)){background:#0d3a41}
+.cs :is(b,small){position:relative;z-index:1}
+.cs button>b{display:block;max-width:calc(100% - var(--u)*.6);font:800 38px/.9 "Big Shoulders",sans-serif;letter-spacing:.004em;text-transform:uppercase}
+.cs small{display:block;margin-top:9px;font:650 15.5px/1.25 var(--font);color:#cfe0dd}
+.cs em{display:inline-block;padding:2px 7px 3px;background:#f6bd3d;color:#17211f;font:800 17px/1.1 "Big Shoulders",sans-serif}
+.cs .lc-p{right:12px;transform-origin:50% 100%}
+.cs-q{display:flex;gap:6px;padding-top:3px}.cs-q i{width:14px;height:14px;border-radius:3px;background:#ffffff2b}.cs-q .on{background:#f6bd3d}
+.cs button:active .lc-p{transform:translateY(-8%);transition:transform .12s}
 .cs button:focus-visible{outline:3px solid var(--u-o);outline-offset:-5px}
-@media(hover:hover){.cs-f{transition:transform .28s cubic-bezier(.2,1.5,.4,1)}.cs button:hover .cs-f{transform:translateY(-7%)}.cs button:hover{background:#fbf4e6}.cs button:is(:nth-child(2),:nth-child(3)):hover{background:#17727d}}
-@media(prefers-reduced-motion:no-preference){html:not(.noanim) .cs.novo .cs-f{animation:lcPousa .5s cubic-bezier(.2,1.25,.4,1) backwards;animation-delay:calc(.45s + var(--n)*.09s)}}
-@media(min-width:901px){.cs button:nth-child(3){order:4}}
+@media(hover:hover){.cs .lc-p{transition:transform .28s cubic-bezier(.2,1.5,.4,1)}.cs button:hover .lc-p{transform:translateY(-7%)}.cs button:hover{background:#165a63}}
 /* treino aberto */
 .tp{display:none}
 body.tp-on{overflow:hidden}body.tp-on #v-inicio>:not(#tpS){pointer-events:none}
@@ -20501,17 +20503,17 @@ body .tp-h h2{margin:0!important}.tp-h>span{margin-left:auto;font:600 14px/1 var
  #tpS .tp-h{grid-area:h;align-items:center;justify-content:flex-start;gap:6px;margin-left:-12px}.tp-b{grid-area:b}.tp-m{grid-area:m}.tp-x{grid-area:x;padding-top:28px}
 }
 /* embaixo: atividade e amigos */
-#v-inicio .hm-row,#v-inicio #socFeed{max-width:none;margin:48px 0 0}
+#v-inicio .hm-row,#v-inicio #socFeed{max-width:none;margin:24px 0 0}
 @media(min-width:901px){#v-inicio:not([hidden]){display:grid;grid-template-columns:minmax(0,760px) minmax(0,444px);justify-content:center;column-gap:36px;align-items:start}#v-inicio>*{grid-column:1/-1;min-width:0}#v-inicio>.mz-top{width:100%}
  #v-inicio:not([data-hz~=feed0])>#socFeed{grid-column:1}#v-inicio:not([data-hz~=feed0])>.hm-row{grid-column:2}#v-inicio:not([data-hz~=feed0])>:is(#socFeed,.hm-row){grid-row:3}}
 /* celular */
 @media(max-width:900px){
  #v-inicio{--gut:16px}
  #v-inicio .mz-cta{--lh:clamp(112px,20dvh,164px);--lp:16px}.mz-j{min-height:52px}
- .cs{--cf:56%;grid-template-columns:1fr 1fr;margin-top:14px}
- .cs button{min-height:0;max-height:none;padding:14px 14px}
- .cs b{font-size:clamp(28px,8.6vw,36px)}.cs small{margin-top:6px;font-size:14px}.cs-f{right:8px;bottom:4px}
- #v-inicio .hm-row,#v-inicio #socFeed{margin-top:34px}
+ .cs{--h:100px;--u:70px;grid-template-columns:1fr 1fr;margin-top:12px}
+ .cs button{padding:14px}.cs button:nth-child(3){background:#0d3a41}.cs button:nth-child(4){background:#114a52}
+ .cs button>b{font-size:27px}.cs small{margin-top:7px;font-size:13.5px}.cs .lc-p{right:6px}
+ #v-inicio .hm-row,#v-inicio #socFeed{margin-top:8px}
  /* treino em tela cheia */
  body.tp-on :is(#mtop,#bar){visibility:hidden}body.tp-on #v-inicio{animation:none!important}
  body.tp-on #tpS{display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overflow:hidden auto;overscroll-behavior:contain}
@@ -20573,4 +20575,14 @@ html body #v-analise #anMode#anMode{border-radius:9px!important;overflow:visible
 html body.cockpit[data-lay=an] #anRun#anRun #anTabs{padding:3px!important;gap:2px!important;background:var(--u-r)!important;border:0!important;border-radius:10px!important}
 html body.cockpit[data-lay=an] #anRun#anRun #anTabs button{border:0!important;border-radius:8px!important}
 html body.cockpit[data-lay=an] #anRun#anRun #anTabs button.on{background:var(--u-cl)!important;color:#14211f!important}
+/* listas entram em sequência */
+@keyframes mzEntra{from{opacity:0;transform:translateX(18px)}}
+.view.venter :is(#anHist>.li,#arGrid>.arc,#legGrid>.card,.pfst-l>.pfst-i){animation:mzEntra .38s cubic-bezier(.22,1,.36,1) backwards}
+.view.venter :is(#anHist>.li,#arGrid>.arc,#legGrid>.card,.pfst-l>.pfst-i):nth-child(2){animation-delay:45ms}
+.view.venter :is(#anHist>.li,#arGrid>.arc,#legGrid>.card,.pfst-l>.pfst-i):nth-child(3){animation-delay:90ms}
+.view.venter :is(#anHist>.li,#arGrid>.arc,#legGrid>.card,.pfst-l>.pfst-i):nth-child(4){animation-delay:135ms}
+.view.venter :is(#anHist>.li,#arGrid>.arc,#legGrid>.card,.pfst-l>.pfst-i):nth-child(5){animation-delay:180ms}
+.view.venter :is(#anHist>.li,#arGrid>.arc,#legGrid>.card,.pfst-l>.pfst-i):nth-child(6){animation-delay:225ms}
+html.noanim .view.venter :is(#anHist>.li,#arGrid>.arc,#legGrid>.card,.pfst-l>.pfst-i){animation:none}
+@media(prefers-reduced-motion:reduce){.view.venter :is(#anHist>.li,#arGrid>.arc,#legGrid>.card,.pfst-l>.pfst-i){animation:none}}
 </style>
