@@ -3973,14 +3973,16 @@ function avGraph(D,W,H,dots){const n=Math.max(1,D.fens.length-1),X=i=>i*W/n,Y=e=
 
 /* ---------- carregamento: o tabuleiro percorre a partida e o gráfico nasce junto ---------- */
 $('#anRun .side').insertAdjacentHTML('afterbegin','<div id="avLoad" role="status"></div>');
-const AVL={t:0,cur:-1},AVCAV=document.querySelector('#bcBoot .bz')?.outerHTML||'';
-function anLoadBuild(){const el=$('#avLoad');AVL.cur=-1;clearTimeout(AVL.w);AVL.w=setTimeout(()=>el.querySelector('.bz')?.classList.add('vai'),1400);el.innerHTML=`${AVCAV}<div class="avl-n"><b id="anLoadPct">0</b><span>%</span></div><strong id="anLoadTitle">Preparando a análise</strong><small id="anLoadText"></small>
+const AVL={t:0,g:0,cur:-1};
+function anLoadBuild(){const el=$('#avLoad');AVL.cur=-1;AVL.g=0;el.innerHTML=`<div class="avl-t"><div class="avl-n"><b id="anLoadPct">0</b><span>%</span></div><div class="avl-m" id="avLM" aria-hidden="true"></div></div><strong id="anLoadTitle">Preparando a análise</strong><small id="anLoadText"></small>
  <div class="avl-s an-load-track" role="progressbar" aria-label="Progresso da análise" aria-valuemin="0" aria-valuemax="100">${[30,40,20,10].map(w=>`<i style="flex:${w}"><b></b></i>`).join('')}</div>
+ <div class="avl-g" id="avLG" aria-hidden="true"></div>
  <button type="button" class="btn ghost" id="avCancel">Cancelar análise</button>`;$('#avCancel').onclick=cancelAnalysis;$('#anLoad').replaceChildren()}
-function anLoadProgress(pct){const el=$('#avLoad'),n=$('#anLoadPct');if(!n)return;const ind=pct==null,done=!ind&&+pct>=100&&!!(AN.data&&AN.data.done),v=done?100:Math.min(99,Math.max(0,+(ind?ANPQ.pct:pct)||0));el.classList.toggle('ind',ind);n.textContent=Math.round(v);if(done){const c=el.querySelector('.bz');if(c&&!c.classList.contains('vai'))c.classList.add('ja','vai')}
- const T=el.querySelector('.avl-s');T.setAttribute('aria-valuenow',Math.round(v));const dl=el.classList.contains('dl');let a=0;[30,40,20,10].forEach((w,j)=>{T.children[j].firstChild.style.transform=`scaleX(${dl?0:Math.max(0,Math.min(1,(v-a)/w)).toFixed(3)})`;a+=w})}
+function anLoadProgress(pct){const el=$('#avLoad'),n=$('#anLoadPct');if(!n)return;const ind=pct==null,done=!ind&&+pct>=100&&!!(AN.data&&AN.data.done),v=done?100:Math.min(99,Math.max(0,+(ind?ANPQ.pct:pct)||0));el.classList.toggle('ind',ind);n.textContent=Math.round(v);
+ const T=el.querySelector('.avl-s');T.setAttribute('aria-valuenow',Math.round(v));const dl=el.classList.contains('dl');let a=0;[30,40,20,10].forEach((w,j)=>{T.children[j].firstChild.style.transform=`scaleX(${Math.max(0,Math.min(1,(v-a)/w)).toFixed(3)})`;a+=w})}
 function avLoadTick(D,i){const now=performance.now();if(document.hidden||!D.moves.length)return;
- if(now-AVL.t<(avCalm()?900:260)||i==null||!D.evs[i])return;if(D.stage===1&&i<AVL.cur)return;AVL.t=now;AVL.cur=i;const m=D.moves[i-1];bAn.arrows=[];bAn.marks={};bAn.badge=null;bAn.set(D.fens[i],m&&[m.from,m.to]);const p=AN.ply;AN.ply=i;try{anShowEval()}finally{AN.ply=p}}
+ if(now-AVL.g>140){AVL.g=now;const g=$('#avLG');if(g&&g.clientWidth)g.innerHTML=avGraph(D,g.clientWidth,g.clientHeight)}
+ if(now-AVL.t<(avCalm()?900:260)||i==null||!D.evs[i])return;if(D.stage===1&&i<AVL.cur)return;AVL.t=now;AVL.cur=i;const m=D.moves[i-1];bAn.arrows=[];bAn.marks={};bAn.badge=null;bAn.set(D.fens[i],m&&[m.from,m.to]);if(m)$('#avLM').innerHTML=`${(i+1>>1)+(i%2?'. ':'... ')+esc(m.san)}`;const p=AN.ply;AN.ply=i;try{anShowEval()}finally{AN.ply=p}}
 
 /* ---------- resumo ---------- */
 function rvSumBuild(D){const el=$('#anSum');if(!el||!D||!D.done||!D.moves.length)return;RV.sb=performance.now();const you=D.you,C={w:{},b:{}};D.moves.forEach((m,i)=>{const c=C[m.color],k=D.cls[i];c[k]=(c[k]||0)+1});
