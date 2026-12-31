@@ -56,9 +56,10 @@ const EMBEDPIECES={"wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
  const sync=()=>{const au=open('v-aberturas'),t0=tr0(),t=t0&&au,an=E('anRun'),pz=E('v-puzzles'),lv=open('playLive'),st=open('playSetup');
   put(B,[lv&&'live',st&&'setup',open('mgRun')&&'mg',t&&'trilha',open('v-analise')&&an&&an.classList.contains('rvsum')&&!an.hasAttribute('hidden')&&'resumo',open('v-analise')&&an&&!an.hasAttribute('hidden')&&'revis',document.querySelector('.modalbg>.modal.gom')&&'fim']);
   put(H,[open('learnRun')&&'learn',au&&'aulas',open('v-jogar')&&E('v-jogar').classList.contains('setup')&&'montar',open('v-puzzles')&&pz.querySelector(':scope>.play')&&'pz',...['lock','a4l','a4p'].map(k=>B.classList.contains(k)&&k)]);
+  const pv=E('playLive');if(pv){put(pv,[open('postRow')&&'pos']);pv.classList.toggle('gvp',!!E('gvPos'))}
   const ai=open('anInput');put(MN,[t&&'trilha',t0&&'trilha0',ai&&'entrada',ai&&open('anPos')&&'posicao'])};
  const O=new MutationObserver(sync),A={attributes:true,attributeFilter:['hidden','class']},hp=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden');
- for(const id of ['playLive','playSetup','mgRun','learnRun','anRun','v-jogar','v-puzzles','v-aberturas','v-analise','anInput','anPos']){const e=E(id);if(!e)continue;O.observe(e,A);
+ for(const id of ['playLive','postRow','playSetup','mgRun','learnRun','anRun','v-jogar','v-puzzles','v-aberturas','v-analise','anInput','anPos']){const e=E(id);if(!e)continue;O.observe(e,A);
   /* na hora, e não só no fim da tarefa: há código que mede o tabuleiro logo depois de mostrar a tela */
   if(hp&&hp.set)Object.defineProperty(e,'hidden',{configurable:true,get(){return hp.get.call(this)},set(v){hp.set.call(this,v);sync()}})}
  O.observe(B,{attributes:true,attributeFilter:['class'],childList:true});{const v=E('v-aberturas');v&&O.observe(v,{childList:true,subtree:true})}
@@ -2712,7 +2713,13 @@ function edOpen(){const B=botById(PL.bot),M=modal(`<button class="iconbtn x" dat
 /* de quem é a vez, e o botão principal dizendo o que falta */
 function mtVez(v,m,go,ok){const w=m.v.turn==='w';v.innerHTML=`<i data-p="${w?'w':'b'}K"></i><span>${w?'Brancas':'Pretas'}<small>jogam</small></span>`;v.setAttribute('aria-label',`${w?'Brancas':'Pretas'} jogam. Trocar`);if(v._t&&v._t!==m.v.turn&&S.set.anim)v.firstChild.animate([{transform:'rotateY(90deg)'},{transform:'none'}],{duration:220,easing:'ease-out'});v._t=m.v.turn;go.textContent=m.v.t||ok;go.disabled=!!m.v.t}
 $('#startEdit').onclick=()=>{snd('click');edOpen()};$('#start960').onclick=()=>{snd('click');PL.cup=null;PL.fr=null;VAR.bot('960')};$('#startSurp').onclick=()=>{snd('click');const r=S.cr||900;const L=BOTS.filter(b=>b.e&&b.id!=='coach'&&Math.abs(b.e-r)<=250);const B=rnd(L.length?L:BOTS.filter(b=>b.e));PL.bot=B.id;PL.cup=null;PL.fr=null;toast('Bot surpresa',`Seu adversário: ${B.n} (${B.e})`,'info');startGame(false)};$('#startOnline').onclick=()=>{snd('click');onlineModal()};$('#startLocal').onclick=()=>{PL.cup=null;PL.fr=null;startGame(true)};
-function plUpdate(){const PM=$('#playMoves');/* perf: no celular a lista fica escondida (a faixa #gmStrip é quem mostra os lances); refaz quando a tela alarga */if(gmMob())return;const c=PL.c,h=c.history(),cur=PL.vi==null?h.length:PL.vi;let s='';const sp=i=>h[i]?`<span data-pv="${i+1}" style="cursor:pointer;${i+1===cur?'background:var(--s3);border-radius:6px':''}">${h[i]}</span>`:'<span></span>';for(let i=0;i<h.length;i+=2)s+=`<span class="n">${i/2+1}.</span>${sp(i)}${sp(i+1)}`;PM.innerHTML=s||'<span class="n"></span><span class="mut">Sem lances ainda</span><span></span>';if(PL.vi==null)PM.scrollTop=1e5}
+function plUpdate(){const PM=$('#playMoves'),fim=()=>{if(!PM._r)PM._r=requestAnimationFrame(()=>{PM._r=0;if(PL.vi==null)PM.scrollTop=1e5})};/* perf: no celular a lista fica escondida (a faixa #gmStrip é quem mostra os lances); refaz quando a tela alarga */if(gmMob())return;const c=PL.c,h=c.history(),cur=PL.vi==null?h.length:PL.vi;
+ /* perf: a lista só cresce na partida; refazer tudo a cada lance trocava centenas de elementos. Se os lances de antes são os mesmos, entra só o novo */
+ const O=PM._h,HL='background:var(--s3);border-radius:6px',atual=()=>PM.querySelectorAll('[data-pv]').forEach(x=>{const on=+x.dataset.pv===cur;if(on!==!!x.style.background)x.style.cssText='cursor:pointer;'+(on?HL:'')});
+ if(O&&O.g===c&&O.length&&O.length<=h.length&&O.fig===(S.set.pnot==='txt')&&PM.querySelectorAll('[data-pv]').length===O.length&&O.every((m,i)=>m===h[i])&&!PL.over){
+  for(let i=O.length;i<h.length;i++){if(i%2)PM.lastElementChild.remove();else PM.insertAdjacentHTML('beforeend',`<span class="n">${i/2+1}.</span>`);PM.insertAdjacentHTML('beforeend',`<span data-pv="${i+1}" style="cursor:pointer">${h[i]}</span>`+(i%2?'':'<span></span>'))}
+  if(O.length!==h.length||O.cur!==cur){atual();PM._h=Object.assign(h.slice(),{g:c,cur,fig:O.fig})}if(PL.vi==null)fim();return}
+ let s='';const sp=i=>h[i]?`<span data-pv="${i+1}" style="cursor:pointer;${i+1===cur?'background:var(--s3);border-radius:6px':''}">${h[i]}</span>`:'<span></span>';for(let i=0;i<h.length;i+=2)s+=`<span class="n">${i/2+1}.</span>${sp(i)}${sp(i+1)}`;PM.innerHTML=s||'<span class="n"></span><span class="mut">Sem lances ainda</span><span></span>';if(PL.vi==null)fim();PM._h=Object.assign(h.slice(),{g:c,cur,fig:S.set.pnot==='txt'})}
 /* a fala do Fenrir muda a altura da lista: o último lance continua à vista */
 if(window.ResizeObserver)new ResizeObserver(()=>{if(PL.vi==null)$('#playMoves').scrollTop=1e5}).observe($('#playMoves'));
 $('#playMoves').onclick=e=>{const x=e.target.closest('[data-pv]');if(x)plView(+x.dataset.pv)};
@@ -3120,6 +3127,7 @@ async function evCached(D,kind,dead){if(typeof indexedDB==='undefined')return fa
 const evFast=(fens,i,nodes)=>i<24&&isBook(fens[i])&&(i+1>=fens.length||isBook(fens[i+1]))?Math.min(nodes,4e4):nodes;
 const evKey=(kind,ver,nodes,x,k)=>'bc-eval-v6|'+kind+'|'+ver+'|'+nodes+'n|1pv|'+(x||'-')+'|'+k;
 async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
+ if(!BOOK._s)await bookWarm();/* perf: sem isto o livro era montado de uma vez no começo da partida (~200 ms de travada) */
  const fens=D.fens,n=fens.length,evs=D.evs,kind=engs[0]?.kind||'sf18',own=EVBUD[kind];
  const B=own&&deepN===ANB_DEEP()?own:{fast:fastN,deep:deepN,crit:deepN*3,alt:deepN};
  const ver=kind==='sf18'&&typeof SF18!=='undefined'?SF18.C:'native',mob=typeof IS_MOB!=='undefined'&&IS_MOB;
@@ -3526,7 +3534,7 @@ function anFeats(D){const {fens,moves}=D;return clsFeats(fens,moves,D.evs,moves.
    atributos caros por lance (getters puros com cache). O classify depois só lê o cache: resultado idêntico, sem tarefa longa de 1 s+. */
 const yieldT=()=>new Promise(r=>(window.scheduler&&scheduler.yield)?scheduler.yield().then(r):setTimeout(r,0));
 async function bookWarm(){if(BOOK._s)return;const S=new Set(),L=[...OPENINGS.flatMap(o=>o.L.map(l=>l.m)),...EXTRA];let t=performance.now();
- for(const line of L){const c=new Chess();for(const m of line.split(' ')){if(!c.move(m))break;S.add(fkey(c.fen()))}if(performance.now()-t>(IS_MOB?12:40)){await yieldT();if(BOOK._s)return;t=performance.now()}}BOOK._s=S}
+ for(const line of L){const c=new Chess();for(const m of line.split(' ')){if(!c.move(m))break;S.add(fkey(c.fen()))}if(performance.now()-t>(inLive()?5:IS_MOB?12:40)){await yieldT();if(BOOK._s)return;t=performance.now()}}BOOK._s=S}
 async function clsWarm(D){try{await bookWarm();if(!D._F||D._F.length!==D.moves.length)D._F=anFeats(D);const F=D._F;let t=performance.now();
  for(let i=0;i<F.length;i++){const f=F[i];if(!f.book)void f.off;if(performance.now()-t>(IS_MOB?12:40)){await yieldT();if(D._F!==F)return;t=performance.now()}}}catch(e){}}
 /* O motor leve (celular) mede numa escala uns 12% menor que a do completo. A avaliação dele vem marcada (lt) e, só para dar o selo, é levada à escala do completo: mediana de 1.972 posições
@@ -8460,7 +8468,7 @@ function gvPaint(){const v=VD.st,M=document.getElementById('gvM');if(!v||v.wait|
  if(m&&gvFill(m)&&M){M.innerHTML=(v.pts||[]).filter(p=>p.ply&&!(v.say&&p.ply===v.say.ply)).slice(0,3).map(p=>`<button type="button" data-gvp="${p.ply}">${ic(p.k,20)}<span>${p.h}</span>${icon('chevron-right')}</button>`).join('');fillIcons&&fillIcons(M)}
  if(v._pt)return;v._pt=1;try{gvPos();gvMarcas();gmEndPaint();layQ()}catch(e){}}
 /* painel do PC depois de fechar o resultado: a mesma curva e os mesmos lances */
-function gvPos(){const pl=document.getElementById('playLive'),pr=document.getElementById('postRow'),v=VD.st;let el=document.getElementById('gvPos');const on=pl&&pr&&PL.over&&PL.c&&v&&v.ev&&v.pgn===PL.pgn&&innerWidth>980;if(!on){el&&el.remove();return}
+function gvPos(){const pl=document.getElementById('playLive'),pr=document.getElementById('postRow'),v=VD.st;let el=document.getElementById('gvPos');const on=pl&&pr&&PL.over&&PL.c&&v&&v.ev&&v.pgn===PL.pgn&&innerWidth>980;pl&&pl.classList.toggle('gvp',!!on);if(!on){el&&el.remove();return}
  if(el&&el._v===v)return;el&&el.remove();el=document.createElement('div');el.id='gvPos';el._v=v;const o=PL.net?(PL.net.opp||'Adversário'):(botById(PL.bot)||{}).n||'Adversário';el.innerHTML=gvHtml(esc(o.split(/[ ,]/)[0]));pr.before(el);gvFill(el);if(v.say)playCoach.say(v.say.h,PL.lastGO&&PL.lastGO.youWin?'h':'n',PL.lastGO&&PL.lastGO.youWin?'good':'info')}
 function gvIr(ply){const v=VD.st;if(!v)return;snd('click');document.querySelectorAll('.modalbg').forEach(m=>{if(m.querySelector('#goAn'))m.remove()});AN.pending={pgn:v.pgn,you:v.you,ply};location.hash='analise'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gvp]');if(b)gvIr(+b.dataset.gvp)});
@@ -8673,10 +8681,12 @@ var FRIG=(()=>{
   r.es.innerHTML=(g.E||[]).map((e,i)=>`<clipPath id="fe${r.uid=r.uid||Math.random().toString(36).slice(2,7)}${i}"><ellipse cx="${e[0]*cw/100}" cy="${e[1]*ch/100}" rx="${e[2]*cw/100}" ry="${e[3]*ch/100}"/></clipPath><g clip-path="url(#fe${r.uid}${i})"><rect x="${(e[0]-e[2]-1)*cw/100}" y="${(e[1]-e[3]-1)*ch/100}" width="${(e[2]*2+2)*cw/100}" height="0" fill="${e[4]}"/><line stroke="#0b070a" stroke-width="${Math.max(1,cw/90)}" stroke-linecap="round"/></g>`).join('');
   return true}
  /* acompanha as transformações animadas do img (idle, fala, reações) */
- function follow(r){const cs=getComputedStyle(r.img),o=r.ov.style;o.left=r.img.offsetLeft+'px';o.top=r.img.offsetTop+'px';o.transform=cs.transform;o.translate=cs.translate;o.rotate=cs.rotate;o.scale=cs.scale;o.transformOrigin=cs.transformOrigin;o.opacity=cs.opacity}
+ /* perf: lê tudo antes de escrever no quadro; ler depois obrigava o navegador a refazer o estilo no meio */
+ const le=r=>{const c=getComputedStyle(r.img);return{l:r.img.offsetLeft,t:r.img.offsetTop,transform:c.transform,translate:c.translate,rotate:c.rotate,scale:c.scale,transformOrigin:c.transformOrigin,opacity:c.opacity}};
+ function follow(r,cs=le(r)){const o=r.ov.style;o.left=cs.l+'px';o.top=cs.t+'px';o.transform=cs.transform;o.translate=cs.translate;o.rotate=cs.rotate;o.scale=cs.scale;o.transformOrigin=cs.transformOrigin;o.opacity=cs.opacity}
  function frame(r,now){r.raf=0;if(IS_MOB&&now-(r.at||0)<45){r.raf=requestAnimationFrame(n=>frame(r,n));return}r.at=now;const img=r.img;if(!img.isConnected||!r.ov.isConnected||!img.offsetParent){halt(r);return}
   if(!geo(r)){r.raf=requestAnimationFrame(n=>frame(r,n));return}
-  let a=0,live=false;if(r.drv){const v=r.drv(now);if(v<0){r.drv=null;setTimeout(()=>{if(!r.drv)unpose(r)},380)}else{a=v;live=true}}
+  const po=le(r);let a=0,live=false;if(r.drv){const v=r.drv(now);if(v<0){r.drv=null;setTimeout(()=>{if(!r.drv)unpose(r)},380)}else{a=v;live=true}}
   const k=IS_MOB?(a>r.open?.9:.62):a>r.open?.55:.28;r.open+=(a-r.open)*k;if(r.open<.004)r.open=0;
   const g=G[r.key]||{},c=r.c;
   const fr=FR[r.key];if(fr&&!off()){const want=r.open>.5?fr[2]:r.open>.15?fr[1]:fr[0];if(img.getAttribute('src')!==want){img.src=want;r.box=''}r.ms.firstChild.setAttribute('d','');r.ms.lastChild.setAttribute('d','');r.jaw.style.visibility='hidden'}
@@ -8689,7 +8699,7 @@ var FRIG=(()=>{
   /* piscada: pálpebra desce e sobe */
   let b=0;if(r.blink){const t=Math.max(0,(now-r.blink)/150);if(t>=2)r.blink=0;else b=t<1?t:2-t}
   if(g.E){const rs=r.es.querySelectorAll('rect'),ls=r.es.querySelectorAll('line');g.E.forEach((e,i)=>{const hh=(e[3]*2+2)*c.h/100*b,y0=(e[1]-e[3]-1)*c.h/100;if(rs[i])rs[i].setAttribute('height',hh.toFixed(1));if(ls[i]){const y=(y0+hh).toFixed(1);ls[i].setAttribute('x1',((e[0]-e[2])*c.w/100).toFixed(1));ls[i].setAttribute('x2',((e[0]+e[2])*c.w/100).toFixed(1));ls[i].setAttribute('y1',y);ls[i].setAttribute('y2',y);ls[i].style.opacity=b>.05?1:0}})}
-  const on=r.open>0||b>0;r.ov.classList.toggle('on',on);if(on)follow(r);
+  const on=r.open>0||b>0;r.ov.classList.toggle('on',on);if(on)follow(r,po);
   if(live||r.open>0||r.blink)r.raf=requestAnimationFrame(n=>frame(r,n));else r.ov.classList.remove('on')}
  function kick(r){if(!r.raf)r.raf=requestAnimationFrame(n=>frame(r,n))}
  /* pose sem boca visível (pata no queixo): fala com a cara neutra e volta depois */
