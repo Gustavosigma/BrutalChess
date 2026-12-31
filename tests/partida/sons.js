@@ -41,5 +41,16 @@ const ok=(nome,passou,extra='')=>{if(!passou)falhas++;console.log((passou?'PASS 
  const r=await abre({v14:1,v2:1,sound:'nes',amb:true,track:'cool-vibes',ambv:16},{width:1366,height:768});ok('tema antigo passa para a madeira e a música escolhida fica',await r.ev('S.set.sound')==='tabuleiro'&&await r.ev('S.set.amb')===true);
  const u=await abre({v14:1,v2:1,calm1:1,sound:'feltro',natk:'riacho'});ok('padrão anterior vira sono e madeira',await u.ev('S.set.natk')==='sono'&&await u.ev('S.set.sound')==='tabuleiro');
  const m=await abre({v14:1,v2:1,calm1:1,calm2:1,sound:'mudo',soundPrev:'gota'});ok('quem estava sem som continua, e religa na madeira',await m.ev('S.set.sound')==='mudo'&&await m.ev('S.set.soundPrev')==='tabuleiro');
- const er=[p,q,r,u,m].flatMap(x=>x.erros);ok('sem erros de JavaScript',!er.length,er.join(' | '));
+ const w=await abre(null,{width:1366,height:768});const quieto=()=>w.ev('!NAT.k&&!NAT.src.length&&!AMB.on&&(!AMB.el||AMB.el.paused)');
+ await w.mouse.click(5,400);await w.waitForTimeout(1500);const bt=w.locator('[data-amb]:visible').first();await bt.click();await w.waitForTimeout(700);
+ ok('botão do menu cala o ambiente num clique',await quieto()&&await w.ev('!fundoOn()&&!S.set.amb'));
+ await w.mouse.click(5,400);await w.waitForTimeout(700);ok('ambiente continua calado depois de outros cliques',await quieto());
+ await w.reload();await w.waitForTimeout(2500);await w.mouse.click(5,400);await w.waitForTimeout(1200);ok('ambiente continua calado ao recarregar',await quieto());
+ await bt.click();await w.waitForTimeout(1500);ok('segundo clique devolve só o ambiente',await w.ev('!!NAT.g&&!S.set.amb'));
+ await w.ev('ambToggle()');await w.waitForTimeout(900);await w.ev('ambToggle()');await w.waitForTimeout(800);ok('desligar a música não traz o ambiente de volta',await quieto());
+ await w.ev('S.set.amb=true;ambStart();S.set.amb=false;ambFim()');await w.waitForTimeout(1200);ok('música desligada enquanto carrega não toca',await quieto());
+ await w.ev("S.set.nat=true;S.set.natk='mar';S.set.amb=true;ambStart();ambBtns()");await w.waitForTimeout(1200);
+ await w.evaluate(()=>{const x=document.createElement('button');x.id='tstop';x.onclick=e=>{e.stopPropagation();window.__ev("S.set.sound='mudo'")};document.body.appendChild(x);x.click()});await w.waitForTimeout(700);ok('sem som num menu que segura o clique cala música e ambiente',await quieto());
+ await w.ev("S.set.sound='tabuleiro';S.set.calmVoice=true");await w.mouse.click(5,400);await w.waitForTimeout(1200);await w.ev('lvMute()');await w.waitForTimeout(700);ok('alto-falante da aula cala o fundo',await quieto());
+ const er=[p,q,r,u,m,w].flatMap(x=>x.erros);ok('sem erros de JavaScript',!er.length,er.join(' | '));
  await b.close();process.exit(falhas?1:0)})();
