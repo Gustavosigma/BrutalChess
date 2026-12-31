@@ -633,3 +633,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 31/12: fim de partida: ícones passando na espera (sem texto/bolinhas); coordenadas numa cor só. Feito.
 - 31/12 03:36 "pega o antes e melhora, criando algo do zero": Início nova com tabuleiro vivo, fita das partidas, ficha marfim no menu, cores e letras novas em todas as telas, tabuleiro que voa entre telas; menos processador parado e nas trocas de tela. Entregue.
 - 31/12 11:08 "conquista mais minimalista, uma cor sólida": `achPut`, `.toast.ta`; arte da mesa apagada. Entregue.
+- 31/12 11:08 "tem que ser algo mais simples, mais minimalista, uma cor sólida": cartaz da Início em cor sólida, sem cenas, sem canvas. Entregue.

@@ -13,7 +13,7 @@ const PGN='1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0',D=new Date().toISOString
   ok(rot+' aba '+(n?'Partidas':'Famosas'),(await p.innerText('#mzAbas [data-c=jogos]'))===(n?'Partidas':'Famosas'));
   ok(rot+' sem rolagem lateral',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   ok(rot+' ficha marfim cobre a aba inteira',await p.evaluate(()=>{const f=document.querySelector('#mzAbas .mz-ch').getBoundingClientRect(),a=document.querySelector('#mzAbas [aria-selected=true]').getBoundingClientRect();return Math.abs(f.width-a.width)<2&&Math.abs(f.left-a.left)<2}));
-  await p.locator('#mzW').scrollIntoViewIfNeeded();const r=await p.locator('#mzW').boundingBox(),f0=await ev('TP.b.fen');
+  await p.evaluate(()=>document.querySelector('#mzW').scrollIntoView({block:'center'}));await p.waitForTimeout(150);const r=await p.locator('#mzW').boundingBox(),f0=await ev('TP.b.fen');
   if(m)await p.touchscreen.tap(r.x+r.width*.2,r.y+r.height/2);else{await p.mouse.move(r.x+r.width*.02,r.y+r.height/2);await p.mouse.down();await p.mouse.move(r.x+r.width*(n===4?.2:.6),r.y+r.height/2,{steps:6});await p.mouse.up()}
   await p.waitForTimeout(500);ok(rot+' fita leva a partida ao tabuleiro',await ev("MZ.c==='jogos'&&MZ.k>0")&&await ev('TP.b.fen')!==f0);
   await aba();await p.click('#mzP [data-a=rev]');await p.waitForTimeout(900);ok(rot+(n?' Revisar':' Analisar')+' abre a análise',await p.evaluate(()=>location.hash==='#analise'));
