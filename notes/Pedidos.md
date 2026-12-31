@@ -625,3 +625,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 23:55 roleta de ícones no cálculo do resultado: entregue
 - 30/12 23:55 "notificação de conquista mais bonita e interessante": `achPut`, `mdlSvg`, `.toast.ta`. Entregue.
 - 30/12 23:53 "rei e rainha ruins, mais formato delas mesmo; bispo sem o corte": coroas clássicas com faixa vermelha, bispo ninja com bolinha no topo e sem corte. Entregue.
+- 31/12 (03:32): site travado e animações de carregamento paradas. Causas: o CSS novo obedecia ao "efeitos de animação" do Windows (o `dev/split.py` agora troca essas regras; quem decide é `html.noanim`, ver `semAnim`); no PC a análise abria até 4 motores de ~250 MB e não os fechava depois da partida (agora 2 no resultado, até 40% dos núcleos na aba Análise, 1 a 2 com o app em outra aba). Scripts do fim da página baixam desde o topo.

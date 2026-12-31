@@ -5957,7 +5957,8 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let S;try{S=Object.assign(clone(DEF),JSON.parse(localStorage.getItem('brutalchess2')||'{}'))}catch(e){S=clone(DEF)}
 S.set=Object.assign(clone(DEFSET),S.set||{});setTimeout(()=>{if(S.name&&S.name!=='Você'&&!nameClean(S.name)){S.name='Você';save();hdr()}},0);if(!S.set.v14){S.set.v14=1;if(S.set.ambv>=30)S.set.ambv=16;if(!SOK.includes(S.set.sound))S.set.sound='piano'}if(!S.set.vAnim){S.set.vAnim=1;/* 'Média' era o padrão gravado ao salvar o painel, não uma escolha */if(S.set.atype==='med')S.set.atype='natural'}if(!S.set.v2){S.set.v2=1;if(S.set.sound==='madeira')S.set.sound='piano'}if(S.set.sound==='standard'||S.set.sound==='woodland')S.set.sound='piano';if(S.set.sndPrev==='standard'||S.set.sndPrev==='woodland')S.set.sndPrev='piano';if(S.set.soundPrev==='standard'||S.set.soundPrev==='woodland')S.set.soundPrev='piano';if(typeof S.set.sound!=='string')S.set.sound=S.set.sound===false?'mudo':'tabuleiro';calmMig(S.set);
 S.cls=Object.assign(clone(DEF.cls),S.cls||{});S.beat=S.beat||{};S.ach=S.ach||{};S.mypz=S.mypz||[];S.pzday=S.pzday||{d:'',n:0};
-let cloudT=null,SREADY=false;const save=()=>{if(SREADY||!(window.claude&&window.claude.use))S.t=Date.now();document.documentElement.classList.toggle('noanim',!!(S.set&&S.set.anim===false));try{localStorage.setItem('brutalchess2',JSON.stringify(S))}catch(e){}clearTimeout(cloudT);cloudT=setTimeout(cloudTick,3000)};
+const semAnim=()=>document.documentElement.classList.toggle('noanim',!!(S.set&&(S.set.anim===false||S.set.rmos===true&&window.__osRM&&window.__osRM())));
+let cloudT=null,SREADY=false;const save=()=>{if(SREADY||!(window.claude&&window.claude.use))S.t=Date.now();semAnim();try{localStorage.setItem('brutalchess2',JSON.stringify(S))}catch(e){}clearTimeout(cloudT);cloudT=setTimeout(cloudTick,3000)};
 /* o progresso inteiro pesa e divide a fila de gravação com o chat: espera a conversa fechar */
 function cloudTick(){if(window.AMG&&AMG.A.open){cloudT=setTimeout(cloudTick,5000);return}if(typeof cloudSave==='function')cloudSave()}
 /* estado de conversa (lida, prévia): só neste aparelho, sem reenviar o progresso a cada mensagem */
@@ -6802,8 +6803,8 @@ const Eng={start:()=>POOL[0].start(),search:(fen,o={})=>o.skill!=null?BOTE.start
 async function pool(n){n=1;while(POOL.length<n)POOL.push(Engine(true));const ok=await Promise.all(POOL.slice(0,n).map(e=>e.start()));return POOL.slice(0,n).filter((e,i)=>ok[i])}
 /* APOOL = motores Stockfish 18 completos, só para a Revisão (cada um ocupa ~250 MB: 1 no celular fraco, até 4 no PC) */
 const APOOL=[];
-/* quantos motores em paralelo: no celular o leve (~40 MB cada), 1 a 3; no PC o completo (~250 MB cada), até 4, sempre deixando núcleo livre para a tela */
-const nEngA=()=>{const c=navigator.hardwareConcurrency||(IS_MOB?6:4),dm=navigator.deviceMemory;if(IS_MOB)return dm&&dm<=2||c<4?1:c>=8?3:2;return Math.max(1,Math.min(dm&&dm<8?2:4,Math.ceil(c*.6)))};
+/* quantos motores em paralelo: no celular o leve (~40 MB cada), 1 a 3; no PC o completo (~250 MB cada), 2 a 4. navigator conta núcleos lógicos (o dobro dos reais): mais que 40% deles trava o PC inteiro */
+const nEngA=()=>{const c=navigator.hardwareConcurrency||(IS_MOB?6:4),dm=navigator.deviceMemory;if(IS_MOB)return dm&&dm<=2||c<4?1:c>=8?3:2;return c<4?1:Math.max(2,Math.min(dm&&dm<8?2:4,Math.floor(c*.4)))};
 /* começa com quem já ligou: um motor travado ao ligar não segura a análise pelos 90 s do limite. Quem ligar depois entra na mesma lista e passa a ajudar */
 async function apool(n){if(!IS_MOB&&(SF18.bad||!await SF18.load()))return null;while(APOOL.length<n)APOOL.push(APOOL.length?bcMakeEngine('sf18'):Engine('sf18'));
  const r=[],L=APOOL.slice(0,n),S=L.map(E=>E.start().then(ok=>{if(ok)r.push(E);return ok}));
@@ -7219,7 +7220,7 @@ function apPanel2(body,M){const MD=M.el.querySelector('.modal');MD.classList.add
     pulo:D.pulo===true,capfx:D.capfx,pouso:D.pouso,premove:D.premove,autonext:D.autonext,mfx:D.mfx,fxTrail:D.fxTrail,fxCap:D.fxCap,fxPromo:D.fxPromo,hap:D.hap,voice:D.voice,vmode:D.vmode,calmVoice:D.calmVoice,rmos:D.rmos===true});
    try{document.documentElement.classList.toggle('bc-rm',matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(_){}
    if(D.voice!==v0)S.set.rvVoice=D.voice;
-   APD=null;save();applyPieces();applyBoard();figRefresh();BOARDS.forEach(b=>{try{b.render()}catch(_){}});document.documentElement.classList.toggle('noanim',S.set.anim===false);
+   APD=null;save();applyPieces();applyBoard();figRefresh();BOARDS.forEach(b=>{try{b.render()}catch(_){}});semAnim();
    if(D.narr!==narr0){try{fxNarrSet(D.narr)}catch(_){S.set.narr=D.narr;save()}}
    try{const pa=document.querySelector('#pzAuto');if(pa)pa.classList.toggle('on',!!S.set.autonext)}catch(_){}
    try{if(PL.c&&!PL.over&&!PL.net){bPlay.setFlip(S.set.wbot?false:PL.you==='b');plPlayers()}}catch(_){}
@@ -8932,6 +8933,8 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
  let live=engs.slice(),revived=0;const caiu=new Set();
  /* no app Android, com o aviso fixo ligado, a análise segue com o app minimizado ou a tela apagada; no navegador do celular ela espera */
  const fora=()=>mob&&document.hidden&&!(window.__bgk&&window.__bgk.segue());
+ /* PC com o app na frente em outra aba: a análise segue com 1 motor (Raio-X) ou 2, e volta a usar todos na aba Análise ou com o app minimizado */
+ const folga=E=>!mob&&!document.hidden&&curView!=='analise'&&live.indexOf(E)>=(D.fast?1:2);
  /* uma busca, com guarda: no celular para quando o app sai da frente sem o aviso fixo; motor travado por 60 s é reiniciado */
  const search=async(E,job)=>{if(E.cacheOnly)throw EVMISS;for(let t=0;;){
   while((fora()||D.hold&&D.hold())&&!dead())await sleep(300);
@@ -8944,7 +8947,7 @@ async function evalBounded(D,depth,engs,dead,prog,fastN,deepN){
  const run=async(list,key,job,from,to,tag)=>{
   const q=list.slice(),total=q.length||1;let count=0;const tick=i=>say(from+(to-from)*(++count)/total,i);
   for(const E of engs)if(!live.includes(E)&&!caiu.has(E))live.push(E);/* ligou depois do começo */
-  const work=async E=>{while(q.length&&!dead()){const i=q.shift(),k=key(i);let ev=k&&await get(k);
+  const work=async E=>{while(q.length&&!dead()){if(folga(E)){await sleep(300);continue}const i=q.shift(),k=key(i);let ev=k&&await get(k);
    if(!ev){ev=await search(E,X=>job(X,i));if(dead())return;
     if(!ev){q.unshift(i);live=live.filter(x=>x!==E);caiu.add(E);return}
     k&&put(k,ev)}
@@ -9035,6 +9038,8 @@ const ANB_DEEP=()=>typeof ANB!=='undefined'?ANB.deep:0;
    Lance a lance olha só a cauda (leve na tela); no fim confere a partida inteira. O Lichess fica de fora: a regra deles proíbe motor durante a partida. */
 const PRE={k:'',tok:0,E:null,busy:false,done:0,g:null,
  stop(){this.tok++;if(this.E){this.E.dispose();this.E=null}},
+ /* fim da partida: o motor já ligado segue para o cálculo do resultado, em vez de fechar e abrir outro */
+ passa(){const E=this.E;this.tok++;this.E=null;if(!E)return;if(E.st!=='on'||IS_MOB||APOOL.length>1){E.dispose();return}E.cancel();if(!APOOL.length)APOOL.push(Engine('sf18'));APOOL.push(E)},
  key(h){return (PL.start||'')+'|'+h.join(' ')+(PL.over?'#':'')},
  async tick(){const g=PL.c;if(this.busy||!g||PL.va||PL.net&&PL.net.kind==='lichess'||curView!=='jogar'||anSrv())return;
   if(g!==this.g){this.g=g;this.done=0;this.k=''}
@@ -9137,8 +9142,8 @@ let rvBusy=0;
 async function rvCalc(pgn,you,dead,prog){const c=loadGame(pgn||'');if(!c)return null;rvBusy++;try{const H=c.header(),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of c.history({verbose:true})){s.move(m);moves.push(m);fens.push(s.fen())}
  const D={fens,moves,H,you,evs:[],cls:[],acc:{},pgn,quality:IS_MOB?'eco':'deep'},ck0=IS_MOB?'sf18lite':'sf18';
  let mem=IS_MOB&&await evCached(D,'sf18',dead)||await evCached(D,ck0,dead);if(dead())return null;
- if(!mem){const engs=await apool(nEngA());if(!engs||dead())return null;const[fm,dm]=aTimes(AN.depth,ck0);if(!IS_MOB&&SHM.on())D._k=new Map();await evalTwo(D,AN.depth,engs,dead,prog,fm,dm,true);if(dead())return null;if(D._k)SHM.send(D)}
- D._F=null;await clsWarm(D);if(dead())return null;classify(D);return D}finally{rvBusy--}}
+ if(!mem){const engs=await apool(IS_MOB?nEngA():Math.min(2,nEngA()));if(!engs||dead())return null;const[fm,dm]=aTimes(AN.depth,ck0);if(!IS_MOB&&SHM.on())D._k=new Map();await evalTwo(D,AN.depth,engs,dead,prog,fm,dm,true);if(dead())return null;if(D._k)SHM.send(D)}
+ D._F=null;await clsWarm(D);if(dead())return null;classify(D);return D}finally{rvBusy--;if(!rvBusy&&!IS_MOB&&!BGJ.an&&!BGJ.xr)apoolTrim(1)/* os motores extras ficavam abertos, ~250 MB cada */}}
 /* revisão sem interface: mesma busca e classificação da tela, usada pela bateria de testes (tests/analysis) */
 async function anHeadless(pgn,o={}){const c=loadGame(pgn);if(!c)return{err:'pgn'};const H=c.header(),hist=c.history({verbose:true}),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}
  const D={fens,moves,H,you:'n',evs:[],cls:[],acc:{},pgn};let engs=await apool(o.n||nEngA());const kind='sf18';if(!engs)return{err:'stockfish18'};const[fm,dm]=o.fm?[o.fm,o.dm]:aTimes(o.depth||20,kind);const t0=performance.now();
@@ -13220,7 +13225,7 @@ function gmOrd(n){return n+'º'}
 verdictRun=async function(){const t=++VD.tok;const C=PL.c;if(!C||!VAR.an())return;const hv=C.history({verbose:true}),you=PL.you,res=C.header().Result;const T0=performance.now();
  VD.st={wait:true};vdPaint();
  const c=new Chess(PL.start||undefined),fens=[c.fen()];hv.forEach(m=>{c.move(m);fens.push(c.fen())});
- PRE.stop();PRE.g=C;PRE.k=PRE.key(C.history());
+ PRE.passa();PRE.g=C;PRE.k=PRE.key(C.history());
  let D=null;try{D=await rvCalc(PL.pgn,you,()=>t!==VD.tok,p=>{if(t===VD.tok)rsProg(document.querySelector('.modal.gom .gv.rs'),Math.min(1,p/100))})}catch(e){console.warn('selos do resultado',e)}if(t!==VD.tok)return;if(D&&D.moves.length!==hv.length)D=null;
  /* sem o motor da Revisão (não baixou), a fala sai de uma busca rápida e nenhum selo aparece */
  const E=D?[]:await pool(SMALLDEV?2:3);if(t!==VD.tok)return;
@@ -13479,7 +13484,7 @@ function onEntry(M){const tabs=M.el.querySelector('#onTabs'),body=M.el.querySele
 
 
 
-document.documentElement.classList.toggle('noanim',!!(S.set&&S.set.anim===false));fillIcons();applyBoard();applyPieces();frzFix();hdr();dm();ambBtns();bcIdle(()=>{if(curView!=='aberturas')lessonList()});/* depois do script inteiro: gaLoad e AC são definidos mais abaixo */Promise.resolve().then(cloudInit).catch(()=>{}).then(()=>{onbCheck();liveInit()});
+semAnim();fillIcons();applyBoard();applyPieces();frzFix();hdr();dm();ambBtns();bcIdle(()=>{if(curView!=='aberturas')lessonList()});/* depois do script inteiro: gaLoad e AC são definidos mais abaixo */Promise.resolve().then(cloudInit).catch(()=>{}).then(()=>{onbCheck();liveInit()});
 /* Uma volta à aba Jogar mantém exatamente um painel visível. */
 {const _route=route;route=function(){_route();const setup=$('#playSetup'),live=$('#playLive');if(curView!=='jogar'){matchWait(false);return}if(!setup||!live)return;if(NET.searching){setup.hidden=false;live.hidden=true;document.body.classList.remove('phub','pm-on');const m=document.querySelector('.modalbg:last-child');if(m&&m.querySelector('#qmX'))m.querySelector('[data-close]')?.click();matchWait(true)}else{matchWait(false);if(PL.c&&!PL.over){setup.hidden=true;live.hidden=false;document.body.classList.remove('phub')}else if(live.hidden===false){live.hidden=true;setup.hidden=false}}if(typeof plSetupCls==='function')plSetupCls()}}
 window.addEventListener('hashchange',route);
@@ -13507,7 +13512,7 @@ function qsSheet(){const tg=(id,ic,n,on)=>`<button class="toggle${on?' on':''}" 
  const M=modal(`<div class="msh-grip"></div><div class="msh-hd"><b>Som e animações</b><button class="iconbtn" data-close aria-label="Fechar">${icon('x')}</button></div>
  <div class="msh-l msh-qs">${tg('mshSnd','volume-2','Reproduzir sons',S.set.sound!=='mudo')}<div class="msh-v">${icon('sliders-horizontal')}<span>Volume</span><input type="range" id="mshVol" min="0" max="100" value="${S.set.vol}" aria-label="Volume dos sons"></div>${tg('mshNat','leaf','Som ambiente',S.set.nat!==false)}<div class="msh-v">${icon('leaf')}<span>Volume do ambiente</span><input type="range" id="mshNatV" min="0" max="100" value="${S.set.natv}" aria-label="Volume do ambiente"></div>${tg('mshAmbT','music','Música',!!S.set.amb)}<div class="msh-v">${icon('music')}<span>Volume da música</span><input type="range" id="mshAmb" min="0" max="100" value="${S.set.ambv}" aria-label="Volume da música"></div>${tg('mshVoz','mic','Vozes (Fenrir e Lumi)',S.set.rvVoice!==false&&S.set.calmVoice!==false)}${tg('mshAnim','zap','Animações',S.set.anim!==false)}${'vibrate' in navigator?tg('mshHap','vibrate','Vibração ao mover',S.set.hap!==false):''}<button data-close data-settings="sound">${icon('palette')}<span class="msh-st"><b>Mais ajustes de som e animação</b><small>Tema de som, vozes, narrador e efeitos</small></span>${icon('chevron-right')}</button></div>`,'sheet msheet mshx');
  const tb=(id,fn)=>{const b=M.el.querySelector('#'+id);if(b)b.onclick=()=>{const on=!b.classList.contains('on');b.classList.toggle('on',on);fn(on);save()}};
- tb('mshHap',on=>{S.set.hap=on;if(on)hap('mv')});tb('mshAnim',on=>{S.set.anim=on;document.documentElement.classList.toggle('noanim',!on)});
+ tb('mshHap',on=>{S.set.hap=on;if(on)hap('mv')});tb('mshAnim',on=>{S.set.anim=on;semAnim()});
  tb('mshVoz',on=>{S.set.rvVoice=on;S.set.calmVoice=on;S.set.voice=on;if(!on){try{lvStop()}catch(e){}try{rvHush()}catch(e){}}});
  tb('mshSnd',on=>{if(on){S.set.sound=S.set.soundPrev&&S.set.soundPrev!=='mudo'?S.set.soundPrev:'tabuleiro'}else{if(S.set.sound!=='mudo')S.set.soundPrev=S.set.sound;S.set.sound='mudo'}try{ambSet&&ambSet()}catch(e){}});
  tb('mshNat',on=>{S.set.nat=on;natSync()});const nv=M.el.querySelector('#mshNatV');if(nv){nv.oninput=()=>{S.set.natv=+nv.value;natSync()};nv.onchange=()=>save()}

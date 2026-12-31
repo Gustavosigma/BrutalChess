@@ -353,3 +353,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 23:55 Resultado: roleta de ícones no lugar da barra
 - [x] 30/12 23:55 Dono: notificação de conquista feia; virou medalha pendurada na fita (bronze, prata, ouro), um emblema por conquista.
 - [x] 30/12 23:53 Samurai: rei e dama com formato clássico; bispo sem o corte na cabeça
+- [x] 31/12 03:32 Dono: site travado e animações de carregamento paradas. Animações não dependem mais do Windows; menos motores ao mesmo tempo; abertura mais rápida.
