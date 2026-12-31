@@ -3,7 +3,6 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
-- Ícones dos modos: menores, em harmonia com a página, animação leve; refazer perde-ganha, atômico, três xeques, exército louco, guerra de peões; 960 está legal; 6 agentes opinando (30/12, 19:22).
 - Ícones dos 18 modos (peça + adereço simples): publicados, aguardando opinião do dono e aparelho real.
 - [x] 30/12 18:06 ícones dos modos "horrorosos": pesquisar com agentes e refazer (falta opinião dele)
 - [x] 30/12 16:11 ícones dos modos simples e minimalistas, iguais aos da tela Jogar (falta opinião dele)

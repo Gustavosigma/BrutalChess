@@ -19,7 +19,7 @@ const M=require('./cenas.js')({N,P,D}),CAM={};
 /* CAM[modo]: movimento de cada camada, na ordem do desenho; "(" abre grupo e ")" fecha */
 const achata=(L,q,c)=>{for(const e of L)if(e[0]==='g'){c.push('('+e[1]);achata(e[2],q,c);c.push(')')}else{q.push(e);c.push(e[1]||'-')}};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:288,height:288}}),g=[];
-const css='<style>body{margin:0;background:none}.q{position:relative;width:288px;height:288px;overflow:hidden}.q>*{position:absolute;overflow:visible}.e{filter:saturate(.82) drop-shadow(0 0 1.3px #14191f) drop-shadow(0 0 1.3px #14191f) drop-shadow(0 0 1px #14191f)}</style>';
+const css='<style>body{margin:0;background:none}.q{position:relative;width:288px;height:288px;overflow:hidden}.q>*{position:absolute;overflow:visible}.e{filter:saturate(.95) drop-shadow(0 0 1.3px #14191f) drop-shadow(0 0 1.3px #14191f) drop-shadow(0 0 1px #14191f)}</style>';
 for(const k in M){const q=[],c=[];achata(M[k],q,c);CAM[k]=c.join(' ');const W=288*q.length;await p.setViewportSize({width:W,height:288});
  await p.setContent(css+`<div style="display:flex">${q.map(e=>`<div class=q>${e[0]}</div>`).join('')}</div>`);
  const png=(await p.screenshot({omitBackground:true})).toString('base64');
