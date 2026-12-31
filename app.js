@@ -3284,7 +3284,7 @@ let rvBusy=0;
 async function rvCalc(pgn,you,dead,prog){const c=loadGame(pgn||'');if(!c)return null;rvBusy++;try{const H=c.header(),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of c.history({verbose:true})){s.move(m);moves.push(m);fens.push(s.fen())}
  const D={fens,moves,H,you,evs:[],cls:[],acc:{},pgn,quality:IS_MOB?'eco':'deep'},ck0=IS_MOB?'sf18lite':'sf18';
  let mem=IS_MOB&&await evCached(D,'sf18',dead)||await evCached(D,ck0,dead);if(dead())return null;
- if(!mem){const engs=await apool(nEngA());if(!engs||dead())return null;const[fm,dm]=aTimes(AN.depth,ck0);if(!IS_MOB&&SHM.on())D._k=new Map();await evalTwo(D,AN.depth,engs,dead,prog,fm,dm,true);if(dead())return null;if(D._k)SHM.send(D)}
+ if(!mem){const engs=await apool(nEngA());if(!engs||dead())return null;const[fm,dm]=aTimes(AN.depth,ck0);if(!IS_MOB&&SHM.on())D._k=new Map();await evalTwo(D,AN.depth,engs,dead,prog&&(()=>prog(D.evs)),fm,dm,true);if(dead())return null;if(D._k)SHM.send(D)}
  D._F=null;await clsWarm(D);if(dead())return null;classify(D);return D}finally{rvBusy--}}
 /* revisão sem interface: mesma busca e classificação da tela, usada pela bateria de testes (tests/analysis) */
 async function anHeadless(pgn,o={}){const c=loadGame(pgn);if(!c)return{err:'pgn'};const H=c.header(),hist=c.history({verbose:true}),s=new Chess(H.FEN||undefined),fens=[s.fen()],moves=[];for(const m of hist){s.move(m);moves.push(m);fens.push(s.fen())}
@@ -7368,7 +7368,7 @@ verdictRun=async function(){const t=++VD.tok;const C=PL.c;if(!C||!VAR.an())retur
  VD.st={wait:true};vdPaint();
  const c=new Chess(PL.start||undefined),fens=[c.fen()];hv.forEach(m=>{c.move(m);fens.push(c.fen())});
  PRE.stop();PRE.g=C;PRE.k=PRE.key(C.history());
- let D=null;try{D=await rvCalc(PL.pgn,you,()=>t!==VD.tok,p=>{if(t===VD.tok)rsProg(document.querySelector('.modal.gom .gv.rs'),Math.min(1,p/100))})}catch(e){console.warn('selos do resultado',e)}if(t!==VD.tok)return;if(D&&D.moves.length!==hv.length)D=null;
+ let D=null;try{D=await rvCalc(PL.pgn,you,()=>t!==VD.tok,evs=>{if(t===VD.tok)rsProg(document.querySelector('.modal.gom .gv.rs'),evs)})}catch(e){console.warn('selos do resultado',e)}if(t!==VD.tok)return;if(D&&D.moves.length!==hv.length)D=null;
  /* sem o motor da Revisão (não baixou), a fala sai de uma busca rápida e nenhum selo aparece */
  const E=D?[]:await pool(SMALLDEV?2:3);if(t!==VD.tok)return;
  const N=D?fens.length:Math.min(fens.length,SMALLDEV?110:170),dep=SMALLDEV?9:11,EVs=[],LN=[];let k=0;
@@ -8371,28 +8371,34 @@ function gvArrasta(G,v){let x0=null,at=-1;const k=document.createElement('u'),N=
 function gvFill(root){const v=VD.st,g=root&&root.querySelector('.gv');if(!g||!v||v.wait||!v.ev||g.dataset.ok)return false;
  /* no resultado, o cálculo aparece por um instante mesmo com a análise já pronta; os botões não esperam */
  if(g.dataset.t0&&!muxCalm()){const falta=+g.dataset.t0+900-performance.now();if(falta>0){clearTimeout(g._t);g._t=setTimeout(()=>{if(g.isConnected&&VD.st===v){gvFill(root);gvPos()}},falta);return false}}
- g.dataset.ok=1;if(g.dataset.t0){g.classList.add('rs-ok');g.querySelector('.rs-an').style.setProperty('--p',(v.accY||0))}const q=x=>root.querySelector(x),c=v.all&&v.all[PL.you],C=q('.gv-c'),G=q('.gv-g');
+ g.dataset.ok=1;if(g.dataset.t0){g.classList.add('rs-ok');}const q=x=>root.querySelector(x),c=v.all&&v.all[PL.you],C=q('.gv-c'),G=q('.gv-g');
  q('[data-gva=you]').textContent=v.accY!=null?v.accY+'%':'–';q('[data-gva=opp]').textContent=v.accO!=null?v.accO+'%':'–';
  G.innerHTML=gvSvg(v.ev,v.n,v.cls);gvArrasta(G,v);G.onclick=e=>{if(G._mv){G._mv=false;return}const hv=PL.c.history({verbose:true}),r=G.getBoundingClientRect(),x=e.clientX?(e.clientX-r.left)/r.width:1;let p=Math.max(1,Math.min(v.n-1,Math.round(x*(v.n-1))));
   /* perto de um lance marcado, vai nele */const k=(v.cls||[]).map((k,i)=>GVK.includes(k)&&hv[i].color===PL.you?i+1:0).filter(Boolean).sort((a,b)=>Math.abs(a-p)-Math.abs(b-p))[0];if(k&&Math.abs(k-p)/(v.n-1)*r.width<=16)p=k;gvIr(p)};
  if(C&&!c)C.innerHTML='';if(C&&c&&g.closest('.gom'))mdChega(C,c);else if(C&&c){C.innerHTML=gvOrd(c).slice(0,4).map(k=>`<span data-k="${k}"><i>${ic(k,18)}<b>${c[k]}</b></i><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');C.classList.add('ge-f');C.dataset.ok=1}return true}
 /* palco do resultado: um cavalo calcula num tabuleiro pequeno e dá lugar ao anel de precisão e a três selos */
-function rsMonta(g){g.classList.add('rs');g.dataset.t0=performance.now();
- const a=g.querySelector('.gv-a');a.classList.add('rs-an');a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle cx="18" cy="18" r="15.9" class="v" pathLength="100"/></svg>');
- const C=g.nextElementSibling;if(!C||!C.classList.contains('gv-c'))return;g.append(C);C.classList.add('md');
- /* roleta: três janelas com os ícones rolando enquanto o motor calcula */
- C.innerHTML=[0,1,2].map(i=>`<span class="md-gira" style="--i:${i}"><i class="md-d">${mdTira([0,1,2,3,4,5,0].map(j=>MDR[(j+i*2)%6]))}</i><b>&nbsp;</b><small>&nbsp;</small></span>`).join('');
- g.insertAdjacentHTML('beforeend','<p class="rs-cap" role="status">Calculando seus lances</p>')}
-const MDR=['brilliant','best','mistake','excellent','book','great'];
-const mdTira=L=>`<u>${L.map(k=>`<img class="ic" src="${CLSICONS[k]}" alt="">`).join('')}</u>`;
-function rsProg(g,f){const t=g&&g.querySelector('.rs-cap');if(!t||g.classList.contains('rs-ok')||!PL.c)return;const n=PL.c.history({verbose:true}).filter(m=>m.color===PL.you).length;t.textContent=`Calculando lance ${Math.max(1,Math.min(n,Math.ceil(f*n)))} de ${n}`}
-/* cada janela desacelera e para no seu ícone, da esquerda para a direita; o número só aparece quando ela para */
-function mdChega(C,c){const L=gvOrd(c).slice(0,3),calmo=muxCalm()||document.documentElement.classList.contains('noanim')||!C.animate;C.classList.add('md');C.dataset.ok=1;
- C.innerHTML=L.map((k,i)=>{const antes=Array.from({length:9+i*4},(_,j)=>MDR[(j+i*2)%6]);return `<span data-k="${k}" class="${calmo?'':'md-gira'}" style="--i:${i}"><i class="md-d">${mdTira(calmo?[k]:[...antes,k])}${k==='brilliant'?'<s></s><s></s><s></s>':''}</i><b>${calmo?c[k]:'&nbsp;'}</b><small>${calmo?GVN[k][c[k]>1?1:0]:'&nbsp;'}</small></span>`}).join('');
- const cap=C.closest('.gv')?.querySelector('.rs-cap');if(cap)cap.textContent='';if(calmo)return;
- C.querySelectorAll('span').forEach((e,i)=>{const u=e.querySelector('u'),n=u.children.length-1,k=e.dataset.k;
-  const fim=()=>{e.classList.remove('md-gira');e.classList.add('md-parou');u.style.transform=`translateY(${-n*100/(n+1)}%)`;e.querySelector('b').textContent=c[k];e.querySelector('small').textContent=GVN[k][c[k]>1?1:0]};
-  u.animate([{transform:'translateY(0)'},{transform:`translateY(${-n*100/(n+1)}%)`}],{duration:750+i*330,easing:'cubic-bezier(.25,.6,.25,1.12)',fill:'both'}).onfinish=fim})}
+/* o cálculo é a própria partida: a curva de vantagem se desenha, os lances que contam pousam nela e somam embaixo */
+function rsMonta(g){g.classList.add('rs');g.dataset.t0=performance.now();const a=g.querySelector('.gv-a');a.classList.add('rs-an');a.querySelector('small').textContent='Precisão';
+ const C=g.nextElementSibling;if(!C||!C.classList.contains('gv-c'))return;g.append(C);C.classList.add('md');C.innerHTML='<span class="md-vazio"><i></i><b></b><small></small></span>'.repeat(3);
+ g.insertAdjacentHTML('afterbegin','<div class="rs-g"><div class="rs-d"><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="ar"/><path class="ln"/></svg></div><div class="rs-m"></div><p class="rs-cap" role="status">Calculando seus lances</p></div>')}
+/* curva do lado da pessoa (para cima é vantagem dela), até onde já houver avaliação */
+function rsPts(ev){const eu=PL.you==='b'?-1:1,n=PL.c?PL.c.history().length+1:ev.length,P=[];for(let i=0;i<n&&ev[i]!=null;i++){const w=eu>0?ev[i]:1-ev[i];P.push([n>1?i/(n-1)*200:0,6+48*(1-w)])}return P}
+function rsTraca(g,P){if(P.length<2)return;const d='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');g.querySelector('.rs-g .ln').setAttribute('d',d);g.querySelector('.rs-g .ar').setAttribute('d',d+`L${P[P.length-1][0].toFixed(1)} 60L0 60Z`)}
+function rsProg(g,evs){if(!g||g.classList.contains('rs-ok')||!PL.c)return;const ev=[];for(let i=0;i<evs.length;i++)ev[i]=evs[i]&&evs[i].e?wp(evs[i].e):null;const P=rsPts(ev);/* já avaliada inteira: a curva fica para o desenho final, para não aparecer e recomeçar */if(P.length>PL.c.history().length){g.querySelectorAll('.rs-g path').forEach(x=>x.removeAttribute('d'))}else rsTraca(g,P);
+ const meus=PL.c.history({verbose:true}).filter(m=>m.color===PL.you).length,feitos=PL.c.history({verbose:true}).slice(0,Math.max(0,P.length-1)).filter(m=>m.color===PL.you).length;
+ const t=g.querySelector('.rs-cap');if(t)t.textContent=`Calculando lance ${Math.max(1,feitos)} de ${meus}`}
+function mdChega(C,c){const L=gvOrd(c).slice(0,3),g=C.closest('.gv'),v=VD.st,calmo=muxCalm()||document.documentElement.classList.contains('noanim');C.classList.add('md');C.dataset.ok=1;
+ C.innerHTML=L.map(k=>`<span data-k="${k}" style="--c:${CCOL[k]}" class="${calmo?'':'md-vazio'}"><i>${ic(k,26)}${k==='brilliant'?'<s></s><s></s><s></s>':''}</i><b>${calmo?c[k]:0}</b><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');
+ const acende=e=>{if(e.classList.contains('md-vazio')){e.classList.remove('md-vazio');e.classList.add('md-chega')}},fim=()=>C.querySelectorAll('[data-k]').forEach(e=>{acende(e);e.querySelector('b').textContent=c[e.dataset.k]});
+ if(!g||!g.querySelector('.rs-g')||!v||!v.ev||!v.cls){fim();return}
+ const P=rsPts(v.ev);rsTraca(g,P);g.querySelector('.rs-cap').textContent='';
+ /* um ponto por lance seu dos tipos mostrados; o brilhante leva o próprio ícone */
+ const M=g.querySelector('.rs-m'),pts=[];v.cls.forEach((k,i)=>{if(!L.includes(k)||!v.hv[i]||v.hv[i].color!==PL.you||!P[i+1])return;const e=document.createElement(k==='brilliant'?'img':'i');e.className=k==='brilliant'?'br':'';if(k==='brilliant'){e.src=CLSICONS[k];e.alt=''}e.style.cssText=`left:${P[i+1][0]/2}%;top:${P[i+1][1]/60*100}%;--c:${CCOL[k]}`;M.append(e);pts.push({k,e,x:P[i+1][0]/200})});
+ const D=g.querySelector('.rs-d');if(calmo){pts.forEach(o=>o.e.classList.add('on'));fim();return}
+ const dur=1300,t0=performance.now();let j=0;D.style.clipPath='inset(0 100% 0 0)';
+ const passo=t=>{if(!D.isConnected)return;const q=Math.max(0,Math.min(1,(t-t0)/dur)),f=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;D.style.clipPath=`inset(0 ${(1-f)*100}% 0 0)`;
+  while(j<pts.length&&pts[j].x<=f){const o=pts[j++];o.e.classList.add('on');const s=C.querySelector(`[data-k="${o.k}"]`);acende(s);const b=s.querySelector('b');b.textContent=+b.textContent+1}
+  if(q<1)return requestAnimationFrame(passo);D.style.clipPath='';pts.forEach(o=>o.e.classList.add('on'));fim()};requestAnimationFrame(passo)}
 const gvHtml=(quem,id='')=>`<div class="gv"${id&&' id="gv"'}><div class="gv-a"><b data-gva="you">–</b><small>Você</small></div><button type="button" class="gv-g" aria-label="Gráfico da partida. Toque num ponto para rever o lance"></button><div class="gv-a op"><b data-gva="opp">–</b><small>${quem}</small></div></div><div class="gv-c"${id&&' id="gxChips"'} aria-label="Seus lances"></div>`;
 function gvPaint(){const v=VD.st,M=document.getElementById('gvM');if(!v||v.wait||!v.ev)return;const m=document.querySelector('.modal.gom');
  if(m&&gvFill(m)&&M){M.innerHTML=(v.pts||[]).filter(p=>p.ply&&!(v.say&&p.ply===v.say.ply)).slice(0,3).map(p=>`<button type="button" data-gvp="${p.ply}">${ic(p.k,20)}<span>${p.h}</span>${icon('chevron-right')}</button>`).join('');fillIcons&&fillIcons(M)}
