@@ -42,10 +42,11 @@ wx,wy=onda(38*u)*.55*u,onda(38*u)*.55*u;t=cv2.remap(t,rx+wx,ry+wy,cv2.INTER_LINE
 tinta=np.clip(cv2.GaussianBlur(s,(0,0),3*u)*np.array([.34,.2,.3],'float32')+np.array([.035,.015,.05],'float32'),0,1);s=s*(1-t[...,None]*.92)+tinta*t[...,None]*.92
 # cor: sombras para o violeta, luzes para o mel, mais vivas
 L=s@np.array([.3,.59,.11],'float32');g=L[...,None];s=g+(s-g)*1.22;s+=(1-np.clip(g*2.2,0,1))*np.array([.028,.012,.06],'float32');s+=np.clip((g-.45)*1.6,0,1)*np.array([.035,.012,-.05],'float32')
-# facho do abajur
-px=lambda x,y:(x*W,(1-y)*H)
-m=np.zeros((H,W),'float32');cv2.fillPoly(m,[np.array([(int(a*W),int(b*H)) for a,b in((.79,.12),(.87,.31),(.90,.80),(.86,1.0),(.52,1.0),(.52,.56))],'int32')],1.);m=cv2.GaussianBlur(m,(0,0),9*u)
-dist=np.sqrt(((rx/W-.83)*3.6)**2+(ry/H-.22)**2);m*=np.clip(1-dist/1.25,0,1)**1.1;s=1-(1-np.clip(s,0,1))*(1-m[...,None]*np.array([.30,.19,.07],'float32'))
+# fachos de luz: [polígono, origem, alcance, cor], em fração da tela
+import json
+for pol,(ox,oy),al,cor in json.loads(sys.argv[3]) if len(sys.argv)>3 else []:
+    m=np.zeros((H,W),'float32');cv2.fillPoly(m,[np.array([(int(a*W),int(b*H)) for a,b in pol],'int32')],1.);m=cv2.GaussianBlur(m,(0,0),9*u)
+    dist=np.sqrt(((rx/W-ox)*3.6)**2+(ry/H-oy)**2);m*=np.clip(1-dist/al,0,1)**1.1;s=1-(1-np.clip(s,0,1))*(1-m[...,None]*np.array(cor,'float32'))
 # brilho em volta da luz
 b=np.clip(s-.78,0,1);b=cv2.GaussianBlur(b,(0,0),14*u)*1.1+cv2.GaussianBlur(b,(0,0),42*u)*1.3;s=1-(1-np.clip(s,0,1))*(1-np.clip(b*np.array([1,.8,.5],'float32'),0,1))
 # grão de papel
