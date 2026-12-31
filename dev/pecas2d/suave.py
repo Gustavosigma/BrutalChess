@@ -43,12 +43,12 @@ def svg(k,c,P=P,T=T,SOM=SOM,det=None):
     o.append('<ellipse cx="51" cy="87.500" rx="29" ry="5.500" fill="#000" fill-opacity=".16"/>')
     o.append(f'<g fill="{t["l"]}" stroke="{t["l"]}" stroke-width="{2*E}" stroke-linejoin="round" fill-rule="evenodd">'+''.join(f'<path d="{d}"/>' for d,_,_ in P[k])+'</g>')
     for i,(d,tom,sh) in enumerate(P[k]):
-        f={0:t['f'],1:t['b'],2:t.get('g'),3:t.get('p'),4:t.get('v')}[tom];h=t['h'] if tom!=1 else t['s'];q=f'<path fill-rule="evenodd" clip-rule="evenodd" d="{d}"'
+        f={0:t['f'],1:t['b'],2:t.get('g'),3:t.get('p'),4:t.get('v'),5:t.get('d'),6:t.get('c'),7:t.get('k')}[tom];h=t.get(f'h{tom}',t['h'] if tom!=1 else t['s']);sb=t.get(f's{tom}',t['s']);cur=sh and (tom<2 or f's{tom}' in t);q=f'<path fill-rule="evenodd" clip-rule="evenodd" d="{d}"'
         o.append(f'<clipPath id="a{i}">{q}/></clipPath><g clip-path="url(#a{i})">')
         # relevo: borda clara em cima e à esquerda; sombra curva à direita
-        o.append(f'{q} fill="{h}"/><g transform="translate(1.300 1.700)">{q} fill="{t["s"] if sh and tom<2 else f}"/>')
+        o.append(f'{q} fill="{h}"/><g transform="translate(1.300 1.700)">{q} fill="{sb if cur else f}"/>')
         if sh:
-            if tom>=2: o.append(f'</g><g transform="translate({-sh} -1)" >{q} fill="{f}" opacity="0"/>')
+            if not cur: o.append(f'</g><g transform="translate({-sh} -1)" >{q} fill="{f}" opacity="0"/>')
             elif isinstance(sh,tuple): o.append(f'<clipPath id="b{i}">{q}/></clipPath><ellipse clip-path="url(#b{i})" cx="{sh[0]}" cy="{sh[1]}" rx="{sh[2]}" ry="{sh[3]}" fill="{f}"/>')
             else: o.append(f'<clipPath id="b{i}">{q}/></clipPath><g clip-path="url(#b{i})"><path transform="translate({-sh-1.3} {-1.5 if sh<12 else -2.5})" d="{d}" fill="{f}"/></g>')
         o.append('</g></g>')
