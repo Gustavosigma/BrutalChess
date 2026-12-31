@@ -1,5 +1,5 @@
 /* Treino de hoje no Início: errar, acertar, ver a explicação e seguir até a última parada, no toque e no clique.
-   No celular o tabuleiro do Início é só prévia: resolve-se na tela do treino, e o voltar do aparelho fecha essa tela.
+   A casa Treino abre o tabuleiro por cima do Início; o voltar do aparelho fecha.
    Uso: NODE_PATH=$(npm root -g) node tests/inicio/treino.js [url] */
 const {chromium}=require('playwright');const BASE=process.argv[2]||'http://localhost:8080';let falhas=0;
 const ok=(n,c,x='')=>{if(!c)falhas++;console.log(c?'PASS':'FAIL',n,c?'':x)};
@@ -12,12 +12,10 @@ const ERRO={fen:'r1b1kbnr/1pp2ppp/p1p5/4N3/3qP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 6'
   const toque=(x,y)=>m?p.touchscreen.tap(x,y):p.mouse.click(x,y);
   const lance=async u=>{const q=await ev(`(()=>{const r=document.querySelector('#tpB').getBoundingClientRect(),f=TP.b.flip;return ['${u}'.slice(0,2),'${u}'.slice(2,4)].map(s=>{let x='abcdefgh'.indexOf(s[0]),y=8-s[1];if(f){x=7-x;y=7-y}return[r.left+(x+.5)*r.width/8,r.top+(y+.5)*r.height/8]})})()`);await toque(...q[0]);await p.waitForTimeout(120);await toque(...q[1]);await p.waitForTimeout(250)};
   const resolve=async()=>{for(let g=0;g<14;g++){const u=await ev('TP.done?null:TP.busy?0:TP.sol[TP.k]');if(u===null)return;if(u)await lance(u);else await p.waitForTimeout(150)}};
-  await p.goto(BASE+'/#inicio');await ate('!!TP.p&&!TP.done');await p.waitForTimeout(500);
-  const tela=()=>p.evaluate(()=>document.body.classList.contains('tp-on')),abre=async()=>{await p.evaluate(()=>document.querySelector('#tpR').scrollIntoView({block:'center'}));await p.waitForTimeout(150);const r=await (await p.$('#tpR')).boundingBox();await toque(r.x+r.width/2,r.y+r.height/2);await p.waitForTimeout(700)};
-  if(m){ok(rot+' tabuleiro na primeira tela, no máximo meia fileira cortada',await p.evaluate(()=>{const f=document.querySelector('#bar').getBoundingClientRect().top,r=document.querySelector('#tpB').getBoundingClientRect();return scrollY===0&&r.bottom<=f+r.height/8}));
-   const f0=await ev('TP.b.fen');await lance(await ev('TP.sol[TP.k]'));await p.waitForTimeout(400);ok(rot+' tocar na prévia abre o treino sem mexer em peça',await tela()&&await ev('TP.b.fen')===f0);
-   await p.goBack();await p.waitForTimeout(600);ok(rot+' voltar do aparelho fecha o treino e fica no Início',!await tela()&&await ev("curView==='inicio'"));await abre();ok(rot+' Resolver abre o treino em tela própria',await tela()&&await p.evaluate(()=>document.querySelector('#tpB').getBoundingClientRect().width>=innerWidth-1))}
-  else{ok(rot+' tabuleiro inteiro na primeira tela',await p.evaluate(()=>document.querySelector('#tpB').getBoundingClientRect().bottom<=innerHeight))}
+  await p.goto(BASE+'/#inicio');await p.waitForSelector('#hzList [data-hz=treino] img[src]',{timeout:30000});await p.waitForTimeout(900);
+  const tela=()=>p.evaluate(()=>document.body.classList.contains('tp-on')),abre=async()=>{const r=await (await p.$('#hzList [data-hz=treino]')).boundingBox();await toque(r.x+r.width/2,r.y+r.height/2);await ate("!!TP.p&&!TP.done&&!TP.busy&&!$('#tpS').getAnimations().length");await p.waitForTimeout(300)};
+  await abre();ok(rot+' a casa abre o treino',await tela());await p.goBack();await p.waitForTimeout(600);ok(rot+' voltar fecha o treino e fica no Início',!await tela()&&await ev("curView==='inicio'"));await abre();
+  ok(rot+' tabuleiro inteiro na tela do treino',await tela()&&await p.evaluate(()=>{const r=document.querySelector('#tpB').getBoundingClientRect();return r.bottom<=innerHeight&&r.top>=0&&r.width>=(innerWidth<900?innerWidth-1:440)}),await p.evaluate(()=>JSON.stringify(document.querySelector('#tpB').getBoundingClientRect())));
   const st=await ev('S.tp.st.map(x=>x.k).join()');ok(rot+' quatro paradas, com o erro da pessoa e o tema mais fraco',st==='potd,mine,tema,aula'&&await ev("S.tp.st[2].t==='fork'"),st);
   await ate('!!TP.c&&!TP.done&&!TP.busy');await lance(await ev("(()=>{const m=TP.c.moves({verbose:true}).find(m=>m.from+m.to!==TP.sol[TP.k].slice(0,4)&&!m.promotion);return m.from+m.to})()"));
   ok(rot+' lance errado é avisado e desfeito',/Não é esse/.test(await p.innerText('#tpX')));await p.waitForTimeout(1000);ok(rot+' posição volta',await ev('TP.b.fen===TP.c.fen()&&!TP.busy'));
