@@ -609,3 +609,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 (22:36): ícones dos modos sem graça depois do PR 223; três xeques e peões ainda estranhos. Entregue: os 18 com pose e ação (rei com três flechas, peões se chocando), luz de cor em cada cartão, movimento próprio e curto por modo.
 - 30/12 22:42 painel do resultado (sobreposição, cores, animação própria): entregue
 - 31/12: peça flutuando/posições, atraso e balanço. Entregue.
+- 30/12 22:48 "gostei das duas; crie mais, bem diferentão e único, outra mais simples e suave": Samurai, Fantasmas e Meia-luz (`dev/pecas2d/unicos.py`). Entregue.
