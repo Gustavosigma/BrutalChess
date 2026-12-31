@@ -1642,13 +1642,15 @@ function mzVai(fen,last,flip,ms=300){const b=TP.b,el=$('#tpB');if(!b)return;cons
  for(const e of Object.values(b.els)){if(!e)continue;const a=de.get(e),z=e.style.transform,v=MZ.an.get(e);if(v)v.cancel();
   if(a===z)continue;const q=a?e.animate([{transform:a},{transform:z}],{duration:ms+Math.random()*ms*.7,easing:'cubic-bezier(.3,.75,.2,1)'}):e.animate([{opacity:0},{opacity:1}],{duration:ms*.7,delay:ms*.35,fill:'backwards'});MZ.an.set(e,q)}}
 /* as quatro casas do Início: treino, modo do dia, última partida (ou as aulas) e missões */
-function hmCasas(){const el=$('#hzList');if(!el)return;const T=tpPlan().st,k=VAR.dia(),n=VAR.seq(),H=(S.botHist||[]).find(h=>h.pgn&&h.n>3),B=H&&botById(H.b),D=dm(),o=S.chest===today(),xp=20*Math.min(7,Math.max(1,streak())),q=L=>`<span class="cs-q">${L.map(x=>`<i${x?' class="on"':''}></i>`).join('')}</span>`,pc=k=>`<img data-pc="${k}" alt="">`,
- L=[['treino','Treino',q(T.map(tpOk)),pc('bN'),`Treino, ${T.filter(tpOk).length} de ${T.length} feitos`],['modo',VAR.M[k].n,n>1?`${n} dias seguidos`:'Modo do dia',`<i class="cs-m">${VAR.ic(k)}</i>`],
-  H?['jogo',B.n.split(' ')[0],`${{w:'Vitória',l:'Derrota'}[H.r]||'Empate'}, ${hmAgo(H.d)}`,`<img class="cs-a" src="${avSrc(B.id,H.r==='w'?'s':'h')}" alt="">`,`Rever a partida contra ${B.n}`]:['aulas','Aulas','Comece do zero',pc('wP')],
-  ['miss','Missões',o?q(D.ids.map(i=>D.done[i])):`Bônus de ${xp} XP`,pc('bQ'),o?`Missões, ${D.ids.filter(i=>D.done[i]).length} de ${D.ids.length} feitas`:'']],g=JSON.stringify([L,S.set.pieces]);if(el._g===g)return;const novo=!el._g;el._g=g;
- el.classList.toggle('novo',novo);el.innerHTML=L.map(([k,t,s,f,a],i)=>`<button type="button" data-hz="${k}" style="--n:${i}"${a?` aria-label="${esc(a)}"`:''}><b>${esc(t)}</b><small>${s}</small><span class="cs-f">${f}</span></button>`).join('');hmPecas(el)}
+/* a peça de cada modo do dia, com as marcas do card da frase */
+const HMV={960:'wR',colina:'wK^',xeques:'wQ',atomico:'bN<',perde:'wP<',corrida:'wK/',crazy:'wB',pato:'wB',nevoa:'bQ',horda:'bP',torpedo:'wP^',escondida:'wP',atirador:'wB^',canibal:'bR',exercito:'bN',peoes:'wP',brigada:'wN',extincao:'bK<'};
+function hmCasas(){const el=$('#hzList');if(!el)return;const T=tpPlan().st,k=VAR.dia(),n=VAR.seq(),H=(S.botHist||[]).find(h=>h.pgn&&h.n>3),B=H&&botById(H.b),D=dm(),o=S.chest===today(),xp=20*Math.min(7,Math.max(1,streak())),q=L=>`<span class="cs-q">${L.map(x=>`<i${x?' class="on"':''}></i>`).join('')}</span>`,
+ L=[['treino','Treino',q(T.map(tpOk)),'wN',`Treino, ${T.filter(tpOk).length} de ${T.length} feitos`],['modo',VAR.M[k].n,n>1?`${n} dias seguidos`:'Modo do dia',HMV[k]||'wP'],
+  H?['jogo',B.n.split(' ')[0],`${{w:'Vitória',l:'Derrota'}[H.r]||'Empate'}, ${hmAgo(H.d)}`,(H.c==='b'?'bK':'wK')+(H.r==='l'?'<':''),`Rever a partida contra ${B.n}`]:['aulas','Aulas','Comece do zero','wP'],
+  ['miss','Missões',o?q(D.ids.map(i=>D.done[i])):`<em>+${xp} XP</em>`,'wR',o?`Missões, ${D.ids.filter(i=>D.done[i]).length} de ${D.ids.length} feitas`:'']],g=JSON.stringify([L,S.set.pieces]);if(el._g===g)return;const novo=!el._g;el._g=g;
+ el.classList.toggle('novo',novo);el.innerHTML=L.map(([k,t,s,f,a],i)=>`<button type="button" data-hz="${k}" style="--n:${i}"${a?` aria-label="${esc(a)}"`:''}><b>${esc(t)}</b><small>${s}</small>${hmPc(f)}</button>`).join('');hmPecas(el)}
 /* de vez em quando uma peça dá um pulinho */
-setInterval(()=>{const L=curView==='inicio'&&!document.hidden&&!tCalm()&&!tpCheia()&&document.querySelectorAll('#hzList .cs-f');if(L&&L.length&&!document.querySelector('.modalbg'))L[Math.random()*L.length|0].animate([{transform:'none'},{transform:'translateY(-9%) rotate(-3deg)',offset:.4},{transform:'none',offset:.8},{transform:'translateY(-2%)',offset:.9},{transform:'none'}],{duration:620,easing:'ease-in-out'})},5200);
+setInterval(()=>{const L=curView==='inicio'&&!document.hidden&&!tCalm()&&!tpCheia()&&document.querySelectorAll('#hzList .lc-p');if(L&&L.length&&!document.querySelector('.modalbg'))L[Math.random()*L.length|0].animate([{transform:'none'},{transform:'translateY(-9%) rotate(-3deg)',offset:.4},{transform:'none',offset:.8},{transform:'translateY(-2%)',offset:.9},{transform:'none'}],{duration:620,easing:'ease-in-out'})},5200);
 function hmBaixo(){hmCasas()}
 function hzDay(){hmCasas()}
 function hzSheet(open){const w=$('#hzSheet');if(!w||w.hidden===!open)return;if(open){hzSheet.f=document.activeElement;window.hxToday&&window.hxToday();wkPaint();w.hidden=false;requestAnimationFrame(()=>w.classList.add('in'));w.querySelector('.hz-x').focus({preventScroll:true})}
@@ -1728,8 +1730,9 @@ const HMF=document.fonts?Promise.all(['800 20px "Big Shoulders"','800 20px "Big 
 const hmFala=m=>m[0].replace(/(^| )[*#^+!_-]/g,'$1');
 /* desenha as letras no espaço que as peças deixam */
 function hmLetra(n,m){const h=n.querySelector('h2'),W=n.clientWidth,H=n.clientHeight;if(!W)return;const c=getComputedStyle(n),p=parseFloat(c.paddingLeft),q=n.querySelector('.lc-p').offsetWidth;h.innerHTML=letreiro(m[0],Math.round(W-p*2-q-p*.3),Math.round(H-p*2),H*.05)}
-function hmPoster(x){const[,cor,P]=x.m;return`<div class="lc" data-cor="${cor}"><h2 aria-label="${esc(hmFala(x.m))}"></h2><div class="lc-p" aria-hidden="true">${P.split(' ').map((t,i)=>{const k=t.replace(/[^a-zA-Z]/g,''),z=/3/.test(t)?.6:/2/.test(t)?.78:1,q=/</.test(t);
- return`<b class="${q?'cai':/\//.test(t)?'sobe':/\^/.test(t)?'pula':''}" style="--z:${z};--n:${i};width:calc(var(--u)*${((q?.86:.74)*z).toFixed(3)})${q?`;--y:${k[1]==='K'?-.31:-.26}`:''}">${k.length===1?`<img data-pc="b${k}" alt="" style="clip-path:inset(0 50% 0 0)"><img data-pc="w${k}" alt="" style="clip-path:inset(0 0 0 50%)">`:`<img data-pc="${k}" alt="">`}</b>`}).join('')}</div></div>`}
+function hmPoster(x){const[,cor,P]=x.m;return`<div class="lc" data-cor="${cor}"><h2 aria-label="${esc(hmFala(x.m))}"></h2>${hmPc(P)}</div>`}
+function hmPc(P){return`<div class="lc-p" aria-hidden="true">${P.split(' ').map((t,i)=>{const k=t.replace(/[^a-zA-Z]/g,''),z=/3/.test(t)?.6:/2/.test(t)?.78:1,q=/</.test(t);
+ return`<b class="${q?'cai':/\//.test(t)?'sobe':/\^/.test(t)?'pula':''}" style="--z:${z};--n:${i};width:calc(var(--u)*${((q?.86:.74)*z).toFixed(3)})${q?`;--y:${k[1]==='K'?-.31:-.26}`:''}">${k.length===1?`<img data-pc="b${k}" alt="" style="clip-path:inset(0 50% 0 0)"><img data-pc="w${k}" alt="" style="clip-path:inset(0 0 0 50%)">`:`<img data-pc="${k}" alt="">`}</b>`}).join('')}</div>`}
 /* peças do conjunto que a pessoa escolheu */
 function hmPecas(n){const p=d=>n.querySelectorAll('[data-pc]').forEach(i=>i.src=d[i.dataset.pc]);if(PC[S.set.pieces])p(PC[S.set.pieces]);else loadSet(S.set.pieces).then(p).catch(()=>p(EMBEDPIECES))}
 function hmMonta(n,m){hmPecas(n);if(HMF.ok)hmLetra(n,m);else HMF.then(()=>{HMF.ok=1;hmLetra(n,m)})}

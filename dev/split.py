@@ -38,9 +38,9 @@ out=out[:i]+'\n'.join(late)+'\n'+re.sub(r'<style[^>]*>.*?</style>\n?','',out[i:]
 import colorsys
 def tom(r,g,b):
     h,l,k=colorsys.rgb_to_hls(r/255,g/255,b/255);d=h*360
-    if k<.09 and .03<l<.24:h,k=188/360,.26
+    if k<.09 and .03<l<.24:h,k,l=187/360,.36,l*1.05
     elif (190 if l>.25 else 172)<=d<=262 and k<=.42:
-        if l<.42:h,k=187/360,min(.36,k*.7+.13)
+        if l<.42:h,k,l=187/360,min(.47,k*.75+.24),l*(1.06 if .08<l<.3 else 1)
         elif l<.8:h,k=172/360,k*.5
         else:h,k=40/360,k*.7
     else:return None
