@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="d1b534ee28"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="1036485894"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -7498,13 +7498,20 @@ html:not(.noanim) #toasts .tr-p{animation:tPc .55s cubic-bezier(.2,1.3,.35,1) .0
 html:not(.noanim) .tr-b s{animation:tBar .8s cubic-bezier(.3,.7,.2,1) .2s backwards}html:not(.noanim) .tr-x{animation:tX .4s cubic-bezier(.2,1.6,.4,1) .3s backwards}
 html:not(.noanim) #toasts .tu-i svg *{animation:tDraw .5s ease-out .12s backwards}html:not(.noanim) .np-ic{animation:tX .4s cubic-bezier(.2,1.6,.4,1) .25s backwards}
 html body #toasts#toasts .toast.tm:not(.tgo){animation:none!important}
-/* conquista: cor sólida, sem desenho */
-html body #toasts#toasts .toast.ta{display:flex;align-items:center;width:340px!important;max-width:100%;min-height:64px;padding:11px 18px!important;gap:16px!important;border:0!important;border-radius:10px!important;background:#efe6d6!important;color:#122022;box-shadow:0 10px 26px -10px #000b!important}
-#toasts .ta div{flex:1;min-width:0}
-html body #toasts#toasts .ta b{display:block;color:#122022;font:800 17px/1.2 var(--font)!important;letter-spacing:-.01em}html body #toasts#toasts .ta span{display:block;margin-top:2px;color:#4d5a58;font:500 13px/1.3 var(--font)}
-#toasts .ta em{flex:none;color:#122022;font:800 15px/1 var(--font);white-space:nowrap}
-html:not(.noanim) #toasts .ta em:not(:empty){animation:taXp .25s ease-out backwards}@keyframes taXp{from{opacity:0;transform:translateX(8px)}}
-@media(max-width:980px){html body #toasts#toasts .toast.ta{width:100%!important}}
+/* conquista: pílula de cor forte com símbolo */
+html body #toasts#toasts .toast.ta{display:flex;align-items:center;width:max-content!important;min-width:0;max-width:min(calc(100vw - 24px),340px);height:54px;min-height:0;padding:0 20px 0 0!important;gap:0!important;border:0!important;border-radius:27px!important;background:var(--ac)!important;color:#fff;box-shadow:none!important}
+#toasts .ta i{flex:none;display:grid;place-items:center;width:54px;height:54px}#toasts .ta i svg{width:32px;height:32px;fill:#fff}
+#toasts .ta div{min-width:0}
+html body #toasts#toasts .ta span{display:block;margin:0;color:#fff;font:600 11.5px/1.2 var(--font)}html body #toasts#toasts .ta b{display:block;color:#fff;font:800 16px/1.2 var(--font)!important;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toasts .ta em{flex:none;margin-left:16px;color:#fff;font:800 15px/1 var(--font);white-space:nowrap}#toasts .ta em:empty{display:none}
+html:not(.noanim) body #toasts#toasts .toast.ta.ta{animation:taAbre .92s linear both!important}
+html:not(.noanim) body #toasts#toasts .toast.ta.ta.tgo{animation:taFecha .26s cubic-bezier(.5,0,.8,.4) both!important}
+html:not(.noanim) #toasts .ta i svg{animation:taSim .8s cubic-bezier(.3,1.5,.4,1) .06s backwards}
+html:not(.noanim) #toasts .ta :is(div,em){animation:taTx .34s cubic-bezier(.2,.8,.3,1) .56s backwards}
+@keyframes taAbre{0%{clip-path:inset(27px calc(100% - 27px) 27px 27px round 27px);transform:translateX(calc(50% - 27px));animation-timing-function:cubic-bezier(.2,1.4,.4,1)}36%{clip-path:inset(0 calc(100% - 54px) 0 0 round 27px);transform:translateX(calc(50% - 27px));animation-timing-function:linear}44%{clip-path:inset(0 calc(100% - 54px) 0 0 round 27px);transform:translateX(calc(50% - 27px));animation-timing-function:cubic-bezier(.3,0,.1,1)}100%{clip-path:inset(0 0 0 0 round 27px);transform:none}}
+@keyframes taFecha{0%{clip-path:inset(0 0 0 0 round 27px);transform:none}70%{clip-path:inset(0 calc(100% - 54px) 0 0 round 27px);transform:translateX(calc(50% - 27px));opacity:1}100%{clip-path:inset(0 calc(100% - 54px) 0 0 round 27px);transform:translateX(calc(50% - 27px)) scale(.3);opacity:0}}
+@media(max-width:340px){html body #toasts#toasts .ta b{font-size:15px!important}}
+@keyframes taSim{0%{transform:scale(.2) rotate(-50deg)}55%{transform:none}}@keyframes taTx{from{opacity:0;transform:translateX(-12px)}}
 @keyframes tIn{from{opacity:0;transform:translateY(-120%)}}@keyframes tOut{to{opacity:0;transform:translateY(-120%)}}
 @keyframes tPc{from{transform:translate(-90px,10px) rotate(-24deg)}}
 @keyframes tBar{from{transform:scaleX(var(--a))}}@keyframes tX{from{opacity:0;transform:scale(.3)}}@keyframes tDraw{from{stroke-dasharray:64;stroke-dashoffset:64}to{stroke-dasharray:64;stroke-dashoffset:0}}
@@ -8686,7 +8693,7 @@ html body.cockpit[data-lay=an] #anRun#anRun #anTabs button.on{background:var(--u
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=13962aba"></script>
+<script src="app.js?v=b0cf50cc"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
