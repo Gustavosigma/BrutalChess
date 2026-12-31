@@ -337,3 +337,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Dono: rei da abertura redesenhado (coroa dividida pela forma, sem linhas coloridas).
 - [x] 30/12 Dono: rei da abertura com a coroa do Clássico (dois gomos, gota no meio, faixa na base).
 - [x] 30/12 22:38 Peças novas: Maré (coroas em folha, azul-petróleo) e Ametista (coroas com o lado de trás, roxo)
+- [ ] 30/12 Dono: caça geral a bugs no site (celular e PC), com agentes, e corrigir (peças e fim de partida estão em outras threads).
