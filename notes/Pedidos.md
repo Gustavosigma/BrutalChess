@@ -615,4 +615,6 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 (22:50): gostou dos ícones novos; pediu detalhes. Entregue: Três Xeques com as três flechas acertando, Atômico com míssil e rei queimado, Atirador com maçã na cabeça do peão, Canibal com peão mordido no prato, dinossauro articulado; retoque no movimento de Duck, 960, Dama Escondida, Exército Louco, Horda e Guerra de Peões.
 - 30/12 22:47 "cor feia, simples demais, sem profissionalismo; mais trabalhado e bonito": cena nova (`.bz`) na abertura e na análise. Entregue.
 - 30/12 22:48 "gostei das duas; crie mais, bem diferentão e único, outra mais simples e suave": Samurai, Fantasmas e Meia-luz (`dev/pecas2d/unicos.py`). Entregue.
+
+- 30/12 (23:03): animação dos ícones enjoa se repetir e o fundo colorido do painel dos modos não combina; pediu consenso de agentes. Entregue: três agentes escolheram o chão de tabuleiro neutro; animação toca uma vez por modo a cada 10 min, só com o mouse parado ou ao escolher.
 - 30/12 23:02 "samurai tem potencial, traços mal feitos; melhorar bispo, torre e rei fantasma; 5 agentes em consenso": redesenhados, corrigidos pelo que os agentes apontaram e aprovados pelos 5. Entregue.
