@@ -366,6 +366,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 31/12 11:08 Dono: cartaz sem ilustração ("massinha"), mais simples e minimalista, cor sólida. Cenas apagadas; cartaz em petróleo só com a frase.
 - [x] 31/12 Jogar no celular: card do relógio menor, cartões de baixo à vista e em cores fortes
 - [x] 31/12 11:24 Dono: conquista sem personalidade e com cor fraca; quer fluida, menor e com símbolos. Virou pílula de cor forte: o símbolo surge num círculo e ela se abre.
+- [x] 31/12 Jogar no celular: só as cores do site (nada de arco-íris)
 - [x] 31/12 11:22 Dono: card só com a escrita, mas detalhada e bonita, com detalhe que varia (peça ao lado etc.); tela inicial com muita poluição visual.
 - [ ] 31/12 11:26 Dono: "dê mais vida ao site e o app": cores mais fortes e movimento em todas as telas, sem poluição nem peso (Jogar e conquista em outras threads).
 - [x] 31/12 11:28 Dono: Início sem harmonia: puzzle em outro lugar ou abrindo ao toque, mil vezes mais bonita; gráficos demais, inclusive em Suas partidas (outras telas: thread da poluição).
