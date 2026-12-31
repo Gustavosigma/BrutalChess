@@ -130,3 +130,14 @@ Emulação Android 390x844, CPU 4x mais lenta. "Parado" = uso do processador sem
 
 - Rolagem (Puzzles, 3 s): código executado 506 → 328 ms (mediana de 3). Um ouvinte de rolagem procurava `.ia-pop` na página inteira a cada evento, em todas as telas; agora usa coleção viva (`iaPops`).
 - Medido na trilha do PR 45, que vai ser trocada: canvas de partículas do tamanho da tela a 30 fps gastava 44 a 55% do processador com a tela parada (CPU 4x mais lenta). Evitar canvas de tela cheia em laço contínuo.
+
+## 31/12: lances da partida (CPU 4x mais lenta, `tests/perf/lance.js`)
+
+| por lance, PC | antes | depois |
+|---|---|---|
+| Estilo | 186 a 247 ms | 68 a 90 ms |
+| Lance até o primeiro quadro (mediana) | 92 a 139 ms | 31 a 42 ms |
+
+- Causa: regras `:has()` em volta do tabuleiro (`*:has(>img.myavimg)`, `.view:has()`, `.play:has()`, `#playLive:has()`, `body:has(.modal.gom)`): cada mudança recalculava a tela toda. Viraram marcadores `data-hz` (`pos` em `#playLive`) e a classe `gvp`. **Não criar `:has()` em elemento que contém o tabuleiro ou a lista de lances.**
+- A lista de lances recebe só o lance novo (`plUpdate`); antes era refeita inteira.
+- O livro de aberturas era montado de uma vez no começo da partida; agora em pedaços de 5 ms (`bookWarm`).
