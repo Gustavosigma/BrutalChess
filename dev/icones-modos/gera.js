@@ -15,7 +15,7 @@ S.wKs='data:image/svg+xml;base64,'+Buffer.from(Buffer.from(S.wK.split(',')[1],'b
 /* o pato é o mesmo da partida (VAR.PATO) */
 const PT=fs.readFileSync(R+'/dev/index.full.html','utf8').match(/VAR\.PATO=`<svg[^>]*>([\s\S]*?)<\/svg>`/)[1].replace(/<path /g,'<path fill="#f2c14b" stroke="#2a1f0a" stroke-width="20" paint-order="stroke" stroke-linejoin="round" '),
  D=(x,y,s)=>`<svg viewBox="0 0 512 512" style="left:${x-s/2}%;top:${y-s/2}%;width:${s}%;height:${s}%">${PT}</svg>`;
-const M=require('./cenas.js')({N,P,D}),CAM={};
+const M=require('./cenas.js')({N,P,D,S}),CAM={};
 /* CAM[modo]: movimento de cada camada, na ordem do desenho; "(" abre grupo e ")" fecha */
 const achata=(L,q,c)=>{for(const e of L)if(e[0]==='g'){c.push('('+e[1]);achata(e[2],q,c);c.push(')')}else{q.push(e);c.push(e[1]||'-')}};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:288,height:288}}),g=[];
@@ -25,7 +25,7 @@ for(const k in M){const q=[],c=[];achata(M[k],q,c);CAM[k]=c.join(' ');const W=28
  const png=(await p.screenshot({omitBackground:true})).toString('base64');
  const w=await p.evaluate(async([s,n])=>{const i=new Image();i.src='data:image/png;base64,'+s;await i.decode();const c=document.createElement('canvas');c.width=192*n;c.height=192;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,192*n,192);return c.toDataURL('image/webp',.88).split(',')[1]},[png,q.length]);
  fs.writeFileSync(`${R}/modos/${k}.webp`,Buffer.from(w,'base64'));
- g.push([k,q.map(e=>e[0]).join('')])}
+ g.push([k,q.filter(e=>!/^(some|torra|bum)$/.test(e[1])).map(e=>e[0]).join('')])}
 console.log(JSON.stringify(CAM));
 if(process.argv[3]){await p.setViewportSize({width:1500,height:900});const o='exercito canibal atirador peoes brigada extincao atomico pato nevoa crazy escondida 960 colina xeques corrida perde horda torpedo'.split(' ');
  await p.setContent(css+'<body style="background:#11171d;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:8px">'+o.map(k=>`<div style="background:#1a222b;border-radius:12px;display:flex;flex-wrap:wrap;color:#fff;font:14px sans-serif;height:270px"><div class=q style="zoom:.8">${g.find(e=>e[0]===k)[1]}</div>${k}</div>`).join(''));await p.screenshot({path:process.argv[3],fullPage:true})}

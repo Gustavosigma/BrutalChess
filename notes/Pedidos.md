@@ -610,5 +610,7 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 31/12 Sons: avisos sem melodia, só gestos com madeira gravada (rei tombando na desistência e no mate); um som por fim de partida (`sndFim`); síntese removida do arcade, das variantes e do vídeo; conta, amigos, missões e posts sem som.
 - 30/12 22:42 painel do resultado (sobreposição, cores, animação própria): entregue
 - 31/12: peça flutuando/posições, atraso e balanço. Entregue.
+
+- 30/12 (22:50): gostou dos ícones novos; pediu detalhes. Entregue: Três Xeques com as três flechas acertando, Atômico com míssil e rei queimado, Atirador com maçã na cabeça do peão, Canibal com peão mordido no prato, dinossauro articulado; retoque no movimento de Duck, 960, Dama Escondida, Exército Louco, Horda e Guerra de Peões.
 - 30/12 22:47 "cor feia, simples demais, sem profissionalismo; mais trabalhado e bonito": cena nova (`.bz`) na abertura e na análise. Entregue.
 - 30/12 22:48 "gostei das duas; crie mais, bem diferentão e único, outra mais simples e suave": Samurai, Fantasmas e Meia-luz (`dev/pecas2d/unicos.py`). Entregue.
