@@ -354,3 +354,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 23:55 Dono: notificação de conquista feia; virou medalha pendurada na fita (bronze, prata, ouro), um emblema por conquista.
 - [x] 30/12 23:53 Samurai: rei e dama com formato clássico; bispo sem o corte na cabeça
 - [x] 31/12 03:32 Resultado: curva da partida se desenhando no lugar da roleta; cores fortes, sem caixas
+- [x] 31/12 Dono: botão de volume não para o som ambiente, nem quando tira a música.
