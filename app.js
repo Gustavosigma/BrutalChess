@@ -1668,10 +1668,10 @@ function mzVai(fen,last,flip,ms=300){const b=TP.b,el=$('#tpB');if(!b)return;cons
   if(a===z)continue;const q=a?e.animate([{transform:a},{transform:z}],{duration:ms+Math.random()*ms*.7,easing:'cubic-bezier(.3,.75,.2,1)'}):e.animate([{opacity:0},{opacity:1}],{duration:ms*.7,delay:ms*.35,fill:'backwards'});MZ.an.set(e,q)}}
 function mzPara(){clearTimeout(MZ.t);MZ.t=0;MZ.tk++;if(MZ.ctl){try{MZ.ctl.abort()}catch(e){}MZ.ctl=null}clearInterval(MZ.rel)}
 /* volta ao Início: retoma o que estava no tabuleiro */
-function mzEntra(){if(MZ.c==='vivo'&&!MZ.ctl)mzVivo();mzFicha($('#mzAbas'),1)}
+function mzEntra(){if(MZ.c==='vivo'&&!MZ.ctl)mzVivo();else if(MZ.c==='modo')mzModo();else if(MZ.c==='jogos'&&MZ.g<0)mzCanal('jogos');mzFicha($('#mzAbas'),1)}
 addEventListener('hashchange',()=>{if(!/^(#inicio)?$/.test(location.hash))mzPara()});
 document.addEventListener('visibilitychange',()=>{if(curView!=='inicio')return;if(document.hidden)mzPara();else if(MZ.c==='vivo')mzVivo()});
-function mzCanal(c,seco){if(!MZA.some(a=>a[0]===c))return;const antes=MZ.c;mzPara();MZ.c=c;const n=$('#mzAbas'),T=$('#tpS'),P=$('#mzP');
+function mzCanal(c,seco){if(!MZA.some(a=>a[0]===c))return;const antes=MZ.c;mzPara();MZ.c=c;MZ.re=0;const n=$('#mzAbas'),T=$('#tpS'),P=$('#mzP');
  n.querySelectorAll('[data-c]').forEach(b=>{const on=b.dataset.c===c;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});mzFicha(n);T.classList.toggle('fora',c!=='treino');P.hidden=c==='treino';
  if(antes!==c&&!tCalm()){const e=c==='treino'?T.querySelector('.tp-x'):P;e.animate&&e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}
  if(c!=='jogos'){MZ.g=-1;mzPinta()}
@@ -1689,7 +1689,7 @@ function mzLe(j){let d=MZ.fx.get(j.pgn);if(d)return d;const c=new Chess();let ok
 function mzFens(d){if(d.F)return d.F;const c=new Chess();d.F=[c.fen()];for(const m of d.M){c.move(m);d.F.push(c.fen())}return d.F}
 const mzNome=j=>j.l?j.l.n:`${{w:'Vitória contra',l:'Derrota para'}[j.r]||'Empate com'} ${botById(j.h.b).n}`;
 function mzFita(){const el=$('#mzFita');if(!el)return;const H=(S.botHist||[]).filter(h=>h.pgn&&h.n>3).slice(0,TPM.matches?8:20).reverse(),sig=(H.length?H.map(h=>h.d+h.b+h.n+h.r).join():'l')+TPM.matches;if(MZ.sig===sig)return;MZ.sig=sig;
- MZ.L=H.length?H.map(h=>({h,pgn:h.pgn,me:h.c||'w',r:h.r})):LEGENDS.slice(0,3).map(l=>({l,pgn:l.m,me:'w',r:'w'}));
+ MZ.L=H.length?H.map(h=>({h,pgn:h.pgn,me:h.c||'w',r:h.r})):LEGENDS.slice(0,3).map(l=>({l,pgn:l.m,me:'w',r:'w'}));MZ.g=-1;
  if(!el.firstChild){el.innerHTML='<header><b id="mzFt"></b><span id="mzFl"></span></header><div class="mz-w" id="mzW" tabindex="0" role="slider" aria-label="Lance da partida"><canvas></canvas></div>';mzDedo($('#mzW'));new ResizeObserver(()=>mzPinta()).observe($('#mzW'))}
  $('#mzFt').textContent=H.length?'Suas partidas':'Partidas famosas';$('#mzAbas [data-c=jogos]').textContent=H.length?'Partidas':'Famosas';mzRot(-1);
  /* uma partida por vez, no tempo livre */
@@ -1723,7 +1723,7 @@ function mzDedo(w){const em=e=>{const r=w.getBoundingClientRect(),[P,G]=MZ.px||[
  const fim=()=>{baixo=0};w.addEventListener('pointerup',fim);w.addEventListener('pointercancel',fim);w.addEventListener('pointerleave',()=>{if(MZ.hv!=null){MZ.hv=null;mzRot(MZ.g);mzPinta()}});
  w.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();if(MZ.c!=='jogos')mzCanal('jogos');clearTimeout(MZ.t);MZ.t=0;mzJogo(MZ.g,MZ.k+d)})}
 /* ---------- modo do dia ---------- */
-function mzModo(){const k=VAR.dia(),M=VAR.M[k],ja=(S.mdia||{}).d===today();let f=VAR.STD;try{f=VAR.start0(k)}catch(e){}mzVai(f,null,false);$('#mzP').innerHTML=`<div class="mz-q"><i class="mz-i">${VAR.ic(k)}</i><div><b>${esc(M.n)}</b><p>${esc(M.s)}</p></div></div><p>${esc(M.r)}</p><div class="mz-a"><button type="button" class="ub ub-c" data-a="modo">${ja?'Jogar de novo':'Jogar'}</button></div>`}
+function mzModo(){const k=VAR.dia(),M=VAR.M[k],ja=(S.mdia||{}).d===today(),n=VAR.seq(),sq=n>1?`${n} dias seguidos`:'1 dia';let f=VAR.STD;try{f=VAR.start0(k)}catch(e){}mzVai(f,null,false);$('#mzP').innerHTML=`<div class="mz-q"><i class="mz-i">${VAR.ic(k)}</i><div><b>${esc(M.n)}</b><p>${esc(ja?`Jogado hoje${n>1?`, ${sq}`:''}.`:n?`${sq}. Jogue hoje para continuar.`:M.s)}</p></div></div><p>${esc(M.r)}</p><div class="mz-a"><button type="button" class="ub ub-c" data-a="modo">${ja?'Jogar de novo':'Jogar'}</button></div>`}
 /* ---------- ao vivo ---------- */
 function mzLado(p,t,vez){const u=p.user||{};return`<div class="mz-v${vez?' vez':''}"><i class="${p.color==='white'?'b':'p'}"></i><b>${u.title?`<em>${esc(u.title)}</em> `:''}${esc(u.name||'Anônimo')}</b><small>${p.rating||''}</small><time>${tvClk(Math.max(0,t|0))}</time></div>`}
 async function mzVivo(){mzPara();const tk=MZ.tk,P=$('#mzP'),ctl=MZ.ctl=new AbortController();let J=null,fen='',vez='w',seg={w:0,b:0},cima='black';
@@ -1735,7 +1735,7 @@ async function mzVivo(){mzPara();const tk=MZ.tk,P=$('#mzP'),ctl=MZ.ctl=new Abort
    if(m.t==='featured'){J=m.d.players;cima=m.d.orientation==='black'?'white':'black';J.forEach(p=>seg[p.color[0]]=p.seconds||0);const q=m.d.fen.split(' ');vez=q[1]||'w';fen=q[0]+' '+vez+' - - 0 1';mzVai(fen,null,cima==='white');pinta()}
    else if(m.t==='fen'&&J){const lm=m.d.lm&&tvCastle(parseFen(fen),m.d.lm),f=m.d.fen.split(' ')[0],q=lm&&parseFen(f+' w - - 0 1')[lm.slice(2,4)];vez=q?q[0]==='w'?'b':'w':m.d.fen.split(' ')[1]||'w';fen=f+' '+vez+' - - 0 1';seg={w:m.d.wc,b:m.d.bc};TP.b.set(fen,lm&&[lm.slice(0,2),lm.slice(2,4)]);pinta()}}}
   throw 0}
- catch(e){if(tk!==MZ.tk)return;clearInterval(MZ.rel);MZ.ctl=null;P.innerHTML='<p>Sem transmissão agora.</p><div class="mz-a"><button type="button" class="ub" data-a="re">Tentar de novo</button></div>'}}
+ catch(e){if(tk!==MZ.tk)return;clearInterval(MZ.rel);MZ.ctl=null;/* caiu no meio da partida: volta sozinho, até três vezes */if(J&&(MZ.re=(MZ.re||0)+1)<4){setTimeout(()=>{if(tk===MZ.tk)mzVivo()},2500);return}P.innerHTML='<p>Sem transmissão agora.</p><div class="mz-a"><button type="button" class="ub" data-a="re">Tentar de novo</button></div>'}}
 /* o botão do painel e, no celular, o toque no tabuleiro */
 function mzToca(a){a=a||{jogos:'rev',vivo:'tv',modo:'modo'}[MZ.c];snd('click');const j=MZ.L[MZ.g];if(a==='rev'&&j){const n=mzLe(j).M.length;AN.pending=j.l?{pgn:j.pgn,noRec:true}:{pgn:j.pgn,you:j.me,ply:MZ.k<n?MZ.k:0};location.hash='analise'}
  else if(a==='nova'&&j)hmQuickGo(j.h.b);else if(a==='tv')location.hash='assistir';else if(a==='re')mzVivo();else if(a==='modo')VAR.folha(VAR.dia())}
@@ -10497,15 +10497,13 @@ VAR.NV={facil:['Fácil',['tonho','nina','mel']],medio:['Médio',['duda','neide']
 VAR.dia=(t=today())=>{const[a,m,d]=t.split('-').map(Number);return VAR.ORD[(Math.round(Date.UTC(a,m-1,d)/864e5)*5+3)%VAR.ORD.length]};
 VAR.ontem=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
 VAR.seq=()=>{const m=S.mdia||{};return m.d===today()||m.d===VAR.ontem()?Math.max(0,+m.n|0):0};
-VAR.diaH=()=>{const k=VAR.dia(),M=VAR.M[k],n=VAR.seq(),ja=(S.mdia||{}).d===today();return`<button type="button" class="mdD" data-md="${k}"><i>${VAR.ic(k)}</i><span><b>Modo do dia: ${M.n}</b><small>${ja?`Jogado hoje${n>1?` · ${n} dias seguidos`:''}`:n?`${n} ${n>1?'dias seguidos':'dia'} · jogue hoje para continuar`:M.s}</small></span><em>${icon(ja?'check':'chevron-right')}</em></button>`};
 /* no PC, o ícone se mexe quando o mouse entra no cartão; no celular, no toque */
 /* a graça do ícone toca uma vez por modo a cada 10 min: no mouse, só se ele parar 150 ms no cartão; no toque, ao escolher. Uma por vez, sempre até o fim */
 VAR.VISTO={};VAR.graca=v=>{if(!v||VAR.calmo())return 1;const k=v.dataset.k,n=Date.now();if(n-(VAR.VISTO[k]||-1e9)<6e5)return 1;if(n<VAR.gracaFim)return 0;VAR.mexe(v);const a=v.getAnimations({subtree:true}).map(x=>x.effect.getComputedTiming().endTime||0);if(!a.length)return 1;VAR.VISTO[k]=n;VAR.gracaFim=n+Math.max(...a);return 1};
-{const CT='.vaC,.on2-mg button,.mdD',de=e=>e.target.closest&&e.target.closest(CT);let T,B;const tenta=()=>{if(B&&B.isConnected&&!VAR.graca(B.querySelector('.vaCe')))T=setTimeout(tenta,120)};
+{const CT='.vaC,.on2-mg button',de=e=>e.target.closest&&e.target.closest(CT);let T,B;const tenta=()=>{if(B&&B.isConnected&&!VAR.graca(B.querySelector('.vaCe')))T=setTimeout(tenta,120)};
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=de(e);if(b===B)return;clearTimeout(T);B=b;if(b)T=setTimeout(tenta,150)},{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>{clearTimeout(T);B=null});
 document.addEventListener('click',e=>{if(e.pointerType==='mouse')return;const b=de(e);if(b)VAR.graca(b.querySelector('.vaCe'))})}
-document.addEventListener('click',e=>{const b=e.target.closest('.mdD');if(b){snd('click');VAR.folha(b.dataset.md)}});
 {const _go=gameOver;gameOver=function(why){const g=PL.c,va=PL.va,ja=PL.over,r=_go.apply(this,arguments);if(!ja&&PL.over&&g&&va===VAR.dia()&&(S.mdia||{}).d!==today()&&(!why||why!=='abort'&&g.history().length>=6)){S.mdia={d:today(),n:VAR.seq()+1};save();const n=S.mdia.n;setTimeout(()=>toast('Modo do dia feito',n>1?n+' dias seguidos.':'Amanhã tem outro modo.','ok'),900)}return r}}
 /* o convite leva o modo junto do nome, assim quem ainda não atualizou também lê */
 VAR.nomeVa=(n,va)=>{const f=va?' · '+VAR.M[va].n:'';return String(n||'').slice(0,24-f.length).trim()+f};

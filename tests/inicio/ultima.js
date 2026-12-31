@@ -18,6 +18,7 @@ const PGN='1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0',D=new Date().toISOString
   await p.waitForTimeout(500);ok(rot+' fita leva a partida ao tabuleiro',await ev("MZ.c==='jogos'&&MZ.k>0")&&await ev('TP.b.fen')!==f0);
   await aba();await p.click('#mzP [data-a=rev]');await p.waitForTimeout(900);ok(rot+(n?' Revisar':' Analisar')+' abre a análise',await p.evaluate(()=>location.hash==='#analise'));
   if(n){await abre();await aba();ok(rot+' derrota oferece revanche',(await p.innerText('#mzP [data-a=nova]'))==='Revanche');await p.click('#mzP [data-a=nova]');await p.waitForTimeout(900);ok(rot+' Revanche abre o jogo',await p.evaluate(()=>location.hash==='#jogar'))}
+  if(n===4){await abre();await aba();await p.evaluate(()=>{location.hash='jogar'});await p.waitForTimeout(500);await ev("(()=>{S.botHist.unshift({b:'nina',r:'w',d:today(),n:4,c:'w',pgn:S.botHist[0].pgn});0})()");await p.evaluate(()=>{location.hash='inicio'});await p.waitForTimeout(900);ok(rot+' partida nova entra na fita ao voltar',/Vitória contra Nina/.test(await p.innerText('#mzP'))&&await ev('MZ.L.length===5'),await p.innerText('#mzP'))}
   await c.close()};
  await Promise.all([['celular',360,740,1],['PC',1366,640,1],['PC 4 partidas',1920,980,4],['PC sem partida',1366,640,0]].map(a=>caso(a).catch(e=>ok(a[0]+' cenário',false,String(e).slice(0,300)))));
  ok('sem erros de JavaScript',!erros.length,erros.join(' | '));await b.close();process.exit(falhas?1:0)})();
