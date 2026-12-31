@@ -354,3 +354,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 23:55 Dono: notificação de conquista feia; virou medalha pendurada na fita (bronze, prata, ouro), um emblema por conquista.
 - [x] 30/12 23:53 Samurai: rei e dama com formato clássico; bispo sem o corte na cabeça
 - [x] 31/12 03:32 Dono: medalha horrorosa, cara de IA; 3 agentes. Aviso virou a mesinha: a luminária acende e o prêmio pintado cai na mesa, um por conquista.
+- [x] 31/12 03:36 Dono: não gostou do roxo, dos cartões com robô e peças gigantes, nem da moldura; "pega o antes e melhora". PR 244 desfeito, mesinha mantida. Interface nova: thread "Recriar a interface do site".
+- [x] 31/12 03:32 Resultado: curva da partida se desenhando no lugar da roleta; cores fortes, sem caixas
+- [x] 31/12 Dono: botão de volume não para o som ambiente, nem quando tira a música.
+- 31/12: fim de partida: ícones passando na espera (sem texto/bolinhas); coordenadas numa cor só. Feito.
