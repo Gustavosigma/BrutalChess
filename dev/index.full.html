@@ -13226,7 +13226,7 @@ verdictRun=async function(){const t=++VD.tok;const C=PL.c;if(!C||!VAR.an())retur
  VD.st={wait:true};vdPaint();
  const c=new Chess(PL.start||undefined),fens=[c.fen()];hv.forEach(m=>{c.move(m);fens.push(c.fen())});
  PRE.stop();PRE.g=C;PRE.k=PRE.key(C.history());
- let D=null;try{D=await rvCalc(PL.pgn,you,()=>t!==VD.tok,evs=>{if(t===VD.tok)rsProg(document.querySelector('.modal.gom .gv.rs'),evs)})}catch(e){console.warn('selos do resultado',e)}if(t!==VD.tok)return;if(D&&D.moves.length!==hv.length)D=null;
+ let D=null;try{D=await rvCalc(PL.pgn,you,()=>t!==VD.tok)}catch(e){console.warn('selos do resultado',e)}if(t!==VD.tok)return;if(D&&D.moves.length!==hv.length)D=null;
  /* sem o motor da Revisão (não baixou), a fala sai de uma busca rápida e nenhum selo aparece */
  const E=D?[]:await pool(SMALLDEV?2:3);if(t!==VD.tok)return;
  const N=D?fens.length:Math.min(fens.length,SMALLDEV?110:170),dep=SMALLDEV?9:11,EVs=[],LN=[];let k=0;
@@ -14238,18 +14238,18 @@ function gvFill(root){const v=VD.st,g=root&&root.querySelector('.gv');if(!g||!v|
 /* o cálculo é a própria partida: a curva de vantagem se desenha, os lances que contam pousam nela e somam embaixo */
 function rsMonta(g){g.classList.add('rs');g.dataset.t0=performance.now();const a=g.querySelector('.gv-a');a.classList.add('rs-an');a.querySelector('small').textContent='Precisão';
  const C=g.nextElementSibling;if(!C||!C.classList.contains('gv-c'))return;g.append(C);C.classList.add('md');C.innerHTML='<span class="md-vazio"><i></i><b></b><small></small></span>'.repeat(3);
- g.insertAdjacentHTML('afterbegin','<div class="rs-g"><div class="rs-d"><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="ar"/><path class="ln"/></svg></div><div class="rs-m"></div><p class="rs-cap" role="status">Calculando seus lances</p></div>')}
+ g.insertAdjacentHTML('afterbegin','<div class="rs-g"><div class="rs-d"><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="ar"/><path class="ln"/></svg></div><div class="rs-m"></div></div>');
+ /* espera: os ícones passam em esteira até o resultado chegar */
+ const t=['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder'].filter(k=>CLSICONS[k]).map(k=>ic(k,32)).join('');
+ g.insertAdjacentHTML('beforeend',`<div class="rs-fx" aria-hidden="true"><div><span>${t}</span><span>${t}</span></div></div>`)}
 /* curva do lado da pessoa (para cima é vantagem dela), até onde já houver avaliação */
 function rsPts(ev){const eu=PL.you==='b'?-1:1,n=PL.c?PL.c.history().length+1:ev.length,P=[];for(let i=0;i<n&&ev[i]!=null;i++){const w=eu>0?ev[i]:1-ev[i];P.push([n>1?i/(n-1)*200:0,6+48*(1-w)])}return P}
 function rsTraca(g,P){if(P.length<2)return;const d='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');g.querySelector('.rs-g .ln').setAttribute('d',d);g.querySelector('.rs-g .ar').setAttribute('d',d+`L${P[P.length-1][0].toFixed(1)} 60L0 60Z`)}
-function rsProg(g,evs){if(!g||g.classList.contains('rs-ok')||!PL.c)return;const ev=[];for(let i=0;i<evs.length;i++)ev[i]=evs[i]&&evs[i].e?wp(evs[i].e):null;const P=rsPts(ev);/* já avaliada inteira: a curva fica para o desenho final, para não aparecer e recomeçar */if(P.length>PL.c.history().length){g.querySelectorAll('.rs-g path').forEach(x=>x.removeAttribute('d'))}else rsTraca(g,P);
- const meus=PL.c.history({verbose:true}).filter(m=>m.color===PL.you).length,feitos=PL.c.history({verbose:true}).slice(0,Math.max(0,P.length-1)).filter(m=>m.color===PL.you).length;
- const t=g.querySelector('.rs-cap');if(t)t.textContent=`Calculando lance ${Math.max(1,feitos)} de ${meus}`}
 function mdChega(C,c){const L=gvOrd(c).slice(0,3),g=C.closest('.gv'),v=VD.st,calmo=muxCalm()||document.documentElement.classList.contains('noanim');C.classList.add('md');C.dataset.ok=1;
  C.innerHTML=L.map(k=>`<span data-k="${k}" style="--c:${CCOL[k]}" class="${calmo?'':'md-vazio'}"><i>${ic(k,26)}${k==='brilliant'?'<s></s><s></s><s></s>':''}</i><b>${calmo?c[k]:0}</b><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');
  const acende=e=>{if(e.classList.contains('md-vazio')){e.classList.remove('md-vazio');e.classList.add('md-chega')}},fim=()=>C.querySelectorAll('[data-k]').forEach(e=>{acende(e);e.querySelector('b').textContent=c[e.dataset.k]});
  if(!g||!g.querySelector('.rs-g')||!v||!v.ev||!v.cls){fim();return}
- const P=rsPts(v.ev);rsTraca(g,P);g.querySelector('.rs-cap').textContent='';
+ const P=rsPts(v.ev);rsTraca(g,P);
  /* um ponto por lance seu dos tipos mostrados; o brilhante leva o próprio ícone */
  const M=g.querySelector('.rs-m'),pts=[];v.cls.forEach((k,i)=>{if(!L.includes(k)||!v.hv[i]||v.hv[i].color!==PL.you||!P[i+1])return;const e=document.createElement(k==='brilliant'?'img':'i');e.className=k==='brilliant'?'br':'';if(k==='brilliant'){e.src=CLSICONS[k];e.alt=''}e.style.cssText=`left:${P[i+1][0]/2}%;top:${P[i+1][1]/60*100}%;--c:${CCOL[k]}`;M.append(e);pts.push({k,e,x:P[i+1][0]/200})});
  const D=g.querySelector('.rs-d');if(calmo){pts.forEach(o=>o.e.classList.add('on'));fim();return}
@@ -19864,7 +19864,11 @@ html body .modal.ge.gom{border-top:3px solid #8b96a6;min-height:0!important}html
 .rs-m i,.rs-m img{position:absolute;opacity:0;transform:translate(-50%,-50%) scale(.3);transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.3,1.4)}
 .rs-m i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #15181e}.rs-m img{width:18px;height:18px}
 .rs-m .on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.rs-cap{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font:500 12px/16px var(--font);color:#9aa5b4;font-variant-numeric:tabular-nums}
+.gv.rs{position:relative}.rs-fx{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}
+.rs-fx>div{display:flex;flex:none;will-change:transform;animation:rsPassa 9s linear infinite}.rs-fx span{display:flex;gap:24px;padding-right:24px}.rs-fx .ic{display:block;width:32px;height:32px}@keyframes rsPassa{to{transform:translateX(-50%)}}
+.gv.rs:not(.rs-ok)>:not(.rs-fx){visibility:hidden}.gv.rs.rs-ok>.rs-fx{display:none}.modal.gom #gxSay .ge-w{visibility:hidden}
+/* coordenadas dentro do tabuleiro numa cor só (por fora já eram) */
+.sq.sq.sq em{color:#26221d!important;text-shadow:0 0 2px #fff9,0 0 2px #fff6!important}
 .modal.gom .gv.rs>.gv-a.rs-an{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;max-width:none;border:0;text-align:center}
 .modal.gom .gv.rs .rs-an b{font-size:24px;line-height:26px}.modal.gom .gv.rs .rs-an small{margin:4px auto 0;font-size:12px;line-height:14px;color:#9aa5b4}
 .modal.gom .gv.rs>.gv-c.md{display:contents}
