@@ -620,3 +620,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 (23:03): animação dos ícones enjoa se repetir e o fundo colorido do painel dos modos não combina; pediu consenso de agentes. Entregue: três agentes escolheram o chão de tabuleiro neutro; animação toca uma vez por modo a cada 10 min, só com o mouse parado ou ao escolher.
 - 30/12 23:02 "samurai tem potencial, traços mal feitos; melhorar bispo, torre e rei fantasma; 5 agentes em consenso": redesenhados, corrigidos pelo que os agentes apontaram e aprovados pelos 5. Entregue.
 - 30/12 23:31 "não quero um tabuleiro, quero uma tela de carregamento": `#bcBoot .carga-*` (`dev/art/abertura/cena.py`). Entregue.
+- 30/12 23:53 "rei e rainha ruins, mais formato delas mesmo; bispo sem o corte": coroas clássicas com faixa vermelha, bispo ninja com bolinha no topo e sem corte. Entregue.
