@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="6317d07b23"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="52670d991c"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -8574,6 +8574,26 @@ html body .on2-mh .on2-all{width:auto;height:30px;padding:0 4px;border:0!importa
 @media(max-width:700px){html body .bh:not(.cus) .bh-b{min-height:108px!important}}
 @media(min-width:901px) and (min-height:760px){html body .setup .bh .bh-cv.bh-cv{height:116px;grid-template-columns:100px minmax(0,1fr)}html body .setup .bh .bh-p.bh-p{width:100px;height:100px}}
 </style>
+<style id="hz-resumo2">
+.avs .avs-vs .avs-g{margin-top:0}
+.avs-t{display:grid}
+html body .avs .avs-t h3{display:block;margin:14px 0 4px;font:700 12.5px/1 var(--font);color:var(--mut)}
+.avs-hd,.avs-l,html body .avs-t .avs-r{display:grid;grid-template-columns:minmax(0,1fr) 84px 26px 84px;align-items:center;column-gap:4px}
+.avs-hd{align-items:start;padding-bottom:10px}
+.avs-hd .avs-p{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:0;border:0;text-align:center}
+.avs-hd .avs-av{width:40px;height:40px;flex:none}.avs-hd .avs-nm{max-width:100%;font-size:13.5px}.avs-hd small{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.avs-l{min-height:36px;border-top:1px solid #ffffff0f;font-size:13.5px;font-weight:600}.avs-l>span:first-child{color:#d5dbe3}
+.avs-l>span:not(:first-child){text-align:center;font:700 14.5px/1 var(--font);font-variant-numeric:tabular-nums}
+.avs-pr{min-height:48px}.avs-pr strong{justify-self:center;padding:7px 10px;border-radius:8px;background:#ffffff0d;border-bottom:3px solid var(--c);font:700 19px/1 var(--wm);color:#fff;font-variant-numeric:tabular-nums}.avs-pr strong b{font:inherit}.avs-pr strong small{font-size:11.5px;color:var(--mut)}
+html body .avs .avs-kr{display:grid;gap:8px;margin:0;padding:0;overflow:visible}
+html body .avs .avs-kr .avs-kc{grid-template-columns:76px minmax(0,1fr);gap:13px;width:100%}
+html body .avs .avs-mb{width:76px;height:76px}
+.avs-kt em{margin-left:auto;font:600 11.5px/1 var(--font);color:var(--mut);white-space:nowrap}
+html body.cockpit[data-lay=an] #anRun #anCoach .rvph:has(.rvps),html body #anRun #anCoach .rvph:has(.rvps){display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+html body #anCoach .rvps{margin:6px 0;padding:0;list-style:none;counter-reset:p}html body #anCoach .rvps li{counter-increment:p;display:flex;gap:8px;align-items:baseline;margin:0;padding:2px 0;list-style:none;font-size:13.5px;line-height:1.35}
+html body #anCoach .rvps li::before{content:counter(p);flex:none;width:12px;color:var(--mut);font-weight:700}html body #anCoach .rvps li>span{flex:none;min-width:74px;color:var(--mut)}html body #anCoach .rvps li.rveu>span{color:#3fd9bd}
+html body #anCoach .rvseq{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:36px;margin-top:8px;border:0;border-radius:10px;background:#ffffff12;color:#fff;font:700 13.5px/1 var(--font);cursor:pointer}html body #anCoach .rvseq svg{width:16px;height:16px;flex:none}
+</style>
 <style id="hz-an-leve">
 html body #anRun :is(#anTop,#anBot){display:flex;align-items:center}html body #anRun .an-ck{margin-left:auto;padding:5px 10px;border-radius:7px;background:#1a1f28;color:#aab2c0;font:700 16px/1 var(--font);font-variant-numeric:tabular-nums;white-space:nowrap}html body #anRun .an-ck.vez{background:#eef1f5;color:#14171d}@media(max-width:900px){html body #anRun :is(#anTop,#anBot):has(.an-ck) .nm small{display:none}html body #anRun :is(#anTop,#anBot) .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body #anRun .an-ck{font-size:14px;padding:4px 7px;margin-left:8px}}
 /* painel da análise no PC com menos coisa junta: lances sem listras, ferramentas só em ícones, menos caixas */
@@ -8712,7 +8732,7 @@ html #v-puzzles.venter.venter,html #v-puzzles.venter.venter>*{animation:none!imp
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=1acffcdf"></script>
+<script src="app.js?v=e2943f3e"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
