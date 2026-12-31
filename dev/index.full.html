@@ -6121,12 +6121,10 @@ const TPC=[[/sequência|dias seguidos/i,'flame'],[/venceu|vencid|rival|avançou|
 const tCut=s=>{const a=s.split(' · ');return a.length<4?s:[...a.slice(0,2),`e mais ${a.length-2}`].join(' · ')};
 const tCalm=()=>document.documentElement.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const inLive=()=>{try{return!!(PL.c&&!PL.over&&curView==='jogar')}catch(e){return false}};
-/* conquista: mesa à noite, a luminária acende e o prêmio cai na mesa. Arte: dev/cartaz/blender/premios.py */
-const acU=id=>`cartaz/q-${id}.webp?v=__CZV__`,acTem={};
-const acPre=id=>Promise.race([Promise.all(['mesa','noite',id].map(k=>acTem[k]||(acTem[k]=new Promise(r=>{const i=new Image;i.onload=()=>r(1);i.onerror=()=>{delete acTem[k];r(0)};i.src=acU(k)})))),new Promise(r=>setTimeout(r,2500))]);
+/* conquista: bloco de cor sólida com o nome e o XP */
 function achPut(el,d){const [n,...r]=d.sub.split(' · '),A=ACH().find(x=>x[1]===n);if(!A)return false;
- const ex=r.map(x=>x.replace(/^[^:]+: /,'')),sub=ex.length?`e também ${ex.length>2?`mais ${ex.length}`:ex.join(' e ')}`:A[2],x=d.xp?`+${d.xp} XP`:'';
- if(el.dataset.ach!==A[0]){el.dataset.ach=A[0];el.className='toast ta';el.innerHTML=`<i class="ta-c" aria-hidden="true"><img src="${acU('noite')}" alt=""><img class="ta-l" src="${acU('mesa')}" alt=""><img class="ta-p" src="${acU(A[0])}" alt="" onerror="this.remove()"></i><div class="ta-t"><small>Conquista desbloqueada</small><b>${esc(n)}</b><span></span><em></em></div>`;if(!tCalm()&&!inLive())setTimeout(()=>{if(el.isConnected&&!document.hidden)snd('move')},1050)}
+ const k=r.length,sub=k?(k>1?`e mais ${k}`:`e ${r[0].replace(/^[^:]+: /,'')}`):`Conquista · ${A[2]}`,x=d.xp?`+${d.xp} XP`:'';
+ if(el.dataset.ach!==A[0]){el.dataset.ach=A[0];el.className='toast ta';el.innerHTML=`<div><b>${esc(n)}</b><span></span></div><em></em>`}
  el.querySelector('span').textContent=sub;const X=el.querySelector('em');if(X.textContent!==x)X.textContent=x;return true}
 function toastPut(el,d){const k=d.kind;if(k==='ach'&&achPut(el,d))return;delete el.dataset.ach;
  if(k==='info'){const[,ic,tn]=TICO.find(x=>x[0].test(d.title))||[0,'info',''];el.className='toast tu '+tn;el.innerHTML=`<i class="tu-i">${icon(ic)}</i><div><b>${esc(d.title)}</b>${d.sub?`<span>${esc(tCut(d.sub))}</span>`:''}</div>`;return}
@@ -6149,7 +6147,7 @@ function gxRw(title,sub,kind){if(kind==='info'||curView!=='jogar'||!PL.c||!PL.ov
 function gxRwPaint(){const el=document.getElementById('gxRw'),R=PL.rw;if(!el||!R||R.c!==PL.c)return;const L=lvlOf(S.xp),lo=need(L),w=need(L+1)-lo,to=Math.min(1,(S.xp-lo)/w),fr=Math.max(0,Math.min(to,(S.xp-R.xp-lo)/w));
  el.innerHTML=`${R.xp?`<div class="gr-x"><b>+${R.xp} XP</b><u><s style="--a:${fr.toFixed(3)};--b:${to.toFixed(3)}"></s></u><small>${R.it.length?`<span class="gr-i">${icon('check')}${esc(R.it.length>1?R.it.length+' conquistas':R.it[0].split(':')[0])}</span>`:''}Nível ${L}</small></div>`:''}${R.it.slice(0,2).map(t=>`<p>${icon('check')}<span>${esc(t)}</span></p>`).join('')}${R.it.length>2?`<p class="gr-m">e mais ${R.it.length-2}</p>`:''}`;el.classList.toggle('on',!!(R.xp||R.it.length));const xp=el.closest('.modal').querySelector('.ge-xp');if(xp)xp.innerHTML=R.xp?`<b>+${R.xp} XP</b>`:''}
 function toast(title,sub='',kind='xp'){if(window.__htOn)return;if(gxRw(String(title),String(sub||''),kind))return;const T=$('#toasts');if(!T)return;title=String(title);sub=String(sub||'');
- const out=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.add('tgo');el._b=setTimeout(()=>el.remove(),260)},life=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.remove('tgo');el._a=setTimeout(()=>out(el),el._d.kind==='info'?3000:el._d.kind==='ach'?5200:3900)};
+ const out=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.add('tgo');el._b=setTimeout(()=>el.remove(),260)},life=el=>{clearTimeout(el._a);clearTimeout(el._b);el.classList.remove('tgo');el._a=setTimeout(()=>out(el),el._d.kind==='info'?3000:3900)};
  const lt=T.lastElementChild,now=Date.now(),xpn=d=>d.kind==='xp'&&+((/^\+(\d+) XP$/.exec(d.title)||[])[1]||0);
  if(lt&&lt._d&&now-lt._t<1600&&!lt.classList.contains('tgo')){const a=lt._d;if((a.title+' '+a.sub).includes(title)&&(!sub||a.sub.includes(sub))){lt._t=now;life(lt);return}
   const R={ach:3,mission:2,info:1,xp:0},b={title,sub,kind},[m,o]=R[b.kind]>R[a.kind]?[b,a]:[a,b],x=(a.xp||0)+(m.kind!=='xp'&&m.kind!=='info'?xpn(o):0),ex=x&&xpn(o)?'':o.kind==='xp'?o.title:o.sub?`${o.title}: ${o.sub}`:o.title;
@@ -6410,7 +6408,7 @@ function dm(){const d=today();if(!S.dm||S.dm.d!==d||!S.dm.v2){const old=S.dm&&S.
  S.dm={d,ids,p,done,v2:1};save()}return S.dm}
 function prog(k,v=1,isMax=false){const D=dm();for(const id of D.ids){const m=MISS.find(x=>x.id===id);if(!m||m.k!==k||D.done[id])continue;D.p[id]=isMax?Math.max(D.p[id]||0,v):(D.p[id]||0)+v;if(D.p[id]>=m.n){D.done[id]=1;save();toast('Missão concluída',m.t,'mission');gainXP(50,'Missão diária')}}save()}
 const ACH=()=>[['b1','Primeiro brilhante','Faça um lance brilhante',S.cls.brilliant,1],['b10','Artista do sacrifício','10 lances brilhantes',S.cls.brilliant,10],['g25','Olho de águia','25 lances excelentes',S.cls.great,25],['an5','Analista','Analise 5 partidas suas',S.games.length,5],['p50','Tático','Resolva 50 puzzles',S.ps,50],['p500','Máquina tática','Resolva 500 puzzles',S.ps,500],['r1500','Rating 1500','Chegue a 1500 em puzzles',Math.round(S.pr),1500],['r2000','Rating 2000','Chegue a 2000 em puzzles',Math.round(S.pr),2000],['s10','Imparável','10 puzzles seguidos sem erro',S.pbest,10],['rush20','Velocista','20 pontos na Corrida',S.rush,20],['op5','Estudioso','Complete 5 aulas de abertura',S.opn,5],['w5','Vencedor','Vença 5 partidas contra bots',S.bot.w,5],['beat10','Caçador de bots','Vença 10 bots diferentes',Object.keys(S.beat).length,10],['hugo','Matador de gigantes','Vença o Mestre Hugo',S.beat.hugo?1:0,1],['cup1','Campeão','Vença uma copa',S.cups||0,1],['cup5','Dinastia','Vença 5 copas',S.cups||0,5],['d7','Disciplina','Treine 7 dias seguidos',streak(),7],['mg20','Gamer','Jogue 20 minigames',S.mgn,20],['lv5','Estrategista','Alcance o nível 7',lvlOf(S.xp),7],['lv11','Expert','Alcance o nível 11',lvlOf(S.xp),11]];
-function checkAch(){for(const [id,n,,v,g] of ACH()){if(!S.ach[id]&&v>=g){S.ach[id]=today();save();acPre(id).then(()=>toast('Conquista desbloqueada',n,'ach'));gainXP(30,'Conquista')}}}
+function checkAch(){for(const [id,n,,v,g] of ACH()){if(!S.ach[id]&&v>=g){S.ach[id]=today();save();setTimeout(()=>{toast('Conquista desbloqueada',n,'ach')},300);gainXP(30,'Conquista')}}}
 
 /* ---------- board ---------- */
 function parseFen(fen){const P={};fen.split(' ')[0].split('/').forEach((row,i)=>{let f=0;for(const ch of row){if(/\d/.test(ch))f+=+ch;else{P[FILES[f]+(8-i)]=(ch===ch.toUpperCase()?'w':'b')+ch.toUpperCase();f++}}});return P}
@@ -19541,21 +19539,12 @@ html:not(.noanim) #toasts .tr-p{animation:tPc .55s cubic-bezier(.2,1.3,.35,1) .0
 html:not(.noanim) .tr-b s{animation:tBar .8s cubic-bezier(.3,.7,.2,1) .2s backwards}html:not(.noanim) .tr-x{animation:tX .4s cubic-bezier(.2,1.6,.4,1) .3s backwards}
 html:not(.noanim) #toasts .tu-i svg *{animation:tDraw .5s ease-out .12s backwards}html:not(.noanim) .np-ic{animation:tX .4s cubic-bezier(.2,1.6,.4,1) .25s backwards}
 html body #toasts#toasts .toast.tm:not(.tgo){animation:none!important}
-/* conquista: luz apagada, a luminária acende, o prêmio cai e o nome aparece */
-html body #toasts#toasts .toast.ta{position:relative;display:flex;align-items:center;width:400px!important;max-width:100%;height:118px;padding:0 0 0 18px!important;border:0!important;border-radius:14px!important;overflow:hidden;background:#150e20!important;color:#fff3df;box-shadow:0 16px 38px -10px #000d!important}
-#toasts .ta-c{position:absolute;right:0;top:0;height:118px;aspect-ratio:1380/312}#toasts .ta-c img{position:absolute;right:0;top:0;height:100%;width:auto;display:block}
-#toasts .ta-c::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#150e20 34%,#150e20b0 52%,#150e2000 70%)}
-#toasts .ta-t{position:relative;z-index:1;width:calc(100% - 172px);min-width:0}
-#toasts .ta-t small{display:block;margin-bottom:3px;color:#ffc46b;font:600 12px/1.2 var(--font)}
-html body #toasts#toasts .ta b{display:block;color:#fff3df;font:800 27px/.98 "Big Shoulders",Oswald,sans-serif!important;letter-spacing:0;text-wrap:balance}
-html body #toasts#toasts .ta span{display:block;margin-top:4px;color:#cfc0cf;font:500 13px/1.25 var(--font)}
-#toasts .ta em{display:block;height:18px;margin-top:3px;color:#fff3df;font:800 15px/18px var(--font)}
-html:not(.noanim) #toasts .ta-l{animation:taLuz .62s linear .32s backwards}
-html:not(.noanim) #toasts .ta-p{transform-origin:62% 100%;animation:taCai .52s linear .78s backwards}
-html:not(.noanim) #toasts .ta-t{animation:taTxt .3s ease-out .5s backwards}html:not(.noanim) #toasts .ta em:not(:empty){transform-origin:0 50%;animation:taXp .42s cubic-bezier(.2,1.5,.4,1) 1.12s backwards}html:not(.noanim) #toasts .ta-c{animation:taBaque .26s ease-out 1.05s backwards}
-@keyframes taLuz{0%{opacity:0}12%{opacity:.75}24%{opacity:.12}40%{opacity:.12}52%{opacity:.9}64%{opacity:.6}100%{opacity:1}}
-@keyframes taCai{0%{opacity:0;transform:translateY(-105%);animation-timing-function:cubic-bezier(.5,0,.9,.6)}8%{opacity:1}52%{transform:none;animation-timing-function:ease-out}62%{transform:scale(1.04,.93);animation-timing-function:ease-in-out}80%{transform:translateY(-3%) scale(.99,1.015)}100%{transform:none}}
-@keyframes taTxt{from{opacity:0}}@keyframes taXp{from{opacity:0;transform:scale(.4)}}@keyframes taBaque{0%{transform:none}30%{transform:translateY(3px)}65%{transform:translateY(-1px)}}
+/* conquista: cor sólida, sem desenho */
+html body #toasts#toasts .toast.ta{display:flex;align-items:center;width:340px!important;max-width:100%;min-height:64px;padding:11px 18px!important;gap:16px!important;border:0!important;border-radius:10px!important;background:#efe6d6!important;color:#14201f;box-shadow:0 10px 26px -10px #000b!important}
+#toasts .ta div{flex:1;min-width:0}
+html body #toasts#toasts .ta b{display:block;color:#14201f;font:800 17px/1.2 var(--font)!important;letter-spacing:-.01em}html body #toasts#toasts .ta span{display:block;margin-top:2px;color:#4d5a58;font:500 13px/1.3 var(--font)}
+#toasts .ta em{flex:none;color:#14201f;font:800 15px/1 var(--font);white-space:nowrap}
+html:not(.noanim) #toasts .ta em:not(:empty){animation:taXp .25s ease-out backwards}@keyframes taXp{from{opacity:0;transform:translateX(8px)}}
 @media(max-width:980px){html body #toasts#toasts .toast.ta{width:100%!important}}
 @keyframes tIn{from{opacity:0;transform:translateY(-120%)}}@keyframes tOut{to{opacity:0;transform:translateY(-120%)}}
 @keyframes tPc{from{transform:translate(-90px,10px) rotate(-24deg)}}
