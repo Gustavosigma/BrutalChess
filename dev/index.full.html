@@ -14203,9 +14203,8 @@ const gvHtml=(quem,id='')=>`<div class="gv"${id&&' id="gv"'}><div class="gv-a"><
 function gvPaint(){const v=VD.st,M=document.getElementById('gvM');if(!v||v.wait||!v.ev)return;const m=document.querySelector('.modal.gom');
  if(m&&gvFill(m)&&M){M.innerHTML=(v.pts||[]).filter(p=>p.ply&&!(v.say&&p.ply===v.say.ply)).slice(0,3).map(p=>`<button type="button" data-gvp="${p.ply}">${ic(p.k,20)}<span>${p.h}</span>${icon('chevron-right')}</button>`).join('');fillIcons&&fillIcons(M)}
  if(v._pt)return;v._pt=1;try{gvPos();gvMarcas();gmEndPaint();layQ()}catch(e){}}
-/* painel do PC depois de fechar o resultado: a mesma curva e os mesmos lances */
-function gvPos(){const pl=document.getElementById('playLive'),pr=document.getElementById('postRow'),v=VD.st;let el=document.getElementById('gvPos');const on=pl&&pr&&PL.over&&PL.c&&v&&v.ev&&v.pgn===PL.pgn&&innerWidth>980;pl&&pl.classList.toggle('gvp',!!on);if(!on){el&&el.remove();return}
- if(el&&el._v===v)return;el&&el.remove();el=document.createElement('div');el.id='gvPos';el._v=v;const o=PL.net?(PL.net.opp||'Adversário'):(botById(PL.bot)||{}).n||'Adversário';el.innerHTML=gvHtml(esc(o.split(/[ ,]/)[0]));pr.before(el);gvFill(el);if(v.say)playCoach.say(v.say.h,PL.lastGO&&PL.lastGO.youWin?'h':'n',PL.lastGO&&PL.lastGO.youWin?'good':'info')}
+/* depois de fechar o resultado: o gráfico não se repete no painel, só o treinador comenta */
+let gvSaid=null;function gvPos(){const v=VD.st;if(!(PL.over&&PL.c&&v&&v.ev&&v.pgn===PL.pgn&&innerWidth>980)||gvSaid===v||!v.say)return;gvSaid=v;playCoach.say(v.say.h,PL.lastGO&&PL.lastGO.youWin?'h':'n',PL.lastGO&&PL.lastGO.youWin?'good':'info')}
 function gvIr(ply){const v=VD.st;if(!v)return;snd('click');document.querySelectorAll('.modalbg').forEach(m=>{if(m.querySelector('#goAn'))m.remove()});AN.pending={pgn:v.pgn,you:v.you,ply};location.hash='analise'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gvp]');if(b)gvIr(+b.dataset.gvp)});
 /* depois da partida, os lances que importam ganham o selo na faixa e na lista */
