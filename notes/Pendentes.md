@@ -372,3 +372,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [ ] 31/12 11:26 Dono: "dê mais vida ao site e o app": cores mais fortes e movimento em todas as telas, sem poluição nem peso (Jogar e conquista em outras threads).
 - [x] 31/12 11:28 Dono: Início sem harmonia: puzzle em outro lugar ou abrindo ao toque, mil vezes mais bonita; gráficos demais, inclusive em Suas partidas (outras telas: thread da poluição).
 - [x] 31/12 11:38 Dono: cores mais fortes = as cores do site mais intensas, não arco-íris.
+- [x] 31/12 Jogar no celular: voltar às cores de antes, um pouco mais fortes
