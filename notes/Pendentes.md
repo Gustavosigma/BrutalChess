@@ -375,3 +375,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 31/12 11:38 Dono: cores mais fortes = as cores do site mais intensas, não arco-íris.
 - [x] 31/12 Jogar no celular: voltar às cores de antes, um pouco mais fortes
 - [x] 31/12 Partida: gráfico do resultado não se repete depois de fechar a janela
+- [x] 31/12 12:39 Dono: cores padrão são preto, vermelho e laranja, azul raro (site todo); simplificar os quatro cards de baixo da Início, estranhos no PC. Esforço médio.

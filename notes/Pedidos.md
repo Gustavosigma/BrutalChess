@@ -646,3 +646,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 31/12: tirar gráfico repetido após o resultado (limpeza de gráficos) → feito.
 - 31/12 11:26 e 11:38 "dê mais vida", cores do site mais fortes: petróleo um pouco mais saturado em todas as telas (`tom()` no split.py, `--u-*`), listas entram em sequência (`mzEntra`). Entregue.
 - 31/12 11:49 gostou do card da frase; as quatro casas de baixo "não combinou nada": refeitas com as letras, as peças e o bloco dourado do card, em dois tons do petróleo, mais baixas (`hmCasas`, `hmPc`, `HMV`). Entregue.
+- 31/12 12:39 cores padrão preto, vermelho e laranja, azul raro: `tom()` do split.py (também nos estilos do app.js), `--u-*`, aba Jogar (`JGR`, `.c-*`), fundo dos bots (`BTOM`). Quatro cards da Início viraram atalhos simples (`hmCasas`). Entregue.
