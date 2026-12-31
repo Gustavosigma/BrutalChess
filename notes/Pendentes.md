@@ -367,3 +367,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 31/12 Jogar no celular: card do relógio menor, cartões de baixo à vista e em cores fortes
 - [x] 31/12 11:24 Dono: conquista sem personalidade e com cor fraca; quer fluida, menor e com símbolos. Virou pílula de cor forte: o símbolo surge num círculo e ela se abre.
 - [x] 31/12 11:39 Conquista: uma cor só, o vermelho do site, no lugar de uma cor por tema.
+- [x] 31/12 Jogar no celular: só as cores do site (nada de arco-íris)
