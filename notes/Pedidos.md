@@ -607,3 +607,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 22:38 "agora crie peças novas": Maré e Ametista (`dev/pecas2d/novos2.py`). Entregue.
 
 - 30/12 (22:36): ícones dos modos sem graça depois do PR 223; três xeques e peões ainda estranhos. Entregue: os 18 com pose e ação (rei com três flechas, peões se chocando), luz de cor em cada cartão, movimento próprio e curto por modo.
+- 31/12 Sons: avisos sem melodia, só gestos com madeira gravada (rei tombando na desistência e no mate); um som por fim de partida (`sndFim`); síntese removida do arcade, das variantes e do vídeo; conta, amigos, missões e posts sem som.
