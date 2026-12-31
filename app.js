@@ -1684,13 +1684,13 @@ function hmTilt(){const st=$('#v-inicio .hm-stage'),bd=$('#hxBoard');if(!st||!bd
 const hmYou=()=>S.avatar!=='custom'&&BCHD[S.avatar]?bcBotPortrait(S.avatar):S.avatar&&myAvHtml()||`<span class="hd-i">${esc((S.name||'V')[0].toUpperCase())}</span>`;
 /* frases sigma que circulam na internet: [frase, cor, peças].
    Marca antes da palavra: * gravada, # num bloco, ^ sobe, + cresce, - riscada, ! com eco, _ apagada.
-   Peças: 2 e 3 são menores, < caída, / se levantando, ^ no ar, % metade de cada cor. Cores: 0 ouro, 1 tijolo, 2 mar, 3 marfim */
+   Peças: 2 e 3 são menores, < caída, / se levantando, ^ no ar, % metade de cada cor. Cores: 0 petróleo, 1 tijolo, as duas do site */
 const HMSG={forte:[
-["A dor passa. O *orgulho fica",0,"wK"],["Faça o #difícil primeiro",1,"bP2 wN^"],["Não pare quando cansar. Pare quando #terminar",2,"wR"],["*Disciplina vence -motivação",3,"bN2< wR"],
-["Quem planta disciplina colhe ^liberdade",2,"wP3 wQ"],["Foco no processo. O *resultado vem",1,"wP3 wQ"],["Cair faz parte. ^Levantar é escolha",0,"wP/"],["Perder ensina. -Desistir #não",3,"wK/"],
-["Ninguém vai fazer *por *você",1,"wP"],["#1% melhor +todo +dia",2,"wP3 wN2 wQ"],["Um dia ou #dia #um. Você decide",0,"bP2 wP"],["Seus hábitos decidem onde você ^chega",3,"wP3 wR"],
-["Disciplina é o que transforma silêncio em *vitória",1,"wQ"],["Trabalhe em silêncio. Deixe o resultado fazer !barulho",0,"wB"],["Não explique. *Mostre",2,"wN"],["Eles riram. Agora perguntam #como",3,"bP3 bP3 wQ"],
-["Enquanto eles _dormem, você *treina",2,"bP2< wN"],["_Silêncio. Foco. +Evolução",0,"wP3 wB2 wQ"],["Menos -barulho, mais *resultado",1,"bK2< wN"],["_Feito _no _escuro, visto na *luz",3,"%K"]]};
+["A dor passa. O *orgulho fica",1,"wK"],["Faça o #difícil primeiro",0,"bP2 wN^"],["Não pare quando cansar. Pare quando #terminar",1,"wR"],["*Disciplina vence -motivação",0,"bN2< wR"],
+["Quem planta disciplina colhe ^liberdade",0,"wP3 wQ"],["Foco no processo. O *resultado vem",1,"wP3 wQ"],["Cair faz parte. ^Levantar é escolha",0,"wP/"],["Perder ensina. -Desistir #não",1,"wK/"],
+["Ninguém vai fazer *por *você",1,"wP"],["#1% melhor +todo +dia",0,"wP3 wN2 wQ"],["Um dia ou #dia #um. Você decide",1,"bP2 wP"],["Seus hábitos decidem onde você ^chega",0,"wP3 wR"],
+["Disciplina é o que transforma silêncio em *vitória",0,"wQ"],["Trabalhe em silêncio. Deixe o resultado fazer !barulho",1,"wB"],["Não explique. *Mostre",0,"wN"],["Eles riram. Agora perguntam #como",1,"bP3 bP3 wQ"],
+["Enquanto eles _dormem, você *treina",1,"bP2< wN"],["_Silêncio. Foco. +Evolução",0,"wP3 wB2 wQ"],["Menos -barulho, mais *resultado",1,"bK2< wN"],["_Feito _no _escuro, visto na *luz",0,"%K"]]};
 const HM={i:0,r:Math.random()<.4?1:2,at:0,sig:'',cur:null};
 function hmLostRun(r){let n=0;for(const h of S.botHist||[]){if(h.r!==r)break;n++}return n}
 /* grupos que valem agora: resultado da última partida, hora do dia e reserva */
