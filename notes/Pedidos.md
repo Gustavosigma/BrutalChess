@@ -625,3 +625,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 23:55 roleta de ícones no cálculo do resultado: entregue
 - 30/12 23:55 "notificação de conquista mais bonita e interessante": `achPut`, `mdlSvg`, `.toast.ta`. Entregue.
 - 30/12 23:53 "rei e rainha ruins, mais formato delas mesmo; bispo sem o corte": coroas clássicas com faixa vermelha, bispo ninja com bolinha no topo e sem corte. Entregue.
+- 31/12 Som: o botão do menu (`data-amb`) virou "Som de fundo" e cala música e ambiente (`fundoCala`/`fundoVolta`); desligar a música não traz o ambiente musical de volta (`ambFim`); alto-falante da aula e da revisão também cala o fundo; "sem som" para a música.
