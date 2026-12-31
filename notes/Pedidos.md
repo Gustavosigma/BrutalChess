@@ -632,7 +632,10 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 31/12 Som: o botão do menu (`data-amb`) virou "Som de fundo" e cala música e ambiente (`fundoCala`/`fundoVolta`); desligar a música não traz o ambiente musical de volta (`ambFim`); alto-falante da aula e da revisão também cala o fundo; "sem som" para a música.
 - 31/12: fim de partida: ícones passando na espera (sem texto/bolinhas); coordenadas numa cor só. Feito.
 - 31/12 03:36 "pega o antes e melhora, criando algo do zero": Início nova com tabuleiro vivo, fita das partidas, ficha marfim no menu, cores e letras novas em todas as telas, tabuleiro que voa entre telas; menos processador parado e nas trocas de tela. Entregue.
+- 31/12 (11:08): otimizar mais as partidas. Entregue: no PC, o lance aparece em cerca de um terço do tempo de antes.
 - 31/12: espera do resultado: ícones piscando (no lugar da esteira). Feito.
 - 31/12 11:08 "conquista mais minimalista, uma cor sólida": `achPut`, `.toast.ta`; arte da mesa apagada. Entregue.
 - 31/12 11:08 "tem que ser algo mais simples, mais minimalista, uma cor sólida": cartaz da Início em cor sólida, sem cenas, sem canvas. Entregue.
+- 31/12 (print): relógio menor e cores mais fortes nos cartões da aba Jogar → feito.
+- 31/12 11:24 "notificação mais fluida, não tão grande e com símbolos": `achPut`, `ACI`, `ACC`, `.toast.ta`. Entregue.
 - 31/12 11:22 a 11:28 Início refeita: cartaz em cor sólida com letras trabalhadas e peças que mudam com a frase; quatro casas (treino, modo do dia, última partida, missões); puzzle abre ao toque; sem gráficos. Entregue.

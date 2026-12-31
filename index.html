@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="caab00bcae"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="317756b88e"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -629,7 +629,7 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.025
 /* escolha de bots */
 .mux-c[data-tip]{overflow:visible}.mux-c[data-tip] img{border-radius:inherit}.mux-c[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);background:#0a1314f2;color:#fff;font:700 12px/1 var(--font);padding:6px 9px;border-radius:7px;white-space:nowrap;box-shadow:0 0 0 1px #ff7a1a55,0 6px 16px #0008;opacity:0;pointer-events:none;transition:opacity .14s,transform .14s;z-index:5}@media (hover:hover){.mux-c[data-tip]:hover::after{opacity:1;transform:translate(-50%,0)}}
 @keyframes cauP{50%{filter:drop-shadow(0 0 calc(var(--cau,0)*1.6px) rgb(255 122 26 / calc(var(--cau,0)/18)))}}@media not all{img[data-av=custom]{animation:none}}
-@media(min-width:981px){body[data-view=jogar] .play:has(#playSetup:not([hidden])){grid-template-columns:minmax(0,var(--bw)) minmax(320px,400px);justify-content:center}}
+@media(min-width:981px){body[data-view=jogar][data-hz~=setup] #v-jogar .play{grid-template-columns:minmax(0,var(--bw)) minmax(320px,400px);justify-content:center}}
 .bcats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin:-2px 0 12px}.bcats::-webkit-scrollbar{display:none}
 .bcats button{flex:none;border:0;background:none;color:var(--mut);font:700 14px/1 var(--font);padding:9px 12px;border-radius:8px;white-space:nowrap}
 .bcats button:hover{color:#fff;background:#ffffff08}.bcats button.on{color:#fff;background:#ffffff10;box-shadow:inset 0 -2px 0 var(--br)}
@@ -691,8 +691,8 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.025
 /* modo análise dentro da partida */
 #plAnBtn.on{background:#2a1712;border-color:#ff5a3a66;color:#ffb39f}
 @media (min-width:901px) and (hover:hover){#plNav #pvFirst,#plNav #pvPrev,#plNav #pvNext,#plNav #pvLast,#plNav .kbh{display:none!important}}
-#playLive:has(#postRow:not([hidden])) #plAnBtn{display:none!important}
-#playLive:has(#postRow:not([hidden])) #plNav:not(:has(> :not(#plAnBtn):not(#pvFirst):not(#pvPrev):not(#pvNext):not(#pvLast):not(.kbh))){display:none!important}
+#playLive#playLive[data-hz~=pos] #plAnBtn{display:none!important}
+#playLive#playLive[data-hz~=pos] #plNav:not(:has(> :not(#plAnBtn):not(#pvFirst):not(#pvPrev):not(#pvNext):not(#pvLast):not(.kbh))){display:none!important}
 #bMg.shooting{cursor:crosshair}.shootcv{position:absolute;inset:0;width:100%;height:100%;z-index:50;border-radius:inherit;touch-action:none}.bhole{position:absolute;width:12.5%;height:12.5%;pointer-events:none;z-index:9;background:radial-gradient(circle,#000 0 9%,#3a1a10 10% 16%,transparent 17%),radial-gradient(circle,#ffcf6b88 0,transparent 45%);animation:bhole .6s ease-out forwards}@keyframes bhole{0%{transform:scale(1.4);opacity:1}100%{transform:scale(1);opacity:0}}
 .xrow{animation:xin .35s var(--ease)}@keyframes xin{from{opacity:0;transform:translateY(-6px)}}
 .edwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
@@ -743,7 +743,7 @@ h1{font:800 clamp(28px,3.4vw,42px)/1.08 var(--wm)!important;letter-spacing:-.025
 @keyframes avbreath{0%,100%{transform:scale(1.1) translateY(0)}50%{transform:scale(1.12) translateY(-1.5%)}}
 @keyframes avbreath2{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(1.015)}}
 @media not all{.bcard .bimg img,.botstage .ava,.player .ava,.dmimg img{animation:none}}
-*:has(>img.myavimg){background:#0a1314!important;box-shadow:none!important;overflow:hidden}
+:where(span,a,button,[class*=av],[id*=Av]):has(>img.myavimg){background:#0a1314!important;box-shadow:none!important;overflow:hidden}
 html{scrollbar-color:#264044 #0a1314;scrollbar-width:thin}
 html::-webkit-scrollbar,body::-webkit-scrollbar,.moves::-webkit-scrollbar,.list::-webkit-scrollbar,#aiLog::-webkit-scrollbar{width:9px;height:9px}
 html::-webkit-scrollbar-track,body::-webkit-scrollbar-track,.moves::-webkit-scrollbar-track,.list::-webkit-scrollbar-track,#aiLog::-webkit-scrollbar-track{background:transparent}
@@ -4701,7 +4701,7 @@ img[data-av=custom]{animation:cauP 2.4s ease-in-out infinite;filter:drop-shadow(
  #anNav4 button{height:40px}
 }
 /* PC: tela de jogar (escolha de bot) cabe em 100vh, sem rolar a página; só a lista de bots rola */
-@media (min-width:1025px){html[data-hz~=montar][data-hz~=montar]:not(#_a) main,html[data-hz~=pz][data-hz~=pz]:not(#_a) main,html[data-hz~=learn]:not(#_a) main,html[data-hz~=aulas]:not(#_a) main:not(#_a):not(#_b):not(#_c){padding-bottom:0!important}#v-jogar.setup:not([hidden]),#v-puzzles:not([hidden]),.view:has(#learnRun:not([hidden])){padding-bottom:0!important}}
+@media (min-width:1025px){html[data-hz~=montar][data-hz~=montar]:not(#_a) main,html[data-hz~=pz][data-hz~=pz]:not(#_a) main,html[data-hz~=learn]:not(#_a) main,html[data-hz~=aulas]:not(#_a) main:not(#_a):not(#_b):not(#_c){padding-bottom:0!important}#v-jogar.setup:not([hidden]),#v-puzzles:not([hidden]),[id=v-aberturas]:has(#learnRun:not([hidden])){padding-bottom:0!important}}
 /* Bot Personalizado: foto cresce aos poucos com o nível (sem piscar); energia elétrica na parte cheia da barra */
 #botStage .mux-hero img[data-av=custom]{transform:scale(calc(.9 + var(--cau,0)/16*.14));transform-origin:50% 60%;transition:transform .35s cubic-bezier(.2,.8,.3,1)!important}
 #botStage .mux-hero .swap[data-av=custom]{animation:none}
@@ -7007,7 +7007,7 @@ html body.phub[data-view=jogar][data-hz~=setup]:not(#_a) main{padding-top:0!impo
 html body.phub #playSetup>#playHub#playHub#playHub{display:flex!important;flex-direction:column;gap:14px!important;width:100%;max-width:560px;height:auto!important;min-height:0!important;max-height:none!important;margin:0 auto!important;padding:0 0 30px!important;overflow:visible!important;box-sizing:border-box}
 }
 #playHub>section{flex:none}
-.jg-sc{--k:1;position:relative;height:calc(250px*var(--k));margin:0 calc(-1*var(--gut,16px));overflow:hidden;contain:paint;background:var(--r0);transition:background-color .4s}
+.jg-sc{--k:.64;position:relative;height:calc(250px*var(--k));margin:0 calc(-1*var(--gut,16px));overflow:hidden;contain:paint;background:var(--r0);transition:background-color .4s}
 #playHub .jg-sc h2{position:absolute;left:var(--gut,16px);top:14px;margin:0!important;padding:0!important;border:0!important;font:700 24px/1.1 var(--wm)!important;letter-spacing:-.02em;color:#fff!important}
 .jg-cn{position:absolute;inset:0}
 .jg-st{position:absolute;left:50%;top:0;width:360px;height:250px;margin-left:-180px;transform:scale(var(--k));transform-origin:50% 0}
@@ -7027,22 +7027,22 @@ html body.phub #playSetup>#playHub#playHub#playHub{display:flex!important;flex-d
 .jg-tc .on{background:#f7f2e9;color:#152426}.jg-tc .on small{color:#5f564a}
 #playHub #phGo{display:block;width:100%;height:54px;margin-top:13px;border:0;border-radius:13px;background:var(--ac-pri,#d4451f);box-shadow:0 4px 0 #962d10;color:#fff;font:700 19px/1 var(--font);cursor:pointer;transition:transform .1s,box-shadow .1s}#playHub #phGo:active{transform:translateY(3px);box-shadow:0 1px 0 #962d10}
 .jg-g{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:6px;padding-bottom:20px}
-.jg-c{position:relative;display:block;height:140px;padding:0;border:0;border-radius:14px;overflow:hidden;isolation:isolate;background:#1b2d2f;box-shadow:0 4px 0 #111e1f;color:#fff;text-align:left;cursor:pointer;transition:transform .12s,box-shadow .12s}
-.jg-c.w{grid-column:1/-1;height:116px}.jg-c:active{transform:translateY(3px);box-shadow:0 1px 0 #111e1f}
+.jg-c{position:relative;display:block;height:114px;padding:0;border:0;border-radius:14px;overflow:hidden;isolation:isolate;background:#1b2d2f;box-shadow:0 4px 0 #111e1f;color:#fff;text-align:left;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.jg-c.w{grid-column:1/-1;height:100px}.jg-c:active{transform:translateY(3px);box-shadow:0 1px 0 #111e1f}
 .jg-x{position:absolute;left:14px;top:12px;right:10px;z-index:3;pointer-events:none}.jg-x b{display:block;font:700 16.5px/1.15 var(--wm);letter-spacing:-.01em}.jg-x small{display:block;margin-top:3px;font:600 12.5px/1.3 var(--font);color:#afbab8}
 /* um tom sóbrio por modo, para os cartões não serem todos iguais */
-.c-bots{background:#33666d;box-shadow:0 4px 0 #224347}.c-fr{background:#1d3a35;box-shadow:0 4px 0 #11241f}.c-link{background:#24474c;box-shadow:0 4px 0 #162b2e}.c-x960{background:#4a281f;box-shadow:0 4px 0 #2e1711}.c-tor{background:#45351a;box-shadow:0 4px 0 #2a200e}.c-arena{background:#273a3d;box-shadow:0 4px 0 #172324}.jg-x small,.jg-nm small{color:#c7cfce!important}
+.c-bots{background:#1d66c9;box-shadow:0 4px 0 #11427f}.c-fr{background:#168043;box-shadow:0 4px 0 #0b4f28}.c-link{background:#0a7b8c;box-shadow:0 4px 0 #054b56}.c-x960{background:#b52f4c;box-shadow:0 4px 0 #741a2e}.c-tor{background:#a86a04;box-shadow:0 4px 0 #6b4202}.c-arena{background:#9a4a1c;box-shadow:0 4px 0 #5f2b0c}.jg-x small,.jg-nm small{color:#ffffffe0!important}
 .jg-all{position:absolute;inset:0;z-index:0;border:0;background:none;cursor:pointer}
 /* um objeto por cartão, sempre no mesmo canto */
-.jg-o{position:absolute;right:16px;bottom:12px;width:56px;pointer-events:none}.jg-o svg{display:block;width:100%;height:auto;overflow:visible}
-.c-link .jg-o{width:84px;bottom:10px}.c-arena .jg-o{width:96px;bottom:14px}
+.jg-o{position:absolute;right:10px;bottom:6px;width:38px;pointer-events:none}.jg-o svg{display:block;width:100%;height:auto;overflow:visible}
+.c-link .jg-o{width:58px;bottom:6px}.c-arena .jg-o{width:80px;bottom:10px}
 .jr-f{display:block;transform-origin:50% 92%}
-.jg-t{position:absolute;inset:0;z-index:2;--w:min(108px,29.5vw);pointer-events:none}.jg-t>*{position:absolute}
+.jg-t{position:absolute;inset:0;z-index:2;--w:min(94px,26vw);pointer-events:none}.jg-t>*{position:absolute}
 .jg-r{right:0;bottom:0;width:calc(var(--w)*.84);height:calc(var(--w)*.84);padding:0;border:0;overflow:hidden;background:none;cursor:pointer;pointer-events:auto}.jg-r.f{z-index:2;width:var(--w);height:var(--w)}
 .t3 .jg-r{right:6px}.t3 .f{right:calc(var(--w)*.48)}.t3 .jg-r:first-child{right:calc(var(--w)*1.12)}
 .t2 .jg-r{right:calc(var(--w)*.86)}.t2 .f{right:12px}.t1 .f{right:26px}
 html body #playHub .jg-r img{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;object-fit:contain!important;object-position:50% 100%!important}
-.jg-nm{left:14px;bottom:13px;color:#fff}.jg-nm b{display:block;font:700 13.5px/1.1 var(--font)}.jg-nm small{display:block;margin-top:4px;font:600 12.5px/1 var(--font);color:#afbab8;font-variant-numeric:tabular-nums}
+.jg-nm{left:14px;bottom:10px;color:#fff}.jg-nm b{display:block;font:700 13.5px/1.1 var(--font)}.jg-nm small{display:block;margin-top:4px;font:600 12.5px/1 var(--font);color:#afbab8;font-variant-numeric:tabular-nums}
 .jg-ab{position:absolute;right:var(--gut,16px);top:16px;margin:0;text-align:right;color:#fff}.jg-ab b{display:block;font:600 13px/1.2 var(--font);opacity:.82}.jg-ab span{display:block;margin-top:3px;font:700 14px/1.2 var(--font);font-variant-numeric:tabular-nums}
 /* movimento */
 @media(min-width:0px){
@@ -7461,13 +7461,20 @@ html:not(.noanim) #toasts .tr-p{animation:tPc .55s cubic-bezier(.2,1.3,.35,1) .0
 html:not(.noanim) .tr-b s{animation:tBar .8s cubic-bezier(.3,.7,.2,1) .2s backwards}html:not(.noanim) .tr-x{animation:tX .4s cubic-bezier(.2,1.6,.4,1) .3s backwards}
 html:not(.noanim) #toasts .tu-i svg *{animation:tDraw .5s ease-out .12s backwards}html:not(.noanim) .np-ic{animation:tX .4s cubic-bezier(.2,1.6,.4,1) .25s backwards}
 html body #toasts#toasts .toast.tm:not(.tgo){animation:none!important}
-/* conquista: cor sólida, sem desenho */
-html body #toasts#toasts .toast.ta{display:flex;align-items:center;width:340px!important;max-width:100%;min-height:64px;padding:11px 18px!important;gap:16px!important;border:0!important;border-radius:10px!important;background:#efe6d6!important;color:#122022;box-shadow:0 10px 26px -10px #000b!important}
-#toasts .ta div{flex:1;min-width:0}
-html body #toasts#toasts .ta b{display:block;color:#122022;font:800 17px/1.2 var(--font)!important;letter-spacing:-.01em}html body #toasts#toasts .ta span{display:block;margin-top:2px;color:#4d5a58;font:500 13px/1.3 var(--font)}
-#toasts .ta em{flex:none;color:#122022;font:800 15px/1 var(--font);white-space:nowrap}
-html:not(.noanim) #toasts .ta em:not(:empty){animation:taXp .25s ease-out backwards}@keyframes taXp{from{opacity:0;transform:translateX(8px)}}
-@media(max-width:980px){html body #toasts#toasts .toast.ta{width:100%!important}}
+/* conquista: pílula de cor forte com símbolo */
+html body #toasts#toasts .toast.ta{display:flex;align-items:center;width:max-content!important;min-width:0;max-width:min(calc(100vw - 24px),340px);height:54px;min-height:0;padding:0 20px 0 0!important;gap:0!important;border:0!important;border-radius:27px!important;background:var(--ac)!important;color:#fff;box-shadow:none!important}
+#toasts .ta i{flex:none;display:grid;place-items:center;width:54px;height:54px}#toasts .ta i svg{width:32px;height:32px;fill:#fff}
+#toasts .ta div{min-width:0}
+html body #toasts#toasts .ta span{display:block;margin:0;color:#fff;font:600 11.5px/1.2 var(--font)}html body #toasts#toasts .ta b{display:block;color:#fff;font:800 16px/1.2 var(--font)!important;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toasts .ta em{flex:none;margin-left:16px;color:#fff;font:800 15px/1 var(--font);white-space:nowrap}#toasts .ta em:empty{display:none}
+html:not(.noanim) body #toasts#toasts .toast.ta.ta{animation:taAbre .92s linear both!important}
+html:not(.noanim) body #toasts#toasts .toast.ta.ta.tgo{animation:taFecha .26s cubic-bezier(.5,0,.8,.4) both!important}
+html:not(.noanim) #toasts .ta i svg{animation:taSim .8s cubic-bezier(.3,1.5,.4,1) .06s backwards}
+html:not(.noanim) #toasts .ta :is(div,em){animation:taTx .34s cubic-bezier(.2,.8,.3,1) .56s backwards}
+@keyframes taAbre{0%{clip-path:inset(27px calc(100% - 27px) 27px 27px round 27px);transform:translateX(calc(50% - 27px));animation-timing-function:cubic-bezier(.2,1.4,.4,1)}36%{clip-path:inset(0 calc(100% - 54px) 0 0 round 27px);transform:translateX(calc(50% - 27px));animation-timing-function:linear}44%{clip-path:inset(0 calc(100% - 54px) 0 0 round 27px);transform:translateX(calc(50% - 27px));animation-timing-function:cubic-bezier(.3,0,.1,1)}100%{clip-path:inset(0 0 0 0 round 27px);transform:none}}
+@keyframes taFecha{0%{clip-path:inset(0 0 0 0 round 27px);transform:none}70%{clip-path:inset(0 calc(100% - 54px) 0 0 round 27px);transform:translateX(calc(50% - 27px));opacity:1}100%{clip-path:inset(0 calc(100% - 54px) 0 0 round 27px);transform:translateX(calc(50% - 27px)) scale(.3);opacity:0}}
+@media(max-width:340px){html body #toasts#toasts .ta b{font-size:15px!important}}
+@keyframes taSim{0%{transform:scale(.2) rotate(-50deg)}55%{transform:none}}@keyframes taTx{from{opacity:0;transform:translateX(-12px)}}
 @keyframes tIn{from{opacity:0;transform:translateY(-120%)}}@keyframes tOut{to{opacity:0;transform:translateY(-120%)}}
 @keyframes tPc{from{transform:translate(-90px,10px) rotate(-24deg)}}
 @keyframes tBar{from{transform:scaleX(var(--a))}}@keyframes tX{from{opacity:0;transform:scale(.3)}}@keyframes tDraw{from{stroke-dasharray:64;stroke-dashoffset:64}to{stroke-dasharray:64;stroke-dashoffset:0}}
@@ -7870,9 +7877,9 @@ html body .modal.ge.gom{border-top:3px solid #929f9d;min-height:0!important}html
 /* PC baixo: a linha do jogador não fica cortada atrás do resultado; o pior lance aparece só na linha própria */
 #plBot.ge-tp{visibility:hidden}
 @media(min-width:981px) and (max-height:800px){
- body:not(.ge-dk) #playLive:has(>#gvPos) #playCoach#playCoach#playCoach#playCoach#playCoach#playCoach{flex:none!important;height:auto!important;min-height:0!important}
- #playLive:has(>#gvPos) #playCoach#playCoach#playCoach#playCoach#playCoach#playCoach .cb{background:none!important;padding:0!important;align-self:center}#playLive:has(>#gvPos) #playCoach#playCoach#playCoach#playCoach#playCoach#playCoach .who{display:none!important}
- #playLive:has(>#gvPos) #playCoach#playCoach#playCoach#playCoach#playCoach#playCoach .fen{width:52px!important;height:52px!important}
+ body:not(.ge-dk) #playLive:is(.gvp,#_a) #playCoach#playCoach#playCoach#playCoach#playCoach#playCoach{flex:none!important;height:auto!important;min-height:0!important}
+ #playLive:is(.gvp,#_a) #playCoach#playCoach#playCoach#playCoach#playCoach#playCoach .cb{background:none!important;padding:0!important;align-self:center}#playLive:is(.gvp,#_a) #playCoach#playCoach#playCoach#playCoach#playCoach#playCoach .who{display:none!important}
+ #playLive:is(.gvp,#_a) #playCoach#playCoach#playCoach#playCoach#playCoach#playCoach .fen{width:52px!important;height:52px!important}
 }@media(min-width:981px){.modal.ge:has(.gv-m button) .gv-rm{display:none}}
 @keyframes geMb{from{opacity:0;transform:translateY(14px)}}
 </style>
@@ -8052,7 +8059,7 @@ html body #v-jogar .player .bf-p>.botface,html body:not(#_a) #v-jogar .player .b
  html body.cockpit[data-lay=game] #v-jogar .lockplay>.side{grid-area:2/2/3/3;height:auto!important;min-height:0;padding:0 16px!important;border:0!important;border-radius:0!important;background:none!important;overflow:hidden!important}
  html body.cockpit[data-lay=game] #v-jogar #plTop{grid-area:1/2/2/3}html body.cockpit[data-lay=game] #v-jogar #plBot{grid-area:3/2/4/3}
  html body.cockpit[data-lay=game] #v-jogar #playMoves{-webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px)}
- html body.cockpit[data-lay=game] #v-jogar #playLive:has(#postRow:not([hidden]))>#plInfo{display:none!important}
+ html body.cockpit[data-lay=game] #v-jogar #playLive#playLive[data-hz~=pos]>#plInfo{display:none!important}
  /* resultado: ocupa o miolo do painel, entre os dois jogadores */
  html body.cockpit[data-lay=game] .modal.gom.ge-in{display:flex;flex-direction:column;border:0!important;border-radius:0!important;box-shadow:none!important;background:#111d1e!important}html body.cockpit[data-lay=game] .modal.gom.ge-in .gx-b{margin-top:auto}
  body.cockpit[data-lay=game].ge-dk #playLive{visibility:hidden}html body.cockpit[data-lay=game].ge-dk #v-jogar .play>.side{padding-top:0!important}
@@ -8263,7 +8270,7 @@ html body #puxFoot .mux-k i.rk{position:relative;width:32px;height:32px;border-r
  /* abertura do minigame: cabe inteira, sem rolar dentro do tabuleiro */
  #mgOver.overlay{bottom:auto;height:auto;min-height:100%;overflow:visible}
  /* fim de partida: o aviso de conquista não cobre o resultado */
- html body[data-view=jogar]:has(.modal.gom) #toasts#toasts#toasts#toasts{top:auto!important;bottom:16px!important}
+ html body[data-view=jogar][data-hz~=fim][data-hz~=fim] #toasts#toasts#toasts#toasts{top:auto!important;bottom:16px!important}
  /* Início: sem buraco quando ainda não há gráfico */
  #v-inicio .ev-g:has(>.ev-v){height:auto!important;margin-top:4px}
  /* Puzzles: rótulos dentro dos botões; botão sozinho ocupa a linha */
@@ -8615,7 +8622,7 @@ html body.cockpit[data-lay=an] #anRun#anRun #anTabs button.on{background:var(--u
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=e9c4ae23"></script>
+<script src="app.js?v=22fbfe6e"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
