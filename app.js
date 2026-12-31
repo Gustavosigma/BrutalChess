@@ -10070,7 +10070,7 @@ const jgOk=()=>JG.box&&JG.box.isConnected&&document.body.classList.contains('phu
 function jgLance(){clearTimeout(JG.t);if(!jgOk())return jgPara();if(document.hidden||!JG.vis){JG.t=setTimeout(jgLance,700);return}
  const l=JG.vez,L=jgLinha()[1].split(' '),R=JGR[JG.m]||JGR[10],tk=JG.m+'/'+JG.a+'/'+JG.n;if(JG.n>=L.length){JG.a++;return jgTempo(JG.m,JG.i)}
  jgPoe(l,jgLet(L[JG.n]),1,()=>{if(!jgOk()||tk!==JG.m+'/'+JG.a+'/'+JG.n)return;JG.n++;JG.s[l]+=JG.i*1000;JG.vez=1-l;JG.box.dataset.vez=JG.vez;jgMos();jgLeg();JG.t=setTimeout(jgLance,JG.n>=L.length?R[6]+1500:l?R[6]:R[5])})}
-function jgFit(){const b=JG.box;if(b&&b.isConnected&&b.clientWidth)b.style.setProperty('--k',Math.min(1.3,b.clientWidth/360))}
+function jgFit(){const b=JG.box;if(b&&b.isConnected&&b.clientWidth)b.style.setProperty('--k',Math.min(.64,b.clientWidth/360*.64))}
 addEventListener('resize',jgFit);
 /* cartões: um movimento por vez, com pausa, entre os que estão à vista; os bots se revezam com os objetos */
 const JGV=new Set;let jgVt=0,jgVi=-1;
