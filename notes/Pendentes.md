@@ -374,3 +374,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 31/12 11:28 Dono: Início sem harmonia: puzzle em outro lugar ou abrindo ao toque, mil vezes mais bonita; gráficos demais, inclusive em Suas partidas (outras telas: thread da poluição).
 - [x] 31/12 11:38 Dono: cores mais fortes = as cores do site mais intensas, não arco-íris.
 - [x] 31/12 Jogar no celular: voltar às cores de antes, um pouco mais fortes
+- [x] 31/12 Partida: gráfico do resultado não se repete depois de fechar a janela
