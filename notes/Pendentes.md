@@ -363,3 +363,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - 31/12: espera do resultado: ícones piscando (no lugar da esteira). Feito.
 - [x] 31/12 11:08 Dono: conquista com luminária horrorosa; quer simples, minimalista, cor sólida. Virou um bloco marfim com nome e XP.
 - [x] 31/12 11:08 Dono: cartaz sem ilustração ("massinha"), mais simples e minimalista, cor sólida. Cenas apagadas; cartaz em petróleo só com a frase.
+- [x] 31/12 Jogar no celular: card do relógio menor, cartões de baixo à vista e em cores fortes
