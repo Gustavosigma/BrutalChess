@@ -343,3 +343,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 31/12: peça flutuando ao tocar na vez do rival corrigida; arraste usa a posição mais nova do ponteiro; balanço em mola.
 - [x] 30/12 Dono: carregamento refeito, tabuleiro de madeira em perspectiva com capturas; mesma cena na análise.
 - [x] 30/12 22:48 Maré e Ametista aprovados; três estilos bem diferentes: Samurai, Fantasmas e Meia-luz (simples)
+- [x] 30/12 23:02 Samurai (rei, dama, bispo) e Fantasmas (bispo, torre, rei) refeitos; 5 agentes avaliam e votam; Meia-luz fica
