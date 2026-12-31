@@ -348,3 +348,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 22:59 Dono: tabuleiro de madeira feio e com cara de IA; 5 agentes. Abertura de frente com a moldura do app e o fim da Partida da Ópera; análise com lance da vez e gráfico de vantagem.
 - [x] 31/12 Análise: resumo sem poluição (cada lado identificado, momentos em lista), lances por extenso, brilhante passo a passo com "Ver no tabuleiro" e áudio do brilhante com qualquer treinador.
 - [x] 30/12 23:02 Samurai (rei, dama, bispo) e Fantasmas (bispo, torre, rei) refeitos; 5 agentes avaliam e votam; Meia-luz fica
+- [x] 30/12 23:31 Dono: abertura sem tabuleiro, tela de carregamento de verdade: peças em onda, nome e barra.
