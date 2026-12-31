@@ -1,0 +1,39 @@
+/* Bugs da caça de 30/12 (celular, PC e regras). python3 -m http.server 8080 na raiz e node tests/geral/caca.js */
+const {chromium}=require('playwright');const BASE=process.env.BASE||'http://localhost:8080';let falhas=0;
+const ok=(n,p,x='')=>{if(!p)falhas++;console.log((p?'PASS ':'FAIL ')+n+(p?'':' → '+x))};
+(async()=>{const b=await chromium.launch();
+ const abre=async(w,h,mob,hash)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:!!mob,isMobile:!!mob,serviceWorkers:'block'});
+  await c.addInitScript(()=>{if(!localStorage.brutalchess2)localStorage.brutalchess2=JSON.stringify({acct:1,tour:1,onb:1,name:'Teste'})});
+  const p=await c.newPage();p.erros=[];p.on('pageerror',e=>p.erros.push(String(e)));await p.goto(BASE+'/#'+hash);await p.waitForTimeout(2500);p.ev=x=>p.evaluate(x=>window.__ev(x),x);return p};
+ const T=[
+ async()=>{const p=await abre(1366,640,0,'jogar'),ev=p.ev;
+  await ev("botPick=async()=>{await sleep(300);return 'e7e5'};PL.tc=60;startGame(false,null,'lia','w');playMove({from:'e2',to:'e4'});plAnToggle(true)");await p.waitForTimeout(1500);
+  const t0=await ev('PL.t.b');await p.waitForTimeout(700);ok('relógio do bot parado na análise',await ev('PL.t.b')===t0);await ev('plAnToggle(false)');await p.waitForTimeout(1800);ok('bot responde ao voltar',await ev("PL.c.history().join(' ')")==='e4 e5',await ev("PL.c.history().join(' ')"));
+  await ev("location.hash='puzzles'");await p.waitForTimeout(1500);
+  await ev("PS.rev={L:[{fen:'4k3/8/8/8/8/8/4P3/4K3 w - - 0 1'}]};PS.side='w';document.querySelector('#pzToMate').onclick()");await p.waitForTimeout(400);ok('puzzle não apaga a partida',await ev("PL.c.history().length")===2&&await ev('curView')==='jogar');
+  await ev("PL.color='w';gameOver('resign')");await p.waitForTimeout(300);await ev('goAgain()');ok('revanche troca de lado sem mudar a escolha',await ev("PL.you+PL.color")==='bw',await ev("PL.you+PL.color"));
+  await ev("botPick=async B=>{await sleep(B.id==='lia'?500:1500);return B.id==='lia'?'a2a3':'d2d4'};PL.tc=0;startGame(false,null,'lia','b')");await p.waitForTimeout(100);await ev("startGame(false,null,'turbo','b')");await p.waitForTimeout(3000);ok('resposta do bot antigo não entra na nova',await ev("PL.c.history()[0]")==='d4',await ev("PL.c.history()[0]"));
+  ok('PGN com ;',await ev("loadGame('1. e4 ; comentario\\n e5 2. Nf3 Nc6').history().length")===4);
+  ok('sem erro JS (PC)',!p.erros.length,p.erros.join())},
+ async()=>{const p=await abre(1366,640,0,'jogar'),ev=p.ev;
+  await ev("aiToggle()");await p.keyboard.press('Escape');ok('Esc fecha o Fenrir',!await p.$('#aiBox'));
+  await ev("location.hash='perfil'");await p.waitForTimeout(500);await ev("location.hash='jogar'");await p.waitForTimeout(500);await p.evaluate(()=>socDw());await p.goBack();await p.waitForTimeout(500);ok('gaveta Amigos fecha ao Voltar',!await p.$('.sc-dw'));
+  await ev("location.hash='jogar'");await p.waitForTimeout(400);await ev("PL.color='w';VAR.bot('pato')");await p.waitForTimeout(2500);await ev("playMove({from:'e2',to:'e4'})");await p.waitForTimeout(400);const y=await p.evaluate(()=>{const e=document.querySelector('.vaPd');return e?e.getBoundingClientRect().bottom:9999});ok('aviso do pato dentro da tela',y<=640,y);
+  await p.screenshot({path:'/tmp/caca-pato.png'})},
+ async()=>{const p=await abre(1100,700,0,'puzzles'),ev=p.ev;await p.waitForTimeout(1500);
+  await ev("(async()=>{PS.force=await potdId();PS.isPotd=true;PS.mode='rated';await pzNext()})()").catch(()=>{});await p.waitForTimeout(1500);
+  const r0=await ev('S.pr');await ev('pzRate(0)');const r1=await ev('S.pr');await ev('PS.isPotd=true;pzRate(1)');ok('puzzle do dia vale rating uma vez',r1<r0&&await ev('S.pr')===r1);
+  await ev("PS.isPotd=false;PS.hist=[];pzNext()");await p.waitForTimeout(1500);const id0=await ev('PS.id');await ev("PS.done=true;pzNext()");await p.waitForTimeout(1500);const id=await ev('PS.id');await ev("document.querySelector('#pzPrev').onclick()");await p.waitForTimeout(500);const m=await ev('PS.id');await ev("document.querySelector('#pzNext').onclick()");await p.waitForTimeout(1500);ok('Anterior e Próximo voltam ao mesmo puzzle',m===id0&&id!==id0&&await ev('PS.id')===id,[id0,id,m,await ev('PS.id')].join())},
+ async()=>{const p=await abre(1100,700,0,'inicio'),q=await p.context().newPage();await q.goto(BASE);await q.waitForTimeout(2500);
+  await p.evaluate(()=>window.__ev('S.xp=777;save()'));await q.waitForTimeout(400);await q.close({runBeforeUnload:false});ok('outra aba não apaga o progresso',await p.evaluate(()=>JSON.parse(localStorage.brutalchess2).xp)===777)},
+ async()=>{const p=await abre(1366,640,0,'torneios'),ev=p.ev;const cria=await p.evaluate(()=>{const e=[...document.querySelectorAll('button')].find(e=>/Criar copa/i.test(e.textContent)&&e.offsetParent);e&&e.click();return !!e});await p.waitForTimeout(800);
+  if(!await ev('!!S.cup'))await p.evaluate(()=>{const e=[...document.querySelectorAll('.modalbg button')].find(e=>/Criar|Começar/i.test(e.textContent));e&&e.click()});await p.waitForTimeout(800);
+  if(!await ev('!!S.cup'))return ok('copa criada',false,'botão '+cria);await ev('cupPlayNext()');await p.waitForTimeout(1200);
+  await ev("if(PL.c.turn()===PL.you){const m=PL.c.moves({verbose:true})[0];playMove(m)}");await p.waitForTimeout(2500);const c=await ev("PL.c.history()[0]");await ev("location.hash='torneios'");await p.waitForTimeout(400);await ev('cupPlayNext()');await p.waitForTimeout(600);ok('copa continua a mesma partida',!!c&&await ev("PL.c.history()[0]")===c)},
+ async()=>{const p=await abre(950,640,0,'jogar'),ev=p.ev;await ev("startGame(false,null,'lia','w')");await p.waitForTimeout(1500);const r=await p.evaluate(()=>[document.querySelector('#playLive').getBoundingClientRect().top,document.documentElement.scrollHeight]);ok('950 px: painel ao lado',r[0]<200&&r[1]<=660,r.join());await p.screenshot({path:'/tmp/caca-950.png'});
+  await ev("location.hash='puzzles'");await p.waitForTimeout(1500);ok('950 px: menu aparece nos puzzles',await p.evaluate(()=>!!document.elementFromPoint(60,100)?.closest('aside,#rail')));await p.screenshot({path:'/tmp/caca-950pz.png'})},
+ async()=>{const p=await abre(711,360,1,'jogar'),ev=p.ev;await ev("startGame(false,null,'lia','w');playMove({from:'e2',to:'e4'})");await p.waitForTimeout(2000);await p.screenshot({path:'/tmp/caca-deitado.png'});const s=await p.evaluate(()=>{const r=document.querySelector('#gmSai').getBoundingClientRect(),x=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2),B=document.querySelector('#plBot .av,#plBot img,#plBot')?.getBoundingClientRect();return[r.width>=40&&!!x?.closest('#gmSai'),B?.bottom]});ok('deitado: botão de sair',s[0]);ok('deitado: jogador inteiro',s[1]<=360,s[1]);await p.tap('#gmSai');await p.waitForTimeout(400);ok('deitado: sai da partida',await ev('curView')==='inicio')},
+ async()=>{const p=await abre(360,711,1,'inicio'),ev=p.ev;await ev("location.hash='analise'");await p.waitForTimeout(800);await p.fill('#pgnIn','lixo que não é pgn');await p.tap('#anGo');await p.waitForTimeout(300);ok('erro da análise aparece uma vez',await p.evaluate(()=>document.querySelector('#anDet').hidden&&!!document.querySelector('#anErr').textContent));
+  await p.fill('#pgnIn','1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 *');await p.tap('#anGo');await p.waitForSelector('#avBack',{state:'visible',timeout:40000});await p.waitForTimeout(500);await p.goBack();await p.waitForTimeout(1200);const va=await p.evaluate(()=>[location.hash,window.__ev('curView'),document.querySelector('#anInput').hidden].join());ok('Voltar na análise fica na análise',va==='#analise,analise,false',va);ok('sem erro JS (celular)',!p.erros.length,p.erros.join())}];
+ await Promise.all([0,1,2,3].map(async()=>{while(T.length){const f=T.shift();try{await f()}catch(e){ok('cenário',false,String(e).slice(0,300))}}}));
+ await b.close();process.exit(falhas?1:0)})();
