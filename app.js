@@ -537,7 +537,7 @@ var FENX=(()=>{
 
 function fenTalk(img,html){return;clearInterval(img._talk);img._talk=null;const base=img._base||img.src;if(base!==MASCOT.n)return;const L=Math.min(3200,500+String(html).replace(/<[^>]+>/g,'').length*38);const seq=[MASCOT.k1,MASCOT.k2,MASCOT.k1,base,MASCOT.k1,MASCOT.k2,base,base];let i=0;const t0=performance.now();
  img._talk=setInterval(()=>{if(performance.now()-t0>L||img._base!==base){clearInterval(img._talk);img._talk=null;img.src=img._base||base;return}img.src=seq[i++%seq.length]},140)}
-function coachHTML(value){const t=document.createElement('template');t.innerHTML=String(value==null?'':value).slice(0,5000);const ok=new Set(['B','STRONG','I','EM','BR','SPAN','SMALL','DIV']),drop=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','MATH','TEMPLATE']);const walk=root=>{for(const n of [...root.childNodes]){if(n.nodeType!==1)continue;if(drop.has(n.tagName)){n.remove();continue}if(!ok.has(n.tagName)){n.replaceWith(...n.childNodes);continue}const cl=[...n.classList].filter(c=>/^(rv[a-z]+|mut)$/.test(c)),pc=/^[wb][KQRBN]$/.test(n.dataset.p||'')?n.dataset.p:'';if(pc)cl.push('fg');for(const a of [...n.attributes])n.removeAttribute(a.name);if(cl.length)n.className=cl.join(' ');if(pc)n.dataset.p=pc;walk(n)}};walk(t.content);return t.innerHTML}
+function coachHTML(value){const t=document.createElement('template');t.innerHTML=String(value==null?'':value).slice(0,5000);const ok=new Set(['B','STRONG','I','EM','BR','SPAN','SMALL','DIV','OL','LI','BUTTON']),drop=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','MATH','TEMPLATE']);const walk=root=>{for(const n of [...root.childNodes]){if(n.nodeType!==1)continue;if(drop.has(n.tagName)){n.remove();continue}if(!ok.has(n.tagName)){n.replaceWith(...n.childNodes);continue}const cl=[...n.classList].filter(c=>/^(rv[a-z]+|mut)$/.test(c)),pc=/^[wb][KQRBN]$/.test(n.dataset.p||'')?n.dataset.p:'';if(pc)cl.push('fg');for(const a of [...n.attributes])n.removeAttribute(a.name);if(cl.length)n.className=cl.join(' ');if(pc)n.dataset.p=pc;walk(n)}};walk(t.content);return t.innerHTML}
 function coachText(value){const t=document.createElement('template');t.innerHTML=coachHTML(value);return t.content.textContent||''}
 function Coach(el,id='coach',name='Profa. Lumi',talk=false){el.innerHTML=`${id==='pipo'?`<img class="ava fen" data-av="pipo" data-m="n" src="${MASCOT.full||MASCOT.n}" alt="">`:avImg(id)}<div class="cb"><span class="who">${esc(name)}</span><span class="tx"></span></div>`;const img=el.querySelector('img'),cb=el.querySelector('.cb'),tx=el.querySelector('.tx');let last='',lm='',lt='';
  return {say(html,mood='n',tone='',quiet,spk){if(html===last&&tone===lt)return;last=html;lt=tone;let homeOk=el.id==='homeCoach'&&curView==='inicio'&&!document.getElementById('tut')&&Date.now()>=(VS.homeNext||0);if(homeOk)VS.homeNext=Date.now()+30000+Math.random()*60000;if(el.id==='anCoach'&&curView==='analise'&&AN.autoT)homeOk=true;if(talk&&!quiet&&spk!==false&&homeOk)speak(typeof spk==='string'?coachText(spk):coachText(html),id==='coach'?'p':'f');cb.className='cb'+(tone?' '+tone:'');FENX.skip(tx);tx.innerHTML=coachHTML(html);const _vo=talk&&!quiet&&spk!==false&&S.set.voice&&(S.set.vmode||'arcade')==='arcade'&&homeOk;if(_vo)typeOut(tx,id==='coach'?'p':'f');FENX.say(el,cb,tx,img,!_vo);
@@ -3636,6 +3636,17 @@ const cwTrade=d=>{const l={...d.lost},g={...d.got};for(const k in l){const n=Mat
 function cwWord(e,s){if(!e)return '';if(e.m!=null)return (e.m>0)===(s==='w')?'mate a favor':'mate contra';const c=(s==='w'?1:-1)*(e.cp||0)/100;return c>=3?'vantagem decisiva':c>=1.5?'vantagem clara':c>=.6?'leve vantagem':c>-.6?'igualdade':c>-1.5?'leve desvantagem':c>-3?'desvantagem clara':'posição perdida'}
 const cwLn=(f,pv,n)=>rvLineTxt(f,pv,n).replace(/O-O(-O)?/g,m=>m.replace(/-/g,'\u2011')).replace(/(\d+\.(?:\.\.)?) /g,'$1\u00a0');
 const sacTxt=(gv,pc)=>!gv.length?pcAN(pc):gv.length===1?pcAN(gv[0].p)+' de '+gv[0].sq:gv[0].p===gv[1].p?(pcA(gv[0].p)==='a'?'as duas ':'os dois ')+CWP[gv[0].p][1]:pcAN(gv[0].p)+' e '+pcAN(gv[1].p);
+/* lance por extenso, para quem não lê a notação: "Nxe5" vira "cavalo toma em e5" */
+const SANRE=/^(O-O(-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?)[+#]?[!?]*$/,PTN={K:'rei',Q:'dama',R:'torre',B:'bispo',N:'cavalo'};
+function rvPt(san){const x=san.replace(/[+#!?]+$/,''),fim=/#/.test(san)?', xeque-mate':/\+/.test(san)?' com xeque':'';if(x.startsWith('O-O'))return(x==='O-O'?'roque curto':'roque grande')+fim;
+ const pr=x.match(/=([QRBN])/),d=x.match(/[a-h][1-8](?=(=[QRBN])?$)/)[0];return(PTN[x[0]]||'peão')+(x.includes('x')?' toma em ':' para ')+d+(pr?', vira '+PTN[pr[1]]:'')+fim}
+/* troca os lances em notação (soltos ou em sequência, com número de lance) pelo texto por extenso */
+function rvClaro(h){const tok=t=>t.replace(/^\d+\.+/,''),um=t=>SANRE.test(t)&&rvPt(t);
+ return String(h||'').replace(/<b>([^<]+)<\/b>/g,(m,t)=>{const L=t.trim().split(/\s+/).map(tok).filter(Boolean);return L.length&&L.every(x=>SANRE.test(x))?'<b>'+L.map(rvPt).join(', ')+'</b>':m})
+  .replace(/(^|[\s(])((?:[KQRBN][a-h]?[1-8]?x?|[a-h]x)[a-h][1-8](?:=[QRBN])?[+#]?)(?=[\s.,:;)]|$)/g,(m,a,t)=>a+um(t))}
+/* brilhante passo a passo: o que o adversário pode fazer e até onde a jogada leva */
+function rvPassos(D,i,ms){const s=D.moves[i].color,me=D.you===s,n=D.you==='n';return '<ol class="rvps">'+ms.map(m=>{const meu=m.color===s,quem=n?(m.color==='w'?'Brancas':'Pretas'):meu===me?'Você':'Adversário';let t=PTN[m.piece.toUpperCase()]||'peão';
+ t=m.san.startsWith('O-O')?rvPt(m.san):t+(m.captured?' toma '+pcAN(m.captured)+' em '+m.to:' vai para '+m.to)+(/#/.test(m.san)?', xeque-mate':/\+/.test(m.san)?', com xeque':'');return `<li class="${meu?'rveu':''}"><span>${quem}</span><div>${t}</div></li>`}).join('')+'</ol>'}
 function cwWhy(D,i){if(!D||!D.moves[i])return null;const C=D._cw||(D._cw={}),key=i+':'+D.cls[i];if(key in C)return C[key];let r=null;try{r=cwCore(D,i)}catch(e){r=null}return C[key]=r}
 function cwCore(D,i){const mv=D.moves[i],k=D.cls[i],s=mv.color;const pre=D.evs[i]||{},post=D.evs[i+1]||{};if(!pre.e||!post.e)return null;
  const f0=D.fens[i],f1=D.fens[i+1];if(new Chess(f1).in_checkmate())return null;const u=mv.from+mv.to+(mv.promotion||'');
@@ -3665,7 +3676,8 @@ function cwCore(D,i){const mv=D.moves[i],k=D.cls[i],s=mv.color;const pre=D.evs[i
  if(k==='brilliant'){const P=cwRun(f1,ppv,4),dP=cwDelta(f0,P.fen,s),rl=P.e?cwLn(f1,ppv,P.e):'';if(!rl)return null;
   const mt=cwMat(P.fen),saldo=cwV(mt[s])-cwV(mt[s==='w'?'b':'w']),res=dP.net>0?`${v('ganha','ganham')} ${cwList(dP.got)}`:dP.net>=0?`${v('recupera','recuperam')} o material`:saldo<0?`${v('fica','ficam')} com ${-saldo} ponto${saldo<-1?'s':''} de material a menos, mas com ${cwWord(post.e,s)}`:`${v('gasta','gastam')} ${-dP.net} ponto${dP.net<-1?'s':''} de material, mas ${v('segue','seguem')} com ${cwWord(post.e,s)}`;
   const gv=sacGiven(f0,[u].concat(ppv),P.e+1).filter((x,j,a)=>j<2&&(j===0||VAL[x.p]>=3)),ent=sacTxt(gv,mv.piece);
-  return out(`Entrega ${ent}. Melhor defesa: ${rvB(rl)}; ${who} ${res} (${evTxt(post.e)}).`,`Entrega ${ent} e ${res}`,`Entrega ${ent}, e ${who} ${res}.`)}
+  const ms=P.ms.slice(0,P.e).map(x=>x.m);
+  return out(`Entrega ${ent} de propósito e, no fim, ${who} ${res}.<button type="button" class="rvseq">▶ Ver no tabuleiro</button>${rvPassos(D,i,ms)}`,`Entrega ${ent} e ${res}`,`Entrega ${ent}, e ${who} ${res}.`)}
  return null}
 /* fases: abertura / meio-jogo / final */
 function rvPhases(D){if(D._rph)return D._rph;const n=D.moves.length;let lb=-1;D.cls.forEach((k,i)=>{if(k==='book')lb=i});const oe=Math.min(n,Math.max(lb+1,Math.min(16,n)));
@@ -3704,7 +3716,7 @@ function rvMood(x){const k=x.k,m=x.mine;if(x.mate)return m===false?'w':'h';if(k=
 function rvHead(ico,hl,ev,wAhead,k){const C=$('#anCoach'),cb=C.querySelector('.cb'),tx=C.querySelector('.tx');let h=cb.querySelector('.rvh');if(!h){h=document.createElement('div');h.className='rvh';cb.insertBefore(h,tx)}
  h.innerHTML=`${ico}<span class="hl">${hl}</span>${ev?`<span class="evc${wAhead?'':' bk'}">${esc(ev)}</span>`:''}`;C.style.setProperty('--rk',CCOL[k]||'var(--br)');C.classList.add('rvon');
  if(!RVRM.matches&&h.animate){h.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'});const im=h.querySelector('img');if(im)im.animate([{transform:'scale(.4) rotate(-40deg)'},{transform:'scale(1.12) rotate(6deg)',offset:.6},{transform:'none'}],{duration:380,easing:'ease-out'})}}
-function rvSayRaw(html,mood,tone){RV.keep=1;try{anCoach.say(html,mood,tone)}finally{RV.keep=0}}
+function rvSayRaw(html,mood,tone){html=rvClaro(html);RV.keep=1;try{anCoach.say(html,mood,tone)}finally{RV.keep=0}}
 /* troca de fala na revisão: a anterior sobe e some, a nova entra por baixo; toques rápidos cancelam a troca em curso */
 function rvSwap(){const C=$('#anCoach'),cb=C.querySelector('.cb');C.querySelectorAll('.rvold').forEach(x=>x.remove());if(cb._swA){cb._swA.cancel();cb._swA=null}cb._swap=0;
  if(RV.scrub||!cb.offsetParent||!cb.animate||S.set.anim===false||document.documentElement.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -3715,10 +3727,10 @@ function rvSwap(){const C=$('#anCoach'),cb=C.querySelector('.cb');C.querySelecto
 function rvSay(i){rvSwap();const D=AN.data,x=rvCtx(i),k=x.k;RV.cur=x;RV.exp=false;$('#anCoach').classList.remove('rvexp');const W=!x.mate&&RVWHY.includes(k)?cwWhy(D,i):null;let ph=RV.ph[i];if(!ph)ph=RV.ph[i]=W?W.why:rvPhrase(x);
  const ev=x.post.e?evTxt(x.post.e):'';if(!k){const fo=D.det&&D.det[i]&&D.det[i].forced;rvHead('',rvB(x.san)+(fo?' é forçado':''),ev,x.post.e?wp(x.post.e)>=.5:true,'');rvSayRaw(`<span class="rvph">${fo?'Único lance possível: não recebe selo nem conta na precisão.':'Sem avaliação suficiente para classificar este lance.'}</span>`,'n','');return}rvHead(`<img src="${CLSICONS[k]}" alt="">`,`${rvB(x.san)} ${rvTail(k)}`,ev,x.post.e?wp(x.post.e)>=.5:true,k);
  const dt=D.det&&D.det[i],tech=dt&&k!=='book'?`<span class="rvtech">${k==='best'||k==='brilliant'||k==='great'?'':`−${dt.l.toFixed(2).replace('.',',')} pontos esperados · ${W&&W.line?'':`melhor <b>${esc(x.bestSan||'–')}</b> · `}`}${evTxt(x.pre.e||{cp:0})} → ${evTxt(x.post.e||{cp:0})}</span>`:'';
- const bl=W&&W.line&&RVERR.includes(k)?`<span class="rvbl"><span class="rvl">Melhor linha</span>${esc(W.line)}</span>`:'';
+ const bl=W&&W.line&&RVERR.includes(k)?`<span class="rvbl"><span class="rvl">Melhor linha</span>${esc(rvClaro(W.line))}</span>`:'';
  rvSayRaw(`<span class="rvph">${ph}</span>${bl}${tech}`,rvMood(x),TONE[k]);
- if(k==='brilliant'&&!RV.scrub)rvAura();
- if(!RV.scrub)rvVoice(`${rvSpk(x.san)} ${rvTail(k)}. ${W?W.say:rvPl(ph)}`)}
+ if(k==='brilliant'&&!RV.scrub){rvAura();RV.bril=1}
+ if(!RV.scrub)rvVoice(`${rvSpk(x.san)} ${rvTail(k)}. ${W?W.say:rvPl(ph)}`,120,k==='brilliant')}
 function rvAura(){const C=$('#anCoach');C.classList.remove('rvaura');void C.offsetWidth;C.classList.add('rvaura');clearTimeout(RV.auT);RV.auT=setTimeout(()=>C.classList.remove('rvaura'),2600)}
 /* setas: verde = melhor; cor da classificação = lance jogado (quando errou) */
 function rvArrows(p,k,mv){const D=AN.data,pv=D.evs[p-1];const M={};if(k&&mv){M[mv.from]='rvk rvk-'+k;M[mv.to]='rvk rvk-'+k}bAn.marks=M;const A=[];
@@ -3753,13 +3765,16 @@ function rvBest(){const D=AN.data,p=AN.ply,i=AN.retry?p:p-1;if(i<0)return;const 
  setTimeout(()=>{if(!RV.alt||AN.ply!==p)return;bAn.marks={[m.from]:'rvk rvk-best',[m.to]:'rvk rvk-best'};bAn.badge={sq:m.to,c:'best'};bAn.set(c.fen(),[m.from,m.to]);sndMove(m,c)},120);
  const why=c.in_checkmate()?'Dava mate na hora.':m.captured&&m.captured!=='p'?`Levava ${pcAN(m.captured)}.`:c.in_check()?'Com xeque, tomando a iniciativa.':'Mantinha a posição no trilho.';
  const line=rvLineTxt(D.fens[i],(pv.lines&&pv.lines[0]&&pv.lines[0].pv)||[pv.best],5);
- rvHead(`<img src="${CLSICONS.best}" alt="">`,`${rvB(m.san)} era o melhor lance`,evTxt(pv.e),wp(pv.e)>=.5,'best');rvSayRaw(`<span class="rvph">${why}</span><div class="rvx"><div><span class="rvl">Linha</span>${esc(line)}</div></div>`,'h','good');
+ rvHead(`<img src="${CLSICONS.best}" alt="">`,`${rvB(m.san)} era o melhor lance`,evTxt(pv.e),wp(pv.e)>=.5,'best');rvSayRaw(`<span class="rvph">${why}</span><div class="rvx"><div><span class="rvl">Sequência</span>${esc(rvClaro('<b>'+line+'</b>').replace(/<\/?b>/g,''))}</div></div>`,'h','good');
  rvVoice(`${rvSpk(m.san)} era o melhor lance. ${why}`)}
+/* toca no tabuleiro a sequência do brilhante, lance a lance, e volta à posição */
+function rvSeq(){const D=AN.data,p=AN.ply,i=p-1,post=D&&D.evs[p];if(!post||AN.var)return;const pv=(post.lines&&post.lines[0]&&post.lines[0].pv)||[post.best],run=cwRun(D.fens[p],pv,4),c=new Chess(D.fens[p]),tk=RV.seq=(RV.seq||0)+1,vivo=()=>tk===RV.seq&&AN.ply===p&&curView==='analise';
+ rvHush();bAn.arrows=[];bAn.badge=null;bAn.marks={};let k=0;const passo=()=>{if(!vivo())return;if(k>=Math.max(1,run.e)){setTimeout(()=>{if(vivo())anShow()},1800);return}const m=c.move(uciObj(pv[k++]));if(!m)return;bAn.set(c.fen(),[m.from,m.to]);sndMove(m,c);setTimeout(passo,1300)};setTimeout(passo,350)}
 function rvExplain(){const x=RV.cur,D=AN.data;if(!x||AN.ply<1)return;if(RV.exp){anShow();return}RV.exp=true;const i=x.i;const parts=[],vo=[];
  const L=(x.pre.lines&&x.pre.lines[0]&&x.pre.lines[0].pv)||[],pl=(x.post.lines&&x.post.lines[0]&&x.post.lines[0].pv)||[];
- if(!x.isBest&&x.bestSan&&!RVTOP.includes(x.k)){parts.push(`<div><span class="rvl">Melhor linha</span>${esc(rvLineTxt(D.fens[i],L.length?L:[x.best],5))}</div>`);vo.push(`O melhor era ${rvSpk(x.bestSan)}.`)}
+ if(!x.isBest&&x.bestSan&&!RVTOP.includes(x.k)){parts.push(`<div><span class="rvl">Melhor linha</span>${esc(rvClaro('<b>'+rvLineTxt(D.fens[i],L.length?L:[x.best],5)+'</b>').replace(/<\/?b>/g,''))}</div>`);vo.push(`O melhor era ${rvSpk(x.bestSan)}.`)}
  if(x.reply&&RVERR.includes(x.k)){parts.push(`<div><span class="rvl">Ameaça</span>${rvB(x.reply)}${x.hang?` ganha ${pcAN(x.hang.pc)}`:''}</div>`);vo.push(`A ameaça agora é ${rvSpk(x.reply)}.`)}
- else if(pl.length){parts.push(`<div><span class="rvl">Continuação</span>${esc(rvLineTxt(D.fens[i+1],pl,4))}</div>`);vo.push('A ideia segue assim.')}
+ else if(pl.length){parts.push(`<div><span class="rvl">Continuação</span>${esc(rvClaro('<b>'+rvLineTxt(D.fens[i+1],pl,4)+'</b>').replace(/<\/?b>/g,''))}</div>`);vo.push('A ideia segue assim.')}
  if(x.pre.e&&x.post.e)parts.push(`<div><span class="rvl">Avaliação</span>${evTxt(x.pre.e)} → ${evTxt(x.post.e)} <span class="mut">· ${['abertura','meio-jogo','final'][x.ph]}</span></div>`);
  const A=bAn.arrows.slice();if(pl[0]){const u=pl[0];A.push([u.slice(0,2),u.slice(2,4),RVERR.includes(x.k)?'#e5533f':'#4f8fd6',0,1])}bAn.arrows=A;bAn.render();
  $('#anCoach').classList.add('rvexp');rvSayRaw(`<span class="rvph">${RV.ph[i]||''}</span><div class="rvx">${parts.join('')}</div>`,'t','info');rvVoice(vo.join(' ')||'Segue a linha principal.');rvBarSet()}
@@ -3993,22 +4008,25 @@ function rvSumBuild(D){const el=$('#anSum');if(!el||!D||!D.done||!D.moves.length
  const res=D.H.Result||'*',win=res==='1-0'?'w':res==='0-1'?'b':'',ttl=res==='1/2-1/2'?'Empate':!win?'Partida analisada':you==='n'?(win==='w'?'Brancas venceram':'Pretas venceram'):win===you?'Você venceu':'Você perdeu';
  const op=openNow(D.moves.slice(0,30).map(m=>m.san))||D.H.Opening||'',V=rvVerTxt(D),sc=res==='1/2-1/2'?['½','½']:win?[win==='w'?1:0,win==='b'?1:0]:['–','–'];
  const col=a=>a>=85?'#8ad12c':a>=70?'#c3d63a':a>=55?'#ffc61f':'#ff9412';
- const pl=c=>{const a=D.acc[c],e=avElo(D,c);return `<div class="avs-p"><span class="avs-av">${avPic(D,c)}</span><div><b class="avs-nm">${esc(avNm(D,c))}</b><small>${you===c?D.rec?'Seu recorde':'Você':c==='w'?'Brancas':'Pretas'}${e?' · '+e:''}</small><i><u style="--w:${((a||0)/100).toFixed(3)};background:${col(a||0)}"></u></i></div><strong><b data-acc="${a??''}">${a==null?'–':'0'}</b>${a==null?'':'<small>%</small>'}</strong></div>`};
+ const lado=c=>{const e=avElo(D,c);return `<div class="avs-p"><span class="avs-av">${avPic(D,c)}</span><b class="avs-nm">${esc(avNm(D,c))}</b><small>${c==='w'?'Brancas':'Pretas'}${you===c?' · '+(D.rec?'seu recorde':'você'):e?' · '+e:''}</small></div>`};
+ const prec=c=>{const a=D.acc[c];return `<strong style="--c:${col(a||0)}"><b data-acc="${a??''}">${a==null?'–':'0'}</b>${a==null?'':'<small>%</small>'}</strong>`};
  const mine=D.moves.map((m,i)=>(you==='n'||m.color===you)&&['blunder','mistake','miss'].includes(D.cls[i])?i:-1).filter(i=>i>=0);
  let key=D.cls.map((k,i)=>RVKEY.includes(k)&&(you==='n'||D.moves[i].color===you)?i:-1).filter(i=>i>=0);const mo=rvMoment(D);if(mo&&!key.includes(mo.i))key.push(mo.i);
- const wt=i=>(['brilliant','great'].includes(D.cls[i])?1:0)+(D.evs[i]&&D.evs[i+1]?Math.abs(wp(D.evs[i+1].e)-wp(D.evs[i].e)):0);if(key.length>8)key=key.sort((a,b)=>wt(b)-wt(a)).slice(0,8);key.sort((a,b)=>a-b);
+ const wt=i=>(['brilliant','great'].includes(D.cls[i])?1:0)+(D.evs[i]&&D.evs[i+1]?Math.abs(wp(D.evs[i+1].e)-wp(D.evs[i].e)):0);if(key.length>4)key=key.sort((a,b)=>wt(b)-wt(a)).slice(0,4);key.sort((a,b)=>a-b);
  const rows=CLORD.filter(k=>C.w[k]||C.b[k]);
  const cell=(k,c)=>{const n=C[c][k]||0;return `<button type="button" class="avs-c ${c}" data-ck="${k}" data-cc="${c}"${n?'':' disabled'} aria-label="${CN[k]}, ${c==='w'?'brancas':'pretas'}: ${n}">${n}</button>`};
- const ph=(c,p)=>{const q=rvPhAcc(D,c,p);return`<span${q?'':' class="mut"'}>${q?Math.round(q.a)+'%':'–'}</span>`};
- const cols='<em>Brancas</em><i></i><em>Pretas</em>';
+ const ph=(c,p)=>{const q=rvPhAcc(D,c,p);return`<span class="${c}${q?'':' mut'}">${q?Math.round(q.a)+'%':'–'}</span>`};
+ const fases=['Abertura','Meio-jogo','Final'].map((t,p)=>rvPhAcc(D,'w',p)||rvPhAcc(D,'b',p)?`<div class="avs-l"><span>${t}</span>${ph('w',p)}<i></i>${ph('b',p)}</div>`:'').join('');
  el.innerHTML=`<div class="avs"><header><button type="button" class="avs-b" id="avBack" aria-label="Analisar outra partida" title="Analisar outra partida">${icon('arrow-left')}</button><b>Resumo da partida</b><button type="button" class="avs-b" id="rvShare" aria-label="Compartilhar" title="Compartilhar">${icon('share-2')}</button></header>
  <section class="avs-rs"><div><h2 class="${win&&you!=='n'?win===you?'ok':'no':''}">${ttl}</h2>${op?`<p>${esc(op)}</p>`:''}</div>${win||sc[0]==='½'?`<strong>${sc[0]}–${sc[1]}</strong>`:''}</section>
- <section class="avs-bx avs-vs"><h3>Precisão</h3>${pl('w')}${pl('b')}<div class="avs-g" id="avG" aria-label="Gráfico da partida: toque para abrir o lance"></div>
+ <section class="avs-bx avs-vs"><div class="avs-g" id="avG" aria-label="Gráfico da partida: toque para abrir o lance"></div>
  ${trSay(D)}</section>
- ${key.length?`<section class="avs-k"><h3>Momentos da partida</h3><div class="avs-kr${key.length===1?' one':''}">${key.map((i,j)=>{const W=cwWhy(D,i),k=D.cls[i];return `<button type="button" class="avs-kc" data-mp="${i+1}" style="--d:${j}"><span class="avs-mb" data-mb="${i}"></span><span class="avs-kx"><span class="avs-kt">${ic(k)}<b>${avMvN(D,i)}${esc(D.moves[i].san)}</b></span><small>${esc(W&&W.short||CN[k])}</small></span></button>`}).join('')}</div></section>`:''}
- <section class="avs-bx avs-t"><h3><span>Lances por categoria</span>${cols}</h3>${rows.map(k=>`<div class="avs-r"><span>${CN[k]}</span>${cell(k,'w')}<i>${ic(k)}</i>${cell(k,'b')}</div>`).join('')}</section>
- <section class="avs-bx avs-ph"><h3><span>Precisão por fase</span>${cols}</h3>${['Abertura','Meio-jogo','Final'].map((t,p)=>rvPhAcc(D,'w',p)||rvPhAcc(D,'b',p)?`<div class="avs-r"><span>${t}</span>${ph('w',p)}<i></i>${ph('b',p)}</div>`:'').join('')}</section>
- <p class="avs-ft">${esc(D.eng||'Stockfish')}${D.dpAvg?' · profundidade média '+D.dpAvg:''}${D.secs?' · '+Math.round(D.secs)+' s':''}${D.accSrc?' · precisão do '+esc(D.accSrc):''}</p>${D.raiox?'<button type="button" class="btn wide" id="anDeep">Aprofundar análise</button>':''}
+ <section class="avs-bx avs-t"><div class="avs-hd"><span></span>${lado('w')}<i></i>${lado('b')}</div>
+ <div class="avs-l avs-pr"><span>Precisão</span>${prec('w')}<i></i>${prec('b')}</div>
+ <h3>Lances</h3>${rows.map(k=>`<div class="avs-r"><span>${CN[k]}</span>${cell(k,'w')}<i>${ic(k)}</i>${cell(k,'b')}</div>`).join('')}
+ ${fases?`<h3>Precisão por fase</h3>${fases}`:''}</section>
+ ${key.length?`<section class="avs-k"><h3>Momentos da partida</h3><div class="avs-kr">${key.map((i,j)=>{const W=cwWhy(D,i),k=D.cls[i];return `<button type="button" class="avs-kc" data-mp="${i+1}" style="--d:${j}"><span class="avs-mb" data-mb="${i}"></span><span class="avs-kx"><span class="avs-kt">${ic(k)}<b>${avMvN(D,i)}${esc(D.moves[i].san)}</b><em>${CN[k]}</em></span><small>${esc(rvClaro(W&&W.short||''))}</small></span></button>`}).join('')}</div></section>`:''}
+ ${D.raiox?'<button type="button" class="btn wide" id="anDeep">Aprofundar análise</button>':''}
  <footer><button type="button" class="btn pri lg" id="rvGo">${RV.started?'Continuar revisão':'Revisar partida'}</button>${mine.length&&you!=='n'?`<button type="button" class="btn ghost lg" id="rvDrill">Treinar ${mine.length} erro${mine.length>1?'s':''}</button>`:''}</footer></div>`;
  const G=$('#avG'),dg=()=>{const w=G.clientWidth,h=G.clientHeight;if(w&&G._w!==w+'x'+h){G._w=w+'x'+h;G.innerHTML=avGraph(D,w,h,true)+'<span class="avs-tip" hidden></span><i class="avs-cur" hidden></i>'}};dg();if(AVX.ro)AVX.ro.disconnect();(AVX.ro=new ResizeObserver(dg)).observe(G);
  const at=e=>{const r=G.getBoundingClientRect();return Math.max(1,Math.min(D.moves.length,Math.round((e.clientX-r.left)/r.width*(D.fens.length-1))))},tip=e=>{const p=at(e),t=G.querySelector('.avs-tip'),u=G.querySelector('.avs-cur'),k=D.cls[p-1];if(!t)return;t.hidden=u.hidden=false;t.innerHTML=`${ic(k)}<b>${avMvN(D,p-1)}${esc(D.moves[p-1].san)}</b> ${evTxt(D.evs[p].e)}`;const x=p/(D.fens.length-1)*G.clientWidth;u.style.transform=`translateX(${x}px)`;t.style.transform=`translateX(${Math.max(0,Math.min(G.clientWidth-t.offsetWidth,x-t.offsetWidth/2))}px)`};
@@ -4059,7 +4077,7 @@ function avMenu(){const D=AN.data,mob=RVMOB.matches,mv=D.moves.length,sw=(a,i,t,
   if(b.getAttribute('role')==='switch'){if(m==='eng')avDo('eng');else if(m==='arw'){S.set.anArw=S.set.anArw===false;save();if(!AN.var)anShow()}else $('#rvMute').click();b.setAttribute('aria-checked',m==='eng'?avEngOn():m==='arw'?S.set.anArw!==false:S.set.rvVoice!==false);return}
   M.close();if(m==='t-sum')rvSumOpen(),rvSumBuild(D);else if(m.startsWith('t-'))avPane(m.slice(2));else if(m==='fen')copyTxt(avFen(),'Posição copiada');else if(m==='pgn')copyTxt(avPgn(),'Partida copiada');else if(m==='dl')$('#rvMore [data-pgn]').click();else if(m==='set')document.querySelector('#anRun [data-settings]').click();else if(m==='coach')trPick();else avDo(m)})}
 function avDo(a){if(a==='menu')avMenu();else if(a==='new')$('#anNew').click();else if(a==='flip')$('#anFlip').click();else if(a==='play'){RV.started=true;anAuto(!AN.autoT)}else if(a==='bot')avBot();else if(a==='thr')avThreat();else if(a==='close')avPane();else if(a==='moves')avPane('moves');else if(a==='eng'){S.set.anEng=!avEngOn();save();AVX.key='';if(!S.set.anEng){$('#avEd').textContent='';$('#avEl').innerHTML=''}avSync();rvLay()}}
-$('#anRun').addEventListener('click',e=>{const a=e.target.closest('[data-av]');if(a){e.stopPropagation();snd('click');avDo(a.dataset.av);return}const c=e.target.closest('[data-avc]');if(c){e.stopPropagation();snd('click');RV.started=true;c.dataset.avc==='best'?rvBest():c.dataset.avc==='retry'?anRetryFn():rvExplain();avSync();return}
+$('#anRun').addEventListener('click',e=>{if(e.target.closest('#anCoach .rvseq')){e.stopPropagation();RV.started=true;rvSeq();return}const a=e.target.closest('[data-av]');if(a){e.stopPropagation();snd('click');avDo(a.dataset.av);return}const c=e.target.closest('[data-avc]');if(c){e.stopPropagation();snd('click');RV.started=true;c.dataset.avc==='best'?rvBest():c.dataset.avc==='retry'?anRetryFn():rvExplain();avSync();return}
  const p=e.target.closest('#avStrip [data-p]');if(p){RV.started=true;AN.ply=+p.dataset.p;anShow();return}const u=e.target.closest('#avEl [data-u]');if(u){const v=u.dataset.u;anVarMove(v.slice(0,2),v.slice(2,4),v[4]);return}if(e.target.closest('#anKey [data-p],#anMoves [data-p]')&&$('#anRun').dataset.pane)avPane()});
 {const _p=rvPost;rvPost=function(){_p.apply(this,arguments);avSync()};const _b=rvBarSet;rvBarSet=function(){_b.apply(this,arguments);avSync()};const _v=varDraw;varDraw=function(){_v.apply(this,arguments);avSync()};
  const _a=rvArrows;rvArrows=function(){_a.apply(this,arguments);if(S.set.anArw===false)bAn.arrows=[]};const _u=anAuto;anAuto=function(){_u.apply(this,arguments);const b=$('#avTools [data-av=play]');if(b)b.innerHTML=icon(AN.autoT?'pause':'play')+`<span>${AN.autoT?'Pausar':'Reproduzir'}</span>`;avLive()};
@@ -11672,7 +11690,7 @@ function trSay(D){const V=rvVerTxt(D);return `<div class="avs-say"><img${TR.id==
 /* tom do personagem + fato do motor (resumido quando é longo; Explicar mostra inteiro); sem fato, um comentário sobre o que se vê no tabuleiro */
 function trPhrase(i,full){const D=AN.data,x=rvCtx(i),k=x.k,me=x.mine!==false,err=RVERR.includes(k),W=!x.mate&&RVWHY.includes(k)?cwWhy(D,i):null;
  const key=x.mate?(me?'mate':'mated'):k==='book'?'book':err?(!me?'gift':k==='inaccuracy'?'mild':k==='miss'?'miss':'bad'):!me?'opp':['brilliant','great'].includes(k)?'top':'ok';
- const why=W?rvPl(W.why):'';let f=!W?'':why.length>76&&W.short&&!full?esc(String(W.short).replace(/\.$/,''))+'.':W.why;if(!f&&!x.mate){if(k==='book')f=x.open&&i<10?`${rvB(x.open)}.`:'';else if(err&&x.bestSan)f=`Melhor era ${rvB(x.bestSan)}.`;
+ const why=W?rvPl(W.why):'';let f=!W?'':why.length>76&&W.short&&!full&&k!=='brilliant'?esc(String(W.short).replace(/\.$/,''))+'.':W.why;if(!f&&!x.mate){if(k==='book')f=x.open&&i<10?`${rvB(x.open)}.`:'';else if(err&&x.bestSan)f=`Melhor era ${rvB(x.bestSan)}.`;
   else if(x.castle)f='O rei fica protegido e a torre entra em jogo.';else if(x.promo)f='O peão vira peça nova.';else if(x.isBest||k==='best')f=x.cap&&x.cap!=='p'?`Leva ${pcAN(x.cap)} e é o melhor lance.`:x.check?'Xeque, e é o melhor lance.':'É o melhor lance da posição.';else if(x.bestSan)f=`${rvB(x.bestSan)} era um pouco mais forte.`}
  return `${esc(TR.say(key))}${f?' '+f:''}`}
 {const _s=rvSay;rvSay=function(i){if(TR.id!=='pipo'&&!RV.ph[i])try{RV.ph[i]=trPhrase(i)}catch(e){}return _s.apply(this,arguments)};
@@ -11685,6 +11703,10 @@ function trPhrase(i,full){const D=AN.data,x=rvCtx(i),k=x.k,me=x.mine!==false,err
   if(v)try{const u=new SpeechSynthesisUtterance(VOX.spk(robo?txt.toLowerCase():txt));u.voice=v;u.lang=v.lang;u.rate=.92+h%14/100;u.pitch=robo?.7:.86+h%28/100;u.volume=Math.min(1,.5*vol()+.4);u.onend=u.onerror=end;speechSynthesis.cancel();speechSynthesis.speak(u);clearTimeout(RV.safeT);RV.safeT=setTimeout(end,txt.length*90+4000);return}catch(e){}
   setTimeout(end,Math.min(4200,txt.length*46+300))}}
 
+/* brilhante: o aviso gravado toca em toda visita ao lance, sem depender de voz no aparelho nem do intervalo entre falas */
+{const _f=rvSpeakNow;rvSpeakNow=function(txt,my){const x=RV.cur,segue=()=>_f.call(this,txt,my);if(!RV.bril||!x||x.k!=='brilliant'||RV.exp)return segue();RV.bril=0;const a=typeof AC!=='undefined'&&AC;if(!a)return segue();
+ const toca=()=>{if(my!==RV.vt)return;RV.speaking=1;VOX.play('c_brilliant',document.querySelector('#anCoach img.fen'),()=>{if(my===RV.vt)rvTalk(true)}).then(ok=>{if(my!==RV.vt)return;rvTalk(false);if(!ok||TR.id!=='pipo')segue()})};
+ if(a.state==='running')toca();else a.resume().then(toca,segue)}}
 /* ---------- puzzles: dica em etapas (ideia, peça, lance) e o porquê do erro ---------- */
 /* T pode ter duas versões: a segunda entra quando a primeira passaria de duas linhas e empurraria o tabuleiro */
 function trBub(T,m,hd){const ms=$('#pcMs'),h=$('#pcHd');if(!ms)return;const L=[].concat(T);const max=innerWidth>980?5.4:2.4;for(const t of L){if(!t)continue;ms.innerHTML=t;if(ms.offsetHeight<=parseFloat(getComputedStyle(ms).lineHeight)*max)break}if(hd&&h)h.textContent=hd;const im=$('#pcTop .av img');if(im&&TR.id!=='pipo')TR.face(im,m||'n')}
