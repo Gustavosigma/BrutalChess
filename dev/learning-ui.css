@@ -98,7 +98,7 @@
 #pzTrail .tr-top{border-bottom:1px solid #293644}
 #pzTrail .tr-tip p{background:#202b37;color:#e4eaf0;border:1px solid #344353}
 #pzTrail .tr-tip p:before{border-right-color:#344353}
-#pzTrail .tr-ft{border-top:1px solid #293644}
+#pzTrail .tr-ft{border-top:1px solid #2f2a27}
 @media(max-width:375px){#pzTrail .bc-pz-history{font-size:0;gap:0;padding:6px}#pzTrail .bc-pz-history svg{width:17px;height:17px}}
 .bc-confirm p{color:var(--mut);line-height:1.5}
 .bc-confirm .row{justify-content:flex-end;margin-top:16px}

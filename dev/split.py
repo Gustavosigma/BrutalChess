@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """dev/index.full.html (fonte única, inline) -> index.html + app.js (script externo com cache de código do V8)."""
-import re,hashlib,os
+import re,hashlib,os,colorsys
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 s=open(os.path.join(R,'dev/index.full.html')).read()
 # para antes de gerar se sobrou marcador de conflito de um merge
@@ -26,23 +26,13 @@ js=anima(js)
 for f in('dev/experience.css','dev/learning-ui.css'):
     q=os.path.join(R,f);t=open(q).read();u=anima(t)
     if u!=t:open(q,'w').write(u)
-h=hashlib.md5(js.encode()).hexdigest()[:8]
-open(os.path.join(R,'app.js'),'w').write(js)
-out=s[:m.start()]+f'<script src="app.js?v={h}"></script>'+s[m.end():]
-out=anima(out)
-# estilos depois dos scripts fariam a tela aparecer sem formatação: sobem para antes do primeiro <script src>, na mesma ordem
-i=out.index('<script src=');late=re.findall(r'<style[^>]*>.*?</style>',out[i:],re.S)
-out=out[:i]+'\n'.join(late)+'\n'+re.sub(r'<style[^>]*>.*?</style>\n?','',out[i:],flags=re.S)
-# paleta do site: os cinzas-azulados do CSS viram verde-petróleo e os brancos viram marfim (ver o bloco "mz" no fonte).
-# Ficam de fora tabuleiro, peças e o que tiver "tons-originais" no seletor.
-import colorsys
 def tom(r,g,b):
     h,l,k=colorsys.rgb_to_hls(r/255,g/255,b/255);d=h*360
-    if k<.09 and .03<l<.24:h,k,l=187/360,.36,l*1.05
-    elif (190 if l>.25 else 172)<=d<=262 and k<=.42:
-        if l<.42:h,k,l=187/360,min(.47,k*.75+.24),l*(1.06 if .08<l<.3 else 1)
-        elif l<.8:h,k=172/360,k*.5
-        else:h,k=40/360,k*.7
+    if k<.09 and .03<l<.24:h,k=24/360,.06
+    elif 160<=d<=262 and k<=.62 and l<.34 or 172<=d<=262 and k<=.42:
+        if l<.42:h,k=24/360,.08
+        elif l<.8:h,k=30/360,min(.1,k*.4)
+        else:h,k=34/360,k*.6
     else:return None
     return[round(x*255) for x in colorsys.hls_to_rgb(h,l,k)]
 def thex(m):
@@ -55,6 +45,17 @@ def trgb(m):
 def paleta(m):
     if 'id="mz"' in m[0][:40]:return m[0]
     return re.sub(r'([^{}]*)\{([^{}]*)\}',lambda q:q[0] if re.search(r'sq\b|board|cg-|piece|\.th-|data-bt|tons-originais',q[1]) else q[1]+'{'+re.sub(r'(rgba?\()(\d+), ?(\d+), ?(\d+)',trgb,re.sub(r'#([0-9a-fA-F]{3,8})\b',thex,q[2]))+'}',m[0])
+# estilos que o app.js injeta passam pela mesma paleta
+js=re.sub(r'\.textContent=`[^`$]*\{[^`$]*`',paleta,js)
+h=hashlib.md5(js.encode()).hexdigest()[:8]
+open(os.path.join(R,'app.js'),'w').write(js)
+out=s[:m.start()]+f'<script src="app.js?v={h}"></script>'+s[m.end():]
+out=anima(out)
+# estilos depois dos scripts fariam a tela aparecer sem formatação: sobem para antes do primeiro <script src>, na mesma ordem
+i=out.index('<script src=');late=re.findall(r'<style[^>]*>.*?</style>',out[i:],re.S)
+out=out[:i]+'\n'.join(late)+'\n'+re.sub(r'<style[^>]*>.*?</style>\n?','',out[i:],flags=re.S)
+# paleta do site: os cinzas-azulados do CSS viram verde-petróleo e os brancos viram marfim (ver o bloco "mz" no fonte).
+# Ficam de fora tabuleiro, peças e o que tiver "tons-originais" no seletor.
 out=re.sub(r'<style[^>]*>.*?</style>',paleta,out,flags=re.S)
 # ?v= vem do conteúdo: o cache do app nunca mistura arquivo novo com antigo
 def stamp(m):
