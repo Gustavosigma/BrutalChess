@@ -603,6 +603,19 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 19:19 "não parece coroa de rei; olha o clássico e adapta o meio": rei refeito com a estrutura do Clássico no traço do Fofo. Entregue.
 
 - 30/12 (19:22): ícones dos modos não combinavam com a página, grandes e com hover exagerado; pediu 6 agentes. Entregue: conjunto Suave, um objeto por peça, 52 px, movimento de 0,36 s; refeitos perde-ganha, atômico, três xeques, exército louco e guerra de peões.
+- 30/12 22:55 cartaz "mal feito, sem profundidade": cena da mesinha refeita do zero, com gato, chuva, vapor e abajur de verdade. Entregue; outras 5 cenas dependem do aval.
+- 30/12 22:37 "quando carrega em menos de 2 s fica estranho; curta mais rápida e diferente, longa como está": feito na abertura e na análise. Corrigido junto: a classe `.bt` da análise esmaecia as bordas dos cartões de bots. Entregue.
 - 30/12 22:38 "agora crie peças novas": Maré e Ametista (`dev/pecas2d/novos2.py`). Entregue.
 
 - 30/12 (22:36): ícones dos modos sem graça depois do PR 223; três xeques e peões ainda estranhos. Entregue: os 18 com pose e ação (rei com três flechas, peões se chocando), luz de cor em cada cartão, movimento próprio e curto por modo.
+- 31/12 Sons: avisos sem melodia, só gestos com madeira gravada (rei tombando na desistência e no mate); um som por fim de partida (`sndFim`); síntese removida do arcade, das variantes e do vídeo; conta, amigos, missões e posts sem som.
+- 30/12 22:42 painel do resultado (sobreposição, cores, animação própria): entregue
+- 31/12: peça flutuando/posições, atraso e balanço. Entregue.
+
+- 30/12 (22:50): gostou dos ícones novos; pediu detalhes. Entregue: Três Xeques com as três flechas acertando, Atômico com míssil e rei queimado, Atirador com maçã na cabeça do peão, Canibal com peão mordido no prato, dinossauro articulado; retoque no movimento de Duck, 960, Dama Escondida, Exército Louco, Horda e Guerra de Peões.
+- 30/12 22:47 "cor feia, simples demais, sem profissionalismo; mais trabalhado e bonito": cena nova (`.bz`) na abertura e na análise. Entregue.
+- 30/12 22:48 "gostei das duas; crie mais, bem diferentão e único, outra mais simples e suave": Samurai, Fantasmas e Meia-luz (`dev/pecas2d/unicos.py`). Entregue.
+- 30/12 22:59 "não combina com o app, cara de IA; use 5 agentes": abertura nova (`bt-`, `dev/art/abertura/cena.py`) na moldura do app; espera da análise sem cena, com gráfico (`avLG`) e lance (`avLM`). Entregue.
+
+- 30/12 (23:03): animação dos ícones enjoa se repetir e o fundo colorido do painel dos modos não combina; pediu consenso de agentes. Entregue: três agentes escolheram o chão de tabuleiro neutro; animação toca uma vez por modo a cada 10 min, só com o mouse parado ou ao escolher.
+- 30/12 23:02 "samurai tem potencial, traços mal feitos; melhorar bispo, torre e rei fantasma; 5 agentes em consenso": redesenhados, corrigidos pelo que os agentes apontaram e aprovados pelos 5. Entregue.
