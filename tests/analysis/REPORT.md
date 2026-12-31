@@ -1,8 +1,8 @@
 # Bateria de testes — Revisão V2
 
-Gerado por `tests/analysis/run.js` em 2026-12-30 16:05 UTC · motor Stockfish 18 NNUE completo · profundidade 20 · 38/38 passaram.
+Gerado por `tests/analysis/run.js` em 2026-12-31 02:51 UTC · motor Stockfish 18 NNUE completo · profundidade 20 · 38/38 passaram.
 
-Tempo por partida (3 workers, este contêiner): Ópera 27.4s · Byrne×Fischer 52.8s.
+Tempo por partida (3 workers, este contêiner): Ópera 59.9s · Byrne×Fischer 91.8s.
 
 | # | Teste | Esperado | Obtido | Aval. | Perspectiva | FP/FN | Resultado |
 |---|---|---|---|---|---|---|---|
@@ -42,7 +42,7 @@ Tempo por partida (3 workers, este contêiner): Ópera 27.4s · Byrne×Fischer 5
 | E18 | Final de rei e peão (confirmado no tablebase): 1.Rd5?? empata; 1.Rd6 ganha | Kd5 = chance perdida ou erro grave; Kd6 = melhor | Kd5 = miss (perda PE 0.500, antes 1.000 → depois 0.500) · Kd6 = best (perda PE 0.000, antes 0.995 → depois 0.995) | #12 → 0.00 | – | – | ✅ passou |
 | E19 | Dois mates em 1 equivalentes: 1.Tg8# = melhor | melhor | Rg8# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | – | – | ✅ passou |
 | E20 | Armadilha Blackburne-Shilling: erros dos dois lados | 3...Cd4 imprecisão+, 4.Cxe5 imprecisão+, 5.Cxf7 erro grave, 7...Cf3# melhor | Nd4 = mistake (perda PE 0.124, antes 0.490 → depois 0.366) · Nxe5 = miss (perda PE 0.175, antes 0.634 → depois 0.460) · Nxf7 = blunder (perda PE 0.431, antes 0.447 → depois 0.017) · Nf3# = best (perda PE 0.000, antes 1.000 → depois 1.000) | – | pretas e brancas | – | ✅ passou |
-| E21 | Determinismo: mesma partida 2× com cache limpo | classificações e avaliações idênticas | idênticas=true (10.3s / 9.8s) | – | – | – | ✅ passou |
-| E22 | Cache persistente: 3ª rodada usa o cache | idêntica e ≥5× mais rápida | idêntica=true, 9.8s → 0s | – | – | – | ✅ passou |
+| E21 | Determinismo: mesma partida 2× com cache limpo | classificações e avaliações idênticas | idênticas=true (10.2s / 10s) | – | – | – | ✅ passou |
+| E22 | Cache persistente: 3ª rodada usa o cache | idêntica e ≥5× mais rápida | idêntica=true, 10s → 0s | – | – | – | ✅ passou |
 
 Nenhum erro de JS na página.

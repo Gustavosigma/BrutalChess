@@ -340,7 +340,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 22:42 Resultado: não cobre bots/modos, só ícones com cores suaves, cálculo próprio (fita de lances)
 - [x] 30/12 Dono: carregamento curto (rei parado, abre em casas) e longo (fileira em onda); na análise, um salto só no curto.
 - [x] 30/12 22:38 Peças novas: Maré (coroas em folha, azul-petróleo) e Ametista (coroas com o lado de trás, roxo)
-- [ ] 30/12 Dono: caça geral a bugs no site (celular e PC), com agentes, e corrigir (peças e fim de partida estão em outras threads).
+- [x] 30/12 Dono: caça geral a bugs no site (celular e PC), com agentes, e corrigir (peças e fim de partida estão em outras threads).
 - [x] 31/12 Dono: desistência, derrota e outros sons com cara de IA; agentes para apontar quais. Falta ele ouvir.
 - [x] 31/12: peça flutuando ao tocar na vez do rival corrigida; arraste usa a posição mais nova do ponteiro; balanço em mola.
 - [x] 30/12 Dono: carregamento refeito, tabuleiro de madeira em perspectiva com capturas; mesma cena na análise.
