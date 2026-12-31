@@ -348,3 +348,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 31/12 Análise: resumo sem poluição (cada lado identificado, momentos em lista), lances por extenso, brilhante passo a passo com "Ver no tabuleiro" e áudio do brilhante com qualquer treinador.
 - [x] 30/12 23:02 Samurai (rei, dama, bispo) e Fantasmas (bispo, torre, rei) refeitos; 5 agentes avaliam e votam; Meia-luz fica
 - [x] 30/12 23:31 Dono: abertura sem tabuleiro, tela de carregamento de verdade: peças em onda, nome e barra.
+- [x] 30/12 23:55 Dono: notificação de conquista feia; virou medalha pendurada na fita (bronze, prata, ouro), um emblema por conquista.

@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="130161d442"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="5710e17558"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -7549,6 +7549,23 @@ html:not(.noanim) #toasts .tr-p{animation:tPc .55s cubic-bezier(.2,1.3,.35,1) .0
 html:not(.noanim) .tr-b s{animation:tBar .8s cubic-bezier(.3,.7,.2,1) .2s backwards}html:not(.noanim) .tr-x{animation:tX .4s cubic-bezier(.2,1.6,.4,1) .3s backwards}
 html:not(.noanim) #toasts .tu-i svg *{animation:tDraw .5s ease-out .12s backwards}html:not(.noanim) .np-ic{animation:tX .4s cubic-bezier(.2,1.6,.4,1) .25s backwards}
 html body #toasts#toasts .toast.tm:not(.tgo){animation:none!important}
+/* conquista: a medalha pende da fita, balança e gira até mostrar a face */
+html body #toasts#toasts .toast.ta{position:relative;display:flex;align-items:center;width:380px!important;max-width:100%;min-height:104px;padding:12px 18px 12px 108px!important;gap:12px!important;border:0!important;border-radius:16px!important;overflow:hidden;background:#1f262f!important;color:#fff;box-shadow:0 16px 38px -10px #000d!important}
+#toasts .m-bronze{--a:#c98350;--l:#e9ae7e;--f:#96552c;--e:#5f3218;--g:#ffdcbd;--r:#2f6f73;--r2:#235457}
+#toasts .m-prata{--a:#b4bfca;--l:#e6ecf1;--f:#75828f;--e:#46515c;--g:#fff;--r:#3b5f95;--r2:#2c4871}
+#toasts .m-ouro{--a:#e6ae3a;--l:#ffdc85;--f:#a87113;--e:#694205;--g:#fff0c4;--r:#a83a2c;--r2:#7e291f}
+#toasts .ta-m{position:absolute;left:18px;top:0;width:74px;height:100%;transform-origin:50% 0;perspective:420px}
+#toasts .ta-m u{position:absolute;left:23px;top:0;width:28px;height:24px;background:linear-gradient(90deg,var(--r) 0 32%,var(--g) 32% 40%,var(--r2) 40% 60%,var(--g) 60% 68%,var(--r) 68%)}
+#toasts .ta-m s{position:absolute;left:0;top:15px;width:74px;height:78px}#toasts .ta-m svg{display:block;width:100%;height:100%;overflow:visible}
+#toasts .m-e{fill:var(--e)}#toasts .m-a{fill:var(--a)}#toasts .m-l{fill:var(--l)}#toasts .m-f{fill:var(--f)}#toasts :is(.m-s,.m-h){fill:var(--e)}#toasts .m-g{fill:var(--g)}
+#toasts .ta-t{flex:1;min-width:0}#toasts .ta-t small{display:block;color:var(--l);font:700 12.5px/1.2 var(--font)}
+html body #toasts#toasts .ta b{display:block;margin-top:2px;color:#fff;font:800 19px/1.15 var(--font)!important;letter-spacing:-.02em}html body #toasts#toasts .ta span{display:block;margin-top:3px;color:#b9c1cc;font:500 13.5px/1.3 var(--font)}
+#toasts .ta-x{flex:none;color:var(--l);font:800 15px/1 var(--font);white-space:nowrap}#toasts .ta-x:not(.on){display:none}
+html:not(.noanim) #toasts .ta-m{animation:taBal 2.2s ease-in-out .1s backwards}html:not(.noanim) #toasts .ta-m s{animation:taGira 1.15s cubic-bezier(.15,.65,.25,1) .15s backwards}
+html:not(.noanim) #toasts .ta-t>*{animation:taTxt .4s cubic-bezier(.2,.8,.3,1) .5s backwards}html:not(.noanim) #toasts .ta-t>b{animation-delay:.58s}html:not(.noanim) #toasts .ta-t>span{animation-delay:.66s}html:not(.noanim) #toasts .ta-x.on{animation:taTxt .4s cubic-bezier(.2,.8,.3,1) .8s backwards}
+@keyframes taBal{0%{transform:rotate(-16deg)}22%{transform:rotate(11deg)}44%{transform:rotate(-7deg)}64%{transform:rotate(4deg)}82%{transform:rotate(-1.5deg)}}
+@keyframes taGira{from{transform:rotateY(-720deg)}}@keyframes taTxt{from{opacity:0;transform:translateX(-14px)}}
+@media(max-width:980px){html body #toasts#toasts .toast.ta{width:100%!important}}
 @keyframes tIn{from{opacity:0;transform:translateY(-120%)}}@keyframes tOut{to{opacity:0;transform:translateY(-120%)}}
 @keyframes tPc{from{transform:translate(-90px,10px) rotate(-24deg)}}
 @keyframes tBar{from{transform:scaleX(var(--a))}}@keyframes tX{from{opacity:0;transform:scale(.3)}}@keyframes tDraw{from{stroke-dasharray:64;stroke-dashoffset:64}to{stroke-dasharray:64;stroke-dashoffset:0}}
@@ -8693,7 +8710,7 @@ html #v-puzzles.venter.venter,html #v-puzzles.venter.venter>*{animation:none!imp
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=a295dabc"></script>
+<script src="app.js?v=78815578"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
