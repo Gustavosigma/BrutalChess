@@ -360,3 +360,4 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 31/12 Dono: botão de volume não para o som ambiente, nem quando tira a música.
 - 31/12: fim de partida: ícones passando na espera (sem texto/bolinhas); coordenadas numa cor só. Feito.
 - [x] 31/12 03:36 Dono: interface nova para o site todo, tecnológica, única e mais fluida, sem roxo. Início "uma mesa só" (abas trocam o tabuleiro, fita das partidas), petróleo e marfim em tudo, bloco `mz` em dev/index.full.html e paleta em dev/split.py.
+- [x] 31/12 11:08 Dono: cartaz sem ilustração ("massinha"), mais simples e minimalista, cor sólida. Cenas apagadas; cartaz em petróleo só com a frase.
