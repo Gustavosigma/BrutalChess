@@ -610,3 +610,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 22:42 painel do resultado (sobreposição, cores, animação própria): entregue
 - 31/12: peça flutuando/posições, atraso e balanço. Entregue.
 - 30/12 22:47 "cor feia, simples demais, sem profissionalismo; mais trabalhado e bonito": cena nova (`.bz`) na abertura e na análise. Entregue.
+- 30/12 22:48 "gostei das duas; crie mais, bem diferentão e único, outra mais simples e suave": Samurai, Fantasmas e Meia-luz (`dev/pecas2d/unicos.py`). Entregue.
