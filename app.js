@@ -8352,20 +8352,19 @@ function gvFill(root){const v=VD.st,g=root&&root.querySelector('.gv');if(!g||!v|
 function rsMonta(g){g.classList.add('rs');g.dataset.t0=performance.now();
  const a=g.querySelector('.gv-a');a.classList.add('rs-an');a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle cx="18" cy="18" r="15.9" class="v" pathLength="100"/></svg>');
  const C=g.nextElementSibling;if(!C||!C.classList.contains('gv-c'))return;g.append(C);C.classList.add('md');
- C.innerHTML=[0,1,2].map(()=>'<span class="md-vazio"><i class="md-d"></i><b>&nbsp;</b><small>&nbsp;</small></span>').join('');
- const meus=PL.c?PL.c.history({verbose:true}).filter(m=>m.color===PL.you).length:0;g.insertAdjacentHTML('beforeend',`<div class="rs-fita" role="status" aria-label="Analisando seus lances">${'<i></i>'.repeat(meus)}<u></u></div>`)}
-/* a fita tem um traço por lance seu: o cursor anda com o motor e, no fim, varre a partida somando cada lance no seu ícone */
-function rsProg(g,f){const F=g&&g.querySelector('.rs-fita');if(!F||g.classList.contains('rs-ok'))return;const T=F.querySelectorAll('i'),n=Math.round(f*T.length);T.forEach((t,i)=>t.classList.toggle('visto',i<n));F.querySelector('u').style.left=f*100+'%'}
-function mdChega(C,c){const L=gvOrd(c).slice(0,3),calmo=muxCalm()||document.documentElement.classList.contains('noanim');C.classList.add('md');C.dataset.ok=1;
- C.innerHTML=L.map(k=>`<span data-k="${k}" class="${calmo?'':'md-vazio'}" style="--c:${CCOL[k]}"><i class="md-d">${ic(k,32)}${k==='brilliant'?'<s></s><s></s><s></s>':''}</i><b>${calmo?c[k]:0}</b><small>${GVN[k][c[k]>1?1:0]}</small></span>`).join('');
- const g=C.closest('.gv'),F=g&&g.querySelector('.rs-fita'),v=VD.st,meus=v&&v.cls&&v.hv?v.cls.filter((k,i)=>v.hv[i]&&v.hv[i].color===PL.you):[];
- const fim=()=>C.querySelectorAll('[data-k]').forEach(e=>{e.classList.remove('md-vazio');e.querySelector('b').textContent=c[e.dataset.k]});
- if(!F||!meus.length){fim();return}
- F.innerHTML=meus.map(k=>`<i${L.includes(k)?` class="on${k==='brilliant'?' br':''}" style="--c:${CCOL[k]}"`:''}></i>`).join('')+'<u></u>';const T=F.querySelectorAll('i'),U=F.querySelector('u');
- const pinta=(i)=>{T[i].classList.add('visto');const k=meus[i],e=C.querySelector(`[data-k="${k}"]`);if(!e)return;const b=e.querySelector('b');b.textContent=+b.textContent+1;if(e.classList.contains('md-vazio')){e.classList.remove('md-vazio');e.classList.add('md-chega')}};
- if(calmo){meus.forEach((k,i)=>T[i].classList.add('visto'));U.remove();return}
- const dur=Math.min(1600,500+meus.length*55),t0=performance.now();let i=0;
- const passo=t=>{if(!F.isConnected)return;const q=Math.max(0,Math.min(1,(t-t0)/dur));U.style.left=q*100+'%';while(i<meus.length&&i<q*meus.length)pinta(i++);if(q<1)return requestAnimationFrame(passo);fim();U.remove()};requestAnimationFrame(passo)}
+ /* roleta: três janelas com os ícones rolando enquanto o motor calcula */
+ C.innerHTML=[0,1,2].map(i=>`<span class="md-gira" style="--i:${i}"><i class="md-d">${mdTira([0,1,2,3,4,5,0].map(j=>MDR[(j+i*2)%6]))}</i><b>&nbsp;</b><small>&nbsp;</small></span>`).join('');
+ g.insertAdjacentHTML('beforeend','<p class="rs-cap" role="status">Calculando seus lances</p>')}
+const MDR=['brilliant','best','mistake','excellent','book','great'];
+const mdTira=L=>`<u>${L.map(k=>`<img class="ic" src="${CLSICONS[k]}" alt="">`).join('')}</u>`;
+function rsProg(g,f){const t=g&&g.querySelector('.rs-cap');if(!t||g.classList.contains('rs-ok')||!PL.c)return;const n=PL.c.history({verbose:true}).filter(m=>m.color===PL.you).length;t.textContent=`Calculando lance ${Math.max(1,Math.min(n,Math.ceil(f*n)))} de ${n}`}
+/* cada janela desacelera e para no seu ícone, da esquerda para a direita; o número só aparece quando ela para */
+function mdChega(C,c){const L=gvOrd(c).slice(0,3),calmo=muxCalm()||document.documentElement.classList.contains('noanim')||!C.animate;C.classList.add('md');C.dataset.ok=1;
+ C.innerHTML=L.map((k,i)=>{const antes=Array.from({length:9+i*4},(_,j)=>MDR[(j+i*2)%6]);return `<span data-k="${k}" class="${calmo?'':'md-gira'}" style="--i:${i}"><i class="md-d">${mdTira(calmo?[k]:[...antes,k])}${k==='brilliant'?'<s></s><s></s><s></s>':''}</i><b>${calmo?c[k]:'&nbsp;'}</b><small>${calmo?GVN[k][c[k]>1?1:0]:'&nbsp;'}</small></span>`}).join('');
+ const cap=C.closest('.gv')?.querySelector('.rs-cap');if(cap)cap.textContent='';if(calmo)return;
+ C.querySelectorAll('span').forEach((e,i)=>{const u=e.querySelector('u'),n=u.children.length-1,k=e.dataset.k;
+  const fim=()=>{e.classList.remove('md-gira');e.classList.add('md-parou');u.style.transform=`translateY(${-n*100/(n+1)}%)`;e.querySelector('b').textContent=c[k];e.querySelector('small').textContent=GVN[k][c[k]>1?1:0]};
+  u.animate([{transform:'translateY(0)'},{transform:`translateY(${-n*100/(n+1)}%)`}],{duration:750+i*330,easing:'cubic-bezier(.25,.6,.25,1.12)',fill:'both'}).onfinish=fim})}
 const gvHtml=(quem,id='')=>`<div class="gv"${id&&' id="gv"'}><div class="gv-a"><b data-gva="you">–</b><small>Você</small></div><button type="button" class="gv-g" aria-label="Gráfico da partida. Toque num ponto para rever o lance"></button><div class="gv-a op"><b data-gva="opp">–</b><small>${quem}</small></div></div><div class="gv-c"${id&&' id="gxChips"'} aria-label="Seus lances"></div>`;
 function gvPaint(){const v=VD.st,M=document.getElementById('gvM');if(!v||v.wait||!v.ev)return;const m=document.querySelector('.modal.gom');
  if(m&&gvFill(m)&&M){M.innerHTML=(v.pts||[]).filter(p=>p.ply&&!(v.say&&p.ply===v.say.ply)).slice(0,3).map(p=>`<button type="button" data-gvp="${p.ply}">${ic(p.k,20)}<span>${p.h}</span>${icon('chevron-right')}</button>`).join('');fillIcons&&fillIcons(M)}
