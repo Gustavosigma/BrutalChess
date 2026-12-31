@@ -636,3 +636,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 31/12 11:08 "conquista mais minimalista, uma cor sólida": `achPut`, `.toast.ta`; arte da mesa apagada. Entregue.
 - 31/12 11:08 "tem que ser algo mais simples, mais minimalista, uma cor sólida": cartaz da Início em cor sólida, sem cenas, sem canvas. Entregue.
 - 31/12 11:24 "notificação mais fluida, não tão grande e com símbolos": `achPut`, `ACI`, `ACC`, `.toast.ta`. Entregue.
+- 31/12 11:28 "o gráfico das partidas em todo lugar, tem muitos gráficos": saíram 6 gráficos repetidos e 12 excessos visuais, achados por dois agentes. Entregue.
