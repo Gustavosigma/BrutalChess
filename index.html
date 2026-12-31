@@ -1,5 +1,5 @@
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="bc-build" content="a9b25c5345"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="bc-build" content="b47f161bf6"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://accounts.google.com https://brutalchess.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrutalChess</title>
@@ -5614,7 +5614,7 @@ html body[data-lay=an] #anRun.rvsum #anSum .rvg .cntb{font-size:15px!important;f
       <div class="coach" id="pzCoach"></div>
       <div class="card" id="pzLoadErr" role="alert" hidden><p style="margin:0 0 10px">Não foi possível carregar os puzzles agora.</p><button type="button" class="btn pri sm" id="pzRetry">Tentar novamente</button></div>
      <div class="row"><select id="pzTheme" aria-label="Tema" style="flex:1;min-width:170px"></select><button class="toggle" id="pzAuto" style="width:auto;white-space:nowrap;flex:none"><span>Próximo automático</span><span class="sw"></span></button></div>
-     <div class="card"><div class="row between"><div><div class="mut small">Classificação nos puzzles</div><div class="num" style="font-size:36px" id="pzRating">1200</div></div><div style="text-align:center"><div class="mut small">Sequência</div><div class="num" style="font-size:36px;color:var(--gold)" id="pzStreak">0</div></div><div style="text-align:right"><div class="mut small">Hoje</div><div class="num" style="font-size:36px;color:var(--g)" id="pzToday">0</div></div></div><div class="pz-chart"><svg id="pzSpark" width="100%" height="64" role="img" aria-label="Histórico da classificação nos puzzles" style="margin-top:10px;display:block"></svg><div class="pz-tooltip" id="pzSparkTip" role="status" hidden></div></div><div class="mut small" id="pzInfo"></div></div>
+     <div class="card"><div class="row between"><div><div class="mut small">Classificação nos puzzles</div><div class="num" style="font-size:36px" id="pzRating">1200</div></div><div style="text-align:center"><div class="mut small">Sequência</div><div class="num" style="font-size:36px;color:var(--gold)" id="pzStreak">0</div></div><div style="text-align:right"><div class="mut small">Hoje</div><div class="num" style="font-size:36px;color:var(--g)" id="pzToday">0</div></div></div><div class="mut small" id="pzInfo"></div></div>
     </div>
    </div>
   </section>
@@ -6353,7 +6353,7 @@ html body.pzcc #v-puzzles #pcBub .ms{color:#d3cfc6}html body.pzcc #v-puzzles #pc
 }
 #v-puzzles .bc-pz-trend:not(:has(polyline,path,circle)){display:none}
 @media(max-width:900px){#arGrid .arv .fxdt-art{gap:8px}#arGrid .arv .fxdt-art>*{width:32px!important;border-radius:4px;outline-offset:1px;outline-width:2px}}
-@media(min-width:901px){#v-perfil .ix-w{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(min-width:901px){#v-perfil .ix-w{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))!important}}
 #v-perfil #pfTrophy p,#v-perfil #pfTrophy{text-align:left;justify-content:flex-start}
 </style>
 <style id="hz-perfil">
@@ -6387,7 +6387,7 @@ html body.pzcc #v-puzzles #pcBub .ms{color:#d3cfc6}html body.pzcc #v-puzzles #pc
 :is(.pv-guest,.pv-row)>svg{color:#a0aeac;flex:none}:is(.pv-guest,.pv-row)>svg:last-child{width:17px;height:17px;color:#758381}
 .pv-row:last-child{border-bottom:0}
 /* ratings */
-.pv-rt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+.pv-rt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:20px}
 .pv-rt button{display:grid;align-content:start;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:2px 18px;padding:4px 22px;border:0;border-left:1px solid var(--pl);background:none;color:var(--pt);text-align:left;cursor:pointer;min-width:0}
 .pv-rt button:first-child{border-left:0;padding-left:0}
 .pv-rt em{grid-column:1/-1;font:600 14px/1.3 var(--font);color:var(--pm)}
@@ -7145,8 +7145,6 @@ body.ge-wait :is(#gmBar,#gmEnd,#playLive>#postRow){visibility:hidden}
 /* espera da análise: o tabuleiro percorre a partida; aqui, o lance da vez e a linha de vantagem nascendo */
 .avl-t{display:flex;align-items:flex-end;justify-content:space-between;width:100%;gap:12px}
 .avl-m{display:flex;align-items:center;gap:8px;padding-bottom:9px;font:700 20px/1 var(--wm);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.avl-g{width:100%;height:104px;margin-top:18px;border-radius:8px;background:#152224;overflow:hidden}
-.avl-g svg{display:block}.avl-g .avg-a{animation:none!important}
 #avCancel{margin-top:16px;align-self:center;min-height:44px;color:var(--mut);border-color:transparent;background:none}
 .avg-w{fill:#e7e4df}.avg-l{fill:none;stroke:#fff;stroke-width:1.5}.avg-m{stroke:#818e8c;stroke-width:1;stroke-dasharray:2 4;opacity:.6}
 .avg-d circle{stroke:#0c1516;stroke-width:1.5}
@@ -7542,7 +7540,6 @@ html body[data-lay=an] #anRun#anRun#anRun#anRun#anRun#anRun #anKey .li{padding:1
  body.rv-on #anRun#anRun#anRun#anRun#anRun#anRun:not(.avpos) .side>:is(#anGraph,#avEng){display:none!important}
 }
 @media(max-width:900px) and (max-height:690px){
- .avl-g{height:34px}
  body.rv-on #anRun#anRun#anRun#anRun#anRun#anRun #anCoach :is(.ava,.frig){width:30px!important;height:30px!important}body.rv-on #anRun#anRun#anRun#anRun#anRun#anRun #anCoach .rvh{min-height:30px;padding-left:38px;margin-bottom:2px!important}
  body.rv-on #anRun#anRun#anRun#anRun#anRun#anRun #anCoach .rvph{font-size:14px;line-height:1.3}body.rv-on #anRun#anRun#anRun#anRun#anRun#anRun #avChips button{height:32px}
 }
@@ -8443,6 +8440,15 @@ html #v-puzzles.venter.venter,html #v-puzzles.venter.venter>*{animation:none!imp
 }
 @media(min-width:981px) and (max-height:900px){html body #v-puzzles .side #pcStats .bc-pz-trend{display:none}html body #v-puzzles .side #pcHist{margin-top:14px}html body.pzcc #v-puzzles .side .pcOpt{padding-top:6px;margin-bottom:6px}}
 </style>
+<style id="hz-limpo2">
+/* todas as telas: sem repetição (31/12) */
+#v-perfil[data-tab]:not([data-tab=overview]) :is(.pfh-xp,#pfGuest,#pfHSt){display:none!important}
+#dmStage,#dmLes .small,#dmLes br,.ia-pv,#arGrid .art em{display:none!important}
+#v-damas #dmSetup>.card:last-child .li{background:none!important;border:0!important;border-bottom:1px solid #ffffff14!important;border-radius:0!important;padding:12px 0!important;margin:0!important}
+.hsl-f{display:flex!important}.hsl-f button{flex:1 1 0;min-width:0}.hsl-f [data-f=br]{flex:0 0 46px}.hsl-f .hsl-l{flex:0 0 44px}
+.avs-p small:empty,#anRun.avon #anCoach .evc,.nm small:empty{display:none}
+#v-perfil .ix-w{border:0!important;background:none!important;border-radius:0!important}#v-perfil .ix-w>div{background:none!important;padding:8px 0!important}
+</style>
 <style id="hz-limpo">
 /* celular: menos coisa na tela (30/12) */
 @media(max-width:900px){
@@ -8487,8 +8493,6 @@ html body .seg.seg button{border-radius:8px;background:none!important;box-shadow
 html body .seg.seg button.on{background:var(--u-cl)!important;color:#14211f!important}
 html body .btn:not(.pri,.gold,.red,.blue,.ghost){background:var(--u-p3);color:var(--u-t)}
 html body .btn.pri{border-radius:9px}
-.mz-o{flex:none;width:112px;height:34px;opacity:0;transition:opacity .3s}.mz-o.on{opacity:.9}
-@media(max-width:900px){.mz-o{width:58px;height:28px}}
 /* ---------- Início: o cartaz e quatro casas de tabuleiro ---------- */
 body[data-view=inicio] main{max-width:none}
 #v-inicio{color:var(--u-t)}
@@ -8621,7 +8625,7 @@ html body.cockpit[data-lay=an] #anRun#anRun #anTabs button.on{background:var(--u
 </style>
 <script src="apkver.js?v=3e58af9e"></script><script src="chess.min.js?v=fc42ee98"></script>
 <script src="push-config.js?v=e20de567"></script>
-<script src="app.js?v=bdf21ad1"></script>
+<script src="app.js?v=a56688c2"></script>
 <script src="push/client.js?v=96f7b377"></script>
 <script src="dev/porque.js?v=94c6e692"></script>
 <script src="dev/aberturas.js?v=9c6cbfa6"></script>
