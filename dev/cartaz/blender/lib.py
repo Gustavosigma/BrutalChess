@@ -85,3 +85,86 @@ def luz(tipo,loc,alvo,cor,w,tam=1,ang=60,mist=.5):
     else:l.shadow_soft_size=tam
     if tipo=='SPOT':l.spot_size=math.radians(ang);l.spot_blend=mist
     o=bpy.data.objects.new('l',l);bpy.context.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(alvo)-Vector(loc)).to_track_quat('-Z','Y').to_euler();return o
+# ---- comum às cenas
+PEC=__file__.rsplit('/',1)[0]+'/pecas/suave_'
+def iniciar(cor='#26305e',forca=.55,semente=5):
+    limpa();random.seed(semente);w=bpy.data.worlds.new('w');bpy.context.scene.world=w;w.use_nodes=True;b=w.node_tree.nodes['Background'];b.inputs[0].default_value=hexc(cor);b.inputs[1].default_value=forca
+def vazio(loc=(0,0,0),rot=(0,0,0),pai=None):
+    o=bpy.data.objects.new('v',None);bpy.context.collection.objects.link(o);o.location=loc;o.rotation_euler=[math.radians(a) for a in rot];o.parent=pai;return o
+def malha(n,V,F,m,loc=(0,0,0),esp=0,liso=True,pai=None):
+    me=bpy.data.meshes.new(n);me.from_pydata(V,[],F);o=obj(n,me,m,loc,liso=liso,pai=pai)
+    if esp:o.modifiers.new('e','SOLIDIFY').thickness=esp
+    return o
+def pedras(x0,x1,z0,z1,y,cores,lg=1.7,al=.8,furo=None,nome='pd'):
+    ms=[mat(nome+c,c,.92,cor2='#%02x%02x%02x'%tuple(int(int(c[i:i+2],16)*.8) for i in(1,3,5)),esc=(1.2,1.2,1.2)) for c in cores];z=z0;k=0
+    while z<z1:
+        x=x0-(k%2)*lg/2
+        while x<x1:
+            w=lg*random.uniform(.75,1.25)
+            if not(furo and furo[0]<x+w/2<furo[1] and furo[2]<z+al/2<furo[3]):caixa('pd',(x+w/2,y+random.uniform(-.06,.06),z+al/2),(w-.07,.7,al-.07),random.choice(ms),bev=.09)
+            x+=w
+        z+=al;k+=1
+    caixa('fd',((x0+x1)/2,y+.42,(z0+z1)/2),(x1-x0,.2,z1-z0),mat(nome+'fd','#17141c',1),bev=0) if not furo else None
+def lajes(x0,x1,y0,y1,cores,t=1.8,z=0):
+    ms=[mat('lj'+c,c,.85,cor2='#%02x%02x%02x'%tuple(int(int(c[i:i+2],16)*.8) for i in(1,3,5)),esc=(1,1,1)) for c in cores];y=y0;k=0
+    while y<y1:
+        x=x0-(k%2)*t/2
+        while x<x1:
+            w=t*random.uniform(.8,1.3);caixa('lj',(x+w/2,y+t*.4,z-.15+random.uniform(-.03,.02)),(w-.06,t*.8-.06,.3),random.choice(ms),bev=.06);x+=w
+        y+=t*.8;k+=1
+    caixa('ljf',((x0+x1)/2,(y0+y1)/2,z-.4),(x1-x0,y1-y0+2,.3),mat('ljf','#15121a',1),bev=0)
+def tabuas(x0,x1,y0,y1,c1,c2,z=0,l=1.5):
+    y=y0;i=0
+    while y<y1:
+        caixa('tb',((x0+x1)/2,y+l/2,z-.2),(x1-x0,l-.05,.4),mat('tb%d'%(i%3),c1,.6,cor2=c2,esc=(.35,2.6+i%3*.3,2.6),tipo='madeira'),bev=.05);y+=l;i+=1
+def fundo(y,x0,x1,z0,z1,paradas,nome='ceu'):
+    me=bpy.data.meshes.new(nome);me.from_pydata([(x0,y,z0),(x1,y,z0),(x1,y,z1),(x0,y,z1)],[],[(0,1,2,3)]);uv=me.uv_layers.new()
+    for i,q in enumerate([(0,0),(1,0),(1,1),(0,1)]):uv.data[i].uv=q
+    m=bpy.data.materials.new(nome);m.use_nodes=True;t=m.node_tree;t.nodes.clear();N=t.nodes.new;o=N('ShaderNodeOutputMaterial');e=N('ShaderNodeEmission');r=N('ShaderNodeValToRGB');u=N('ShaderNodeUVMap');s=N('ShaderNodeSeparateXYZ')
+    for a,b in((u.outputs[0],s.inputs[0]),(s.outputs[1],r.inputs[0]),(r.outputs[0],e.inputs[0]),(e.outputs[0],o.inputs[0])):t.links.new(a,b)
+    E=r.color_ramp.elements;E[0].position,E[0].color=paradas[0][0],hexc(paradas[0][1]);E[1].position,E[1].color=paradas[-1][0],hexc(paradas[-1][1])
+    for p,c in paradas[1:-1]:E.new(p).color=hexc(c)
+    return obj(nome,me,m)
+def folha(l,larg,inc,az,m,loc,cai=.55,pai=None):
+    V=[];F=[];c_,s_=math.cos(az),math.sin(az)
+    for k in range(9):
+        s=k/8;w=larg*math.sin(math.pi*min(1,s*.93+.07))**.8;r=l*s*math.sin(inc);z=l*s*math.cos(inc)*1.15-cai*s*s*l*math.sin(inc);V+=[(r*c_-w*s_,r*s_+w*c_,z+w*.28),(r*c_,r*s_,z),(r*c_+w*s_,r*s_-w*c_,z+w*.28)]
+    for k in range(8):b=k*3;F+=[(b,b+1,b+4,b+3),(b+1,b+2,b+5,b+4)]
+    return malha('folha',V,F,m,loc,.03,pai=pai)
+def vaso(x,y,r,h,m,terra=True,z=0):
+    torno('vaso',[(0,0),(r*.68,0),(r*.74,.05*h),(r*.94,h*.76),(r*1.08,h*.78),(r*1.08,h),(r*.92,h),(r*.88,h*.86)],m,(x,y,z),sub=1);torno('terra',[(0,h*.93),(r*.5,h*.92),(r*.9,h*.88)],mat('terra','#3a2418',1,cor2='#26160e',esc=(6,6,6)),(x,y,z))
+def coroa(loc,r,m,pai=None,n=8,joia=None,rot=(0,0,0)):
+    E=vazio(loc,rot,pai);torno('coA',[(r*.93,0),(r*1.02,0),(r*1.06,.05*r),(r*1.06,.16*r),(r*1.0,.2*r),(r*1.0,.42*r),(r*1.05,.46*r),(r*1.05,.56*r),(r*.99,.58*r),(r*.93,.58*r),(r*.93,0)],m,pai=E)
+    for i in range(n):
+        a=i*2*math.pi/n+math.pi/n*0;c,s=math.cos(a),math.sin(a);V=[];w=math.pi/n*.92
+        for t,z in((-w,.55),(-w*.45,.8),(0,1.25),(w*.45,.8),(w,.55)):
+            for q in(1.02,.93):V.append((r*q*math.cos(a+t)*(1+.12*(z-.55)),r*q*math.sin(a+t)*(1+.12*(z-.55)),r*z))
+        F=[(0,2,4,6,8),(9,7,5,3,1)]+[(2*k,2*k+1,2*k+3,2*k+2) for k in range(4)]+[(8,9,1,0)]
+        malha('coP',V,F,m,pai=E,liso=False);esfera('coB',(r*c*1.08,r*s*1.08,r*1.33),r*.13,m,pai=E)
+        if joia:esfera('coJ',(r*math.cos(a)*1.03,r*math.sin(a)*1.03,r*.31),r*.085,joia[i%len(joia)],pai=E)
+    return E
+def tocha(x,y,z,fogo=True):
+    fe=mat('ferro','#2c2830',.5,brilho=.5,metal=.4);tubo('hs',[(x,y+.7,z-.5),(x,y+.35,z-.55),(x,y,z-.3),(x,y,z)],.07,fe);torno('tc',[(0,0),(.12,0),(.3,.38),(.34,.5),(.27,.5),(.2,.36),(0,.3)],fe,(x,y,z))
+    if fogo:chama((x,y,z+.35),.75)
+    luz('POINT',(x,y-.7,z+.9),(0,0,0),'#ff9a45',150,.3)
+def chama(loc,h,pai=None,n='fogo',lado=1):
+    for e,c,f,dx in((1,'#ff6a1f',3.2,0),(.72,'#ffa12e',5,.03),(.42,'#ffe58a',9,0)):
+        o=torno(n,[(0,0),(.2,.05),(.3,.2),(.29,.36),(.2,.58),(.09,.82),(0,1)],mat('ch'+c,c,1,emis=f),(loc[0]+dx,loc[1]-(1-e)*.3,loc[2]),(0,6*lado,0),seg=24,sub=1,pai=pai);o.scale=(h*e,h*e*.6,h*e)
+def camera(loc,alvo,meia=.551):
+    S=bpy.context.scene;c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);bpy.context.collection.objects.link(co);S.camera=co;co.location=loc;co.rotation_euler=(Vector(alvo)-Vector(loc)).to_track_quat('-Z','Y').to_euler();c.sensor_fit='HORIZONTAL';c.angle=2*math.atan(meia);return co
+def familia(o):
+    r=[o]
+    for f in o.children:r+=familia(f)
+    return r
+def salvar(nome,grupos={},pontos={}):
+    # grupos: nome -> (objetos, índice)
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    S=bpy.context.scene;R=S.render;R.engine='CYCLES';S.cycles.use_denoising=True;S.cycles.max_bounces=5;S.view_settings.view_transform='Standard';v=S.view_layers[0];v.use_pass_normal=v.use_pass_z=v.use_pass_object_index=True
+    for i,o in enumerate(list(bpy.data.objects)):o.pass_index=i+1
+    for k,(os_,ix) in grupos.items():
+        for o in os_:o.pass_index=ix;o.name=k+'_'+o.name
+    R.image_settings.media_type='MULTI_LAYER_IMAGE';R.image_settings.file_format='OPEN_EXR_MULTILAYER';R.resolution_x=1584;R.resolution_y=440
+    bpy.context.view_layer.update()
+    for k,p in pontos.items():
+        q=wc(S,S.camera,Vector(p));print('PT',k,round(q[0]*720,1),round((1-q[1])*200,1))
+    bpy.ops.wm.save_as_mainfile(filepath='/tmp/cen/%s.blend'%nome)

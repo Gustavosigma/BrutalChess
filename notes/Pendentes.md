@@ -349,6 +349,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 31/12 Análise: resumo sem poluição (cada lado identificado, momentos em lista), lances por extenso, brilhante passo a passo com "Ver no tabuleiro" e áudio do brilhante com qualquer treinador.
 - [x] 30/12 23:02 Samurai (rei, dama, bispo) e Fantasmas (bispo, torre, rei) refeitos; 5 agentes avaliam e votam; Meia-luz fica
 - [x] 30/12 23:31 Dono: abertura sem tabuleiro, tela de carregamento de verdade: peças em onda, nome e barra.
+- [x] 30/12 23:47 Dono: gostou da mesinha; outras 5 cenas no mesmo nível, Início redesenhada e cores das cenas no site todo (tom em dev/split.py). Próximo: redesenhar as outras telas uma a uma, com o aval dele.
 - [x] 30/12 23:55 Resultado: roleta de ícones no lugar da barra
 - [x] 30/12 23:55 Dono: notificação de conquista feia; virou medalha pendurada na fita (bronze, prata, ouro), um emblema por conquista.
 - [x] 30/12 23:53 Samurai: rei e dama com formato clássico; bispo sem o corte na cabeça
