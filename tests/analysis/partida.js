@@ -11,8 +11,7 @@ await Promise.all([[320,568],[360,711],[430,870],[1366,640]].map(async([w,h])=>{
  ok(t+'a mais nova primeiro, sem revisão',await T('.ul-n')==='Jade'&&await T('.ul-v')==='Revisar',await T('.ul-n'));
  ok(t+'contagem dos filtros',(await p.locator('#anSrchF b').allInnerTexts()).join()==='4,1,1,2,1',await p.locator('#anSrchF b').allInnerTexts());
  ok(t+'sem sobra para os lados',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('#anGame .btn,.hsl-f button,.ul-t>*')].every(x=>x.scrollWidth<=x.clientWidth+1||getComputedStyle(x).textOverflow==='ellipsis')));
- await p.locator('.ul-g').focus();await p.keyboard.press('ArrowLeft');await p.waitForTimeout(300);ok(t+'seta escolhe a anterior',await T('.ul-n')==='Lia'&&/80%/.test(await T('.ul-l em')),await T('.ul-l em'));
- const r=await p.locator('.ul-g').boundingBox();await p.mouse.click(r.x+14,r.y+50);await p.waitForTimeout(300);ok(t+'toque no início escolhe a mais antiga',/70%/.test(await T('.ul-l em')),await T('.ul-l em'));
+ ok(t+'cartão e lista sem gráfico',await p.locator('#anGame :is(.ul-g,canvas)').count()===0);
  await p.click('#anSrchF [data-f=l]');ok(t+'filtro de derrotas',await p.locator('#anHist [data-hg]').count()===2);await p.click('#anSrchF [data-f=""]');
  await p.click('#anLupa');await p.fill('#anSrch','jade');await p.waitForTimeout(250);ok(t+'busca',await p.locator('#anHist [data-hg]').count()===1);await p.click('#anSrchX');
  await go('https://lichess.org/abcdefgh');ok(t+'link reconhecido',/Partida do Lichess/.test(await T('#anDet'))&&await T('#anGo')==='Analisar',await T('#anDet'));
