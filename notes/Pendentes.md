@@ -336,6 +336,7 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 19:17 Torre do Suave: coroa mais detalhada, com as ameias de trás aparecendo (2D)
 - [x] 30/12 Dono: rei da abertura redesenhado (coroa dividida pela forma, sem linhas coloridas).
 - [x] 30/12 Dono: rei da abertura com a coroa do Clássico (dois gomos, gota no meio, faixa na base).
+- [ ] 30/12 22:55 Dono: cartaz "mal feito", quer mais alma. Mesinha refeita com perspectiva, luz e traço (dev/cartaz/blender); esperar a opinião dele para refazer as outras 5 cenas.
 - [x] 30/12 22:42 Resultado: não cobre bots/modos, só ícones com cores suaves, cálculo próprio (fita de lances)
 - [x] 30/12 Dono: carregamento curto (rei parado, abre em casas) e longo (fileira em onda); na análise, um salto só no curto.
 - [x] 30/12 22:38 Peças novas: Maré (coroas em folha, azul-petróleo) e Ametista (coroas com o lado de trás, roxo)
