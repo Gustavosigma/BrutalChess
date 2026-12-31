@@ -8436,9 +8436,9 @@ function gvFill(root){const v=VD.st,g=root&&root.querySelector('.gv');if(!g||!v|
 function rsMonta(g){g.classList.add('rs');g.dataset.t0=performance.now();const a=g.querySelector('.gv-a');a.classList.add('rs-an');a.querySelector('small').textContent='Precisão';
  const C=g.nextElementSibling;if(!C||!C.classList.contains('gv-c'))return;g.append(C);C.classList.add('md');C.innerHTML='<span class="md-vazio"><i></i><b></b><small></small></span>'.repeat(3);
  g.insertAdjacentHTML('afterbegin','<div class="rs-g"><div class="rs-d"><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="ar"/><path class="ln"/></svg></div><div class="rs-m"></div></div>');
- /* espera: os ícones passam em esteira até o resultado chegar */
- const t=['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder'].filter(k=>CLSICONS[k]).map(k=>ic(k,32)).join('');
- g.insertAdjacentHTML('beforeend',`<div class="rs-fx" aria-hidden="true"><div><span>${t}</span><span>${t}</span></div></div>`)}
+ /* espera: três casas piscando em onda, cada uma trocando de ícone (só opacity/transform, não trava com o motor) */
+ const t=['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder'].filter(k=>CLSICONS[k]),n=t.length,P=.3;
+ g.insertAdjacentHTML('beforeend',`<div class="rs-fx" aria-hidden="true">${[0,1,2].map(c=>`<span>${t.map((_,i)=>`<i style="animation-duration:${(n*P).toFixed(2)}s;animation-delay:${((i*P+c*.1)-n*P).toFixed(2)}s">${ic(t[(i+c*3)%n],48)}</i>`).join('')}</span>`).join('')}</div>`)}
 /* curva do lado da pessoa (para cima é vantagem dela), até onde já houver avaliação */
 function rsPts(ev){const eu=PL.you==='b'?-1:1,n=PL.c?PL.c.history().length+1:ev.length,P=[];for(let i=0;i<n&&ev[i]!=null;i++){const w=eu>0?ev[i]:1-ev[i];P.push([n>1?i/(n-1)*200:0,6+48*(1-w)])}return P}
 function rsTraca(g,P){if(P.length<2)return;const d='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');g.querySelector('.rs-g .ln').setAttribute('d',d);g.querySelector('.rs-g .ar').setAttribute('d',d+`L${P[P.length-1][0].toFixed(1)} 60L0 60Z`)}
