@@ -344,5 +344,6 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 31/12: peça flutuando ao tocar na vez do rival corrigida; arraste usa a posição mais nova do ponteiro; balanço em mola.
 - [x] 30/12 Dono: carregamento refeito, tabuleiro de madeira em perspectiva com capturas; mesma cena na análise.
 - [x] 30/12 22:48 Maré e Ametista aprovados; três estilos bem diferentes: Samurai, Fantasmas e Meia-luz (simples)
+- [x] 30/12 22:59 Dono: tabuleiro de madeira feio e com cara de IA; 5 agentes. Abertura de frente com a moldura do app e o fim da Partida da Ópera; análise com lance da vez e gráfico de vantagem.
 - [x] 31/12 Análise: resumo sem poluição (cada lado identificado, momentos em lista), lances por extenso, brilhante passo a passo com "Ver no tabuleiro" e áudio do brilhante com qualquer treinador.
 - [x] 30/12 23:02 Samurai (rei, dama, bispo) e Fantasmas (bispo, torre, rei) refeitos; 5 agentes avaliam e votam; Meia-luz fica
