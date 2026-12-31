@@ -2,8 +2,9 @@
 
 Só gravações reais, cortadas e equilibradas por `dev/sons/madeira.py`.
 
-- `tabuleiro/`, batida em madeira: Sheyvan, https://freesound.org/people/Sheyvan/sounds/476113/ (CC0 1.0), pela cópia do Minetest Game (`default_dig_choppy.*.ogg`).
-- `tabuleiro/`, madeira contra madeira ("Sticks"), e `avisos/`, marimba: Fluid R3 GM, Frank Wen e colaboradores, licença MIT, reproduzida abaixo.
+- `tabuleiro/` e `avisos/`, batida em madeira: Sheyvan, https://freesound.org/people/Sheyvan/sounds/476113/ (CC0 1.0), pela cópia do Minetest Game (`default_dig_choppy.*.ogg`).
+- `avisos/Boom`: steveygos93, https://freesound.org/s/80401/ (CC0 1.0), pela cópia do Minetest Game (`tnt_explode.ogg`).
+- `tabuleiro/` e `avisos/`, madeira contra madeira ("Sticks"): Fluid R3 GM, Frank Wen e colaboradores, licença MIT, reproduzida abaixo.
 
 
 ---

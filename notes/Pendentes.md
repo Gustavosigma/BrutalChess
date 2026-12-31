@@ -3,7 +3,6 @@ Economia de tokens: screenshots só recortados (crop) e no máx. 1 por verifica�
 Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da memória do chat.
 
 ## Abertos
-- Ícones dos modos: menores, em harmonia com a página, animação leve; refazer perde-ganha, atômico, três xeques, exército louco, guerra de peões; 960 está legal; 6 agentes opinando (30/12, 19:22).
 - Ícones dos 18 modos (peça + adereço simples): publicados, aguardando opinião do dono e aparelho real.
 - [x] 30/12 18:06 ícones dos modos "horrorosos": pesquisar com agentes e refazer (falta opinião dele)
 - [x] 30/12 16:11 ícones dos modos simples e minimalistas, iguais aos da tela Jogar (falta opinião dele)
@@ -338,3 +337,11 @@ Atualizar esta lista a cada pedido novo e riscar ao entregar. Nunca depender da 
 - [x] 30/12 Dono: rei da abertura redesenhado (coroa dividida pela forma, sem linhas coloridas).
 - [x] 30/12 Dono: rei da abertura com a coroa do Clássico (dois gomos, gota no meio, faixa na base).
 - [ ] 30/12 22:55 Dono: cartaz "mal feito", quer mais alma. Mesinha refeita com perspectiva, luz e traço (dev/cartaz/blender); esperar a opinião dele para refazer as outras 5 cenas.
+- [x] 30/12 22:42 Resultado: não cobre bots/modos, só ícones com cores suaves, cálculo próprio (fita de lances)
+- [x] 30/12 Dono: carregamento curto (rei parado, abre em casas) e longo (fileira em onda); na análise, um salto só no curto.
+- [x] 30/12 22:38 Peças novas: Maré (coroas em folha, azul-petróleo) e Ametista (coroas com o lado de trás, roxo)
+- [x] 31/12 Dono: desistência, derrota e outros sons com cara de IA; agentes para apontar quais. Falta ele ouvir.
+- [x] 31/12: peça flutuando ao tocar na vez do rival corrigida; arraste usa a posição mais nova do ponteiro; balanço em mola.
+- [x] 30/12 Dono: carregamento refeito, tabuleiro de madeira em perspectiva com capturas; mesma cena na análise.
+- [x] 30/12 22:48 Maré e Ametista aprovados; três estilos bem diferentes: Samurai, Fantasmas e Meia-luz (simples)
+- [x] 30/12 23:02 Samurai (rei, dama, bispo) e Fantasmas (bispo, torre, rei) refeitos; 5 agentes avaliam e votam; Meia-luz fica
