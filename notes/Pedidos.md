@@ -625,3 +625,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 30/12 23:55 roleta de ícones no cálculo do resultado: entregue
 - 30/12 23:55 "notificação de conquista mais bonita e interessante": `achPut`, `mdlSvg`, `.toast.ta`. Entregue.
 - 30/12 23:53 "rei e rainha ruins, mais formato delas mesmo; bispo sem o corte": coroas clássicas com faixa vermelha, bispo ninja com bolinha no topo e sem corte. Entregue.
+- 31/12 03:32 "conquista com cara de IA, 2 agentes estudam e 1 avalia como pessoa": `achPut`, `.toast.ta`, arte em `dev/cartaz/blender/premios.py`. Entregue.
