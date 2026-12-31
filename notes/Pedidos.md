@@ -638,3 +638,4 @@ Voz: frases curtas mais fortes, explicações calmas; voz nativa do Android (TTS
 - 31/12 11:08 "tem que ser algo mais simples, mais minimalista, uma cor sólida": cartaz da Início em cor sólida, sem cenas, sem canvas. Entregue.
 - 31/12 (print): relógio menor e cores mais fortes nos cartões da aba Jogar → feito.
 - 31/12 11:24 "notificação mais fluida, não tão grande e com símbolos": `achPut`, `ACI`, `ACC`, `.toast.ta`. Entregue.
+- 31/12 11:38 "não transformar em arco-íris, tem que ser as cores do site": pílula da conquista no vermelho `--u-v`. Entregue.
